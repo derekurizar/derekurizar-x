@@ -37,7 +37,7 @@ def escenas(texto, en=3, n=6):
 
 
 def st_de(n, fecha=NUEVA, M=3):
-    return {"fecha": fecha, "formato": "historia-serie", "objetivo_s": 240,
+    return {"fecha": fecha, "formato": "historia-serie", "objetivo_s": 120,
             "serie": {"parte": n, "de": M, "slug": "zz-espiga", "titulo": PARTES[n - 1]["titulo"], "partes": PARTES[:M]}}
 
 

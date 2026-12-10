@@ -1,0 +1,1739 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "campo",
+      "secuencia": 1,
+      "protagonista": "campo",
+      "texto": "En Guatemala hay cincuenta y nueve pozos de petróleo dentro de un parque nacional.",
+      "titular": {
+        "kicker": "PETÉN · ESQUEMA",
+        "texto": "59 pozos de petróleo dentro de un parque nacional"
+      },
+      "camara": [
+        {
+          "mira": "campo.plataforma-4",
+          "azimut": 20,
+          "elevacion": 55,
+          "dist_m": 420
+        },
+        {
+          "mira": "campo.plataforma-4",
+          "azimut": 35,
+          "elevacion": 30,
+          "dist_m": 220,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "campo",
+          "sfx": "foco"
+        },
+        {
+          "t": 0,
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "campo",
+          "nombre": "operar",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "cincuenta y nueve pozos",
+          "valor": "59",
+          "rotulo": "pozos abiertos en el campo",
+          "cifra": "xan-c03",
+          "dura": 2.6
+        }
+      ],
+      "hechos_voz": [
+        "xan-h05",
+        "xan-h06"
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "temario",
+      "acto": 1,
+      "mundo": "campo",
+      "secuencia": 1,
+      "temario_serie": true,
+      "texto": "Tres partes: hoy, los pozos de Xan; en la segunda, el oleoducto al Caribe; en la tercera, por qué importamos toda la gasolina.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "campo.plataforma-4",
+          "azimut": 60,
+          "elevacion": 34,
+          "dist_m": 260
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "promesa",
+      "acto": 1,
+      "mundo": "campo",
+      "secuencia": 1,
+      "texto": "Durante cuarenta años se sacó crudo de esta selva. Cuando el contrato se acabó, quedó una pregunta: quién va a cerrar los pozos.",
+      "camara": [
+        {
+          "dice": "se sacó crudo de esta selva",
+          "mira": "campo.plataforma-2",
+          "azimut": 80,
+          "elevacion": 22,
+          "dist_m": 110
+        },
+        {
+          "dice": "quedó una pregunta",
+          "al": "fin",
+          "mira": "campo.estacion",
+          "azimut": 100,
+          "elevacion": 35,
+          "dist_m": 240
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "cuarenta años",
+          "valor": "40",
+          "rotulo": "años de contrato",
+          "cifra": "xan-c22"
+        }
+      ],
+      "hechos": [
+        "xan-h03",
+        "xan-h08"
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "mundo": "parque",
+      "transicion": "fundido",
+      "secuencia": 2,
+      "texto": "Es el campo Xan, en el Parque Nacional Laguna del Tigre, en el norte de Petén, junto a la frontera con México. Es el parque nacional más grande del país, con unas trescientas treinta y siete mil hectáreas, y su humedal más grande.",
+      "camara": [
+        {
+          "mira": "xan",
+          "dist_km": 150,
+          "azimut": 0,
+          "elevacion": 55
+        },
+        {
+          "dice": "Parque Nacional Laguna del Tigre",
+          "mira": "parque-lt",
+          "dist_km": 200,
+          "azimut": 0,
+          "elevacion": 55
+        },
+        {
+          "dice": "junto a la frontera con México",
+          "mira": [
+            -91.0,
+            17.6
+          ],
+          "dist_km": 240,
+          "azimut": 0,
+          "elevacion": 55
+        },
+        {
+          "dice": "y su humedal más grande",
+          "al": "fin",
+          "mira": "el-naranjo",
+          "dist_km": 110,
+          "azimut": 25,
+          "elevacion": 40
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "xan",
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "y su humedal más grande",
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "el-naranjo"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Es el campo Xan",
+          "lugar": "xan",
+          "texto": "Campo Xan",
+          "sub": "San Andrés, Petén",
+          "dura": 2.5
+        },
+        {
+          "dice": "en el norte de Petén",
+          "lugar": "parque-lt",
+          "texto": "Parque Nacional Laguna del Tigre",
+          "sub": "Petén",
+          "dura": 3.0
+        },
+        {
+          "dice": "junto a la frontera con México",
+          "lugar": "mexico",
+          "texto": "México",
+          "hasta_dice": "Es el parque nacional más grande del país"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "trescientas treinta y siete mil hectáreas",
+          "valor": "337,899",
+          "rotulo": "hectáreas",
+          "cifra": "parque-c01"
+        }
+      ],
+      "hechos": [
+        "xan-h05",
+        "parque-h05",
+        "parque-h03"
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "mundo": "parque",
+      "secuencia": 2,
+      "texto": "Y los pozos llegaron primero: el contrato es de 1985; el parque, de 1990.",
+      "camara": [
+        {
+          "dice": "el contrato es de 1985",
+          "mira": "xan",
+          "dist_km": 160,
+          "azimut": -15,
+          "elevacion": 55
+        },
+        {
+          "dice": "el parque, de 1990",
+          "al": "fin",
+          "mira": "parque-lt",
+          "dist_km": 260,
+          "azimut": -5,
+          "elevacion": 55
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "el contrato es de 1985",
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "xan"
+        },
+        {
+          "dice": "el parque, de 1990",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "parque-lt"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "1985",
+          "valor": "1985",
+          "rotulo": "el contrato petrolero",
+          "cifra": "anio-1985",
+          "dura": 2.9
+        },
+        {
+          "dice": "1990",
+          "valor": "1990",
+          "rotulo": "el parque protegido",
+          "cifra": "anio-1990"
+        }
+      ],
+      "hechos": [
+        "xan-h03",
+        "parque-h02"
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "mundo": "caminos",
+      "transicion": "fundido",
+      "secuencia": 3,
+      "titular": {
+        "kicker": "ESQUEMA",
+        "texto": "Un camino en la selva"
+      },
+      "texto": "Para llegar a los pozos se abrieron caminos en la selva. Junto a esos caminos aparecieron las primeras pérdidas de bosque, y con ellos llegaron especuladores de tierra.",
+      "camara": [
+        {
+          "mira": "caminoselva.centro",
+          "azimut": 0,
+          "elevacion": 40,
+          "dist_m": 300
+        },
+        {
+          "dice": "aparecieron las primeras pérdidas de bosque",
+          "mira": "caminoselva.centro",
+          "azimut": 10,
+          "elevacion": 36,
+          "dist_m": 280
+        },
+        {
+          "dice": "llegaron especuladores de tierra",
+          "al": "fin",
+          "mira": "caminoselva.centro",
+          "azimut": 20,
+          "elevacion": 32,
+          "dist_m": 240
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "caminoselva",
+          "nombre": "abrir"
+        },
+        {
+          "dice": "aparecieron las primeras pérdidas de bosque",
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "caminoselva",
+          "nombre": "potreros"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "se abrieron caminos",
+          "lugar": "caminoselva.centro",
+          "texto": "Camino de terracería",
+          "dura": 3
+        }
+      ],
+      "hechos": [
+        "parque-h36"
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "mundo": "caminos",
+      "secuencia": 3,
+      "texto": "Con los años, el parque perdió casi el treinta por ciento de su bosque. El fuego abre el monte, y hoy la mayor parte la tumba la ganadería.",
+      "camara": [
+        {
+          "dice": "el parque perdió casi el treinta por ciento",
+          "mira": "caminoselva.centro",
+          "azimut": 25,
+          "elevacion": 32,
+          "dist_m": 250
+        },
+        {
+          "dice": "El fuego abre el monte",
+          "mira": "caminoselva.centro",
+          "azimut": 35,
+          "elevacion": 30,
+          "dist_m": 260
+        },
+        {
+          "dice": "la tumba la ganadería",
+          "al": "fin",
+          "mira": "caminoselva.centro",
+          "azimut": 45,
+          "elevacion": 28,
+          "dist_m": 230
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "El fuego abre el monte",
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "caminoselva",
+          "nombre": "quema"
+        },
+        {
+          "dice": "la tumba la ganadería",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "caminoselva",
+          "nombre": "ganado"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "casi el treinta por ciento",
+          "valor": "30 %",
+          "rotulo": "del bosque del parque, perdido",
+          "cifra": "parque-c05",
+          "fuente": "U. de Maryland vía Mongabay"
+        }
+      ],
+      "hechos": [
+        "parque-h14",
+        "parque-h15",
+        "parque-h38"
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "mundo": "yacimiento",
+      "transicion": "fundido",
+      "secuencia": 4,
+      "texto": "Bajo el campo había dos clases de pozos: unos sacaban el crudo y otros inyectaban agua. El presidente Arévalo lo dijo así: por cada barril de crudo, ciento veinte barriles de agua dulce, que salía contaminada.",
+      "camara": [
+        {
+          "mira": "corte.yacimiento",
+          "azimut": 0,
+          "elevacion": 16,
+          "dist_m": 620
+        },
+        {
+          "dice": "otros inyectaban agua",
+          "mira": "corte.plataforma-1",
+          "azimut": 0,
+          "elevacion": 15,
+          "dist_m": 290
+        },
+        {
+          "dice": "El presidente Arévalo lo dijo así",
+          "al": "fin",
+          "mira": "corte.yacimiento",
+          "azimut": 15,
+          "elevacion": 18,
+          "dist_m": 520
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "corte",
+          "nombre": "abrir",
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "unos sacaban el crudo",
+          "dur": 2,
+          "tipo": "fase",
+          "pieza": "corte",
+          "nombre": "operar"
+        },
+        {
+          "dice": "otros inyectaban agua",
+          "dur": 2,
+          "tipo": "fase",
+          "pieza": "corte",
+          "nombre": "inyectar"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "ciento veinte barriles de agua dulce",
+          "valor": "120",
+          "rotulo": "barriles de agua por barril de crudo",
+          "cifra": "xan-c21",
+          "fuente": "Bernardo Arévalo, 2025"
+        }
+      ],
+      "hechos": [
+        "xan-h07",
+        "oleoducto-h24",
+        "xan-h25",
+        "visual-yacimiento-h05"
+      ],
+      "marcas": [
+        {
+          "lugar": "corte.yacimiento",
+          "texto": "El yacimiento",
+          "dice": "el campo había",
+          "dura": 2.5
+        },
+        {
+          "dice": "otros inyectaban agua",
+          "lugar": "corte.plataforma-1",
+          "texto": "Pozo inyector",
+          "sub": "mete agua",
+          "dura": 2.5
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "mundo": "yacimiento",
+      "secuencia": 4,
+      "texto": "En cuarenta años, Xan sacó ciento cuarenta y seis punto cuatro millones de barriles.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "corte.tuberia-salida",
+          "azimut": 30,
+          "elevacion": 25,
+          "dist_m": 250
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Xan sacó",
+          "lugar": "corte.tuberia-salida",
+          "texto": "Salida del crudo",
+          "dura": 3
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "ciento cuarenta y seis punto cuatro millones de barriles",
+          "valor": "146.4 M",
+          "rotulo": "barriles extraídos en 40 años",
+          "cifra": "xan-c27",
+          "fuente": "MEM"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "mundo": "campo-hoy",
+      "transicion": "oscuro",
+      "secuencia": 5,
+      "titular": {
+        "kicker": "AGOSTO DE 2025",
+        "texto": "El contrato se acaba"
+      },
+      "texto": "Pero cada vez salía menos: en 2021, el país produjo dos punto tres millones de barriles; en 2024, uno punto ocho siete.",
+      "camara": [
+        {
+          "mira": [
+            -96.0,
+            12.0
+          ],
+          "azimut": 20,
+          "elevacion": 45,
+          "dist_m": 420
+        },
+        {
+          "al": "fin",
+          "mira": "campohoy.plataforma-4",
+          "azimut": 30,
+          "elevacion": 38,
+          "dist_m": 340
+        }
+      ],
+      "eventos": [],
+      "cifras": [
+        {
+          "dice": "dos punto tres millones de barriles",
+          "valor": "2.3 millones",
+          "rotulo": "barriles de crudo en el país, 2021",
+          "cifra": "xan-c01",
+          "fuente": "MEM",
+          "dura": 3.8
+        },
+        {
+          "dice": "uno punto ocho siete",
+          "valor": "1.87 M",
+          "rotulo": "barriles de crudo en el país, 2024",
+          "cifra": "oleoducto-c33",
+          "fuente": "MEM",
+          "dura": 3.5
+        }
+      ],
+      "hechos": []
+    },
+    {
+      "n": 11,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "mundo": "campo-hoy",
+      "secuencia": 5,
+      "texto": "El doce de agosto de 2025 venció el contrato, y el Estado recibió el campo con cincuenta y nueve pozos abiertos. Desde entonces, la policía lo custodia.",
+      "camara": [
+        {
+          "dice": "venció el contrato",
+          "mira": [
+            -96.0,
+            12.0
+          ],
+          "azimut": 40,
+          "elevacion": 34,
+          "dist_m": 400
+        },
+        {
+          "dice": "la policía lo custodia",
+          "al": "fin",
+          "mira": {
+            "actor": "custodia-1"
+          },
+          "azimut": 75,
+          "elevacion": 22,
+          "dist_m": 50,
+          "mira_lev_m": 1.4
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "venció el contrato",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "campohoy",
+          "nombre": "parar",
+          "sfx": "apagon"
+        },
+        {
+          "dice": "la policía lo custodia",
+          "dur": 0.6,
+          "tipo": "aparecer",
+          "pieza": "custodia-1"
+        },
+        {
+          "dice": "la policía lo custodia",
+          "dur": 0.6,
+          "tipo": "aparecer",
+          "pieza": "custodia-2"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "cincuenta y nueve pozos abiertos",
+          "valor": "59",
+          "rotulo": "pozos abiertos",
+          "cifra": "xan-c03"
+        }
+      ],
+      "hechos": [
+        "xan-h08",
+        "xan-h06",
+        "visual-campo-hoy-h04"
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "pago",
+      "acto": 3,
+      "mundo": "campo-hoy",
+      "secuencia": 5,
+      "texto": "¿Quién los cierra? El mismo Estado: el contrato no lo decía, y cerrarlos costaría unos cincuenta millones de dólares. El ministerio dijo no tener gente ni equipo para cuidar los pozos, así que contrata a una empresa y le paga según avance.",
+      "titular": {
+        "kicker": "LA PREGUNTA",
+        "texto": "¿Quién cierra los pozos?"
+      },
+      "camara": [
+        {
+          "dice": "el contrato no lo decía",
+          "mira": "campohoy.estacion",
+          "azimut": 75,
+          "elevacion": 30,
+          "dist_m": 260
+        },
+        {
+          "dice": "así que contrata a una empresa",
+          "mira": "campohoy.camino",
+          "azimut": 85,
+          "elevacion": 26,
+          "dist_m": 250
+        },
+        {
+          "dice": "y le paga según avance",
+          "al": "fin",
+          "mira": "campohoy.caseta",
+          "azimut": 120,
+          "elevacion": 40,
+          "dist_m": 300
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "unos cincuenta millones de dólares",
+          "valor": "US$50 M",
+          "rotulo": "costo estimado del cierre",
+          "cifra": "xan-c14",
+          "dura": 4
+        }
+      ],
+      "hechos": [
+        "xan-h13",
+        "visual-campo-hoy-h03",
+        "visual-campo-hoy-h02",
+        "visual-campo-hoy-h06"
+      ],
+      "eventos": [
+        {
+          "dice": "El ministerio dijo no tener gente ni equipo",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "campohoy.estacion"
+        },
+        {
+          "dice": "así que contrata a una empresa",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "campohoy.camino"
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "mundo": "campo-hoy",
+      "secuencia": 5,
+      "texto": "En febrero de 2026, un decreto le dio ciento cuarenta y ocho punto cinco millones de quetzales para el cierre.",
+      "camara": [
+        {
+          "dice": "un decreto le dio",
+          "mira": "campohoy.estacion",
+          "azimut": 80,
+          "elevacion": 36,
+          "dist_m": 320
+        },
+        {
+          "al": "fin",
+          "mira": "campohoy.plataforma-6",
+          "azimut": 55,
+          "elevacion": 30,
+          "dist_m": 240
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "ciento cuarenta y ocho punto cinco millones de quetzales",
+          "valor": "Q148.5 M",
+          "rotulo": "por decreto, para el cierre",
+          "cifra": "xan-c15"
+        }
+      ],
+      "hechos": [
+        "xan-h14"
+      ]
+    },
+    {
+      "n": 14,
+      "tipo": "cierre",
+      "acto": 3,
+      "mundo": "campo-hoy",
+      "secuencia": 5,
+      "texto": "Bajo el parque quedan unos diez millones de barriles, y el plan es dejarlos ahí.",
+      "invitacion": "Sígueme: en la segunda parte, el tubo que llevaba ese crudo de Petén hasta la costa del Caribe.",
+      "final": "La selva se queda con los pozos; el Estado, con la cuenta.",
+      "camara": [
+        {
+          "dice": "y el plan es dejarlos ahí",
+          "mira": "campohoy.plataforma-4",
+          "azimut": 50,
+          "elevacion": 36,
+          "dist_m": 280
+        },
+        {
+          "al": "fin",
+          "mira": "campohoy.plataforma-4",
+          "azimut": 20,
+          "elevacion": 55,
+          "dist_m": 420
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "unos diez millones de barriles",
+          "valor": "10 millones",
+          "rotulo": "barriles que quedan bajo el parque",
+          "cifra": "xan-c20",
+          "fuente": "MEM",
+          "dura": 2.9
+        }
+      ],
+      "hechos": [
+        "xan-h23"
+      ],
+      "velo_desde_s": 5.5
+    }
+  ],
+  "estilo": {
+    "id": "contorno",
+    "elegido_por_usuario": true,
+    "confianza": "alta",
+    "razon": "Pedido por el usuario y además el que mejor cuenta la idea: el campo que operó 40 años ya no produce (un tiempo que ya no existe) y la línea de tinta lo deja como reconstrucción; en el mapa, el parque se lee como lámina con su borde trazado. El segundo mejor era `dia` en las escenas de cerca (la selva viva con sombra), pero haría pasar por foto actual un campo que hoy está parado; en el corte, `plano` dibujaría mejor el mecanismo, pero rompería la unidad de la serie (las tres partes comparten el estilo global)."
+  },
+  "idea_visual": "Un claro de selva con bombas de petróleo dibujado como lámina de tinta: el parque se traza alrededor de unos pozos que llegaron primero, el camino abre la selva y al final las bombas se detienen y se tapan bajo el dosel.",
+  "protagonista": "campo",
+  "mundos": {
+    "campo": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-selva",
+      "protagonista": "campo",
+      "piezas": [
+        {
+          "id": "campo",
+          "tipo": "campopetrolero",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "pozos": 8,
+          "inyectores": 2,
+          "corte": false,
+          "hondo": 1,
+          "bombas": true,
+          "personas": 3,
+          "camion": true,
+          "semilla": 3
+        }
+      ],
+      "escena": {
+        "que_pasa": "un campo petrolero en operación dentro del parque: plataformas de pozo en claros separados, rodeados de selva y zonas inundables, cada una con su camino de terracería, unidas por tuberías",
+        "quien": "trabajadores del campo (figuras genéricas sin rótulo)",
+        "con_que": "plataformas de pozo, bombas (el balancín es un símbolo genérico), tuberías, tanques y piletas genéricos, caminos de terracería",
+        "se_mueve": "las bombas en marcha, figuras genéricas que caminan entre plataformas, la cámara que baja sobre una plataforma",
+        "sostiene": [
+          {
+            "que": "pozos dentro del parque",
+            "hecho": "xan-h05"
+          },
+          {
+            "que": "claros con plataformas separadas entre selva y humedal",
+            "hecho": "visual-campo-h01"
+          },
+          {
+            "que": "cada pozo con su plataforma y camino de terracería",
+            "hecho": "visual-campo-h02"
+          },
+          {
+            "que": "tuberías, torres y tanques o piletas genéricos",
+            "hecho": "visual-campo-h05"
+          },
+          {
+            "que": "la forma de la bomba (balancín) y el número de pozos dibujados",
+            "generico": true
+          },
+          {
+            "que": "figuras y vehículo sin rótulo",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Mundo del gancho y del temario (S3D8: la escena del temario sigue aquí con cámara lenta y nada más). Sin hora: contorno es siempre de día."
+    },
+    "yacimiento": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-subsuelo",
+      "protagonista": "corte",
+      "piezas": [
+        {
+          "id": "corte",
+          "tipo": "campopetrolero",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "pozos": 8,
+          "inyectores": 2,
+          "corte": true,
+          "hondo": 1,
+          "bombas": true,
+          "personas": 0,
+          "camion": false,
+          "semilla": 3,
+          "faldon_m": 500,
+          "cara_cerrada": "capas"
+        },
+        {
+          "id": "monte",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.95,
+          "radio_m": 900,
+          "semilla": 5
+        }
+      ],
+      "escena": {
+        "que_pasa": "bajo el campo, unos pozos sacan crudo y otros inyectan agua",
+        "quien": "nadie",
+        "con_que": "pozos productores, pozos inyectores, el yacimiento en corte",
+        "se_mueve": "el corte que se abre, crudo que sube por los productores, agua que baja por los inyectores",
+        "sostiene": [
+          {
+            "que": "corte con pozos productores e inyectores bajo claros en la selva",
+            "hecho": "visual-yacimiento-h03"
+          },
+          {
+            "que": "plataformas como islas entre árboles y humedales",
+            "hecho": "visual-yacimiento-h01"
+          },
+          {
+            "que": "inyectores que reinyectan agua",
+            "hecho": "visual-yacimiento-h04"
+          },
+          {
+            "que": "120 barriles de agua por barril solo como rótulo atribuido",
+            "hecho": "visual-yacimiento-h05"
+          },
+          {
+            "que": "profundidad, capas y forma del yacimiento; origen y color del agua",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "el corte es un mecanismo: las capas, la profundidad y la geometría de los pozos son genéricas"
+      },
+      "notas": "Aviso «Esquema · no a escala». El 120 por 1 va como cifra en la capa, nunca como volúmenes dibujados.",
+      "horizonte": "llano"
+    },
+    "campo-hoy": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-selva",
+      "protagonista": "campohoy",
+      "piezas": [
+        {
+          "id": "campohoy",
+          "tipo": "campopetrolero",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "pozos": 8,
+          "inyectores": 2,
+          "corte": false,
+          "hondo": 1,
+          "bombas": true,
+          "personas": 0,
+          "camion": false,
+          "semilla": 3
+        },
+        {
+          "id": "custodia-1",
+          "tipo": "actor",
+          "objeto": "policia",
+          "lugar": [
+            -145,
+            25
+          ],
+          "rumbo": 200,
+          "pose": "vigilar",
+          "tamano": 2
+        },
+        {
+          "id": "custodia-2",
+          "tipo": "actor",
+          "objeto": "policia",
+          "junto_a": "custodia-1",
+          "lado_m": 1.8,
+          "rumbo": 160,
+          "pose": "de_pie",
+          "tamano": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "el contrato vence, el campo deja de operar y el Estado lo recibe con 59 pozos; la policía lo custodia mientras el cierre técnico espera su licitación",
+        "quien": "policías que custodian el campo (figuras genéricas sin rótulo)",
+        "con_que": "plataformas paradas, bombas quietas, la caseta y el camino del campo; ninguna cuadrilla ni máquina de cierre",
+        "se_mueve": "las bombas que se detienen cuando la voz dice que venció el contrato, figuras de custodia que caminan junto a la caseta",
+        "sostiene": [
+          {
+            "que": "el campo parado tras vencer el contrato; el Estado recibe 59 pozos",
+            "hecho": "xan-h06"
+          },
+          {
+            "que": "el contrato venció el 12 de agosto de 2025",
+            "hecho": "xan-h08"
+          },
+          {
+            "que": "policías custodiando el campo",
+            "hecho": "visual-campo-hoy-h04"
+          },
+          {
+            "que": "seis meses después seguía sin operar, el cierre por licitar",
+            "hecho": "visual-campo-hoy-h01"
+          },
+          {
+            "que": "el cierre lo hará una empresa de servicios petroleros",
+            "hecho": "visual-campo-hoy-h02"
+          },
+          {
+            "que": "el MEM sin recursos técnicos ni humanos",
+            "hecho": "visual-campo-hoy-h03"
+          },
+          {
+            "que": "pago por avance de obra",
+            "hecho": "visual-campo-hoy-h06"
+          },
+          {
+            "que": "US$50 millones y Q148.5 millones (voz y capa)",
+            "hecho": "visual-campo-hoy-c01"
+          },
+          {
+            "que": "que las bombas se detengan juntas es simbólico; cómo se cierra un pozo",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "El mismo lugar en otro momento: entra con transicion «fundido» (o «oscuro», salto de tiempo, fuera de los primeros 8 s). Es el cierre: puede rimar con el gancho (mismo encuadre del dosel)."
+    },
+    "caminos": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-selva",
+      "protagonista": "caminoselva",
+      "piezas": [
+        {
+          "id": "caminoselva",
+          "tipo": "caminoselva",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "largo_m": 480,
+          "ancho_selva_m": 150,
+          "densidad": 0.5,
+          "personas": 4,
+          "ganado": 12,
+          "ranchos": 2,
+          "camion": true,
+          "f_abrir": 1,
+          "f_potreros": 0,
+          "f_ganado": 0,
+          "f_quema": 0,
+          "semilla": 1
+        }
+      ],
+      "escena": {
+        "que_pasa": "un camino de terracería abierto para llegar a los pozos cruza la selva; a sus lados se pierde el bosque, el fuego desmonta y quedan potreros con ganado",
+        "quien": "especuladores y ganaderos genéricos, sin rostro ni nombre",
+        "con_que": "camino de terracería, un camión, cercos, ranchos, ganado, quemas",
+        "se_mueve": "el camino que se abre, los potreros que aparecen a sus lados, las franjas quemadas con humo, el ganado",
+        "sostiene": [
+          {
+            "que": "orden camino, gente de fuera, pérdida de bosque (sin plazos)",
+            "hecho": "visual-caminos-h01"
+          },
+          {
+            "que": "pérdida de bosque junto a los caminos petroleros",
+            "hecho": "parque-h36"
+          },
+          {
+            "que": "potreros despejados con cercos",
+            "hecho": "visual-caminos-h02"
+          },
+          {
+            "que": "desmonte con fuego",
+            "hecho": "visual-caminos-h03"
+          },
+          {
+            "que": "borde donde la selva termina en pastizal con ganado",
+            "hecho": "visual-caminos-h05"
+          },
+          {
+            "que": "camino de terracería con un camión",
+            "hecho": "visual-caminos-h07"
+          },
+          {
+            "que": "casi 30 % perdido",
+            "hecho": "parque-h14"
+          },
+          {
+            "que": "la ganadería como causa principal hoy",
+            "hecho": "parque-h38"
+          },
+          {
+            "que": "color, ancho y materiales del camino y los cercos",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Esquema: nombres genéricos (camino, potrero), aviso «Esquema». No dibujar el 90 % a 2 km de los caminos (en disputa)."
+    },
+    "parque": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 10,
+      "estilo": "contorno",
+      "protagonista": "rios",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "hasta_orden": 3,
+          "grosor": 2.2
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos",
+          "orilla": true
+        }
+      ],
+      "lugares": {
+        "xan": {
+          "nombre": "Campo Xan",
+          "lon": -90.7778,
+          "lat": 17.5338
+        },
+        "parque-lt": {
+          "nombre": "Parque Nacional Laguna del Tigre",
+          "lon": -90.6829,
+          "lat": 17.4709
+        },
+        "mexico": {
+          "nombre": "México",
+          "lon": -91.3,
+          "lat": 17.75
+        }
+      },
+      "mapa_razon": "Lo contado es el territorio: un parque que ocupa la esquina noroeste de Petén contra México, con sus ríos y humedales, y un campo petrolero que quedó adentro; eso solo se lee desde arriba.",
+      "notas": "Coordenadas: xan-lugar-campo (OSM, aproximada) y xan-lugar-pnlt (centroide OSM). Sin polígono del parque: el tipo areaprotegida existe, pero la sesión no tiene el GeoJSON verificado (WDPA/CONAP) en geodatos/laguna-del-tigre.geojson; cuando esté, entra la pieza pnlt con fase «dibujar» en «el parque, de 1990». Detalle (corrección del usuario): relieve x10, ríos del set (San Pedro, Escondido, Candelaria, Usumacinta) más gruesos y lagunas con orilla, para que el plano no se vea vacío."
+    }
+  },
+  "pie": "Fuentes: MEM, CONAP, Icefi, Prensa Libre, Mongabay · Mapa: OpenStreetMap, relieve Mapzen · Esquema genérico del campo",
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g1",
+    "familia": "revelacion",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala hay cincuenta y nueve pozos de petróleo dentro de un parque nacional. Tres partes: hoy, los pozos de Xan; en la segunda, el oleoducto al Caribe; en la tercera, por qué importamos toda la gasolina. Durante cuarenta años se sacó crudo de esta selva. Cuando el contrato se acabó, quedó una pregunta: quién va a cerrar los pozos. Es el campo Xan, en el Parque Nacional Laguna del Tigre, en el norte de Petén, junto a la frontera con México. Es el parque nacional más grande del país, con unas trescientas treinta y siete mil hectáreas, y su humedal más grande. Y los pozos llegaron primero: el contrato es de 1985; el parque, de 1990. Para llegar a los pozos se abrieron caminos en la selva. Junto a esos caminos aparecieron las primeras pérdidas de bosque, y con ellos llegaron especuladores de tierra. Con los años, el parque perdió casi el treinta por ciento de su bosque. El fuego abre el monte, y hoy la mayor parte la tumba la ganadería. Bajo el campo había dos clases de pozos: unos sacaban el crudo y otros inyectaban agua. El presidente Arévalo lo dijo así: por cada barril de crudo, ciento veinte barriles de agua dulce, que salía contaminada. En cuarenta años, Xan sacó ciento cuarenta y seis punto cuatro millones de barriles. Pero cada vez salía menos: en 2021, el país produjo dos punto tres millones de barriles; en 2024, uno punto ocho siete. El doce de agosto de 2025 venció el contrato, y el Estado recibió el campo con cincuenta y nueve pozos abiertos. Desde entonces, la policía lo custodia. ¿Quién los cierra? El mismo Estado: el contrato no lo decía, y cerrarlos costaría unos cincuenta millones de dólares. El ministerio dijo no tener gente ni equipo para cuidar los pozos, así que contrata a una empresa y le paga según avance. En febrero de 2026, un decreto le dio ciento cuarenta y ocho punto cinco millones de quetzales para el cierre. Bajo el parque quedan unos diez millones de barriles, y el plan es dejarlos ahí. Sígueme: en la segunda parte, el tubo que llevaba ese crudo de Petén hasta la costa del Caribe.",
+  "serie": {
+    "slug": "petroleo-guatemala",
+    "parte": 1,
+    "de": 3,
+    "titulo": "Xan: los pozos dentro de la Laguna del Tigre"
+  },
+  "promesa": {
+    "escena": 3,
+    "pregunta": "¿Quién cierra los pozos?",
+    "pago": 12
+  },
+  "no_afirmar": [
+    "El 90 % de la deforestación a 2 km de los caminos petroleros (parque-h17, en disputa): no se dice ni se dibuja",
+    "Los 167 km de asfalto y 100 de balastro de la petrolera (parque-h18, en disputa)",
+    "Cuánto del petróleo nacional aportaba Xan (80 %, 82 % o 91 %: xan-h19 en disputa)",
+    "Los 47 pozos en 9 mil hectáreas (parque-h35, en disputa): se usa 59 pozos (xan-h06)",
+    "El campo convertido en base militar (parque-h31, en disputa)",
+    "El número de pozos o bombas dibujados no es el dato: es ilustrativo; el 59 va solo en voz y capa",
+    "La técnica del cierre técnico (cemento, taladro) mientras no se verifique: la cuadrilla y la tapa son genéricas",
+    "Ningún derrame ni mancha de crudo en el campo (no hay hecho verificado dentro del parque)",
+    "El agua contaminada no se dibuja saliendo del campo hacia ríos o lagunas: solo la cita de Arévalo",
+    "El tipo de bomba (balancín o electrosumergible): el balancín es un símbolo genérico",
+    "Operarios con tareas concretas, camión cisterna o vehículo con rótulo: figuras y vehículo genéricos sin rótulo",
+    "Bombas que se detienen una tras otra como secuencia real: el paro es simbólico",
+    "Cuadrilla, taladro, cemento o cabezales tapados: a 2026 el cierre solo está por licitar",
+    "Humo o llamas en las plataformas; tanques de crudo o quemador como inventario",
+    "Pista de aterrizaje vigente (dinamitada en 2013 según Mongabay)",
+    "Narcoganadería o pistas clandestinas junto al camino; quién desmontó cada potrero",
+    "Hora del día o época del año"
+  ],
+  "caption": {
+    "tiktok": "Petróleo en Petén: 59 pozos dentro del Parque Nacional Laguna del Tigre. Parte 1 de 3. El contrato venció en agosto de 2025 y cerrarlos costaría unos US$50 millones al Estado. La selva se queda con los pozos; el Estado, con la cuenta. #Guatemala #Petén #petróleo #LagunaDelTigre",
+    "instagram": "Parte 1 de 3 · Petróleo en Petén. El campo Xan tiene 59 pozos dentro del Parque Nacional Laguna del Tigre, el parque nacional más grande del país. El contrato venció el 12 de agosto de 2025 y el Estado asumió el cierre técnico, estimado en US$50 millones. La selva se queda con los pozos; el Estado, con la cuenta.\n\n#Guatemala #Petén #petróleo #LagunaDelTigre #medioambiente",
+    "facebook": "Parte 1 de 3 · El petróleo en Petén. El campo Xan está dentro del Parque Nacional Laguna del Tigre, el parque nacional más grande del país. El contrato venció el 12 de agosto de 2025 y el Estado recibió el campo con 59 pozos abiertos; cerrarlos costaría unos US$50 millones, y lo paga el Estado. La selva se queda con los pozos; el Estado, con la cuenta."
+  },
+  "palabra_clave": "petróleo en Petén",
+  "portada_t": "evento",
+  "ajustes": [
+    {
+      "fecha": "2026-12-09",
+      "escena": 9,
+      "elemento": "cifras:0",
+      "antes": {
+        "valor": "146.4",
+        "rotulo": "millones de barriles extraídos en 40 años"
+      },
+      "cambios": {
+        "valor": "146.4 M",
+        "rotulo": "millones de barriles extraídos en 40 años"
+      },
+      "quita": [],
+      "por": "cifra cabe en 9:16"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 8,
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "corte.plataforma-1",
+        "azimut": 10,
+        "elevacion": 15,
+        "dist_m": 300
+      },
+      "cambios": {
+        "mira": "corte.yacimiento",
+        "azimut": 15,
+        "elevacion": 18,
+        "dist_m": 520
+      },
+      "quita": [],
+      "por": "el corte se queda en cuadro"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 9,
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "millones de barriles extraídos en 40 años"
+      },
+      "cambios": {
+        "rotulo": "barriles extraídos en 40 años"
+      },
+      "quita": [],
+      "por": "rótulo sin repetir la unidad"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 8,
+      "quita": [],
+      "por": "3C11 crítico escena 8",
+      "elemento": "titular",
+      "antes": {
+        "kicker": "ESQUEMA · NO A ESCALA",
+        "texto": "Bajo el campo"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 8,
+      "quita": [],
+      "por": "3C11 crítico escena 8",
+      "elemento": "marcas:0",
+      "antes": null,
+      "cambios": {
+        "lugar": "corte.yacimiento",
+        "texto": "El yacimiento",
+        "dice": "el campo había",
+        "dura": 2.5
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 8,
+      "quita": [],
+      "por": "3C11 crítico escena 8",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "corte.yacimiento",
+        "dist_m": 500,
+        "azimut": 0,
+        "elevacion": 15
+      },
+      "cambios": {
+        "mira": "corte.plataforma-1",
+        "dist_m": 290,
+        "azimut": 0,
+        "elevacion": 15
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 8,
+      "quita": [],
+      "por": "3C11 crítico escena 8",
+      "elemento": "marcas:1",
+      "antes": null,
+      "cambios": {
+        "dice": "otros inyectaban agua",
+        "lugar": "corte.plataforma-1",
+        "texto": "Pozo inyector",
+        "sub": "mete agua",
+        "dura": 2.5
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 10,
+      "quita": [],
+      "por": "3C12 crítico escena 10",
+      "elemento": "voz",
+      "antes": {
+        "frase": "en 2025, cero punto siete"
+      },
+      "cambios": {
+        "frase": "en 2024, uno punto ocho siete"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 10,
+      "quita": [],
+      "por": "3C12 crítico escena 10",
+      "elemento": "cifras:1",
+      "antes": {
+        "dice": "cero punto siete",
+        "valor": "0.7 millones",
+        "rotulo": "barriles de crudo en el país, 2025",
+        "cifra": "xan-c26",
+        "dura": 7.1
+      },
+      "cambios": {
+        "dice": "uno punto ocho siete",
+        "valor": "1.87 millones",
+        "rotulo": "barriles de crudo en el país, 2024",
+        "cifra": "oleoducto-c33",
+        "dura": 3.5
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 8,
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 25,
+        "dist_m": 620
+      },
+      "cambios": {
+        "elevacion": 32,
+        "dist_m": 520
+      },
+      "quita": [],
+      "por": "escena floja: primer cuadro menos capa lisa, más selva arriba"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "",
+      "elemento": "mundos.yacimiento.corte",
+      "antes": {
+        "faldon_m": null,
+        "cara_cerrada": null
+      },
+      "cambios": {
+        "faldon_m": 500,
+        "cara_cerrada": "capas"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 8,
+      "quita": [],
+      "por": "",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 0,
+        "elevacion": 32,
+        "dist_m": 520
+      },
+      "cambios": {
+        "azimut": 0,
+        "elevacion": 16,
+        "dist_m": 620
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 10,
+      "quita": [],
+      "por": "",
+      "elemento": "cifras:1",
+      "antes": {
+        "valor": "1.87 millones"
+      },
+      "cambios": {
+        "valor": "1.87 M"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 11,
+      "quita": [],
+      "por": "corrección del crítico: 3C14, 3C12, 3C6, caption",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "apagon"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 12,
+      "quita": [],
+      "por": "corrección del crítico: 3C14, 3C12, 3C6, caption",
+      "elemento": "voz",
+      "antes": {
+        "frase": "y cerrarlos cuesta unos cincuenta millones de dólares"
+      },
+      "cambios": {
+        "frase": "y cerrarlos costaría unos cincuenta millones de dólares"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 12,
+      "quita": [],
+      "por": "corrección del crítico: 3C14, 3C12, 3C6, caption",
+      "elemento": "voz",
+      "antes": {
+        "frase": "no tener gente ni equipo para hacerlo"
+      },
+      "cambios": {
+        "frase": "no tener gente ni equipo para cuidar los pozos"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 14,
+      "quita": [],
+      "por": "corrección del crítico: 3C14, 3C12, 3C6, caption",
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": 35,
+        "elevacion": 30,
+        "dist_m": 220
+      },
+      "cambios": {
+        "azimut": 20,
+        "elevacion": 55,
+        "dist_m": 420
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "corrección del crítico: 3C14, 3C12, 3C6, caption",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Petróleo en Petén: 59 pozos dentro del Parque Nacional Laguna del Tigre. Parte 1 de 3. El contrato venció en agosto de 2025 y cerrarlos cuesta unos US$50 millones al Estado. #Guatemala #Petén #petróleo #LagunaDelTigre"
+      },
+      "cambios": {
+        "tiktok": "Petróleo en Petén: 59 pozos dentro del Parque Nacional Laguna del Tigre. Parte 1 de 3. El contrato venció en agosto de 2025 y cerrarlos costaría unos US$50 millones al Estado. La selva se queda con los pozos; el Estado, con la cuenta. #Guatemala #Petén #petróleo #LagunaDelTigre"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "3C12: el cierre elegido en Instagram y Facebook",
+      "elemento": "caption",
+      "antes": {
+        "instagram": "Parte 1 de 3 · Petróleo en Petén. El campo Xan tiene 59 pozos dentro del Parque Nacional Laguna del Tigre, el parque nacional más grande del país. El contrato venció el 12 de agosto de 2025 y el Estado asumió el cierre técnico, estimado en US$50 millones.\n\n#Guatemala #Petén #petróleo #LagunaDelTigre #medioambiente",
+        "facebook": "Parte 1 de 3 · El petróleo en Petén. Dentro del Parque Nacional Laguna del Tigre quedan los 59 pozos del campo Xan. El contrato venció el 12 de agosto de 2025 y cerrar los pozos, unos US$50 millones según el MEM, lo paga el Estado. En la segunda parte: el oleoducto hasta la costa del Caribe."
+      },
+      "cambios": {
+        "instagram": "Parte 1 de 3 · Petróleo en Petén. El campo Xan tiene 59 pozos dentro del Parque Nacional Laguna del Tigre, el parque nacional más grande del país. El contrato venció el 12 de agosto de 2025 y el Estado asumió el cierre técnico, estimado en US$50 millones. La selva se queda con los pozos; el Estado, con la cuenta.\n\n#Guatemala #Petén #petróleo #LagunaDelTigre #medioambiente",
+        "facebook": "Parte 1 de 3 · El petróleo en Petén. Dentro del Parque Nacional Laguna del Tigre quedan los 59 pozos del campo Xan. El contrato venció el 12 de agosto de 2025 y cerrar los pozos, unos US$50 millones según el MEM, lo paga el Estado. La selva se queda con los pozos; el Estado, con la cuenta. En la segunda parte: el oleoducto hasta la costa del Caribe."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 14,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Bajo el parque quedan unos diez millones de barriles, y el plan es dejarlos ahí.",
+        "final": "La selva se queda con los pozos; el Estado, con la cuenta."
+      },
+      "cambios": {
+        "texto": "Bajo el parque quedan unos diez millones de barriles, y el plan es dejarlos ahí.",
+        "final": "La selva se queda con los pozos; el Estado, con la cuenta."
+      }
+    },
+    {
+      "por": "usuario: figura de custodia junto a la caseta en la escena 11 (sin rótulo); detalle real en el mundo parque (relieve x10, ríos y lagos)",
+      "escenas": [
+        4,
+        5,
+        11
+      ]
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "usuario: custodia visible junto a la caseta en la escena 11",
+      "elemento": "mundos.campo-hoy.custodia-1",
+      "antes": {
+        "tamano": null
+      },
+      "cambios": {
+        "tamano": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "usuario: custodia visible junto a la caseta en la escena 11",
+      "elemento": "mundos.campo-hoy.custodia-2",
+      "antes": {
+        "tamano": null
+      },
+      "cambios": {
+        "tamano": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 11,
+      "quita": [],
+      "por": "usuario: custodia visible junto a la caseta en la escena 11",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "campohoy.caseta",
+        "dist_m": 200,
+        "azimut": 60,
+        "elevacion": 24,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": {
+          "actor": "custodia-1"
+        },
+        "dist_m": 120,
+        "azimut": 60,
+        "elevacion": 24,
+        "mira_lev_m": 0.9
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "elemento": "caption",
+      "antes": {
+        "facebook": "Parte 1 de 3 · El petróleo en Petén. Dentro del Parque Nacional Laguna del Tigre quedan los 59 pozos del campo Xan. El contrato venció el 12 de agosto de 2025 y cerrar los pozos, unos US$50 millones según el MEM, lo paga el Estado. La selva se queda con los pozos; el Estado, con la cuenta. En la segunda parte: el oleoducto hasta la costa del Caribe."
+      },
+      "cambios": {
+        "facebook": "Parte 1 de 3 · El petróleo en Petén. El campo Xan está dentro del Parque Nacional Laguna del Tigre, el parque nacional más grande del país. El contrato venció el 12 de agosto de 2025 y el Estado recibió el campo con 59 pozos abiertos; cerrarlos costaría unos US$50 millones, y lo paga el Estado. La selva se queda con los pozos; el Estado, con la cuenta."
+      },
+      "quita": [],
+      "por": "m495: caption de Facebook termina con el cierre elegido (c1)"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 14,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Bajo el parque quedan unos diez millones de barriles, y el plan es dejarlos ahí.",
+        "final": "La selva se queda con los pozos; el Estado, con la cuenta."
+      },
+      "cambios": {
+        "texto": "Bajo el parque quedan unos diez millones de barriles, y el plan es dejarlos ahí.",
+        "final": "La selva se queda con los pozos; el Estado, con la cuenta."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "elemento": "mundos.campo-hoy.custodia-1",
+      "antes": {
+        "objeto": "persona",
+        "pose": "de_pie"
+      },
+      "cambios": {
+        "objeto": "policia",
+        "pose": "vigilar"
+      },
+      "quita": [],
+      "por": "usuario: figura de custodia (policía genérico, sin rótulo) junto a la caseta en la escena 11; b1 → policia"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "elemento": "mundos.campo-hoy.custodia-2",
+      "antes": {
+        "objeto": "persona",
+        "pose": "de_pie"
+      },
+      "cambios": {
+        "objeto": "policia",
+        "pose": "de_pie"
+      },
+      "quita": [],
+      "por": "usuario: segunda figura de custodia (policía genérico) junto a la caseta; b1 → policia"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 11,
+      "quita": [],
+      "por": "usuario: que se vea la custodia (policía genérico) junto a la caseta mientras la voz lo dice",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 120,
+        "azimut": 60,
+        "elevacion": 24,
+        "mira_lev_m": 0.9
+      },
+      "cambios": {
+        "dist_m": 50,
+        "azimut": 75,
+        "elevacion": 22,
+        "mira_lev_m": 1.4
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 12,
+      "quita": [],
+      "por": "usuario: que se vea la custodia (policía genérico) junto a la caseta mientras la voz lo dice",
+      "elemento": "camara:0",
+      "antes": {
+        "dice": "El mismo Estado"
+      },
+      "cambios": {
+        "dice": "el contrato no lo decía"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "usuario: que se vea la custodia (policía genérico) junto a la caseta mientras la voz lo dice",
+      "elemento": "mundos.campo-hoy.custodia-1",
+      "antes": {
+        "tamano": 1.5
+      },
+      "cambios": {
+        "tamano": 2
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "usuario: que se vea la custodia (policía genérico) junto a la caseta mientras la voz lo dice",
+      "elemento": "mundos.campo-hoy.custodia-2",
+      "antes": {
+        "tamano": 1.5,
+        "lado_m": 1.4
+      },
+      "cambios": {
+        "tamano": 2,
+        "lado_m": 1.8
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "usuario: la custodia (policía) fuera de la caseta y a la vista; el campo parado sin cuadrilla",
+      "elemento": "mundos.campo-hoy.custodia-1",
+      "antes": {
+        "lugar": "campohoy.caseta"
+      },
+      "cambios": {
+        "lugar": [
+          -166,
+          25
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "usuario: la custodia (policía) fuera de la caseta y a la vista; el campo parado sin cuadrilla",
+      "elemento": "mundos.campo-hoy.campohoy",
+      "antes": {
+        "personas": 2
+      },
+      "cambios": {
+        "personas": 0
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "elemento": "mundos.campo-hoy.custodia-1",
+      "antes": {
+        "lugar": [
+          -166,
+          25
+        ]
+      },
+      "cambios": {
+        "lugar": [
+          -145,
+          25
+        ]
+      },
+      "quita": [],
+      "por": "usuario: la custodia del lado de la cámara, junto a la caseta"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 12,
+      "elemento": "cifras:0",
+      "antes": {
+        "valor": "US$50 millones"
+      },
+      "cambios": {
+        "valor": "US$50 M"
+      },
+      "quita": [],
+      "por": "la cifra se corta en el borde derecho en 9:16"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 13,
+      "elemento": "cifras:0",
+      "antes": {
+        "valor": "Q148.5 millones"
+      },
+      "cambios": {
+        "valor": "Q148.5 M"
+      },
+      "quita": [],
+      "por": "cifra ancha: mismo formato que US$50 M y 146.4 M"
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-petroleo-xan",
+  "slug": "petroleo-xan",
+  "tema": "Xan: los pozos petroleros dentro del Parque Nacional Laguna del Tigre, Petén",
+  "fecha": "2026-12-09",
+  "paleta": "cacao",
+  "musica": "cacao-1",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 143.1,
+  "creditos_voz": 2147.79
+}

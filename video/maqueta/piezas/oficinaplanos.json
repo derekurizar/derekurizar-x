@@ -1,0 +1,183 @@
+{
+ "tipo": "oficinaplanos",
+ "clase": "pieza",
+ "cuando": "oficina de planos de mediados del siglo XX abierta como maqueta: dibujantes, jefe y un plano donde la tinta traza una espiral y tiñe sectores",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la oficina (un lugar del mundo o [x, y] en metros en un esquema): huella ≈ 15.5 × 10.6 m por `tamano` (el muro con el ventanal al fondo, el frente abierto) y, con `ciudad`, ≈ 37 m más de calle y edificios detrás del muro"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda el frente abierto desde el muro del fondo (grados; 0 = este, 90 = norte). De frente, con el ventanal y la ciudad al fondo: azimut ≈ rumbo + 90, elevación 18–35°, dist_m 14–24 (mira «oficina» o «mesa-plano»); la espiral sobre la mesa: mira «mesa-plano», elevación 50–70°, dist_m 5–8; el plano colgado: mira «pared», azimut ≈ rumbo + 90, elevación 8–15°, dist_m 6–9; todo con la ciudad: dist_m 35–60"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de la oficina, sus muebles y su gente (1 = medidas reales; la gente va ×1.08 para leerse)"
+  },
+  "mesas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    8
+   ],
+   "defecto": 6,
+   "descripcion": "cuántas mesas de dibujo inclinadas hay a los dos lados de la mesa grande (tablero con hoja, regla T y escuadra, bandeja de lápices, lámpara de brazo y banco). Ilustrativo: no cuenta los dibujantes de ninguna oficina real"
+  },
+  "dibujantes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    8
+   ],
+   "defecto": 6,
+   "descripcion": "cuántos dibujantes hay: se sientan en las mesas de dibujo (uno por mesa; trazan y su regla T y su escuadra cambian de sitio cada pocos segundos); si son más que las mesas, los demás están de pie junto a un compañero, mirando su hoja. Además, dos ayudantes de pie en las puntas de la mesa grande (los que cuelgan el plano)"
+  },
+  "oficinistas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "gente de la oficina, en este orden: quien escribe a máquina en el escritorio, quien busca en el archivero de planos, quien revisa el archivo metálico y quien mira por el ventanal de la izquierda"
+  },
+  "jefe": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el jefe de saco oscuro, sin rostro: mira por el ventanal de la derecha hasta que el plano se desenrolla; entonces camina a «<id>.mesa-plano», señala con las dos manos mientras se dibuja la espiral, y al colgar el plano se hace a un lado y lo mira. No es nadie en particular"
+  },
+  "ciudad": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la ciudad genérica detrás del muro: acera con árboles y faroles, una calle, dos filas de edificios bajos y medianos de azotea plana (ventanas encendidas de noche) y gente que pasa por la acera. No es ninguna ciudad real"
+  },
+  "desenrollar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto del plano está desenrollado sobre la mesa sin evento. Con un evento `fase` «desenrollar» 0→1 de esta pieza, antes de él el plano es un rollo en la orilla de la mesa y el jefe mira por el ventanal; durante, el rollo avanza hacia el muro destapando el plano y el jefe camina a la mesa (dur 2.5–4 s)"
+  },
+  "espiral": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto de la espiral está dibujado sin evento. Con un evento `fase` «espiral» 0→1: la tinta sale del centro del plano y gira hacia afuera contra las agujas del reloj (3¼ vueltas, la punta brilla) y, detrás de ella, cada sector que la espiral cierra se tiñe uno tras otro en el acento (dur 5–9 s). Idealizada: no dice qué zona va en qué vuelta ni cuántas zonas hay"
+  },
+  "colgar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "el plano va de la mesa a la pared sin evento (0 = en la mesa, 1 = colgado). Con un evento `fase` «colgar» 0→1: los dos ayudantes lo levantan, lo llevan hasta el muro, lo suben y lo clavan en el corcho; el jefe se hace a un lado (dur 4–7 s). Es puesta en escena"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: los trazos de cada hoja, la ropa de cada quien, los rollos del cesto, la altura y el color de los edificios del fondo y qué ventanas se encienden"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "mesa-plano",
+  "azimut": 0,
+  "elevacion": 38,
+  "dist": 19
+ },
+ "ejemplo": {
+  "id": "oficina",
+  "tipo": "oficinaplanos",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 270,
+  "tamano": 1,
+  "mesas": 6,
+  "dibujantes": 6,
+  "oficinistas": 2,
+  "jefe": true,
+  "ciudad": true,
+  "desenrollar": 1,
+  "espiral": 1,
+  "colgar": 0,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "piso de losetas en damero con zócalo y el corte del piso al frente",
+  "muro del fondo pintado en dos tonos, con cornisa de corte: dos ventanales de marco de acero con parteluces, vidrio y alféizar, y al centro un corcho enmarcado con hojas sueltas clavadas a sus lados",
+  "muros laterales bajos en corte (maqueta abierta, sin techo)",
+  "mesa grande de madera con faldón, cajón y travesaños, un tintero, una regla y dos lámparas de brazo sobre el plano",
+  "el plano de una ciudad genérica (damero, dos avenidas, orilla irregular, marco y cajetín vacío) que se desenrolla, donde la espiral se dibuja y los sectores se tiñen",
+  "mesas de dibujo inclinadas sobre caballetes con su hoja trazada, regla T, escuadra, bandeja de lápices, lámpara de brazo y banco redondo",
+  "dibujantes sentados que trazan, dos ayudantes en las puntas de la mesa grande y el jefe de saco oscuro",
+  "archivero de planos de cajones planos con rollos encima y un cesto de rollos",
+  "escritorio con máquina de escribir (rodillo, hoja y teclas), teléfono, papeles y su silla; archivo metálico de cuatro gavetas",
+  "perchero con sombrero y saco, dos plantas en maceta",
+  "detrás del muro: acera con árboles y faroles, la calle, dos filas de edificios de azotea plana con ventanas, cornisa y toldos, y gente que pasa"
+ ],
+ "animado": "los dibujantes trazan (la mano corre el renglón) y su regla T sube o baja y la escuadra se corre cada pocos segundos; los ayudantes alisan el plano; con «desenrollar» el rollo avanza destapando el plano y el jefe camina del ventanal a la mesa; con «espiral» la tinta sale del centro y gira (la punta brilla) y los sectores se tiñen uno tras otro mientras el jefe señala; con «colgar» los ayudantes levantan el plano, lo llevan al muro, lo suben y lo clavan, y el jefe se hace a un lado; afuera, gente que pasa por las aceras; de noche, lámparas, hojas, plano y ventanas de la ciudad encendidos. Las fases se mueven con el evento genérico `fase` ({pieza, nombre, de, a, dur})",
+ "gente": true,
+ "distancia_m": [
+  6,
+  60
+ ],
+ "caja_m": [
+  68,
+  47.5,
+  22
+ ],
+ "poses": [
+  "sentado_escribir",
+  "clasificar",
+  "caminar",
+  "gesticular",
+  "hablar",
+  "empujar",
+  "de_pie"
+ ]
+}

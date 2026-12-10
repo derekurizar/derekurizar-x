@@ -373,7 +373,7 @@ cámara ya sobre el punto de salida.
 - [ ] Un paquete comprado en el extranjero hasta tu puerta (aduana incluida).
 - [ ] Tu basura desde la bolsa hasta el relleno de la zona 3.
 - [ ] Tu drenaje desde el inodoro hasta el lago de Amatitlán.
-- [ ] El internet: del cable submarino hasta tu celular.
+- [x] El internet: del cable submarino hasta tu celular. (`videos3d/2026-12-07-internet-del-cable-al-celular`)
 - [ ] Una remesa desde Estados Unidos hasta una aldea.
 - [ ] Un medicamento desde la fábrica hasta el centro de salud.
 - [ ] Tu voto: de la urna al resultado en pantalla.
@@ -620,6 +620,67 @@ Marcado `★` = una de sus partes ya existe y se reaprovecha con `desde:`.
     - P1 Si Fuego hiciera otra erupción como la de 2018.
     - P2 Si un terremoto de subducción golpeara la costa sur.
     - P3 Si el Pacaya soltara ceniza sobre la capital.
+
+### Nuevas (2026-12-09)
+
+Ninguna repite una entrega ni otra serie del banco; los estilos cargan a los menos usados (`papel`, `voxel`,
+`arquitecto`, `diorama`, `contorno`, `plano`).
+
+22. **«Las tradiciones por dentro»** · estilo `color` · formato «Por dentro»
+    - P1 Los barriletes gigantes de Sumpango: cómo se levanta uno de más de diez metros sin caerse.
+    - P2 Las alfombras de Semana Santa: el aserrín, los moldes y la procesión que las pisa en minutos.
+    - P3 El Palo Volador de Joyabaj: la cuerda que se desenrolla mientras bajan.
+23. **«El petróleo de Guatemala»** · estilo `contorno` · formato «La ruta» · [x] `videos3d/2026-12-09-petroleo-xan`, `videos3d/2026-12-09-petroleo-oleoducto`, `videos3d/2026-12-09-petroleo-gasolina`
+    - P1 Xan: los pozos dentro de la Laguna del Tigre, un parque nacional.
+    - P2 El oleoducto: del Petén a la costa del Caribe.
+    - P3 Por qué un país con petróleo importa toda su gasolina (no hay refinería que la produzca).
+24. **«Lo que se saca de la tierra»** · estilo `voxel` · formato «Lo que hay debajo»
+    - P1 Marlin, San Marcos: cuánta montaña se movió por cada gramo de oro.
+    - P2 El níquel de El Estor: de la mina al lago de Izabal.
+    - P3 Escobal: la mina de plata que se detuvo por una consulta.
+25. **«Las laderas que caen»** · estilo `arquitecto` · mecanismo + evento
+    - P1 Cambray II, 2015: la noche que la ladera se vino abajo.
+    - P2 Por dentro: lluvia, relleno y talud, por qué una ladera cede.
+    - P3 Los barrancos de la capital: cuánta gente vive en el borde.
+26. **«Los puertos»** · estilo `plano` · formato «La ruta»
+    - P1 Puerto Quetzal: un puerto hecho a mano en una costa sin bahía.
+    - P2 La ruta de un contenedor hasta la capital (y dónde se atora).
+    - P3 Puerto Barrios: el puerto que construyó la bananera.
+27. **«La costa sur»** · estilo `dia`
+    - P1 Por qué la arena es negra: del volcán a la playa.
+    - P2 Los manglares que se convierten en salineras y camaroneras.
+    - P3 El mar que se come El Paredón y Champerico.
+28. **«Izabal»** · estilo `diorama`
+    - P1 El cañón del Río Dulce: un río entre paredes de selva.
+    - P2 El Castillo de San Felipe: la fortaleza contra los piratas.
+    - P3 El lago de Izabal se pone verde: la floración y lo que la alimenta.
+29. **«El agua de los mayas»** · estilo `papel` · ★ (complementa `kaminaljuyu`)
+    - P1 Tikal: una ciudad sin río que vivía de sus reservorios.
+    - P2 Kaminaljuyú: los canales que regaban el valle de la capital.
+    - P3 La sequía y el colapso: lo que dicen los sedimentos de los lagos.
+30. **«Los ríos frontera»** · estilo `contorno`
+    - P1 El Usumacinta: el río que separa a Guatemala de México.
+    - P2 El Suchiate: la frontera que se cruza en balsa.
+    - P3 El Sarstún: la frontera de agua con Belice.
+31. **«La Antigua por dentro»** · estilo `arquitecto` · ★ (complementa `cuatro-capitales`)
+    - P1 Por qué los muros de las iglesias miden metros de grueso.
+    - P2 Capuchinas: la torre redonda que nadie sabe bien para qué era (si no se verifica, se cambia).
+    - P3 Las ruinas que nunca se levantaron y por qué se quedaron así.
+32. **«El techo de Centroamérica»** · estilo `diorama`
+    - P1 Tajumulco: el punto más alto de Centroamérica.
+    - P2 Los Cuchumatanes: la meseta donde hiela y se siembra papa.
+    - P3 La Cumbre de Alaska: la carretera más alta del país.
+33. **«Llegar al hospital»** · estilo de la P1 · ★ (P1 = `embarazada-al-hospital`)
+    - P1 Una embarazada hasta el hospital (ya entregado).
+    - P2 El paciente renal y el único centro que lo atiende.
+    - P3 Una ambulancia en Petén: las horas hasta el quirófano.
+34. **«Los que se están yendo»** · estilo `diorama` · ★ (P1 = `quetzal-ruta-bosque-nuboso`)
+    - P1 El quetzal y su bosque nuboso (ya entregado).
+    - P2 La parlama: de la playa de Monterrico al mar abierto.
+    - P3 El jaguar: el corredor que se rompe en la Biosfera Maya.
+35. **«Guatemala en órbita»** · estilo `noche` (es espacio) · 2 partes
+    - P1 El Quetzal-1: el primer satélite guatemalteco, hecho en la UVG.
+    - P2 Su vuelta a la Tierra: qué midió y cómo terminó.
 
 ---
 

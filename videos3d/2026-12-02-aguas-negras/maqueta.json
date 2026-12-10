@@ -1,0 +1,2283 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "dia",
+  "paleta": "jade",
+  "fps": 30,
+  "duracion_s": 99.6,
+  "protagonista": "ptar",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "AGUAS NEGRAS · ESQUEMA",
+        "texto": "La planta que casi nunca está",
+        "hasta": 5.1
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "< 5 %",
+        "rotulo": "de las aguas residuales se trata (2021)",
+        "fuente": "Viceministro del Agua",
+        "t": 5.1,
+        "hasta": 9.4
+      },
+      {
+        "valor": "2013",
+        "rotulo": "entra en operación una planta",
+        "t": 18.6,
+        "hasta": 22.1
+      },
+      {
+        "valor": "80 %",
+        "rotulo": "menos materia orgánica en un tanque de aireación (2019)",
+        "t": 44.6333,
+        "hasta": 48.8333
+      },
+      {
+        "valor": "16 l/s",
+        "rotulo": "aguantaba su parte biológica (2019)",
+        "t": 51.6,
+        "hasta": 54.2
+      },
+      {
+        "valor": "20–40 l/s",
+        "rotulo": "le entraban (2019)",
+        "t": 54.6333,
+        "hasta": 57.4
+      },
+      {
+        "valor": "28 %",
+        "rotulo": "de las aguas negras de la cuenca llegaba a una planta",
+        "fuente": "AMSCLAE",
+        "t": 60.1,
+        "hasta": 64.5
+      },
+      {
+        "valor": "12",
+        "rotulo": "plantas en la cuenca, ninguna cumplía los límites",
+        "fuente": "AMSCLAE",
+        "t": 64.5333,
+        "hasta": 68.3333
+      },
+      {
+        "valor": "2015",
+        "rotulo": "plazo para el tratamiento primario",
+        "t": 70.2667,
+        "hasta": 77.1
+      },
+      {
+        "valor": "Q8 millones",
+        "rotulo": "a Q10 millones cuesta una planta, según la Anam",
+        "fuente": "Anam",
+        "t": 77.6667,
+        "hasta": 82.1667
+      },
+      {
+        "valor": "2024",
+        "rotulo": "la Corte suspende parte del reglamento",
+        "fuente": "Corte de Constitucionalidad",
+        "t": 84.8667,
+        "hasta": 91.7667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.137
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.169,
+        "end": 0.76
+      },
+      {
+        "text": "casi",
+        "start": 0.792,
+        "end": 1.076
+      },
+      {
+        "text": "toda",
+        "start": 1.182,
+        "end": 1.52
+      },
+      {
+        "text": "el",
+        "start": 1.573,
+        "end": 1.646
+      },
+      {
+        "text": "agua",
+        "start": 1.752,
+        "end": 1.963
+      },
+      {
+        "text": "de",
+        "start": 2.005,
+        "end": 2.069
+      },
+      {
+        "text": "los",
+        "start": 2.1,
+        "end": 2.216
+      },
+      {
+        "text": "drenajes",
+        "start": 2.237,
+        "end": 2.775
+      },
+      {
+        "text": "no",
+        "start": 2.828,
+        "end": 2.924
+      },
+      {
+        "text": "pasa",
+        "start": 2.987,
+        "end": 3.272
+      },
+      {
+        "text": "por",
+        "start": 3.315,
+        "end": 3.42
+      },
+      {
+        "text": "una",
+        "start": 3.473,
+        "end": 3.588
+      },
+      {
+        "text": "planta",
+        "start": 3.631,
+        "end": 3.979
+      },
+      {
+        "text": "así.",
+        "start": 4.011,
+        "end": 4.644
+      },
+      {
+        "text": "Según",
+        "start": 5.1,
+        "end": 5.512
+      },
+      {
+        "text": "el",
+        "start": 5.565,
+        "end": 5.617
+      },
+      {
+        "text": "viceministro",
+        "start": 5.659,
+        "end": 6.293
+      },
+      {
+        "text": "del",
+        "start": 6.335,
+        "end": 6.44
+      },
+      {
+        "text": "Agua,",
+        "start": 6.525,
+        "end": 6.852
+      },
+      {
+        "text": "menos",
+        "start": 6.884,
+        "end": 7.137
+      },
+      {
+        "text": "del",
+        "start": 7.169,
+        "end": 7.285
+      },
+      {
+        "text": "5 %",
+        "start": 7.359,
+        "end": 8.319
+      },
+      {
+        "text": "se",
+        "start": 8.372,
+        "end": 8.456
+      },
+      {
+        "text": "trata;",
+        "start": 8.498,
+        "end": 9.015
+      },
+      {
+        "text": "lo",
+        "start": 9.269,
+        "end": 9.364
+      },
+      {
+        "text": "demás",
+        "start": 9.406,
+        "end": 9.755
+      },
+      {
+        "text": "corre",
+        "start": 9.839,
+        "end": 10.114
+      },
+      {
+        "text": "por",
+        "start": 10.155,
+        "end": 10.261
+      },
+      {
+        "text": "el",
+        "start": 10.282,
+        "end": 10.325
+      },
+      {
+        "text": "colector",
+        "start": 10.377,
+        "end": 10.751
+      },
+      {
+        "text": "tal",
+        "start": 10.856,
+        "end": 11.067
+      },
+      {
+        "text": "como",
+        "start": 11.131,
+        "end": 11.299
+      },
+      {
+        "text": "salió",
+        "start": 11.352,
+        "end": 11.69
+      },
+      {
+        "text": "de",
+        "start": 11.754,
+        "end": 11.816
+      },
+      {
+        "text": "las",
+        "start": 11.859,
+        "end": 11.975
+      },
+      {
+        "text": "casas.",
+        "start": 12.027,
+        "end": 12.545
+      },
+      {
+        "text": "Y",
+        "start": 13.009,
+        "end": 13.083
+      },
+      {
+        "text": "no",
+        "start": 13.189,
+        "end": 13.325
+      },
+      {
+        "text": "es",
+        "start": 13.389,
+        "end": 13.453
+      },
+      {
+        "text": "por",
+        "start": 13.515,
+        "end": 13.643
+      },
+      {
+        "text": "falta",
+        "start": 13.727,
+        "end": 14.012
+      },
+      {
+        "text": "de",
+        "start": 14.055,
+        "end": 14.117
+      },
+      {
+        "text": "saber",
+        "start": 14.16,
+        "end": 14.476
+      },
+      {
+        "text": "cómo",
+        "start": 14.54,
+        "end": 14.73
+      },
+      {
+        "text": "se",
+        "start": 14.783,
+        "end": 14.877
+      },
+      {
+        "text": "hace.",
+        "start": 14.93,
+        "end": 15.384
+      },
+      {
+        "text": "En",
+        "start": 15.941,
+        "end": 16.047
+      },
+      {
+        "text": "Panajachel,",
+        "start": 16.099,
+        "end": 16.818
+      },
+      {
+        "text": "a",
+        "start": 16.839,
+        "end": 16.859
+      },
+      {
+        "text": "la",
+        "start": 16.912,
+        "end": 16.965
+      },
+      {
+        "text": "orilla",
+        "start": 17.018,
+        "end": 17.366
+      },
+      {
+        "text": "del",
+        "start": 17.44,
+        "end": 17.567
+      },
+      {
+        "text": "lago",
+        "start": 17.64,
+        "end": 17.968
+      },
+      {
+        "text": "de",
+        "start": 18.02,
+        "end": 18.095
+      },
+      {
+        "text": "Atitlán,",
+        "start": 18.148,
+        "end": 18.739
+      },
+      {
+        "text": "empezó",
+        "start": 18.844,
+        "end": 19.256
+      },
+      {
+        "text": "a",
+        "start": 19.309,
+        "end": 19.329
+      },
+      {
+        "text": "operar",
+        "start": 19.393,
+        "end": 19.751
+      },
+      {
+        "text": "una",
+        "start": 19.857,
+        "end": 20.058
+      },
+      {
+        "text": "en",
+        "start": 20.089,
+        "end": 20.142
+      },
+      {
+        "text": "2013.",
+        "start": 20.195,
+        "end": 21.377
+      },
+      {
+        "text": "Primero,",
+        "start": 21.833,
+        "end": 22.351
+      },
+      {
+        "text": "unas",
+        "start": 22.456,
+        "end": 22.72
+      },
+      {
+        "text": "rejas",
+        "start": 22.857,
+        "end": 23.227
+      },
+      {
+        "text": "y",
+        "start": 23.332,
+        "end": 23.353
+      },
+      {
+        "text": "un",
+        "start": 23.416,
+        "end": 23.532
+      },
+      {
+        "text": "desarenador",
+        "start": 23.585,
+        "end": 24.219
+      },
+      {
+        "text": "le",
+        "start": 24.282,
+        "end": 24.345
+      },
+      {
+        "text": "quitan",
+        "start": 24.398,
+        "end": 24.641
+      },
+      {
+        "text": "lo",
+        "start": 24.683,
+        "end": 24.746
+      },
+      {
+        "text": "grueso,",
+        "start": 24.799,
+        "end": 25.327
+      },
+      {
+        "text": "la",
+        "start": 25.401,
+        "end": 25.506
+      },
+      {
+        "text": "arena",
+        "start": 25.527,
+        "end": 25.918
+      },
+      {
+        "text": "y",
+        "start": 26.002,
+        "end": 26.034
+      },
+      {
+        "text": "la",
+        "start": 26.119,
+        "end": 26.181
+      },
+      {
+        "text": "grasa.",
+        "start": 26.234,
+        "end": 26.826
+      },
+      {
+        "text": "En",
+        "start": 27.174,
+        "end": 27.29
+      },
+      {
+        "text": "un",
+        "start": 27.342,
+        "end": 27.406
+      },
+      {
+        "text": "tanque",
+        "start": 27.459,
+        "end": 27.733
+      },
+      {
+        "text": "quieto,",
+        "start": 27.797,
+        "end": 28.124
+      },
+      {
+        "text": "lo",
+        "start": 28.166,
+        "end": 28.251
+      },
+      {
+        "text": "sólido",
+        "start": 28.335,
+        "end": 28.725
+      },
+      {
+        "text": "se",
+        "start": 28.778,
+        "end": 28.862
+      },
+      {
+        "text": "asienta",
+        "start": 28.915,
+        "end": 29.391
+      },
+      {
+        "text": "al",
+        "start": 29.422,
+        "end": 29.506
+      },
+      {
+        "text": "fondo.",
+        "start": 29.581,
+        "end": 30.151
+      },
+      {
+        "text": "Después",
+        "start": 30.508,
+        "end": 30.909
+      },
+      {
+        "text": "viene",
+        "start": 30.951,
+        "end": 31.162
+      },
+      {
+        "text": "lo",
+        "start": 31.193,
+        "end": 31.268
+      },
+      {
+        "text": "vivo:",
+        "start": 31.321,
+        "end": 31.785
+      },
+      {
+        "text": "en",
+        "start": 32.081,
+        "end": 32.186
+      },
+      {
+        "text": "2",
+        "start": 32.26,
+        "end": 32.439
+      },
+      {
+        "text": "tanques",
+        "start": 32.523,
+        "end": 32.946
+      },
+      {
+        "text": "entra",
+        "start": 33.02,
+        "end": 33.326
+      },
+      {
+        "text": "aire",
+        "start": 33.347,
+        "end": 33.547
+      },
+      {
+        "text": "por",
+        "start": 33.59,
+        "end": 33.695
+      },
+      {
+        "text": "el",
+        "start": 33.727,
+        "end": 33.78
+      },
+      {
+        "text": "fondo,",
+        "start": 33.853,
+        "end": 34.381
+      },
+      {
+        "text": "y",
+        "start": 34.519,
+        "end": 34.561
+      },
+      {
+        "text": "unos",
+        "start": 34.613,
+        "end": 34.771
+      },
+      {
+        "text": "microorganismos",
+        "start": 34.814,
+        "end": 35.605
+      },
+      {
+        "text": "se",
+        "start": 35.627,
+        "end": 35.711
+      },
+      {
+        "text": "comen",
+        "start": 35.764,
+        "end": 36.017
+      },
+      {
+        "text": "la",
+        "start": 36.07,
+        "end": 36.122
+      },
+      {
+        "text": "materia",
+        "start": 36.164,
+        "end": 36.587
+      },
+      {
+        "text": "orgánica.",
+        "start": 36.618,
+        "end": 37.368
+      },
+      {
+        "text": "Ese",
+        "start": 37.768,
+        "end": 38.031
+      },
+      {
+        "text": "lodo",
+        "start": 38.106,
+        "end": 38.432
+      },
+      {
+        "text": "se",
+        "start": 38.496,
+        "end": 38.591
+      },
+      {
+        "text": "vuelve",
+        "start": 38.633,
+        "end": 38.929
+      },
+      {
+        "text": "a",
+        "start": 38.981,
+        "end": 39.002
+      },
+      {
+        "text": "asentar,",
+        "start": 39.024,
+        "end": 39.699
+      },
+      {
+        "text": "y",
+        "start": 39.858,
+        "end": 39.899
+      },
+      {
+        "text": "una",
+        "start": 39.952,
+        "end": 40.079
+      },
+      {
+        "text": "parte",
+        "start": 40.132,
+        "end": 40.396
+      },
+      {
+        "text": "regresa",
+        "start": 40.449,
+        "end": 40.839
+      },
+      {
+        "text": "a",
+        "start": 40.881,
+        "end": 40.902
+      },
+      {
+        "text": "los",
+        "start": 40.934,
+        "end": 41.071
+      },
+      {
+        "text": "tanques.",
+        "start": 41.113,
+        "end": 41.641
+      },
+      {
+        "text": "Al",
+        "start": 42.042,
+        "end": 42.19
+      },
+      {
+        "text": "final,",
+        "start": 42.232,
+        "end": 42.676
+      },
+      {
+        "text": "cloro.",
+        "start": 42.739,
+        "end": 43.288
+      },
+      {
+        "text": "En",
+        "start": 43.752,
+        "end": 43.869
+      },
+      {
+        "text": "uno",
+        "start": 43.91,
+        "end": 44.027
+      },
+      {
+        "text": "de",
+        "start": 44.079,
+        "end": 44.142
+      },
+      {
+        "text": "esos",
+        "start": 44.195,
+        "end": 44.428
+      },
+      {
+        "text": "tanques,",
+        "start": 44.48,
+        "end": 44.849
+      },
+      {
+        "text": "la",
+        "start": 44.87,
+        "end": 44.924
+      },
+      {
+        "text": "materia",
+        "start": 44.966,
+        "end": 45.325
+      },
+      {
+        "text": "orgánica",
+        "start": 45.346,
+        "end": 45.789
+      },
+      {
+        "text": "bajó",
+        "start": 45.82,
+        "end": 46.138
+      },
+      {
+        "text": "80 %.",
+        "start": 46.211,
+        "end": 47.594
+      },
+      {
+        "text": "Pero",
+        "start": 47.915,
+        "end": 48.116
+      },
+      {
+        "text": "en",
+        "start": 48.137,
+        "end": 48.189
+      },
+      {
+        "text": "2019",
+        "start": 48.231,
+        "end": 49.171
+      },
+      {
+        "text": "no",
+        "start": 49.277,
+        "end": 49.445
+      },
+      {
+        "text": "daba",
+        "start": 49.498,
+        "end": 49.762
+      },
+      {
+        "text": "abasto:",
+        "start": 49.815,
+        "end": 50.459
+      },
+      {
+        "text": "su",
+        "start": 50.754,
+        "end": 50.87
+      },
+      {
+        "text": "parte",
+        "start": 50.912,
+        "end": 51.123
+      },
+      {
+        "text": "biológica",
+        "start": 51.165,
+        "end": 51.819
+      },
+      {
+        "text": "aguantaba",
+        "start": 51.851,
+        "end": 52.316
+      },
+      {
+        "text": "16",
+        "start": 52.358,
+        "end": 52.939
+      },
+      {
+        "text": "litros",
+        "start": 53.002,
+        "end": 53.35
+      },
+      {
+        "text": "por",
+        "start": 53.403,
+        "end": 53.509
+      },
+      {
+        "text": "segundo,",
+        "start": 53.561,
+        "end": 54.131
+      },
+      {
+        "text": "y",
+        "start": 54.269,
+        "end": 54.331
+      },
+      {
+        "text": "le",
+        "start": 54.406,
+        "end": 54.459
+      },
+      {
+        "text": "entraban",
+        "start": 54.479,
+        "end": 54.828
+      },
+      {
+        "text": "de",
+        "start": 54.88,
+        "end": 54.954
+      },
+      {
+        "text": "20",
+        "start": 55.029,
+        "end": 55.429
+      },
+      {
+        "text": "a",
+        "start": 55.493,
+        "end": 55.524
+      },
+      {
+        "text": "40",
+        "start": 55.577,
+        "end": 56.02
+      },
+      {
+        "text": "cada",
+        "start": 56.073,
+        "end": 56.316
+      },
+      {
+        "text": "segundo.",
+        "start": 56.369,
+        "end": 57.202
+      },
+      {
+        "text": "En",
+        "start": 57.667,
+        "end": 57.804
+      },
+      {
+        "text": "2018,",
+        "start": 57.846,
+        "end": 59.07
+      },
+      {
+        "text": "en",
+        "start": 59.102,
+        "end": 59.197
+      },
+      {
+        "text": "la",
+        "start": 59.249,
+        "end": 59.313
+      },
+      {
+        "text": "cuenca",
+        "start": 59.366,
+        "end": 59.704
+      },
+      {
+        "text": "del",
+        "start": 59.746,
+        "end": 59.851
+      },
+      {
+        "text": "lago,",
+        "start": 59.915,
+        "end": 60.284
+      },
+      {
+        "text": "solo",
+        "start": 60.348,
+        "end": 60.611
+      },
+      {
+        "text": "el",
+        "start": 60.643,
+        "end": 60.685
+      },
+      {
+        "text": "28 %",
+        "start": 60.739,
+        "end": 61.857
+      },
+      {
+        "text": "de",
+        "start": 61.899,
+        "end": 61.952
+      },
+      {
+        "text": "las",
+        "start": 61.994,
+        "end": 62.11
+      },
+      {
+        "text": "aguas",
+        "start": 62.184,
+        "end": 62.459
+      },
+      {
+        "text": "negras",
+        "start": 62.532,
+        "end": 62.859
+      },
+      {
+        "text": "llegaba",
+        "start": 62.88,
+        "end": 63.292
+      },
+      {
+        "text": "a",
+        "start": 63.324,
+        "end": 63.356
+      },
+      {
+        "text": "una",
+        "start": 63.429,
+        "end": 63.588
+      },
+      {
+        "text": "planta.",
+        "start": 63.63,
+        "end": 64.242
+      },
+      {
+        "text": "Y",
+        "start": 64.791,
+        "end": 64.854
+      },
+      {
+        "text": "las",
+        "start": 64.939,
+        "end": 65.044
+      },
+      {
+        "text": "12",
+        "start": 65.087,
+        "end": 65.309
+      },
+      {
+        "text": "que",
+        "start": 65.361,
+        "end": 65.435
+      },
+      {
+        "text": "había",
+        "start": 65.477,
+        "end": 65.857
+      },
+      {
+        "text": "no",
+        "start": 65.962,
+        "end": 66.099
+      },
+      {
+        "text": "cumplían",
+        "start": 66.152,
+        "end": 66.691
+      },
+      {
+        "text": "los",
+        "start": 66.744,
+        "end": 66.87
+      },
+      {
+        "text": "límites",
+        "start": 66.955,
+        "end": 67.409
+      },
+      {
+        "text": "de",
+        "start": 67.45,
+        "end": 67.514
+      },
+      {
+        "text": "la",
+        "start": 67.557,
+        "end": 67.63
+      },
+      {
+        "text": "ley.",
+        "start": 67.683,
+        "end": 68.221
+      },
+      {
+        "text": "La",
+        "start": 68.667,
+        "end": 68.804
+      },
+      {
+        "text": "ley",
+        "start": 68.857,
+        "end": 69.058
+      },
+      {
+        "text": "les",
+        "start": 69.163,
+        "end": 69.279
+      },
+      {
+        "text": "dio",
+        "start": 69.321,
+        "end": 69.448
+      },
+      {
+        "text": "a",
+        "start": 69.479,
+        "end": 69.5
+      },
+      {
+        "text": "las",
+        "start": 69.532,
+        "end": 69.617
+      },
+      {
+        "text": "municipalidades",
+        "start": 69.659,
+        "end": 70.482
+      },
+      {
+        "text": "hasta",
+        "start": 70.524,
+        "end": 70.736
+      },
+      {
+        "text": "2015",
+        "start": 70.799,
+        "end": 71.759
+      },
+      {
+        "text": "para",
+        "start": 71.822,
+        "end": 71.97
+      },
+      {
+        "text": "tener",
+        "start": 72.012,
+        "end": 72.224
+      },
+      {
+        "text": "al",
+        "start": 72.266,
+        "end": 72.339
+      },
+      {
+        "text": "menos",
+        "start": 72.424,
+        "end": 72.709
+      },
+      {
+        "text": "tratamiento",
+        "start": 72.751,
+        "end": 73.3
+      },
+      {
+        "text": "primario.",
+        "start": 73.342,
+        "end": 73.997
+      },
+      {
+        "text": "El",
+        "start": 74.398,
+        "end": 74.525
+      },
+      {
+        "text": "plazo",
+        "start": 74.567,
+        "end": 74.915
+      },
+      {
+        "text": "se",
+        "start": 74.989,
+        "end": 75.073
+      },
+      {
+        "text": "movió",
+        "start": 75.126,
+        "end": 75.506
+      },
+      {
+        "text": "una",
+        "start": 75.622,
+        "end": 75.929
+      },
+      {
+        "text": "y",
+        "start": 76.034,
+        "end": 76.087
+      },
+      {
+        "text": "otra",
+        "start": 76.192,
+        "end": 76.435
+      },
+      {
+        "text": "vez.",
+        "start": 76.477,
+        "end": 76.879
+      },
+      {
+        "text": "Una",
+        "start": 77.301,
+        "end": 77.512
+      },
+      {
+        "text": "planta",
+        "start": 77.554,
+        "end": 77.871
+      },
+      {
+        "text": "cuesta",
+        "start": 77.913,
+        "end": 78.229
+      },
+      {
+        "text": "de",
+        "start": 78.282,
+        "end": 78.345
+      },
+      {
+        "text": "8",
+        "start": 78.451,
+        "end": 78.81
+      },
+      {
+        "text": "a",
+        "start": 78.852,
+        "end": 78.884
+      },
+      {
+        "text": "10",
+        "start": 78.926,
+        "end": 79.126
+      },
+      {
+        "text": "millones",
+        "start": 79.19,
+        "end": 79.602
+      },
+      {
+        "text": "de",
+        "start": 79.634,
+        "end": 79.686
+      },
+      {
+        "text": "quetzales,",
+        "start": 79.739,
+        "end": 80.362
+      },
+      {
+        "text": "dicen",
+        "start": 80.425,
+        "end": 80.731
+      },
+      {
+        "text": "los",
+        "start": 80.784,
+        "end": 80.889
+      },
+      {
+        "text": "alcaldes,",
+        "start": 80.953,
+        "end": 81.533
+      },
+      {
+        "text": "y",
+        "start": 81.828,
+        "end": 81.881
+      },
+      {
+        "text": "a",
+        "start": 81.955,
+        "end": 81.976
+      },
+      {
+        "text": "algunos",
+        "start": 81.997,
+        "end": 82.42
+      },
+      {
+        "text": "les",
+        "start": 82.483,
+        "end": 82.588
+      },
+      {
+        "text": "cuesta",
+        "start": 82.631,
+        "end": 82.895
+      },
+      {
+        "text": "hallar",
+        "start": 82.915,
+        "end": 83.148
+      },
+      {
+        "text": "un",
+        "start": 83.19,
+        "end": 83.232
+      },
+      {
+        "text": "terreno",
+        "start": 83.275,
+        "end": 83.655
+      },
+      {
+        "text": "junto",
+        "start": 83.696,
+        "end": 83.95
+      },
+      {
+        "text": "a",
+        "start": 83.992,
+        "end": 84.014
+      },
+      {
+        "text": "un",
+        "start": 84.066,
+        "end": 84.15
+      },
+      {
+        "text": "río.",
+        "start": 84.235,
+        "end": 84.678
+      },
+      {
+        "text": "En",
+        "start": 85.068,
+        "end": 85.216
+      },
+      {
+        "text": "2024,",
+        "start": 85.258,
+        "end": 86.377
+      },
+      {
+        "text": "a",
+        "start": 86.419,
+        "end": 86.471
+      },
+      {
+        "text": "pedido",
+        "start": 86.514,
+        "end": 86.851
+      },
+      {
+        "text": "de",
+        "start": 86.894,
+        "end": 86.957
+      },
+      {
+        "text": "los",
+        "start": 86.999,
+        "end": 87.105
+      },
+      {
+        "text": "alcaldes,",
+        "start": 87.169,
+        "end": 87.822
+      },
+      {
+        "text": "la",
+        "start": 87.928,
+        "end": 88.002
+      },
+      {
+        "text": "Corte",
+        "start": 88.055,
+        "end": 88.255
+      },
+      {
+        "text": "de",
+        "start": 88.298,
+        "end": 88.35
+      },
+      {
+        "text": "Constitucionalidad",
+        "start": 88.392,
+        "end": 89.332
+      },
+      {
+        "text": "suspendió",
+        "start": 89.363,
+        "end": 89.859
+      },
+      {
+        "text": "parte",
+        "start": 89.933,
+        "end": 90.229
+      },
+      {
+        "text": "del",
+        "start": 90.271,
+        "end": 90.377
+      },
+      {
+        "text": "reglamento.",
+        "start": 90.45,
+        "end": 91.189
+      },
+      {
+        "text": "Y",
+        "start": 91.54,
+        "end": 91.625
+      },
+      {
+        "text": "mientras",
+        "start": 91.699,
+        "end": 92.047
+      },
+      {
+        "text": "el",
+        "start": 92.099,
+        "end": 92.152
+      },
+      {
+        "text": "plazo",
+        "start": 92.206,
+        "end": 92.639
+      },
+      {
+        "text": "espera,",
+        "start": 92.722,
+        "end": 93.292
+      },
+      {
+        "text": "lo",
+        "start": 93.377,
+        "end": 93.482
+      },
+      {
+        "text": "que",
+        "start": 93.525,
+        "end": 93.609
+      },
+      {
+        "text": "se",
+        "start": 93.662,
+        "end": 93.747
+      },
+      {
+        "text": "va",
+        "start": 93.82,
+        "end": 93.979
+      },
+      {
+        "text": "por",
+        "start": 94.031,
+        "end": 94.169
+      },
+      {
+        "text": "tu",
+        "start": 94.232,
+        "end": 94.306
+      },
+      {
+        "text": "drenaje",
+        "start": 94.338,
+        "end": 94.886
+      },
+      {
+        "text": "sigue",
+        "start": 95.045,
+        "end": 95.319
+      },
+      {
+        "text": "saliendo",
+        "start": 95.361,
+        "end": 95.868
+      },
+      {
+        "text": "como",
+        "start": 95.92,
+        "end": 96.1
+      },
+      {
+        "text": "entró.",
+        "start": 96.131,
+        "end": 96.797
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        21.8333,
+        57.6667
+      ]
+    },
+    "seguir": {
+      "t": 49.8,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Frontera: Natural Earth · Lugares y lagos: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema",
+    "cierre": {
+      "t": 92.5667,
+      "frase": "Lo que se va por tu drenaje sigue saliendo como entró.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "colector": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "horizonte": "ciudad",
+      "semilla": 4101,
+      "tamano_m": 300,
+      "protagonista": "colector",
+      "sonido": "amb-subsuelo",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "colector",
+          "tipo": "colectortunel",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "vista": "dentro",
+          "largo_m": 40,
+          "descargas": 4,
+          "lluvia": 0,
+          "basura": 0,
+          "represa": false,
+          "robot": false,
+          "grietas": 0.6,
+          "personas": 0,
+          "carros": 0,
+          "semilla": 1,
+          "descargas_t": [
+            {
+              "t": 70.5333
+            },
+            {
+              "t": 74.4
+            },
+            {
+              "t": 77.3
+            },
+            {
+              "t": 85.0667
+            }
+          ],
+          "corriente": 0.8,
+          "pozo_luz": true
+        }
+      ],
+      "escena": {
+        "que_pasa": "El agua residual de las casas baja por las acometidas al colector municipal y corre por él sin pasar por ninguna planta.",
+        "quien": "nadie",
+        "con_que": "colector de concreto, descargas de las casas",
+        "se_mueve": "los chorros de las descargas, el agua café que corre, la espuma y la basura que se mece",
+        "sostiene": [
+          {
+            "que": "colector bajo la calle que recibe las acometidas de las casas",
+            "hecho": "visual-colector-h01"
+          },
+          {
+            "que": "tubería de concreto genérica",
+            "hecho": "visual-colector-h02"
+          },
+          {
+            "que": "el agua sigue sin tratamiento",
+            "hecho": "visual-colector-h03"
+          },
+          {
+            "que": "casi toda el agua residual no se trata (menos del 5 %)",
+            "hecho": "cobertura-h08"
+          },
+          {
+            "que": "basura, grietas, número de descargas y color del agua",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un colector cualquiera: muestra el camino que sigue el agua que no se trata, no un colector real"
+      },
+      "notas": "El porqué (escenas 9–11): el agua sigue corriendo por el colector, por dentro y a la altura del agua, mientras el plazo se mueve. Cámara a lo largo del eje, avanzando.",
+      "estilo": "dia"
+    },
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "diorama",
+      "protagonista": "lagos",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        }
+      ],
+      "notas": "Momento de ubicación ≤ 8 s (C3D20): pulso sobre Panajachel, a la orilla del lago. Sin mapa_razon (no es el territorio)."
+    },
+    "planta": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 2013,
+      "tamano_m": 500,
+      "hora": "dia",
+      "protagonista": "ptar",
+      "sonido": "amb-fabrica",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 300,
+          "semilla": 5
+        },
+        {
+          "id": "ptar",
+          "tipo": "plantatratamiento",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "estado": "lista",
+          "personas": 2,
+          "efluente": 0.6,
+          "semilla": 1
+        }
+      ],
+      "escena": {
+        "que_pasa": "Una planta municipal de lodos activados trata el agua residual por etapas: rejas y desarenador, trampa de grasas, sedimentador primario, dos tanques de aireación con difusores, sedimentador secundario con recirculación de lodo, desinfección con cloro, y los lodos a un digestor y un patio de secado.",
+        "quien": "dos operarios de la planta (muñecos sin rostro) que revisan los tanques",
+        "con_que": "canal de rejas, desarenador, trampa de grasas, sedimentadores (esquema), dos tanques de aireación con difusores y compresores, tubería de recirculación, cloro, digestor, patio de secado",
+        "se_mueve": "el agua café que entra en pulsos, el puente de los sedimentadores que gira, las burbujas, el lodo que regresa por el tubo, el agua que sale clara",
+        "sostiene": [
+          {
+            "que": "el tren de unidades en orden",
+            "hecho": "visual-planta-h01"
+          },
+          {
+            "que": "dos tanques de aireación lado a lado",
+            "hecho": "visual-planta-h02"
+          },
+          {
+            "que": "difusores de burbuja fina y compresores aparte",
+            "hecho": "visual-planta-h03"
+          },
+          {
+            "que": "canal de rejas y desarenador",
+            "hecho": "visual-planta-h05"
+          },
+          {
+            "que": "lodos del secundario al digestor y al patio de secado",
+            "hecho": "visual-planta-h06"
+          },
+          {
+            "que": "cloro como esquema genérico",
+            "hecho": "visual-planta-h08"
+          },
+          {
+            "que": "operadores genéricos sin rostro",
+            "hecho": "visual-planta-h09"
+          },
+          {
+            "que": "parte del lodo se recircula a los tanques",
+            "hecho": "mecanismo-h06"
+          },
+          {
+            "que": "microorganismos que forman el lodo activado",
+            "hecho": "mecanismo-h18"
+          },
+          {
+            "que": "sedimentadores circulares con puente giratorio, forma y material de los tanques, el entorno",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "una planta de lodos activados cualquiera (Esquema): el mecanismo, no la planta de Panajachel"
+      },
+      "notas": "Pieza plantatratamiento (b1, construida) con el evento tratar (b2). Aviso «Esquema»; rótulos genéricos, nunca «Cebollales» en el 3D.",
+      "estilo": "dia"
+    },
+    "orilla": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "montanas",
+      "semilla": 2808,
+      "tamano_m": 600,
+      "hora": "dia",
+      "protagonista": "drenaje",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "costa",
+          "densidad": 0.5,
+          "radio_m": 350,
+          "semilla": 8
+        },
+        {
+          "id": "drenaje",
+          "tipo": "drenajeorilla",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "a_planta": 0.28,
+          "sin_drenaje": 0.46,
+          "personas": 3,
+          "semilla": 4
+        }
+      ],
+      "escena": {
+        "que_pasa": "En un pueblo de orilla de lago de montaña, el agua residual de las casas baja por tubos; solo una parte llega a una planta y el resto no pasa por ninguna.",
+        "quien": "vecinos del pueblo que caminan por la calle",
+        "con_que": "tubos de las casas, colector, una planta chica, el lago",
+        "se_mueve": "los pulsos de agua por los tubos, la salida de la planta menos turbia, los vecinos que caminan",
+        "sostiene": [
+          {
+            "que": "solo una parte del agua llega a una planta (a_planta 0.28)",
+            "hecho": "visual-orilla-h01"
+          },
+          {
+            "que": "los tubos bajan a la orilla, más de una salida",
+            "hecho": "visual-orilla-h05"
+          },
+          {
+            "que": "parte del pueblo sin drenaje (0.46)",
+            "hecho": "visual-orilla-h03"
+          },
+          {
+            "que": "la salida de la planta no se dibuja limpia",
+            "hecho": "visual-orilla-h08"
+          },
+          {
+            "que": "pueblo, casas, planta chica y vecinos que caminan",
+            "hecho": "visual-orilla-h09"
+          },
+          {
+            "que": "las 12 plantas de la cuenca no cumplen la ley",
+            "hecho": "cobertura-h13"
+          },
+          {
+            "que": "materiales de las casas y forma de la planta",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un pueblo de orilla genérico (Esquema), no un pueblo real de la cuenca"
+      },
+      "notas": "Aviso «Esquema». Sin mancha en el lago (verter mancha 0): ninguna fuente dice cuánto de lo crudo llega al lago.",
+      "estilo": "dia",
+      "sonido": "amb-pueblo"
+    },
+    "terreno": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 2015,
+      "tamano_m": 500,
+      "hora": "dia",
+      "protagonista": "ptar",
+      "sonido": "amb-rio",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.6,
+          "radio_m": 320,
+          "semilla": 11
+        },
+        {
+          "id": "ptar",
+          "tipo": "plantatratamiento",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "estado": "terreno",
+          "personas": 0,
+          "efluente": 0.6,
+          "estacas": false,
+          "semilla": 1
+        }
+      ],
+      "escena": {
+        "que_pasa": "A la orilla de un río, junto a un pueblo, el lote donde iría una planta municipal está vacío; el tubo del colector sigue descargando al cauce.",
+        "quien": "nadie",
+        "con_que": "el tubo municipal, el río, el lote vacío",
+        "se_mueve": "la planta que se va unidad por unidad, el chorro del tubo al río, la corriente",
+        "sostiene": [
+          {
+            "que": "lote vacío a la orilla de un río (ilustrativo)",
+            "hecho": "visual-terreno-h01"
+          },
+          {
+            "que": "el tubo del colector que descarga al río sin tratamiento",
+            "hecho": "visual-terreno-h04"
+          },
+          {
+            "que": "un río que recibe el colector de un pueblo, sin nombre",
+            "hecho": "visual-terreno-h05"
+          },
+          {
+            "que": "los alcaldes alegaron falta de presupuesto y de terrenos",
+            "hecho": "porque-h12"
+          },
+          {
+            "que": "costo de Q8 a Q10 millones, atribuido a la Anam",
+            "hecho": "visual-terreno-h02"
+          },
+          {
+            "que": "vegetación, casas del pueblo y forma del lote",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un lote cualquiera a la orilla de un río: lo que falta, no un municipio real"
+      },
+      "notas": "Gancho, escena 2 y cierre (C3D13: el cierre vuelve al mundo del gancho). La planta en estado «terreno»: la fase «lote» la muestra (1) y la quita (0). Sin estacas (no confirmadas).",
+      "estilo": "dia"
+    }
+  },
+  "tramos": [
+    {
+      "id": "terreno-1",
+      "mundo": "terreno",
+      "desde": 0.0,
+      "hasta": 15.6667,
+      "camara": [
+        {
+          "mira": "ptar.planta",
+          "azimut": 90,
+          "elevacion": 30,
+          "dist_m": 130,
+          "t": 0.0
+        },
+        {
+          "mira": [
+            -21.5,
+            -37.0
+          ],
+          "azimut": 45,
+          "elevacion": 28,
+          "dist_m": 160,
+          "mira_lev_m": 0.8,
+          "t": 4.6333
+        },
+        {
+          "mira": "ptar.tubo",
+          "azimut": 60,
+          "elevacion": 30,
+          "dist_m": 80,
+          "t": 9.2667
+        },
+        {
+          "mira": [
+            -20,
+            -30
+          ],
+          "azimut": 75,
+          "elevacion": 34,
+          "dist_m": 120,
+          "t": 14.0
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.2,
+          "tipo": "resaltar",
+          "lugar": "ptar.planta",
+          "sfx": "ninguno"
+        },
+        {
+          "t": 0.0,
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "ptar",
+          "nombre": "lote",
+          "de": 1,
+          "a": 0,
+          "sfx": "apagon"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ptar.tubo",
+          "texto": "Descarga sin tratar",
+          "t": 2.5667,
+          "hasta": 5.1
+        },
+        {
+          "lugar": "ptar.tubo",
+          "texto": "El colector",
+          "sub": "Sale al río sin tratar",
+          "t": 9.0333,
+          "hasta": 12.0333
+        }
+      ]
+    },
+    {
+      "id": "mapa-2",
+      "mundo": "mapa",
+      "desde": 15.6667,
+      "hasta": 21.8333,
+      "camara": [
+        {
+          "mira": "panajachel",
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 55,
+          "t": 15.6667
+        },
+        {
+          "mira": "panajachel",
+          "dist_km": 60,
+          "azimut": 10,
+          "elevacion": 45,
+          "t": 21.3667
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "lugar": "panajachel",
+          "texto": "Panajachel",
+          "sub": "Lago de Atitlán, Sololá",
+          "t": 16.6,
+          "hasta": 20.8
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "panajachel"
+          ],
+          "radio_m": 3000,
+          "t": 16.6,
+          "hasta": 20.1
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "planta-3",
+      "mundo": "planta",
+      "desde": 21.8333,
+      "hasta": 57.6667,
+      "camara": [
+        {
+          "mira": [
+            -52,
+            -40
+          ],
+          "azimut": 95,
+          "elevacion": 36,
+          "dist_m": 62,
+          "t": 21.8333
+        },
+        {
+          "mira": [
+            -52,
+            -38
+          ],
+          "azimut": 95,
+          "elevacion": 35,
+          "dist_m": 60,
+          "t": 25.4
+        },
+        {
+          "mira": [
+            -52,
+            -14
+          ],
+          "azimut": 95,
+          "elevacion": 34,
+          "dist_m": 56,
+          "t": 27.1667
+        },
+        {
+          "mira": [
+            -52,
+            -12
+          ],
+          "azimut": 92,
+          "elevacion": 34,
+          "dist_m": 54,
+          "t": 30.1667
+        },
+        {
+          "mira": [
+            -51,
+            13
+          ],
+          "azimut": 90,
+          "elevacion": 34,
+          "dist_m": 58,
+          "t": 32.0667
+        },
+        {
+          "mira": [
+            -40,
+            15
+          ],
+          "azimut": 80,
+          "elevacion": 34,
+          "dist_m": 60,
+          "t": 37.3667
+        },
+        {
+          "mira": [
+            -30,
+            10
+          ],
+          "azimut": 95,
+          "elevacion": 34,
+          "dist_m": 60,
+          "t": 39.8667
+        },
+        {
+          "mira": [
+            -14,
+            -1
+          ],
+          "azimut": 100,
+          "elevacion": 32,
+          "dist_m": 55,
+          "t": 42.0333
+        },
+        {
+          "mira": [
+            -22,
+            -10
+          ],
+          "azimut": 100,
+          "elevacion": 36,
+          "dist_m": 68,
+          "t": 47.6
+        },
+        {
+          "mira": [
+            -58,
+            -48
+          ],
+          "azimut": 100,
+          "elevacion": 32,
+          "dist_m": 60,
+          "t": 51.8667
+        },
+        {
+          "mira": [
+            -58,
+            -48
+          ],
+          "azimut": 95,
+          "elevacion": 30,
+          "dist_m": 52,
+          "t": 57.2
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 5,
+          "tipo": "tratar",
+          "pieza": "ptar",
+          "fase": "pre",
+          "carga": 0.6,
+          "t": 21.8333
+        },
+        {
+          "dur": 3.5,
+          "tipo": "tratar",
+          "pieza": "ptar",
+          "fase": "primario",
+          "carga": 0.6,
+          "t": 27.1667
+        },
+        {
+          "dur": 7,
+          "tipo": "tratar",
+          "pieza": "ptar",
+          "fase": "aireacion",
+          "carga": 0.6,
+          "t": 30.5
+        },
+        {
+          "dur": 5,
+          "tipo": "tratar",
+          "pieza": "ptar",
+          "fase": "secundario",
+          "carga": 0.6,
+          "t": 37.7667
+        },
+        {
+          "dur": 3.5,
+          "tipo": "tratar",
+          "pieza": "ptar",
+          "fase": "salida",
+          "carga": 0.6,
+          "t": 42.0333
+        },
+        {
+          "dur": 6,
+          "tipo": "tratar",
+          "pieza": "ptar",
+          "fase": "entrada",
+          "carga": 1,
+          "sfx": "grave",
+          "t": 47.9
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ptar.rejas",
+          "texto": "Rejas y desarenador",
+          "sub": "Planta de tratamiento · Esquema",
+          "t": 22.2,
+          "hasta": 25.2
+        },
+        {
+          "lugar": "ptar.primario",
+          "texto": "Sedimentador primario",
+          "t": 26.9333,
+          "hasta": 30.3333
+        },
+        {
+          "lugar": "ptar.aireacion-1",
+          "texto": "Tanques de aireación",
+          "t": 31.8333,
+          "hasta": 36.0
+        },
+        {
+          "lugar": "ptar.aireacion-2",
+          "texto": "Lodo activado",
+          "sub": "Microorganismos que comen materia orgánica",
+          "alto": 230,
+          "t": 34.3667,
+          "hasta": 37.5667
+        },
+        {
+          "lugar": "ptar.secundario",
+          "texto": "Sedimentador secundario",
+          "t": 37.5667,
+          "hasta": 40.5667
+        },
+        {
+          "lugar": "ptar.cloro",
+          "texto": "Cloro",
+          "t": 41.8,
+          "hasta": 44.6
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "orilla-4",
+      "mundo": "orilla",
+      "desde": 57.6667,
+      "hasta": 68.6667,
+      "camara": [
+        {
+          "mira": [
+            58.8,
+            -31.2
+          ],
+          "azimut": -45,
+          "elevacion": 40,
+          "dist_m": 205,
+          "t": 57.6667
+        },
+        {
+          "mira": "drenaje.planta",
+          "azimut": 0,
+          "elevacion": 36,
+          "dist_m": 120,
+          "t": 64.8
+        },
+        {
+          "mira": "drenaje.planta",
+          "azimut": 10,
+          "elevacion": 36,
+          "dist_m": 110,
+          "t": 68.2333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 57.6667,
+          "dur": 4,
+          "tipo": "verter",
+          "pieza": "drenaje",
+          "mancha": 0,
+          "vel": 1,
+          "sfx": "crecida"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "drenaje.orilla",
+          "texto": "Un pueblo a la orilla",
+          "sub": "Esquema",
+          "t": 58.8667,
+          "hasta": 62.3667
+        },
+        {
+          "lugar": "drenaje.planta",
+          "texto": "Planta del pueblo",
+          "t": 64.5333,
+          "hasta": 68.3333
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "colector-5",
+      "mundo": "colector",
+      "desde": 68.6667,
+      "hasta": 91.3667,
+      "camara": [
+        {
+          "mira": "colector.pozo",
+          "azimut": 90,
+          "elevacion": 8,
+          "dist_m": 20,
+          "mira_lev_m": 0.6,
+          "t": 68.6667
+        },
+        {
+          "mira": "colector.pozo",
+          "azimut": 90,
+          "elevacion": 8,
+          "dist_m": 12,
+          "mira_lev_m": 0.6,
+          "t": 74.4
+        },
+        {
+          "mira": "colector.pozo",
+          "azimut": 90,
+          "elevacion": 9,
+          "dist_m": 19,
+          "mira_lev_m": 0.6,
+          "t": 77.9
+        },
+        {
+          "mira": "colector.pozo",
+          "azimut": 90,
+          "elevacion": 8,
+          "dist_m": 14,
+          "mira_lev_m": 0.6,
+          "t": 82.9
+        },
+        {
+          "mira": "colector.pozo",
+          "azimut": 90,
+          "elevacion": 9,
+          "dist_m": 18,
+          "mira_lev_m": 0.6,
+          "t": 86.4333
+        },
+        {
+          "mira": "colector.pozo",
+          "azimut": 90,
+          "elevacion": 8,
+          "dist_m": 13,
+          "mira_lev_m": 0.6,
+          "t": 89.3667
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "lugar": "colector.pozo",
+          "texto": "Colector",
+          "sub": "Esquema",
+          "t": 69.2333,
+          "hasta": 71.2333
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "terreno-6",
+      "mundo": "terreno",
+      "desde": 91.3667,
+      "hasta": 99.6,
+      "camara": [
+        {
+          "mira": "ptar.tubo",
+          "azimut": 110,
+          "elevacion": 28,
+          "dist_m": 95,
+          "t": 91.3667
+        },
+        {
+          "mira": "ptar.tubo",
+          "azimut": 110,
+          "elevacion": 28,
+          "dist_m": 95,
+          "t": 93.3667
+        },
+        {
+          "mira": "ptar.planta",
+          "azimut": 90,
+          "elevacion": 30,
+          "dist_m": 130,
+          "t": 96.8
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2,
+          "tipo": "resaltar",
+          "lugar": "ptar.tubo",
+          "t": 93.3667
+        }
+      ],
+      "transicion": "fundido"
+    }
+  ]
+}

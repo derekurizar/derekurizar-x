@@ -1,0 +1,172 @@
+{
+ "tipo": "oleoducto",
+ "clase": "pieza",
+ "cuando": "tramo de oleoducto genérico en selva: tubo sobre apoyos, derecho de vía (ancho y realce), válvulas; estación y carretera opcionales; fases fluir, agua, fuga",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del tramo (un lugar del mundo o [x, y] en metros en un esquema). El tubo corre por el eje (v = 0) a lo largo de `rumbo`; el derecho de vía chapeado va ±9 m y el camino de tierra 5 m a su izquierda; la selva sigue hasta ±90 m. Publica los lugares valvula (la principal, la de la fase fuga, un poco atrás del centro), valvula-1 … valvula-N, tubo (el centro), camino y, si los hay, estacion y carretera; y los caminos «<id>.tubo», «<id>.camino» y, con carretera, «<id>.carril-1» (en el sentido de rumbo) y «<id>.carril-2» (el contrario)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corre el tubo (grados; 0 = este, 90 = norte). La estación queda a su derecha y la carretera a su izquierda. De frente a la válvula desde el camino: mira «<id>.valvula», azimut = rumbo + 180 (el ojo del lado izquierdo), elevación 12–25°, dist_m 8–20; el tramo entero: mira «<id>.tubo», elevación 25–45°, dist_m 0.4–0.8 × largo_m; la estación: mira «<id>.estacion», dist_m 70–130"
+  },
+  "largo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    200,
+    1500
+   ],
+   "defecto": 600,
+   "descripcion": "largo del tramo dibujado (m): un trozo ilustrativo, no el largo del oleoducto. Con 650 o más se dibujan dos válvulas de línea más cerca de las puntas"
+  },
+  "estacion": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "una estación de bombeo genérica a la derecha del tubo (≈ 70 × 52 m): patio de grava cercado con su portón, el múltiple que toma el tubo y lo devuelve, tres bombas bajo un techo, dos tanques en su dique, caseta, generador y lámparas. Ilustrativa: ni tanques ni bombas ni su forma son datos de ninguna estación"
+  },
+  "tanques": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "con estacion: true dibuja los dos tanques genéricos en su dique; false, la estación sin tanques ni dique (patio cercado con el múltiple, las bombas bajo techo, la caseta y el generador) y el patio se acorta a ≈ 70 × 32 m. Úsalo cuando ninguna fuente respalda que la estación tenga tanques"
+  },
+  "carretera": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "una carretera de dos carriles a la izquierda del tubo (eje a 18.5 m; carriles de 3.5 m, hombros y rayas) con guardarraíl del lado del tubo; publica «<id>.carril-1» y «<id>.carril-2» para un actor o un flujo (la ruta es ilustrativa)"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 3,
+   "descripcion": "técnicos genéricos sin rótulo, logo ni uniforme: el primero en cuclillas junto a la válvula principal, el segundo hablando a su lado, los demás caminan por el camino de tierra (la fase personas los hace aparecer)"
+  },
+  "relieve": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.5,
+   "descripcion": "cuánto suben las lomas de la selva lejos del corredor (0 = plano; 1 ≈ 15 m). El corredor, la carretera y la estación quedan siempre a nivel"
+  },
+  "grosor": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    6
+   ],
+   "defecto": 1,
+   "descripcion": "exageración del diámetro del tubo para tomas lejanas (1 = unas 11 pulgadas, del orden de lo que se ve junto a una persona; no es el diámetro actual de ningún tubo). Hasta 3 el eje queda a 0.78 m; de 3 a 6 el tubo sube sobre sus apoyos (el lugar «tubo» sube con él). Para leerlo a 200–400 m: grosor 4–5 con realce 1"
+  },
+  "derecho_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    12,
+    70
+   ],
+   "defecto": 18,
+   "descripcion": "ancho total del derecho de vía chapeado (m), centrado en el tubo: la franja desmontada entre las dos orillas de selva, con orilla irregular. 18 = como siempre; 40–50 lo deja leerse como una franja clara a 300 m. Ilustrativo: no es el ancho de ningún derecho de vía real (ninguna fuente lo da)"
+  },
+  "realce": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "contraste para tomas lejanas (0 = como siempre): el chapeo pasa a tierra y maleza seca clara, el tubo se oscurece (y en la fase agua toma un azul más hondo), una huella de tierra pisada bajo el tubo hace de sombra y la maleza del centro queda más baja y rala (la de las orillas sigue cerrando). 1 para el gancho a 200–400 m; de cerca también se lee"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: lomas, selva, maleza y el paso de la gente"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "valvula",
+  "azimut": 215,
+  "elevacion": 24,
+  "dist": 70
+ },
+ "ejemplo": {
+  "id": "tubo",
+  "tipo": "oleoducto",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "largo_m": 600,
+  "estacion": true,
+  "carretera": true,
+  "personas": 3,
+  "relieve": 0.5,
+  "semilla": 1,
+  "grosor": 3,
+  "derecho_m": 40,
+  "realce": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el tubo de acero oxidado sobre el suelo, en apoyos (durmiente de concreto y cuna de acero) cada 6 m, con sus juntas",
+  "válvulas de línea de compuerta: bridas con pernos, cuerpo, bonete, yugo, vástago, volante y el tornillo de pruebas, sobre su base de concreto",
+  "el predio de cada válvula: patio de grava, cerco de postes y alambre con puerta y lámpara",
+  "el derecho de vía chapeado (18 m por defecto; `derecho_m` hasta 70) con orilla irregular, un camino de tierra con rodadas y maleza que lo va cerrando; con `realce`, tierra y maleza seca clara y la huella pisada bajo el tubo",
+  "selva baja en lomas a los dos lados (árboles de 4–11 m y algún emergente, sin especie)",
+  "con estacion: patio cercado con portón, múltiple de entrada y salida, tres bombas (voluta, motor con aletas y ventilador) bajo un techo, dos tanques genéricos con anillos, techo cónico, escalera y baranda dentro de su dique (con tanques: true), caseta con ventanas y alero, generador, lámparas",
+  "con carretera: dos carriles de asfalto con hombros, rayas de orilla y central discontinua, guardarraíl del lado del tubo",
+  "con la fase fuga: la válvula principal en el acento, una mancha oscura chica a su pie y rollos y paños absorbentes",
+  "técnicos genéricos (uno en cuclillas junto a la válvula, otro hablando, otros caminando)"
+ ],
+ "animado": "pulsos del crudo (abstractos, en el acento) por el tubo y por el múltiple de la estación; los ventiladores de los motores giran mientras bombea; los técnicos caminan por el camino de tierra. Fases (con el evento `fase`; «la fase manda»): `fluir` (escrita: 0 = quieto; sin escribir, corre), `agua` (1 = el tubo y su banda quedan quietos en el tono del agua: la lectura del tratamiento con agua, no que vaya lleno), `fuga` (la válvula principal pasa al acento, la mancha crece hasta su tamaño chico y luego llega el absorbente; sin afirmar adónde llegó el líquido), `personas` (escrita: 0 = no están; sin escribir, están). De noche: las lámparas de los predios y del patio con su charco de luz y la caseta encendida",
+ "gente": true,
+ "poses": [
+  "cuclillas",
+  "hablar",
+  "caminar"
+ ],
+ "distancia_m": [
+  8,
+  900
+ ],
+ "caja_m": [
+  1500,
+  180,
+  20
+ ]
+}

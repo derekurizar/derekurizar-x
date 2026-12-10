@@ -1,0 +1,149 @@
+{
+ "tipo": "refineria",
+ "clase": "pieza",
+ "cuando": "refinería genérica, chica y tierra adentro: tanques, horno, torre, rack, antorcha y operarios; fases operar y apagar (se va la llama y el humo, queda quieta)",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo, o [x, y] en metros en un esquema): ≈ 440 × 290 m × tamano a lo largo de `rumbo`. Publica los lugares planta, torre, horno, tanques, antorcha, entrada (el ducto del crudo, borde de atrás), salida (el ducto de producto, borde de adelante), caseta y unidades"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde va la planta desde la entrada del crudo (grados; 0 = este, 90 = norte): la entrada y el patio de tanques quedan atrás (los tanques a la izquierda), el proceso al centro, la antorcha y la salida adelante. Toda la planta en 9:16: mira «<id>.planta», dist_m 380–520 × tamano, elevación 26–38°, azimut ≈ rumbo − 90 (a lo largo, desde la entrada: los tanques cerca, la antorcha al fondo); la torre y el horno de cerca: mira «<id>.torre», dist_m 90–150, elevación 12–22°, azimut ≈ rumbo + 10; la antorcha: mira «<id>.antorcha», dist_m 90–140"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas de dibujo, no de ninguna planta real: torre atmosférica de ≈ 40 m, chimenea del horno de ≈ 45 m, antorcha de ≈ 50 m, tanques de 15–18 m de diámetro; la gente va ×1.35 para leerse de lejos)"
+  },
+  "torres": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 1,
+   "descripcion": "cuántas columnas de destilación: 1 = solo la torre atmosférica (una planta sencilla); 2–4 suman columnas menores y más bajas al lado. Ilustrativo, no un dato"
+  },
+  "tanques": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    12
+   ],
+   "defecto": 6,
+   "descripcion": "cuántos tanques genéricos de techo cónico hay en el patio (dos filas hasta 4, tres filas desde 5) dentro de su dique: número ilustrativo, no un dato. Aparte, dos tanques chicos de producto junto a la salida"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 4,
+   "descripcion": "operarios genéricos sin rótulo ni uniforme (no se cuentan): 1 = uno atiende el horno; 2 = y otro de pie junto a la torre; 3 = y alguien camina por el camino de entrada; 4 = y otro atiende el múltiple de los tanques; 5 = y alguien camina por la calle interna; 6 = y otro de pie a la puerta de la caseta"
+  },
+  "operando": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "sin la fase «operar» escrita, ¿la planta opera (llama, humo, pulsos, quemadores)? Con la fase escrita, manda la fase"
+  },
+  "apagada": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "sin la fase «apagar» escrita, ¿la planta ya está apagada (sin llama, sin humo, sin pulsos, quieta)? Sirve para una toma posterior al cierre. Con la fase escrita, manda la fase"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el tamaño de cada tanque, dónde arranca su escalera, los árboles, el viento del humo y el color de la ropa"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "refineria.planta",
+  "azimut": -95,
+  "elevacion": 32,
+  "dist": 470
+ },
+ "ejemplo": {
+  "id": "refineria",
+  "tipo": "refineria",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "torres": 1,
+  "tanques": 6,
+  "personas": 6,
+  "operando": true,
+  "apagada": false,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "bloque-diagrama tierra adentro: pasto fuera de la cerca, grava dentro y más oscura en el área de proceso; costados de tierra",
+  "ducto de entrada del crudo sobre durmientes, que entra por el borde con su válvula de volante y un ramal a cada columna de tanques",
+  "patio de tanques genéricos (2–12) de techo cónico con anillos, escalera que rodea el casco y baliza, dentro de su dique con muros bajos y escalones",
+  "rack de tubería de dos pisos sobre marcos de acero con arriostres, cinco tubos abajo y tres arriba, un enfriador de aire con tres ventiladores y seis bombas debajo",
+  "horno de caja sobre patas con costillas, mirillas y quemadores que brillan, zona de convección, campana y chimenea alta con anillos, plataforma y baliza",
+  "torre de destilación atmosférica con falda, anillos, plataformas con baranda, escalera de gato, domo y línea de cabeza al enfriador; con `torres` > 1, columnas menores",
+  "intercambiadores y tambores horizontales sobre sus monturas",
+  "unidades menores: un horno chico con su chimenea, tres reactores de domo en fila y un reactor alto con su separador",
+  "ducto de salida del producto por el borde de adelante con su válvula y dos tanques chicos de producto",
+  "antorcha: la línea desde el rack, el tambor separador, la torre con sus vientos y la llama que titila",
+  "caseta eléctrica / cuarto de control con ventanas, puerta y alero; subestación con dos transformadores, aisladores, pórtico y su cerca",
+  "camino de entrada con raya, portón y garita, calle interna, cerca perimetral de postes y tres hilos, postes de luz",
+  "árboles fuera de la cerca y matorrales junto a ella",
+  "operarios genéricos"
+ ],
+ "animado": "la llama de la antorcha titila y se inclina con el viento; el humo sale en bocanadas de las dos chimeneas (y un poco de la antorcha), sube, crece y se apaga; el crudo corre en pulsos (el acento, abstracto) del ducto de entrada a los tanques, de los tanques por el rack al horno, del horno a la torre y por la línea de cabeza, y el producto sale por el ducto de adelante; los quemadores y las mirillas brillan; un operario atiende el horno, otro el múltiple de tanques, uno de pie junto a la torre y otro a la puerta de la caseta, y dos caminan (por el camino de entrada y por la calle interna). Fases (con el evento `fase`; «la fase manda»): `operar` (escrita: 0 = quieta, 1 = opera; sin escribir, `operando`), `apagar` (escrita: 0–1; sin escribir, `apagada`): 0–0.35 la llama se encoge y se apaga, 0.05–0.55 se va el humo, 0–0.6 los pulsos se detienen y los quemadores se apagan; la planta queda entera y quieta, sin derrumbe. De noche: postes con su charco de luz, ventanas de la caseta, balizas de la torre, las chimeneas, la antorcha y los tanques, el brillo de los quemadores y el resplandor de la llama",
+ "gente": true,
+ "poses": [
+  "atender",
+  "de_pie",
+  "caminar"
+ ],
+ "distancia_m": [
+  90,
+  650
+ ],
+ "caja_m": [
+  440,
+  290,
+  55
+ ]
+}

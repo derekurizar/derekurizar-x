@@ -46,7 +46,7 @@
     12
    ],
    "defecto": 8,
-   "descripcion": "vecinos: de cada cuatro, dos caminan por las calles y dos platican de pie en pareja (en la calle o junto a la cisterna); de noche, la mitad"
+   "descripcion": "vecinos: de cada cuatro, dos caminan por las calles y dos platican de pie en pareja (en la calle o junto a la cisterna); de noche, la mitad. Con un `lahar` sobre esta aldea (o una `fase` «huyen» de ella) dejan sus calles poco después de que empiece y se alejan del cauce y del puente, de prisa, hacia la loma del sur, donde se quedan de pie mirando la barranca; nadie se acerca al lodo (m520)"
   },
   "vehiculos": {
    "tipo": "entero",
@@ -122,11 +122,12 @@
   "la cisterna de concreto con su tapa, escalera y tubo",
   "cafetales en hileras en la loma del sur, con árboles de sombra",
   "vecinos que caminan y otros que platican de pie en pareja",
+  "con un lahar (o la fase «huyen»): los vecinos dejan sus calles y suben de prisa hacia la loma del sur, lejos del cauce y del puente, y se quedan mirando",
   "vehículos que van y vienen por la carretera y cruzan el puente",
   "humo de fogón que sale de algunas casas",
   "de noche: ventanas, el salón, los postes de luz y los faros encendidos"
  ],
- "animado": "los vecinos caminan por las calles y los que platican se quedan de pie (posición = función de t), los vehículos van y vienen por la carretera y cruzan el puente, el humo de los fogones sube y se lo lleva el viento y, de noche, las ventanas tiemblan",
+ "animado": "los vecinos caminan por las calles y los que platican se quedan de pie (posición = función de t); si corre un lahar sobre la aldea, todos se van de prisa por las calles hacia la loma, lejos del cauce y del puente, y se quedan mirando, los vehículos van y vienen por la carretera y cruzan el puente, el humo de los fogones sube y se lo lleva el viento y, de noche, las ventanas tiemblan",
  "gente": true,
  "poses": [
   "caminar",

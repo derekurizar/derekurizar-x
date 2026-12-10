@@ -1,0 +1,186 @@
+{
+ "tipo": "monticulosparque",
+ "clase": "pieza",
+ "cuando": "parque arqueológico de lomas prehispánicas de tierra entre las casas de la ciudad (Kaminaljuyú): plazas, senderos, cerca y gente; las lomas se encienden",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del parque (un lugar del set, [lon, lat] o [x, y] en metros en un esquema). Publica «<id>.monticulo-1…N» (la cima, con lev; numerados desde la entrada: el orden en que se encienden), «<id>.entrada» (el portón, lado −u) y «<id>.centro»"
+  },
+  "area_ha": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    2,
+    30
+   ],
+   "defecto": 10,
+   "descripcion": "el área del predio en hectáreas: un rectángulo de proporción 1.3 : 1 (genérico: no es el contorno real; 10 ha ≈ 361 × 277 m). Las lomas crecen con él"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "giro del predio (grados; 0 = el lado largo va de oeste a este y el portón queda al oeste). Para verlo de tres cuartos desde la entrada: azimut ≈ rumbo − 60, elevación 25–35°, dist_m 350–600"
+  },
+  "monticulos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    3,
+    24
+   ],
+   "defecto": 9,
+   "descripcion": "cuántas lomas (ilustrativo: no es el conteo de ningún sitio y no se pone en pantalla como cifra). Las primeras forman dos conjuntos alrededor de dos plazas; si no caben todas, avisa"
+  },
+  "alto_max_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    3,
+    20
+   ],
+   "defecto": 12,
+   "descripcion": "el alto de la loma mayor en metros (las demás, del 30 al 100 %); ilustrativo: ninguna fuente da la altura de las lomas del parque"
+  },
+  "arboles": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.5,
+   "descripcion": "cuántos árboles genéricos en el suelo del parque (0 = ninguno, 1 ≈ 44), junto a la cerca y entre las lomas; nunca sobre ellas"
+  },
+  "senderos": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "los senderos de piedras (el perimetral, el central desde el portón y los ramales a las plazas) con bancas y faroles; trazo genérico"
+  },
+  "cerca": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la cerca de postes y largueros, el portón abierto con sus pilares y la caseta de la entrada"
+  },
+  "visitantes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 6,
+   "descripcion": "gente genérica que camina por los senderos (uno mira la loma mayor desde la plaza); ilustrativo. De noche el parque está cerrado: no hay nadie"
+  },
+  "encendido": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuántas lomas empiezan encendidas en el acento (0 = ninguna, 1 = todas), sin animar"
+  },
+  "encender_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que las lomas empiezan a encenderse una por una desde la entrada (ponlo en la frase que lo dice). Sin él, manda `encendido`, salvo que un evento `fase` escriba la fase «encender» de la pieza (0→1), que siempre manda"
+  },
+  "encender_dur": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    20
+   ],
+   "defecto": 3,
+   "descripcion": "cuánto tarda en encenderse la última loma desde `encender_s`"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: dónde caen las lomas sueltas, sus formas, los árboles y la gente"
+  }
+ },
+ "escalas": [
+  "ciudad",
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "arbol",
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "kaminaljuyu",
+  "tipo": "monticulosparque",
+  "lugar": [
+   -90.5455,
+   14.628
+  ],
+  "area_ha": 10,
+  "rumbo": 0,
+  "monticulos": 9,
+  "alto_max_m": 12,
+  "arboles": 0.5,
+  "senderos": true,
+  "cerca": true,
+  "visitantes": 6,
+  "encender_s": 1.0,
+  "encender_dur": 2.4,
+  "semilla": 1
+ },
+ "camara_prueba": {
+  "mira": "kaminaljuyu.centro",
+  "azimut": -60,
+  "elevacion": 30,
+  "dist": 470
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "predio rectangular de parque con su suelo moteado y su canto sobre la ciudad",
+  "lomas de tierra redondeadas y truncadas, de planta de plataforma gastada, con su erosión (un solo tono de tierra, sin pasto ni piedra)",
+  "dos plazas niveladas de tierra apisonada con sus conjuntos de lomas alrededor",
+  "senderos de piedras de varios tonos con orilla: perimetral, central y ramales a las plazas",
+  "bancas de madera y faroles a lo largo de los senderos",
+  "cerca de postes y tres largueros, portón abierto con pilares y caseta de la entrada",
+  "árboles genéricos en el suelo del parque",
+  "visitantes que caminan y uno que mira la loma mayor",
+  "anillo de luz al pie de cada loma que late al encenderse"
+ ],
+ "animado": "los visitantes caminan por los senderos en los dos sentidos; con `encender_s` (o la fase «encender» de un evento `fase`) las lomas pasan al acento una por una desde la entrada, cada una con un anillo de luz que late en su pie; «resaltar» la pieza las enciende todas y con `elemento` en «<id>.monticulo-N» solo esa; de noche el parque está cerrado, sin gente, con los faroles y la caseta encendidos",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "de_pie"
+ ],
+ "distancia_m": [
+  150,
+  1500
+ ],
+ "caja_m": [
+  361,
+  277,
+  14
+ ]
+}

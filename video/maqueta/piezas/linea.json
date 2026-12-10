@@ -20,7 +20,7 @@
     "linea",
     "acento"
    ],
-   "descripcion": "su color, del estilo (acento solo si es la protagonista)"
+   "descripcion": "su color, del estilo (acento solo si es la protagonista: su id en `protagonista` del mundo o en el global)"
   },
   "ancho_px": {
    "tipo": "numero",

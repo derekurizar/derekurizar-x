@@ -1,0 +1,202 @@
+{
+ "tipo": "zonasespiral",
+ "clase": "pieza",
+ "cuando": "la Ciudad de Guatemala entera a 1.5–9 km: sus 22 zonas por número (un lugar para la marca de cada una), el límite, la espiral y, con `vecinos`, Mixco y otros",
+ "parametros": {
+  "vestido": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "hoy",
+    "lamina"
+   ],
+   "defecto": "hoy",
+   "descripcion": "hoy: vías principales de OSM, techos bajos genéricos y carros en las vías primarias (fuera del límite las calles siguen, apagadas) · lamina: el plano, sin edificios ni vías, relieve claro, solo límites y espiral; con `vecinos`, cada vecino lleva sus calles de OSM en tinta fina y su borde (a medias hasta que se enciende) y conserva su tono: se lee APARTE de la capital (la 19, isla dentro de Mixco)"
+  },
+  "zonas": {
+   "tipo": "lista",
+   "requerido": false,
+   "descripcion": "las zonas que se dibujan, por número («1», «2»… «14» para 1954); sin ella, las 22 de hoy (1–19, 21, 24, 25). La 20, la 22 y la 23 no existen y no se dibujan"
+  },
+  "encendidas": {
+   "tipo": "lista",
+   "requerido": false,
+   "descripcion": "las zonas que ya están encendidas (el acento LLENO, que se lee de 2.6 a 9 km; sus techos se tiñen) desde el principio; las demás de `zonas` las enciende la fase «encender» en orden numérico, cada una con un destello"
+  },
+  "limites": {
+   "tipo": "texto",
+   "requerido": false,
+   "defecto": "centros",
+   "descripcion": "de dónde salen los polígonos: la ruta (desde la raíz) de la respuesta de Overpass con `out geom` de las relaciones admin_level 8 (y, si la trae, la admin_level 6 «Guatemala») o un GeoJSON con properties.name «Zona N» · «centros»: APROXIMACIÓN por cercanía a los centros de OSM recortada al municipio de geoBoundaries (avisa; el pie dice «límites aproximados»)"
+  },
+  "espiral": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto de la espiral se ve sin evento (0 = nada); la fase «espiral» manda (evento fase {pieza, nombre: \"espiral\", de: 0, a: 1, dur})"
+  },
+  "vueltas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    5
+   ],
+   "defecto": 2.5,
+   "descripcion": "las vueltas de la espiral idealizada (el eje directriz, no un trazo por los centros)"
+  },
+  "radio_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    15000
+   ],
+   "defecto": 0,
+   "descripcion": "hasta dónde llega la espiral desde el centro de la zona 1 (0 = hasta la zona visible más lejana)"
+  },
+  "inicio_rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 90,
+   "descripcion": "hacia dónde sale la espiral de la zona 1 (0 = este, 90 = norte); gira contra las agujas del reloj"
+  },
+  "color_espiral": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "secundario",
+    "linea",
+    "acento"
+   ],
+   "defecto": "secundario",
+   "descripcion": "el color de la espiral y su flecha (el acento ya es de las zonas encendidas)"
+  },
+  "carros": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "cuántos carros van por las vías primarias y la calzada (solo en hoy; ilustran, no cuentan)"
+  },
+  "techos": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "cuántos techos bajos genéricos cubren la ciudad (solo en hoy; más densos donde hay más calles)"
+  },
+  "suelo_propio": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: su suelo cubre también el centro (un solo tono para todo el valle), en UNA malla cosida al suelo del set: el borde de la caja del set (el agua del exterior, la costura de tinta) no asoma · false: en el centro se ve el suelo del set (para juntarla con calles y edificios del set)"
+  },
+  "vecinos": {
+   "tipo": "lista",
+   "requerido": false,
+   "descripcion": "municipios de al lado cuyo suelo, vías y techos se dibujan fuera del límite (geoBoundaries ADM2): mixco, villa-nueva, san-miguel-petapa, santa-catarina-pinula, chinautla, villa-canales (los dos últimos recortados al suelo de la pieza; las vías de OSM llegan hasta lat 14.48). El orden es el de la fase «vecinos». En la lámina, sus calles (troncal a terciaria) en tinta fina y su borde sin el tramo que corre sobre el límite de la capital: `vecinos: [\"mixco\"]` rodea la isla de la 19 con las calles de Mixco. Sin ella, la pieza de siempre"
+  },
+  "vecinos_encendidos": {
+   "tipo": "lista",
+   "requerido": false,
+   "descripcion": "los de `vecinos` que empiezan encendidos (hoy: sus vías y techos como los de adentro, con su borde; lámina: su borde y sus calles llenos); los demás los enciende la fase «vecinos» (evento fase {pieza, nombre: \"vecinos\", de: 0, a: 1, dur}) en el orden de la lista, cada uno de golpe con un destello en el acento (la isla de la 19 no destella con Mixco)"
+  },
+  "bordes_vecinos": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "cada vecino encendido con su borde fino de tinta (geoBoundaries); el límite de la capital sigue en su línea gruesa"
+  },
+  "zonas_tenue": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto se tiñen las 22 zonas y sus bordes (1 = como siempre; 0.3 = tenues, para que no compitan con la mancha de los vecinos; 0 = solo un borde leve)"
+  }
+ },
+ "escalas": [
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "carro",
+  "bus"
+ ],
+ "base_prueba": "ciudad_capital",
+ "camara_prueba": {
+  "mira": [
+   -90.5475,
+   14.6465
+  ],
+  "azimut": 72,
+  "elevacion": 38,
+  "dist": 8000
+ },
+ "distancia_m": [
+  1500,
+  9000
+ ],
+ "caja_m": [
+  26000,
+  25000,
+  600
+ ],
+ "nivel": "escenario",
+ "contiene": [
+  "el suelo del valle con su relieve (Mapzen) en todo el municipio y alrededor, en una sola malla cosida al suelo del set (sin el borde de la caja); con vecinos, hasta Mixco, Villa Nueva y los de al lado",
+  "las 22 zonas como láminas con borde de tinta: apagadas, un tinte tenue; encendidas, el acento lleno con su tono propio, y se encienden por número con un destello (tenues con zonas_tenue)",
+  "el límite del municipio en una línea más gruesa (geoBoundaries u OSM), con un halo que pulsa al resaltarlo",
+  "la espiral idealizada desde la zona 1, contra las agujas del reloj, con su flecha en la punta",
+  "las vías de OSM (troncales, primarias, secundarias y terciarias), apagadas fuera del límite y encendidas en cada vecino que se enciende",
+  "techos bajos genéricos donde hay calles, con ventanas que se encienden de noche; los de una zona encendida, teñidos con ella; en un vecino encendido, tan densos como adentro",
+  "la calzada Aguilar Batres, que se aviva entera (halo, orla de tinta y su línea clara) con `resaltar` elemento «<id>.calzada» o la fase-pulso «calzada»",
+  "los municipios vecinos (geoBoundaries) con su borde fino de tinta, que se encienden uno por uno con un destello en el acento (la isla de la 19 queda fuera del destello y del velo de Mixco); en la lámina, con sus calles de OSM en tinta fina y su propio tono, para que la 19 se lea como una isla rodeada de Mixco",
+  "carros y buses que circulan por las vías primarias, la calzada Aguilar Batres y (con vecinos) la Calzada Roosevelt hacia Mixco",
+  "un lugar por zona dibujada para la marca de su número (la capa lo escribe; el 3D no lleva texto): «<id>.zona-N», un punto adentro de su polígono (el centro de OSM si cae adentro; si no, el más alejado del borde; y si queda fuera de la caja del set, el más adentro de la parte de la zona que sí cae en ella, a ≥ 150 m de su filo) y «<id>.numero-N», dónde va el número en la toma de la lámina entera a 6–9 km (bien adentro de esa parte y lo más cerca del centro de lo que la lámina enseña, para que quepan más números en el cuadro); la zona sin parte en la caja (la 19, isla dentro de Mixco; la 17, 18, 21, 24 y 25; con `limites: \"centros\"` también la 2 y la 16) lleva los dos en su propio punto de adentro, sobre el suelo propio de la pieza. La pieza los entrega todos, pero el núcleo aún publica solo los de dentro de la caja del set: los de fuera esperan a que lo haga (el resolver lo avisa) y mientras tanto se avivan con la fase-pulso «zona-N»"
+ ],
+ "animado": "carros y buses por las vías primarias y las calzadas; las zonas se encienden (con un destello), la espiral se dibuja y los vecinos se encienden con sus fases («encender», «espiral», «vecinos»); las fases-pulso (0 → 1: sube y se apaga) «limite», «calzada», «zona-N» y «municipio-<vecino>» avivan la línea gruesa, la calzada, esa zona o ese vecino también donde el núcleo no publica lugares (fuera de la caja del set: la 2, la 19, la 21…); «resaltar» con elemento «<id>.zona-N», «<id>.limite», «<id>.calzada» o «<id>.municipio-<vecino>» hace lo mismo con los que caen dentro de la caja · el número de cada zona va en una MARCA de la capa anclada a «<id>.numero-N» (o «<id>.zona-N»): con la fase «encender» de `de` a `a` en `dur`, la j-ésima zona apagada (en orden numérico, j = 0…k−1 de las k que no están en `encendidas`) se prende entre el avance j/k y (j+1)/k; su marca entra en ese tramo",
+ "gente": false,
+ "ejemplo": {
+  "id": "ciudad",
+  "tipo": "zonasespiral",
+  "vestido": "hoy",
+  "encendidas": [
+   "1",
+   "19"
+  ],
+  "espiral": 0,
+  "limites": "centros",
+  "vecinos": [
+   "mixco",
+   "villa-nueva",
+   "san-miguel-petapa",
+   "santa-catarina-pinula"
+  ],
+  "vecinos_encendidos": [
+   "mixco",
+   "villa-nueva"
+  ],
+  "zonas_tenue": 0.35
+ }
+}

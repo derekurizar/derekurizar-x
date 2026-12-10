@@ -1,0 +1,124 @@
+{
+ "version": 1,
+ "fecha": "2026-12-08T11:15:40",
+ "momento": "entrega",
+ "nucleo": {
+  "video/maqueta/motor.js": "8997aafe4bc5700bedf5e399c3291da0a873fed8",
+  "video/maqueta/capa.js": "88ebedcb524d7b469822678c3f7f4178dac5e676"
+ },
+ "tipos": {
+  "actor": {
+   "video/maqueta/piezas/actor.js": "5e871e510384d9920d16592a0ad573a4b8dae7a8",
+   "video/maqueta/piezas/actor.json": "96c8cd17fcd9a47755bd7d2556cfb07959cd7ed2",
+   "scripts/maqueta_tipos/actor.py": "42c18f8efebd38db64c5964cae4256d104766ae9"
+  },
+  "ambiente": {
+   "video/maqueta/piezas/ambiente.js": "393c5fe3f4b7c9c3d7e896e6c7657c691f7bfe87",
+   "video/maqueta/piezas/ambiente.json": "672d292ec7ba1518773b62f2cab0de645b94fb68",
+   "scripts/maqueta_tipos/ambiente.py": "801244ff665fa50a4f4f2d76662e95454bbd42e6"
+  },
+  "arbol": {
+   "video/maqueta/objetos/arbol.js": "004743e1b779c3bc60eb41398e140ad6a9c969d3",
+   "video/maqueta/objetos/arbol.json": "c5c1ab9bf85ca20790026e9030584fb817859e3b"
+  },
+  "bicicleta": {
+   "video/maqueta/objetos/bicicleta.js": "ede1bd68163588fc75bda16f34ac079e8ab7fa0d",
+   "video/maqueta/objetos/bicicleta.json": "bac72ce2a48c54fba9ceef8a0eda0d1f9308241b"
+  },
+  "bulevar1890": {
+   "video/maqueta/piezas/bulevar1890.js": "c40fe2837e88d56ebdd72b30765ea14e2e22a80d",
+   "video/maqueta/piezas/bulevar1890.json": "c53109a5faed18038865daa7c7a3715d15ec2e9e",
+   "scripts/maqueta_tipos/bulevar1890.py": "673f304a34caceace666e80e583bbb1ae1ad1480"
+  },
+  "bus": {
+   "video/maqueta/objetos/bus.js": "3f702dd462cdcc81de430c3cad73391be15cbbab",
+   "video/maqueta/objetos/bus.json": "b3568c39783794f9de8e491aa49414551cd3acab"
+  },
+  "carro": {
+   "video/maqueta/objetos/carro.js": "e6fd84ff7a4f28f9266744ed40dffd5977da843b",
+   "video/maqueta/objetos/carro.json": "82c524844dcfd083bef241c0ebae46b7945b7698"
+  },
+  "carruaje": {
+   "video/maqueta/objetos/carruaje.js": "d68aefe38b6bd2779f944f571e1c54574c21b057",
+   "video/maqueta/objetos/carruaje.json": "b29a489559b3b73587554da188963f69d08e6b0a"
+  },
+  "ciudad": {
+   "video/maqueta/mundos/ciudad.js": "5823cd78ee23a8b1fc1e9960376a3b7fac7408cd",
+   "video/maqueta/mundos/ciudad.json": "cba2c01feae007035c7f080e1574b8f7cc492342",
+   "scripts/maqueta_tipos/ciudad.py": "2e715bed3b83b65b8670e91b380615b08e57edd5"
+  },
+  "ciudadcolonial": {
+   "video/maqueta/piezas/ciudadcolonial.js": "0f5af4dc65e21dd3996a57938772fbbc1ccdad52",
+   "video/maqueta/piezas/ciudadcolonial.json": "3cb2128c462b5778edcd350d417499d201bced06",
+   "scripts/maqueta_tipos/ciudadcolonial.py": "5029e8efa5aa26929dd0dc889a04d6648b29b2f9"
+  },
+  "encender": {
+   "video/maqueta/eventos/encender.js": "a29036865d5d0b5345837995c8d61f48cef86ff8",
+   "video/maqueta/eventos/encender.json": "de8cc573006206a9ba77e1cc589cc39afc7fe696",
+   "scripts/maqueta_tipos/encender.py": "bc5fa748295eb4bf35d5e8426e0d55d561e1a096"
+  },
+  "esquema": {
+   "video/maqueta/mundos/esquema.js": "8ae6f20853c0f1f4a7c3b3e6d8f0c7074b8822ec",
+   "video/maqueta/mundos/esquema.json": "34fb2b376e374c75ac84a007d7947cfb429023b5",
+   "scripts/maqueta_tipos/esquema.py": "b191d4a386a54e4f49ac2e1f60313e012f228864"
+  },
+  "fase": {
+   "video/maqueta/eventos/fase.js": "1a3a5c693331d8a8b4c1226499127e5af50b94b0",
+   "video/maqueta/eventos/fase.json": "38ddf9623f5012d8bc030bdf0de2ee47705e03f8",
+   "scripts/maqueta_tipos/fase.py": "7974d3b9b491a4ebf24cf7c8fa60b551242969fa"
+  },
+  "linea": {
+   "video/maqueta/piezas/linea.js": "56418604239c18230bfc184c27e2a1557a7ae370",
+   "video/maqueta/piezas/linea.json": "ab60fe568ec1045fd511fb3b8301ed64d43b0aa1",
+   "scripts/maqueta_tipos/linea.py": "6808bcf6c52cd00695ec5cd93ceb5fe005959b11"
+  },
+  "luces": {
+   "video/maqueta/piezas/luces.js": "6e7d86f4b1875c1183462fe2f6ba995ef8fa5b09",
+   "video/maqueta/piezas/luces.json": "48ad32e3442a6327c3efb60cce18adc6efa6f23d",
+   "scripts/maqueta_tipos/luces.py": "257eb96d7317e7a583b17413079912cf4413bfe1"
+  },
+  "mujer": {
+   "video/maqueta/objetos/mujer.js": "2cff345bbce2555f6c9fd0c830327de213ffa7ac",
+   "video/maqueta/objetos/mujer.json": "a9d198f274606c9cf422556a1cd32aeab08febb8"
+  },
+  "oficinaplanos": {
+   "video/maqueta/piezas/oficinaplanos.js": "a7010ad869fa0058c4766696414ae3c51eb910f2",
+   "video/maqueta/piezas/oficinaplanos.json": "2f6d370498af76c6a6156b864b156919d77a1294",
+   "scripts/maqueta_tipos/oficinaplanos.py": "ab849a917877d08419258a3d12607c952034ec14"
+  },
+  "pais": {
+   "video/maqueta/mundos/pais.js": "b32d6ba0a45aa1f7f00238215ab90bd23e884103",
+   "video/maqueta/mundos/pais.json": "8dc09d182a40c7abb85b5d620764397100787d2d",
+   "scripts/maqueta_tipos/pais.py": "3ce1fbc0cac2fbcb52dbcf14532a276854ef1a4e"
+  },
+  "persona": {
+   "video/maqueta/objetos/persona.js": "0818830f096d542d67db11b4c284d7c162961509",
+   "video/maqueta/objetos/persona.json": "0086c09c084af6bc31f63f947284deaae2e8c62e"
+  },
+  "pulso": {
+   "video/maqueta/anotaciones/pulso.js": "83b1c3e69be52fc640c0e28cb2efc80d79507974",
+   "video/maqueta/anotaciones/pulso.json": "a82d92eee64ef65d94ef9fb3e7da28a9b42ade1e",
+   "scripts/maqueta_tipos/pulso.py": "d32f0116085642f700ef5fc55db1abb0a9fbc234"
+  },
+  "resaltar": {
+   "video/maqueta/eventos/resaltar.js": "8bb2f24187931d9a05190e7f931762bbf5265c83",
+   "video/maqueta/eventos/resaltar.json": "50872c538c1a97c8f990b6bd838ae542e15b76c7",
+   "scripts/maqueta_tipos/resaltar.py": "3ae57d93ee7593b9ec9fe01f93df170665851d03"
+  },
+  "terremoto": {
+   "video/maqueta/eventos/terremoto.js": "c63e5ad8164e35ca060e2e7d77b03155cbe05d78",
+   "video/maqueta/eventos/terremoto.json": "11de6fccb7703a7359e9670cf15c583fdafd1b12",
+   "scripts/maqueta_tipos/terremoto.py": "bba9d7d92d2e30635008f32b06d5a07928da0ae2"
+  },
+  "trazar": {
+   "video/maqueta/eventos/trazar.js": "2f3f4f4da3e76c67c0af78f33fe16d049957064e",
+   "video/maqueta/eventos/trazar.json": "9fbe8fd5ec22c66d5166be7a06d5a930eb373c5a",
+   "scripts/maqueta_tipos/trazar.py": "d81959992dd69e2369a25a6d7d66f30af895871f"
+  },
+  "zonasespiral": {
+   "video/maqueta/piezas/zonasespiral.js": "2a3572f4fdd1b012e82dc7229c60533bd5aa0860",
+   "video/maqueta/piezas/zonasespiral.json": "7f9f2ef68eeb9e7c4c11f7ddadf823848c5d3673",
+   "scripts/maqueta_tipos/zonasespiral.py": "f9c568527512f5d2165cf9f5866e34145bf53747"
+  }
+ }
+}

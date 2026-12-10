@@ -1,0 +1,51 @@
+{
+ "tipo": "quetzal",
+ "clase": "objeto",
+ "cuando": "el quetzal: macho verde de pecho rojo y cola muy larga (o hembra); se posa, vuela o sale de la percha a tomar un fruto al vuelo",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 0.95,
+  "ancho_m": 0.62,
+  "alto_m": 0.36
+ },
+ "ejemplo": {
+  "objeto": "quetzal"
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "cuerpo verde con el pecho y el vientre rojos (macho) o grises (hembra)",
+  "cabeza redonda con la cresta de casco, los ojos y el pico corto amarillo (oscuro en la hembra)",
+  "alas cerradas con cobertoras verdes y primarias oscuras, o abiertas en vuelo",
+  "cola corta clara por debajo y cuatro cintas largas que se cruzan (solo el macho; largo sin rotular)",
+  "patas cortas que agarran la percha",
+  "percha de bosque nuboso: rama con musgo y barbas, una bromelia, hojas y frutos chicos y oscuros sueltos (se apaga con `pose_param: {tronco: 0}`)",
+  "el fruto que toma, en el pico hasta tragarlo"
+ ],
+ "animado": "`posado`: mira a los lados, respira, se acomoda las alas y la cola cuelga y se mece; `vuela`: el cuerpo horizontal, aletea ≈ 3 Hz con un leve sube y baja y las cintas ondean detrás con retraso; `come` (ciclo de `periodo` s, 8 por defecto; `fase` 0–1): posado ≈ 3.4 s, sale, se cierne frente al fruto y lo toma al vuelo sin posarse, vuelve a la percha y lo traga con dos cabeceos",
+ "gente": false,
+ "distancia_m": [
+  1,
+  12
+ ],
+ "caja_m": [
+  0.95,
+  0.9,
+  0.62
+ ],
+ "poses": [
+  "posado",
+  "vuela",
+  "come",
+  "posado_hembra",
+  "vuela_hembra",
+  "come_hembra"
+ ],
+ "notas": "Actor con `lugar` (quieto, `rumbo` hacia donde mira) para `posado` y `come`: el origen es donde se paran las patas (el lomo de su rama propia; sobre el árbol de otra pieza, `lev_m` a la altura de una rama y `pose_param: {tronco: 0}` apaga la percha propia). Para `vuela`, actor con `puntos` o `desde`/`hacia` y `lev_m` (sin pose y en marcha vuela solo). Macho: `variante` 0; hembra: `variante: 1` y las poses `posado_hembra`, `vuela_hembra`, `come_hembra` (sin cintas, pecho gris, pico oscuro, cresta chica). En `come` deja la percha a los 3.4 s de su reloj: `pose_desde` = el segundo de la frase − 3.4; `pose_param.periodo` (s) ajusta el ciclo. Real ≈ 0.36 m de cuerpo más las cintas (`tamano` 1, de 1 a 12 m); en una ladera a 1–3 km, `tamano` 40–120 (ilustrativo). Lo que NO afirma: el largo de la cola (las cintas no se rotulan), un «vuelo ondulante» (es aleteo con un leve sube y baja), el color exacto del fruto (chico, oscuro y suelto, genérico). Sin luces: de noche el plumaje se aclara para leerse. Sin texto."
+}

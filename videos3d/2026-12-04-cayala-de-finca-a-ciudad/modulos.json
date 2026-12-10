@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "fecha": "2026-12-04T14:04:22",
+ "momento": "entrega",
+ "nucleo": {
+  "video/maqueta/motor.js": "8997aafe4bc5700bedf5e399c3291da0a873fed8",
+  "video/maqueta/capa.js": "5b177e1c740710c8f6a8c892a3aded0645a73811"
+ },
+ "tipos": {
+  "actor": {
+   "video/maqueta/piezas/actor.js": "5e871e510384d9920d16592a0ad573a4b8dae7a8",
+   "video/maqueta/piezas/actor.json": "a52aa4ec7a1f4e97504caf10432cdf3426aed1c8",
+   "scripts/maqueta_tipos/actor.py": "8c171bccc99cc4cb0427f66b84fbdcd3685ae850"
+  },
+  "agua": {
+   "video/maqueta/piezas/agua.js": "bf349b83ab1c6aebca8e41e4b120962bdcb60495",
+   "video/maqueta/piezas/agua.json": "3a37f085d08e27dd40f0ed0489fe9ed9fbb47a39",
+   "scripts/maqueta_tipos/agua.py": "c49e73494022e0358790b86af7c7ef813e27389e"
+  },
+  "arbol": {
+   "video/maqueta/objetos/arbol.js": "004743e1b779c3bc60eb41398e140ad6a9c969d3",
+   "video/maqueta/objetos/arbol.json": "c5c1ab9bf85ca20790026e9030584fb817859e3b"
+  },
+  "arboladotraficoosm": {
+   "video/maqueta/piezas/arboladotraficoosm.js": "844fc3de6f873724a9e85d6f90c695932f4733de",
+   "video/maqueta/piezas/arboladotraficoosm.json": "8c2fbd7d09bbc828c4d3be798a58742c082947f9",
+   "scripts/maqueta_tipos/arboladotraficoosm.py": "26efe506902650cf8287bb3acd797bb83e395b9c"
+  },
+  "bicicleta": {
+   "video/maqueta/objetos/bicicleta.js": "ede1bd68163588fc75bda16f34ac079e8ab7fa0d",
+   "video/maqueta/objetos/bicicleta.json": "bac72ce2a48c54fba9ceef8a0eda0d1f9308241b"
+  },
+  "calles": {
+   "video/maqueta/piezas/calles.js": "bb638ad53db30bdb2da6a322ced46363b461e1db",
+   "video/maqueta/piezas/calles.json": "42da456792761af61b8af8d187b53ec8ed25a2c4",
+   "scripts/maqueta_tipos/calles.py": "aca300acc7f33f11d36d3ad010eda367f6764602"
+  },
+  "carro": {
+   "video/maqueta/objetos/carro.js": "e6fd84ff7a4f28f9266744ed40dffd5977da843b",
+   "video/maqueta/objetos/carro.json": "82c524844dcfd083bef241c0ebae46b7945b7698"
+  },
+  "ciudad": {
+   "video/maqueta/mundos/ciudad.js": "5823cd78ee23a8b1fc1e9960376a3b7fac7408cd",
+   "video/maqueta/mundos/ciudad.json": "cba2c01feae007035c7f080e1574b8f7cc492342",
+   "scripts/maqueta_tipos/ciudad.py": "2e715bed3b83b65b8670e91b380615b08e57edd5"
+  },
+  "coberturaceldas": {
+   "video/maqueta/piezas/coberturaceldas.js": "e94413fef562db19195e58c347aab61bd65e9264",
+   "video/maqueta/piezas/coberturaceldas.json": "28a13ddd1162553e67497c545c2cd2e0b2d79e85",
+   "scripts/maqueta_tipos/coberturaceldas.py": "fd672e20164235202025f26777be6aba5467a0a6"
+  },
+  "edificios": {
+   "video/maqueta/piezas/edificios.js": "70674f33e3c4e907738ff065a7e01b5c945fb9a3",
+   "video/maqueta/piezas/edificios.json": "246cd3b4c8c02909f4c340ae3155d6029097ff22",
+   "scripts/maqueta_tipos/edificios.py": "0474770482c1e9b728d9faa562b67cda24ac0c6c"
+  },
+  "mujer": {
+   "video/maqueta/objetos/mujer.js": "2cff345bbce2555f6c9fd0c830327de213ffa7ac",
+   "video/maqueta/objetos/mujer.json": "a9d198f274606c9cf422556a1cd32aeab08febb8"
+  },
+  "persona": {
+   "video/maqueta/objetos/persona.js": "0818830f096d542d67db11b4c284d7c162961509",
+   "video/maqueta/objetos/persona.json": "0086c09c084af6bc31f63f947284deaae2e8c62e"
+  },
+  "resaltar": {
+   "video/maqueta/eventos/resaltar.js": "8bb2f24187931d9a05190e7f931762bbf5265c83",
+   "video/maqueta/eventos/resaltar.json": "50872c538c1a97c8f990b6bd838ae542e15b76c7",
+   "scripts/maqueta_tipos/resaltar.py": "3ae57d93ee7593b9ec9fe01f93df170665851d03"
+  },
+  "sueloosm": {
+   "video/maqueta/piezas/sueloosm.js": "7e5e05b707870bcc1cca717461e0265b742a3aa0",
+   "video/maqueta/piezas/sueloosm.json": "55802f3cb648b17164baf06eb46387cf388ef697",
+   "scripts/maqueta_tipos/sueloosm.py": "ddf8ca9373b83939b61b0ca4b2210e9f729a2c01"
+  },
+  "vidacallesosm": {
+   "video/maqueta/piezas/vidacallesosm.js": "52dcf4758e2151b385c490aa2931d523fb5eb73f",
+   "video/maqueta/piezas/vidacallesosm.json": "1a1fd0a17a7bd5033308b62bc20dacc2892e1d5a",
+   "scripts/maqueta_tipos/vidacallesosm.py": "ece39b18316a896c1673c904aab5158c6043698c"
+  }
+ }
+}

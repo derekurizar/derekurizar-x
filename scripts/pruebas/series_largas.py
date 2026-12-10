@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Pruebas de las series largas (decisión del usuario, 2026-12-05): toda serie va en 2–3 partes de hasta 6 min y sus
-partes no van a YouTube; a YouTube va solo el video completo. Sin render, sin red, sin créditos; todo sobre copias en un
+"""Pruebas de las series largas (decisión del usuario, 2026-12-05): toda serie va en 2–3 partes (de hasta 3 min desde el
+2026-12-08, el tope de Instagram) y sus partes no van a YouTube; a YouTube va solo el video completo. Sin render, sin red, sin créditos; todo sobre copias en un
 temporal. Lo empezado antes de video.SERIE_LARGA_DESDE conserva sus reglas.
 
   video      rangos_parte, es_parte_serie, plataformas_de y caption.md sin Shorts en una parte
-  serie      rango de partes por fecha (SE1, M16), objetivo y total ≥ 600 s, preparar rechaza 4 partes o poco total
+  serie      rango de partes por fecha (SE1, M16), objetivo de 90–150 s (sin total mínimo), preparar rechaza 4 partes o un objetivo de más
   parte      la maqueta de La Espiga como parte de una serie nueva: V4/SE7 con su objetivo, sin caption.shorts ni «(N/M)»
-  formatos   historia.aplicar_formato y explica.formato_de de una parte nueva (tope 360 s, escenas y hechos escalados)
-  video3d    --serie llega a 360 s y un video suelto no; S3D4 y V5 sin Shorts en una parte
-  anuncio    AD2 mide contra 360 s en una parte y contra 180 s en lo demás
+  formatos   historia.aplicar_formato y explica.formato_de de una parte nueva (tope 180 s, escenas y hechos escalados)
+  video3d    una parte de serie y un video suelto, los dos hasta 180 s; S3D4 y V5 sin Shorts en una parte
+  anuncio    AD2 mide contra 180 s en una parte y en lo demás
   agenda     AG8 con las plataformas de cada espacio (parte sin YouTube, el video completo solo en YouTube)
 
 Uso: python3 scripts/pruebas/series_largas.py [-v]. Exit 0 ok · 1 falla.
@@ -58,16 +58,16 @@ def escribir(p, o):
 
 
 def parte_st(fecha=NUEVA, n=1, de=3, **kw):
-    return dict({"fecha": fecha, "formato": "historia-serie", "objetivo_s": 240, "serie": {"parte": n, "de": de, "slug": "x"}}, **kw)
+    return dict({"fecha": fecha, "formato": "historia-serie", "objetivo_s": 120, "serie": {"parte": n, "de": de, "slug": "x"}}, **kw)
 
 
 # ---------- video ----------
 def prueba_video():
-    r = VD.rangos_parte(240)
-    ok((r["OBJETIVO_MIN_S"], r["OBJETIVO_AVISO_S"], r["OBJETIVO_DURO_S"]) == (192, 264, 288), "rangos_parte(240): %s" % r)
-    ok(VD.rangos_parte(300)["OBJETIVO_DURO_S"] == VD.PARTE_SERIE_MAX_S == 360, "rangos_parte(300): el 1.2× es el tope de 360 s")
-    ok(VD.rangos_parte(300)["PALABRAS_DURO"][1] <= round(350 * VD.PALABRAS_POR_MIN / 60), "las palabras nunca pasan de lo que cabe en 360 s")
-    ok(VD.escenas_max_parte(240) > 19 and VD.escala_parte(4, 90, 240) == 11, "escenas y hechos escalan con el objetivo")
+    r = VD.rangos_parte(120)
+    ok((r["OBJETIVO_MIN_S"], r["OBJETIVO_AVISO_S"], r["OBJETIVO_DURO_S"]) == (96, 132, 144), "rangos_parte(120): %s" % r)
+    ok(VD.rangos_parte(150)["OBJETIVO_DURO_S"] == VD.PARTE_SERIE_MAX_S == 180, "rangos_parte(150): el 1.2× es el tope de 180 s (Instagram)")
+    ok(VD.rangos_parte(150)["PALABRAS_DURO"][1] <= round(170 * VD.PALABRAS_POR_MIN / 60), "las palabras nunca pasan de lo que cabe en 180 s")
+    ok(VD.escenas_max_parte(150) > 19 and VD.escala_parte(4, 90, 150) == 7, "escenas y hechos escalan con el objetivo")
     ok(VD.es_parte_serie(parte_st()) and not VD.es_parte_serie(parte_st(VIEJA)) and not VD.es_parte_serie({"fecha": NUEVA}),
        "es_parte_serie: solo una parte de una serie desde el 2026-12-05")
     ok([k for k, _ in VD.plataformas_de(parte_st())] == ["tiktok", "instagram", "facebook"]
@@ -88,10 +88,10 @@ def prueba_video():
 def prueba_serie():
     ok(SE.rango_partes(False, NUEVA) == SE.rango_partes(True, NUEVA) == (2, 3), "desde el 2026-12-05: 2–3 partes (también en caso)")
     ok(SE.rango_partes(False, VIEJA) == (3, 5) and SE.rango_partes(True, VIEJA) == (3, 8), "antes: 3–5 (caso 3–8)")
-    ok(SE.objetivo_defecto(3, False) == 240 and SE.objetivo_defecto(3, True) == 300 and SE.objetivo_defecto(2, False) == 300,
-       "objetivo por defecto: 240 s, 300 en caso o con 2 partes")
-    ok(SE.objetivo_rango(2) == (300, 300) and SE.objetivo_rango(3) == (200, 300), "objetivo: de ⌈600/M⌉ a 300 s")
-    ok(SE.rango_parte(parte_st(n=3, de=3, objetivo_s=300), True) == (240, 360), "SE7: la última parte suma su resumen sin pasar de 360 s")
+    ok(SE.objetivo_defecto(3, False) == SE.objetivo_defecto(3, True) == SE.objetivo_defecto(2, False) == 150,
+       "objetivo por defecto: 150 s (2026-12-08)")
+    ok(SE.objetivo_rango(2) == SE.objetivo_rango(3) == (90, 150), "objetivo: de 90 a 150 s, con 2 o 3 partes")
+    ok(SE.rango_parte(parte_st(n=3, de=3, objetivo_s=150), True) == (120, 180), "SE7: la última parte suma su resumen sin pasar de 180 s")
     ok(SE.rango_parte(parte_st(VIEJA, formato="historia-caso"), False) == SE.DURACION_CASO, "SE7: una serie vieja conserva su formato")
     enc = leer(os.path.join(RAIZ, "sesiones", "_fixture_serie", "encuadre.json"))
     cuatro = json.loads(json.dumps(enc))
@@ -101,19 +101,19 @@ def prueba_serie():
     dos = json.loads(json.dumps(enc))
     dos["serie"]["partes"] = dos["serie"]["partes"][:2]
     dos["serie"]["partes"][-1]["puente"] = None
-    f, _ = SE.revisar_plan(dos, "historia", fecha=NUEVA, objetivo_s=240)
-    ok(any("juntan 480 s" in x for x in f), "SE1: 2 partes de 240 s no llegan a los 600 s del video completo (%s)" % f[:2])
-    f, _ = SE.revisar_plan(enc, "historia", fecha=NUEVA, objetivo_s=240)
-    ok(not [x for x in f if "partes" in x and x.startswith("SE1")], "SE1: 3 partes de 240 s pasan (%s)" % f[:2])
+    f, _ = SE.revisar_plan(dos, "historia", fecha=NUEVA, objetivo_s=120)
+    ok(not [x for x in f if "juntan" in x], "SE1: 2 partes de 120 s pasan: la serie ya no junta 600 s (%s)" % f[:2])
+    f, _ = SE.revisar_plan(enc, "historia", fecha=NUEVA, objetivo_s=150)
+    ok(not [x for x in f if "partes" in x and x.startswith("SE1")], "SE1: 3 partes de 150 s pasan (%s)" % f[:2])
     base = {"version": 1, "slug": "x", "tema": "t", "motor": "historia", "carpeta": "series/x", "trabajo": "sesiones/serie-x",
             "paleta": "cielo", "musica": "cielo-1", "modo": "caso"}
     f = SE.revisar_serie(dict(base, fecha="2026-11-06", partes=[{"n": i} for i in range(1, 8)]))
     ok(not [x for x in f if "partes (van" in x], "M16: una serie de caso de 7 partes de antes del 2026-12-05 sigue valiendo (%s)" % f)
-    f = SE.revisar_serie(dict(base, fecha=NUEVA, objetivo_s=300, partes=[{"n": i} for i in range(1, 5)]))
+    f = SE.revisar_serie(dict(base, fecha=NUEVA, objetivo_s=150, partes=[{"n": i} for i in range(1, 5)]))
     ok(any("4 partes (van 2–3)" in x for x in f), "M16: una serie nueva de 4 partes falla (%s)" % f)
     f = SE.revisar_serie(dict(base, fecha=NUEVA, objetivo_s=200, partes=[{"n": 1}, {"n": 2}]))
-    ok(any("objetivo_s" in x for x in f), "M16: 2 partes de 200 s no juntan 600 s (%s)" % f)
-    for extra, que in ((["--partes", "4"], "4 partes"), (["--partes", "2", "--duracion", "240"], "2 partes de 240 s")):
+    ok(any("objetivo_s" in x for x in f), "M16: un objetivo de 200 s pasa de 150 (%s)" % f)
+    for extra, que in ((["--partes", "4"], "4 partes"), (["--partes", "2", "--duracion", "240"], "partes de 240 s (pasan de 150)")):
         r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "serie.py"), "preparar", "Tema de prueba", "--slug", "zz-serie-larga",
                             "--trabajo", os.path.join(TMP, "s"), "--carpeta", os.path.join(TMP, "sc")] + extra, capture_output=True, text=True)
         ok(r.returncode == 2 and not os.path.exists(os.path.join(TMP, "sc", "serie.json")), "preparar rechaza %s (exit %d)" % (que, r.returncode))
@@ -129,18 +129,18 @@ def prueba_parte():
     for a in (("plan", st_, "--check", "--aprobar"), ("cobertura", st_, "--check")):
         r = py("scripts/serie.py", *a)
         ok(r.returncode == 0, "serie.py %s: %s" % (a[0], (r.stdout + r.stderr)[-300:]))
-    # la misma serie, fechada el día de la regla y con partes de 240 s
+    # la misma serie, fechada el día de la regla y con partes de 120 s
     S = leer(os.path.join(sc, "serie.json"))
-    S.update(fecha=NUEVA, objetivo_s=240)
+    S.update(fecha=NUEVA, objetivo_s=120)
     escribir(os.path.join(sc, "serie.json"), S)
     st = leer(os.path.join(st_, "video.json"))
     st["fecha"] = NUEVA
     escribir(os.path.join(st_, "video.json"), st)
     r = py("scripts/serie.py", "parte", sc, "1")
     stp = leer(os.path.join(st_, "parte-1", "video.json")) if os.path.exists(os.path.join(st_, "parte-1", "video.json")) else {}
-    # la maqueta tiene 4 hechos por parte: con 240 s, H1 pide 11 (4 por cada 90 s) y consolidar lo dice
-    ok(stp.get("objetivo_s") == 240 and "van ≥ 11" in r.stdout + r.stderr,
-       "parte 1: objetivo 240 s y H1 con los hechos escalados (%s)" % (r.stdout + r.stderr)[-300:])
+    # la maqueta tiene 4 hechos por parte: con 120 s, H1 pide 6 (4 por cada 90 s) y consolidar lo dice
+    ok(stp.get("objetivo_s") == 120 and "van ≥ 6" in r.stdout + r.stderr,
+       "parte 1: objetivo 120 s y H1 con los hechos escalados (%s)" % (r.stdout + r.stderr)[-300:])
     fx = os.path.join(RAIZ, "sesiones", "_fixture_serie", "parte-1")
     for n in ("ganchos.json", "seleccion.json", "guion.json"):
         shutil.copy(os.path.join(fx, n), os.path.join(st_, "parte-1", n))
@@ -152,8 +152,8 @@ def prueba_parte():
     out = r.stdout
     ok("V5 falta caption.shorts" not in out and "SE8 el título de Shorts" not in out and "H35 caption.shorts" not in out,
        "una parte nueva no pide caption.shorts (V5, SE8, H35)")
-    ok("FALLA V4" in out and "192–288" in out, "V4 mide la parte con su objetivo (192–288 s): el guion de 90 s falla")
-    ok("SE7" in out and "192–288" in out, "SE7 con el rango del objetivo")
+    ok("FALLA V4" in out and "96–" in out, "V4 mide la parte con su objetivo (desde 96 s): el guion de 90 s falla")
+    ok("SE7" in out and "96–" in out, "SE7 con el rango del objetivo")
 
 
 # ---------- formatos ----------
@@ -162,10 +162,10 @@ def prueba_formatos():
     import explica as EX
     t = os.path.join(TMP, "f")
     os.makedirs(t, exist_ok=True)
-    escribir(os.path.join(t, "video.json"), parte_st(n=3, de=3, objetivo_s=300, formato="historia-caso"))
+    escribir(os.path.join(t, "video.json"), parte_st(n=3, de=3, objetivo_s=150, formato="historia-caso"))
     HI.aplicar_formato(t)
-    ok(HI.DURACION_MAX_S == 360 and HI.OBJETIVO_DURO_S == 360 and HI.OBJETIVO_S == 300 and HI.ESCENAS_MAX > 19
-       and HI.HECHOS_MIN == VD.escala_parte(8, 130, 300), "historia: una parte de caso nueva de 300 s (tope 360, escenas y hechos escalados)")
+    ok(HI.DURACION_MAX_S == 180 and HI.OBJETIVO_DURO_S == 180 and HI.OBJETIVO_S == 150 and HI.ESCENAS_MAX > 19
+       and HI.HECHOS_MIN == VD.escala_parte(8, 130, 150), "historia: una parte de caso nueva de 150 s (tope 180, escenas y hechos escalados)")
     escribir(os.path.join(t, "video.json"), dict(parte_st(VIEJA, n=3, de=3, formato="historia-serie"), objetivo_s=90))
     HI.aplicar_formato(t)
     ok(HI.DURACION_MAX_S == 180 and HI.OBJETIVO_DURO_S == 140 and HI.ESCENAS_MAX == 19, "historia: una parte vieja conserva 180 s y 19 escenas")
@@ -173,14 +173,14 @@ def prueba_formatos():
     HI.aplicar_formato(t)
     ok(HI.DURACION_MAX_S == 180 and HI.OBJETIVO_S == 150, "historia: un video suelto sigue en 150 s con tope de 180")
     d, s_, tol, pal, pal_d = EX.formato_de(dict(parte_st(n=2), duracion="explica-serie"))
-    ok(d == "serie" and s_ == 240 and pal == VD.rangos_parte(240)["PALABRAS"], "explica: una parte nueva saca sus palabras del objetivo")
+    ok(d == "serie" and s_ == 120 and pal == VD.rangos_parte(120)["PALABRAS"], "explica: una parte nueva saca sus palabras del objetivo")
     pal1 = EX.formato_de(dict(parte_st(), duracion="explica-serie"))[3]   # la parte 1 suma su temario (SE21, 2026-12-06)
     ok(pal1[0] == pal[0] and pal1[1] == pal[1] + round(VD.TEMARIO_EXTRA_S * VD.PALABRAS_POR_MIN / 60), "explica: la parte 1 suma las palabras del temario")
     d, s_, _, pal, _ = EX.formato_de(dict(parte_st(VIEJA, n=3, de=3), duracion="explica-serie"))
     ok(s_ == 90 and pal == (190, 250 + round(30 * VD.PALABRAS_POR_MIN / 60)), "explica: una parte vieja, 90 s; la última suma las palabras del resumen (SE14)")
     escribir(os.path.join(t, "video.json"), dict(parte_st(), duracion="explica-serie"))
     EX.aplicar_formato_parte(t)
-    ok(EX.DURACION_MAX_S == 360 and EX.ESCENAS_MAX > 19 and VD.DURACIONES["explica-serie"]["s"] == 240, "explica: V4 y E5 con la parte nueva")
+    ok(EX.DURACION_MAX_S == 180 and EX.ESCENAS_MAX >= 19 and VD.DURACIONES["explica-serie"]["s"] == 120, "explica: V4 y E5 con la parte nueva")
     escribir(os.path.join(t, "video.json"), {"duracion": "explica", "fecha": NUEVA})
     EX.aplicar_formato_parte(t)
     ok(EX.DURACION_MAX_S == 180 and VD.DURACIONES["explica-serie"]["s"] == 90, "explica: lo demás vuelve a su formato")
@@ -193,17 +193,17 @@ def prueba_video3d():
     base = os.path.join(TMP, "v3")
 
     def preparar(s, **kw):
-        a = dict(slug=s, tema="tema " + s, desde=None, paleta=None, musica_tema="movimiento", duracion=300, trabajo=os.path.join(base, s),
+        a = dict(slug=s, tema="tema " + s, desde=None, paleta=None, musica_tema="movimiento", duracion=150, trabajo=os.path.join(base, s),
                  modo=None, serie=None, parte=None, de=None, titulo=None)
         a.update(kw)
         return callado(V3.cmd_preparar, argparse.Namespace(**a))[0]
     try:
-        ok(preparar("suelto") == 2, "video3d: un video suelto no pasa de 180 s")
-        ok(preparar("p1", serie=slug, parte=1, de=3) == 0, "video3d: una parte de serie llega a 300 s")
-        ok(preparar("p9", serie=slug, parte=1, de=3, duracion=400) == 2, "video3d: una parte no pasa de 360 s")
+        ok(preparar("suelto", duracion=200) == 2, "video3d: un video suelto no pasa de 180 s")
+        ok(preparar("p1", serie=slug, parte=1, de=3) == 0, "video3d: una parte de serie llega a 150 s")
+        ok(preparar("p9", serie=slug, parte=1, de=3, duracion=200) == 2, "video3d: una parte no pasa de 180 s (Instagram, 2026-12-08)")
         ok(preparar("p4", serie=slug, parte=1, de=4) == 2, "video3d: una serie 3D no pasa de 3 partes")
         st = V3.estado(os.path.join(base, "p1"))
-        ok(V3.tope_duracion(st) == 360 and V3.tope_duracion({"fecha": NUEVA}) == 180, "video3d: tope_duracion (C3D9)")
+        ok(V3.tope_duracion(st) == V3.tope_duracion({"fecha": NUEVA}) == 180, "video3d: tope_duracion (C3D9): 180 s también en una parte")
         cap = {"tiktok": "Serie · Parte 1 de 3: x", "instagram": "Parte 1 de 3: x", "facebook": "Parte 1 de 3: x"}
         ok(not [x for x in V3.revisar_caption({"caption": cap}, st) if "shorts" in x], "video3d: V5 de una parte sin caption.shorts")
         ok(any("shorts" in x for x in V3.revisar_caption({"caption": cap}, {"fecha": NUEVA})), "video3d: V5 de un video suelto pide shorts")
@@ -215,8 +215,8 @@ def prueba_video3d():
 # ---------- anuncio ----------
 def prueba_anuncio():
     import anuncio as AN
-    ok(AN.techo(parte_st()) == (360.0, "una parte de serie") and AN.techo({"fecha": NUEVA}) == (180.0, "Shorts")
-       and AN.techo(parte_st(VIEJA)) == (180.0, "Shorts"), "AD2: el techo de una parte nueva es 360 s; lo demás, 180 s")
+    ok(AN.techo(parte_st()) == (180.0, "una parte de serie") and AN.techo({"fecha": NUEVA}) == (180.0, "Shorts")
+       and AN.techo(parte_st(VIEJA)) == (180.0, "Shorts"), "AD2: el techo de una parte nueva y de lo demás es 180 s")
 
 
 # ---------- agenda ----------

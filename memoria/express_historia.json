@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "_comentario": "Registro de videos de /noticia-express-historia (un hecho que acaba de pasar, en 2D sobre la mesa de archivo, ≤ 60 s). Lo escribe SOLO scripts/memoria.py --express-historia <express-historia/<fecha>-<slug>>. modo: express (en /agenda es un extra, fuera del tope de videos al día). evento.corte: hasta qué hora valen los datos preliminares. estado: listo | publicado | incompleto.",
+  "express_historia": [
+    {
+      "id": "express-cc-finca-el-nacimiento-giammattei",
+      "slug": "cc-finca-el-nacimiento-giammattei",
+      "tema": "Giammattei pierde beneficio sobre finca El Nacimiento mientras la CC mantiene el embargo",
+      "fecha": "2026-12-08",
+      "ruta": "express-historia/2026-12-08-cc-finca-el-nacimiento-giammattei",
+      "modo": "express",
+      "evento": {
+        "tipo": "justicia",
+        "que": "La Corte de Constitucionalidad revocó la resolución que levantaba el embargo de la finca El Nacimiento, vinculada al expresidente Alejandro Giammattei, y el embargo sigue",
+        "cuando": "2026-12-08T10:39",
+        "donde": {
+          "nombre": "Santa María de Jesús, Sacatepéquez",
+          "depto": "Sacatepéquez"
+        },
+        "corte": "2026-12-08T11:12",
+        "minutos": 23
+      },
+      "paleta": "cielo",
+      "musica": "corrupcion-judicial",
+      "duracion_s": 51.3,
+      "creditos_voz": 782,
+      "estado": "listo",
+      "frases": {
+        "gancho": "Giammattei pierde la devolución de la finca El Nacimiento en Guatemala, este diciembre.",
+        "cierre": "Para los guatemaltecos, la finca sigue embargada mientras el MP investiga a Giammattei.",
+        "cierre_tipo": "remate",
+        "cierre_forma": "consecuencia",
+        "cierre_mecanismo": "quien",
+        "visual": "foto",
+        "familia": "resultado",
+        "aperturas": [
+          "En mayo, el juez",
+          "El Ministerio Público calcula",
+          "Según el Ministerio Público,",
+          "Para los guatemaltecos, la"
+        ]
+      }
+    }
+  ]
+}

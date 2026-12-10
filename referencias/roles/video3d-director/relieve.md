@@ -24,6 +24,16 @@ los 340 municipios a la vez.
 - **El gancho:** el país apagado y UN departamento que se levanta con su nombre enorme en el titular (R4): `mapear
   levantar` con `t` 0 y `peores: 1`. Familia `revelacion` o `contraste`.
 - **Kicker de la saga:** «EL MAPA DE · <N>». La cifra del peor y la del país van en `cifras`, con su `cifra` verificada.
+- **Los extremos y por qué** (usuario, 2026-12-07; R7, RL5–RL6): no basta con el dato. La voz nombra **los 8 de arriba
+  y los 8 de abajo** (forma.json → `extremos`; por municipio, la mitad si hay menos de 16) y explica por qué están ahí con
+  UNA razón por lado (usuario: basta una, que no se alargue; RL6), un hecho de `razon: "arriba"` / `"abajo"` del
+  digesto con su id en `hechos` de la escena; si es `una_fuente`, se atribuye, y si es de antes del año del mapa, lleva
+  su año. **Los valores (RL7):** los 3 de cada punta (los 3 más altos y los 3 más bajos) con su valor en la voz, en la
+  frase de su nombre, y en `cifras` con su `cifra` (una cifra grande a la vez, M3D5); a los demás de los 8, el valor en
+  la etiqueta del mapa (`sub: "27.7"` en su marca), sin decirlo. Arriba: `mapear encender` con `peores: 8`, sus nombres en etiquetas, y la razón
+  mientras siguen encendidos; abajo, `mejores: 8`. Dos o tres nombres por frase, nunca la lista de corrido sin pausa; la
+  razón va pegada a los que explica («Escuintla, Santa Rosa y Jutiapa están en la ruta del Pacífico…»). Nunca una causa
+  deducida del mapa. La duración sube (75–100 s): el ritmo lo da lo que se enciende con cada frase.
 - **El cierre** vuelve al peor (el bucle) y dice la consecuencia, no el ranking.
 
 ## Herramientas

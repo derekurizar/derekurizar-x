@@ -1,0 +1,1142 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "barranca",
+      "secuencia": 1,
+      "texto": "Si el Volcán de Agua soltara su ladera, Guatemala vería bajar un río de lodo.",
+      "titular": {
+        "kicker": "¿QUÉ PASARÍA SI…? · VOLCÁN DE AGUA",
+        "texto": "La ladera se suelta"
+      },
+      "camara": [
+        {
+          "mira": [
+            363.2,
+            86.8
+          ],
+          "dist_m": 1465,
+          "azimut": 70,
+          "elevacion": 42,
+          "mira_lev_m": 58.7
+        },
+        {
+          "al": "fin",
+          "mira": [
+            447.8,
+            103.5
+          ],
+          "dist_m": 1300,
+          "azimut": -30,
+          "elevacion": 20,
+          "mira_lev_m": 58.7
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 33.5,
+          "tipo": "lahar",
+          "pieza": "aldea",
+          "lluvia": 0.7,
+          "crece": 8,
+          "puente": true,
+          "desborde": 0.2,
+          "bloques": 18,
+          "troncos": 8,
+          "gente": 0,
+          "carros": 2,
+          "queda": true,
+          "semilla": 1,
+          "sfx": "crecida",
+          "sfx_puente": "derrumbe"
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "hechos": [
+        "amenaza-h02",
+        "ref-h02"
+      ],
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "barranca",
+      "texto": "El CIV y el INSIVUMEH ya trazaron ese escenario: más de 300 milímetros de lluvia en 2 días sobre el volcán.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            300,
+            40
+          ],
+          "dist_m": 1000,
+          "azimut": -55,
+          "elevacion": 22
+        }
+      ],
+      "marcas": [],
+      "cifras": [
+        {
+          "dice": "más de 300 milímetros",
+          "valor": "más de 300",
+          "rotulo": "mm de lluvia en 2 días",
+          "cifra": "amenaza-c07",
+          "fuente": "CIV e INSIVUMEH"
+        }
+      ],
+      "hechos": [
+        "amenaza-h07"
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "barranca",
+      "texto": "Según el USGS, un lahar puede crecer más de 10 veces al bajar y arrastra piedras, árboles y hasta puentes.",
+      "camara": [
+        {
+          "dice": "hasta puentes",
+          "mira": "aldea.puente",
+          "para": true,
+          "dist_m": 600,
+          "azimut": -35,
+          "elevacion": 16
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "hasta puentes",
+          "lugar": "aldea.puente",
+          "texto": "El puente",
+          "sub": "Así sería",
+          "dura": 2.0
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "más de 10 veces",
+          "valor": "más de 10",
+          "rotulo": "veces su tamaño · lahares en general",
+          "cifra": "ref-c02",
+          "fuente": "USGS"
+        }
+      ],
+      "hechos": [
+        "ref-h01",
+        "ref-h02",
+        "ref-h04"
+      ],
+      "eventos": [
+        {
+          "dice": "hasta puentes",
+          "tipo": "resaltar",
+          "lugar": "aldea.puente",
+          "dur": 2.5,
+          "sfx": "derrumbe"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "barranca",
+      "texto": "Por eso el estudio marca 25 puntos críticos en las carreteras alrededor del volcán.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "aldea.puente",
+          "dist_m": 1800,
+          "azimut": 10,
+          "elevacion": 42
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "25 puntos críticos",
+          "valor": "25",
+          "rotulo": "puntos críticos en las carreteras",
+          "cifra": "amenaza-c10",
+          "fuente": "CIV"
+        }
+      ],
+      "hechos": [
+        "ref-h03",
+        "amenaza-h08"
+      ],
+      "anotaciones": [
+        {
+          "dice": "25 puntos críticos",
+          "tipo": "pulso",
+          "sobre": [
+            "aldea.puente"
+          ],
+          "radio_m": 60,
+          "sfx": "pulso",
+          "dura": 4
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "barranca",
+      "texto": "Y desde julio de 2025, sismos agrietaron el Agua, y el INSIVUMEH advierte que el peligro no es una erupción: son los flujos de lodo.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "aldea.barranca-alta",
+          "dist_m": 1300,
+          "azimut": -15,
+          "elevacion": 26
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "el peligro no es una erupción",
+          "lugar": "aldea.barranca-alta",
+          "texto": "Flujos de lodo",
+          "sub": "INSIVUMEH"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "julio de 2025",
+          "valor": "2025",
+          "rotulo": "julio: sismos en el Agua",
+          "cifra": "anio-2025",
+          "fuente": "INSIVUMEH"
+        }
+      ],
+      "hechos": [
+        "amenaza-h10"
+      ],
+      "eventos": [
+        {
+          "dice": "sismos agrietaron",
+          "tipo": "resaltar",
+          "lugar": "aldea.barranca-alta",
+          "dur": 3,
+          "sfx": "retumbo"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "capital1541",
+      "transicion": "oscuro",
+      "fundido_s": 0.8,
+      "texto": "Ya pasó una vez, en la capital de entonces. En septiembre de 1541 llovió jueves, viernes y sábado sobre el volcán.",
+      "titular": {
+        "kicker": "SEPTIEMBRE DE 1541",
+        "texto": "La capital, al pie del volcán"
+      },
+      "camara": [
+        {
+          "mira": "falda.pueblo",
+          "azimut": 20,
+          "elevacion": 20,
+          "dist_m": 700
+        },
+        {
+          "al": "fin",
+          "mira": "falda.pueblo",
+          "azimut": 0,
+          "elevacion": 14,
+          "dist_m": 420
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "septiembre de 1541",
+          "valor": "1541",
+          "rotulo": "septiembre",
+          "cifra": "anio-1541",
+          "fuente": "USGS"
+        }
+      ],
+      "hechos": [
+        "p1541-h01",
+        "p1541-h09",
+        "p1541-h08"
+      ],
+      "eventos": [
+        {
+          "dice": "llovió jueves",
+          "tipo": "resaltar",
+          "lugar": "falda.pueblo",
+          "dur": 3,
+          "sfx": "trueno"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "capital1541",
+      "texto": "Esa noche, escribió el obispo Marroquín, la «lavada» bajó del volcán sobre la ciudad.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            336.8,
+            6.0
+          ],
+          "dist_m": 2200,
+          "azimut": 145,
+          "elevacion": 28,
+          "mira_lev_m": 121.1
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "la «lavada» bajó",
+          "tipo": "alud",
+          "pieza": "falda",
+          "desde": "falda.ladera-alta",
+          "hacia": "falda.pueblo",
+          "ancho_m": 160,
+          "cubre": 0.7,
+          "arboles": 14,
+          "casas": true,
+          "dur": 9,
+          "bloques": 40,
+          "deposito": "cafe"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "la «lavada» bajó",
+          "lugar": "falda.ladera-alta",
+          "texto": "«La lavada»",
+          "sub": "Obispo Marroquín, testigo",
+          "dura": 3.0
+        }
+      ],
+      "hechos": [
+        "p1541-h01",
+        "p1541-h09"
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "capital1541",
+      "texto": "El USGS cuenta más de 600 muertos, entre ellos la gobernadora Beatriz de la Cueva; los cronistas, más de 700 víctimas.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "falda.pueblo",
+          "azimut": 20,
+          "elevacion": 42,
+          "dist_m": 365
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "más de 600 muertos",
+          "valor": "más de 600",
+          "rotulo": "muertos, según el USGS",
+          "cifra": "p1541-c01",
+          "fuente": "USGS",
+          "dura": 3.0
+        },
+        {
+          "dice": "los cronistas, más de 700 víctimas",
+          "valor": "más de 700",
+          "rotulo": "víctimas, según los cronistas",
+          "cifra": "p1541-c02",
+          "fuente": "Cronistas (Valladares Reguero)"
+        }
+      ],
+      "hechos": [
+        "p1541-h05",
+        "p1541-h06",
+        "p1541-h02"
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "capital1541",
+      "texto": "La capital se mudó al valle de Panchoy: la Antigua de hoy, entre 5 y 10 kilómetros del mismo volcán.",
+      "cambios": [
+        {
+          "dice": "la Antigua de hoy",
+          "mundo": "mapa",
+          "transicion": "fundido",
+          "fundido_s": 0.3
+        }
+      ],
+      "camara": [
+        {
+          "dice": "la Antigua de hoy",
+          "mira": "volcan-de-agua",
+          "dist_km": 45,
+          "azimut": 0,
+          "elevacion": 55
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "la Antigua de hoy",
+          "tipo": "resaltar",
+          "lugar": "antigua-guatemala",
+          "dur": 5,
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "la Antigua de hoy",
+          "lugar": "antigua-guatemala",
+          "texto": "Antigua Guatemala"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "entre 5 y 10 kilómetros",
+          "valor": "5 a 10 km",
+          "rotulo": "del volcán",
+          "cifra": "p1541-c08",
+          "fuente": "USGS"
+        }
+      ],
+      "hechos": [
+        "p1541-h07",
+        "amenaza-h16"
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "Tan cerca, el lodo podría ganarle a la alerta.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "volcan-de-agua",
+          "dist_km": 38,
+          "azimut": -15,
+          "elevacion": 50
+        }
+      ],
+      "hechos": [
+        "amenaza-h05"
+      ],
+      "anotaciones": [
+        {
+          "dice": "ganarle a la alerta",
+          "tipo": "pulso",
+          "sobre": [
+            "volcan-de-agua"
+          ],
+          "radio_m": 10000,
+          "periodo_s": 1.4,
+          "anillos": 2,
+          "dura": 3.5
+        }
+      ],
+      "eventos": []
+    },
+    {
+      "n": 11,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "barranca",
+      "texto": "Alrededor del volcán viven 175,000 personas. Con lluvia intensa, el aviso es uno: no cruzar los cauces del volcán.",
+      "final": "Alrededor del Agua viven 175,000 personas: su peligro es el lodo.",
+      "camara": [
+        {
+          "dice": "Con lluvia intensa",
+          "mira": "aldea.puente",
+          "azimut": -50,
+          "elevacion": 20,
+          "dist_m": 600
+        },
+        {
+          "al": "fin",
+          "mira": [
+            363.2,
+            86.8
+          ],
+          "azimut": 70,
+          "elevacion": 42,
+          "dist_m": 1465,
+          "mira_lev_m": 58.7
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "viven 175,000 personas",
+          "valor": "175,000",
+          "rotulo": "personas alrededor del volcán",
+          "cifra": "amenaza-c01",
+          "fuente": "CIV",
+          "dura": 2.6
+        }
+      ],
+      "hechos": [
+        "amenaza-h15",
+        "amenaza-h02"
+      ],
+      "marcas": [
+        {
+          "dice": "Con lluvia intensa",
+          "lugar": "aldea.puente",
+          "texto": "No cruzar el cauce",
+          "sub": "INSIVUMEH y CONRED",
+          "dura": 2.6
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "el aviso es uno",
+          "tipo": "pulso",
+          "sobre": [
+            "aldea.puente"
+          ],
+          "radio_m": 70,
+          "dura": 4,
+          "sfx": "pulso"
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.3,
+      "velo_dice": "no cruzar los cauces del volcán",
+      "consecuencia": {
+        "mecanismo": "quien",
+        "quien": "personas",
+        "verbo": "viven"
+      }
+    }
+  ],
+  "estilo": {
+    "id": "dia",
+    "razon": "La idea visual es el color y el peso del lodo: un río café, espeso, con piedras y troncos, contra la arena gris de la barranca y el verde de la falda. `dia` lo dibuja con sol, sombras y materiales asentados en el suelo, y deja leer el lodo como cosa que pesa. El segundo mejor es `plano` (el escenario como lámina técnica, el «así sería» del mapa de amenaza del USGS): marca que es una hipótesis, pero su línea clara sobre azul se come justo el café del lodo, que es lo que cuenta el video. Por mundo: el precedente de 1541 va en `noche` (Marroquín escribe que la lavada llegó «dos horas de noche»; `contorno` sería el segundo, por ser un tiempo que ya no existe, pero siempre es de día y contradiría el relato) y el mapa en `diorama` (la historia de un volcán concreto; solo volcanes, resaltar, pulso y medida, lo que Blender dibuja; `arquitecto` sería el segundo, pero su blanco quita el verde de la falda donde viven los pueblos).",
+    "confianza": "alta",
+    "candidatos": [
+      "dia",
+      "plano"
+    ],
+    "propuesta_por_mundo": {
+      "barranca": "dia",
+      "mapa": "diorama",
+      "capital1541": "noche"
+    }
+  },
+  "idea_visual": "Un río de lodo café, espeso y vivo, baja por la barranca ancha de una aldea al pie del Volcán de Agua y se lleva el puente: lo que ya enterró la capital en 1541, contado como lo que podría volver a pasar.",
+  "protagonista": "aldea",
+  "mundos": {
+    "barranca": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 1541,
+      "tamano_m": 3000,
+      "hora": "dia",
+      "protagonista": "aldea",
+      "sonido": "amb-lluvia",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "aldea",
+          "tipo": "aldeabarranca",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1.2,
+          "casas": 45,
+          "personas": 8,
+          "vehiculos": 2,
+          "ancho_barranca_m": 90,
+          "semilla": 7
+        }
+      ],
+      "escena": {
+        "que_pasa": "Escenario (así sería): tras días de lluvia, lo alto de la ladera empapada del volcán se suelta y se vuelve un flujo de lodo que baja por la barranca, crece, arrastra piedras y troncos y se lleva el puente de la carretera; los vecinos se alejan del cauce y los carros frenan lejos.",
+        "quien": "vecinos de la aldea (muñecos sin rostro) que se alejan del cauce por sus calles y se quedan mirando",
+        "con_que": "la barranca de arena, la carretera y su puente, carros (genéricos)",
+        "se_mueve": "la lluvia, la cicatriz que se abre, el frente de lodo que baja y crece, piedras y troncos que ruedan, los tramos del puente que se van; los vecinos que se alejan y los carros que frenan",
+        "sostiene": [
+          {
+            "que": "frente de lodo espeso, como concreto húmedo, que baja y se hincha arrastrando rocas, suelo, vegetación y puentes",
+            "hecho": "visual-barranca-h01"
+          },
+          {
+            "que": "el lodo sigue el cauce y deja arena y grava lodosa",
+            "hecho": "visual-barranca-h02"
+          },
+          {
+            "que": "frente con rocas y troncos revueltos",
+            "hecho": "visual-barranca-h03"
+          },
+          {
+            "que": "lluvia de varios días que empapa la ladera y suelta el deslave",
+            "hecho": "visual-barranca-h04"
+          },
+          {
+            "que": "lluvia de la época de lluvias",
+            "hecho": "visual-barranca-h05"
+          },
+          {
+            "que": "el puente y el camino que caen bajo el flujo",
+            "hecho": "visual-barranca-h06"
+          },
+          {
+            "que": "impacto y entierro de lo que está en el cauce",
+            "hecho": "visual-barranca-h07"
+          },
+          {
+            "que": "aviso de no cruzar el cauce con lluvia intensa",
+            "hecho": "amenaza-h15"
+          },
+          {
+            "que": "la aldea, sus casas, el puente, la carretera, los carros y el color del lodo",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Escenario hipotético sin fecha: titular «¿Qué pasaría si…?» / «Así sería»; aviso «Esquema · escenario». Los vecinos nunca caminan hacia el cauce mientras baja el lodo. El cierre vuelve aquí (C3D13) con transición oscuro: la aldea antes de la lluvia."
+    },
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "diorama",
+      "protagonista": "volcanes",
+      "lugares": {
+        "volcan-de-agua": {
+          "lon": -90.743,
+          "lat": 14.465,
+          "nombre": "Volcán de Agua"
+        }
+      },
+      "piezas": [
+        {
+          "id": "volcanes",
+          "tipo": "volcanes",
+          "lugares": [
+            [
+              -90.743,
+              14.465
+            ]
+          ],
+          "radio_km": 5,
+          "alto_m": {
+            "0": 3760
+          },
+          "tono": "acento",
+          "forma": "cono"
+        }
+      ],
+      "notas": "Momento de ubicación ≤ 8 s (C3D20), sin mapa_razon: resaltar antigua-guatemala y ciudad-vieja al norte del cono; medida de 10 km alrededor de la cima (amenaza-c05). Solo lo que Blender dibuja (volcanes, resaltar, pulso, medida, etiqueta)."
+    },
+    "capital1541": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 1541,
+      "tamano_m": 2000,
+      "hora": "noche",
+      "hora_razon": "El obispo Marroquín, testigo de la época, escribe que la «lavada» llegó «dos horas de noche» (p1541-h01).",
+      "protagonista": "falda",
+      "sonido": "amb-lluvia",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "falda",
+          "tipo": "faldavolcan",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1.2,
+          "casas": 30,
+          "lluvia": 0.7,
+          "ventanas": true,
+          "personas": 12,
+          "teja": 0,
+          "traza": 0.3,
+          "semilla": 41
+        }
+      ],
+      "escena": {
+        "que_pasa": "Septiembre de 1541: tras llover jueves, viernes y sábado, de noche baja del volcán una tormenta de agua y lodo por sus barrancas sobre la capital, pequeña y al pie del volcán, y la destruye.",
+        "quien": "vecinos (muñecos sin rostro) que caminan por la plaza bajo la lluvia antes del lodo; con el lodo la cámara se queda lejos",
+        "con_que": "nada: casas bajas, una iglesia y una plaza genéricas, cercas de caña",
+        "se_mueve": "la lluvia sesgada, la luz de las ventanas que tiembla, el alud que baja por el cauce y cubre el pueblo",
+        "sostiene": [
+          {
+            "que": "escena de noche, con lluvia, en la capital al pie del volcán",
+            "hecho": "visual-capital1541-h09"
+          },
+          {
+            "que": "barrancas del volcán que bajan hacia la ciudad; lodo de lluvias de días, sin lago de cráter ni temblor",
+            "hecho": "visual-capital1541-h08"
+          },
+          {
+            "que": "centro con plaza e iglesia genéricas",
+            "hecho": "visual-capital1541-h02"
+          },
+          {
+            "que": "pueblo pequeño de pocas calles con cercas de caña",
+            "hecho": "visual-capital1541-h03"
+          },
+          {
+            "que": "casas bajas de adobe y paja como material genérico de la región",
+            "hecho": "visual-capital1541-h05"
+          },
+          {
+            "que": "depósito de arena y piedras en un frente ancho",
+            "hecho": "visual-capital1541-h07"
+          },
+          {
+            "que": "la forma de cada casa, la iglesia y la traza",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Reconstrucción ilustrativa: aviso «Esquema · reconstrucción», marcas genéricas (plaza, iglesia). Fecha 1541 en pantalla (precedente). Con la frase de víctimas la cámara se aleja y nadie va hacia el lodo."
+    }
+  },
+  "aviso": "Esquema · escenario",
+  "gancho": {
+    "id": "g1",
+    "familia": "ruptura",
+    "elegido_por": "usuario"
+  },
+  "narracion": "Si el Volcán de Agua soltara su ladera, Guatemala vería bajar un río de lodo. El CIV y el INSIVUMEH ya trazaron ese escenario: más de 300 milímetros de lluvia en 2 días sobre el volcán. Según el USGS, un lahar puede crecer más de 10 veces al bajar y arrastra piedras, árboles y hasta puentes. Por eso el estudio marca 25 puntos críticos en las carreteras alrededor del volcán. Y desde julio de 2025, sismos agrietaron el Agua, y el INSIVUMEH advierte que el peligro no es una erupción: son los flujos de lodo. Ya pasó una vez, en la capital de entonces. En septiembre de 1541 llovió jueves, viernes y sábado sobre el volcán. Esa noche, escribió el obispo Marroquín, la «lavada» bajó del volcán sobre la ciudad. El USGS cuenta más de 600 muertos, entre ellos la gobernadora Beatriz de la Cueva; los cronistas, más de 700 víctimas. La capital se mudó al valle de Panchoy: la Antigua de hoy, entre 5 y 10 kilómetros del mismo volcán. Tan cerca, el lodo podría ganarle a la alerta. Alrededor del volcán viven 175,000 personas. Con lluvia intensa, el aviso es uno: no cruzar los cauces del volcán.",
+  "no_afirmar": [
+    "Qué barranca, qué pueblo o qué puente concreto alcanzaría un lahar futuro: el escenario es genérico.",
+    "Cuántas personas morirían o cuántas casas caerían en el escenario: no hay cifra; ningún número de víctimas hipotético.",
+    "Que el lahar llegaría a Antigua o a Ciudad Vieja: el mapa solo dice la distancia (5 a 10 km) y el límite de 10 km para avisar.",
+    "Que el Agua vaya a hacer erupción: no tiene erupciones documentadas en diez mil años (amenaza-h03).",
+    "Que el flujo de 1541 viniera de un lago del cráter (versión en disputa con el USGS, p1541-h03/h04).",
+    "La velocidad de 200 km/h y los 40 m de espesor: son casos generales y de Armero, no del Agua (ref-h04, ref-h09); no se trasladan.",
+    "Escuintla a 20 km: sin cifra propia en la verificación; no se dice.",
+    "Las grietas de 2025 en un lugar concreto del volcán: no se dibujan.",
+    "Lo de Armero (1985) y Casita (1998) no se dibuja sobre Guatemala; si se dice, con su país.",
+    "Color del lodo del Agua: solo lodoso y como concreto húmedo, tono genérico.",
+    "Materiales de las casas de las comunidades del Agua: aldea genérica, sin comunidad real.",
+    "Un puente concreto (Palín-Escuintla, Guacalate, Ciudad Vieja): el puente es genérico.",
+    "Ancho, altura o velocidad del frente en el Agua: sin medida.",
+    "Si la lluvia del escenario cae de día o de noche.",
+    "Que Agatha (2010) destruyó un puente.",
+    "Herramientas, máquinas o rescatistas en el escenario.",
+    "Que el suelo tiemble antes del flujo (ni en el escenario ni en 1541).",
+    "Fachadas, torres o plano de la catedral, la casa real o el palacio de Alvarado; calles empedradas, teja o dos pisos.",
+    "Lago del cráter o terremoto antes del flujo de 1541.",
+    "Gente alcanzada por el lodo (Beatriz de la Cueva, víctimas): la cámara se queda lejos.",
+    "Rótulo de San Miguel Escobar o Ciudad Vieja como sitio de la capital de 1541.",
+    "Una hora exacta de 1541; cuántas casas o calles tenía."
+  ],
+  "caption": {
+    "tiktok": "Volcán de Agua: ¿y si soltara su ladera? En el escenario del CIV y el INSIVUMEH, más de 300 mm de lluvia en 2 días bajarían como lodo por las barrancas. En 1541 un lodo así destruyó la capital: más de 600 muertos, según el USGS. Alrededor del Agua viven 175,000 personas: su peligro es el lodo. Con lluvia intensa, el aviso es uno: no cruzar los cauces del volcán. #Guatemala #VolcanDeAgua #lahar",
+    "instagram": "¿Qué pasaría si el Volcán de Agua soltara su ladera?\n\nEl CIV y el INSIVUMEH ya trazaron el escenario: más de 300 mm de lluvia en 2 días. Según el USGS, un lahar (en general) puede crecer más de 10 veces al bajar y llevarse puentes; el estudio marca 25 puntos críticos en las carreteras alrededor del volcán. En septiembre de 1541 ya pasó: la capital quedó destruida y se mudó al valle de Panchoy.\n\nAlrededor del Agua viven 175,000 personas: su peligro es el lodo. Con lluvia intensa, el aviso es uno: no cruzar los cauces del volcán.\n\n#Guatemala #VolcanDeAgua #lahar #Antigua",
+    "facebook": "¿Qué pasaría si el Volcán de Agua soltara su ladera? El peligro no es una erupción: son los flujos de lodo. En 1541 uno destruyó la capital, y la Antigua de hoy quedó entre 5 y 10 km del mismo volcán. Alrededor del Agua viven 175,000 personas: su peligro es el lodo. Con lluvia intensa, el aviso es uno: no cruzar los cauces del volcán.",
+    "shorts": "¿Y si el Volcán de Agua soltara su ladera? El lodo que ya destruyó una capital\nMás de 300 mm de lluvia en 2 días: así bajaría el lodo por las barrancas del Agua. En 1541 destruyó la capital. Alrededor del Agua viven 175,000 personas: su peligro es el lodo. Con lluvia intensa, no cruzar los cauces del volcán. #Shorts #Guatemala #VolcanDeAgua"
+  },
+  "palabra_clave": "Volcán de Agua",
+  "ajustes": [
+    {
+      "fecha": "2026-12-05",
+      "escena": 3,
+      "quita": [],
+      "por": "correccion del critico: 3C12, 3C5, 3C11",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Según el USGS, el lodo seguiría la barranca, crecería más de 10 veces y arrastraría piedras, árboles y hasta puentes."
+      },
+      "cambios": {
+        "frase": "Un lodo así sigue la barranca, suele crecer más de 10 veces y arrastra piedras, árboles y hasta puentes."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 6,
+      "quita": [],
+      "por": "correccion del critico: 3C12, 3C5, 3C11",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Ya pasó una vez, en la primera capital."
+      },
+      "cambios": {
+        "frase": "Ya pasó una vez, en la capital de entonces."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 8,
+      "quita": [],
+      "por": "correccion del critico: 3C12, 3C5, 3C11",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "falda.pueblo",
+        "dist_m": 1800,
+        "azimut": 20,
+        "elevacion": 42
+      },
+      "cambios": {
+        "mira": "falda.pueblo",
+        "dist_m": 365,
+        "azimut": 20,
+        "elevacion": 42
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": null,
+      "quita": [],
+      "por": "correccion del critico: 3C12, 3C5, 3C11",
+      "elemento": "mundos.capital1541.falda",
+      "antes": {
+        "personas": 6
+      },
+      "cambios": {
+        "personas": 12
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 11,
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "aldea.puente",
+        "azimut": -20,
+        "elevacion": 22,
+        "dist_m": 1000,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          363.2,
+          86.8
+        ],
+        "azimut": 70,
+        "elevacion": 42,
+        "dist_m": 1465,
+        "mira_lev_m": 58.7
+      },
+      "quita": [],
+      "por": "C3D10: el cierre vuelve al encuadre del gancho"
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 9,
+      "quita": [],
+      "por": "crítico 3C12: rango 5 a 10 km y captions",
+      "elemento": "voz",
+      "antes": {
+        "frase": "la Antigua de hoy, a 5 o 10 kilómetros del mismo volcán."
+      },
+      "cambios": {
+        "frase": "la Antigua de hoy, entre 5 y 10 kilómetros del mismo volcán."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 9,
+      "quita": [],
+      "por": "crítico 3C12: rango 5 a 10 km y captions",
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "a 5 o 10 kilómetros"
+      },
+      "cambios": {
+        "dice": "entre 5 y 10 kilómetros"
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": null,
+      "quita": [],
+      "por": "crítico 3C12: rango 5 a 10 km y captions",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Volcán de Agua: ¿y si soltara su ladera? Con más de 300 mm de lluvia en 2 días, el lodo bajaría por las barrancas. En 1541 ya enterró la capital: más de 600 muertos según el USGS. Hoy viven 175,000 personas alrededor del volcán. #Guatemala #VolcanDeAgua #lahar",
+        "instagram": "¿Qué pasaría si el Volcán de Agua soltara su ladera?\n\nEl CIV y el INSIVUMEH ya trazaron el escenario: más de 300 mm de lluvia en 2 días. El lodo crecería más de 10 veces al bajar (USGS) y se llevaría puentes. En septiembre de 1541 ya pasó: la capital quedó destruida y se mudó al valle de Panchoy.\n\nCon lluvia intensa, el aviso es uno: no cruzar los cauces del volcán.\n\n#Guatemala #VolcanDeAgua #lahar #Antigua",
+        "facebook": "¿Qué pasaría si el Volcán de Agua soltara su ladera? El peligro no es una erupción: son los flujos de lodo. En 1541 uno destruyó la capital; hoy viven 175,000 personas alrededor del volcán y Antigua está a 5 o 10 km. Con lluvia intensa: no cruzar los cauces.",
+        "shorts": "¿Y si el Volcán de Agua soltara su ladera? El lodo que ya enterró una capital\nMás de 300 mm de lluvia en 2 días: así bajaría el lodo por las barrancas del Agua. En 1541 destruyó la capital; hoy viven 175,000 personas alrededor. #Shorts #Guatemala #VolcanDeAgua"
+      },
+      "cambios": {
+        "tiktok": "Volcán de Agua: ¿y si soltara su ladera? Con más de 300 mm de lluvia en 2 días, el lodo bajaría por las barrancas. En 1541 ya destruyó la capital: más de 600 muertos según el USGS. Hoy viven 175,000 personas alrededor del volcán; con lluvia intensa, no cruzar los cauces. #Guatemala #VolcanDeAgua #lahar",
+        "instagram": "¿Qué pasaría si el Volcán de Agua soltara su ladera?\n\nEl CIV y el INSIVUMEH ya trazaron el escenario: más de 300 mm de lluvia en 2 días. Un lahar grande suele crecer más de 10 veces al bajar (USGS) y puede llevarse puentes. En septiembre de 1541 ya pasó: la capital quedó destruida y se mudó al valle de Panchoy.\n\nCon lluvia intensa, el aviso es uno: no cruzar los cauces del volcán.\n\n#Guatemala #VolcanDeAgua #lahar #Antigua",
+        "facebook": "¿Qué pasaría si el Volcán de Agua soltara su ladera? El peligro no es una erupción: son los flujos de lodo. En 1541 uno destruyó la capital; hoy viven 175,000 personas alrededor del volcán y Antigua está entre 5 y 10 km. Con lluvia intensa: no cruzar los cauces.",
+        "shorts": "¿Y si el Volcán de Agua soltara su ladera? El lodo que ya destruyó una capital\nMás de 300 mm de lluvia en 2 días: así bajaría el lodo por las barrancas del Agua. En 1541 destruyó la capital; hoy viven 175,000 personas alrededor. Con lluvia intensa, no cruzar los cauces. #Shorts #Guatemala #VolcanDeAgua"
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 11,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Alrededor del volcán viven 175,000 personas. Con lluvia intensa, el aviso es uno: no cruzar los cauces del volcán.",
+        "final": "Alrededor del Agua viven 175,000 personas: su peligro es el lodo."
+      },
+      "cambios": {
+        "texto": "Alrededor del volcán viven 175,000 personas. Con lluvia intensa, el aviso es uno: no cruzar los cauces del volcán.",
+        "final": "Alrededor del Agua viven 175,000 personas: su peligro es el lodo."
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 3,
+      "quita": [],
+      "por": "correcciones de texto del usuario (escenas 3 y 4) y captions desde el guion final",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Un lodo así sigue la barranca, suele crecer más de 10 veces y arrastra"
+      },
+      "cambios": {
+        "frase": "Según el USGS, un lahar puede crecer más de 10 veces al bajar y arrastra"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 3,
+      "quita": [],
+      "por": "correcciones de texto del usuario (escenas 3 y 4) y captions desde el guion final",
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "veces su tamaño, al bajar"
+      },
+      "cambios": {
+        "rotulo": "veces su tamaño · lahares en general"
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 4,
+      "quita": [],
+      "por": "correcciones de texto del usuario (escenas 3 y 4) y captions desde el guion final",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Sin puentes ni caminos, la gente podría quedar atrapada: el estudio marca"
+      },
+      "cambios": {
+        "frase": "Por eso el estudio marca"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 1,
+      "quita": [],
+      "por": "correcciones de texto del usuario (escenas 3 y 4) y captions desde el guion final",
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 39
+      },
+      "cambios": {
+        "dur": 33.5
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": null,
+      "quita": [],
+      "por": "correcciones de texto del usuario (escenas 3 y 4) y captions desde el guion final",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Volcán de Agua: ¿y si soltara su ladera? Con más de 300 mm de lluvia en 2 días, el lodo bajaría por las barrancas. En 1541 ya destruyó la capital: más de 600 muertos según el USGS. Hoy viven 175,000 personas alrededor del volcán; con lluvia intensa, no cruzar los cauces. #Guatemala #VolcanDeAgua #lahar",
+        "instagram": "¿Qué pasaría si el Volcán de Agua soltara su ladera?\n\nEl CIV y el INSIVUMEH ya trazaron el escenario: más de 300 mm de lluvia en 2 días. Un lahar grande suele crecer más de 10 veces al bajar (USGS) y puede llevarse puentes. En septiembre de 1541 ya pasó: la capital quedó destruida y se mudó al valle de Panchoy.\n\nCon lluvia intensa, el aviso es uno: no cruzar los cauces del volcán.\n\n#Guatemala #VolcanDeAgua #lahar #Antigua",
+        "facebook": "¿Qué pasaría si el Volcán de Agua soltara su ladera? El peligro no es una erupción: son los flujos de lodo. En 1541 uno destruyó la capital; hoy viven 175,000 personas alrededor del volcán y Antigua está entre 5 y 10 km. Con lluvia intensa: no cruzar los cauces.",
+        "shorts": "¿Y si el Volcán de Agua soltara su ladera? El lodo que ya destruyó una capital\nMás de 300 mm de lluvia en 2 días: así bajaría el lodo por las barrancas del Agua. En 1541 destruyó la capital; hoy viven 175,000 personas alrededor. Con lluvia intensa, no cruzar los cauces. #Shorts #Guatemala #VolcanDeAgua"
+      },
+      "cambios": {
+        "tiktok": "Volcán de Agua: ¿y si soltara su ladera? En el escenario del CIV y el INSIVUMEH, más de 300 mm de lluvia en 2 días bajarían como lodo por las barrancas. En 1541 un lodo así destruyó la capital: más de 600 muertos, según el USGS. Alrededor del Agua viven 175,000 personas: su peligro es el lodo. Con lluvia intensa, el aviso es uno: no cruzar los cauces del volcán. #Guatemala #VolcanDeAgua #lahar",
+        "instagram": "¿Qué pasaría si el Volcán de Agua soltara su ladera?\n\nEl CIV y el INSIVUMEH ya trazaron el escenario: más de 300 mm de lluvia en 2 días. Según el USGS, un lahar (en general) puede crecer más de 10 veces al bajar y llevarse puentes; el estudio marca 25 puntos críticos en las carreteras alrededor del volcán. En septiembre de 1541 ya pasó: la capital quedó destruida y se mudó al valle de Panchoy.\n\nAlrededor del Agua viven 175,000 personas: su peligro es el lodo. Con lluvia intensa, el aviso es uno: no cruzar los cauces del volcán.\n\n#Guatemala #VolcanDeAgua #lahar #Antigua",
+        "facebook": "¿Qué pasaría si el Volcán de Agua soltara su ladera? El peligro no es una erupción: son los flujos de lodo. En 1541 uno destruyó la capital, y la Antigua de hoy quedó entre 5 y 10 km del mismo volcán. Alrededor del Agua viven 175,000 personas: su peligro es el lodo. Con lluvia intensa, el aviso es uno: no cruzar los cauces del volcán.",
+        "shorts": "¿Y si el Volcán de Agua soltara su ladera? El lodo que ya destruyó una capital\nMás de 300 mm de lluvia en 2 días: así bajaría el lodo por las barrancas del Agua. En 1541 destruyó la capital. Alrededor del Agua viven 175,000 personas: su peligro es el lodo. Con lluvia intensa, no cruzar los cauces del volcán. #Shorts #Guatemala #VolcanDeAgua"
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 4,
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 1300
+      },
+      "cambios": {
+        "dist_m": 1800
+      },
+      "quita": [],
+      "por": "M3D6 9:16: el lahar quedaba 56 % en cuadro (previa con voz falsa); encuadre propone 1800 m"
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 3,
+      "quita": [],
+      "por": "crítico 3C14 (a): 26 s sin efecto entre 20.8 y 46.9 s; suena el puente (E3) y los sismos (E5)",
+      "elemento": "eventos:0",
+      "antes": null,
+      "cambios": {
+        "dice": "hasta puentes",
+        "tipo": "resaltar",
+        "lugar": "aldea.puente",
+        "dur": 2.5,
+        "sfx": "derrumbe"
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 5,
+      "quita": [],
+      "por": "crítico 3C14 (a): 26 s sin efecto entre 20.8 y 46.9 s; suena el puente (E3) y los sismos (E5)",
+      "elemento": "eventos:0",
+      "antes": null,
+      "cambios": {
+        "dice": "sismos agrietaron",
+        "tipo": "resaltar",
+        "lugar": "aldea.barranca-alta",
+        "dur": 3,
+        "sfx": "retumbo"
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 9,
+      "elemento": "cambios:0",
+      "antes": {
+        "fundido_s": null
+      },
+      "cambios": {
+        "fundido_s": 0.3
+      },
+      "quita": [],
+      "por": "crítico 3C14 (c): fundido capital1541 → mapa más corto, la Antigua se ve cuando la voz la nombra"
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 11,
+      "elemento": "transicion",
+      "antes": {
+        "transicion": "oscuro",
+        "fundido_s": 0.4
+      },
+      "cambios": {
+        "fundido_s": 0.3
+      },
+      "quita": [],
+      "por": "crítico 3C14 (b): el oscuro mapa → barranca-4 más corto (C3D19 lo exige por el paso de noche a día), la aldea se ve antes"
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 6,
+      "quita": [],
+      "por": "crítico 3C14 (a): la lluvia de 1541 suena al nombrarla (silencio de efectos 27.8–46.9 s)",
+      "elemento": "eventos:0",
+      "antes": null,
+      "cambios": {
+        "dice": "llovió jueves",
+        "tipo": "resaltar",
+        "lugar": "falda.pueblo",
+        "dur": 3,
+        "sfx": "trueno"
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 11,
+      "elemento": "anotaciones:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "pulso"
+      },
+      "quita": [],
+      "por": "crítico 3C14 (a): el aviso del cierre suena (19 s sin efecto de 60.9 a 79.9 s)"
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 11,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Alrededor del volcán viven 175,000 personas. Con lluvia intensa, el aviso es uno: no cruzar los cauces del volcán.",
+        "final": "Alrededor del Agua viven 175,000 personas: su peligro es el lodo."
+      },
+      "cambios": {
+        "texto": "Alrededor del volcán viven 175,000 personas. Con lluvia intensa, el aviso es uno: no cruzar los cauces del volcán.",
+        "final": "Alrededor del Agua viven 175,000 personas: su peligro es el lodo."
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": null,
+      "quita": [],
+      "por": "crítico 3C5 (m520) y 3C14: vecinos de la aldea huyen del cauce con el lahar (aldeabarranca huida, lahar gente 0) y el puente suena al caer (sfx_puente)",
+      "elemento": "mundos.barranca.aldea",
+      "antes": {
+        "personas": 4
+      },
+      "cambios": {
+        "personas": 8
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 1,
+      "quita": [],
+      "por": "crítico 3C5 (m520) y 3C14: vecinos de la aldea huyen del cauce con el lahar (aldeabarranca huida, lahar gente 0) y el puente suena al caer (sfx_puente)",
+      "elemento": "eventos:0",
+      "antes": {
+        "gente": 6,
+        "sfx_puente": null
+      },
+      "cambios": {
+        "gente": 0,
+        "sfx_puente": "derrumbe"
+      }
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-volcan-de-agua-lahar",
+  "slug": "volcan-de-agua-lahar",
+  "tema": "¿Qué pasaría si el Volcán de Agua soltara una avalancha de lodo (lahar) como la de 1541 que destruyó Ciudad Vieja?",
+  "fecha": "2026-12-05",
+  "paleta": "cacao",
+  "musica": "obsidiana-2",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 84.6,
+  "creditos_voz": 1310.99
+}

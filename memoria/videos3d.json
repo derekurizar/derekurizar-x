@@ -1629,6 +1629,1303 @@
         "corte": "2026-11-30T14:14",
         "minutos": 171
       }
+    },
+    {
+      "id": "video3d-aguas-negras",
+      "slug": "aguas-negras",
+      "tema": "Una planta de tratamiento de aguas negras: cómo funciona y por qué en Guatemala casi no hay",
+      "fecha": "2026-12-02",
+      "ruta": "videos3d/2026-12-02-aguas-negras",
+      "estilo": "dia",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "esquema:ciudad",
+        "esquema:costa",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "dia",
+        "diorama"
+      ],
+      "por_mundo": {
+        "colector": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "mapa": {
+          "estilo": "diorama",
+          "hora": "dia"
+        },
+        "planta": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "orilla": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "terreno": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "El agua café que entra por un extremo de una planta y sale clara por el otro, frente al lote vacío junto al río donde esa planta nunca se construyó y el tubo sigue descargando.",
+      "gancho": {
+        "id": "g1",
+        "familia": "contraste",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, casi toda el agua de los drenajes no pasa por una planta así."
+      },
+      "cierre": {
+        "texto": "Y mientras el plazo espera, lo que se va por tu drenaje sigue saliendo como entró.",
+        "final": "Lo que se va por tu drenaje sigue saliendo como entró."
+      },
+      "paleta": "jade",
+      "musica": "jade-2",
+      "duracion_s": 108.6,
+      "creditos_voz": 1512.84,
+      "desde": null,
+      "estado": "listo",
+      "anuncio": {
+        "marca": "tasas-gt",
+        "plantilla": "pantalla",
+        "dur_s": 9.0,
+        "en_s": 47.7667,
+        "fecha": "2026-12-03"
+      }
+    },
+    {
+      "id": "video3d-atitlan-la-caldera",
+      "slug": "atitlan-la-caldera",
+      "tema": "Debajo de Atitlán hay un volcán que explotó: la caldera, y por qué el lago no tiene salida al mar",
+      "fecha": "2026-12-04",
+      "ruta": "videos3d/2026-12-04-atitlan-la-caldera",
+      "estilo": "plano",
+      "motor": "three",
+      "set": null,
+      "mundos": [
+        "esquema:campo"
+      ],
+      "estilos": [
+        "dia",
+        "plano"
+      ],
+      "por_mundo": {
+        "caldera": {
+          "estilo": "plano",
+          "hora": "dia"
+        },
+        "orilla": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "El lago de Atitlán cortado de lado como un pastel: bajo el agua azul está la olla que dejó una explosión, y en ese corte se ve cómo entra el agua por dos ríos y por qué no sale por ningún lado hacia el mar.",
+      "gancho": {
+        "id": "g5",
+        "familia": "recorrido",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, dos ríos entran al lago de Atitlán y ninguno sale al mar."
+      },
+      "cierre": {
+        "texto": "Desde 2014 ya bajó unos 3 metros. Un lago en el hueco de un volcán vive de lo que le llueve y de lo que le traen sus ríos.",
+        "final": "Sin salida al mar, Atitlán vive de la lluvia y de sus ríos."
+      },
+      "paleta": "atitlan",
+      "musica": "obsidiana-1",
+      "duracion_s": 82.4,
+      "creditos_voz": 1359.86,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-cayala-de-finca-a-ciudad",
+      "slug": "cayala-de-finca-a-ciudad",
+      "tema": "Cayalá: de finca a ciudad. Cómo era exactamente el terreno (bosque, barrancos, tierra de finca) y cómo es exactamente hoy la ciudad, en 3D detallado a partir de mapas",
+      "fecha": "2026-12-04",
+      "ruta": "videos3d/2026-12-04-cayala-de-finca-a-ciudad",
+      "estilo": "dia",
+      "motor": "three",
+      "set": "cayala",
+      "mundos": [
+        "ciudad:cayala"
+      ],
+      "estilos": [
+        "contorno",
+        "dia"
+      ],
+      "por_mundo": {
+        "cerro2000": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "paseo": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "ciudad-hoy": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "El mismo terreno de la zona 16 sobre su relieve real: en 2000 cubierto de árboles cuadro por cuadro, como lo midió el satélite, que se apagan año por año mientras sobre esa tierra se levanta, calle por calle, la ciudad de plazas de Cayalá.",
+      "gancho": {
+        "id": "g1",
+        "familia": "caida",
+        "elegido_por": "usuario",
+        "texto": "Donde hoy está Cayalá, en Guatemala, el satélite veía árboles."
+      },
+      "cierre": {
+        "texto": "Lo que sigue verde entre los edificios es la copa que el satélite todavía cuenta en este terreno.",
+        "final": "Lo que sigue verde es la copa que el satélite todavía cuenta."
+      },
+      "paleta": "jade",
+      "musica": "jade-1",
+      "duracion_s": 88.6,
+      "creditos_voz": 1292.87,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-kaminaljuyu",
+      "slug": "kaminaljuyu",
+      "tema": "Debajo de la zona 7 hay una ciudad maya (Kaminaljuyú)",
+      "fecha": "2026-12-04",
+      "ruta": "videos3d/2026-12-04-kaminaljuyu",
+      "estilo": "contorno",
+      "motor": "three",
+      "set": "capital",
+      "mundos": [
+        "ciudad:capital",
+        "esquema:campo"
+      ],
+      "estilos": [
+        "contorno",
+        "dia"
+      ],
+      "por_mundo": {
+        "zona7": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "antigua": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "tractores": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "parque": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "El mismo valle en dos tiempos: la zona 7 de hoy, de día, con sus montículos verdes entre las casas, y debajo, dibujada en tinta, la ciudad de barro que rodeaba un lago que ya no existe.",
+      "gancho": {
+        "id": "g2",
+        "familia": "ruptura",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, los tractores aplanaron una ciudad maya para hacer colonias."
+      },
+      "cierre": {
+        "texto": "Esas colonias caminan sobre una ciudad que tuvo su lago, sus canales y sus juegos de pelota.",
+        "final": "La zona 7 camina sobre una ciudad maya."
+      },
+      "paleta": "jacaranda",
+      "musica": "jacaranda-1",
+      "duracion_s": 73.6,
+      "creditos_voz": 1091,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-alerta-ms13-bares-capital",
+      "slug": "alerta-ms13-bares-capital",
+      "tema": "Alerta de la Embajada de EE. UU.: la MS-13 planearía ataques contra bares y discotecas de las zonas 4, 9, 10 y 16 de la Ciudad de Guatemala",
+      "fecha": "2026-12-05",
+      "ruta": "videos3d/2026-12-05-alerta-ms13-bares-capital",
+      "estilo": "dia",
+      "motor": "three",
+      "set": "capital-oriente",
+      "mundos": [
+        "ciudad:capital-oriente",
+        "esquema:ciudad"
+      ],
+      "estilos": [
+        "dia"
+      ],
+      "por_mundo": {
+        "noche": {
+          "estilo": "dia",
+          "hora": "noche"
+        },
+        "ciudad": {
+          "estilo": "dia",
+          "hora": "noche"
+        },
+        "esquina": {
+          "estilo": "dia",
+          "hora": "noche"
+        }
+      },
+      "idea_visual": "Una cuadra de bares de noche, en calma; la cámara sube a la ciudad, donde se encienden las zonas 4, 9, 10 y 16 mientras la voz las nombra; vuelve a la cuadra cuando pasa una patrulla despacio y cierra con la calle abierta.",
+      "gancho": {
+        "id": "g4",
+        "familia": "revelacion",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, Estados Unidos dice tener información creíble de un plan contra bares."
+      },
+      "cierre": {
+        "texto": "Hasta las diez con nueve minutos de la noche, la Policía hacía operativos preventivos allí. La Embajada pide precaución; Gobernación, reportar al 110.",
+        "final": "La Embajada pide precaución; Gobernación, reportar al 110."
+      },
+      "paleta": "terracota",
+      "musica": "terracota-2",
+      "duracion_s": 42.1,
+      "creditos_voz": 598.93,
+      "desde": null,
+      "estado": "listo",
+      "modo": "express",
+      "evento": {
+        "tipo": "crimen",
+        "que": "La Embajada de EE. UU. alertó que tiene información específica y creíble de que la MS-13 planea ataques contra bares y clubes nocturnos de las zonas 4, 9, 10 y 16 de la Ciudad de Guatemala",
+        "cuando": "2026-12-05T13:50",
+        "donde": "Ciudad de Guatemala (zonas 4, 9, 10 y 16)",
+        "corte": "2026-12-05T22:09",
+        "minutos": 48
+      }
+    },
+    {
+      "id": "video3d-volcan-de-agua-lahar",
+      "slug": "volcan-de-agua-lahar",
+      "tema": "¿Qué pasaría si el Volcán de Agua soltara una avalancha de lodo (lahar) como la de 1541 que destruyó Ciudad Vieja?",
+      "fecha": "2026-12-05",
+      "ruta": "videos3d/2026-12-05-volcan-de-agua-lahar",
+      "estilo": "dia",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "dia",
+        "diorama"
+      ],
+      "por_mundo": {
+        "barranca": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "mapa": {
+          "estilo": "diorama",
+          "hora": "dia"
+        },
+        "capital1541": {
+          "estilo": "dia",
+          "hora": "noche"
+        }
+      },
+      "idea_visual": "Un río de lodo café, espeso y vivo, baja por la barranca ancha de una aldea al pie del Volcán de Agua y se lleva el puente: lo que ya enterró la capital en 1541, contado como lo que podría volver a pasar.",
+      "gancho": {
+        "id": "g1",
+        "familia": "ruptura",
+        "elegido_por": "usuario",
+        "texto": "Si el Volcán de Agua soltara su ladera, Guatemala vería bajar un río de lodo."
+      },
+      "cierre": {
+        "texto": "Alrededor del volcán viven 175,000 personas. Con lluvia intensa, el aviso es uno: no cruzar los cauces del volcán.",
+        "final": "Alrededor del Agua viven 175,000 personas: su peligro es el lodo."
+      },
+      "paleta": "cacao",
+      "musica": "obsidiana-2",
+      "duracion_s": 84.6,
+      "creditos_voz": 1310.99,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-capital-1776-el-trazo",
+      "slug": "capital-1776-el-trazo",
+      "tema": "1776: el trazo de la Nueva Guatemala. Tras los terremotos de Santa Marta (1773) la Corona ordena trasladar la capital desde Santiago (hoy Antigua Guatemala) al Valle de la Ermita, donde se traza la nueva ciudad en cuadrícula: la plaza mayor, la catedral, los barrios",
+      "fecha": "2026-12-06",
+      "ruta": "videos3d/2026-12-06-capital-1776-el-trazo",
+      "estilo": "contorno",
+      "motor": "three",
+      "set": "capital",
+      "mundos": [
+        "ciudad:capital",
+        "esquema:campo"
+      ],
+      "estilos": [
+        "contorno"
+      ],
+      "por_mundo": {
+        "santiago": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "cabildo": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "traza": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "hoy": {
+          "estilo": "contorno",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "La capital nace como un dibujo: sobre el valle de la Ermita, líneas de tinta trazan doce calles alrededor de una plaza vacía, y esa cuadrícula se llena a medias de ranchos, una catedral en obra y barrios; hoy esa misma cuadrícula es la zona 1.",
+      "gancho": {
+        "id": "g4",
+        "familia": "caida",
+        "elegido_por": "usuario",
+        "texto": "La nueva capital de Guatemala empezó bajo un rancho de paja."
+      },
+      "cierre": {
+        "texto": "Fueron 4 sedes; la última empezó bajo un rancho de paja, y en ese valle la ciudad ya lleva más años que en Antigua.",
+        "final": "La capital ya lleva más años en la Ermita que en Antigua."
+      },
+      "paleta": "jacaranda",
+      "musica": "jacaranda-2",
+      "duracion_s": 177.2,
+      "creditos_voz": 3693.65,
+      "desde": null,
+      "estado": "listo",
+      "serie": {
+        "slug": "como-se-armo-la-capital",
+        "parte": 1,
+        "de": 3,
+        "titulo": "1776: el trazo de la Nueva Guatemala"
+      }
+    },
+    {
+      "id": "video3d-capital-mixco-villa-nueva",
+      "slug": "capital-mixco-villa-nueva",
+      "tema": "Mixco y Villa Nueva: cuando la ciudad se desbordó. De pueblos vecinos a una sola mancha urbana con la capital: el terremoto de 1976, las colonias y lo que dicen los censos",
+      "fecha": "2026-12-06",
+      "ruta": "videos3d/2026-12-06-capital-mixco-villa-nueva",
+      "estilo": "contorno",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "ciudad:capital",
+        "esquema:campo",
+        "esquema:ciudad",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "contorno",
+        "papel"
+      ],
+      "por_mundo": {
+        "colonia": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "fundacion": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "pueblos": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "terremoto": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "valle": {
+          "estilo": "papel",
+          "hora": "dia"
+        },
+        "trebol": {
+          "estilo": "contorno",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Champas que llenan los baldíos de un proyecto de vivienda en Villa Nueva y, en el mapa de papel de la serie, los límites de Villa Nueva, Mixco y la capital que se trazan uno junto al otro hasta que se lee una sola ciudad: dos pueblos de plaza que terminan pegados a la capital.",
+      "gancho": {
+        "id": "g5",
+        "familia": "contraste",
+        "elegido_por": "usuario",
+        "texto": "En Villa Nueva, Guatemala, mil quinientas familias invadieron El Mezquital."
+      },
+      "cierre": {
+        "texto": "Con los años, parte de esas champas pasó a casas de block. La capital no volvió a mudarse: esta vez, se desbordó.",
+        "final": "La capital no volvió a mudarse: esta vez se desbordó."
+      },
+      "paleta": "jacaranda",
+      "musica": "jacaranda-2",
+      "duracion_s": 177.4,
+      "creditos_voz": 2765,
+      "desde": "sesiones/video3d-capital-1776-el-trazo",
+      "estado": "listo",
+      "serie": {
+        "slug": "como-se-armo-la-capital",
+        "parte": 3,
+        "de": 3,
+        "titulo": "Mixco y Villa Nueva: cuando la ciudad se desbordó"
+      }
+    },
+    {
+      "id": "video3d-capital-zonas-en-espiral",
+      "slug": "capital-zonas-en-espiral",
+      "tema": "Las zonas en espiral (y las que no existen): la Ciudad de Guatemala rebasa el trazo colonial, se divide en zonas numeradas en espiral desde la zona 1, y las zonas 20, 22 y 23 no existen",
+      "fecha": "2026-12-06",
+      "ruta": "videos3d/2026-12-06-capital-zonas-en-espiral",
+      "estilo": "contorno",
+      "motor": "three",
+      "set": "capital",
+      "mundos": [
+        "ciudad:capital",
+        "esquema:campo",
+        "esquema:ciudad",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "contorno",
+        "papel"
+      ],
+      "por_mundo": {
+        "hoy": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "damero": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "bulevar": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "oficina": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "espiral": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "valle": {
+          "estilo": "papel",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "La ciudad de hoy dibujada en tinta, partida en sus zonas, que se encienden una tras otra en espiral desde el viejo damero de la zona 1 hasta el borde del municipio: la cuenta llega a la 25 y en la 20, la 22 y la 23 no se enciende nada.",
+      "gancho": {
+        "id": "g1",
+        "familia": "escala",
+        "elegido_por": "usuario",
+        "texto": "Las zonas de la Ciudad de Guatemala llegan a la veinticinco, pero son veintidós."
+      },
+      "cierre": {
+        "texto": "La calzada que entra desde el sur lleva el nombre del autor de la espiral, Raúl Aguilar Batres. Las zonas terminan en el límite; la ciudad, no.",
+        "final": "Las zonas terminan en el límite de la capital. La ciudad, no."
+      },
+      "paleta": "jacaranda",
+      "musica": "jacaranda-2",
+      "duracion_s": 177.7,
+      "creditos_voz": 2722.9,
+      "desde": "sesiones/video3d-capital-1776-el-trazo",
+      "estado": "listo",
+      "serie": {
+        "slug": "como-se-armo-la-capital",
+        "parte": 2,
+        "de": 3,
+        "titulo": "Las zonas en espiral (y las que no existen)"
+      }
+    },
+    {
+      "id": "video3d-homicidios-por-departamento",
+      "slug": "homicidios-por-departamento",
+      "tema": "Homicidios por cada 100,000 habitantes, por departamento",
+      "fecha": "2026-12-06",
+      "ruta": "videos3d/2026-12-06-homicidios-por-departamento",
+      "estilo": "noche",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "noche"
+      ],
+      "por_mundo": {
+        "mapa": {
+          "estilo": "noche",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Guatemala a oscuras desde arriba y un solo bloque terracota que se levanta del mapa: Escuintla, no la capital, es ahora el departamento más violento del país.",
+      "gancho": {
+        "id": "g1",
+        "familia": "ruptura",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, Escuintla es el departamento con más homicidios por habitante."
+      },
+      "cierre": {
+        "texto": "Mismo país, dos extremos. Los vecinos de Escuintla corren el mayor riesgo del país de morir asesinados.",
+        "final": "Los vecinos de Escuintla corren el mayor riesgo del país de morir asesinados."
+      },
+      "paleta": "terracota",
+      "musica": "corrupcion-colapso",
+      "duracion_s": 93.1,
+      "creditos_voz": 3350.66,
+      "desde": null,
+      "estado": "listo",
+      "modo": "relieve"
+    },
+    {
+      "id": "video3d-pobreza-por-departamento",
+      "slug": "pobreza-por-departamento",
+      "tema": "Pobreza por departamento (y su cambio entre dos ENCOVI)",
+      "fecha": "2026-12-06",
+      "ruta": "videos3d/2026-12-06-pobreza-por-departamento",
+      "estilo": "noche",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "noche"
+      ],
+      "por_mundo": {
+        "mapa": {
+          "estilo": "noche",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "El país a oscuras y Alta Verapaz que se levanta encendida con el 90.3 %; luego el mapa entero se pinta y el departamento de Guatemala, con 21.6 %, queda como la mancha más clara.",
+      "gancho": {
+        "id": "g5",
+        "familia": "paradoja",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, la mayoría es pobre, pero no en el departamento de la capital."
+      },
+      "cierre": {
+        "texto": "Es el mismo país. En Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no.",
+        "final": "En Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no."
+      },
+      "paleta": "jacaranda",
+      "musica": "jacaranda-2",
+      "duracion_s": 54.7,
+      "creditos_voz": 754,
+      "desde": null,
+      "estado": "listo",
+      "modo": "relieve"
+    },
+    {
+      "id": "video3d-quetzal-ruta-bosque-nuboso",
+      "slug": "quetzal-ruta-bosque-nuboso",
+      "tema": "El quetzal: la ruta del ave entre el bosque nuboso y las tierras bajas",
+      "fecha": "2026-12-06",
+      "ruta": "videos3d/2026-12-06-quetzal-ruta-bosque-nuboso",
+      "estilo": "color",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color"
+      ],
+      "por_mundo": {
+        "dosel": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "ladera": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "bajo": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "mapa": {
+          "estilo": "color",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Un solo punto vivo de verde jade y rojo que baja por la ladera nublada siguiendo la fruta: el quetzal sale del biotopo, cruza su lindero hacia valles con cultivos y carreteras, y en enero vuelve a subir.",
+      "gancho": {
+        "id": "g4",
+        "familia": "caida",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, un quetzal con radiotransmisor reveló adónde se iba."
+      },
+      "cierre": {
+        "texto": "A finales de enero de 2011 volvió a su bosque. Arriba lo cuida una reserva; abajo, ninguna.",
+        "final": "Arriba lo cuida una reserva. Abajo, adonde bajó, ninguna."
+      },
+      "paleta": "jade",
+      "musica": "jade-2",
+      "duracion_s": 86.3,
+      "creditos_voz": 1393.86,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-carros-motos-en-fila-periferico",
+      "slug": "carros-motos-en-fila-periferico",
+      "tema": "Los carros y motos que se inscriben por primera vez en un año en Guatemala, puestos en fila por el Anillo Periférico de la capital: cuántas vueltas darían",
+      "fecha": "2026-12-07",
+      "ruta": "videos3d/2026-12-07-carros-motos-en-fila-periferico",
+      "estilo": "noche",
+      "motor": "three",
+      "set": "capital",
+      "mundos": [
+        "ciudad:capital"
+      ],
+      "estilos": [
+        "noche"
+      ],
+      "por_mundo": {
+        "periferico": {
+          "estilo": "noche",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "El Anillo Periférico de noche lleno de faros quietos, motos y carros defensa con defensa, una fila que sigue entrando y no se acaba.",
+      "gancho": {
+        "id": "g5",
+        "familia": "misterio",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, esta fila de faros no es un atasco: es lo que se inscribió en un año."
+      },
+      "cierre": {
+        "texto": "156.6 veces cubre la fila el Periférico en un año, de punta a punta, con las motos y carros inscritos por primera vez.",
+        "final": "Un año de altas cubre el Periférico 156.6 veces."
+      },
+      "paleta": "atitlan",
+      "musica": "atitlan-1",
+      "duracion_s": 68.0,
+      "creditos_voz": 992.91,
+      "desde": "datos/2026-10-06-motos-nuevas-guatemala-2025",
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-idiomas-mayas-occidente-oriente",
+      "slug": "idiomas-mayas-occidente-oriente",
+      "tema": "¿Por qué hay más idiomas mayas en el occidente que en el oriente?",
+      "fecha": "2026-12-07",
+      "ruta": "videos3d/2026-12-07-idiomas-mayas-occidente-oriente",
+      "estilo": "noche",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "contorno",
+        "dia",
+        "noche"
+      ],
+      "por_mundo": {
+        "sierra": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "mapa": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "cuna": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "valle": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "camino": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "orientehoy": {
+          "estilo": "noche",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Guatemala a oscuras con el occidente encendido, donde el pueblo maya es mayoría y en Huehuetenango se hablan 9 idiomas, y un oriente que se apaga; de cerca, la sierra donde Kaufman pone la cuna y donde los idiomas se apartan valle por valle, y el valle y el camino real del oriente colonial; al final la luz de Ipala se apaga y las de los pueblos ch'orti' se encienden.",
+      "gancho": {
+        "id": "g1",
+        "familia": "recorrido",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, caminando un día por los Cuchumatanes cambias de idioma hasta cinco veces."
+      },
+      "cierre": {
+        "texto": "Pero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa.",
+        "final": "16,663 personas aprendieron a hablar en ch'orti', no en castellano."
+      },
+      "paleta": "maiz",
+      "musica": "corrupcion-desenlace",
+      "duracion_s": 98.5,
+      "creditos_voz": 1522.85,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-internet-del-cable-al-celular",
+      "slug": "internet-del-cable-al-celular",
+      "tema": "El internet: del cable submarino hasta tu celular",
+      "fecha": "2026-12-07",
+      "ruta": "videos3d/2026-12-07-internet-del-cable-al-celular",
+      "estilo": "plano",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:costa",
+        "esquema:plaza",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "arquitecto",
+        "dia",
+        "plano"
+      ],
+      "por_mundo": {
+        "fondo": {
+          "estilo": "plano",
+          "hora": "dia"
+        },
+        "mapa": {
+          "estilo": "arquitecto",
+          "hora": "dia"
+        },
+        "costa": {
+          "estilo": "plano",
+          "hora": "dia"
+        },
+        "antena": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Un hilo de luz: pulsos que corren por las fibras de un cable delgado como una manguera en el fondo del mar, tocan las dos costas del país y salen por el aire desde una torre hasta encender la pantalla de un celular.",
+      "gancho": {
+        "id": "g1",
+        "familia": "revelacion",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, el internet de tu celular viaja por un cable en el fondo del mar."
+      },
+      "cierre": {
+        "texto": "La luz cruza miles de kilómetros de mar y se queda a la orilla de casi la mitad del país.",
+        "final": "Cruza el mar y se queda a la orilla de casi la mitad."
+      },
+      "paleta": "atitlan",
+      "musica": "atitlan-2",
+      "duracion_s": 83.7,
+      "creditos_voz": 1272.87,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-peten-plano-huehue-montanas",
+      "slug": "peten-plano-huehue-montanas",
+      "tema": "¿Por qué Petén casi no tiene montañas y Huehuetenango casi no tiene llanos?",
+      "fecha": "2026-12-07",
+      "ruta": "videos3d/2026-12-07-peten-plano-huehue-montanas",
+      "estilo": "papel",
+      "motor": "blender",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "esquema:costa",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "contorno",
+        "dia",
+        "papel"
+      ],
+      "por_mundo": {
+        "mapa": {
+          "estilo": "papel",
+          "hora": "dia"
+        },
+        "selva-llana": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "meseta-alta": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "fondo-mar": {
+          "estilo": "contorno",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "La misma caliza que nació bajo el mar: en Petén se quedó abajo como una llanura de selva y en Huehuetenango un bloque la subió junto a una falla hasta más de tres mil metros; el mapa en capas de papel lo cuenta sin leyenda (una hoja en Petén, una pila de hojas en los Cuchumatanes).",
+      "gancho": {
+        "id": "g1",
+        "familia": "contraste",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, Petén es casi todo llano y Huehuetenango casi todo montaña."
+      },
+      "cierre": {
+        "texto": "Por eso, la caliza que nació bajo el mar hoy es selva baja en Petén y una sierra de más de 3,000 metros en Huehuetenango.",
+        "final": "La misma roca de mar: abajo en Petén, arriba en los Cuchumatanes."
+      },
+      "paleta": "jade",
+      "musica": "jade-1",
+      "duracion_s": 97.0,
+      "creditos_voz": 1437,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-tortillas-un-dia",
+      "slug": "tortillas-un-dia",
+      "tema": "¿Cuánto es eso?: las tortillas que se comen en Guatemala en un día, hechas objeto en un lugar conocido",
+      "fecha": "2026-12-07",
+      "ruta": "videos3d/2026-12-07-tortillas-un-dia",
+      "estilo": "dia",
+      "motor": "three",
+      "set": "capital",
+      "mundos": [
+        "ciudad:capital",
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "dia"
+      ],
+      "por_mundo": {
+        "plaza": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "cocina": {
+          "estilo": "dia",
+          "hora": "amanecer"
+        },
+        "mapa": {
+          "estilo": "color",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Las tortillas de un solo día caen sobre la Plaza de la Constitución, capa tras capa, hasta que la gente que la cruza camina hundida en ellas.",
+      "gancho": {
+        "id": "g1",
+        "familia": "escala",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, las tortillas de un solo día cubren la Plaza de la Constitución."
+      },
+      "cierre": {
+        "texto": "De vuelta en la Plaza, casi 2 millones ya suman el área de todo el piso. Las de un día la tapan capa sobre capa, y la gente la cruza entre tortillas.",
+        "final": "Mañana se vuelven a comer: otra Plaza entera, cada día."
+      },
+      "paleta": "maiz",
+      "musica": "maiz-2",
+      "duracion_s": 58.2,
+      "creditos_voz": 836.91,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-alfombras-semana-santa",
+      "slug": "alfombras-semana-santa",
+      "tema": "Las alfombras de Semana Santa en Guatemala: el aserrín teñido, los moldes y el trazo, la noche de trabajo y la procesión que las pisa en minutos (Antigua Guatemala y la capital)",
+      "fecha": "2026-12-09",
+      "ruta": "videos3d/2026-12-09-alfombras-semana-santa",
+      "estilo": "color",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:ciudad",
+        "esquema:plaza",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color"
+      ],
+      "por_mundo": {
+        "paso": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "pais": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "taller": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "calle": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "capital": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "merced": {
+          "estilo": "color",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Una alfombra de aserrín de colores sobre el empedrado es lo único en acento: la vemos nacer capa por capa y molde por molde, y la procesión la borra a su paso.",
+      "gancho": {
+        "id": "g2",
+        "familia": "ruptura",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, una procesión deshace a su paso una alfombra de doce horas."
+      },
+      "cierre": {
+        "texto": "Un alfombrero lo explica: se hace para agradecer a la imagen que pasa frente a la casa.",
+        "final": "Doce horas de aserrín para dar las gracias al paso."
+      },
+      "paleta": "jacaranda",
+      "musica": "jacaranda-1",
+      "duracion_s": 141.6,
+      "creditos_voz": 2175.77,
+      "desde": "sesiones/video3d-barriletes-sumpango",
+      "estado": "listo",
+      "serie": {
+        "slug": "tradiciones-por-dentro",
+        "parte": 2,
+        "de": 3,
+        "titulo": "Las alfombras de Semana Santa"
+      }
+    },
+    {
+      "id": "video3d-barriletes-sumpango",
+      "slug": "barriletes-sumpango",
+      "tema": "Los barriletes gigantes de Sumpango: cómo se arma y se levanta uno de más de diez metros sin que el viento lo tumbe (estructura de caña o bambú, papel de china, anclaje y levantamiento), el 1 de noviembre en el cementerio de Sumpango, Sacatepéquez",
+      "fecha": "2026-12-09",
+      "ruta": "videos3d/2026-12-09-barriletes-sumpango",
+      "estilo": "color",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "esquema:plaza",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color"
+      ],
+      "por_mundo": {
+        "campo": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "pais": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "taller": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "lunada": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "madrugada": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "caida": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "vuelo": {
+          "estilo": "color",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Una rueda de papel de china de veinte metros, de pie sobre sus parales en una cancha al amanecer, es lo único de color en la mañana y el viento la empuja: todo el video es cómo se hizo para que siga en pie.",
+      "gancho": {
+        "id": "g2",
+        "familia": "paradoja",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala hay barriletes de veintidós metros que no están hechos para volar."
+      },
+      "cierre": {
+        "texto": "Para las comunidades kaqchikel, el barrilete es un enlace con sus difuntos. En dos mil veinticuatro, la Unesco reconoció su técnica como patrimonio.",
+        "final": "Lo que amanece de pie lleva meses de noches."
+      },
+      "paleta": "jacaranda",
+      "musica": "jacaranda-1",
+      "duracion_s": 137.3,
+      "creditos_voz": 2023.8,
+      "desde": null,
+      "estado": "listo",
+      "serie": {
+        "slug": "tradiciones-por-dentro",
+        "parte": 1,
+        "de": 3,
+        "titulo": "Los barriletes gigantes de Sumpango"
+      }
+    },
+    {
+      "id": "video3d-palo-volador-joyabaj",
+      "slug": "palo-volador-joyabaj",
+      "tema": "El Palo Volador de Joyabaj, Quiché: el palo, la cuerda enrollada que se desenrolla y los voladores que bajan girando, la danza y su fecha (feria de agosto)",
+      "fecha": "2026-12-09",
+      "ruta": "videos3d/2026-12-09-palo-volador-joyabaj",
+      "estilo": "color",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "esquema:plaza",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color"
+      ],
+      "por_mundo": {
+        "pais": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "monte": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "plaza": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "cuadro": {
+          "estilo": "color",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Un palo solo en el centro de la plaza de Joyabaj y, desde su punta, un lazo de ixte que se desenrolla del carrete mientras los voladores bajan en círculos cada vez más cerca del suelo.",
+      "gancho": {
+        "id": "g2",
+        "familia": "revelacion",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, el Palo Volador esconde en su punta el lazo que los baja girando."
+      },
+      "cierre": {
+        "texto": "El lazo se desenrolla vuelta a vuelta. Y la gente de Joyabaj mira hacia arriba hasta que tocan el suelo.",
+        "final": "Y la gente de Joyabaj mira hacia arriba hasta que tocan el suelo."
+      },
+      "paleta": "jacaranda",
+      "musica": "jacaranda-1",
+      "duracion_s": 128.2,
+      "creditos_voz": 1821.82,
+      "desde": "sesiones/video3d-barriletes-sumpango",
+      "estado": "listo",
+      "serie": {
+        "slug": "tradiciones-por-dentro",
+        "parte": 3,
+        "de": 3,
+        "titulo": "El Palo Volador de Joyabaj"
+      }
+    },
+    {
+      "id": "video3d-petroleo-gasolina",
+      "slug": "petroleo-gasolina",
+      "tema": "Por qué Guatemala, un país con petróleo, importa toda su gasolina: no hay refinería que la produzca",
+      "fecha": "2026-12-09",
+      "ruta": "videos3d/2026-12-09-petroleo-gasolina",
+      "estilo": "contorno",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "esquema:carretera",
+        "esquema:ciudad",
+        "esquema:costa",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "contorno"
+      ],
+      "por_mundo": {
+        "gasolinera": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "crudo": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "asfalto": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "refineria": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "terminal": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "mapa": {
+          "estilo": "contorno",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "La ruta al revés: el crudo pesado de Petén salía hacia el mar y la gasolina vuelve ya hecha, del barco a la pipa y de la pipa a la manguera que llena el tanque de un carro; la única refinería que la hacía, en Escuintla, está apagada.",
+      "gancho": {
+        "id": "g1",
+        "familia": "revelacion",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala se saca petróleo, pero casi toda la gasolina viene de afuera."
+      },
+      "cierre": {
+        "texto": "Por eso la ruta termina aquí: casi todo lo que entra al tanque ya viene refinado de afuera.",
+        "final": "Hay petróleo, pero casi todo lo del tanque se refinó afuera."
+      },
+      "paleta": "cacao",
+      "musica": "cacao-1",
+      "duracion_s": 125.6,
+      "creditos_voz": 1902,
+      "desde": "sesiones/video3d-petroleo-xan",
+      "estado": "listo",
+      "serie": {
+        "slug": "petroleo-guatemala",
+        "parte": 3,
+        "de": 3,
+        "titulo": "Por qué un país con petróleo importa toda su gasolina"
+      }
+    },
+    {
+      "id": "video3d-petroleo-oleoducto",
+      "slug": "petroleo-oleoducto",
+      "tema": "El oleoducto: del campo Xan en Petén a la terminal en la costa del Caribe",
+      "fecha": "2026-12-09",
+      "ruta": "videos3d/2026-12-09-petroleo-oleoducto",
+      "estilo": "contorno",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "esquema:costa",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "contorno"
+      ],
+      "por_mundo": {
+        "tubo": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "ruta": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "laspozas": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "terminal": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "pipas": {
+          "estilo": "contorno",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Una línea de tinta que baja de la selva de Petén al mar Caribe: por dentro corrían pulsos de crudo hasta un barco; hoy el tubo está quieto, en el tono del agua del tratamiento, y a su lado una pipa hace el viaje que él ya no hace.",
+      "gancho": {
+        "id": "g2",
+        "familia": "misterio",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, el tubo que sacaba el petróleo de Petén ya no lleva petróleo."
+      },
+      "cierre": {
+        "texto": "El Ministerio lo llama uno de los activos más valiosos del Estado en hidrocarburos. Hoy no mueve nada.",
+        "final": "Uno de los activos más valiosos del Estado hoy no mueve nada."
+      },
+      "paleta": "cacao",
+      "musica": "cacao-1",
+      "duracion_s": 145.2,
+      "creditos_voz": 2184,
+      "desde": "sesiones/video3d-petroleo-xan",
+      "estado": "listo",
+      "serie": {
+        "slug": "petroleo-guatemala",
+        "parte": 2,
+        "de": 3,
+        "titulo": "El oleoducto: del Petén a la costa del Caribe"
+      }
+    },
+    {
+      "id": "video3d-petroleo-xan",
+      "slug": "petroleo-xan",
+      "tema": "Xan: los pozos petroleros dentro del Parque Nacional Laguna del Tigre, Petén",
+      "fecha": "2026-12-09",
+      "ruta": "videos3d/2026-12-09-petroleo-xan",
+      "estilo": "contorno",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "contorno"
+      ],
+      "por_mundo": {
+        "campo": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "yacimiento": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "campo-hoy": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "caminos": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "parque": {
+          "estilo": "contorno",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Un claro de selva con bombas de petróleo dibujado como lámina de tinta: el parque se traza alrededor de unos pozos que llegaron primero, el camino abre la selva y al final las bombas se detienen y se tapan bajo el dosel.",
+      "gancho": {
+        "id": "g1",
+        "familia": "revelacion",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala hay cincuenta y nueve pozos de petróleo dentro de un parque nacional."
+      },
+      "cierre": {
+        "texto": "Bajo el parque quedan unos diez millones de barriles, y el plan es dejarlos ahí.",
+        "final": "La selva se queda con los pozos; el Estado, con la cuenta."
+      },
+      "paleta": "cacao",
+      "musica": "cacao-1",
+      "duracion_s": 143.1,
+      "creditos_voz": 2147.79,
+      "desde": null,
+      "estado": "listo",
+      "serie": {
+        "slug": "petroleo-guatemala",
+        "parte": 1,
+        "de": 3,
+        "titulo": "Xan: los pozos dentro de la Laguna del Tigre"
+      }
     }
   ]
 }

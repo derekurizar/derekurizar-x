@@ -38,6 +38,15 @@ comparten los modos DIRECCIÓN, GUION y RETOQUE VISUAL (y sus correcciones).
   por qué se entiende desde arriba y no de cerca) y haz que en el mapa **pase algo con cada frase**. «Ubica el lugar»
   no es una razón: eso es un momento. `guion --check` imprime «mapa del país: X s (Y %)» y falla sin la razón; con
   ella, el usuario ve el storyboard antes de la voz.
+- **El dónde se lee** (usuario, 2026-12-09; C3D20). Ese momento de mapa va país → departamento → punto, nunca el relieve
+  de cerca y sin divisiones: el mundo del país lleva, además de su borde, la pieza de los 22 departamentos que pide C3D20
+  (búscala en `maqueta3d.py catalogo`: el departamento GT01–GT22 del lugar, y los otros si la voz nombra lugares de
+  otros departamentos). La escena abre con el país entero (`mira` ≈ [-90.25,
+  15.25], `dist_km` 1000, `azimut` 0, `elevacion` 78); cuando la voz nombra el lugar, un `mapear` accion `encender`
+  (`unidades: ["gt14"]`) lo enciende y una marca en `<pieza>.gt14` dice el departamento; una clave con `para: true` en
+  esa palabra y la última `al: fin` cerca del punto (≈ 100–250 km, `elevacion` ≈ 62, con `mira` un poco al sur para que
+  el punto quede arriba de la cifra), donde entra la marca del lugar. La cifra de la escena y las marcas no se pisan:
+  separa sus ventanas con `dice`/`hasta_dice`.
 
 ## La ficha de escena (contrato, C3D14–C3D18)
 

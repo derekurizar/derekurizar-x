@@ -1,0 +1,200 @@
+{
+ "tipo": "lahar",
+ "clase": "evento",
+ "sfx": "crecida",
+ "cuando": "lahar de lluvia sin erupción en una aldeabarranca: cicatriz arriba, lodo café que crece, arrastra piedras y troncos y se lleva el puente",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "aldeabarranca"
+   ],
+   "requerido": true,
+   "descripcion": "la aldea por cuya barranca baja el lahar y cuyo puente se lleva. Ponle personas: 0 (los vecinos que se alejan los pone este evento); sus vehículos dejan de pasar cerca del puente antes de que llegue"
+  },
+  "lluvia": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "cuánta lluvia cae alrededor del ojo desde que empieza el evento (después sigue más rala); 0 = sin lluvia. Ilustra, no mide milímetros"
+  },
+  "crece": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    10
+   ],
+   "defecto": 8,
+   "descripcion": "cuántas veces crece el lodo de la cicatriz al puente, en tres pulsos (ilustrativo: 1 = no crece; 10 = casi llena la barranca). No es una medida del volcán"
+  },
+  "puente": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: el lodo se apila contra el puente, le pasa encima y se lleva sus cuatro tramos río abajo (quedan los estribos); false: pasa por debajo y el puente queda"
+  },
+  "sfx_puente": {
+   "tipo": "texto",
+   "requerido": false,
+   "defecto": "derrumbe",
+   "valores": [
+    "derrumbe",
+    "impacto",
+    "hundimiento",
+    "crujido",
+    "retumbo",
+    "grave",
+    "ninguno"
+   ],
+   "descripcion": "el sonido propio del puente (id de design/sfx/catalogo.json): suena en el cuadro en que el lodo le pasa encima y sus tramos se van (t + 0.56·dur), además del `sfx` del evento (`crecida`) al empezar; «ninguno» lo calla y con `puente: false` no suena. Así no hace falta un `resaltar` aparte para el golpe"
+  },
+  "desborde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.2,
+   "descripcion": "cuánto sale el lodo sobre las orillas cuando la barranca se llena (0 = nada; 1 = una capa de ≈ 3 m sobre la orilla)"
+  },
+  "bloques": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    40
+   ],
+   "defecto": 18,
+   "descripcion": "bloques de piedra que ruedan en la cabeza (uno de cada cinco grande) y quedan medio enterrados"
+  },
+  "troncos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    20
+   ],
+   "defecto": 8,
+   "descripcion": "troncos con sus ramas y su raíz que flotan y giran en la cabeza y quedan en el depósito"
+  },
+  "gente": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 6,
+   "descripcion": "vecinos al final de las tres calles que bajan a la barranca: miran hacia ella, se dan la vuelta antes de que llegue el lodo, caminan de prisa por su calle y se quedan mirando desde lejos; nadie queda alcanzado"
+  },
+  "carros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "vehículos que llegan por la carretera (carro, camión, carro, carro; uno de cada lado) y frenan lejos del puente, a ≈ 100 m de los estribos (de noche con faros)"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: el depósito café húmedo (y lo que arrastró) queda el resto del tramo; false: se va al terminar (la cicatriz y el puente perdido quedan igual)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: la forma de la cicatriz, las piedras, los troncos, cómo giran los tramos del puente y la lluvia"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "adelanto": {
+  "dur": 0.3
+ },
+ "usa": [
+  "persona",
+  "carro",
+  "camion"
+ ],
+ "necesita": [
+  {
+   "tipo": "aldeabarranca",
+   "id": "aldea",
+   "lugar": [
+    0,
+    0
+   ],
+   "rumbo": 0,
+   "tamano": 1,
+   "casas": 40,
+   "personas": 0,
+   "vehiculos": 2,
+   "ancho_barranca_m": 80,
+   "semilla": 1
+  }
+ ],
+ "camara_prueba": {
+  "mira": "puente",
+  "azimut": -35,
+  "elevacion": 20,
+  "dist": 900
+ },
+ "nivel": "evento",
+ "contiene": [
+  "lluvia que cae alrededor del ojo",
+  "la cicatriz de tierra fresca en lo alto de la ladera, con su corona y sus flancos",
+  "el lodo café y espeso que baja por la barranca con la cabeza abultada y más clara",
+  "tres pulsos en que crece y sube por las paredes; olas que alcanzan la cabeza",
+  "bloques de piedra que ruedan y troncos con raíz que giran en la cabeza",
+  "el puente que el lodo cubre y cuyos cuatro tramos (losa, bordillos, baranda) se van flotando; quedan los estribos, con su propio golpe de sonido (`sfx_puente`) en ese cuadro",
+  "el depósito café húmedo con charcos que queda al pasar",
+  "vecinos que se alejan del cauce por sus calles y se quedan mirando",
+  "carros que frenan lejos del puente (de noche con faros)"
+ ],
+ "animado": "llueve; la cicatriz se abre de arriba abajo; el frente baja por la barranca, rápido y luego más lento, con la cabeza que se hincha y olas que la alcanzan; crece en tres pulsos; se apila contra el puente, le pasa encima y sus tramos salen flotando, giran y se van; piedras que ruedan y troncos que giran; luego el nivel baja a un depósito húmedo; los vecinos se van de prisa y los carros frenan lejos",
+ "gente": "los vecinos los pone el evento (`gente`); la pieza va con personas: 0",
+ "distancia_m": [
+  250,
+  1600
+ ],
+ "caja_m": [
+  1600,
+  700,
+  40
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 10.0,
+  "tipo": "lahar",
+  "pieza": "aldea",
+  "lluvia": 0.7,
+  "crece": 8,
+  "puente": true,
+  "desborde": 0.2,
+  "bloques": 18,
+  "troncos": 8,
+  "gente": 6,
+  "carros": 2,
+  "queda": true,
+  "semilla": 1,
+  "sfx_puente": "derrumbe"
+ }
+}

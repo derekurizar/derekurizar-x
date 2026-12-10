@@ -1,0 +1,134 @@
+{
+ "tipo": "asfaltado",
+ "clase": "pieza",
+ "cuando": "carretera de dos carriles en obra: pipa de liga, volteo a la tolva, pavimentadora con asfalto humeante y aplanadora; fase asfaltar avanza el tramo",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del tramo en obra (un lugar del mundo o [x, y] en metros en un esquema). Ocupa largo_m + 90 m a lo largo de `rumbo` y ≈ 88 m de ancho (terraplén, cunetas, matorral). Publica los lugares inicio, fin, obra y frente (donde está la plancha con `avance`), y los caminos «<id>.carril-1» (el de la derecha, en el sentido de la obra) y «<id>.carril-2»"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde avanza la obra (grados; 0 = este, 90 = norte). De lado: azimut = rumbo ± 35, elevación 15–25°, dist_m 35–60 mirando «<id>.frente»; de frente al tren: azimut = rumbo + 90 − 60, dist_m 45–70; todo el tramo: mira el lugar, elevación 35–50°, dist_m 160–260"
+  },
+  "largo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    60,
+    400
+   ],
+   "defecto": 160,
+   "descripcion": "largo del tramo que la fase asfalta (m de dibujo, no de ninguna obra real; ninguna medida va en pantalla)"
+  },
+  "avance": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.4,
+   "descripcion": "cuánto del tramo está asfaltado si nadie escribe la fase «asfaltar» (0 = la plancha al inicio, 1 = al final). Un evento `fase` {pieza, nombre: \"asfaltar\", de, a, dur} lo mueve con la voz; antes de que empiece, manda su `de`"
+  },
+  "pipa": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la pipa distribuidora genérica (objeto pipa) delante, con su barra que riega la liga hasta la pavimentadora (visual-asfalto-h03); false = sin pipa ni liga"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    8
+   ],
+   "defecto": 5,
+   "descripcion": "figuras genéricas sin rótulo ni uniforme (ilustrativo: NO es el número de obreros de ninguna obra): dos junto a la plancha, una que guía al volteo, las demás caminan o hablan en la orilla"
+  },
+  "rastrillos": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "las dos figuras de la plancha rastrillan (pose rastrillar). La cuadrilla con rastrillos NO está verificada para esta obra: por defecto, de pie"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el grano de la grava, el matorral, los montones, los conos y la gente"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "pipa"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "frente",
+  "azimut": 28,
+  "elevacion": 20,
+  "dist": 48
+ },
+ "ejemplo": {
+  "id": "obra",
+  "tipo": "asfaltado",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "largo_m": 160,
+  "avance": 0.45,
+  "pipa": true,
+  "personas": 6,
+  "rastrillos": false,
+  "semilla": 3
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "terraplén de dos carriles con hombros y cunetas, base de grava con su grano, conos en las orillas, montones de grava de reserva, matorral y árboles genéricos",
+  "el tramo de asfalto: compactado detrás, negro recién tendido junto a la plancha, con su canto sobre la grava",
+  "pavimentadora autopropulsada: tolva con alas, mezcla y rodillos de empuje; cuerpo sobre orugas con rejillas y escape; puesto de mando con dos asientos, consolas, barandal y toldo con baliza; tornillos sin fin con aletas; plancha con quemadores, placas laterales y pasarela",
+  "camión de volteo de tres ejes (llantas dobles atrás) con cabina, cofre, espejos y estribos; caja con costillas, visera, lona enrollada al frente y compuerta trasera; la mezcla negra dentro",
+  "aplanadora de dos rodillos metálicos lisos con sus marcos, barras de agua, cuerpo, asiento, ROPS y baliza",
+  "la pipa distribuidora (objeto pipa) con barra de riego, boquillas y abanico de liga; la grava regada se oscurece",
+  "figuras genéricas (objeto persona) junto a la plancha, guiando al volteo y en la orilla"
+ ],
+ "animado": "la plancha avanza con la fase «asfaltar» y el tramo negro crece detrás; los tornillos giran; el asfalto nuevo humea; el volteo sube la caja, abre la compuerta y vacía la mezcla en la tolva cada 16 s; la aplanadora va y viene sobre lo tendido con sus rodillos girando; la pipa avanza delante regando la liga en abanico; escapes con bocanadas; la gente camina, habla o hace señas. De noche: reflectores del toldo, balizas que parpadean, faros del volteo y de la aplanadora, la pipa con sus luces y un charco de luz bajo la plancha",
+ "gente": true,
+ "poses": [
+  "de_pie",
+  "caminar",
+  "gesticular",
+  "hablar",
+  "rastrillar"
+ ],
+ "distancia_m": [
+  25,
+  260
+ ],
+ "caja_m": [
+  250,
+  88,
+  9
+ ]
+}

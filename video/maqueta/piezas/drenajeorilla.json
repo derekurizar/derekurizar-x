@@ -1,7 +1,7 @@
 {
  "tipo": "drenajeorilla",
  "clase": "pieza",
- "cuando": "drenaje de un pueblo de orilla: tubos de las casas al lago, una parte por una planta de tratamiento y el resto crudo a la orilla con mancha turbia",
+ "cuando": "drenaje de un pueblo de orilla: tubos de las casas al lago, una parte a una planta y el resto crudo a la orilla, con o sin mancha turbia",
  "parametros": {
   "lugar": {
    "tipo": "lugar",
@@ -58,6 +58,16 @@
    "defecto": 2,
    "descripcion": "1 = quien opera la planta, de pie entre el tanque y los sedimentadores; 2 = y quien camina por la calle; 3 = y quien mira el agua en la orilla junto al primer desagüe; 4 = y otra persona por la calle. Muñecos sin rostro"
   },
+  "mancha_base": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánta mancha turbia dibuja la pieza frente a los desagües crudos: 1 = la de siempre; menos = más chica y diluida; 0 = sin mancha ni anillos (lo seguro cuando ninguna fuente dice cuánto de lo crudo llega al lago; el evento verter con mancha 0 va con esta en 0)"
+  },
   "semilla": {
    "tipo": "entero",
    "requerido": false,
@@ -90,7 +100,8 @@
   "a_planta": 0.3,
   "sin_drenaje": 0.35,
   "personas": 3,
-  "semilla": 1
+  "semilla": 1,
+  "mancha_base": 0
  },
  "nivel": "escenario",
  "contiene": [

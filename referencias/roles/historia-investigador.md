@@ -52,6 +52,8 @@ búsquedas y ≤ 12 `leer`.**
    el guion tiene que pagar); si no existe en ninguna fuente que cuente, dilo en `huecos` para que el guionista lo
    deje fuera (la voz nunca declara lo que no se verificó, H37). Para cada personaje que te toca, trae un hecho con su cargo y su relación con el
    protagonista (lo que permite presentarlo en ≤ 8 palabras).
+   **Un plan no es lo que se hizo** (H38): si encuentras un proyecto, un plano o una propuesta («el primer proyecto»),
+   busca qué se construyó o se ejecutó al final y tráelo como hecho aparte.
 8. **Obligatorios** (m068): el digesto lista los puntos de la espina de tu eje y las revelaciones del encuadre; cada uno
    que toque tu eje sale con al menos un hecho con su cita. Si no hay fuente que lo diga, va en `huecos`: `hechos --check`
    avisa de la revelación o el punto de la espina que quedó sin hecho publicable.

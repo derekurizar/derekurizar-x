@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "fecha": "2026-12-04T10:24:45",
+ "momento": "entrega",
+ "nucleo": {
+  "video/maqueta/motor.js": "8997aafe4bc5700bedf5e399c3291da0a873fed8",
+  "video/maqueta/capa.js": "5b177e1c740710c8f6a8c892a3aded0645a73811"
+ },
+ "tipos": {
+  "ambiente": {
+   "video/maqueta/piezas/ambiente.js": "393c5fe3f4b7c9c3d7e896e6c7657c691f7bfe87",
+   "video/maqueta/piezas/ambiente.json": "672d292ec7ba1518773b62f2cab0de645b94fb68",
+   "scripts/maqueta_tipos/ambiente.py": "801244ff665fa50a4f4f2d76662e95454bbd42e6"
+  },
+  "bajarlago": {
+   "video/maqueta/eventos/bajarlago.js": "0759d1348f20221664f6d871065f9403baad9a7f",
+   "video/maqueta/eventos/bajarlago.json": "894756c546c7568b2dafb162b5afcbbedb926d74",
+   "scripts/maqueta_tipos/bajarlago.py": "a83570f9f80a550d371c7ae8f1f73783dc53a36d"
+  },
+  "bicicleta": {
+   "video/maqueta/objetos/bicicleta.js": "ede1bd68163588fc75bda16f34ac079e8ab7fa0d",
+   "video/maqueta/objetos/bicicleta.json": "bac72ce2a48c54fba9ceef8a0eda0d1f9308241b"
+  },
+  "bus": {
+   "video/maqueta/objetos/bus.js": "3f702dd462cdcc81de430c3cad73391be15cbbab",
+   "video/maqueta/objetos/bus.json": "b3568c39783794f9de8e491aa49414551cd3acab"
+  },
+  "calderacorte": {
+   "video/maqueta/piezas/calderacorte.js": "5ff4fe3fae4dff8bcbafe317ef3e0255e318219f",
+   "video/maqueta/piezas/calderacorte.json": "344330b5dbbfc96369568dbfaab71b7c384d78f3",
+   "scripts/maqueta_tipos/calderacorte.py": "7e670993605903d4aeee4d49d9ee973a4c0d64e4"
+  },
+  "camion": {
+   "video/maqueta/objetos/camion.js": "97caffd4aa1ac13370c0ca8d5abc0400163c5c77",
+   "video/maqueta/objetos/camion.json": "e6f1b1b83265886ec8c85d69c4c295b14cfdb6bd"
+  },
+  "carro": {
+   "video/maqueta/objetos/carro.js": "e6fd84ff7a4f28f9266744ed40dffd5977da843b",
+   "video/maqueta/objetos/carro.json": "82c524844dcfd083bef241c0ebae46b7945b7698"
+  },
+  "esquema": {
+   "video/maqueta/mundos/esquema.js": "8ae6f20853c0f1f4a7c3b3e6d8f0c7074b8822ec",
+   "video/maqueta/mundos/esquema.json": "34fb2b376e374c75ac84a007d7947cfb429023b5",
+   "scripts/maqueta_tipos/esquema.py": "b191d4a386a54e4f49ac2e1f60313e012f228864"
+  },
+  "fase": {
+   "video/maqueta/eventos/fase.js": "1a3a5c693331d8a8b4c1226499127e5af50b94b0",
+   "video/maqueta/eventos/fase.json": "38ddf9623f5012d8bc030bdf0de2ee47705e03f8",
+   "scripts/maqueta_tipos/fase.py": "7974d3b9b491a4ebf24cf7c8fa60b551242969fa"
+  },
+  "orillalago": {
+   "video/maqueta/piezas/orillalago.js": "cfef6bfacf83a9f235a1d3ef0392d722b19e6367",
+   "video/maqueta/piezas/orillalago.json": "cf10ce107e3e6fc5b1e2d8080a8a440e2581cc3c",
+   "scripts/maqueta_tipos/orillalago.py": "5127b71f8b47f9977a044c20873ffa33199dfb41"
+  },
+  "persona": {
+   "video/maqueta/objetos/persona.js": "0818830f096d542d67db11b4c284d7c162961509",
+   "video/maqueta/objetos/persona.json": "0086c09c084af6bc31f63f947284deaae2e8c62e"
+  },
+  "resaltar": {
+   "video/maqueta/eventos/resaltar.js": "8bb2f24187931d9a05190e7f931762bbf5265c83",
+   "video/maqueta/eventos/resaltar.json": "50872c538c1a97c8f990b6bd838ae542e15b76c7",
+   "scripts/maqueta_tipos/resaltar.py": "3ae57d93ee7593b9ec9fe01f93df170665851d03"
+  }
+ }
+}

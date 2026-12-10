@@ -16,6 +16,10 @@
 // «resaltar» la pieza enciende el nudo; con «<id>.puentes», los tableros (sin decir cuál es cuál); con «<id>.fabrica», la nave.
 // Con un «transformar» sobre ella (ctx.cuadro.epoca[id].hunde), las casas, la nave y la gente de callecitas que caen dentro de
 // la obra se hunden en el turno de lo viejo del evento: la voz dice «tres puentes» y no queda una casa encima de un tablero.
+// 3C11 (2026-12-06; opcional, con los defectos la pieza de antes) · `islas` (1959, hoy): las islas entre los ramales (lo que
+// trebol.py halla encerrado por las vías) se llenan de pasto con su veta, las rampas bajan en TALUD de pasto en vez de muro,
+// árboles (flota «arbol») en arboledas y matas; los lazos llevan postes en su lado de afuera. `trafico`: carros que recorren
+// el nudo de orilla a orilla por sus ramales y lazos (trebol.py arma los recorridos; faros de noche).
 (function (MAQ) {
   const TAU = 2 * Math.PI;
   MAQ.PIEZAS.trebol = {
@@ -118,7 +122,9 @@
         const HT = 4.2, LOSA = 1.3, LEV0 = 0.55, LEV_BERMA = 0.46;
         const vias = malla.nueva(), estr = malla.nueva(), tabl = malla.nueva(), obraA = malla.nueva(), mueble = malla.nueva();
         const focos = malla.nueva(), luzA = malla.nueva(), nave = malla.nueva(), vent = malla.nueva(), enc = malla.nueva();
-        const berma = malla.nueva(), pint = malla.nueva();
+        const berma = malla.nueva(), pint = malla.nueva(), veg = malla.nueva();
+        const ISL = !OBRA && !CALLE && (p.islas || 0) > 0;            // 3C11: las islas del nudo
+        const RAS = !!p.recorte_vias;                                  // el pasto de las islas a ras del suelo (sin OSM que tapar)
         // la cinta de una vía con su altura: de i0 a i1, desplazada `d` y de ancho `w`, a `lev` m sobre su altura
         const cintaZ = (acc, w, i0, i1, ww, lev, col, fz, tono) => {
           const F = marco[w], base = acc.pos.length / 3; let n = 0;
@@ -200,7 +206,8 @@
             // abajo como una banda), más ancho que las calles de OSM del nudo (≤ 20 m): las tapa sin que
             // asomen sus orillas por fuera del asfalto; pegada al suelo en cada orilla; se angosta en la salida del radio,
             // donde las calles de OSM siguen solas
-            if (!OBRA) {
+            // con `recorte_vias` las calles de OSM ya no se dibujan bajo el nudo: no hay berma (no queda nada que tapar)
+            if (!OBRA && !p.recorte_vias) {
               const F = marco[w], RR = p.radio || 240, cx0 = p.centro ? p.centro[0] : 0, cy0 = p.centro ? p.centro[1] : 0;
               for (const [a0, b0] of tramos(w, (i) => !cede[w][i] && Z[w][i] < 2)) {
                 const base = berma.pos.length / 3;
@@ -269,12 +276,14 @@
               }
             }
             // los postes de luz (1959 y hoy), cada ≈ 40 m en un borde
-            if (!OBRA && !p.lazo[w]) {
+            if (!OBRA && (!p.lazo[w] || ISL)) {
               let sl = 15;
+              const lz = !!p.lazo[w], cL = lz ? c.reduce((a, q) => [a[0] + q[0] / c.length, a[1] + q[1] / c.length], [0, 0]) : null;
               for (let i = 0; i < c.length; i++) {
                 if (sAc[w][i] < sl) continue;
-                sl = sAc[w][i] + 62;
-                const f = marco[w][i], s = (w % 2 ? 1 : -1), d = ww / 2 - 0.4, x = f.x + f.nx * d * s, y = f.y + f.ny * d * s;
+                sl = sAc[w][i] + (lz ? 48 : 62);
+                const f = marco[w][i], s = lz ? ((f.x - cL[0]) * f.nx + (f.y - cL[1]) * f.ny >= 0 ? 1 : -1) : (w % 2 ? 1 : -1);
+                const d = ww / 2 - 0.4, x = f.x + f.nx * d * s, y = f.y + f.ny * d * s;
                 const z0 = f.g + (Z[w][i] + lev + (Z[w][i] > 0.3 ? 0.5 : 0)) * M, H = N59 ? 8 : 10;
                 cono(mueble, x, y, z0, 0, H, 0.11, 0.08, 8, cNegro, null);
                 const ax = -f.nx * s, ay = -f.ny * s;                        // el brazo, hacia la vía
@@ -333,23 +342,73 @@
           // `ocultar_areas_osm` (1959, hoy): un manto de pasto en la huella del nudo (a ≤ 24 m de la orilla de cada vía y dentro
           // del radio) a 0.44 m, entre las calles de OSM (≤ 0.42) y el asfalto: dentro del trébol no asoma ninguna banda de calle
           // de OSM y entre dos ramales queda pasto opaco. Celdas de 4 m; una celda entra si sus cuatro esquinas caen dentro
-          if (!OBRA && p.ocultar_areas_osm !== false) {
+          // 3C11: con `islas`, el manto llena también las islas encerradas por las vías (isla_runs de trebol.py: [j, i0, i1]…) y
+          // lleva una veta suave (un ruido de ≈ 24 m), para que el pasto no sea una lámina lisa
+          // EL BORDE (2026-12-08): el manto está 0.44 m sobre el suelo y su orilla sigue la rejilla de 4 m; si quedara en el aire,
+          // la tinta (contorno) lo dibujaría como un serrucho. Cada vértice de la orilla baja al suelo y todo el manto lleva el
+          // tono del suelo con la luz de su pendiente (la cuenta de mundos/ciudad.js): se funde con el terreno, sin línea.
+          // Con `recorte_vias` no va la franja de 24 m (las calles de OSM ya no se dibujan bajo el nudo): solo las islas
+          const MANTO = p.ocultar_areas_osm !== false && !p.recorte_vias;
+          if (!OBRA && (MANTO || ISL)) {
             const RR = p.radio || 240, cx0 = p.centro ? p.centro[0] : 0, cy0 = p.centro ? p.centro[1] : 0, CEL = 4, NG = Math.ceil(2 * RR / CEL);
-            const pts = []; for (let w = 0; w < NV; w++) if (usar[w]) for (const q of V[w]) pts.push([q[0], q[1], ancho[w] / 2 + 24]);
+            const pts = []; if (MANTO) for (let w = 0; w < NV; w++) if (usar[w]) for (const q of V[w]) pts.push([q[0], q[1], ancho[w] / 2 + 24]);
             const dentro = new Uint8Array((NG + 1) * (NG + 1)), vid = new Int32Array((NG + 1) * (NG + 1)).fill(-1);
             for (let j = 0; j <= NG; j++) for (let i = 0; i <= NG; i++) {
               const x = cx0 - RR + i * CEL, y = cy0 - RR + j * CEL;
               if (Math.hypot(x - cx0, y - cy0) > RR - 6) continue;
               for (const q of pts) if (Math.abs(q[0] - x) < q[2] && Math.abs(q[1] - y) < q[2] && Math.hypot(q[0] - x, q[1] - y) < q[2]) { dentro[j * (NG + 1) + i] = 1; break; }
             }
-            const vtx = (i, j) => { const k = j * (NG + 1) + i; if (vid[k] < 0) { const x = cx0 - RR + i * CEL, y = cy0 - RR + j * CEL;
-              vid[k] = berma.pos.length / 3; berma.pos.push(...E(x, y, alt(x, y) + (LEV_BERMA - 0.02) * M)); berma.col.push(cBerma.r, cBerma.g, cBerma.b); } return vid[k]; };
+            if (ISL) { const IR = p.isla_runs || []; for (let k = 0; k + 2 < IR.length; k += 3) for (let i = IR[k + 1]; i <= IR[k + 2]; i++) if (i >= 0 && i <= NG && IR[k] >= 0 && IR[k] <= NG) dentro[IR[k] * (NG + 1) + i] = 1; }
+            const sv = (u) => u * u * (3 - 2 * u), hv = (a, b) => hz(a * 7919 + b * 104729 + 5, 61);
+            const veta = (i, j) => { const a = i / 6, b = j / 6, i0 = Math.floor(a), j0 = Math.floor(b), fa = sv(a - i0), fb = sv(b - j0);
+              return (hv(i0, j0) * (1 - fa) + hv(i0 + 1, j0) * fa) * (1 - fb) + (hv(i0, j0 + 1) * (1 - fa) + hv(i0 + 1, j0 + 1) * fa) * fb; };
+            // las celdas que entran (sus cuatro esquinas dentro) y, de cada vértice, si es de la orilla (le falta una celda)
+            const llena = new Uint8Array(NG * NG);
+            for (let j = 0; j < NG; j++) for (let i = 0; i < NG; i++) { const k = j * (NG + 1) + i;
+              llena[j * NG + i] = dentro[k] && dentro[k + 1] && dentro[k + NG + 1] && dentro[k + NG + 2] ? 1 : 0; }
+            const celda = (i, j) => i >= 0 && j >= 0 && i < NG && j < NG && llena[j * NG + i] === 1;
+            const orilla = (i, j) => !(celda(i - 1, j - 1) && celda(i, j - 1) && celda(i - 1, j) && celda(i, j));
+            // a cuántas celdas de la orilla está cada vértice (0 = orilla, hasta 3): la veta se desvanece hacia la orilla
+            const hondo = new Uint8Array((NG + 1) * (NG + 1));
+            for (let j = 0; j <= NG; j++) for (let i = 0; i <= NG; i++) hondo[j * (NG + 1) + i] = orilla(i, j) ? 0 : 3;
+            for (let pasada = 1; pasada < 3; pasada++) for (let j = 1; j < NG; j++) for (let i = 1; i < NG; i++) { const k = j * (NG + 1) + i;
+              if (hondo[k] > pasada && Math.min(hondo[k - 1], hondo[k + 1], hondo[k - NG - 1], hondo[k + NG + 1]) < pasada) hondo[k] = pasada; }
+            // con `recorte_vias` (nada de OSM que tapar) el pasto va a ras del suelo que SE VE (+6 cm, con desfase): sin escalón
+            const DS = 15, cSuelo = tonos.suelo || tonos.verde, cT = new THREE.Color();
+            const vtx = (i, j) => { const k = j * (NG + 1) + i; if (vid[k] < 0) { const x = cx0 - RR + i * CEL, y = cy0 - RR + j * CEL, o = orilla(i, j);
+              const kv = ISL ? 1 + (0.94 + 0.1 * veta(i, j) - 1) * hondo[k] / 3 : 1;
+              const dx = (alt(x + DS * M, y) - alt(x - DS * M, y)) / (2 * DS * M), dn = (alt(x, y + DS * M) - alt(x, y - DS * M)) / (2 * DS * M), L = Math.hypot(dx, 1, dn);
+              cT.copy(cSuelo).multiplyScalar((0.55 + 0.45 * sombra(-dx / L, 1 / L, dn / L) / 1.12) * kv);
+              const z = RAS ? Math.max(alt(x, y), ctx.sueloVisto(x, y)) + 0.06 * M : alt(x, y) + (o ? -0.05 : LEV_BERMA - 0.02) * M;
+              vid[k] = berma.pos.length / 3; berma.pos.push(...E(x, y, z)); berma.col.push(cT.r, cT.g, cT.b); } return vid[k]; };
             for (let j = 0; j < NG; j++) for (let i = 0; i < NG; i++) {
-              const k = j * (NG + 1) + i;
-              if (!(dentro[k] && dentro[k + 1] && dentro[k + NG + 1] && dentro[k + NG + 2])) continue;
+              if (!llena[j * NG + i]) continue;
               const a = vtx(i, j), b = vtx(i + 1, j), c = vtx(i + 1, j + 1), d = vtx(i, j + 1);
               berma.idx.push(a, b, c, a, c, d);
             }
+          }
+          // 3C11 · los TALUDES: donde una rampa (0.3 m < altura < tablero) tiene talud (p.talud[w][i] = [lado +, lado −], metros
+          // hacia afuera, ya recortados por trebol.py para no pisar otra vía), una ladera de pasto baja de la orilla del asfalto
+          // (bajo el pretil) al suelo, con el hombro algo abombado; tapa el muro de la rampa
+          if (ISL && p.talud) for (let w = 0; w < NV; w++) {
+            const T = p.talud[w]; if (!T || !usar[w]) continue;
+            const F = marco[w], ww = ancho[w], lev = LEV0 + 0.01 * (w % 5);
+            for (const [k, sg] of [[0, 1], [1, -1]]) for (let i = 0; i < V[w].length - 1; i++) {
+              const ea = T[i][k], eb = T[i + 1][k]; if (ea < 0.25 && eb < 0.25) continue;
+              const A = F[i], B = F[i + 1];
+              const arriba = (f, i_) => E(f.x + f.nx * (ww / 2 + 0.03) * sg * M, f.y + f.ny * (ww / 2 + 0.03) * sg * M, f.g + (Z[w][i_] + lev - 0.12) * M);
+              const abajo = (f, e, i_, u) => { const x = f.x + f.nx * (ww / 2 + e * u) * sg * M, y = f.y + f.ny * (ww / 2 + e * u) * sg * M;
+                const zf = RAS ? Math.max(alt(x, y), ctx.sueloVisto(x, y)) + 0.06 * M : alt(x, y) + (LEV_BERMA - 0.02) * M, zt = f.g + (Z[w][i_] + lev - 0.12) * M; return E(x, y, u >= 1 ? zf : zf + (zt - zf) * 0.58); };
+              const col = cBerma.clone().multiplyScalar(0.9 + 0.12 * hz(w * 131 + i, 62)), ref = [A.nx * sg, 0.6, -A.ny * sg];
+              cara(veg, [arriba(A, i), arriba(B, i + 1), abajo(B, eb, i + 1, 0.5), abajo(A, ea, i, 0.5)], col, ref);
+              cara(veg, [abajo(A, ea, i, 0.5), abajo(B, eb, i + 1, 0.5), abajo(B, eb, i + 1, 1), abajo(A, ea, i, 1)], col.clone().multiplyScalar(0.97), ref);
+            }
+          }
+          // las matas de las islas (genéricas): bolas bajas de verde oscuro, cada una con su tamaño y su tono
+          if (ISL) {
+            const cMata = tonos.verde.clone().lerp(tonos.suelo || tonos.verde, 0.3).multiplyScalar(dia ? 0.72 : 0.95);
+            (p.matas || []).forEach(([x, y, r], i) => bola(veg, x, y, alt(x, y) + (LEV_BERMA - 0.1) * M, r, r * (0.55 + 0.2 * hz(i, 65)),
+              cMata.clone().multiplyScalar(0.85 + 0.25 * hz(i, 66)), 700 + i));
           }
           // en obra: montículos de tierra y pilas de tablones junto a las pilas
           if (OBRA) pilas.forEach(([x, y, ang, w], k) => {
@@ -461,13 +520,14 @@
         const mObraA = pone(obraA, matObra, 2), mVias = pone(vias, matVias, 3); pone(estr, matEstr, 4);
         const matBerma = malla.material({ desfase: 1 }); pone(berma, matBerma, 2);
         const matPint = malla.material({ desfase: 3 }); pone(pint, matPint, 4);
+        const matVeg = malla.material({ desfase: 1 }); pone(veg, matVeg, 3);
         // las callecitas y sus orillas de pasto (época callecitas): con una obra encima se meten bajo su tierra (vértice a
         // vértice, dentro del radio que ya abrió): así no asoma su terracería por la tierra ni por el jardín de después
         const bajoObra = CALLE ? [mVias, mObraA].filter(Boolean).map((m) => ({ m, p0: Float32Array.from(m.geometry.attributes.position.array) })) : []; pone(mueble, matMue, 5); pone(focos, matFoc, 5);
         const mNave = [pone(nave, matNave, 4), pone(vent, matVent, 5)].filter(Boolean);
         matFoc.uniforms.uBrillo.value = noche ? 1.9 : 1.0; matVent.uniforms.uBrillo.value = noche ? 1.7 : 1.0;
         if (luzA.pos.length) pone(luzA, malla.material({ aditivo: true, desfase: 5 }), 4);
-        for (const m of [matVias, matEstr, matNave, matObra, matBerma]) m.uniforms.cTinte.value.copy(cAc);
+        for (const m of [matVias, matEstr, matNave, matObra, matBerma, matVeg]) m.uniforms.cTinte.value.copy(cAc);
         const matEnc = malla.material({ alfa: 0, desfase: 6 }); matEnc.depthWrite = false; const mEnc = pone(enc, matEnc, 8);
         // los tableros encendidos (elemento «puentes»): una banda en el acento sobre cada tablero y sus orillas
         const puentesOn = malla.nueva(), bordes = [];
@@ -485,7 +545,17 @@
         const carros = [];
         for (let i = 0; i < NC; i++) { const w = ejesCarro[i % ejesCarro.length], L = sAc[w][sAc[w].length - 1];
           carros.push({ w, L, s0: hz(i, 20) * L, v: (N59 ? 9 : 11) + 4 * hz(i, 21), d: ancho[w] >= 8 ? (hz(i, 22) < 0.5 ? -1 : 1) * ancho[w] * 0.22 : 0 }); }
-        const flC = NC ? ctx.flota("carro", NC, { luces: false, orden: 6, semilla: (p.semilla * 17 + np) % 991 }) : null;
+        // 2026-12-08 · `carros_tamano` y `carros_color` (los de los carros y los del tráfico): con la cámara a 250 m un carro de
+        // tamaño real es un punto oscuro sobre el asfalto; más grande (ilustrativo) y de carrocería clara («claro»; «variado»:
+        // las claras y unas pocas de color), el tráfico se lee. Con los defectos (1, «estilo»), los de siempre
+        const TC = clamp(+p.carros_tamano || 1, 1, 2.5);
+        const cBlancoC = lin(COL.secundario).multiplyScalar(0.94), cGrisC = lin(COL.secundario).lerp(lin(COL.linea), 0.22);
+        const carClaros = [cBlancoC, lin(COL.costa), lin(COL.luces || COL.costa).multiplyScalar(0.96), cGrisC, lin(COL.tierra_alta).lerp(lin(COL.costa), 0.5)];
+        const carColor = [lin(COL.mal || COL.acento).lerp(cBlancoC, 0.1), lin(COL.medio || COL.luces || COL.acento), lin(COL.mar || COL.costa).lerp(cBlancoC, 0.25)];
+        const colorCarro = p.carros_color === "claro" ? (i) => carClaros[Math.floor(hz(i, 41) * carClaros.length) % carClaros.length]
+          : p.carros_color === "variado" ? (i) => (hz(i, 42) < 0.72 ? carClaros[Math.floor(hz(i, 41) * carClaros.length) % carClaros.length]
+            : carColor[Math.floor(hz(i, 43) * carColor.length) % carColor.length]) : undefined;
+        const flC = NC ? ctx.flota("carro", NC, { luces: false, orden: 6, semilla: (p.semilla * 17 + np) % 991, tamano: TC, color: colorCarro }) : null;
         const gente = [];
         if (OBRA && pilas.length) for (let i = 0; i < clamp(p.obreros | 0, 0, 12); i++) {
           const q = pilas[Math.floor(hz(i, 23) * pilas.length)], ang = q[2] + (hz(i, 24) - 0.5) * 2, r = 3.5 + 4 * hz(i, 25);
@@ -503,10 +573,23 @@
         const flH = CALLE && p.casas.length ? ctx.flota("casa", p.casas.length, { orden: 4, semilla: p.semilla % 991 }) : null;
         const casas = p.casas.map(([x, y, a], i) => ({ x, y, a, k: 0.85 + 0.25 * hz(i, 33) }));
         if (flH) { casas.forEach((c, i) => flH.poner(i, c.x, c.y, Math.cos(c.a), Math.sin(c.a), c.k)); flH.listo(); }
+        // 3C11 · los árboles de las islas (flota «arbol», quietos) y el TRÁFICO de los recorridos (p.rutas: [{p: [[x, y, z, vis]], n,
+        // v}]): cada carro a s = s0 + v·t por su recorrido (vuelve a empezar), a la altura del asfalto, desvanecido en las
+        // orillas del nudo y donde otra pieza dibuja la calzada (vis); faros de noche
+        const AR = ISL ? (p.arboles || []) : [];
+        const flA = AR.length && MAQ.OBJETOS.arbol ? ctx.flota("arbol", AR.length, { tamano: 1, lev: LEV_BERMA - 0.05, orden: 5, semilla: (p.semilla * 3 + np) % 97 }) : null;
+        if (flA) { AR.forEach(([x, y, k], i) => { const a = TAU * hz(i, 63); flA.poner(i, x, y, Math.cos(a), Math.sin(a), k, 0); }); flA.listo(); }
+        const RT = (!OBRA && !CALLE ? p.rutas || [] : []).map((r) => { const P = r.p, s = [0];
+          for (let i = 1; i < P.length; i++) s.push(s[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+          return { P, s, L: s[s.length - 1], n: r.n | 0, v: r.v, g: P.map((q) => alt(q[0], q[1])) }; }).filter((r) => r.L > 20);
+        const trafico = [];
+        RT.forEach((r, k) => { for (let j = 0; j < r.n; j++) trafico.push({ r: k, s0: (j + 0.55 * hz(k * 37 + j, 64)) / r.n * r.L }); });
+        const flT = trafico.length && MAQ.OBJETOS.carro ? ctx.flota("carro", trafico.length, { luces: noche, orden: 6, semilla: (p.semilla * 29 + np * 5) % 991, pieza: p.id, tamano: TC,
+          color: colorCarro && ((i) => colorCarro(i + 97)) }) : null;
 
         return { id: p.id, V, Z, marco, sAc, carros, flC, gente, flP, humo, matVias, matBerma, matEstr, matNave, matObra, matEnc, mEnc, matPu, mPu, bordes,
           calles: p.callecitas, calleL, conNave, bajoObra, rObra: -1, lev: (w) => LEV0 + 0.01 * (w % 5), m4: new THREE.Matrix4(), casas, flH, mNave,
-          nave: conNave ? [p.nave[0], p.nave[1]] : null };
+          nave: conNave ? [p.nave[0], p.nave[1]] : null, matVeg, RT, trafico, flT };
       });
     },
     en(t, lista, ctx) {
@@ -548,6 +631,7 @@
         const kA = Math.max(kp, el[0]);                       // el nudo entero
         s.matEnc.uniforms.uAlfa.value = 0.32 * kA; if (s.mEnc) s.mEnc.visible = kA > 0.002;
         s.matVias.uniforms.uTinte.value = 0.2 * kA; s.matObra.uniforms.uTinte.value = 0.15 * kA; s.matBerma.uniforms.uTinte.value = 0.12 * kA;
+        s.matVeg.uniforms.uTinte.value = 0.12 * kA;
         const kP = el[1];                                      // los tableros, sin decir cuál es cuál
         s.matPu.uniforms.uAlfa.value = 0.5 * kP; if (s.mPu) s.mPu.visible = kP > 0.002;
         for (const c of s.bordes) c.mat.uniforms.uAlfa.value = kP;
@@ -577,6 +661,18 @@
             s.flC.poner(i, px, py, B.x - A.x, B.y - A.y, kk, 0, null, { z: gA + zz * M, sub });
           });
           s.flC.listo();
+        }
+        // 3C11 · el tráfico de los recorridos: s = s0 + v·t (vuelve a empezar), a la altura y con la pendiente del asfalto
+        if (s.flT) {
+          s.trafico.forEach((c, i) => {
+            const r = s.RT[c.r], u = (((c.s0 + r.v * t) % r.L) + r.L) % r.L;
+            let k = 0; while (k < r.s.length - 2 && r.s[k + 1] < u) k++;
+            const A = r.P[k], B = r.P[k + 1], Lk = Math.max(1e-6, r.s[k + 1] - r.s[k]), f = clamp((u - r.s[k]) / Lk, 0, 1);
+            const zA = r.g[k] + A[2] * M, zB = r.g[k + 1] + B[2] * M, vis = A[3] + (B[3] - A[3]) * f;
+            const kk = clamp(u / 12, 0, 1) * clamp((r.L - u) / 12, 0, 1) * vis;
+            s.flT.poner(i, A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f, B[0] - A[0], B[1] - A[1], kk, 0, r.v, { z: zA + (zB - zA) * f, sub: (zB - zA) / Lk });
+          });
+          s.flT.listo();
         }
         // la gente: obreros en su pose (los que caminan van y vienen) o caminantes por las callecitas
         if (s.flP) {

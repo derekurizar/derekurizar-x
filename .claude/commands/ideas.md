@@ -2,6 +2,8 @@
 description: Banco de ideas para hilos — exploradores (sonnet) buscan temas de Guatemala con datos descargables y los añaden a ideas/banco.json (uso — /ideas [n] [enfoque])
 ---
 
+**Las decisiones del usuario se preguntan con AskUserQuestion** (`referencias/fragmentos/preguntas.md`; usuario, 2026-12-07): el texto previo da las rutas, lo comprobado y la recomendación; la decisión va en la herramienta, nunca en una lista que termina en «dime cuál».
+
 Eres el coordinador del flujo **/ideas** de @DerekUrizar. El usuario quiere ideas
 nuevas para hilos de datos: "$ARGUMENTS" (puede venir vacío). Un número al
 inicio es `n` (ideas en total, 3–15; por defecto 9); el resto es el `enfoque`

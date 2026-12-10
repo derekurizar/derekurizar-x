@@ -1,0 +1,210 @@
+{
+ "tipo": "valleanil",
+ "clase": "pieza",
+ "cuando": "valle seco colonial con río: ranchos, milpas y cargadores en el fondo; con fases, potreros, ganado, casa de hacienda, obraje de añil y ranchos en las laderas",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del valle (un lugar del mundo o [x, y] en metros en un esquema). Va en un esquema de suelo liso (sin `ambiente` encima) de tamano_m ≥ 1600 × tamano: el valle ocupa ≈ 1,080 m a lo largo (u) y ≈ 1,050 m de cresta a cresta (v), con sus faldas"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corre el río a lo largo del valle (grados; 0 = este); el lado de la vereda, de los ranchos de antes y de las laderas altas con más ranchos queda a su izquierda (rumbo + 90); la casa, los corrales y el obraje, a su derecha. Cámaras (rumbo 0): todo el valle: mira «<id>.valle», azimut 10–25, elevación 28–36, dist_m 520–700; el obraje de cerca (las pilas, los peones que baten, el secadero): mira «<id>.obraje», azimut 20–60, elevación 18–30, dist_m 40–90; la casa y los corrales: mira «<id>.casa-hacienda», azimut −30 a 10, elevación 20–30, dist_m 120–200; los ranchos de antes y la vereda con los cargadores: mira «<id>.ranchos» o «<id>.vereda», azimut 160–200 (desde el lado de las laderas) o 0–20, elevación 22–35, dist_m 150–300; los ranchos de la ladera: mira «<id>.ranchos-ladera», azimut 0–20, elevación 15–25, dist_m 160–320"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = ranchos de ≈ 5 × 4 m, casa de 20 × 8 m con corredor de 3 m, pilas de 6–9 m, potreros de 110–220 m, laderas de ≈ 30 m a la banca y 64–88 m a la cresta: una maqueta, no a escala; ninguna medida es un dato)"
+  },
+  "ranchos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    4,
+    16
+   ],
+   "defecto": 10,
+   "descripcion": "los ranchos del fondo al principio (la mitad de milpas, 2–8); los de las laderas altas son ≈ 3/4 (3–12), con su milpa. Ilustrativo: no es un número de familias ni de casas"
+  },
+  "cargadores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    10
+   ],
+   "defecto": 6,
+   "descripcion": "la fila de cargadores con un bulto a la espalda (sin mecapal ni cacaxte: la fuente no dice con qué cargaban; sin peso), cada ≈ 4.6 m por la vereda. Sin evento caminan en bucle del caserío del fondo a la cresta; con la fase «cargadores» (evento `fase` 0→1, curva lineal, dur 12–25 s) esperan de pie al pie de la vereda antes de su evento y salen con la fase hasta pasar la cresta. Su número no es un dato"
+  },
+  "ganado": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    30
+   ],
+   "defecto": 18,
+   "descripcion": "los animales de la hacienda (ganado vacuno, caballar y porcino: de cada 7, 4 vacas, 2 caballos y 1 cerdo): cuatro vacas en el corral, los cerdos en el chiquero, los demás en los potreros, pastando. Entran con «haciendas» (de 0.62 a 0.96). Su número no es un dato"
+  },
+  "peones": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    8
+   ],
+   "defecto": 5,
+   "descripcion": "los peones del obraje y la hacienda, en este orden: 1 y 2 baten la pila del medio con remos largos desde el borde (salen olas y espuma), 3 saca el lodo de la pila de abajo, 4 lo extiende en el secadero, 5 acarrea manojos de planta del montón a la pila del remojo, 6 remueve el remojo, 7 camina junto al corral, 8 raja leña junto a la cocina de la casa. Entran con «haciendas» (≥ 0.78)"
+  },
+  "vaqueros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "vaqueros a caballo que recorren al paso un potrero (las patas del caballo andan). Entran con «haciendas» (≥ 0.8). Genéricos: sin sombrero, montura ni traje de ninguna región"
+  },
+  "vaciado": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto del vaciado ha pasado sin evento. Fase «vaciar» (evento `fase` 0→1, dur 3–6 s): la gente de los ranchos del fondo se va uno a uno (queda ≈ 30 %) y se apagan los fogones de los ranchos que se quedan sin gente. Sin cifra: «menos gente», no cuánta"
+  },
+  "hacendado": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto de las haciendas está hecho sin evento (1 = todo). Fase «haciendas» (evento `fase` 0→1, dur 6–12 s): de 0.02 a 0.39 los ranchos y de 0.06 a 0.41 las milpas del fondo se hunden; de 0.2 a 0.61 suben las cercas y el pasto de los cuatro potreros; de 0.35 a 0.6 la casa de hacienda, de 0.42 a 0.66 los corrales y el chiquero, de 0.5 a 0.75 el obraje; de 0.62 a 0.96 entra el ganado, de 0.78 a 1 los peones y de 0.8 a 0.92 los vaqueros. El agua de la pila del batido pasa de amarillo verdoso a azul en los 10 s que siguen al fin del evento (sin evento, desde t = 0)"
+  },
+  "en_laderas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "cuánto de las laderas altas está poblado sin evento. Fase «laderas» (evento `fase` 0→1, dur 4–8 s): suben uno a uno los ranchos de la banca (los primeros del lado de la vereda), cada uno con su milpa, y después su gente. Sin evento ni este parámetro, sigue a «haciendas» en su segunda mitad (de 0.55 a 1): «mientras, aparecen otros en las laderas»"
+  },
+  "tamano_gente": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    2
+   ],
+   "defecto": 1.25,
+   "descripcion": "escala de la gente, los animales y los bultos (1 = tamaño real; 1.25 para que se lean a 200–500 m sin que el rancho se vea chico)"
+  },
+  "rio": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el río por el fondo (cauce, agua que corre, árboles de la ribera y piedras). Genérico: ninguna fuente colonial del oriente lo pone en un valle concreto; false lo quita"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el trazo del río y del pie de las laderas, la forma y el giro de cada rancho, los árboles, el monte, las rocas, el ganado y el andar de cada quien"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "mujer"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "azimut": 15,
+  "elevacion": 32,
+  "dist": 600
+ },
+ "ejemplo": {
+  "id": "valle",
+  "tipo": "valleanil",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "ranchos": 10,
+  "cargadores": 6,
+  "ganado": 18,
+  "peones": 6,
+  "vaqueros": 2,
+  "vaciado": 0,
+  "hacendado": 1,
+  "tamano_gente": 1.25,
+  "rio": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el valle seco: fondo casi plano de zacate y tierra, laderas a los dos lados con su banca (las laderas altas) y la cresta, monte bajo, árboles secos y rocas",
+  "el río por el fondo con su cauce, su agua que corre, piedras y árboles de ribera",
+  "la vereda de tierra clara que sube del caserío del fondo a la cresta en vueltas",
+  "ranchos genéricos de paredes de tierra con zócalo, paja a dos aguas con fleco, puerta, patio de tierra, fogón de tres piedras con humo y leña",
+  "milpas en surcos (matas de maíz) en el fondo y, después, en la banca junto a cada rancho de la ladera",
+  "gente que trabaja: en cuclillas en la milpa, cosechando, caminando del rancho a la milpa, en el fogón, rajando leña, en la puerta",
+  "una fila de cargadores con un bulto a la espalda por la vereda",
+  "cuatro potreros con cerco de palo de dos travesaños y su puerta",
+  "la casa de hacienda: muros encalados con zócalo, teja a dos aguas, corredor sobre horcones con su viga, puertas y ventanas con barrotes, tinajas y banca; la cocina con su humo y la leña",
+  "los corrales de palo con su tranca y su bebedero, y el chiquero con su ramada",
+  "el obraje de añil: tres pilas de mampostería en grada (remojo con la planta, batido, asiento con el lodo azul), los caños de una a otra, la escalinata, el montón de manojos y el secadero con los petates y el lodo al sol",
+  "peones que baten con remos largos, remueven, sacan y extienden el lodo y acarrean la planta",
+  "ganado vacuno, caballar y porcino que pasta, y vaqueros a caballo",
+  "de noche: puertas, ventanas y fogones encendidos"
+ ],
+ "animado": "fase «cargadores»: la fila sale por la vereda hasta pasar la cresta (sin evento, en bucle); «vaciar»: la gente del fondo se va uno a uno y se apagan sus fogones; «haciendas»: ranchos y milpas del fondo se hunden y suben las cercas, la casa, los corrales y el obraje, entra el ganado, los peones y los vaqueros; «laderas»: suben los ranchos de la banca con su milpa y su gente. Siempre: la gente trabaja (cuclillas, cosechar, hachar, caminar), el ganado pasta, el caballo del vaquero anda con las patas, el río corre (destellos), el humo sube, la pila del batido hace olas y espuma con los remos y su agua pasa de amarillo verdoso a azul; de noche tiemblan las luces. Se mueven con el evento genérico `fase` ({pieza, nombre, de, a, dur})",
+ "gente": true,
+ "poses": [
+  "cuclillas",
+  "cosechar",
+  "caminar",
+  "de_pie",
+  "hachar",
+  "empujar_vara",
+  "sentado"
+ ],
+ "distancia_m": [
+  40,
+  500
+ ],
+ "caja_m": [
+  1080,
+  1050,
+  88
+ ]
+}

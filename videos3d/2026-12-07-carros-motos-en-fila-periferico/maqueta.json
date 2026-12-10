@@ -1,0 +1,1170 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "noche",
+  "paleta": "atitlan",
+  "fps": 30,
+  "duracion_s": 68.0,
+  "protagonista": "periferico",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "ANILLO PERIFÉRICO · FILA ILUSTRATIVA",
+        "texto": "No es tráfico: es un año de altas",
+        "hasta": 5.1333
+      },
+      {
+        "t": 16.0333,
+        "kicker": "LA CUENTA",
+        "texto": "Defensa con defensa",
+        "hasta": 26.2667
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "456,331",
+        "rotulo": "motos inscritas por primera vez en 2025",
+        "fuente": "SAT",
+        "t": 6.8,
+        "hasta": 11.2
+      },
+      {
+        "valor": "193,014",
+        "rotulo": "carros, pick-ups y camionetas",
+        "fuente": "SAT",
+        "t": 11.2667,
+        "hasta": 16.0333
+      },
+      {
+        "valor": "2.016",
+        "rotulo": "metros · moto de referencia (Bajaj Boxer)",
+        "fuente": "Bajaj Guatemala",
+        "t": 19.8667,
+        "hasta": 24.0667
+      },
+      {
+        "valor": "4.16",
+        "rotulo": "metros · carro chico de referencia (Toyota Yaris)",
+        "fuente": "Toyota Guatemala",
+        "t": 24.1333,
+        "hasta": 27.4333
+      },
+      {
+        "valor": "920 km",
+        "rotulo": "fila de motos",
+        "fuente": "Cálculo con datos de SAT",
+        "t": 28.7667,
+        "hasta": 31.6667
+      },
+      {
+        "valor": "802.9 km",
+        "rotulo": "fila de carros",
+        "fuente": "Cálculo con datos de SAT",
+        "t": 31.9333,
+        "hasta": 34.2333
+      },
+      {
+        "valor": "1,722.9 km",
+        "rotulo": "de motos y carros en fila",
+        "fuente": "Cálculo con datos de SAT",
+        "t": 36.4333,
+        "hasta": 40.5333
+      },
+      {
+        "valor": "4.7 km",
+        "rotulo": "de fila en un día",
+        "fuente": "Cálculo con datos de SAT",
+        "t": 45.3333,
+        "hasta": 48.7333
+      },
+      {
+        "valor": "2.3 días",
+        "rotulo": "de altas",
+        "fuente": "Cálculo con datos de SAT y CEUR-USAC",
+        "t": 49.1333,
+        "hasta": 52.1333
+      },
+      {
+        "valor": "11 km",
+        "rotulo": "construidos del Anillo Periférico",
+        "fuente": "CEUR-USAC",
+        "t": 53.7667,
+        "hasta": 56.0667
+      },
+      {
+        "valor": "156.6",
+        "rotulo": "veces el Periférico de 11 km",
+        "fuente": "Cálculo con datos de SAT y CEUR-USAC",
+        "t": 56.2667,
+        "hasta": 59.2667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.222
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.264,
+        "end": 0.845
+      },
+      {
+        "text": "esta",
+        "start": 0.876,
+        "end": 1.076
+      },
+      {
+        "text": "fila",
+        "start": 1.119,
+        "end": 1.309
+      },
+      {
+        "text": "de",
+        "start": 1.351,
+        "end": 1.415
+      },
+      {
+        "text": "faros",
+        "start": 1.467,
+        "end": 1.795
+      },
+      {
+        "text": "no",
+        "start": 1.879,
+        "end": 1.953
+      },
+      {
+        "text": "es",
+        "start": 2.026,
+        "end": 2.079
+      },
+      {
+        "text": "un",
+        "start": 2.164,
+        "end": 2.227
+      },
+      {
+        "text": "atasco:",
+        "start": 2.269,
+        "end": 2.871
+      },
+      {
+        "text": "es",
+        "start": 3.093,
+        "end": 3.23
+      },
+      {
+        "text": "lo",
+        "start": 3.367,
+        "end": 3.473
+      },
+      {
+        "text": "que",
+        "start": 3.515,
+        "end": 3.588
+      },
+      {
+        "text": "se",
+        "start": 3.631,
+        "end": 3.684
+      },
+      {
+        "text": "inscribió",
+        "start": 3.705,
+        "end": 4.158
+      },
+      {
+        "text": "en",
+        "start": 4.211,
+        "end": 4.264
+      },
+      {
+        "text": "un",
+        "start": 4.348,
+        "end": 4.423
+      },
+      {
+        "text": "año.",
+        "start": 4.454,
+        "end": 4.961
+      },
+      {
+        "text": "En",
+        "start": 5.281,
+        "end": 5.407
+      },
+      {
+        "text": "2025",
+        "start": 5.45,
+        "end": 6.494
+      },
+      {
+        "text": "se",
+        "start": 6.547,
+        "end": 6.621
+      },
+      {
+        "text": "sumaron",
+        "start": 6.663,
+        "end": 7.011
+      },
+      {
+        "text": "456,331",
+        "start": 7.064,
+        "end": 10.503
+      },
+      {
+        "text": "motos",
+        "start": 10.725,
+        "end": 11.221
+      },
+      {
+        "text": "y",
+        "start": 11.359,
+        "end": 11.443
+      },
+      {
+        "text": "193,014",
+        "start": 11.528,
+        "end": 13.396
+      },
+      {
+        "text": "carros,",
+        "start": 13.459,
+        "end": 14.008
+      },
+      {
+        "text": "pick-ups",
+        "start": 14.166,
+        "end": 14.672
+      },
+      {
+        "text": "y",
+        "start": 14.81,
+        "end": 14.884
+      },
+      {
+        "text": "camionetas.",
+        "start": 14.947,
+        "end": 15.802
+      },
+      {
+        "text": "La",
+        "start": 16.266,
+        "end": 16.361
+      },
+      {
+        "text": "cuenta",
+        "start": 16.402,
+        "end": 16.699
+      },
+      {
+        "text": "es",
+        "start": 16.741,
+        "end": 16.804
+      },
+      {
+        "text": "la",
+        "start": 16.867,
+        "end": 16.931
+      },
+      {
+        "text": "mínima:",
+        "start": 16.994,
+        "end": 17.595
+      },
+      {
+        "text": "defensa",
+        "start": 17.817,
+        "end": 18.355
+      },
+      {
+        "text": "con",
+        "start": 18.419,
+        "end": 18.567
+      },
+      {
+        "text": "defensa,",
+        "start": 18.609,
+        "end": 19.284
+      },
+      {
+        "text": "cada",
+        "start": 19.421,
+        "end": 19.664
+      },
+      {
+        "text": "moto",
+        "start": 19.706,
+        "end": 19.96
+      },
+      {
+        "text": "de",
+        "start": 20.012,
+        "end": 20.065
+      },
+      {
+        "text": "2.016",
+        "start": 20.108,
+        "end": 21.357
+      },
+      {
+        "text": "metros",
+        "start": 21.421,
+        "end": 21.811
+      },
+      {
+        "text": "y",
+        "start": 22.032,
+        "end": 22.117
+      },
+      {
+        "text": "cada",
+        "start": 22.222,
+        "end": 22.423
+      },
+      {
+        "text": "carro",
+        "start": 22.465,
+        "end": 22.719
+      },
+      {
+        "text": "contado",
+        "start": 22.761,
+        "end": 23.141
+      },
+      {
+        "text": "como",
+        "start": 23.204,
+        "end": 23.426
+      },
+      {
+        "text": "uno",
+        "start": 23.5,
+        "end": 23.648
+      },
+      {
+        "text": "chico,",
+        "start": 23.701,
+        "end": 24.239
+      },
+      {
+        "text": "de",
+        "start": 24.397,
+        "end": 24.481
+      },
+      {
+        "text": "4.16.",
+        "start": 24.544,
+        "end": 26.021
+      },
+      {
+        "text": "Sin",
+        "start": 26.467,
+        "end": 26.625
+      },
+      {
+        "text": "camiones",
+        "start": 26.668,
+        "end": 27.016
+      },
+      {
+        "text": "ni",
+        "start": 27.069,
+        "end": 27.131
+      },
+      {
+        "text": "buses,",
+        "start": 27.174,
+        "end": 27.754
+      },
+      {
+        "text": "la",
+        "start": 27.86,
+        "end": 27.944
+      },
+      {
+        "text": "fila",
+        "start": 27.997,
+        "end": 28.187
+      },
+      {
+        "text": "de",
+        "start": 28.229,
+        "end": 28.282
+      },
+      {
+        "text": "motos",
+        "start": 28.324,
+        "end": 28.63
+      },
+      {
+        "text": "mide",
+        "start": 28.704,
+        "end": 28.947
+      },
+      {
+        "text": "920",
+        "start": 29.02,
+        "end": 30.139
+      },
+      {
+        "text": "kilómetros,",
+        "start": 30.181,
+        "end": 30.984
+      },
+      {
+        "text": "y",
+        "start": 31.142,
+        "end": 31.206
+      },
+      {
+        "text": "la",
+        "start": 31.269,
+        "end": 31.321
+      },
+      {
+        "text": "de",
+        "start": 31.374,
+        "end": 31.438
+      },
+      {
+        "text": "carros,",
+        "start": 31.479,
+        "end": 32.039
+      },
+      {
+        "text": "802.9.",
+        "start": 32.198,
+        "end": 33.939
+      },
+      {
+        "text": "Puestas",
+        "start": 34.507,
+        "end": 34.877
+      },
+      {
+        "text": "una",
+        "start": 35.035,
+        "end": 35.204
+      },
+      {
+        "text": "detrás",
+        "start": 35.257,
+        "end": 35.584
+      },
+      {
+        "text": "de",
+        "start": 35.626,
+        "end": 35.679
+      },
+      {
+        "text": "otra,",
+        "start": 35.752,
+        "end": 36.132
+      },
+      {
+        "text": "suman",
+        "start": 36.291,
+        "end": 36.618
+      },
+      {
+        "text": "1,722.9",
+        "start": 36.692,
+        "end": 39.109
+      },
+      {
+        "text": "kilómetros",
+        "start": 39.151,
+        "end": 39.69
+      },
+      {
+        "text": "de",
+        "start": 39.731,
+        "end": 39.784
+      },
+      {
+        "text": "fila.",
+        "start": 39.837,
+        "end": 40.333
+      },
+      {
+        "text": "En",
+        "start": 40.733,
+        "end": 40.891
+      },
+      {
+        "text": "2025,",
+        "start": 40.934,
+        "end": 42.021
+      },
+      {
+        "text": "lo",
+        "start": 42.052,
+        "end": 42.127
+      },
+      {
+        "text": "inscrito",
+        "start": 42.18,
+        "end": 42.644
+      },
+      {
+        "text": "en",
+        "start": 42.686,
+        "end": 42.739
+      },
+      {
+        "text": "un",
+        "start": 42.812,
+        "end": 42.876
+      },
+      {
+        "text": "solo",
+        "start": 42.961,
+        "end": 43.224
+      },
+      {
+        "text": "día,",
+        "start": 43.267,
+        "end": 43.647
+      },
+      {
+        "text": "en",
+        "start": 43.752,
+        "end": 43.879
+      },
+      {
+        "text": "promedio,",
+        "start": 43.931,
+        "end": 44.65
+      },
+      {
+        "text": "ya",
+        "start": 44.945,
+        "end": 45.114
+      },
+      {
+        "text": "hacía",
+        "start": 45.135,
+        "end": 45.494
+      },
+      {
+        "text": "4.7",
+        "start": 45.579,
+        "end": 46.676
+      },
+      {
+        "text": "kilómetros",
+        "start": 46.718,
+        "end": 47.267
+      },
+      {
+        "text": "de",
+        "start": 47.31,
+        "end": 47.362
+      },
+      {
+        "text": "fila.",
+        "start": 47.425,
+        "end": 47.89
+      },
+      {
+        "text": "A",
+        "start": 48.441,
+        "end": 48.547
+      },
+      {
+        "text": "ese",
+        "start": 48.62,
+        "end": 48.779
+      },
+      {
+        "text": "paso,",
+        "start": 48.831,
+        "end": 49.211
+      },
+      {
+        "text": "en",
+        "start": 49.243,
+        "end": 49.317
+      },
+      {
+        "text": "2.3",
+        "start": 49.37,
+        "end": 50.164
+      },
+      {
+        "text": "días,",
+        "start": 50.207,
+        "end": 50.649
+      },
+      {
+        "text": "la",
+        "start": 50.945,
+        "end": 51.05
+      },
+      {
+        "text": "fila",
+        "start": 51.114,
+        "end": 51.315
+      },
+      {
+        "text": "cubre",
+        "start": 51.368,
+        "end": 51.642
+      },
+      {
+        "text": "entero",
+        "start": 51.663,
+        "end": 52.053
+      },
+      {
+        "text": "el",
+        "start": 52.106,
+        "end": 52.159
+      },
+      {
+        "text": "Anillo",
+        "start": 52.222,
+        "end": 52.539
+      },
+      {
+        "text": "Periférico,",
+        "start": 52.591,
+        "end": 53.351
+      },
+      {
+        "text": "de",
+        "start": 53.541,
+        "end": 53.605
+      },
+      {
+        "text": "unos",
+        "start": 53.679,
+        "end": 53.9
+      },
+      {
+        "text": "11",
+        "start": 54.006,
+        "end": 54.312
+      },
+      {
+        "text": "kilómetros",
+        "start": 54.365,
+        "end": 54.871
+      },
+      {
+        "text": "construidos.",
+        "start": 54.914,
+        "end": 55.8
+      },
+      {
+        "text": "156.6",
+        "start": 56.267,
+        "end": 58.243
+      },
+      {
+        "text": "veces",
+        "start": 58.328,
+        "end": 58.76
+      },
+      {
+        "text": "cubre",
+        "start": 58.95,
+        "end": 59.235
+      },
+      {
+        "text": "la",
+        "start": 59.278,
+        "end": 59.34
+      },
+      {
+        "text": "fila",
+        "start": 59.393,
+        "end": 59.615
+      },
+      {
+        "text": "el",
+        "start": 59.636,
+        "end": 59.679
+      },
+      {
+        "text": "Periférico",
+        "start": 59.731,
+        "end": 60.269
+      },
+      {
+        "text": "en",
+        "start": 60.301,
+        "end": 60.343
+      },
+      {
+        "text": "un",
+        "start": 60.418,
+        "end": 60.491
+      },
+      {
+        "text": "año,",
+        "start": 60.544,
+        "end": 60.977
+      },
+      {
+        "text": "de",
+        "start": 61.114,
+        "end": 61.209
+      },
+      {
+        "text": "punta",
+        "start": 61.283,
+        "end": 61.663
+      },
+      {
+        "text": "a",
+        "start": 61.705,
+        "end": 61.726
+      },
+      {
+        "text": "punta,",
+        "start": 61.779,
+        "end": 62.359
+      },
+      {
+        "text": "con",
+        "start": 62.476,
+        "end": 62.602
+      },
+      {
+        "text": "las",
+        "start": 62.644,
+        "end": 62.749
+      },
+      {
+        "text": "motos",
+        "start": 62.802,
+        "end": 63.067
+      },
+      {
+        "text": "y",
+        "start": 63.119,
+        "end": 63.151
+      },
+      {
+        "text": "carros",
+        "start": 63.214,
+        "end": 63.531
+      },
+      {
+        "text": "inscritos",
+        "start": 63.594,
+        "end": 64.079
+      },
+      {
+        "text": "por",
+        "start": 64.143,
+        "end": 64.259
+      },
+      {
+        "text": "primera",
+        "start": 64.301,
+        "end": 64.618
+      },
+      {
+        "text": "vez.",
+        "start": 64.66,
+        "end": 65.178
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        5.1333,
+        26.2667,
+        48.1667
+      ]
+    },
+    "seguir": {
+      "t": 34.0,
+      "dur": 3.0
+    },
+    "pie": "Fuente: SAT · Periférico: CEUR-USAC · Calles: OpenStreetMap · Relieve: Mapzen Terrain Tiles",
+    "handle": "@DerekUrizar",
+    "aviso": "Tramo del Anillo Periférico · fila ilustrativa",
+    "cierre": {
+      "t": 61.1,
+      "frase": "Un año de altas cubre el Periférico 156.6 veces.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "periferico": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "noche",
+      "sonido": "amb-ciudad",
+      "piezas": [
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "autopista",
+            "primaria",
+            "secundaria",
+            "residencial"
+          ]
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "vestido": "bloque",
+          "tono_variado": 0.4
+        },
+        {
+          "id": "periferico",
+          "tipo": "filaperiferico",
+          "carriles_por_sentido": 2,
+          "sentidos": "ambos",
+          "prop_motos": 0.63,
+          "largo_moto_m": 2.016,
+          "largo_carro_m": 4.16,
+          "separacion_m": 0,
+          "llenar": 0.85,
+          "desde": "inicio",
+          "faros": true,
+          "semilla": 1
+        },
+        {
+          "id": "arbolado",
+          "tipo": "arboladotraficoosm",
+          "lugar": "bethania",
+          "radio_m": 900,
+          "carros_clases": [
+            "primaria",
+            "secundaria",
+            "terciaria"
+          ],
+          "carros_densidad": 0.6,
+          "vel_kmh": 35,
+          "semilla": 2
+        },
+        {
+          "id": "vida",
+          "tipo": "vidacallesosm",
+          "lugar": "periferico.centro",
+          "radio_m": 400,
+          "gente": 0,
+          "grupos": 0
+        }
+      ],
+      "protagonista": "periferico",
+      "escena": {
+        "que_pasa": "Ilustración de una cuenta: los vehículos inscritos por primera vez en 2025 puestos en fila, defensa con defensa, sobre el Anillo Periférico real de la capital.",
+        "quien": "nadie",
+        "con_que": "motos y carros genéricos (automóviles, pick-ups y camionetas contados con el largo de un carro chico) con los faros encendidos",
+        "se_mueve": "la fila que se alarga por los carriles con la voz; la cámara que sube para ver el tramo entero",
+        "sostiene": [
+          {
+            "que": "el Anillo Periférico como vía pavimentada con pasos a desnivel de OSM",
+            "hecho": "visual-periferico-h01"
+          },
+          {
+            "que": "puentes del anillo sobre otras calzadas",
+            "hecho": "visual-periferico-h02"
+          },
+          {
+            "que": "la fila como cuenta ilustrativa de noche",
+            "hecho": "visual-periferico-h04"
+          },
+          {
+            "que": "motos y carros inscritos por primera vez",
+            "hecho": "altas-h02"
+          },
+          {
+            "que": "2 carriles por sentido",
+            "generico": true
+          },
+          {
+            "que": "pavimento, señales, banquetas y edificios junto al tramo",
+            "generico": true
+          },
+          {
+            "que": "marca, modelo y color de cada vehículo",
+            "generico": true
+          },
+          {
+            "que": "moto genérica con la proporción de la Boxer (2.016 m, en la capa)",
+            "hecho": "visual-defensa-h01"
+          },
+          {
+            "que": "carro compacto genérico (4.16 m, en la capa)",
+            "hecho": "visual-defensa-h03"
+          },
+          {
+            "que": "una sola medida de carro para automóviles, pick-ups y camionetas",
+            "hecho": "visual-defensa-h05"
+          },
+          {
+            "que": "motos y carros defensa con defensa, sin separación",
+            "hecho": "fila-c15"
+          }
+        ],
+        "ilustrativa": "La fila es una cuenta puesta en un lugar real: no pasó; el tramo dibujado no es el Periférico entero ni el llenado está a escala."
+      },
+      "notas": "aviso: «Tramo del Anillo Periférico · fila ilustrativa». Pie: OpenStreetMap. La fila es la pieza filaperiferico (b1, construida): llenar 0 y la fase «llenar» manda."
+    }
+  },
+  "tramos": [
+    {
+      "id": "periferico-1",
+      "mundo": "periferico",
+      "desde": 0.0,
+      "hasta": 68.0,
+      "camara": [
+        {
+          "mira": "periferico.centro",
+          "dist_m": 240,
+          "azimut": 310,
+          "elevacion": 20,
+          "t": 0.0
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 300,
+          "azimut": 320,
+          "elevacion": 24,
+          "t": 4.9667
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 200,
+          "azimut": 300,
+          "elevacion": 16,
+          "t": 6.5333
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 320,
+          "azimut": 290,
+          "elevacion": 22,
+          "t": 15.8
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 170,
+          "azimut": 295,
+          "elevacion": 16,
+          "t": 17.8333
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 60,
+          "azimut": 290,
+          "elevacion": 28,
+          "t": 22.7333
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 140,
+          "azimut": 280,
+          "elevacion": 18,
+          "t": 27.8667
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 240,
+          "azimut": 285,
+          "elevacion": 24,
+          "t": 33.9333
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 420,
+          "azimut": 300,
+          "elevacion": 34,
+          "t": 40.3333
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 300,
+          "azimut": 305,
+          "elevacion": 26,
+          "t": 42.7
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 460,
+          "azimut": 315,
+          "elevacion": 36,
+          "t": 47.9
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 480,
+          "azimut": 320,
+          "elevacion": 38,
+          "t": 52.2333
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 520,
+          "azimut": 330,
+          "elevacion": 42,
+          "t": 55.8
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 450,
+          "azimut": 330,
+          "elevacion": 34,
+          "t": 56.2667
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 380,
+          "azimut": 325,
+          "elevacion": 28,
+          "t": 59.6333
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 340,
+          "azimut": 322,
+          "elevacion": 26,
+          "t": 62.4667
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 240,
+          "azimut": 310,
+          "elevacion": 20,
+          "t": 65.1667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "periferico",
+          "sfx": "whoosh"
+        },
+        {
+          "t": 0.0,
+          "dur": 5.5,
+          "tipo": "fase",
+          "pieza": "periferico",
+          "nombre": "llenar",
+          "de": 0.85,
+          "a": 0.9
+        },
+        {
+          "tipo": "fase",
+          "pieza": "periferico",
+          "nombre": "llenar",
+          "de": 0.9,
+          "a": 0.95,
+          "sfx": "ninguno",
+          "t": 6.5333,
+          "dur": 9.255
+        },
+        {
+          "tipo": "fase",
+          "pieza": "periferico",
+          "nombre": "llenar",
+          "de": 0.95,
+          "a": 1.0,
+          "sfx": "pulso",
+          "t": 35.0333,
+          "dur": 5.298
+        },
+        {
+          "t": 40.5333,
+          "dur": 0.6,
+          "tipo": "fase",
+          "pieza": "periferico",
+          "nombre": "llenar",
+          "de": 1.0,
+          "a": 0,
+          "sfx": "ninguno"
+        },
+        {
+          "tipo": "fase",
+          "pieza": "periferico",
+          "nombre": "llenar",
+          "de": 0,
+          "a": 0.45,
+          "sfx": "tic",
+          "t": 42.7,
+          "dur": 5.204
+        },
+        {
+          "tipo": "fase",
+          "pieza": "periferico",
+          "nombre": "llenar",
+          "de": 0.45,
+          "a": 1,
+          "sfx": "ninguno",
+          "t": 49.2333,
+          "dur": 2.81
+        },
+        {
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "pieza": "periferico",
+          "sfx": "whoosh",
+          "t": 51.3667
+        },
+        {
+          "t": 56.2667,
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "periferico"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "periferico.centro",
+          "texto": "Anillo Periférico",
+          "t": 1.2333,
+          "hasta": 3.2333
+        },
+        {
+          "lugar": "periferico.centro",
+          "texto": "Anillo Periférico",
+          "t": 51.9667,
+          "hasta": 56.2667
+        },
+        {
+          "lugar": "periferico.centro",
+          "texto": "Anillo Periférico",
+          "t": 59.4,
+          "hasta": 61.9
+        }
+      ]
+    }
+  ]
+}

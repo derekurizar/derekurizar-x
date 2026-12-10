@@ -1,0 +1,184 @@
+{
+ "tipo": "campopetrolero",
+ "clase": "pieza",
+ "cuando": "campo petrolero genérico en selva baja, entero o en corte (pozos, tanques, yacimiento); fases operar, parar, sellar, abrir; faldón de selva",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema): ≈ 480 × 300 m a lo largo de `rumbo`; la estación de tanques queda 140–222 m atrás (al oeste del eje), el camino principal corre a lo largo del eje 15 m a la derecha, las plataformas en dos filas (100 m a la derecha y 72 m a la izquierda) entre 100 m atrás y 200 m adelante. Publica los lugares plataforma-1 … plataforma-N (de atrás hacia adelante; las de las puntas son los inyectores), estacion, caseta, camino, tuberia-salida y yacimiento (en la cara del corte, bajo la tapa), y el camino «<id>.camino»"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde va el camino principal desde la estación (grados; 0 = este, 90 = norte). La cara del corte mira a la derecha de ese eje: de frente al corte, azimut = rumbo, elevación 10–25°, dist_m 450–650 (mira «<id>.yacimiento»); todo el campo: mira el lugar, elevación 30–50°, dist_m 550–800; una plataforma con su balancín: mira «<id>.plataforma-N», elevación 12–25°, dist_m 35–70; la estación: mira «<id>.estacion», dist_m 90–160"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas de dibujo, no de ningún campo real: plataformas de 24 × 20 m, balancín de 13 m, tanques de 12 m de diámetro, la gente ×1.4). Ninguna medida va en pantalla; las distancias entre pozos y estación no son las reales"
+  },
+  "pozos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    4,
+    12
+   ],
+   "defecto": 8,
+   "descripcion": "cuántas plataformas productoras se dibujan (ilustrativo: NO es el número de pozos de ningún campo; el número va en la voz o en la capa)"
+  },
+  "inyectores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "cuántas plataformas de inyección (en las puntas de las dos filas): solo cabezal y caja de medición, con la línea de agua desde la estación (ilustrativo)"
+  },
+  "corte": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "true: el bloque baja y su cara del frente muestra suelo, arcillas, caliza, la capa sello, el yacimiento y el agua de fondo, con los pozos que bajan a él (productores: el crudo sube en pulsos; inyectores: el agua baja en pulsos). Ilustrativo: ni profundidad, ni capas, ni forma son datos. false: una tarima de 20 m"
+  },
+  "hondo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "con corte, cuán hondo se dibuja el bloque (multiplica la parte de 60 m de su profundidad). Ilustrativo, sin medida"
+  },
+  "cara_cerrada": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "capas",
+    "lisa"
+   ],
+   "defecto": "capas",
+   "descripcion": "con corte, cómo se ve la cara TAPADA antes de que la fase «abrir» la corra: «capas» = el contorno de las capas (las mismas de la cara, veladas y sin pozos) con la tierra y el borde verde arriba; «lisa» = una tierra pareja. Ilustrativo: las capas no son datos"
+  },
+  "bombas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "los productores con un balancín genérico que cabecea (un símbolo de pozo de bombeo, no un dato del tipo de bomba); false = solo el cabezal"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 3,
+   "descripcion": "figuras genéricas sin rótulo ni uniforme: las dos primeras hablan junto a la caseta, las demás caminan por la orilla del camino principal (sirven como operarios o como custodia, según lo diga la voz; ninguna tarea concreta)"
+  },
+  "camion": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "un camión cisterna genérico, sin rótulo, que va y viene por el camino principal con paradas en las puntas; al parar o sellar el campo se estaciona junto a la estación"
+  },
+  "faldon_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto se extiende el faldón de selva baja y charcas con carrizo alrededor del bloque, sobre el suelo del mundo (m × tamano; borde de afuera irregular): tapa el suelo de la receta (p. ej. los potreros de `campo`) para que el primer plano frente al corte sea selva. 0 = sin faldón; 150–250 alrededor de un corte; 400–600 si la cámara de frente (dist_m 450–650) ve el suelo hasta sus pies"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: la ondulación del terreno, la selva, el carrizo, los charcos del camino, el ritmo de cada balancín y la gente"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "camara_prueba": {
+  "azimut": 25,
+  "elevacion": 32,
+  "dist": 720
+ },
+ "ejemplo": {
+  "id": "campo",
+  "tipo": "campopetrolero",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "pozos": 8,
+  "inyectores": 2,
+  "corte": true,
+  "hondo": 1,
+  "bombas": true,
+  "personas": 4,
+  "camion": true,
+  "semilla": 1,
+  "faldon_m": 200,
+  "cara_cerrada": "capas"
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "bloque-diagrama de selva baja: suelo con humedales hundidos (espejo de agua y carrizo en la orilla) y selva en tres alturas con emergentes, sin especie",
+  "claros con plataformas de grava y su bordo de tierra, cada una con su ramal de camino de terracería y una lámpara en poste",
+  "cabezal de pozo genérico: contrapozo de concreto, árbol con dos válvulas, cruz con volantes y baranda de cuatro postes",
+  "balancín genérico en los productores: patín, poste en A, caja de engranes, motor con banda, viga con cabeza de caballo que cabecea y manivela con contrapesos que gira",
+  "inyectores: cabezal y caja de medición, con su línea de agua más delgada",
+  "camino principal de terracería con rodadas y charcos de lodo; alcantarillas donde las líneas lo cruzan",
+  "líneas de flujo sobre durmientes de cada plataforma a dos troncales, el múltiple de llegada y la tubería de salida hasta el borde del bloque",
+  "estación: cuatro tanques genéricos con anillos, techo cónico y escalera dentro de su dique de concreto, dos piletas con agua oscura, caseta con ventanas y alero, generador, torre de celosía con baliza",
+  "en el corte: suelo, arcillas, caliza, capa sello, yacimiento y agua de fondo; los pozos productores e inyectores bajan al yacimiento",
+  "antes de «abrir», la tapa de la cara con el contorno de las capas veladas (sin pozos) y la tierra con su borde verde arriba",
+  "un camión cisterna genérico (cabina, tanque con anillos, llantas) y figuras genéricas",
+  "con faldon_m: un anillo de selva baja (árboles de 3–11 m y emergentes, sin especie) y charcas con su carrizo al pie del bloque, de borde irregular"
+ ],
+ "animado": "los balancines cabecean, cada uno a su ritmo; el crudo corre en pulsos (color del acento, abstracto) de las plataformas por las troncales a los tanques y a la salida; el agua baja en pulsos por la línea a los inyectores; en el corte el crudo sube por los productores, el agua baja por los inyectores y el fluido del yacimiento corre despacio hacia los productores; el camión cisterna va y viene; dos figuras hablan junto a la caseta y las demás caminan. Fases (con el evento `fase`; «la fase manda»; sin evento, opera e inyecta): `operar` (escrita: 0 = quieto, 1 = opera), `parar` (1 = balancines quietos, pulsos apagados, el camión se estaciona), `sellar` (1 = además los pozos del corte quedan grises y quietos: genérico, sin técnica de cierre), `inyectar` (escrita, manda en los inyectores; si no, siguen a operar), `abrir` (escrita: la ladera que tapa la cara del corte se corre de 0 a 1). De noche: lámparas con su charco de luz, la caseta encendida, la baliza de la torre y los faros del camión",
+ "gente": true,
+ "poses": [
+  "hablar",
+  "caminar"
+ ],
+ "distancia_m": [
+  35,
+  800
+ ],
+ "caja_m": [
+  480,
+  300,
+  200
+ ]
+}

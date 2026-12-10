@@ -70,7 +70,7 @@ catalogo --para critico --escala esquema`; si no está, el realizador lo pide al
 
 ## Modo serie (temario de `/serie`, `args.serie = {partes: M, objetivo_s}`)
 
-Desde el 2026-12-05 el temario va en 2–3 partes largas (≈ `objetivo_s` cada una, hasta 6 min): un mecanismo por parte,
+Desde el 2026-12-05 el temario va en 2–3 partes largas (≈ `objetivo_s` cada una, hasta 3 min desde el 2026-12-08): un mecanismo por parte,
 con material para explicarlo entero (≥ 2 afirmaciones o cifras por cada 90 s de parte, SE3).
 
 Encuadras el tema entero (hasta 5 ejes que cubren todo el temario) y el **plan** en `serie.partes`: M partes, cada una

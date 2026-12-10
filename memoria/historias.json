@@ -1051,6 +1051,56 @@
         "cierre_recomendado": "c1",
         "cierre_id": "c1"
       }
+    },
+    {
+      "id": "2026-12-03-solicitud-de-retiro-del-antejuicio-de-alejandro-giammattei-p",
+      "slug": "solicitud-de-retiro-del-antejuicio-de-alejandro-giammattei-p",
+      "tema": "solicitud de retiro del antejuicio de Alejandro Giammattei para investigarlo por asociación ilícita y lavado de dinero y otros activos",
+      "fecha": "2026-12-03",
+      "ruta": "historias/2026-12-03-solicitud-de-retiro-del-antejuicio-de-alejandro-giammattei-p",
+      "arco": "caso: del poder a la inmunidad, y de la inmunidad al primer pedido para quitársela",
+      "paleta": "jacaranda",
+      "musica": "corrupcion-desenlace",
+      "duracion_s": 157.9,
+      "creditos_voz": 2439,
+      "estado": "listo",
+      "frases": {
+        "promesa": "Lo que encontró la fiscalía tiene paredes y escrituras.",
+        "promesa_forma": "secreto",
+        "bisagra": "Cinco años después, los fiscales tocarían una puerta junto a esa carretera.",
+        "bisagra_forma": "presagio",
+        "gancho": "Algo halló la fiscalía sobre Giammattei en Guatemala.",
+        "aperturas": [
+          "Pero un escudo lo",
+          "Mientras tanto, hasta noviembre",
+          "La pista de esas",
+          "Ese mismo año, la",
+          "Cinco años después, los",
+          "En mayo de dos",
+          "Ese día, el Ministerio",
+          "Con lo hallado en",
+          "Según el eme pe,",
+          "El eme pe suma",
+          "Entonces la solicitud pasó",
+          "Aquella carretera de Palín"
+        ],
+        "segun": 2,
+        "aperturas_atribuidas": 1,
+        "pregunta": "Y quitarle el antejuicio a Giammattei lo decide ahora la Corte Suprema.",
+        "cierre": "Y quitarle el antejuicio a Giammattei lo decide ahora la Corte Suprema.",
+        "cierre_tipo": "remate",
+        "cierre_forma": "quien_decide",
+        "cierre_mecanismo": null,
+        "familia": "misterio",
+        "visual": "foto",
+        "animaciones": [],
+        "gancho_elegido_por": "usuario",
+        "gancho_recomendado": "g2",
+        "gancho_id": "g2",
+        "cierre_elegido_por": "usuario",
+        "cierre_recomendado": "c1",
+        "cierre_id": "c2"
+      }
     }
   ]
 }

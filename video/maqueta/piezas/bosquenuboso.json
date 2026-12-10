@@ -1,0 +1,123 @@
+{
+ "tipo": "bosquenuboso",
+ "clase": "pieza",
+ "cuando": "bosque nuboso de cerca en ladera: musgo, epífitas, helechos, aguacatillos con fruto y niebla; ramas de percha y comedero donde se posa un ave; un claro",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del cuadro de bosque (un lugar del mundo o [x, y] en metros en un esquema)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 90,
+   "descripcion": "hacia dónde sube la ladera (grados; 0 = este, 90 = norte); se ve de frente desde abajo con la cámara en azimut ≈ rumbo − 90"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    40,
+    160
+   ],
+   "defecto": 80,
+   "descripcion": "el lado del cuadro de bosque, en metros (los árboles guardan su tamaño: más grande = más árboles)"
+  },
+  "desnivel_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    70
+   ],
+   "defecto": 30,
+   "descripcion": "cuánto sube la ladera de su borde bajo al alto, en metros (ilustrativo: no es una medida). La pieza publica su relieve: lo que se posa en ella queda encima sin `lev_m`"
+  },
+  "niebla": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "cuánta niebla corre entre las copas (bancos que cruzan la ladera; 0 = ninguna). La fase «niebla» (evento `fase`), si llega, manda sobre este valor"
+  },
+  "frutos": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "la parte de los frutos del aguacatillo que se ven (pequeños, oscuros, sueltos entre las hojas; sin rotular color ni especie). La fase «apagar» (evento `fase`, de 0 a 1) los va quitando de uno en uno; «resaltar» la pieza los aviva"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo de árboles, helechos, epífitas y niebla"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "claro",
+  "azimut": 0,
+  "elevacion": 22,
+  "dist": 85
+ },
+ "ejemplo": {
+  "id": "bosque",
+  "tipo": "bosquenuboso",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 90,
+  "tamano": 80,
+  "desnivel_m": 30,
+  "niebla": 0.6,
+  "frutos": 0.8,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "ladera de suelo de humus, musgo y hojarasca, con su talud de tierra en los bordes",
+  "árboles altos de tronco con musgo, contrafuertes y ramas, copas en capas",
+  "epífitas en las ramas (rosetas tipo bromelia) y musgo colgante",
+  "helechos arborescentes de tronco delgado y corona de frondas",
+  "helechos del sotobosque",
+  "árboles caídos con musgo y tocones",
+  "aguacatillos con frutos pequeños y oscuros sueltos entre las hojas; del primero sale hacia el claro una rama con musgo, casi horizontal y despejada, con frutos colgando cerca de su punta (el comedero)",
+  "un árbol grande arriba con una rama alta despejada (la percha)",
+  "un claro con helechos bajos",
+  "bancos de niebla que corren entre las copas"
+ ],
+ "animado": "las copas, las frondas y el musgo colgante se mecen con el viento; los bancos de niebla cruzan la ladera entre las copas (posición = función de t); con la fase «apagar», los frutos se van quitando de uno en uno",
+ "gente": false,
+ "distancia_m": [
+  6,
+  120
+ ],
+ "caja_m": [
+  80,
+  80,
+  60
+ ]
+}

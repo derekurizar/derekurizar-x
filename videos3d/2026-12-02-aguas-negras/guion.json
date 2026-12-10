@@ -1,0 +1,1924 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "terreno",
+      "secuencia": 1,
+      "texto": "En Guatemala, casi toda el agua de los drenajes no pasa por una planta así.",
+      "titular": {
+        "kicker": "AGUAS NEGRAS · ESQUEMA",
+        "texto": "La planta que casi nunca está"
+      },
+      "camara": [
+        {
+          "mira": "ptar.planta",
+          "azimut": 90,
+          "elevacion": 30,
+          "dist_m": 130
+        },
+        {
+          "mira": [
+            -21.5,
+            -37.0
+          ],
+          "azimut": 45,
+          "elevacion": 28,
+          "dist_m": 160,
+          "al": "fin",
+          "mira_lev_m": 0.8
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.2,
+          "tipo": "resaltar",
+          "lugar": "ptar.planta",
+          "sfx": "ninguno"
+        },
+        {
+          "t": 0,
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "ptar",
+          "nombre": "lote",
+          "de": 1,
+          "a": 0,
+          "sfx": "apagon"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "no pasa por una planta",
+          "lugar": "ptar.tubo",
+          "texto": "Descarga sin tratar"
+        }
+      ],
+      "hechos_voz": [
+        "cobertura-h08"
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "portada_t": 0
+    },
+    {
+      "mundo": "terreno",
+      "acto": 1,
+      "secuencia": 2,
+      "texto": "Según el viceministro del Agua, menos del 5 % se trata; lo demás corre por el colector tal como salió de las casas. Y no es por falta de saber cómo se hace.",
+      "camara": [
+        {
+          "dice": "lo demás corre por el colector",
+          "mira": "ptar.tubo",
+          "azimut": 60,
+          "elevacion": 30,
+          "dist_m": 80
+        },
+        {
+          "dice": "Y no es por falta",
+          "al": "fin",
+          "mira": [
+            -20,
+            -30
+          ],
+          "azimut": 75,
+          "elevacion": 34,
+          "dist_m": 120
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "lo demás corre por el colector",
+          "lugar": "ptar.tubo",
+          "texto": "El colector",
+          "sub": "Sale al río sin tratar",
+          "dura": 3.0
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "Según el viceministro del Agua, menos del 5 % se trata;",
+          "valor": "< 5 %",
+          "rotulo": "de las aguas residuales se trata (2021)",
+          "cifra": "cobertura-c01",
+          "fuente": "Viceministro del Agua",
+          "dura": 4.3
+        }
+      ],
+      "hechos": [
+        "cobertura-h08",
+        "visual-terreno-h04"
+      ],
+      "n": 2,
+      "tipo": "escena"
+    },
+    {
+      "mundo": "mapa",
+      "acto": 1,
+      "secuencia": 2,
+      "transicion": "fundido",
+      "texto": "En Panajachel, a la orilla del lago de Atitlán, empezó a operar una en 2013.",
+      "camara": [
+        {
+          "mira": "panajachel",
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 55
+        },
+        {
+          "al": "fin",
+          "mira": "panajachel",
+          "dist_km": 60,
+          "azimut": 10,
+          "elevacion": 45
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "a la orilla del lago de Atitlán",
+          "dura": 3.5,
+          "tipo": "pulso",
+          "sobre": [
+            "panajachel"
+          ],
+          "radio_m": 3000
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "a la orilla del lago de Atitlán",
+          "lugar": "panajachel",
+          "texto": "Panajachel",
+          "sub": "Lago de Atitlán, Sololá",
+          "dura": 4.2
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "empezó a operar una en 2013",
+          "valor": "2013",
+          "rotulo": "entra en operación una planta",
+          "cifra": "mecanismo-c09",
+          "dura": 3.5
+        }
+      ],
+      "hechos": [
+        "mecanismo-h09",
+        "mecanismo-h01"
+      ],
+      "n": 3,
+      "tipo": "escena"
+    },
+    {
+      "mundo": "planta",
+      "acto": 2,
+      "secuencia": 3,
+      "transicion": "fundido",
+      "texto": "Primero, unas rejas y un desarenador le quitan lo grueso, la arena y la grasa. En un tanque quieto, lo sólido se asienta al fondo.",
+      "camara": [
+        {
+          "mira": [
+            -52,
+            -40
+          ],
+          "azimut": 95,
+          "elevacion": 36,
+          "dist_m": 62
+        },
+        {
+          "dice": "la arena y la grasa",
+          "mira": [
+            -52,
+            -38
+          ],
+          "azimut": 95,
+          "elevacion": 35,
+          "dist_m": 60
+        },
+        {
+          "dice": "En un tanque quieto",
+          "mira": [
+            -52,
+            -14
+          ],
+          "azimut": 95,
+          "elevacion": 34,
+          "dist_m": 56
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -52,
+            -12
+          ],
+          "azimut": 92,
+          "elevacion": 34,
+          "dist_m": 54
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Primero",
+          "dur": 5,
+          "tipo": "tratar",
+          "pieza": "ptar",
+          "fase": "pre",
+          "carga": 0.6
+        },
+        {
+          "dice": "En un tanque quieto",
+          "dur": 3.5,
+          "tipo": "tratar",
+          "pieza": "ptar",
+          "fase": "primario",
+          "carga": 0.6
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "unas rejas y un desarenador",
+          "lugar": "ptar.rejas",
+          "texto": "Rejas y desarenador",
+          "sub": "Planta de tratamiento · Esquema",
+          "dura": 3.0
+        },
+        {
+          "dice": "En un tanque quieto",
+          "lugar": "ptar.primario",
+          "texto": "Sedimentador primario"
+        }
+      ],
+      "hechos": [
+        "mecanismo-h03",
+        "mecanismo-h04"
+      ],
+      "n": 4,
+      "tipo": "escena"
+    },
+    {
+      "mundo": "planta",
+      "acto": 2,
+      "secuencia": 3,
+      "texto": "Después viene lo vivo: en 2 tanques entra aire por el fondo, y unos microorganismos se comen la materia orgánica.",
+      "camara": [
+        {
+          "dice": "en 2 tanques entra aire",
+          "mira": [
+            -51,
+            13
+          ],
+          "azimut": 90,
+          "elevacion": 34,
+          "dist_m": 58
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -40,
+            15
+          ],
+          "azimut": 80,
+          "elevacion": 34,
+          "dist_m": 60
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Después viene lo vivo",
+          "dur": 7,
+          "tipo": "tratar",
+          "pieza": "ptar",
+          "fase": "aireacion",
+          "carga": 0.6
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "en 2 tanques entra aire",
+          "lugar": "ptar.aireacion-1",
+          "texto": "Tanques de aireación",
+          "hasta_dice": "y unos microorganismos"
+        },
+        {
+          "dice": "unos microorganismos se comen la materia orgánica",
+          "lugar": "ptar.aireacion-2",
+          "texto": "Lodo activado",
+          "sub": "Microorganismos que comen materia orgánica",
+          "alto": 230
+        }
+      ],
+      "hechos": [
+        "mecanismo-h05",
+        "mecanismo-h18"
+      ],
+      "n": 5,
+      "tipo": "escena"
+    },
+    {
+      "mundo": "planta",
+      "acto": 2,
+      "secuencia": 3,
+      "texto": "Ese lodo se vuelve a asentar, y una parte regresa a los tanques. Al final, cloro. En uno de esos tanques, la materia orgánica bajó 80 %.",
+      "camara": [
+        {
+          "dice": "y una parte regresa a los tanques",
+          "mira": [
+            -30,
+            10
+          ],
+          "azimut": 95,
+          "elevacion": 34,
+          "dist_m": 60
+        },
+        {
+          "dice": "Al final, cloro",
+          "mira": [
+            -14,
+            -1
+          ],
+          "azimut": 100,
+          "elevacion": 32,
+          "dist_m": 55
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -22,
+            -10
+          ],
+          "azimut": 100,
+          "elevacion": 36,
+          "dist_m": 68
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Ese lodo se vuelve a asentar",
+          "dur": 5,
+          "tipo": "tratar",
+          "pieza": "ptar",
+          "fase": "secundario",
+          "carga": 0.6
+        },
+        {
+          "dice": "Al final, cloro",
+          "dur": 3.5,
+          "tipo": "tratar",
+          "pieza": "ptar",
+          "fase": "salida",
+          "carga": 0.6
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Ese lodo se vuelve a asentar",
+          "lugar": "ptar.secundario",
+          "texto": "Sedimentador secundario",
+          "dura": 3.0
+        },
+        {
+          "dice": "Al final, cloro",
+          "lugar": "ptar.cloro",
+          "texto": "Cloro",
+          "dura": 2.8
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "la materia orgánica bajó 80 %",
+          "valor": "80 %",
+          "rotulo": "menos materia orgánica en un tanque de aireación (2019)",
+          "cifra": "mecanismo-c24",
+          "dura": 4.2
+        }
+      ],
+      "hechos": [
+        "mecanismo-h06",
+        "mecanismo-h07"
+      ],
+      "n": 6,
+      "tipo": "escena"
+    },
+    {
+      "mundo": "planta",
+      "acto": 2,
+      "secuencia": 3,
+      "texto": "Pero en 2019 no daba abasto: su parte biológica aguantaba 16 litros por segundo, y le entraban de 20 a 40 cada segundo.",
+      "camara": [
+        {
+          "dice": "aguantaba 16 litros por segundo",
+          "mira": [
+            -58,
+            -48
+          ],
+          "azimut": 100,
+          "elevacion": 32,
+          "dist_m": 60
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -58,
+            -48
+          ],
+          "azimut": 95,
+          "elevacion": 30,
+          "dist_m": 52
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Pero en 2019 no daba abasto",
+          "dur": 6,
+          "tipo": "tratar",
+          "pieza": "ptar",
+          "fase": "entrada",
+          "carga": 1,
+          "sfx": "grave"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "aguantaba 16 litros por segundo",
+          "valor": "16 l/s",
+          "rotulo": "aguantaba su parte biológica (2019)",
+          "cifra": "mecanismo-c02",
+          "dura": 2.6
+        },
+        {
+          "dice": "de 20 a 40",
+          "valor": "20–40 l/s",
+          "rotulo": "le entraban (2019)",
+          "cifra": "mecanismo-c03",
+          "dura": 3.2
+        }
+      ],
+      "hechos": [
+        "mecanismo-h11"
+      ],
+      "n": 7,
+      "tipo": "escena"
+    },
+    {
+      "mundo": "orilla",
+      "acto": 3,
+      "secuencia": 4,
+      "transicion": "fundido",
+      "texto": "En 2018, en la cuenca del lago, solo el 28 % de las aguas negras llegaba a una planta. Y las 12 que había no cumplían los límites de la ley.",
+      "camara": [
+        {
+          "mira": [
+            58.8,
+            -31.2
+          ],
+          "azimut": -45,
+          "elevacion": 40,
+          "dist_m": 205
+        },
+        {
+          "dice": "Y las 12 que había",
+          "mira": "drenaje.planta",
+          "azimut": 0,
+          "elevacion": 36,
+          "dist_m": 120
+        },
+        {
+          "al": "fin",
+          "mira": "drenaje.planta",
+          "azimut": 10,
+          "elevacion": 36,
+          "dist_m": 110
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.3,
+          "dur": 4,
+          "tipo": "verter",
+          "pieza": "drenaje",
+          "mancha": 0,
+          "vel": 1,
+          "sfx": "crecida"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "En la cuenca del lago",
+          "lugar": "drenaje.orilla",
+          "texto": "Un pueblo a la orilla",
+          "sub": "Esquema",
+          "dura": 3.5
+        },
+        {
+          "dice": "Y las 12 que había",
+          "lugar": "drenaje.planta",
+          "texto": "Planta del pueblo",
+          "dura": 3.8
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "solo el 28 % de las aguas negras",
+          "valor": "28 %",
+          "rotulo": "de las aguas negras de la cuenca llegaba a una planta",
+          "cifra": "cobertura-c08",
+          "fuente": "AMSCLAE",
+          "dura": 4.4
+        },
+        {
+          "dice": "Y las 12 que había",
+          "valor": "12",
+          "rotulo": "plantas en la cuenca, ninguna cumplía los límites",
+          "cifra": "cobertura-c18",
+          "fuente": "AMSCLAE",
+          "dura": 3.8
+        }
+      ],
+      "hechos": [
+        "cobertura-h13"
+      ],
+      "n": 8,
+      "tipo": "escena"
+    },
+    {
+      "mundo": "colector",
+      "acto": 3,
+      "secuencia": 5,
+      "transicion": "fundido",
+      "texto": "La ley les dio a las municipalidades hasta 2015 para tener al menos tratamiento primario. El plazo se movió una y otra vez.",
+      "camara": [
+        {
+          "mira": "colector.pozo",
+          "azimut": 90,
+          "elevacion": 8,
+          "dist_m": 20,
+          "mira_lev_m": 0.6
+        },
+        {
+          "dice": "El plazo se movió",
+          "mira": "colector.pozo",
+          "azimut": 90,
+          "elevacion": 8,
+          "dist_m": 12,
+          "mira_lev_m": 0.6
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "a las municipalidades",
+          "lugar": "colector.pozo",
+          "texto": "Colector",
+          "sub": "Esquema",
+          "dura": 2.0
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "hasta 2015",
+          "valor": "2015",
+          "rotulo": "plazo para el tratamiento primario",
+          "cifra": "mecanismo-c14"
+        }
+      ],
+      "hechos": [
+        "mecanismo-h14",
+        "porque-h12"
+      ],
+      "n": 9,
+      "tipo": "escena"
+    },
+    {
+      "mundo": "colector",
+      "acto": 3,
+      "secuencia": 5,
+      "texto": "Una planta cuesta de 8 a 10 millones de quetzales, dicen los alcaldes, y a algunos les cuesta hallar un terreno junto a un río.",
+      "camara": [
+        {
+          "dice": "cuesta de 8",
+          "mira": "colector.pozo",
+          "azimut": 90,
+          "elevacion": 9,
+          "dist_m": 19,
+          "mira_lev_m": 0.6
+        },
+        {
+          "dice": "hallar un terreno junto a un río",
+          "mira": "colector.pozo",
+          "azimut": 90,
+          "elevacion": 8,
+          "dist_m": 14,
+          "mira_lev_m": 0.6
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "cuesta de 8 a 10 millones de quetzales",
+          "valor": "Q8 millones",
+          "rotulo": "a Q10 millones cuesta una planta, según la Anam",
+          "cifra": "porque-c26",
+          "fuente": "Anam",
+          "dura": 4.5
+        }
+      ],
+      "hechos": [
+        "porque-h37"
+      ],
+      "n": 10,
+      "tipo": "escena"
+    },
+    {
+      "mundo": "colector",
+      "acto": 3,
+      "secuencia": 5,
+      "texto": "En 2024, a pedido de los alcaldes, la Corte de Constitucionalidad suspendió parte del reglamento.",
+      "camara": [
+        {
+          "dice": "a pedido de los alcaldes",
+          "mira": "colector.pozo",
+          "azimut": 90,
+          "elevacion": 9,
+          "dist_m": 18,
+          "mira_lev_m": 0.6
+        },
+        {
+          "dice": "suspendió parte del reglamento",
+          "mira": "colector.pozo",
+          "azimut": 90,
+          "elevacion": 8,
+          "dist_m": 13,
+          "mira_lev_m": 0.6
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "En 2024",
+          "valor": "2024",
+          "rotulo": "la Corte suspende parte del reglamento",
+          "cifra": "anio-2024",
+          "fuente": "Corte de Constitucionalidad",
+          "dura": 6.9
+        }
+      ],
+      "hechos": [
+        "mecanismo-h21",
+        "porque-h33"
+      ],
+      "n": 11,
+      "tipo": "escena"
+    },
+    {
+      "mundo": "terreno",
+      "acto": 3,
+      "secuencia": 5,
+      "tipo": "cierre",
+      "texto": "Y mientras el plazo espera, lo que se va por tu drenaje sigue saliendo como entró.",
+      "final": "Lo que se va por tu drenaje sigue saliendo como entró.",
+      "camara": [
+        {
+          "mira": "ptar.tubo",
+          "azimut": 110,
+          "elevacion": 28,
+          "dist_m": 95,
+          "dice": "lo que se va por tu drenaje"
+        },
+        {
+          "mira": "ptar.planta",
+          "azimut": 90,
+          "elevacion": 30,
+          "dist_m": 130,
+          "al": "fin"
+        }
+      ],
+      "hechos": [
+        "visual-terreno-h04"
+      ],
+      "n": 12,
+      "eventos": [
+        {
+          "dice": "lo que se va por tu drenaje",
+          "dur": 2,
+          "tipo": "resaltar",
+          "lugar": "ptar.tubo"
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "dia",
+    "razon": "La idea visual es un cambio de color del agua (café → clara) y de luz real sobre tanques, burbujas y lodo: `dia` lo dibuja con su sol y sus sombras y deja leer el agua turbia frente a la clara. El segundo mejor es `plano` (un mecanismo en corte, infraestructura): explica las etapas como lámina, pero su línea clara sobre azul se come justo el color del agua, que es lo que cuenta el video. El mapa va en `diorama` (un lago y una cuenca concretos, solo lagos, frontera, resaltar y pulso: lo que Blender dibuja) y no en `color`, porque es un momento corto en que la miniatura del lago sí vale su costo.",
+    "confianza": "alta",
+    "candidatos": [
+      "dia",
+      "plano"
+    ],
+    "propuesta_por_mundo": {
+      "colector": "dia",
+      "mapa": "diorama",
+      "planta": "dia",
+      "orilla": "dia",
+      "terreno": "dia"
+    }
+  },
+  "idea_visual": "El agua café que entra por un extremo de una planta y sale clara por el otro, frente al lote vacío junto al río donde esa planta nunca se construyó y el tubo sigue descargando.",
+  "protagonista": "ptar",
+  "mundos": {
+    "colector": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "horizonte": "ciudad",
+      "semilla": 4101,
+      "tamano_m": 300,
+      "protagonista": "colector",
+      "sonido": "amb-subsuelo",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "colector",
+          "tipo": "colectortunel",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "vista": "dentro",
+          "largo_m": 40,
+          "descargas": 4,
+          "lluvia": 0,
+          "basura": 0,
+          "represa": false,
+          "robot": false,
+          "grietas": 0.6,
+          "personas": 0,
+          "carros": 0,
+          "semilla": 1,
+          "descargas_t": [
+            {
+              "t": 71.5,
+              "dice": "hasta 2015"
+            },
+            {
+              "t": 75.7,
+              "dice": "El plazo se movió"
+            },
+            {
+              "t": 78.6,
+              "dice": "Una planta cuesta"
+            },
+            {
+              "t": 88.0,
+              "dice": "En 2024"
+            }
+          ],
+          "corriente": 0.8,
+          "pozo_luz": true
+        }
+      ],
+      "escena": {
+        "que_pasa": "El agua residual de las casas baja por las acometidas al colector municipal y corre por él sin pasar por ninguna planta.",
+        "quien": "nadie",
+        "con_que": "colector de concreto, descargas de las casas",
+        "se_mueve": "los chorros de las descargas, el agua café que corre, la espuma y la basura que se mece",
+        "sostiene": [
+          {
+            "que": "colector bajo la calle que recibe las acometidas de las casas",
+            "hecho": "visual-colector-h01"
+          },
+          {
+            "que": "tubería de concreto genérica",
+            "hecho": "visual-colector-h02"
+          },
+          {
+            "que": "el agua sigue sin tratamiento",
+            "hecho": "visual-colector-h03"
+          },
+          {
+            "que": "casi toda el agua residual no se trata (menos del 5 %)",
+            "hecho": "cobertura-h08"
+          },
+          {
+            "que": "basura, grietas, número de descargas y color del agua",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un colector cualquiera: muestra el camino que sigue el agua que no se trata, no un colector real"
+      },
+      "notas": "El porqué (escenas 9–11): el agua sigue corriendo por el colector, por dentro y a la altura del agua, mientras el plazo se mueve. Cámara a lo largo del eje, avanzando.",
+      "estilo": "dia"
+    },
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "diorama",
+      "protagonista": "lagos",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        }
+      ],
+      "notas": "Momento de ubicación ≤ 8 s (C3D20): pulso sobre Panajachel, a la orilla del lago. Sin mapa_razon (no es el territorio)."
+    },
+    "planta": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 2013,
+      "tamano_m": 500,
+      "hora": "dia",
+      "protagonista": "ptar",
+      "sonido": "amb-fabrica",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 300,
+          "semilla": 5
+        },
+        {
+          "id": "ptar",
+          "tipo": "plantatratamiento",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "estado": "lista",
+          "personas": 2,
+          "efluente": 0.6,
+          "semilla": 1
+        }
+      ],
+      "escena": {
+        "que_pasa": "Una planta municipal de lodos activados trata el agua residual por etapas: rejas y desarenador, trampa de grasas, sedimentador primario, dos tanques de aireación con difusores, sedimentador secundario con recirculación de lodo, desinfección con cloro, y los lodos a un digestor y un patio de secado.",
+        "quien": "dos operarios de la planta (muñecos sin rostro) que revisan los tanques",
+        "con_que": "canal de rejas, desarenador, trampa de grasas, sedimentadores (esquema), dos tanques de aireación con difusores y compresores, tubería de recirculación, cloro, digestor, patio de secado",
+        "se_mueve": "el agua café que entra en pulsos, el puente de los sedimentadores que gira, las burbujas, el lodo que regresa por el tubo, el agua que sale clara",
+        "sostiene": [
+          {
+            "que": "el tren de unidades en orden",
+            "hecho": "visual-planta-h01"
+          },
+          {
+            "que": "dos tanques de aireación lado a lado",
+            "hecho": "visual-planta-h02"
+          },
+          {
+            "que": "difusores de burbuja fina y compresores aparte",
+            "hecho": "visual-planta-h03"
+          },
+          {
+            "que": "canal de rejas y desarenador",
+            "hecho": "visual-planta-h05"
+          },
+          {
+            "que": "lodos del secundario al digestor y al patio de secado",
+            "hecho": "visual-planta-h06"
+          },
+          {
+            "que": "cloro como esquema genérico",
+            "hecho": "visual-planta-h08"
+          },
+          {
+            "que": "operadores genéricos sin rostro",
+            "hecho": "visual-planta-h09"
+          },
+          {
+            "que": "parte del lodo se recircula a los tanques",
+            "hecho": "mecanismo-h06"
+          },
+          {
+            "que": "microorganismos que forman el lodo activado",
+            "hecho": "mecanismo-h18"
+          },
+          {
+            "que": "sedimentadores circulares con puente giratorio, forma y material de los tanques, el entorno",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "una planta de lodos activados cualquiera (Esquema): el mecanismo, no la planta de Panajachel"
+      },
+      "notas": "Pieza plantatratamiento (b1, construida) con el evento tratar (b2). Aviso «Esquema»; rótulos genéricos, nunca «Cebollales» en el 3D.",
+      "estilo": "dia"
+    },
+    "orilla": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "montanas",
+      "semilla": 2808,
+      "tamano_m": 600,
+      "hora": "dia",
+      "protagonista": "drenaje",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "costa",
+          "densidad": 0.5,
+          "radio_m": 350,
+          "semilla": 8
+        },
+        {
+          "id": "drenaje",
+          "tipo": "drenajeorilla",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "a_planta": 0.28,
+          "sin_drenaje": 0.46,
+          "personas": 3,
+          "semilla": 4
+        }
+      ],
+      "escena": {
+        "que_pasa": "En un pueblo de orilla de lago de montaña, el agua residual de las casas baja por tubos; solo una parte llega a una planta y el resto no pasa por ninguna.",
+        "quien": "vecinos del pueblo que caminan por la calle",
+        "con_que": "tubos de las casas, colector, una planta chica, el lago",
+        "se_mueve": "los pulsos de agua por los tubos, la salida de la planta menos turbia, los vecinos que caminan",
+        "sostiene": [
+          {
+            "que": "solo una parte del agua llega a una planta (a_planta 0.28)",
+            "hecho": "visual-orilla-h01"
+          },
+          {
+            "que": "los tubos bajan a la orilla, más de una salida",
+            "hecho": "visual-orilla-h05"
+          },
+          {
+            "que": "parte del pueblo sin drenaje (0.46)",
+            "hecho": "visual-orilla-h03"
+          },
+          {
+            "que": "la salida de la planta no se dibuja limpia",
+            "hecho": "visual-orilla-h08"
+          },
+          {
+            "que": "pueblo, casas, planta chica y vecinos que caminan",
+            "hecho": "visual-orilla-h09"
+          },
+          {
+            "que": "las 12 plantas de la cuenca no cumplen la ley",
+            "hecho": "cobertura-h13"
+          },
+          {
+            "que": "materiales de las casas y forma de la planta",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un pueblo de orilla genérico (Esquema), no un pueblo real de la cuenca"
+      },
+      "notas": "Aviso «Esquema». Sin mancha en el lago (verter mancha 0): ninguna fuente dice cuánto de lo crudo llega al lago.",
+      "estilo": "dia",
+      "sonido": "amb-pueblo"
+    },
+    "terreno": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 2015,
+      "tamano_m": 500,
+      "hora": "dia",
+      "protagonista": "ptar",
+      "sonido": "amb-rio",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.6,
+          "radio_m": 320,
+          "semilla": 11
+        },
+        {
+          "id": "ptar",
+          "tipo": "plantatratamiento",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "estado": "terreno",
+          "personas": 0,
+          "efluente": 0.6,
+          "estacas": false,
+          "semilla": 1
+        }
+      ],
+      "escena": {
+        "que_pasa": "A la orilla de un río, junto a un pueblo, el lote donde iría una planta municipal está vacío; el tubo del colector sigue descargando al cauce.",
+        "quien": "nadie",
+        "con_que": "el tubo municipal, el río, el lote vacío",
+        "se_mueve": "la planta que se va unidad por unidad, el chorro del tubo al río, la corriente",
+        "sostiene": [
+          {
+            "que": "lote vacío a la orilla de un río (ilustrativo)",
+            "hecho": "visual-terreno-h01"
+          },
+          {
+            "que": "el tubo del colector que descarga al río sin tratamiento",
+            "hecho": "visual-terreno-h04"
+          },
+          {
+            "que": "un río que recibe el colector de un pueblo, sin nombre",
+            "hecho": "visual-terreno-h05"
+          },
+          {
+            "que": "los alcaldes alegaron falta de presupuesto y de terrenos",
+            "hecho": "porque-h12"
+          },
+          {
+            "que": "costo de Q8 a Q10 millones, atribuido a la Anam",
+            "hecho": "visual-terreno-h02"
+          },
+          {
+            "que": "vegetación, casas del pueblo y forma del lote",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un lote cualquiera a la orilla de un río: lo que falta, no un municipio real"
+      },
+      "notas": "Gancho, escena 2 y cierre (C3D13: el cierre vuelve al mundo del gancho). La planta en estado «terreno»: la fase «lote» la muestra (1) y la quita (0). Sin estacas (no confirmadas).",
+      "estilo": "dia"
+    }
+  },
+  "aviso": "Esquema",
+  "gancho": {
+    "id": "g1",
+    "familia": "contraste",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, casi toda el agua de los drenajes no pasa por una planta así. Según el viceministro del Agua, menos del 5 % se trata; lo demás corre por el colector tal como salió de las casas. Y no es por falta de saber cómo se hace. En Panajachel, a la orilla del lago de Atitlán, empezó a operar una en 2013. Primero, unas rejas y un desarenador le quitan lo grueso, la arena y la grasa. En un tanque quieto, lo sólido se asienta al fondo. Después viene lo vivo: en 2 tanques entra aire por el fondo, y unos microorganismos se comen la materia orgánica. Ese lodo se vuelve a asentar, y una parte regresa a los tanques. Al final, cloro. En uno de esos tanques, la materia orgánica bajó 80 %. Pero en 2019 no daba abasto: su parte biológica aguantaba 16 litros por segundo, y le entraban de 20 a 40 cada segundo. En 2018, en la cuenca del lago, solo el 28 % de las aguas negras llegaba a una planta. Y las 12 que había no cumplían los límites de la ley. La ley les dio a las municipalidades hasta 2015 para tener al menos tratamiento primario. El plazo se movió una y otra vez. Una planta cuesta de 8 a 10 millones de quetzales, dicen los alcaldes, y a algunos les cuesta hallar un terreno junto a un río. En 2024, a pedido de los alcaldes, la Corte de Constitucionalidad suspendió parte del reglamento. Y mientras el plazo espera, lo que se va por tu drenaje sigue saliendo como entró.",
+  "no_afirmar": [
+    "Que los sedimentadores de una planta de Guatemala sean circulares con puente giratorio: se dibujan genéricos (Esquema).",
+    "Que la planta del esquema sea Cebollales I o que se vea sana.",
+    "Qué pasa con el agua que excede 16 l/s: no se dibuja desborde ni bypass.",
+    "Que el agua cruda del pueblo de orilla manche el lago: verter va con mancha 0.",
+    "Estacas, cinta o maquinaria en el lote; que 20 × 30 m sea el tamaño de una planta real.",
+    "Cuántas prórrogas hubo y la fecha exacta de la suspensión: la voz no lo dice.",
+    "El color café del agua o su espuma como dato: recurso gráfico.",
+    "Hora o época: «dia» es una decisión estética."
+  ],
+  "hechos_voz": [
+    "cobertura-h08"
+  ],
+  "caption": {
+    "palabra_clave": "aguas negras",
+    "tiktok": "Aguas negras en Guatemala: según el viceministro del Agua, menos del 5 % se trataba en 2021. Así funciona una planta de tratamiento por dentro, y por qué casi no hay. Lo que se va por tu drenaje sigue saliendo como entró.\n\n#Guatemala #aguasnegras #medioambiente #ríos",
+    "instagram": "Aguas negras en Guatemala: según el viceministro del Agua, menos del 5 % se trataba en 2021.\n\nRejas, desarenador, tanques con aire y microorganismos, cloro: así se limpia el agua de los drenajes en una planta como la de Panajachel, que empezó a operar en 2013. En 2018, en la cuenca de Atitlán solo el 28 % de las aguas negras llegaba a una planta, y las 12 plantas que había no cumplían los límites de la ley. El plazo de 2015 se movió una y otra vez.\n\nLo que se va por tu drenaje sigue saliendo como entró.\n\n#Guatemala #aguasnegras #Atitlán #medioambiente",
+    "facebook": "Según el viceministro del Agua, menos del 5 % de las aguas negras de Guatemala se trataba en 2021. Una planta de lodos activados como la de Panajachel limpia el agua por etapas, pero en 2019 su parte biológica aguantaba 16 litros por segundo y le entraban de 20 a 40 cada segundo. La ley dio hasta 2015 para tener tratamiento primario; el plazo se movió una y otra vez y en 2024 la Corte de Constitucionalidad suspendió parte del reglamento. Lo que se va por tu drenaje sigue saliendo como entró.",
+    "shorts": "Aguas negras en Guatemala: por qué casi no hay plantas de tratamiento\nSegún el viceministro del Agua, menos del 5 % se trataba en 2021. Así funciona una planta por dentro. Lo que se va por tu drenaje sigue saliendo como entró.\n#Shorts #Guatemala #aguasnegras"
+  },
+  "palabra_clave": "aguas negras",
+  "ajustes": [
+    {
+      "fecha": "2026-12-01",
+      "escena": 8,
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          58.8,
+          -26.5
+        ],
+        "dist_m": 240,
+        "azimut": 0,
+        "elevacion": 40
+      },
+      "cambios": {
+        "mira": [
+          58.8,
+          -31.2
+        ],
+        "dist_m": 205,
+        "azimut": -45,
+        "elevacion": 40
+      },
+      "quita": [],
+      "por": "encuadre: drenaje.calle, drenaje.desague"
+    },
+    {
+      "fecha": "2026-12-01",
+      "escena": 5,
+      "elemento": "marcas:1",
+      "antes": {
+        "alto": null
+      },
+      "cambios": {
+        "alto": 230
+      },
+      "quita": [],
+      "por": "M3D4 se pisa con «Tanques de aireación»"
+    },
+    {
+      "fecha": "2026-12-01",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico 3C12: cifras de 2019 y 2018 en pasado",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Pero no da abasto: su parte biológica aguanta 16 litros por segundo, y le entran de 20 a 40 cada segundo."
+      },
+      "cambios": {
+        "frase": "Pero en 2019 no daba abasto: su parte biológica aguantaba 16 litros por segundo, y le entraban de 20 a 40 cada segundo."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-01",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico 3C12: cifras de 2019 y 2018 en pasado",
+      "elemento": "camara:0",
+      "antes": {
+        "dice": "aguanta 16 litros por segundo"
+      },
+      "cambios": {
+        "dice": "aguantaba 16 litros por segundo"
+      }
+    },
+    {
+      "fecha": "2026-12-01",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico 3C12: cifras de 2019 y 2018 en pasado",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "Pero no da abasto"
+      },
+      "cambios": {
+        "dice": "Pero en 2019 no daba abasto"
+      }
+    },
+    {
+      "fecha": "2026-12-01",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico 3C12: cifras de 2019 y 2018 en pasado",
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "aguanta 16 litros por segundo"
+      },
+      "cambios": {
+        "dice": "aguantaba 16 litros por segundo"
+      }
+    },
+    {
+      "fecha": "2026-12-01",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico 3C12: cifras de 2019 y 2018 en pasado",
+      "elemento": "cifras:1",
+      "antes": {
+        "dice": "le entran de 20 a 40"
+      },
+      "cambios": {
+        "dice": "le entraban de 20 a 40"
+      }
+    },
+    {
+      "fecha": "2026-12-01",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico 3C12: cifras de 2019 y 2018 en pasado",
+      "elemento": "voz",
+      "antes": {
+        "frase": "En la cuenca del lago, solo el 28 % de las aguas negras llega a una planta. Y las 12 que hay no cumplen los límites de la ley."
+      },
+      "cambios": {
+        "frase": "En 2018, en la cuenca del lago, solo el 28 % de las aguas negras llegaba a una planta. Y las 12 que había no cumplían los límites de la ley."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-01",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico 3C12: cifras de 2019 y 2018 en pasado",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": "Y las 12 que hay"
+      },
+      "cambios": {
+        "dice": "Y las 12 que había"
+      }
+    },
+    {
+      "fecha": "2026-12-01",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico 3C12: cifras de 2019 y 2018 en pasado",
+      "elemento": "marcas:1",
+      "antes": {
+        "dice": "Y las 12 que hay"
+      },
+      "cambios": {
+        "dice": "Y las 12 que había"
+      }
+    },
+    {
+      "fecha": "2026-12-01",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico 3C12: cifras de 2019 y 2018 en pasado",
+      "elemento": "cifras:1",
+      "antes": {
+        "dice": "Y las 12 que hay"
+      },
+      "cambios": {
+        "dice": "Y las 12 que había"
+      }
+    },
+    {
+      "fecha": "2026-12-01",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico 3C12: cifras de 2019 y 2018 en pasado",
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "de las aguas negras de la cuenca llega a una planta"
+      },
+      "cambios": {
+        "rotulo": "de las aguas negras de la cuenca llegaba a una planta"
+      }
+    },
+    {
+      "fecha": "2026-12-01",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico 3C12: cifras de 2019 y 2018 en pasado",
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "aguanta su parte biológica",
+        "dura": 2.5
+      },
+      "cambios": {
+        "rotulo": "aguantaba su parte biológica (2019)",
+        "dura": 2.6
+      }
+    },
+    {
+      "fecha": "2026-12-01",
+      "escena": null,
+      "quita": [],
+      "por": "crítico 3C12: cifras de 2019 y 2018 en pasado",
+      "elemento": "caption",
+      "antes": {
+        "facebook": "Menos del 5 % de las aguas negras de Guatemala se trata. Una planta de lodos activados como la de Panajachel limpia el agua por etapas, pero su parte biológica aguanta 16 litros por segundo y le entran de 20 a 40 cada segundo. La ley dio hasta 2015 para tener tratamiento primario; el plazo se movió una y otra vez y en 2024 la Corte de Constitucionalidad suspendió parte del reglamento.",
+        "instagram": "Aguas negras en Guatemala: menos del 5 % pasa por una planta.\n\nRejas, desarenador, tanques con aire y microorganismos, cloro: así se limpia el agua de los drenajes. En la cuenca de Atitlán solo el 28 % llega a una planta, y las 12 plantas que hay no cumplen los límites de la ley. El plazo de 2015 se movió una y otra vez.\n\n#Guatemala #aguasnegras #Atitlán #medioambiente"
+      },
+      "cambios": {
+        "facebook": "Menos del 5 % de las aguas negras de Guatemala se trata. Una planta de lodos activados como la de Panajachel limpia el agua por etapas, pero en 2019 su parte biológica aguantaba 16 litros por segundo y le entraban de 20 a 40 cada segundo. La ley dio hasta 2015 para tener tratamiento primario; el plazo se movió una y otra vez y en 2024 la Corte de Constitucionalidad suspendió parte del reglamento.",
+        "instagram": "Aguas negras en Guatemala: menos del 5 % pasa por una planta.\n\nRejas, desarenador, tanques con aire y microorganismos, cloro: así se limpia el agua de los drenajes. En 2018, en la cuenca de Atitlán solo el 28 % llegaba a una planta, y las 12 plantas que había no cumplían los límites de la ley. El plazo de 2015 se movió una y otra vez.\n\n#Guatemala #aguasnegras #Atitlán #medioambiente"
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 8,
+      "quita": [],
+      "por": "",
+      "elemento": "cifras:1",
+      "antes": {
+        "rotulo": "plantas en la cuenca, ninguna cumple los límites"
+      },
+      "cambios": {
+        "rotulo": "plantas en la cuenca, ninguna cumplía los límites"
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 7,
+      "quita": [],
+      "por": "",
+      "elemento": "cifras:1",
+      "antes": {
+        "rotulo": "le entran"
+      },
+      "cambios": {
+        "rotulo": "le entraban (2019)"
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 2,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C12, 3C14, 3C6)",
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "de las aguas residuales se trata"
+      },
+      "cambios": {
+        "rotulo": "de las aguas residuales se trata (2021)"
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 3,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C12, 3C14, 3C6)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "opera una desde 2013"
+      },
+      "cambios": {
+        "frase": "empezó a operar una en 2013"
+      },
+      "anclas": [
+        "cifras:0.dice"
+      ]
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 3,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C12, 3C14, 3C6)",
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "empezó a operar una en 2013"
+      },
+      "cambios": {
+        "dice": "empezó a operar una en 2013"
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 7,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C12, 3C14, 3C6)",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "grave"
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 8,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C12, 3C14, 3C6)",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "crecida"
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 12,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C12, 3C14, 3C6)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "ptar.tubo",
+        "azimut": 110,
+        "elevacion": 28,
+        "dist_m": 95
+      },
+      "cambios": {
+        "mira": "ptar.planta",
+        "azimut": 90,
+        "elevacion": 30,
+        "dist_m": 130
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 12,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C12, 3C14, 3C6)",
+      "elemento": "camara:1",
+      "antes": null,
+      "cambios": {
+        "dice": "lo que se va por tu drenaje",
+        "mira": "ptar.tubo",
+        "azimut": 110,
+        "elevacion": 28,
+        "dist_m": 95
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 12,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C12, 3C14, 3C6)",
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 3
+      },
+      "cambios": {
+        "dur": 2
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 12,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Y mientras el plazo espera, lo que se va por tu drenaje sigue saliendo como entró.",
+        "final": "Lo que se va por tu drenaje sigue saliendo como entró."
+      },
+      "cambios": {
+        "texto": "Y mientras el plazo espera, lo que se va por tu drenaje sigue saliendo como entró.",
+        "final": "Lo que se va por tu drenaje sigue saliendo como entró."
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 2,
+      "quita": [],
+      "por": "corrección del usuario (escena 2) y duración C3D9",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Menos del 5 % se trata;"
+      },
+      "cambios": {
+        "frase": "Según el viceministro del Agua, menos del 5 % se trata;"
+      },
+      "anclas": [
+        "cifras:0.dice"
+      ]
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 9,
+      "quita": [],
+      "por": "corrección del usuario (escena 2) y duración C3D9",
+      "elemento": "camara:2",
+      "antes": {
+        "dice": "los alcaldes dijeron",
+        "mira": [
+          6,
+          0
+        ],
+        "azimut": 90,
+        "elevacion": 9,
+        "dist_m": 8,
+        "mira_lev_m": 1.0
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 9,
+      "quita": [],
+      "por": "corrección del usuario (escena 2) y duración C3D9",
+      "elemento": "voz",
+      "antes": {
+        "frase": "El plazo se movió una y otra vez: los alcaldes dijeron no tener presupuesto ni terreno."
+      },
+      "cambios": {
+        "frase": "El plazo se movió una y otra vez."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 12,
+      "quita": [
+        "al"
+      ],
+      "por": "C3D10: la última clave del cierre vuelve al encuadre del gancho",
+      "elemento": "camara:0",
+      "antes": {
+        "dice": null,
+        "mira": "ptar.planta",
+        "azimut": 90,
+        "elevacion": 30,
+        "dist_m": 130,
+        "al": "fin"
+      },
+      "cambios": {
+        "dice": "lo que se va por tu drenaje",
+        "mira": "ptar.tubo",
+        "azimut": 110,
+        "elevacion": 28,
+        "dist_m": 95
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 12,
+      "quita": [
+        "dice"
+      ],
+      "por": "C3D10: la última clave del cierre vuelve al encuadre del gancho",
+      "elemento": "camara:1",
+      "antes": {
+        "al": null,
+        "mira": "ptar.tubo",
+        "azimut": 110,
+        "elevacion": 28,
+        "dist_m": 95,
+        "dice": "lo que se va por tu drenaje"
+      },
+      "cambios": {
+        "al": "fin",
+        "mira": "ptar.planta",
+        "azimut": 90,
+        "elevacion": 30,
+        "dist_m": 130
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": null,
+      "quita": [],
+      "por": "m495: captions desde el guion final, terminan con el cierre c1",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Aguas negras en Guatemala: menos del 5 % se trata. Así funciona una planta de tratamiento por dentro, y por qué casi no hay. #Guatemala #aguasnegras #medioambiente #ríos",
+        "instagram": "Aguas negras en Guatemala: menos del 5 % pasa por una planta.\n\nRejas, desarenador, tanques con aire y microorganismos, cloro: así se limpia el agua de los drenajes. En 2018, en la cuenca de Atitlán solo el 28 % llegaba a una planta, y las 12 plantas que había no cumplían los límites de la ley. El plazo de 2015 se movió una y otra vez.\n\n#Guatemala #aguasnegras #Atitlán #medioambiente",
+        "facebook": "Menos del 5 % de las aguas negras de Guatemala se trata. Una planta de lodos activados como la de Panajachel limpia el agua por etapas, pero en 2019 su parte biológica aguantaba 16 litros por segundo y le entraban de 20 a 40 cada segundo. La ley dio hasta 2015 para tener tratamiento primario; el plazo se movió una y otra vez y en 2024 la Corte de Constitucionalidad suspendió parte del reglamento.",
+        "shorts": "Aguas negras en Guatemala: por qué casi no hay plantas de tratamiento\nMenos del 5 % se trata. Así funciona una planta por dentro, y lo que pasa con el resto.\n#Shorts #Guatemala #aguasnegras"
+      },
+      "cambios": {
+        "tiktok": "Aguas negras en Guatemala: según el viceministro del Agua, menos del 5 % se trataba en 2021. Así funciona una planta de tratamiento por dentro, y por qué casi no hay. Lo que se va por tu drenaje sigue saliendo como entró.\n\n#Guatemala #aguasnegras #medioambiente #ríos",
+        "instagram": "Aguas negras en Guatemala: según el viceministro del Agua, menos del 5 % se trataba en 2021.\n\nRejas, desarenador, tanques con aire y microorganismos, cloro: así se limpia el agua de los drenajes en una planta como la de Panajachel, que empezó a operar en 2013. En 2018, en la cuenca de Atitlán solo el 28 % de las aguas negras llegaba a una planta, y las 12 plantas que había no cumplían los límites de la ley. El plazo de 2015 se movió una y otra vez.\n\nLo que se va por tu drenaje sigue saliendo como entró.\n\n#Guatemala #aguasnegras #Atitlán #medioambiente",
+        "facebook": "Según el viceministro del Agua, menos del 5 % de las aguas negras de Guatemala se trataba en 2021. Una planta de lodos activados como la de Panajachel limpia el agua por etapas, pero en 2019 su parte biológica aguantaba 16 litros por segundo y le entraban de 20 a 40 cada segundo. La ley dio hasta 2015 para tener tratamiento primario; el plazo se movió una y otra vez y en 2024 la Corte de Constitucionalidad suspendió parte del reglamento. Lo que se va por tu drenaje sigue saliendo como entró.",
+        "shorts": "Aguas negras en Guatemala: por qué casi no hay plantas de tratamiento\nSegún el viceministro del Agua, menos del 5 % se trataba en 2021. Así funciona una planta por dentro. Lo que se va por tu drenaje sigue saliendo como entró.\n#Shorts #Guatemala #aguasnegras"
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": null,
+      "quita": [],
+      "por": "3C11: colectortunel b1 (acometidas por oración, corriente hacia la cámara, pozo como única luz)",
+      "elemento": "mundos.colector.colector",
+      "antes": {
+        "largo_m": 60,
+        "descargas": 3,
+        "descargas_t": null,
+        "corriente": null,
+        "pozo_luz": null,
+        "basura": 0.6,
+        "grietas": 0.4,
+        "semilla": 7
+      },
+      "cambios": {
+        "largo_m": 40,
+        "descargas": 4,
+        "descargas_t": [
+          {
+            "t": 71.5,
+            "dice": "hasta 2015"
+          },
+          {
+            "t": 75.7,
+            "dice": "El plazo se movió"
+          },
+          {
+            "t": 78.6,
+            "dice": "Una planta cuesta"
+          },
+          {
+            "t": 88.0,
+            "dice": "En 2024"
+          }
+        ],
+        "corriente": 0.8,
+        "pozo_luz": true,
+        "basura": 0,
+        "grietas": 0.6,
+        "semilla": 1
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 9,
+      "quita": [],
+      "por": "3C11: colectortunel b1 (acometidas por oración, corriente hacia la cámara, pozo como única luz)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          18,
+          0
+        ],
+        "mira_lev_m": 1.0,
+        "azimut": 90,
+        "elevacion": 9,
+        "dist_m": 8
+      },
+      "cambios": {
+        "mira": "colector.pozo",
+        "mira_lev_m": 0.6,
+        "azimut": 90,
+        "elevacion": 9,
+        "dist_m": 20
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 9,
+      "quita": [],
+      "por": "3C11: colectortunel b1 (acometidas por oración, corriente hacia la cámara, pozo como única luz)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          12,
+          0
+        ],
+        "mira_lev_m": 1.0,
+        "azimut": 90,
+        "elevacion": 11,
+        "dist_m": 8
+      },
+      "cambios": {
+        "mira": "colector.pozo",
+        "mira_lev_m": 0.6,
+        "azimut": 90,
+        "elevacion": 8,
+        "dist_m": 16
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 10,
+      "quita": [],
+      "por": "3C11: colectortunel b1 (acometidas por oración, corriente hacia la cámara, pozo como única luz)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          0,
+          0
+        ],
+        "mira_lev_m": 1.0,
+        "azimut": 90,
+        "elevacion": 11,
+        "dist_m": 8
+      },
+      "cambios": {
+        "mira": "colector.pozo",
+        "mira_lev_m": 0.6,
+        "azimut": 102,
+        "elevacion": 11,
+        "dist_m": 20
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 10,
+      "quita": [],
+      "por": "3C11: colectortunel b1 (acometidas por oración, corriente hacia la cámara, pozo como única luz)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -6,
+          0
+        ],
+        "mira_lev_m": 1.0,
+        "azimut": 90,
+        "elevacion": 9,
+        "dist_m": 8
+      },
+      "cambios": {
+        "mira": "colector.pozo",
+        "mira_lev_m": 0.6,
+        "azimut": 84,
+        "elevacion": 8,
+        "dist_m": 16
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 11,
+      "quita": [],
+      "por": "3C11: colectortunel b1 (acometidas por oración, corriente hacia la cámara, pozo como única luz)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -12,
+          0
+        ],
+        "mira_lev_m": 1.0,
+        "azimut": 90,
+        "elevacion": 11,
+        "dist_m": 8
+      },
+      "cambios": {
+        "mira": "colector.pozo",
+        "mira_lev_m": 0.6,
+        "azimut": 96,
+        "elevacion": 13,
+        "dist_m": 20
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 11,
+      "quita": [],
+      "por": "3C11: colectortunel b1 (acometidas por oración, corriente hacia la cámara, pozo como única luz)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -18,
+          0
+        ],
+        "mira_lev_m": 1.0,
+        "azimut": 90,
+        "elevacion": 9,
+        "dist_m": 8
+      },
+      "cambios": {
+        "mira": "colector.pozo",
+        "mira_lev_m": 0.6,
+        "azimut": 90,
+        "elevacion": 8,
+        "dist_m": 16
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 9,
+      "quita": [],
+      "por": "3C11: colectortunel b1 (acometidas por oración, corriente hacia la cámara, pozo como única luz)",
+      "elemento": "marcas:0",
+      "antes": {
+        "lugar": [
+          14,
+          0
+        ]
+      },
+      "cambios": {
+        "lugar": "colector.pozo"
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 9,
+      "quita": [],
+      "por": "3C11: cámara dentro del colector, en el eje aguas abajo (la corriente viene hacia el ojo)",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 90,
+        "elevacion": 9,
+        "dist_m": 20
+      },
+      "cambios": {
+        "azimut": 90,
+        "elevacion": 8,
+        "dist_m": 20
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 9,
+      "quita": [],
+      "por": "3C11: cámara dentro del colector, en el eje aguas abajo (la corriente viene hacia el ojo)",
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": 90,
+        "elevacion": 8,
+        "dist_m": 16
+      },
+      "cambios": {
+        "azimut": 90,
+        "elevacion": 8,
+        "dist_m": 12
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 10,
+      "quita": [],
+      "por": "3C11: cámara dentro del colector, en el eje aguas abajo (la corriente viene hacia el ojo)",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 102,
+        "elevacion": 11,
+        "dist_m": 20
+      },
+      "cambios": {
+        "azimut": 90,
+        "elevacion": 9,
+        "dist_m": 19
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 10,
+      "quita": [],
+      "por": "3C11: cámara dentro del colector, en el eje aguas abajo (la corriente viene hacia el ojo)",
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": 84,
+        "elevacion": 8,
+        "dist_m": 16
+      },
+      "cambios": {
+        "azimut": 90,
+        "elevacion": 8,
+        "dist_m": 14
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 11,
+      "quita": [],
+      "por": "3C11: cámara dentro del colector, en el eje aguas abajo (la corriente viene hacia el ojo)",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 96,
+        "elevacion": 13,
+        "dist_m": 20
+      },
+      "cambios": {
+        "azimut": 90,
+        "elevacion": 9,
+        "dist_m": 18
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 11,
+      "quita": [],
+      "por": "3C11: cámara dentro del colector, en el eje aguas abajo (la corriente viene hacia el ojo)",
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": 90,
+        "elevacion": 8,
+        "dist_m": 16
+      },
+      "cambios": {
+        "azimut": 90,
+        "elevacion": 8,
+        "dist_m": 13
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 2,
+      "quita": [],
+      "por": "M3D5 con la voz real: «< 5 %» tapa «El colector» 23 %; «16 l/s» y «20–40 l/s» a la vez",
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 8.5
+      },
+      "cambios": {
+        "dura": 4.3
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 7,
+      "quita": [],
+      "por": "M3D5 con la voz real: «< 5 %» tapa «El colector» 23 %; «16 l/s» y «20–40 l/s» a la vez",
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 2.6
+      },
+      "cambios": {
+        "dura": 2.6
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "escena": 7,
+      "quita": [],
+      "por": "M3D5 con la voz real: «< 5 %» tapa «El colector» 23 %; «16 l/s» y «20–40 l/s» a la vez",
+      "elemento": "cifras:1",
+      "antes": {
+        "dice": "le entraban de 20 a 40"
+      },
+      "cambios": {
+        "dice": "de 20 a 40"
+      }
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-aguas-negras",
+  "slug": "aguas-negras",
+  "tema": "Una planta de tratamiento de aguas negras: cómo funciona y por qué en Guatemala casi no hay",
+  "fecha": "2026-12-02",
+  "paleta": "jade",
+  "musica": "jade-2",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 99.6,
+  "creditos_voz": 1512.84
+}

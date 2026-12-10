@@ -1,0 +1,1427 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "fondo",
+      "secuencia": 1,
+      "protagonista": "cable",
+      "texto": "En Guatemala, el internet de tu celular viaja por un cable en el fondo del mar.",
+      "titular": {
+        "kicker": "CABLE SUBMARINO · ESQUEMA",
+        "texto": "Tu internet viaja bajo el mar"
+      },
+      "camara": [
+        {
+          "mira": "cable.corte",
+          "azimut": 20,
+          "elevacion": 20,
+          "dist_m": 10
+        },
+        {
+          "mira": "cable.corte",
+          "azimut": 30,
+          "elevacion": 18,
+          "dist_m": 17.3,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 3.5,
+          "tipo": "fase",
+          "pieza": "cable",
+          "nombre": "luz",
+          "de": 0,
+          "a": 1,
+          "sfx": "corriente"
+        },
+        {
+          "t": 0,
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "pieza": "cable",
+          "sfx": "ninguno"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "fondo del mar",
+          "lugar": "cable.cable",
+          "texto": "Fondo del mar",
+          "dura": 1.8
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "hechos": [
+        "cables-h16",
+        "cables-h11"
+      ]
+    },
+    {
+      "n": 2,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "fondo",
+      "texto": "Es tan ancho como una manguera de jardín. Adentro, unos láseres disparan pulsos de luz por fibras de vidrio delgadas.",
+      "camara": [
+        {
+          "dice": "manguera de jardín",
+          "mira": "cable.corte",
+          "azimut": 12,
+          "elevacion": 20,
+          "dist_m": 12
+        },
+        {
+          "dice": "Adentro",
+          "mira": "cable.corte",
+          "azimut": 15,
+          "elevacion": 16,
+          "dist_m": 12,
+          "para": true
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Adentro",
+          "dur": 2.6,
+          "tipo": "fase",
+          "pieza": "cable",
+          "nombre": "corte",
+          "de": 0,
+          "a": 1,
+          "sfx": "lampara"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "manguera de jardín",
+          "lugar": "cable.corte",
+          "texto": "Ancho de una manguera",
+          "dura": 2.4
+        },
+        {
+          "dice": "fibras de vidrio",
+          "lugar": "cable.corte",
+          "texto": "Fibras de vidrio"
+        }
+      ],
+      "hechos": [
+        "cables-h16",
+        "cables-h11"
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "fondo",
+      "texto": "Las fibras van envueltas en capas de metal y plástico. Por cables así pasa más del 99 % de los datos que cruzan entre países. Y el tramo más difícil no está bajo el agua.",
+      "camara": [
+        {
+          "mira": "cable.corte",
+          "azimut": 10,
+          "elevacion": 16,
+          "dist_m": 14
+        },
+        {
+          "dice": "Por cables así",
+          "mira": [
+            -0.5,
+            -2.0
+          ],
+          "azimut": -20,
+          "elevacion": 14,
+          "dist_m": 26,
+          "para": true,
+          "mira_lev_m": 2.9
+        },
+        {
+          "dice": "el tramo más difícil",
+          "al": "fin",
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "azimut": 15,
+          "elevacion": 26,
+          "dist_m": 18.0,
+          "mira_lev_m": 1.0
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "capas de metal",
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "cable",
+          "nombre": "capas",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "capas de metal",
+          "lugar": "cable.corte",
+          "texto": "Metal y plástico",
+          "dura": 2.6
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "99 %",
+          "valor": "más del 99 %",
+          "rotulo": "de los datos que cruzan entre países",
+          "cifra": "cables-c13",
+          "fuente": "UIT"
+        }
+      ],
+      "hechos": [
+        "cables-h12",
+        "cables-h13"
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Al país llegan por Puerto Barrios, en el Caribe, y por Puerto San José, en el Pacífico.",
+      "camara": [
+        {
+          "mira": [
+            -89.7,
+            14.85
+          ],
+          "dist_km": 810.0,
+          "azimut": 0.0,
+          "elevacion": 60
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -89.7,
+            14.85
+          ],
+          "dist_km": 750.0,
+          "azimut": 4.0,
+          "elevacion": 60
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Puerto Barrios",
+          "lugar": "puerto-barrios",
+          "texto": "Puerto Barrios",
+          "sub": "Caribe",
+          "hasta": 4
+        },
+        {
+          "dice": "Puerto San José",
+          "lugar": "puerto-san-jose",
+          "texto": "Puerto San José",
+          "sub": "Pacífico",
+          "hasta": 4
+        }
+      ],
+      "hechos": [
+        "cables-h01"
+      ],
+      "anotaciones": [
+        {
+          "dice": "Puerto Barrios",
+          "tipo": "pulso",
+          "sobre": [
+            "puerto-barrios"
+          ],
+          "radio_m": 18000,
+          "dura": 3.5
+        },
+        {
+          "dice": "Puerto San José",
+          "tipo": "pulso",
+          "sobre": [
+            "puerto-san-jose"
+          ],
+          "radio_m": 18000,
+          "dura": 2.5
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "texto": "En 2001 llegaron a Puerto Barrios ARCOS y el cable de Telxius; en 2014, el de América Móvil.",
+      "camara": [
+        {
+          "dice": "llegaron a Puerto Barrios",
+          "mira": "puerto-barrios",
+          "dist_km": 600.0,
+          "azimut": 8.0,
+          "elevacion": 58,
+          "para": true
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2001",
+          "valor": "2001",
+          "rotulo": "ARCOS y el cable de Telxius",
+          "cifra": "cables-c03",
+          "fuente": "TeleGeography",
+          "dura": 4.1
+        },
+        {
+          "dice": "2014",
+          "valor": "2014",
+          "rotulo": "el cable de América Móvil",
+          "cifra": "cables-c07",
+          "fuente": "TeleGeography",
+          "dura": 3.3
+        }
+      ],
+      "hechos": [
+        "cables-h02",
+        "cables-h03",
+        "cables-h04"
+      ],
+      "anotaciones": [
+        {
+          "dice": "llegaron a Puerto Barrios",
+          "tipo": "pulso",
+          "sobre": [
+            "puerto-barrios"
+          ],
+          "radio_m": 12000,
+          "dura": 4
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "llegaron a Puerto Barrios",
+          "lugar": "puerto-barrios",
+          "texto": "Puerto Barrios",
+          "sub": "Caribe",
+          "dura": 2.0
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "texto": "Desde Puerto San José, Mistral corre 7,300 km hasta Valparaíso, en Chile, desde 2021, con paradas en Ecuador y Perú.",
+      "camara": [
+        {
+          "mira": "puerto-san-jose",
+          "dist_km": 600.0,
+          "azimut": 4.0,
+          "elevacion": 58
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.5,
+            13.5
+          ],
+          "dist_km": 637.5,
+          "azimut": 0.0,
+          "elevacion": 60
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Mistral",
+          "dur": 3,
+          "tipo": "trazar",
+          "trazo": "mistral",
+          "sfx": "whoosh"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "7,300 km",
+          "valor": "7,300 km",
+          "rotulo": "de Mistral hasta Valparaíso, Chile",
+          "cifra": "cables-c10",
+          "dura": 3.9
+        },
+        {
+          "dice": "2021",
+          "valor": "2021",
+          "rotulo": "Mistral en servicio",
+          "cifra": "cables-c09",
+          "fuente": "TeleGeography",
+          "dura": 2.0
+        }
+      ],
+      "hechos": [
+        "cables-h05",
+        "red-h10"
+      ],
+      "marcas": [
+        {
+          "dice": "Puerto San José",
+          "lugar": "puerto-san-jose",
+          "texto": "Puerto San José",
+          "sub": "Pacífico",
+          "dura": 2.5
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "costa",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Cerca de la costa, el cable lleva acero extra y va enterrado bajo el lecho hasta una caseta en tierra.",
+      "camara": [
+        {
+          "mira": "cable-costa.playa",
+          "azimut": 25,
+          "elevacion": 22,
+          "dist_m": 30
+        },
+        {
+          "dice": "enterrado",
+          "mira": [
+            3.2,
+            -3.4
+          ],
+          "azimut": 40,
+          "elevacion": 18,
+          "dist_m": 37,
+          "mira_lev_m": 6.8
+        },
+        {
+          "dice": "caseta en tierra",
+          "al": "fin",
+          "mira": "cable-costa.caseta",
+          "azimut": 50,
+          "elevacion": 20,
+          "dist_m": 28
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "enterrado",
+          "dur": 2,
+          "tipo": "fase",
+          "pieza": "cable-costa",
+          "nombre": "enterrar",
+          "de": 0,
+          "a": 1,
+          "sfx": "roce"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "cable-costa.playa",
+          "texto": "La costa",
+          "sub": "Esquema",
+          "dura": 1.8
+        },
+        {
+          "dice": "acero extra",
+          "lugar": "cable-costa.cable",
+          "texto": "Acero extra",
+          "dura": 2.4
+        },
+        {
+          "dice": "caseta en tierra",
+          "lugar": "cable-costa.caseta",
+          "texto": "Caseta de llegada"
+        }
+      ],
+      "hechos": [
+        "cables-h12",
+        "visual-costa-h04",
+        "visual-costa-h06"
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "antena",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Y el último tramo, hasta tu mano, llega por el aire. En 2021 había {14,640:f} radiobases de telefonía móvil en el país.",
+      "camara": [
+        {
+          "mira": "radiobase.antenas",
+          "azimut": 64,
+          "elevacion": 14,
+          "dist_m": 40
+        },
+        {
+          "dice": "llega por el aire",
+          "mira": "radiobase.antenas",
+          "azimut": 40,
+          "elevacion": 26,
+          "dist_m": 140.0,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": "radiobase.plaza",
+          "azimut": 60,
+          "elevacion": 24,
+          "dist_m": 110
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "llega por el aire",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "radiobase",
+          "nombre": "senal",
+          "de": 0,
+          "a": 1,
+          "sfx": "pulso"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "radiobase.torre",
+          "texto": "Radiobase",
+          "sub": "Torre de telefonía móvil",
+          "dura": 3,
+          "dice": "llega por el aire",
+          "alto": 40
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "{14,640:f}",
+          "valor": "14,640",
+          "rotulo": "radiobases de telefonía móvil en 2021",
+          "cifra": "red-c09",
+          "fuente": "SIT"
+        }
+      ],
+      "hechos": [
+        "red-h09"
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "antena",
+      "texto": "Según GSMA, el 95 % de los guatemaltecos vive bajo la señal de una red móvil.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "radiobase.plaza",
+          "azimut": 95,
+          "elevacion": 34,
+          "dist_m": 120
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "bajo la señal",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "radiobase",
+          "nombre": "cubrir",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "95 %",
+          "valor": "95 %",
+          "rotulo": "vive con cobertura móvil",
+          "cifra": "red-c05",
+          "fuente": "GSMA (estimación)"
+        }
+      ],
+      "hechos": [
+        "red-h06",
+        "uso-h11"
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "antena",
+      "texto": "Pero el 49 % tiene esa señal y no usa internet en el celular.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "radiobase.barrio",
+          "azimut": 120,
+          "elevacion": 22,
+          "dist_m": 30
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "tiene esa señal",
+          "dur": 2.6,
+          "tipo": "fase",
+          "pieza": "radiobase",
+          "nombre": "pantallas",
+          "de": 0,
+          "a": 1,
+          "sfx": "grave"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "49 %",
+          "valor": "49 %",
+          "rotulo": "tiene cobertura y no usa internet móvil",
+          "cifra": "red-c06",
+          "fuente": "GSMA (estimación)"
+        }
+      ],
+      "hechos": [
+        "uso-h11"
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "fondo",
+      "texto": "La luz cruza miles de kilómetros de mar y se queda a la orilla de casi la mitad del país.",
+      "final": "Cruza el mar y se queda a la orilla de casi la mitad.",
+      "camara": [
+        {
+          "dice": "La luz cruza miles de kilómetros de mar",
+          "mira": "cable.corte",
+          "azimut": 15,
+          "elevacion": 20,
+          "dist_m": 15
+        },
+        {
+          "dice": "se queda a la orilla",
+          "al": "fin",
+          "mira": "cable.corte",
+          "azimut": 20,
+          "elevacion": 20,
+          "dist_m": 10
+        }
+      ],
+      "hechos": [
+        "uso-h11",
+        "cables-h13"
+      ],
+      "eventos": [
+        {
+          "dice": "La luz cruza",
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "cable",
+          "nombre": "luz",
+          "de": 0,
+          "a": 1,
+          "sfx": "corriente"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "kilómetros de mar",
+          "lugar": "cable.corte",
+          "texto": "Bajo el mar",
+          "dura": 2.2
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "plano",
+    "razon": "La idea visual es un mecanismo de infraestructura visto por dentro: el cable en corte con sus fibras y sus capas, y el plano técnico (línea clara sobre azul) lo dibuja como lámina de ingeniería y deja la luz de las fibras como lo único en acento. El segundo mejor es noche, que haría brillar más los pulsos, pero noche ya llevó dos de los últimos cinco videos 3D y en el fondo del mar no agrega nada que el azul del plano no dé. Por mundo: el mapa en arquitecto (maqueta blanca con solo los dos puertos y los cables en color: la forma del país entre dos mares; mejor que noche, cuyas luces de pueblos distraerían de las dos puertas, y solo usa frontera, pulso, etiqueta, linea y trazar, que Blender dibuja); la costa sigue en plano para que el mismo cable se lea igual; la antena en dia, porque es una escena humana de pueblo con gente y celulares (mejor que contorno, que diría «un tiempo que ya no existe» cuando esto es hoy).",
+    "confianza": "alta",
+    "candidatos": [
+      "plano",
+      "noche"
+    ],
+    "propuesta_por_mundo": {
+      "fondo": "plano",
+      "mapa": "arquitecto",
+      "costa": "plano",
+      "antena": "dia"
+    }
+  },
+  "idea_visual": "Un hilo de luz: pulsos que corren por las fibras de un cable delgado como una manguera en el fondo del mar, tocan las dos costas del país y salen por el aire desde una torre hasta encender la pantalla de un celular.",
+  "protagonista": "cable",
+  "mundos": {
+    "fondo": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "mar",
+      "estilo": "plano",
+      "piezas": [
+        {
+          "id": "cable",
+          "tipo": "cablesubmarino",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "tramo": "fondo",
+          "fibras": 12,
+          "luz": 0,
+          "corte": 0,
+          "capas": 0,
+          "enterrar": 0,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "cable",
+      "sonido": "amb-costa",
+      "escena": {
+        "que_pasa": "un cable de fibra óptica tendido en el lecho marino lleva los datos como pulsos de luz",
+        "quien": "nadie",
+        "con_que": "el cable, sus fibras de vidrio y sus capas de metal y plástico",
+        "se_mueve": "los pulsos de luz corriendo por las fibras; el corte que se abre y deja ver las capas",
+        "sostiene": [
+          {
+            "que": "cable del ancho de una manguera de jardín",
+            "hecho": "cables-h16"
+          },
+          {
+            "que": "pulsos de láser por fibras de vidrio delgadas",
+            "hecho": "cables-h11"
+          },
+          {
+            "que": "fibras envueltas en capas de metal y plástico",
+            "hecho": "cables-h12"
+          },
+          {
+            "que": "el corte de adentro hacia afuera: unidad óptica, alambres de acero, tubo de cobre, vaina de polietileno (diseño típico)",
+            "hecho": "visual-fondo-h01"
+          },
+          {
+            "que": "el tubo de cobre como capa",
+            "hecho": "visual-fondo-h02"
+          },
+          {
+            "que": "el cable apoyado sobre el lecho del mar profundo, sin enterrar",
+            "hecho": "visual-fondo-h03"
+          },
+          {
+            "que": "el relieve y la arena del lecho",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un mecanismo: el cable de cualquier tramo del océano, sin lugar real"
+      },
+      "notas": "Abre el video: el cable delgado sobre el lecho oscuro y un pulso de luz que corre por él en el cuadro 0. Aviso «Esquema»."
+    },
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "arquitecto",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "mistral",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.81918,
+              13.92461
+            ],
+            [
+              -90.2,
+              12.9
+            ]
+          ],
+          "color": "ruta",
+          "raya_m": 6000
+        }
+      ],
+      "protagonista": "mistral",
+      "sonido": "ninguno",
+      "mapa_razon": "Los cables entran por las dos costas del país, el Caribe y el Pacífico: solo desde arriba se ve que Guatemala tiene una puerta en cada mar y qué cables llegan a cada una.",
+      "notas": "Tres frases y algo nuevo en cada una: pulso en los dos puertos; etiquetas de ARCOS, SAm-1 y AMX-1 en Puerto Barrios; trazar Mistral desde Puerto San José hacia el sur. La línea de Mistral solo dice el rumbo (hacia Chile), no el trazado; va a rayas y corta."
+    },
+    "costa": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "mar",
+      "estilo": "plano",
+      "piezas": [
+        {
+          "id": "cable-costa",
+          "tipo": "cablesubmarino",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "tramo": "costa",
+          "fibras": 12,
+          "luz": 1,
+          "corte": 0,
+          "capas": 1,
+          "enterrar": 0,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "cable-costa",
+      "sonido": "amb-costa",
+      "escena": {
+        "que_pasa": "el cable sale del mar: cerca de la costa lleva acero extra y en algunos tramos va enterrado, y sube por la playa",
+        "quien": "nadie",
+        "con_que": "el cable con su blindaje de acero, la zanja bajo la arena",
+        "se_mueve": "el corte del lecho que se abre y muestra el cable enterrado; la luz que sigue corriendo hasta tierra",
+        "sostiene": [
+          {
+            "que": "acero extra cerca de la costa",
+            "hecho": "cables-h12"
+          },
+          {
+            "que": "doble armadura de alambre de acero en el extremo de costa",
+            "hecho": "visual-costa-h02"
+          },
+          {
+            "que": "el cable enterrado en una zanja pequeña bajo el lecho",
+            "hecho": "visual-costa-h04"
+          },
+          {
+            "que": "la cámara de playa donde se empalma con el cable de tierra",
+            "hecho": "visual-costa-h03"
+          },
+          {
+            "que": "la caseta de llegada, edificio pequeño junto a la costa",
+            "hecho": "visual-costa-h06"
+          },
+          {
+            "que": "la playa, las palmeras y el agua",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "una costa cualquiera: el mecanismo de cómo un cable toca tierra, sin nombrar playa real"
+      },
+      "notas": "Aviso «Esquema». No se rotula como Puerto Barrios ni Puerto San José.",
+      "ambiente": false
+    },
+    "antena": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "horizonte": "montanas",
+      "estilo": "dia",
+      "hora": "dia",
+      "piezas": [
+        {
+          "id": "radiobase",
+          "tipo": "radiobase",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "personas": 14,
+          "torres_lejos": 4,
+          "senal": 0,
+          "cubrir": 0,
+          "pantallas": 0,
+          "apagadas": 0.5,
+          "alcance": 75,
+          "mano_pantalla": "apagada",
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "plaza",
+          "densidad": 0.6,
+          "radio_m": 220,
+          "semilla": 9
+        }
+      ],
+      "protagonista": "radiobase",
+      "sonido": "amb-pueblo",
+      "escena": {
+        "que_pasa": "la torre de una radiobase cubre un pueblo con su señal y la gente usa el celular, o lo tiene sin usar internet",
+        "quien": "vecinos de un pueblo: gente en la plaza y en las puertas, algunos con el celular en la mano",
+        "con_que": "torre de celosía con antenas, caseta de equipos, celulares",
+        "se_mueve": "la señal que sale de la torre por sectores; las pantallas que se encienden; gente que camina y conversa",
+        "sostiene": [
+          {
+            "que": "sitio con torre de celosía, antenas, caseta de equipos y cable entre ambos",
+            "hecho": "visual-antena-h01"
+          },
+          {
+            "que": "antenas sectoriales en abanico, tres por torre",
+            "hecho": "visual-antena-h02"
+          },
+          {
+            "que": "caseta de equipos metálica junto a la torre",
+            "hecho": "visual-antena-h04"
+          },
+          {
+            "que": "radiobases en todo el país (torres lejanas)",
+            "hecho": "red-h09"
+          },
+          {
+            "que": "el pueblo bajo la cobertura móvil",
+            "hecho": "red-h06"
+          },
+          {
+            "que": "pantallas apagadas con señal (ilustración; el 49 % va en la capa)",
+            "hecho": "uso-h11"
+          },
+          {
+            "que": "las casas, la plaza y la gente",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un pueblo cualquiera bajo una radiobase: la cantidad de pantallas encendidas y apagadas es ilustración; los porcentajes van en la capa"
+      },
+      "notas": "Aviso «Esquema». Personas: ≥ 2 haciendo algo (C3D17). Al final, una pantalla de cerca en una mano (telefono a 0.3–5 m)."
+    }
+  },
+  "pie": "Relieve: Mapzen · Frontera: Natural Earth · Lugares: © OpenStreetMap",
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g1",
+    "familia": "revelacion",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, el internet de tu celular viaja por un cable en el fondo del mar. Es tan ancho como una manguera de jardín. Adentro, unos láseres disparan pulsos de luz por fibras de vidrio delgadas. Las fibras van envueltas en capas de metal y plástico. Por cables así pasa más del 99 % de los datos que cruzan entre países. Y el tramo más difícil no está bajo el agua. Al país llegan por Puerto Barrios, en el Caribe, y por Puerto San José, en el Pacífico. En 2001 llegaron a Puerto Barrios ARCOS y el cable de Telxius; en 2014, el de América Móvil. Desde Puerto San José, Mistral corre 7,300 km hasta Valparaíso, en Chile, desde 2021, con paradas en Ecuador y Perú. Cerca de la costa, el cable lleva acero extra y va enterrado bajo el lecho hasta una caseta en tierra. Y el último tramo, hasta tu mano, llega por el aire. En 2021 había {14,640:f} radiobases de telefonía móvil en el país. Según GSMA, el 95 % de los guatemaltecos vive bajo la señal de una red móvil. Pero el 49 % tiene esa señal y no usa internet en el celular. La luz cruza miles de kilómetros de mar y se queda a la orilla de casi la mitad del país.",
+  "promesa": {
+    "texto": "Y el tramo que más cuesta no está bajo el agua.",
+    "escena": 3,
+    "pago": 10
+  },
+  "no_afirmar": [
+    "el trazado de los cables en el mar: la línea de Mistral solo dice el rumbo, va a rayas y corta; los cables del Caribe van solo como etiquetas en Puerto Barrios",
+    "Tikal (TIKAL-AMX3) y el cable a Boca Ratón: planeados, no en servicio; no se dibujan como llegados",
+    "que Mistral sea el primer o el segundo cable del país (cables-h06 una sola fuente, cables-h07 en disputa)",
+    "el inicio del proyecto Mistral en 2020 y el cable de 5 mm (cables-h09 no confirmado)",
+    "la fibra de Guatemala a Panamá sobre el SIEPAC en 2015 (cables-h15 no confirmado) y los 2,150 km (en disputa)",
+    "que la fibra vaya de la playa a cada radiobase: no hay hecho que lo sostenga; la voz dice «el último tramo llega por el aire» y no se dibuja la fibra tierra adentro",
+    "número de fibras, número y material de cada capa del cable, profundidad dibujada",
+    "cuántas pantallas se apagan: ilustra; el 49 % va en la capa",
+    "el 62 % del Censo 2018 (uso-h09 en disputa)",
+    "la ruta de la fibra en tierra desde Puerto Barrios o Puerto San José hasta la capital: no se dibuja ni se nombran operadores",
+    "los repetidores del cable: sin fuente, no se dicen ni se rotulan",
+    "el grosor de 5 mm: solo «el ancho de una manguera de jardín»",
+    "Mistral como «segundo cable» (alegato de Claro)",
+    "Tikal/AMX-3: planeado para 2027, no en servicio",
+    "el paso de luz a onda de radio en la antena: solo esquema, sin cifra",
+    "que el aterrizaje en Guatemala use perforación, tubos o una zanja concreta: se dibuja el mecanismo genérico",
+    "la forma real de torres, casetas y antenas de Guatemala, su operador o su alcance"
+  ],
+  "caption": {
+    "tiktok": "Cable submarino: así llega el internet a tu celular en Guatemala. Entra por Puerto Barrios y Puerto San José, y el último tramo va por el aire: en 2021 había 14,640 radiobases (SIT). Según GSMA, el 95 % vive con cobertura móvil y el 49 % la tiene y no usa internet en el celular. La luz cruza miles de kilómetros de mar y se queda a la orilla de casi la mitad del país.\n\n#Guatemala #internet #cablesubmarino",
+    "instagram": "Tu internet viaja bajo el mar. Por cables submarinos pasa más del 99 % de los datos que cruzan entre países (UIT), y a Guatemala llegan por Puerto Barrios, en el Caribe, y Puerto San José, en el Pacífico. Según GSMA, el 95 % de la población vive con cobertura móvil, pero el 49 % la tiene y no usa internet en el celular. La luz cruza miles de kilómetros de mar y se queda a la orilla de casi la mitad del país.\n\n#Guatemala #internet #cablesubmarino #fibraoptica",
+    "facebook": "¿Por dónde entra el internet de tu celular? Por un cable del ancho de una manguera en el fondo del mar. A Puerto Barrios llegaron ARCOS y el cable de Telxius en 2001, y el de América Móvil en 2014; desde 2021, Mistral corre 7,300 km de Puerto San José a Valparaíso. Según GSMA, el 95 % vive con cobertura móvil, pero el 49 % la tiene y no usa internet en el celular. La luz cruza miles de kilómetros de mar y se queda a la orilla de casi la mitad del país.",
+    "shorts": "Cable submarino: cómo llega el internet a tu celular en Guatemala\nPor cables así pasa más del 99 % de los datos entre países (UIT). Según GSMA, el 95 % vive con cobertura móvil y el 49 % la tiene y no usa internet en el celular. La luz cruza miles de kilómetros de mar y se queda a la orilla de casi la mitad del país.\n#Shorts #Guatemala #internet"
+  },
+  "palabra_clave": "cable submarino",
+  "portada_t": "evento",
+  "ajustes": [
+    {
+      "fecha": "2026-12-07",
+      "escena": 3,
+      "quita": [],
+      "por": "3C11: la última clave de la escena 3 dejaba ver la caja del agua (borde del mundo)",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "cable.lejos",
+        "dist_m": 42,
+        "azimut": -10,
+        "elevacion": 34,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          0.0
+        ],
+        "dist_m": 42.0,
+        "azimut": -25,
+        "elevacion": 22,
+        "mira_lev_m": 6.0
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 3,
+      "quita": [],
+      "por": "3C11: tras mirar el cuadro, la caja del agua seguía a la vista a 42 m; más cerca del cable",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": [
+          0.0,
+          0.0
+        ],
+        "dist_m": 42.0,
+        "azimut": -25,
+        "elevacion": 22,
+        "mira_lev_m": 6.0
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          0.0
+        ],
+        "dist_m": 22.0,
+        "azimut": -25,
+        "elevacion": 18,
+        "mira_lev_m": 3.0
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 3,
+      "quita": [],
+      "por": "3C11: encuadre más cerrado sobre el cable, sin la caja del agua ni el borde del lecho",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": [
+          0.0,
+          0.0
+        ],
+        "dist_m": 22.0,
+        "azimut": -25,
+        "elevacion": 18,
+        "mira_lev_m": 3.0
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          0.0
+        ],
+        "dist_m": 18.0,
+        "azimut": -15,
+        "elevacion": 22,
+        "mira_lev_m": 1.0
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 3,
+      "quita": [],
+      "por": "3C11: encuadre cerrado sobre el cable, del lado de la clave 0, sin la caja ni el borde del lecho",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": [
+          0.0,
+          0.0
+        ],
+        "dist_m": 18.0,
+        "azimut": -15,
+        "elevacion": 22,
+        "mira_lev_m": 1.0
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          0.0
+        ],
+        "dist_m": 18.0,
+        "azimut": 15,
+        "elevacion": 26,
+        "mira_lev_m": 1.0
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 2,
+      "quita": [],
+      "por": "corrección del crítico: 3C14, 3C5, 3C10",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "lampara"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 10,
+      "quita": [],
+      "por": "corrección del crítico: 3C14, 3C5, 3C10",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "grave"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 3,
+      "quita": [],
+      "por": "corrección del crítico: 3C14, 3C5, 3C10",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Y el tramo que más cuesta no está bajo el agua."
+      },
+      "cambios": {
+        "frase": "Y el tramo más difícil no está bajo el agua."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 3,
+      "quita": [],
+      "por": "corrección del crítico: 3C14, 3C5, 3C10",
+      "elemento": "camara:2",
+      "antes": {
+        "dice": "el tramo que más cuesta"
+      },
+      "cambios": {
+        "dice": "el tramo más difícil"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 5,
+      "quita": [],
+      "por": "corrección del crítico: 3C14, 3C5, 3C10",
+      "elemento": "marcas:0",
+      "antes": null,
+      "cambios": {
+        "dice": "llegaron a Puerto Barrios",
+        "lugar": "puerto-barrios",
+        "texto": "Puerto Barrios",
+        "sub": "Caribe",
+        "dura": 2.0
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 11,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "La luz cruza miles de kilómetros de mar y se queda a la orilla de casi la mitad del país.",
+        "final": "Cruza el mar y se queda a la orilla de casi la mitad."
+      },
+      "cambios": {
+        "texto": "La luz cruza miles de kilómetros de mar y se queda a la orilla de casi la mitad del país.",
+        "final": "Cruza el mar y se queda a la orilla de casi la mitad."
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 2,
+      "quita": [],
+      "por": "correcciones del usuario y mejoras aprobadas: encuadre escena 2, atribución GSMA, bucle al fondo",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 40,
+        "elevacion": 14,
+        "dist_m": 11
+      },
+      "cambios": {
+        "azimut": 15,
+        "elevacion": 16,
+        "dist_m": 12
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 2,
+      "quita": [],
+      "por": "correcciones del usuario y mejoras aprobadas: encuadre escena 2, atribución GSMA, bucle al fondo",
+      "elemento": "marcas:0",
+      "antes": {
+        "lugar": "cable.cable"
+      },
+      "cambios": {
+        "lugar": "cable.corte"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 9,
+      "quita": [],
+      "por": "correcciones del usuario y mejoras aprobadas: encuadre escena 2, atribución GSMA, bucle al fondo",
+      "elemento": "voz",
+      "antes": {
+        "frase": "El 95 % de los guatemaltecos vive bajo la señal de una red móvil."
+      },
+      "cambios": {
+        "frase": "Según GSMA, el 95 % de los guatemaltecos vive bajo la señal de una red móvil."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 11,
+      "quita": [],
+      "por": "correcciones del usuario y mejoras aprobadas: encuadre escena 2, atribución GSMA, bucle al fondo",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "La luz cruza miles de kilómetros de mar y se queda a la orilla de casi la mitad del país.",
+        "final": "Cruza el mar y se queda a la orilla de casi la mitad."
+      },
+      "cambios": {
+        "texto": "La luz cruza miles de kilómetros de mar y se queda a la orilla de casi la mitad del país.",
+        "final": "Cruza el mar y se queda a la orilla de casi la mitad."
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 11,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "La luz cruza miles de kilómetros de mar y se queda a la orilla de casi la mitad del país.",
+        "final": "Cruza el mar y se queda a la orilla de casi la mitad."
+      },
+      "cambios": {
+        "texto": "La luz cruza miles de kilómetros de mar y se queda a la orilla de casi la mitad del país.",
+        "final": "Cruza el mar y se queda a la orilla de casi la mitad."
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": null,
+      "quita": [],
+      "por": "captions desde el guion final (m495)",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Cable submarino: así llega el internet a tu celular en Guatemala. Entra por Puerto Barrios y Puerto San José, y el último tramo va por el aire: en 2021 había 14,640 radiobases (SIT). Según GSMA, el 95 % vive con cobertura móvil y el 49 % la tiene y no usa internet en el celular. #Guatemala #internet #cablesubmarino",
+        "instagram": "Tu internet viaja bajo el mar. Por cables submarinos pasa más del 99 % de los datos que cruzan entre países (UIT), y a Guatemala llegan por Puerto Barrios, en el Caribe, y Puerto San José, en el Pacífico. Según GSMA, el 49 % de la población tiene cobertura móvil y no usa internet en el celular.\n\n#Guatemala #internet #cablesubmarino #fibraoptica",
+        "facebook": "¿Por dónde entra el internet de tu celular? Por un cable del ancho de una manguera en el fondo del mar. Mistral corre 7,300 km de Puerto San José a Valparaíso desde 2021 y a Puerto Barrios llegaron ARCOS y South America-1 en 2001. Según GSMA, el 95 % vive con cobertura móvil, pero el 49 % la tiene y no usa internet en el celular.",
+        "shorts": "Cable submarino: cómo llega el internet a tu celular en Guatemala\nPor cables así pasa más del 99 % de los datos entre países (UIT). Según GSMA, el 49 % tiene cobertura y no usa internet móvil. #Shorts #Guatemala #internet"
+      },
+      "cambios": {
+        "tiktok": "Cable submarino: así llega el internet a tu celular en Guatemala. Entra por Puerto Barrios y Puerto San José, y el último tramo va por el aire: en 2021 había 14,640 radiobases (SIT). Según GSMA, el 95 % vive con cobertura móvil y el 49 % la tiene y no usa internet en el celular. La luz cruza miles de kilómetros de mar y se queda a la orilla de casi la mitad del país.\n\n#Guatemala #internet #cablesubmarino",
+        "instagram": "Tu internet viaja bajo el mar. Por cables submarinos pasa más del 99 % de los datos que cruzan entre países (UIT), y a Guatemala llegan por Puerto Barrios, en el Caribe, y Puerto San José, en el Pacífico. Según GSMA, el 95 % de la población vive con cobertura móvil, pero el 49 % la tiene y no usa internet en el celular. La luz cruza miles de kilómetros de mar y se queda a la orilla de casi la mitad del país.\n\n#Guatemala #internet #cablesubmarino #fibraoptica",
+        "facebook": "¿Por dónde entra el internet de tu celular? Por un cable del ancho de una manguera en el fondo del mar. A Puerto Barrios llegaron ARCOS y el cable de Telxius en 2001, y el de América Móvil en 2014; desde 2021, Mistral corre 7,300 km de Puerto San José a Valparaíso. Según GSMA, el 95 % vive con cobertura móvil, pero el 49 % la tiene y no usa internet en el celular. La luz cruza miles de kilómetros de mar y se queda a la orilla de casi la mitad del país.",
+        "shorts": "Cable submarino: cómo llega el internet a tu celular en Guatemala\nPor cables así pasa más del 99 % de los datos entre países (UIT). Según GSMA, el 95 % vive con cobertura móvil y el 49 % la tiene y no usa internet en el celular. La luz cruza miles de kilómetros de mar y se queda a la orilla de casi la mitad del país.\n#Shorts #Guatemala #internet"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 7,
+      "elemento": "marcas:0",
+      "antes": {
+        "dura": 2.6
+      },
+      "cambios": {
+        "dura": 1.8
+      },
+      "quita": [],
+      "por": "3C14: «La costa» ya no se encima con «Acero extra»"
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 11,
+      "quita": [],
+      "por": "3C11: el fondo es lecho y no la pared del agua (escena 2 y primera clave del cierre)",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 40,
+        "elevacion": 16,
+        "dist_m": 20
+      },
+      "cambios": {
+        "azimut": 15,
+        "elevacion": 20,
+        "dist_m": 15
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 2,
+      "quita": [
+        "para"
+      ],
+      "por": "3C11: el fondo es lecho y no la pared del agua (escena 2 y primera clave del cierre)",
+      "elemento": "camara:0",
+      "antes": {
+        "dice": "Adentro",
+        "azimut": 15,
+        "elevacion": 16,
+        "dist_m": 12,
+        "para": true
+      },
+      "cambios": {
+        "dice": "manguera de jardín",
+        "azimut": 20,
+        "elevacion": 20,
+        "dist_m": 12
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 2,
+      "quita": [],
+      "por": "3C11: el fondo es lecho y no la pared del agua (escena 2 y primera clave del cierre)",
+      "elemento": "camara:1",
+      "antes": null,
+      "cambios": {
+        "dice": "Adentro",
+        "mira": "cable.corte",
+        "azimut": 15,
+        "elevacion": 16,
+        "dist_m": 12,
+        "para": true
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 11,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "La luz cruza miles de kilómetros de mar y se queda a la orilla de casi la mitad del país.",
+        "final": "Cruza el mar y se queda a la orilla de casi la mitad."
+      },
+      "cambios": {
+        "texto": "La luz cruza miles de kilómetros de mar y se queda a la orilla de casi la mitad del país.",
+        "final": "Cruza el mar y se queda a la orilla de casi la mitad."
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 2,
+      "quita": [],
+      "por": "mejoras del crítico aprobadas por el usuario: 3C11 escena 2, 3C14 costa (b1: sin ambiente), 3C6 bucle",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 20
+      },
+      "cambios": {
+        "azimut": 12
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": null,
+      "quita": [],
+      "por": "mejoras del crítico aprobadas por el usuario: 3C11 escena 2, 3C14 costa (b1: sin ambiente), 3C6 bucle",
+      "elemento": "mundos.costa.ambiente",
+      "antes": {},
+      "cambios": {}
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 11,
+      "quita": [],
+      "por": "mejoras del crítico aprobadas por el usuario: 3C11 escena 2, 3C14 costa (b1: sin ambiente), 3C6 bucle",
+      "elemento": "camara:1",
+      "antes": {},
+      "cambios": {}
+    },
+    {
+      "fecha": "2026-12-07",
+      "elemento": "mundos.costa",
+      "quita": [
+        "piezas.ambiente"
+      ],
+      "antes": {
+        "ambiente": [
+          {
+            "id": "ambiente",
+            "tipo": "ambiente",
+            "ambiente": "costa",
+            "densidad": 0.5,
+            "radio_m": 300,
+            "semilla": 4
+          }
+        ]
+      },
+      "cambios": {
+        "ambiente": false
+      },
+      "por": "3C14 (b1 del constructor): sin el ambiente de costa (postes y tendido) para que el cable y la zanja se distingan"
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 5,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 4.4
+      },
+      "cambios": {
+        "dura": 4.1
+      },
+      "quita": [],
+      "por": "M3D5: 2001 y 2014 a la vez con la voz real"
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 6,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 4.2
+      },
+      "cambios": {
+        "dura": 3.9
+      },
+      "quita": [],
+      "por": "M3D5: 7,300 km y 2021 a la vez con la voz real"
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 7,
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 3
+      },
+      "cambios": {
+        "dur": 2
+      },
+      "quita": [],
+      "por": "M3D6: con la voz real la cámara sale hacia la caseta mientras el cable se entierra; el evento termina antes"
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-internet-del-cable-al-celular",
+  "slug": "internet-del-cable-al-celular",
+  "tema": "El internet: del cable submarino hasta tu celular",
+  "fecha": "2026-12-07",
+  "paleta": "atitlan",
+  "musica": "atitlan-2",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 83.7,
+  "creditos_voz": 1272.87
+}

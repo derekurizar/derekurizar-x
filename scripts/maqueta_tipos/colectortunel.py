@@ -17,7 +17,8 @@ Con `vista: "dentro"` el colector va cerrado (sin corte, calle ni casas): no pub
 van sobre el suelo del mundo y el pozo del tragante pasa a v = −0.7. Con `represa: false` la basura se arrima a la pared
 del fondo (el recodo de una boca lateral) y el robot va por v = 0.15.
 Resuelta: {x, y, rumbo, tamano, largo_m, descargas, lluvia, basura, represa, vista, robot, robot_aspecto, robot_desde,
-robot_hasta, robot_vel, grietas, personas, carros, semilla, usa}."""
+robot_hasta, robot_vel, grietas, personas, carros, semilla, usa, corriente, pozo_luz, descargas_t}. `descargas_t`: el
+segundo en que empieza cada boca (None: desde siempre); el lugar «pozo» es el pozo del tragante visto como pozo de visita."""
 import math
 
 from maqueta_tipos import _relieve as RL
@@ -67,7 +68,16 @@ def resolver(p, X, que):
          "robot_hasta": float(p["robot_hasta"]), "robot_vel": float(p["robot_vel"]), "grietas": float(p["grietas"]),
          "personas": int(p["personas"]), "carros": int(p["carros"]), "semilla": int(p["semilla"]),
          "vista": p.get("vista") or "corte", "represa": p.get("represa") is not False,
-         "robot_aspecto": p.get("robot_aspecto") or "inspeccion"}
+         "robot_aspecto": p.get("robot_aspecto") or "inspeccion",
+         "corriente": max(0.0, min(1.0, float(p.get("corriente") or 0))), "pozo_luz": p.get("pozo_luz") is True}
+    dts = []
+    for i, x in enumerate(p.get("descargas_t") or []):
+        tt = x.get("t") if isinstance(x, dict) else x
+        dts.append(None if tt is None else round(float(tt), 3))
+    if len(dts) > r["descargas"]:
+        X.avisos.append("%s: descargas_t trae %d segundos y hay %d descargas: sobran" % (que, len(dts), r["descargas"]))
+        dts = dts[:r["descargas"]]
+    r["descargas_t"] = dts
     den, rep_ = r["vista"] == "dentro", r["represa"]
     if den and (r["personas"] or r["carros"]):
         X.avisos.append("%s: vista «dentro» no dibuja la calle: personas y carros no se ven" % que)
@@ -107,6 +117,7 @@ def resolver(p, X, que):
         "colector": ("Colector", (0.0, 0.0 if den else 0.6), 1.0, 2.0),
         "tragante": ("Tragante", (G["ut"], vs), 0.9, ZT),
         "chorro": ("Chorro del tragante", (G["ut"], vs), 0.8, 2.2),
+        "pozo": ("Pozo de visita", (G["ut"], vs), 0.9, 0.6 if den else ZT),
         "basura": ("Basura atorada", (G["ub"] - 0.7, B - 0.8) if not rep_ else (G["ub"], 0.4), 0.9, 0.7),
         "robot": ("Robot", (G["u1"], vr), 0.9, 0.7),
         "robot-inicio": ("Robot", (G["u0"], vr), 0.5, 0.7),

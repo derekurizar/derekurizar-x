@@ -1,0 +1,372 @@
+{
+ "id": "2026-12-03-solicitud-de-retiro-del-antejuicio-de-alejandro-giammattei-p",
+ "tipo": "historia",
+ "slug": "solicitud-de-retiro-del-antejuicio-de-alejandro-giammattei-p",
+ "tema": "solicitud de retiro del antejuicio de Alejandro Giammattei para investigarlo por asociación ilícita y lavado de dinero y otros activos",
+ "fecha": "2026-12-03",
+ "pregunta": "¿Qué encontró el Ministerio Público para pedir, por primera vez, que le quiten la inmunidad a Giammattei?",
+ "arco": "caso: del poder a la inmunidad, y de la inmunidad al primer pedido para quitársela",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "2020",
+   "titulo": "La pista",
+   "escena": 5
+  },
+  {
+   "numero": 3,
+   "anio": "2026",
+   "titulo": "La solicitud",
+   "escena": 10
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "Algo halló la fiscalía sobre Giammattei en Guatemala. Y pidió quitarle el antejuicio. Lo que encontró la fiscalía tiene paredes y escrituras. Pero un escudo lo protegía de la fiscalía. En enero de 2024, Alejandro Giammattei dejó la presidencia y juró como diputado del Parlacen, el foro regional que le da inmunidad: el antejuicio. Mientras tanto, hasta noviembre de 2025, según La Hora, el Ministerio Público, la fiscalía, había pedido al menos 4 antejuicios contra su sucesor, Bernardo Arévalo, y ninguno contra Giammattei."
+  },
+  {
+   "acto": 2,
+   "texto": "La pista de esas paredes venía de una carretera. En agosto de 2020, en Palín, Giammattei la presentó así: Este es el primer paso para generar un anillo periférico que va a unir la carretera sur con la carretera de occidente sin tener que pasar por la Antigua Guatemala. Ese mismo año, la Fiscalía de Extinción de Dominio, la que persigue bienes ilícitos, abrió de oficio una investigación por la licitación de esa carretera, entre Palín y Santa María de Jesús, de Q58.9 millones. Cinco años después, los fiscales tocarían una puerta junto a esa carretera. En mayo de 2025, pidieron inmovilizar la finca El Nacimiento, vinculada a Giammattei, y en noviembre la allanaron con la policía. Ese día, el Ministerio Público lo dijo así: Dicha carretera habría sido construida con la finalidad de tener acceso a una lujosa vivienda de propiedad privada ubicada en la finca El Nacimiento."
+  },
+  {
+   "acto": 3,
+   "texto": "Con lo hallado en esos bienes, la fiscalía fue por él: un año después, el 2 de diciembre de 2026, pidió quitarle el antejuicio a Giammattei por presunto enriquecimiento ilícito y lavado de dinero u otros activos. Según el MP, Giammattei compró una casa por Q4 millones en 2022, con un crédito pagado antes de tiempo. Un avalúo la pone en más de Q16 millones. El MP suma más de Q52 millones en otros cuatro inmuebles de Sacatepéquez, y vuelve a la carretera. Entonces la solicitud pasó a la Corte Suprema de Justicia, el tribunal que resuelve el antejuicio. Y el Ministerio Público dijo: El Ministerio Público continuará investigando estos hechos en el momento en que se le retire el antejuicio al expresidente. Aquella carretera de Palín terminó dentro de un expediente. Y quitarle el antejuicio a Giammattei lo decide ahora la Corte Suprema."
+  }
+ ],
+ "hilos": [
+  {
+   "id": "h1",
+   "fuera": "ninguna fuente explica por qué el MP no lo pidió antes"
+  },
+  {
+   "id": "h2",
+   "fuera": "el MP no publicó el nombre de la sociedad"
+  },
+  {
+   "id": "h3",
+   "escena": 9
+  },
+  {
+   "id": "h4",
+   "escena": 10
+  },
+  {
+   "id": "h5",
+   "escena": 13
+  },
+  {
+   "id": "h6",
+   "fuera": "ninguna fuente recoge su reacción"
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4
+  ],
+  [
+   5,
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10,
+   11,
+   12,
+   13
+  ]
+ ],
+ "paleta": "jacaranda",
+ "musica": "corrupcion-desenlace",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 2439,
+ "duracion_s": 157.9,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 3,
+   "tension": 3,
+   "claridad": 3,
+   "flujo": 3,
+   "precision": 4,
+   "cierre": 3,
+   "recompensa": 4
+  }
+ },
+ "gancho": {
+  "familia": "misterio",
+  "visual": "foto",
+  "pantalla": "Qué halló la fiscalía",
+  "linea": "y pidió quitarle el antejuicio a Giammattei",
+  "id": "g2",
+  "elegido_por": "usuario",
+  "recomendado": "g2"
+ },
+ "promesa": {
+  "texto": "Lo que encontró la fiscalía tiene paredes y escrituras.",
+  "forma": "secreto",
+  "en": 2,
+  "pago": 11,
+  "revela": 1,
+  "pregunta": "¿Qué halló la fiscalía sobre Giammattei?"
+ },
+ "bisagra": {
+  "texto": "Cinco años después, los fiscales tocarían una puerta junto a esa carretera.",
+  "forma": "presagio",
+  "en": 7,
+  "pago": 8
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "Algo halló la fiscalía sobre Giammattei en Guatemala. Y pidió quitarle el antejuicio.",
+   "voz": "Algo halló la fiscalía sobre Giammattei en Guatemala. Y pidió quitarle el antejuicio.",
+   "dur": 6.149,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: Soy502",
+     "origen": "medio",
+     "licencia": "© Soy502 (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "golpe",
+   "pantalla": "Lo que encontró la fiscalía tiene paredes y escrituras.",
+   "voz": "Lo que encontró la fiscalía tiene paredes y escrituras.",
+   "dur": 3.57,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "foto",
+   "pantalla": "Pero un escudo lo protegía de la fiscalía. En enero de 2024, Alejandro Giammattei dejó la presidencia y juró como diputado del Parlacen, el foro regional que le da inmunidad: el antejuicio.",
+   "voz": "Pero un escudo lo protegía de la fiscalía. En enero de dos mil veinticuatro, Alejandro Giammattei dejó la presidencia y juró como diputado del Parlacen, el foro regional que le da inmunidad: el antejuicio.",
+   "dur": 13.961,
+   "hechos": [
+    "inm-h01"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · CC0",
+     "origen": "commons",
+     "licencia": "CC0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "foto",
+   "pantalla": "Mientras tanto, hasta noviembre de 2025, según La Hora, el Ministerio Público, la fiscalía, había pedido al menos 4 antejuicios contra su sucesor, Bernardo Arévalo, y ninguno contra Giammattei.",
+   "voz": "Mientras tanto, hasta noviembre de dos mil veinticinco, según La Hora, el Ministerio Público, la fiscalía, había pedido al menos cuatro antejuicios contra su sucesor, Bernardo Arévalo, y ninguno contra Giammattei.",
+   "dur": 14.52,
+   "hechos": [
+    "inm-h06"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "cita",
+   "pantalla": "La pista de esas paredes venía de una carretera. En agosto de 2020, en Palín, Giammattei la presentó así: Este es el primer paso para generar un anillo periférico que va a unir la carretera sur con la carretera de occidente sin tener que pasar por la Antigua Guatemala.",
+   "voz": "La pista de esas paredes venía de una carretera. En agosto de dos mil veinte, en Palín, Giammattei la presentó así: Este es el primer paso para generar un anillo periférico que va a unir la carretera sur con la carretera de occidente sin tener que pasar por la Antigua Guatemala.",
+   "dur": 16.94,
+   "hechos": [
+    "bie-h14"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Presidencia de Guatemala · CC0",
+     "origen": "commons",
+     "licencia": "CC0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "foto",
+   "pantalla": "Ese mismo año, la Fiscalía de Extinción de Dominio, la que persigue bienes ilícitos, abrió de oficio una investigación por la licitación de esa carretera, entre Palín y Santa María de Jesús, de Q58.9 millones.",
+   "voz": "Ese mismo año, la Fiscalía de Extinción de Dominio, la que persigue bienes ilícitos, abrió de oficio una investigación por la licitación de esa carretera, entre Palín y Santa María de Jesús, de cincuenta y ocho millones novecientos mil quetzales.",
+   "dur": 15.843,
+   "hechos": [
+    "inm-h03"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "golpe",
+   "pantalla": "Cinco años después, los fiscales tocarían una puerta junto a esa carretera.",
+   "voz": "Cinco años después, los fiscales tocarían una puerta junto a esa carretera.",
+   "dur": 4.987,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "foto",
+   "pantalla": "En mayo de 2025, pidieron inmovilizar la finca El Nacimiento, vinculada a Giammattei, y en noviembre la allanaron con la policía.",
+   "voz": "En mayo de dos mil veinticinco, pidieron inmovilizar la finca El Nacimiento, vinculada a Giammattei, y en noviembre la allanaron con la policía.",
+   "dur": 9.338,
+   "hechos": [
+    "inm-h04",
+    "inm-h05"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "cita",
+   "pantalla": "Ese día, el Ministerio Público lo dijo así: Dicha carretera habría sido construida con la finalidad de tener acceso a una lujosa vivienda de propiedad privada ubicada en la finca El Nacimiento.",
+   "voz": "Ese día, el Ministerio Público lo dijo así: Dicha carretera habría sido construida con la finalidad de tener acceso a una lujosa vivienda de propiedad privada ubicada en la finca El Nacimiento.",
+   "dur": 12.901,
+   "hechos": [
+    "inm-h05"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "foto",
+   "pantalla": "Con lo hallado en esos bienes, la fiscalía fue por él: un año después, el 2 de diciembre de 2026, pidió quitarle el antejuicio a Giammattei por presunto enriquecimiento ilícito y lavado de dinero u otros activos.",
+   "voz": "Con lo hallado en esos bienes, la fiscalía fue por él: un año después, el dos de diciembre de dos mil veintiséis, pidió quitarle el antejuicio a Giammattei por presunto enriquecimiento ilícito y lavado de dinero u otros activos.",
+   "dur": 14.528,
+   "hechos": [
+    "ant-h01"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "tarjeta",
+   "pantalla": "Según el MP, Giammattei compró una casa por Q4 millones en 2022, con un crédito pagado antes de tiempo. Un avalúo la pone en más de Q16 millones.",
+   "voz": "Según el eme pe, Giammattei compró una casa por cuatro millones de quetzales en dos mil veintidós, con un crédito pagado antes de tiempo. Un avalúo la pone en más de dieciséis millones de quetzales.",
+   "dur": 12.921,
+   "hechos": [
+    "inm-h11"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 12,
+   "tipo": "golpe",
+   "pantalla": "El MP suma más de Q52 millones en otros cuatro inmuebles de Sacatepéquez, y vuelve a la carretera.",
+   "voz": "El eme pe suma más de cincuenta y dos millones de quetzales en otros cuatro inmuebles de Sacatepéquez, y vuelve a la carretera.",
+   "dur": 7.891,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 13,
+   "tipo": "cita",
+   "pantalla": "Entonces la solicitud pasó a la Corte Suprema de Justicia, el tribunal que resuelve el antejuicio. Y el Ministerio Público dijo: El Ministerio Público continuará investigando estos hechos en el momento en que se le retire el antejuicio al expresidente.",
+   "voz": "Entonces la solicitud pasó a la Corte Suprema de Justicia, el tribunal que resuelve el antejuicio. Y el Ministerio Público dijo: El Ministerio Público continuará investigando estos hechos en el momento en que se le retire el antejuicio al expresidente.",
+   "dur": 16.814,
+   "hechos": [
+    "ant-h15",
+    "ant-h07"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 14,
+   "tipo": "cierre",
+   "pantalla": "Aquella carretera de Palín terminó dentro de un expediente. Y quitarle el antejuicio a Giammattei lo decide ahora la Corte Suprema.",
+   "voz": "Aquella carretera de Palín terminó dentro de un expediente. Y quitarle el antejuicio a Giammattei lo decide ahora la Corte Suprema.",
+   "dur": 10.826,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Lo que queda",
+  "resumen": [
+   "Juró al Parlacen en 2024",
+   "El MP pidió su antejuicio",
+   "Decide la Corte Suprema"
+  ],
+  "texto": "Aquella carretera de Palín terminó dentro de un expediente. Y quitarle el antejuicio a Giammattei lo decide ahora la Corte Suprema.",
+  "tipo": "remate",
+  "forma": "quien_decide",
+  "final": "Y quitarle el antejuicio a Giammattei lo decide ahora la Corte Suprema.",
+  "id": "c2",
+  "elegido_por": "usuario",
+  "recomendado": "c1"
+ },
+ "caption": {
+  "tiktok": "Giammattei: el MP pidió quitarle el antejuicio por presunto enriquecimiento ilícito y lavado. Una casa, cuatro inmuebles y una carretera en Palín. Ahora decide la Corte Suprema. #Guatemala #Giammattei #historia #antejuicio",
+  "instagram": "Giammattei juró como diputado del Parlacen en 2024. En diciembre de 2026, el Ministerio Público pidió quitarle el antejuicio; la solicitud está en la Corte Suprema. #Guatemala #Giammattei #historia #antejuicio",
+  "facebook": "Giammattei y el antejuicio: de una carretera en Palín a la solicitud del Ministerio Público ante la Corte Suprema. Sin acusación formal ni sentencia. Fuentes en el primer comentario.",
+  "shorts": "Giammattei: el MP pide quitarle el antejuicio #Shorts\nUna casa, cuatro inmuebles y una carretera en la solicitud del Ministerio Público. #Guatemala"
+ }
+}

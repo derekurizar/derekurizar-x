@@ -1,0 +1,209 @@
+{
+ "tipo": "monticuloarrasado",
+ "clase": "pieza",
+ "cuando": "potrero en el borde de la ciudad con un montículo de tierra y lotes trazados: tractores lo arrasan, volteos se llevan la tierra y sube una colonia",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque y del montículo (un lugar del mundo o [x, y] en metros en un esquema)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "giro del bloque (grados; 0 = las calles corren de sur a norte y los tractores empujan hacia el sur, donde queda la pila de tierra). Para verlo de tres cuartos: mira «<id>.monticulo», dist_m 180–300, elevación 20–35°, azimut ≈ rumbo + 30"
+  },
+  "tamano_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    150,
+    400
+   ],
+   "defecto": 220,
+   "descripcion": "el lado del bloque en metros (las casas y las máquinas van a medida real; con más lado caben más filas de lotes y un margen de potrero)"
+  },
+  "alto_monticulo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    4,
+    20
+   ],
+   "defecto": 12,
+   "descripcion": "la altura del montículo (m): una loma de barro con la cima plana, de base ≈ 6 veces su alto (hasta 76 m). Ilustrativo: no es la medida de ningún montículo"
+  },
+  "tractores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 3,
+   "descripcion": "tractores de oruga con cuchilla, genéricos (sin marca ni color afirmado): en «arrasar» empujan la tierra hacia la pila, cada uno en su carril; antes esperan al borde y al final se estacionan al sur"
+  },
+  "volteos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 2,
+   "descripcion": "volteos genéricos: en «arrasar» cargan junto a la pila y salen cargados de tierra por la calle del este; antes y después, estacionados en esa calle"
+  },
+  "obreros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    10
+   ],
+   "defecto": 5,
+   "descripcion": "obreros sin rostro (rastrillan junto a la pila, clavan estacas en cuclillas, dirigen, miran, caminan por la calle). Ilustrativo: no es un conteo"
+  },
+  "lotes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    6,
+    80
+   ],
+   "defecto": 36,
+   "descripcion": "cuántos lotes de 12 × 18 m se trazan (las filas sobre el montículo primero): cada uno con sus estacas y, en «poblar», su casa"
+  },
+  "estado": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "intacto",
+    "arrasado",
+    "poblado"
+   ],
+   "defecto": "intacto",
+   "descripcion": "cómo empieza: intacto (el montículo entero, las máquinas esperan), arrasado (terreno plano, calle central trazada, sin casas) o poblado (la colonia hecha)"
+  },
+  "arrasar_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que empieza «arrasar» (ponlo en la frase que lo dice). Sin él, manda `estado` o la fase «arrasar» que escriba un evento (`fase`)"
+  },
+  "arrasar_dur": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    2,
+    60
+   ],
+   "defecto": 8,
+   "descripcion": "cuánto tarda el montículo en quedar plano"
+  },
+  "poblar_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que empiezan a subir las casas. Sin él, manda `estado` o la fase «poblar» de un evento"
+  },
+  "poblar_dur": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    60
+   ],
+   "defecto": 6,
+   "descripcion": "cuánto tardan en subir todas las casas (una tras otra)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el tono del pasto y de la tierra, el ancho, el color y el techo de cada casa, y la fase de cada máquina"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "arbol"
+ ],
+ "ejemplo": {
+  "id": "potrero",
+  "tipo": "monticuloarrasado",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano_m": 220,
+  "alto_monticulo_m": 12,
+  "tractores": 3,
+  "volteos": 2,
+  "obreros": 6,
+  "lotes": 36,
+  "estado": "intacto",
+  "arrasar_s": 0.3,
+  "arrasar_dur": 3.2,
+  "poblar_s": 3.6,
+  "poblar_dur": 1.6,
+  "semilla": 1
+ },
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "monticulo",
+  "azimut": 30,
+  "elevacion": 30,
+  "dist": 185
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "potrero de pasto con su cerco de postes y alambre y árboles en el margen",
+  "montículo de barro con la cima plana (loma neutra, sin vegetación) que se rebaja por el frente del corte",
+  "lotes trazados con estacas y cordel, calles de tierra de la lotificación y postes de luz",
+  "tractores de oruga con cuchilla, cabina abierta con su techo, operador y escape; la tierra que empujan y el polvo",
+  "pila de tierra que crece y se va en los volteos",
+  "volteos que cargan junto a la pila y salen cargados de tierra",
+  "obreros que rastrillan, clavan estacas, dirigen y caminan",
+  "casas de una planta de colonia (techo plano con pretil o de lámina a dos aguas, puerta, ventanas, muro bajo al frente y tinaco) que suben en los lotes",
+  "la calle central que se traza sobre lo arrasado"
+ ],
+ "animado": "en «arrasar» los tractores van y vienen empujando la tierra con polvo detrás, el montículo baja por el frente del corte, la pila crece y los volteos cargan, salen por la calle y vuelven vacíos; en «poblar» las casas suben una tras otra; los obreros rastrillan, clavan estacas o caminan todo el tiempo; de noche las ventanas y los postes de luz encendidos y los faros de las máquinas",
+ "gente": true,
+ "poses": [
+  "rastrillar",
+  "cuclillas",
+  "de_pie",
+  "hablar",
+  "caminar"
+ ],
+ "distancia_m": [
+  120,
+  420
+ ],
+ "caja_m": [
+  220,
+  220,
+  14
+ ]
+}

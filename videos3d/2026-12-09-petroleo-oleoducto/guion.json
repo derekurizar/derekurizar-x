@@ -1,0 +1,1623 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "tubo",
+      "secuencia": 1,
+      "protagonista": "oleo",
+      "texto": "En Guatemala, el tubo que sacaba el petróleo de Petén ya no lleva petróleo.",
+      "titular": {
+        "kicker": "PETRÓLEO DE GUATEMALA · ESQUEMA",
+        "texto": "El tubo del petróleo de Petén ya no lleva petróleo"
+      },
+      "camara": [
+        {
+          "mira": [
+            -35.0,
+            0.0
+          ],
+          "dist_m": 195.0,
+          "azimut": 175,
+          "elevacion": 22,
+          "mira_lev_m": 1.4
+        },
+        {
+          "al": "fin",
+          "mira": "oleo.tubo",
+          "azimut": 160,
+          "elevacion": 30,
+          "dist_m": 300
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "pieza": "oleo",
+          "lugar": "oleo.valvula"
+        },
+        {
+          "t": 0,
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "oleo",
+          "nombre": "fluir",
+          "de": 1,
+          "a": 0,
+          "sfx": "apagon"
+        },
+        {
+          "t": 1.5,
+          "dur": 2,
+          "tipo": "fase",
+          "pieza": "oleo",
+          "nombre": "agua",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "hechos_voz": [
+        "oleoducto-h11",
+        "oleoducto-h27"
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "tubo",
+      "texto": "Es el oleoducto del país: un tubo de acero que corre por un camino abierto en la selva, con válvulas a lo largo del trazo. Si ya no lleva crudo, ¿qué guarda por dentro, y quién hace ahora su viaje?",
+      "camara": [
+        {
+          "dice": "un tubo de acero",
+          "mira": "oleo.tubo",
+          "azimut": 200,
+          "elevacion": 14,
+          "dist_m": 120
+        },
+        {
+          "dice": "con válvulas a lo largo del trazo",
+          "para": true,
+          "mira": [
+            -35.0,
+            0.0
+          ],
+          "dist_m": 200.0,
+          "azimut": 185,
+          "elevacion": 20,
+          "mira_lev_m": 1.4
+        },
+        {
+          "al": "fin",
+          "mira": "oleo.tubo",
+          "azimut": 150,
+          "elevacion": 34,
+          "dist_m": 380
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "con válvulas a lo largo del trazo",
+          "dur": 2.2,
+          "tipo": "resaltar",
+          "lugar": "oleo.valvula",
+          "sfx": "foco"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Es el oleoducto del país",
+          "lugar": "oleo.tubo",
+          "texto": "Oleoducto",
+          "sub": "De Petén a la costa del Caribe",
+          "hasta_dice": "con válvulas a lo largo del trazo"
+        },
+        {
+          "dice": "con válvulas a lo largo del trazo",
+          "lugar": "oleo.valvula",
+          "texto": "Válvula de línea"
+        }
+      ],
+      "hechos": [
+        "oleoducto-h27",
+        "visual-tubo-h01",
+        "visual-tubo-h03"
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "ruta",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Arrancaba en el campo Xan, los pozos dentro de un parque nacional de Petén cuyo contrato venció en agosto de 2025. En 2019, de ahí salían unos 8 mil barriles diarios, casi todo el crudo del país.",
+      "camara": [
+        {
+          "mira": "xan",
+          "dist_km": 260,
+          "azimut": 0,
+          "elevacion": 58
+        },
+        {
+          "dice": "En 2019",
+          "para": true,
+          "mira": "xan",
+          "dist_km": 240,
+          "azimut": -10,
+          "elevacion": 52
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.41,
+            16.699
+          ],
+          "dist_km": 485.0,
+          "azimut": 0,
+          "elevacion": 55
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Arrancaba en el campo Xan",
+          "dur": 1.8,
+          "tipo": "resaltar",
+          "lugar": "xan",
+          "sfx": "pulso"
+        },
+        {
+          "dice": "unos 8 mil barriles diarios",
+          "dur": 4,
+          "tipo": "energizar",
+          "pieza": "oleoducto",
+          "desde": "xan",
+          "hasta": "raxruha",
+          "pulsos": 3
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Arrancaba en el campo Xan",
+          "lugar": "xan",
+          "texto": "Campo Xan",
+          "sub": "Petén · contrato vencido en agosto de 2025"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "unos 8 mil barriles diarios",
+          "valor": "8,000",
+          "rotulo": "barriles diarios salían de Xan en 2019",
+          "cifra": "oleoducto-c16",
+          "fuente": "Prensa Libre"
+        }
+      ],
+      "hechos": [
+        "xan-h05",
+        "xan-h08",
+        "oleoducto-h18",
+        "oleoducto-h27"
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "ruta",
+      "texto": "El tubo baja por Petén, Alta Verapaz e Izabal. En Raxruhá se junta con la línea de Rubelsanto, la primera, que empezó a operar en enero de 1980. De ahí sigue por una sola línea hasta la costa del Caribe.",
+      "camara": [
+        {
+          "dice": "En Raxruhá se junta con la línea de Rubelsanto",
+          "para": true,
+          "mira": "raxruha",
+          "dist_km": 265.0,
+          "azimut": -10,
+          "elevacion": 50
+        },
+        {
+          "dice": "De ahí sigue por una sola línea",
+          "mira": [
+            -89.4,
+            15.9
+          ],
+          "dist_km": 620.0,
+          "azimut": 5,
+          "elevacion": 52
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "En Raxruhá se junta con la línea de Rubelsanto",
+          "dur": 3,
+          "tipo": "energizar",
+          "pieza": "rubelsanto-linea",
+          "desde": "rubelsanto",
+          "hasta": "raxruha",
+          "pulsos": 2
+        },
+        {
+          "dice": "En Raxruhá",
+          "dur": 1.6,
+          "tipo": "resaltar",
+          "lugar": "raxruha"
+        },
+        {
+          "dice": "De ahí sigue por una sola línea hasta la costa del Caribe",
+          "dur": 4,
+          "tipo": "energizar",
+          "pieza": "oleoducto",
+          "desde": "raxruha",
+          "hasta": "piedras-negras",
+          "pulsos": 3
+        },
+        {
+          "dice": "El tubo baja por Petén",
+          "dur": 3.0,
+          "tipo": "trazar",
+          "trazo": "oleo-trazo"
+        },
+        {
+          "dice": "En Raxruhá se junta con la línea de Rubelsanto",
+          "dur": 2.4,
+          "tipo": "trazar",
+          "trazo": "rubel-trazo"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "la primera",
+          "lugar": "rubelsanto",
+          "texto": "Rubelsanto",
+          "sub": "Desde enero de 1980",
+          "alto": 2
+        },
+        {
+          "dice": "hasta la costa del Caribe",
+          "lugar": "piedras-negras",
+          "texto": "Terminal Piedras Negras",
+          "sub": "Izabal"
+        }
+      ],
+      "hechos": [
+        "oleoducto-h26",
+        "oleoducto-h25",
+        "oleoducto-h27"
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "laspozas",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "En el camino hay estaciones que bombean el crudo. Una está en la aldea Las Pozas, en Sayaxché.",
+      "titular": {
+        "kicker": "SAYAXCHÉ, PETÉN",
+        "texto": "Estación Las Pozas"
+      },
+      "camara": [
+        {
+          "mira": "estacion.estacion",
+          "dist_m": 215.0,
+          "azimut": 210,
+          "elevacion": 34
+        },
+        {
+          "al": "fin",
+          "mira": [
+            20,
+            -15
+          ],
+          "dist_m": 120,
+          "azimut": 100,
+          "elevacion": 30
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 0.1,
+          "tipo": "fase",
+          "pieza": "estacion",
+          "nombre": "personas",
+          "de": 0,
+          "a": 0,
+          "sfx": "ninguno"
+        },
+        {
+          "t": 0,
+          "dur": 1.6,
+          "tipo": "fase",
+          "pieza": "estacion",
+          "nombre": "fluir",
+          "de": 0.2,
+          "a": 1,
+          "sfx": "turbina"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "estacion.estacion",
+          "texto": "Estación de bombeo",
+          "sub": "Las Pozas",
+          "dura": 3.5,
+          "dice": "estaciones que bombean el crudo"
+        }
+      ],
+      "hechos": [
+        "visual-tubo-h04",
+        "visual-laspozas-h01",
+        "visual-laspozas-h02"
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "laspozas",
+      "texto": "En octubre de 2024, ahí se rompió una válvula y hubo un derrame. Llegaron inspectores del Ministerio de Ambiente y del de Energía.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -14.4,
+            0.0
+          ],
+          "dist_m": 32,
+          "azimut": 90,
+          "elevacion": 28,
+          "mira_lev_m": 1.4
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "ahí se rompió una válvula",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "estacion",
+          "nombre": "fuga",
+          "de": 0,
+          "a": 1,
+          "sfx": "filtracion"
+        },
+        {
+          "dice": "Llegaron inspectores",
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "estacion",
+          "nombre": "personas",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "ahí se rompió una válvula",
+          "lugar": "estacion.valvula",
+          "texto": "Válvula rota",
+          "sub": "Octubre de 2024",
+          "alto": 40
+        }
+      ],
+      "hechos": [
+        "oleoducto-h28",
+        "visual-tubo-h07",
+        "visual-laspozas-h04"
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "laspozas",
+      "texto": "Perenco habló de sabotaje: dijo que alguien quitó el tornillo de pruebas de la válvula. El alcalde de Sayaxché lo atribuyó a un error de la empresa.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "estacion.valvula",
+          "dist_m": 45,
+          "azimut": 80,
+          "elevacion": 32
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Perenco habló de sabotaje",
+          "lugar": "estacion.valvula",
+          "texto": "Perenco: sabotaje",
+          "sub": "Versión de la empresa",
+          "hasta_dice": "quitó el tornillo de pruebas de la válvula"
+        },
+        {
+          "dice": "El alcalde de Sayaxché",
+          "lugar": "estacion.valvula",
+          "texto": "Alcalde: error de la empresa",
+          "sub": "Versión del alcalde",
+          "alto": 8
+        }
+      ],
+      "hechos": [
+        "oleoducto-h22",
+        "visual-tubo-h07"
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "terminal",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Al final del tubo está la terminal Piedras Negras, en Santo Tomás de Castilla, Izabal. Ahí el crudo esperaba en tanques y bajaba por una tubería de 2.4 kilómetros hasta el muelle, donde lo cargaba un barco.",
+      "titular": {
+        "kicker": "SANTO TOMÁS DE CASTILLA, IZABAL",
+        "texto": "Terminal Piedras Negras"
+      },
+      "camara": [
+        {
+          "mira": "piedras.orilla",
+          "azimut": -70,
+          "elevacion": 38,
+          "dist_m": 600
+        },
+        {
+          "dice": "una tubería de 2.4 kilómetros",
+          "mira": "piedras.tuberia",
+          "azimut": -55,
+          "elevacion": 32,
+          "dist_m": 380
+        },
+        {
+          "dice": "donde lo cargaba un barco",
+          "para": true,
+          "mira": "piedras.barco",
+          "dist_m": 650.0,
+          "azimut": -35,
+          "elevacion": 24
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "piedras",
+          "nombre": "cargar",
+          "de": 0,
+          "a": 0.3,
+          "sfx": "corriente"
+        },
+        {
+          "dice": "donde lo cargaba un barco",
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "piedras",
+          "nombre": "cargar",
+          "de": 0.3,
+          "a": 1
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "piedras.tanques",
+          "texto": "Terminal petrolera",
+          "sub": "Tanques, tubería y muelle · esquema",
+          "hasta_dice": "una tubería de 2.4 kilómetros"
+        },
+        {
+          "dice": "hasta el muelle",
+          "lugar": "piedras.muelle",
+          "texto": "Muelle"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "una tubería de 2.4 kilómetros",
+          "valor": "2.4 km",
+          "rotulo": "de tubería de la terminal al muelle",
+          "cifra": "oleoducto-c32",
+          "fuente": "Prensa Comunitaria"
+        }
+      ],
+      "hechos": [
+        "oleoducto-h02",
+        "oleoducto-h05",
+        "oleoducto-h27",
+        "visual-terminal-h02",
+        "visual-terminal-h04"
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "terminal",
+      "texto": "En 2024 solo hubo envíos en 4 meses: enero, mayo, agosto y diciembre. Todo ese crudo se vendió en 66.7 millones de dólares.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "piedras.orilla",
+          "azimut": -75,
+          "elevacion": 40,
+          "dist_m": 620
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "En 2024 solo hubo envíos en 4 meses",
+          "dur": 6,
+          "tipo": "fase",
+          "pieza": "piedras",
+          "nombre": "zarpar",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dice": "Todo ese crudo",
+          "dur": 0.1,
+          "tipo": "fase",
+          "pieza": "piedras",
+          "nombre": "vacio",
+          "de": 1,
+          "a": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "4 meses",
+          "valor": "4",
+          "rotulo": "meses con envíos en 2024",
+          "cifra": "oleoducto-c12",
+          "fuente": "MEM",
+          "dura": 4.7
+        },
+        {
+          "dice": "66.7 millones de dólares",
+          "valor": "US$66.7M",
+          "rotulo": "en ventas de crudo en 2024",
+          "cifra": "oleoducto-c07",
+          "fuente": "Banguat"
+        }
+      ],
+      "hechos": [
+        "oleoducto-h13",
+        "oleoducto-h15"
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "pipas",
+      "transicion": "oscuro",
+      "fundido_s": 0.8,
+      "texto": "En agosto de 2025, Perenco decidió devolverle el oleoducto al Estado, aunque su contrato todavía no vencía.",
+      "camara": [
+        {
+          "mira": "quieto.tubo",
+          "azimut": 160,
+          "elevacion": 32,
+          "dist_m": 420
+        },
+        {
+          "al": "fin",
+          "mira": "quieto.valvula",
+          "azimut": 175,
+          "elevacion": 24,
+          "dist_m": 60
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 0.1,
+          "tipo": "fase",
+          "pieza": "quieto",
+          "nombre": "agua",
+          "de": 0,
+          "a": 0,
+          "sfx": "ninguno"
+        },
+        {
+          "dice": "decidió devolverle el oleoducto al Estado",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "quieto",
+          "nombre": "fluir",
+          "de": 1,
+          "a": 0,
+          "sfx": "apagon"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "quieto.tubo",
+          "texto": "El oleoducto",
+          "sub": "Tramo junto a una carretera · esquema",
+          "dura": 4
+        }
+      ],
+      "hechos": [
+        "oleoducto-h09"
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "pipas",
+      "texto": "En diciembre, el Ministerio de Energía y Minas firmó un contrato de emergencia de un año con City Petén para operarlo y mantenerlo.",
+      "camara": [
+        {
+          "dice": "firmó un contrato de emergencia",
+          "mira": "quieto.valvula",
+          "azimut": 190,
+          "elevacion": 20,
+          "dist_m": 28
+        },
+        {
+          "al": "fin",
+          "mira": "quieto.valvula",
+          "azimut": 150,
+          "elevacion": 26,
+          "dist_m": 45
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "firmó un contrato de emergencia",
+          "dur": 2,
+          "tipo": "resaltar",
+          "lugar": "quieto.valvula",
+          "sfx": "sello"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "firmó un contrato de emergencia",
+          "lugar": "quieto.valvula",
+          "texto": "City Petén",
+          "sub": "Contrato de emergencia del MEM"
+        }
+      ],
+      "hechos": [
+        "oleoducto-h10"
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "pipas",
+      "texto": "Hoy el tubo está sin uso: lo tratan con agua y un inhibidor de corrosión. Y el condensado de City Petén viaja en camiones hasta Piedras Negras, para exportarlo. Al tubo lo resguarda el Ejército desde agosto de 2025.",
+      "camara": [
+        {
+          "dice": "lo tratan con agua",
+          "para": true,
+          "mira": [
+            -35,
+            0
+          ],
+          "dist_m": 150.0,
+          "azimut": 160,
+          "elevacion": 30
+        },
+        {
+          "dice": "viaja en camiones",
+          "mira": {
+            "actor": "pipa-1"
+          },
+          "azimut": 60,
+          "elevacion": 28,
+          "dist_m": 160
+        },
+        {
+          "mira": {
+            "actor": "guardia-1"
+          },
+          "azimut": 160,
+          "elevacion": 24,
+          "dist_m": 32,
+          "dice": "Al tubo lo resguarda el Ejército",
+          "mira_lev_m": 0.9
+        },
+        {
+          "al": "fin",
+          "mira": {
+            "actor": "guardia-1"
+          },
+          "azimut": 168,
+          "elevacion": 20,
+          "dist_m": 15,
+          "mira_lev_m": 0.9
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "lo tratan con agua",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "quieto",
+          "nombre": "agua",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "lo tratan con agua",
+          "lugar": "quieto.valvula",
+          "texto": "Sin uso",
+          "sub": "Con agua e inhibidor de corrosión",
+          "hasta_dice": "un inhibidor de corrosión"
+        }
+      ],
+      "hechos": [
+        "oleoducto-h11",
+        "visual-pipas-h01",
+        "visual-pipas-h02",
+        "visual-pipas-h03"
+      ]
+    },
+    {
+      "n": 13,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 6,
+      "mundo": "tubo",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "El Ministerio lo llama uno de los activos más valiosos del Estado en hidrocarburos. Hoy no mueve nada.",
+      "final": "Uno de los activos más valiosos del Estado hoy no mueve nada.",
+      "invitacion": "Sígueme: en la tercera parte, por qué Guatemala, con petróleo, importa toda la gasolina que usa.",
+      "camara": [
+        {
+          "mira": "oleo.tubo",
+          "azimut": 160,
+          "elevacion": 30,
+          "dist_m": 300
+        },
+        {
+          "dice": "Hoy no mueve nada",
+          "mira": "oleo.tubo",
+          "azimut": 168,
+          "elevacion": 26,
+          "dist_m": 120
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -35.0,
+            0.0
+          ],
+          "azimut": 175,
+          "elevacion": 22,
+          "dist_m": 195.0,
+          "mira_lev_m": 1.4
+        }
+      ],
+      "hechos": [
+        "oleoducto-h10",
+        "oleoducto-h11"
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "contorno",
+    "elegido_por_usuario": true,
+    "confianza": "alta",
+    "razon": "Heredado de la parte 1 (la serie comparte estilo global, paleta y mapa; pedido del usuario) y además el que mejor cuenta esta idea: el tubo por el que corría el crudo es un tiempo que ya no existe, y la línea de tinta lo deja como reconstrucción, no como foto actual; en el mapa, la ruta se lee como lámina que se traza. El segundo mejor era `plano` (infraestructura, estaciones y el tubo en corte se leen muy bien en plano técnico), pero rompería la unidad de la serie y enfriaría las escenas con gente (la pipa, los estibadores); `dia` haría pasar por actual una terminal y una estación que hoy no operan como se ven."
+  },
+  "idea_visual": "Una línea de tinta que baja de la selva de Petén al mar Caribe: por dentro corrían pulsos de crudo hasta un barco; hoy el tubo está quieto, en el tono del agua del tratamiento, y a su lado una pipa hace el viaje que él ya no hace.",
+  "protagonista": "oleo",
+  "mundos": {
+    "tubo": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-selva",
+      "horizonte": "colinas",
+      "protagonista": "oleo",
+      "piezas": [
+        {
+          "id": "oleo",
+          "tipo": "oleoducto",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "largo_m": 600,
+          "estacion": false,
+          "carretera": false,
+          "personas": 0,
+          "relieve": 0.5,
+          "semilla": 1,
+          "grosor": 4,
+          "derecho_m": 44,
+          "realce": 1
+        }
+      ],
+      "escena": {
+        "que_pasa": "el oleoducto que sacaba el crudo de Petén cruza la selva por su derecho de vía; hoy está sin uso, tratado con agua y un inhibidor de corrosión",
+        "quien": "nadie",
+        "con_que": "el tubo de acero, su derecho de vía desmontado, válvulas de línea",
+        "se_mueve": "en el gancho, un pulso tenue de agua que recorre el tubo y se detiene; la cámara que baja a ras del tubo; las copas que se mecen",
+        "sostiene": [
+          {
+            "que": "el oleoducto lleva el crudo de Petén a Izabal por tres departamentos",
+            "hecho": "oleoducto-h27"
+          },
+          {
+            "que": "hoy está sin uso, tratado con agua e inhibidor (el tono de agua es la lectura del tratamiento)",
+            "hecho": "visual-tubo-h05"
+          },
+          {
+            "que": "tubo de acero sobre el suelo en apoyos, con válvula de compuerta de volante, junto a un camino de tierra con maleza",
+            "hecho": "visual-tubo-h01"
+          },
+          {
+            "que": "tubo delgado a escala de una persona, sin rotular el diámetro",
+            "hecho": "visual-tubo-h02"
+          },
+          {
+            "que": "derecho de vía chapeado que la maleza va cerrando",
+            "hecho": "visual-tubo-h03"
+          },
+          {
+            "que": "que vaya sobre el suelo en todo el trazo, el ancho del derecho de vía",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un tramo cualquiera del tubo: no afirma un lugar del trazo"
+      },
+      "notas": "Mundo del gancho (evento 3D en el cuadro 0: los pulsos se apagan y el tubo queda en el tono del agua) y del cierre (solo el cierre vuelve aquí, C3D13). Un tramo cualquiera: no afirma un lugar del trazo."
+    },
+    "ruta": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 10,
+      "estilo": "contorno",
+      "protagonista": "oleo-trazo",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "hasta_orden": 3,
+          "grosor": 2.2
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos",
+          "orilla": true
+        },
+        {
+          "id": "oleoducto",
+          "tipo": "ruta",
+          "lugares": [
+            "xan",
+            "las-pozas",
+            "raxruha",
+            "piedras-negras"
+          ]
+        },
+        {
+          "id": "rubelsanto-linea",
+          "tipo": "ruta",
+          "lugares": [
+            "rubelsanto",
+            "raxruha"
+          ]
+        },
+        {
+          "id": "oleo-trazo",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.7778,
+              17.5338
+            ],
+            [
+              -90.1685,
+              16.3328
+            ],
+            [
+              -90.04164,
+              15.86389
+            ],
+            [
+              -88.6118,
+              15.6866
+            ]
+          ],
+          "color": "acento",
+          "ancho_px": 12,
+          "brillo": true
+        },
+        {
+          "id": "rubel-trazo",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.4464,
+              15.9871
+            ],
+            [
+              -90.04164,
+              15.86389
+            ]
+          ],
+          "color": "ruta",
+          "ancho_px": 9,
+          "brillo": true
+        }
+      ],
+      "lugares": {
+        "xan": {
+          "nombre": "Campo Xan",
+          "lon": -90.7778,
+          "lat": 17.5338
+        },
+        "las-pozas": {
+          "nombre": "Estación Las Pozas",
+          "lon": -90.1685,
+          "lat": 16.3328
+        },
+        "rubelsanto": {
+          "nombre": "Rubelsanto",
+          "lon": -90.4464,
+          "lat": 15.9871
+        },
+        "piedras-negras": {
+          "nombre": "Terminal Piedras Negras",
+          "lon": -88.6118,
+          "lat": 15.6866
+        }
+      },
+      "mapa_razon": "Lo contado es el territorio: un tubo que baja de la esquina noroeste de Petén, cruza Alta Verapaz y llega a la costa de Izabal, con dos líneas que se juntan en Raxruhá; ese recorrido de lado a lado del país solo se entiende desde arriba.",
+      "notas": "El mismo mundo de país de la parte 1 (set guatemala, relieve x10, frontera con vecinos, ríos de orden 3 y lagunas con orilla). Coordenadas: xan-lugar-campo (OSM, aproximada), oleoducto-lugar-las-pozas, oleoducto-lugar-rubelsanto, oleoducto-lugar-piedras-negras (Nominatim, aproximadas); raxruha del set (confluencia: oleoducto-h26, MEM 2007). El trazo entre lugares es recto: aviso «Traza esquemática»; pie con OpenStreetMap y Nominatim. Sin el largo total (en disputa: oleoducto-h01)."
+    },
+    "laspozas": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-campo",
+      "protagonista": "estacion",
+      "piezas": [
+        {
+          "id": "estacion",
+          "tipo": "oleoducto",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "largo_m": 240,
+          "estacion": true,
+          "carretera": false,
+          "personas": 4,
+          "relieve": 0.4,
+          "semilla": 2,
+          "tanques": false
+        },
+        {
+          "id": "camioneta-inspeccion",
+          "tipo": "actor",
+          "objeto": "carro",
+          "lugar": "estacion.camino",
+          "rumbo": 0
+        }
+      ],
+      "escena": {
+        "que_pasa": "en octubre de 2024 hubo un derrame de petróleo en la estación Las Pozas, en Sayaxché; MARN y MEM constataron la rotura de una válvula; Perenco habló de sabotaje y el alcalde, de un error de la empresa",
+        "quien": "técnicos genéricos que revisan la válvula (≥ 2, sin rótulo)",
+        "con_que": "la estación de bombeo: tanques, bombas, válvulas, el tubo que entra y sale",
+        "se_mueve": "el crudo en pulsos por la estación; en la frase del derrame, la válvula pasa al acento y aparece una mancha oscura chica a su pie, sin afirmar adónde llegó; los técnicos llegan y revisan",
+        "sostiene": [
+          {
+            "que": "derrame a mediados de octubre de 2024 en la aldea Las Pozas, Sayaxché",
+            "hecho": "oleoducto-h28"
+          },
+          {
+            "que": "estación de bombeo genérica, con bombas y válvulas",
+            "hecho": "visual-laspozas-h01"
+          },
+          {
+            "que": "técnicos genéricos que revisan la válvula, con material absorbente",
+            "hecho": "visual-laspozas-h04"
+          },
+          {
+            "que": "la válvula rota (la causa se atribuye, no se dibuja)",
+            "hecho": "visual-tubo-h07"
+          },
+          {
+            "que": "la mancha oscura chica al pie de la válvula: su alcance no se afirma",
+            "generico": true
+          },
+          {
+            "que": "tanques, número de bombas, caseta y cerco de la estación",
+            "generico": true
+          },
+          {
+            "que": "el carro parado en el camino de tierra de la estación",
+            "generico": true
+          },
+          {
+            "que": "cuatro técnicos genéricos (número ilustrativo)",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "El alcance del derrame está en disputa (Perenco: dentro de la estación; alcalde: llegó a la carretera): la mancha es chica, al pie de la válvula, y no se rotula su alcance. La causa se atribuye en la voz y en las marcas (cada versión con su dueño). Sin hora: «madrugada» no se dibuja. Estación sin tanques (tanques: false): ninguna fuente los describe (visual-laspozas no_afirmar); patio con múltiple, bombas bajo techo, caseta y generador."
+    },
+    "terminal": {
+      "escala": "esquema",
+      "receta": "costa",
+      "estilo": "contorno",
+      "sonido": "amb-costa",
+      "protagonista": "piedras",
+      "piezas": [
+        {
+          "id": "piedras",
+          "tipo": "terminalpetrolera",
+          "lugar": [
+            0,
+            -200
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "tanques": 6,
+          "barco": true,
+          "cargando": true,
+          "personas": 3,
+          "semilla": 1
+        },
+        {
+          "id": "costa",
+          "tipo": "ambiente",
+          "ambiente": "costa",
+          "densidad": 0.5,
+          "radio_m": 700,
+          "semilla": 4
+        }
+      ],
+      "escena": {
+        "que_pasa": "el oleoducto termina en la terminal de almacenamiento Piedras Negras, conectada con el muelle de Santo Tomás de Castilla; de ahí sale el petróleo de exportación",
+        "quien": "operarios genéricos del muelle (≥ 2, sin rótulo)",
+        "con_que": "tanques de almacenamiento, tubería al muelle, buque tanque y brazos de carga genéricos",
+        "se_mueve": "los pulsos de crudo de los tanques al barco; el barco que se carga y, en 2024, solo cuatro veces: el muelle vacío entre envíos",
+        "sostiene": [
+          {
+            "que": "la terminal en la costa de Santo Tomás de Castilla, Izabal",
+            "hecho": "visual-terminal-h01"
+          },
+          {
+            "que": "tanques en tierra con una tubería hasta el muelle (2.4 km, sin decir si va en superficie)",
+            "hecho": "visual-terminal-h02"
+          },
+          {
+            "que": "el crudo sale en un buque tanque genérico",
+            "hecho": "visual-terminal-h04"
+          },
+          {
+            "que": "envíos de 2024 solo en cuatro meses; el muelle vacío entre envíos es licencia visual",
+            "hecho": "oleoducto-h13"
+          },
+          {
+            "que": "terminal terminada en 1980 y conectada con el muelle de Santo Tomás",
+            "hecho": "oleoducto-h02"
+          },
+          {
+            "que": "número, forma y color de los tanques; tipo de buque; brazos de carga",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Ninguna cifra dentro del 3D: 4 de 12 meses, 1,127.8 miles de barriles y US$66.7 millones van en la capa (MEM, Banguat)."
+    },
+    "pipas": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-campo",
+      "protagonista": "quieto",
+      "piezas": [
+        {
+          "id": "quieto",
+          "tipo": "oleoducto",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "largo_m": 800,
+          "estacion": false,
+          "carretera": true,
+          "personas": 2,
+          "relieve": 0.5,
+          "semilla": 3
+        },
+        {
+          "id": "pipa-1",
+          "tipo": "actor",
+          "objeto": "pipa",
+          "camino": "quieto.carril-1",
+          "claves": [
+            {
+              "t": 0,
+              "s": "2%",
+              "vel_kmh": 12
+            }
+          ]
+        },
+        {
+          "id": "pipa-2",
+          "tipo": "actor",
+          "objeto": "pipa",
+          "camino": "quieto.carril-1",
+          "claves": [
+            {
+              "t": 0,
+              "s": "0%",
+              "vel_kmh": 12
+            }
+          ]
+        },
+        {
+          "id": "guardia-1",
+          "tipo": "actor",
+          "objeto": "guardia",
+          "lugar": "quieto.valvula",
+          "rumbo": 270,
+          "pose": "de_pie"
+        },
+        {
+          "id": "guardia-2",
+          "tipo": "actor",
+          "objeto": "guardia",
+          "junto_a": "guardia-1",
+          "lado_m": 3,
+          "rumbo": 90,
+          "pose": "vigilar"
+        }
+      ],
+      "escena": {
+        "que_pasa": "el oleoducto que Perenco devolvió está sin uso, tratado con agua e inhibidor, bajo el resguardo del Ejército; City Petén lleva su condensado en camiones hasta Piedras Negras para exportarlo",
+        "quien": "dos técnicos genéricos junto al tubo quieto (sin rótulo); los conductores van dentro de la cabina; dos guardias genéricos sin insignias ni armas junto a la válvula (el resguardo del Ejército)",
+        "con_que": "el tubo quieto, una carretera, camiones cisterna",
+        "se_mueve": "los últimos pulsos se apagan y el tubo queda en el tono del agua; dos pipas avanzan por la carretera junto al tubo quieto y la cámara sigue a la primera; dos técnicos caminan junto al tubo",
+        "sostiene": [
+          {
+            "que": "Perenco devolvió el oleoducto al Estado antes de que venciera su contrato",
+            "hecho": "oleoducto-h09"
+          },
+          {
+            "que": "contrato de emergencia de un año con City Petén (10-dic-2025)",
+            "hecho": "oleoducto-h10"
+          },
+          {
+            "que": "sin uso, con agua e inhibidor, mientras el condensado va por carretera",
+            "hecho": "visual-pipas-h02"
+          },
+          {
+            "que": "camiones que llevan el condensado a Piedras Negras (pipa genérica, sin marca ni cantidad)",
+            "hecho": "visual-pipas-h01"
+          },
+          {
+            "que": "el tubo bajo control del Estado y resguardado por el Ejército desde agosto de 2025",
+            "hecho": "visual-pipas-h03"
+          },
+          {
+            "que": "que la carretera corra junto al tubo, el modelo, color y número de las pipas",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "El contraste es la idea visual: lo que se mueve es la pipa, no el tubo. La carretera junto al tubo es ilustrativa (no afirma que corran juntos). La protagonista del tramo es el tubo (`quieto`); la pipa entra con la voz que la nombra."
+    }
+  },
+  "pie": "Fuentes: MEM, Banguat, Prensa Libre, Prensa Comunitaria · Mapa: OpenStreetMap, Nominatim, relieve Mapzen · Esquema genérico",
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g2",
+    "familia": "misterio",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, el tubo que sacaba el petróleo de Petén ya no lleva petróleo. Es el oleoducto del país: un tubo de acero que corre por un camino abierto en la selva, con válvulas a lo largo del trazo. Si ya no lleva crudo, ¿qué guarda por dentro, y quién hace ahora su viaje? Arrancaba en el campo Xan, los pozos dentro de un parque nacional de Petén cuyo contrato venció en agosto de 2025. En 2019, de ahí salían unos 8 mil barriles diarios, casi todo el crudo del país. El tubo baja por Petén, Alta Verapaz e Izabal. En Raxruhá se junta con la línea de Rubelsanto, la primera, que empezó a operar en enero de 1980. De ahí sigue por una sola línea hasta la costa del Caribe. En el camino hay estaciones que bombean el crudo. Una está en la aldea Las Pozas, en Sayaxché. En octubre de 2024, ahí se rompió una válvula y hubo un derrame. Llegaron inspectores del Ministerio de Ambiente y del de Energía. Perenco habló de sabotaje: dijo que alguien quitó el tornillo de pruebas de la válvula. El alcalde de Sayaxché lo atribuyó a un error de la empresa. Al final del tubo está la terminal Piedras Negras, en Santo Tomás de Castilla, Izabal. Ahí el crudo esperaba en tanques y bajaba por una tubería de 2.4 kilómetros hasta el muelle, donde lo cargaba un barco. En 2024 solo hubo envíos en 4 meses: enero, mayo, agosto y diciembre. Todo ese crudo se vendió en 66.7 millones de dólares. En agosto de 2025, Perenco decidió devolverle el oleoducto al Estado, aunque su contrato todavía no vencía. En diciembre, el Ministerio de Energía y Minas firmó un contrato de emergencia de un año con City Petén para operarlo y mantenerlo. Hoy el tubo está sin uso: lo tratan con agua y un inhibidor de corrosión. Y el condensado de City Petén viaja en camiones hasta Piedras Negras, para exportarlo. Al tubo lo resguarda el Ejército desde agosto de 2025. El Ministerio lo llama uno de los activos más valiosos del Estado en hidrocarburos. Hoy no mueve nada. Sígueme: en la tercera parte, por qué Guatemala, con petróleo, importa toda la gasolina que usa.",
+  "serie": {
+    "slug": "petroleo-guatemala",
+    "parte": 2,
+    "de": 3,
+    "titulo": "El oleoducto: del Petén a la costa del Caribe"
+  },
+  "no_afirmar": [
+    "El largo de la tubería entre la terminal y el muelle se dice (2.4 km, Prensa Comunitaria); si va en superficie, sobre soportes o enterrada, no.",
+    "Que el condensado vaya a un destino concreto, su volumen y el número de pipas: las dos pipas ilustran.",
+    "Tanques, buque y brazos de carga de Piedras Negras: genéricos y sin rótulo; el muelle vacío entre envíos es licencia visual.",
+    "El alcance del derrame de Las Pozas (dentro del predio, según Perenco; hasta la carretera, según el alcalde) y su causa: la mancha es chica, al pie de la válvula, y las dos versiones se atribuyen."
+  ],
+  "caption": {
+    "palabra_clave": "oleoducto de Guatemala",
+    "tiktok": "Oleoducto de Guatemala: el tubo que sacaba el petróleo de Petén hoy está sin uso. Parte 2 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nDel campo Xan a la terminal Piedras Negras, en Santo Tomás de Castilla. En 2024 solo hubo envíos en 4 meses.\n\nUno de los activos más valiosos del Estado hoy no mueve nada.\n\n#Guatemala #petroleo #oleoducto #Peten #Izabal",
+    "instagram": "Oleoducto de Guatemala · Parte 2 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nEl tubo baja de Petén por Alta Verapaz hasta la costa de Izabal. Hoy está sin uso, tratado con agua y un inhibidor de corrosión, y el condensado de City Petén viaja en camión hasta Piedras Negras.\n\nFuentes: MEM, Banguat, Prensa Libre, Prensa Comunitaria.\n\nUno de los activos más valiosos del Estado hoy no mueve nada.\n\n#Guatemala #petroleo #oleoducto #Peten #Izabal",
+    "facebook": "Parte 2 de 3: el oleoducto de Guatemala. Empieza por la Parte 1, fijada en mi perfil.\n\nPor este tubo salía el crudo de Petén hasta la terminal Piedras Negras, en Santo Tomás de Castilla. En agosto de 2025, Perenco decidió devolvérselo al Estado. Hoy está sin uso, con agua y un inhibidor de corrosión, y el condensado de City Petén viaja en camiones.\n\nFuentes: MEM, Banguat, Prensa Libre, Prensa Comunitaria.\n\nUno de los activos más valiosos del Estado hoy no mueve nada."
+  },
+  "palabra_clave": "oleoducto de Guatemala",
+  "ajustes": [
+    {
+      "fecha": "2026-12-09",
+      "escena": 13,
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "oleo.valvula",
+        "dist_m": 40,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          -35.0,
+          0.0
+        ],
+        "dist_m": 195.0,
+        "mira_lev_m": 1.4
+      },
+      "quita": [],
+      "por": "C3D10: el cierre vuelve al encuadre del gancho"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 3,
+      "quita": [],
+      "por": "crítico 3C5, 3C11, 3C12",
+      "elemento": "voz",
+      "antes": {
+        "frase": "los pozos dentro de un parque nacional de Petén que se cerraron en agosto de 2025"
+      },
+      "cambios": {
+        "frase": "los pozos dentro de un parque nacional de Petén cuyo contrato venció en agosto de 2025"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 3,
+      "quita": [],
+      "por": "crítico 3C5, 3C11, 3C12",
+      "elemento": "marcas:0",
+      "antes": {
+        "sub": "Petén · cerrado en agosto de 2025"
+      },
+      "cambios": {
+        "sub": "Petén · contrato vencido en agosto de 2025"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "quita": [],
+      "por": "crítico 3C5, 3C11, 3C12",
+      "elemento": "marcas:0",
+      "antes": {
+        "sub": "Opera desde enero de 1980"
+      },
+      "cambios": {
+        "sub": "Desde enero de 1980"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 6,
+      "quita": [],
+      "por": "crítico 3C5, 3C11, 3C12",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          0,
+          -8
+        ],
+        "dist_m": 85,
+        "azimut": 90,
+        "elevacion": 28,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          -14.4,
+          0.0
+        ],
+        "dist_m": 32,
+        "azimut": 90,
+        "elevacion": 28,
+        "mira_lev_m": 1.4
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico 3C5, 3C11, 3C12",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          10,
+          -12
+        ],
+        "dist_m": 125,
+        "azimut": 80,
+        "elevacion": 32
+      },
+      "cambios": {
+        "mira": "estacion.valvula",
+        "dist_m": 45,
+        "azimut": 80,
+        "elevacion": 32
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 6,
+      "quita": [],
+      "por": "crítico 3C5, 3C11, 3C12",
+      "elemento": "marcas:0",
+      "antes": {
+        "alto": null
+      },
+      "cambios": {
+        "alto": 40
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico 3C5, 3C11, 3C12",
+      "elemento": "cifras:0",
+      "antes": {
+        "fuente": "MEM"
+      },
+      "cambios": {
+        "fuente": "Prensa Comunitaria"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "elemento": "mundos.laspozas.piezas:estacion",
+      "antes": {
+        "tanques": null
+      },
+      "cambios": {
+        "tanques": false
+      },
+      "quita": [],
+      "por": "crítico falta 6 (3C5): la estación sin tanques, con el parámetro nuevo del constructor (b1)"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "3C12: fuentes y cierre en captions",
+      "elemento": "caption",
+      "antes": {
+        "instagram": "Oleoducto de Guatemala · Parte 2 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nEl tubo baja de Petén por Alta Verapaz hasta la costa de Izabal. Hoy está sin uso, tratado con agua y un inhibidor de corrosión, y el condensado de City Petén viaja en camión hasta Piedras Negras.\n\nFuentes: MEM, Banguat, Prensa Libre.\n\n#Guatemala #petroleo #oleoducto #Peten #Izabal",
+        "facebook": "Parte 2 de 3: el oleoducto de Guatemala. Empieza por la Parte 1, fijada en mi perfil.\n\nPor este tubo salía el crudo de Petén hasta la terminal Piedras Negras, en Santo Tomás de Castilla. En agosto de 2025, Perenco se lo devolvió al Estado; hoy está sin uso y el condensado de City Petén viaja en camiones. ¿Qué harías con él?\n\nFuentes: MEM, Banguat, Prensa Libre."
+      },
+      "cambios": {
+        "instagram": "Oleoducto de Guatemala · Parte 2 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nEl tubo baja de Petén por Alta Verapaz hasta la costa de Izabal. Hoy está sin uso, tratado con agua y un inhibidor de corrosión, y el condensado de City Petén viaja en camión hasta Piedras Negras.\n\nFuentes: MEM, Banguat, Prensa Libre, Prensa Comunitaria.\n\n#Guatemala #petroleo #oleoducto #Peten #Izabal",
+        "facebook": "Parte 2 de 3: el oleoducto de Guatemala. Empieza por la Parte 1, fijada en mi perfil.\n\nPor este tubo salía el crudo de Petén hasta la terminal Piedras Negras, en Santo Tomás de Castilla. En agosto de 2025, Perenco decidió devolvérselo al Estado. El Ministerio lo llama uno de los activos más valiosos del Estado en hidrocarburos, pero hoy está sin uso y el condensado de City Petén viaja en camiones.\n\nFuentes: MEM, Banguat, Prensa Libre, Prensa Comunitaria."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 13,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "El Ministerio lo llama uno de los activos más valiosos del Estado en hidrocarburos. Hoy no mueve nada.",
+        "final": "Uno de los activos más valiosos del Estado hoy no mueve nada."
+      },
+      "cambios": {
+        "texto": "El Ministerio lo llama uno de los activos más valiosos del Estado en hidrocarburos. Hoy no mueve nada.",
+        "final": "Uno de los activos más valiosos del Estado hoy no mueve nada."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "quita": [],
+      "por": "Corrección del usuario (línea del oleoducto gruesa que se traza con la voz en E4) y mejora del crítico E1/E13 (tubo más grueso)",
+      "elemento": "eventos:3",
+      "antes": null,
+      "cambios": {
+        "dice": "El tubo baja por Petén",
+        "dur": 3.4,
+        "tipo": "trazar",
+        "trazo": "oleo-trazo"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "quita": [],
+      "por": "Corrección del usuario (línea del oleoducto gruesa que se traza con la voz en E4) y mejora del crítico E1/E13 (tubo más grueso)",
+      "elemento": "eventos:4",
+      "antes": null,
+      "cambios": {
+        "dice": "En Raxruhá se junta con la línea de Rubelsanto",
+        "dur": 2.4,
+        "tipo": "trazar",
+        "trazo": "rubel-trazo"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "Corrección del usuario (línea del oleoducto gruesa que se traza con la voz en E4) y mejora del crítico E1/E13 (tubo más grueso)",
+      "elemento": "mundos.tubo.oleo",
+      "antes": {
+        "grosor": 2.5
+      },
+      "cambios": {
+        "grosor": 3
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 12,
+      "quita": [
+        "al"
+      ],
+      "por": "Mejora del crítico E12 (3C11): la cámara vuelve al tubo y su válvula cuando la voz dice que lo resguarda el Ejército",
+      "elemento": "camara:2",
+      "antes": {
+        "dice": null,
+        "mira": {
+          "actor": "pipa-1"
+        },
+        "azimut": 50,
+        "elevacion": 22,
+        "dist_m": 90,
+        "al": "fin"
+      },
+      "cambios": {
+        "dice": "Al tubo lo resguarda el Ejército",
+        "mira": "quieto.valvula",
+        "azimut": 160,
+        "elevacion": 28,
+        "dist_m": 110
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 12,
+      "quita": [],
+      "por": "Mejora del crítico E12 (3C11): la cámara vuelve al tubo y su válvula cuando la voz dice que lo resguarda el Ejército",
+      "elemento": "camara:3",
+      "antes": null,
+      "cambios": {
+        "al": "fin",
+        "mira": "quieto.valvula",
+        "azimut": 168,
+        "elevacion": 24,
+        "dist_m": 80
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "Captions rehechos desde el guion final: terminan con el cierre elegido c1 (m495)",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Oleoducto de Guatemala: el tubo que sacaba el petróleo de Petén hoy está sin uso. Parte 2 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nDel campo Xan a la terminal Piedras Negras, en Santo Tomás de Castilla. En 2024 solo hubo envíos en 4 meses.\n\n#Guatemala #petroleo #oleoducto #Peten #Izabal",
+        "instagram": "Oleoducto de Guatemala · Parte 2 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nEl tubo baja de Petén por Alta Verapaz hasta la costa de Izabal. Hoy está sin uso, tratado con agua y un inhibidor de corrosión, y el condensado de City Petén viaja en camión hasta Piedras Negras.\n\nFuentes: MEM, Banguat, Prensa Libre, Prensa Comunitaria.\n\n#Guatemala #petroleo #oleoducto #Peten #Izabal",
+        "facebook": "Parte 2 de 3: el oleoducto de Guatemala. Empieza por la Parte 1, fijada en mi perfil.\n\nPor este tubo salía el crudo de Petén hasta la terminal Piedras Negras, en Santo Tomás de Castilla. En agosto de 2025, Perenco decidió devolvérselo al Estado. El Ministerio lo llama uno de los activos más valiosos del Estado en hidrocarburos, pero hoy está sin uso y el condensado de City Petén viaja en camiones.\n\nFuentes: MEM, Banguat, Prensa Libre, Prensa Comunitaria."
+      },
+      "cambios": {
+        "tiktok": "Oleoducto de Guatemala: el tubo que sacaba el petróleo de Petén hoy está sin uso. Parte 2 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nDel campo Xan a la terminal Piedras Negras, en Santo Tomás de Castilla. En 2024 solo hubo envíos en 4 meses.\n\nUno de los activos más valiosos del Estado hoy no mueve nada.\n\n#Guatemala #petroleo #oleoducto #Peten #Izabal",
+        "instagram": "Oleoducto de Guatemala · Parte 2 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nEl tubo baja de Petén por Alta Verapaz hasta la costa de Izabal. Hoy está sin uso, tratado con agua y un inhibidor de corrosión, y el condensado de City Petén viaja en camión hasta Piedras Negras.\n\nFuentes: MEM, Banguat, Prensa Libre, Prensa Comunitaria.\n\nUno de los activos más valiosos del Estado hoy no mueve nada.\n\n#Guatemala #petroleo #oleoducto #Peten #Izabal",
+        "facebook": "Parte 2 de 3: el oleoducto de Guatemala. Empieza por la Parte 1, fijada en mi perfil.\n\nPor este tubo salía el crudo de Petén hasta la terminal Piedras Negras, en Santo Tomás de Castilla. En agosto de 2025, Perenco decidió devolvérselo al Estado. Hoy está sin uso, con agua y un inhibidor de corrosión, y el condensado de City Petén viaja en camiones.\n\nFuentes: MEM, Banguat, Prensa Libre, Prensa Comunitaria.\n\nUno de los activos más valiosos del Estado hoy no mueve nada."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 13,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "El Ministerio lo llama uno de los activos más valiosos del Estado en hidrocarburos. Hoy no mueve nada.",
+        "final": "Uno de los activos más valiosos del Estado hoy no mueve nada."
+      },
+      "cambios": {
+        "texto": "El Ministerio lo llama uno de los activos más valiosos del Estado en hidrocarburos. Hoy no mueve nada.",
+        "final": "Uno de los activos más valiosos del Estado hoy no mueve nada."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 12,
+      "quita": [],
+      "por": "3C11: el resguardo del Ejército se ve (guardias junto a la válvula)",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "quieto.valvula",
+        "dist_m": 110,
+        "azimut": 160,
+        "elevacion": 28,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": {
+          "actor": "guardia-1"
+        },
+        "dist_m": 32,
+        "azimut": 160,
+        "elevacion": 24,
+        "mira_lev_m": 0.9
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 12,
+      "quita": [],
+      "por": "3C11: el resguardo del Ejército se ve (guardias junto a la válvula)",
+      "elemento": "camara:3",
+      "antes": {
+        "mira": "quieto.valvula",
+        "dist_m": 80,
+        "azimut": 168,
+        "elevacion": 24,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": {
+          "actor": "guardia-1"
+        },
+        "dist_m": 15,
+        "azimut": 168,
+        "elevacion": 20,
+        "mira_lev_m": 0.9
+      }
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-petroleo-oleoducto",
+  "slug": "petroleo-oleoducto",
+  "tema": "El oleoducto: del campo Xan en Petén a la terminal en la costa del Caribe",
+  "fecha": "2026-12-09",
+  "paleta": "cacao",
+  "musica": "cacao-1",
+  "desde": "sesiones/video3d-petroleo-xan",
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 145.2,
+  "creditos_voz": 2184
+}

@@ -38,9 +38,9 @@ const EJES_MAX_SERIE = 5, PALABRAS_SERIE_MIN = 190, PALABRAS_SERIE_MAX = 250   /
 const RESUMEN_EXTRA_S = 30, RESUMEN_EXTRA_PAL = 72   // W12: SE14, la última parte suma el resumen de la serie (historia.aplicar_formato)
 const PALABRAS_CASO_MIN = 290, PALABRAS_CASO_MAX = 350   // W12: FORMATOS['historia-caso'].PALABRAS de historia.py
 const CANDIDATOS = 5, CIERRES_N = 5, GANCHO_USUARIO = 'gu', DURACION_MAX_S = 180
-// 2026-12-05 (usuario): una serie va en 2–3 partes de hasta 6 min y sus partes no van a YouTube; el objetivo de cada parte
+// 2026-12-05 (usuario): una serie va en 2–3 partes de hasta 3 min y sus partes no van a YouTube; el objetivo de cada parte
 // llega en args.serie.objetivo_s (lo imprime `serie.py parte`) y de él salen sus palabras (video.rangos_parte)
-const PARTE_SERIE_MAX_S = 360, PALABRAS_POR_MIN = 145   // W12: PARTE_SERIE_MAX_S y PALABRAS_POR_MIN de video.py
+const PARTE_SERIE_MAX_S = 180, PALABRAS_POR_MIN = 145   // W12: PARTE_SERIE_MAX_S y PALABRAS_POR_MIN de video.py
 const VUELTAS_CRITICA = 2, PUNTAJE_MIN = 3
 
 // ── Argumentos ───────────────────────────────────────────────────────────────

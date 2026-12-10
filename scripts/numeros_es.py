@@ -276,6 +276,8 @@ SIGLAS = {
     "CC": ("deletreo", "ce ce"), "OJ": ("deletreo", "o jota"), "CSJ": ("deletreo", "ce ese jota"),
     "PDH": ("deletreo", "pe de hache"), "PGN": ("deletreo", "pe ge ene"), "CGC": ("deletreo", "ce ge ce"),
     "URNG": ("deletreo", "u erre ene ge"), "FBI": ("deletreo", "efe be i"),
+    # 2026-12-07: «CIV» sin tabla salía «C» + romano IV (volcán de Agua, lahar)
+    "CIV": ("deletreo", "ce i ve"),
 }
 # también la sigla escrita como nombre propio («Cicig») cuenta como la sigla
 RE_SIGLA = re.compile(r"(?<![\wÁÉÍÓÚÑáéíóúñ])(%s)(?![\wÁÉÍÓÚÑáéíóúñ])" % "|".join(

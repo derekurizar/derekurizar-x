@@ -1,0 +1,199 @@
+{
+ "tipo": "trasladopalo",
+ "clase": "pieza",
+ "cuando": "monte del altiplano: fuego ceremonial con bailadores y decenas de hombres que llevan un tronco en hombros por la vereda al pueblo",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el arranque de la vereda, en el claro (un lugar del mundo o [x, y] en metros en un esquema). El árbol y el fuego quedan 7–13 m detrás; el pueblo, ≈ 135 m delante. Publica los lugares arbol, fuego, claro, vereda, fila (con cargar_s sigue al tronco) y pueblo. Un evento `fase` «fuego» se mide en el fuego y uno «cargar» donde va el tronco"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde baja la vereda, del árbol al pueblo (grados; 0 = este, 90 = norte). Para ver la fila con el fuego y el pueblo: mira «fila», azimut ≈ rumbo + 215 (desde un costado y un poco atrás), elevación 25–35°, dist_m 50–120; para el fuego y la ronda: mira «fuego» o «claro», dist_m 25–80"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    1.6
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: el claro de ≈ 24 m, la vereda de ≈ 130 m, árboles de 12–22 m)"
+  },
+  "cargadores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    10,
+    80
+   ],
+   "defecto": 40,
+   "descripcion": "cuántos hombres llevan el tronco (solo dibujo, sin rótulo: la fuente dice «decenas»). Van en dos filas, una a cada lado del tronco; los que no caben a lo largo caminan en una fila de fuera"
+  },
+  "largo_tronco_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    10,
+    35
+   ],
+   "defecto": 24,
+   "descripcion": "largo del tronco (solo dibujo: ni rótulo ni medida en pantalla; la altura está en disputa)"
+  },
+  "bailadores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    4,
+    20
+   ],
+   "defecto": 10,
+   "descripcion": "cuántos bailan en ronda alrededor del fuego (genéricos, sin traje ni objetos del rito)"
+  },
+  "fuego": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: el fuego arde y los bailadores giran en ronda · false: leña apagada y nadie alrededor. La fase «fuego» (evento `fase`) manda sobre él: 0 apagado → 1 encendido, los bailadores entran uno a uno"
+  },
+  "pueblo_lejos": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el pueblo lejano al final de la vereda: casas genéricas de adobe y teja con pocas ventanas encendidas de noche"
+  },
+  "cargar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "dónde va el tronco si nada lo mueve: 0 tendido en el suelo al arranque de la vereda (los hombres de pie a su lado), 0.08 ya en hombros, 1 a la entrada del pueblo. La fase «cargar» (evento `fase`) manda sobre él y sobre cargar_s; mientras sube, la fila camina"
+  },
+  "cargar_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "si se da, en ese segundo lo levantan y la fila arranca sola: recorre la vereda en cargar_dur segundos (sin él, manda `cargar` o la fase)"
+  },
+  "cargar_dur": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    4,
+    240
+   ],
+   "defecto": 40,
+   "descripcion": "cuánto tarda la fila, con cargar_s, del arranque a la entrada del pueblo (s)"
+  },
+  "escala_gente": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    2.6
+   ],
+   "defecto": 1,
+   "descripcion": "agranda a la gente y al tronco juntos (1 = tamaño real). 1.5–1.8 para que los bailadores y la fila se lean como hombres con un tronco a 60–120 m; 2–2.6 para 100–150 m (la fila se abre: caben menos hombres bajo el tronco y el resto camina en la fila de fuera); la ronda se abre un poco"
+  },
+  "borde": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "bloque",
+    "laderas",
+    "bosque"
+   ],
+   "defecto": "bloque",
+   "descripcion": "cómo acaba el terreno: bloque (el bloque-diagrama con su corte de tierra) · laderas (el monte sigue ≈ 340 m alrededor y sube a cerros de 45–70 m, con manchas de árboles) · bosque (lo mismo, cubierto de árboles). Con laderas o bosque no asoma el suelo del mundo desde 150–220 m; no pongas otras piezas a menos de ≈ 350 m"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: dónde crecen los árboles, el tono de cada uno, las casas del pueblo y cuáles ventanas se encienden"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "claro",
+  "azimut": 215,
+  "elevacion": 30,
+  "dist": 150
+ },
+ "ejemplo": {
+  "id": "monte",
+  "tipo": "trasladopalo",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "cargadores": 40,
+  "largo_tronco_m": 24,
+  "bailadores": 10,
+  "fuego": true,
+  "pueblo_lejos": true,
+  "cargar": 0.22,
+  "cargar_dur": 40,
+  "semilla": 1,
+  "escala_gente": 1.6,
+  "borde": "bosque"
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "un trozo de monte en bloque-diagrama: la loma detrás del claro, el claro plano, la ladera que baja al valle y los costados que suben, con pasto, tierra, rocas y matorral",
+  "árboles altos genéricos (tronco y copa en varias masas, sin especie), más tupidos en los costados y la loma; las copas cercanas se mecen",
+  "el árbol grande del claro, con raíces a la vista y ramas gruesas",
+  "el fuego ceremonial al pie del árbol, grande para leerse de lejos: un círculo de piedras, leña cruzada, llamas de 2.5–3 m que tiemblan, chispas y humo, y el resplandor en el suelo (sin candelas, copal ni otros objetos del rito)",
+  "bailadores genéricos que giran en ronda alrededor del fuego",
+  "la vereda de tierra con sus orillas pisadas, del claro al pueblo",
+  "el tronco largo sin ramas, con corteza y los cortes claros en las puntas, tendido o en hombros",
+  "la fila de decenas de hombres (solo hombres) a los dos lados del tronco, que caminan con él vereda abajo: camisas que alternan claro y oscuro a lo largo de cada lado (cada hombre se separa de su vecino) y, los de bajo el tronco, el brazo de adentro alzado con la mano sobre el tronco",
+  "el pueblo lejano en el valle: casas genéricas de adobe con techo de teja a dos aguas, puertas y ventanas; de noche pocas encendidas",
+  "con borde laderas|bosque, el monte que sigue alrededor: laderas que suben a cerros de 45–70 m, con manchas de árboles o bosque tupido, sin el corte del bloque"
+ ],
+ "animado": "el fuego tiembla y echa chispas y humo; los bailadores giran en ronda (fase «fuego» los hace entrar); con la fase «cargar» o cargar_s el tronco sube a los hombros y la fila camina vereda abajo con él, inclinado con la pendiente; las copas cercanas se mecen; de noche el fuego alumbra el claro y unas pocas ventanas del pueblo se encienden",
+ "gente": true,
+ "distancia_m": [
+  25,
+  220
+ ],
+ "caja_m": [
+  194,
+  84,
+  48
+ ],
+ "poses": [
+  "caminar",
+  "de_pie",
+  "hablar"
+ ]
+}

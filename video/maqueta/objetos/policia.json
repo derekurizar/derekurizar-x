@@ -1,0 +1,47 @@
+{
+ "tipo": "policia",
+ "clase": "objeto",
+ "cuando": "policía genérico sin rostro ni insignia (uniforme oscuro, gorra, chaleco): hace guardia de pie junto a una caseta o camina su ronda; custodia de un lugar",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 0.55,
+  "ancho_m": 0.62,
+  "alto_m": 1.8
+ },
+ "ejemplo": {
+  "objeto": "policia"
+ },
+ "notas": "Articulado con esqueleto anidado (cuerpo → torso con chaleco y cinturón → cabeza con la gorra; brazos con codo, piernas con rodilla; IK de dos huesos). La pose la pide el actor con `pose` (de_pie, caminar, vigilar; `guardia` y `parado` valen como de_pie) o una pieza con ctx.flota(\"policia\", n, {pose: nombre | {nombre, manos: \"frente\"|\"atras\"|\"cinturon\"}}). Sin pose: caminar si vel > 0.3 m/s (o si nadie la da), de_pie si no. Por instancia (la semilla del actor): talla 0.95–1.03; el uniforme es el mismo en todos (camisa azul oscuro, chaleco más oscuro): no toma el color del actor; en de_pie las manos van al frente, atrás o en el cinturón según la instancia. de_pie: guardia con los pies abiertos, respira, barre con la mirada de un lado a otro y cada 9–14 s lleva la mano izquierda al radio del hombro. caminar: paso de ronda medido (1.0–1.15 s), brazos con balanceo corto, la cabeza mira a los lados. vigilar: de_pie con las manos atrás. De noche la franja lisa del chaleco refleja, el piloto del radio y la linterna del cinturón se encienden. Genérico: sin escudo, número, letras ni insignia; sin arma larga (las fundas del cinturón van cerradas); ningún rostro ni persona real. El grupo ilustra presencia, no cuenta agentes.",
+ "nivel": "objeto",
+ "contiene": [
+  "uniforme oscuro de manga larga con pantalón de raya",
+  "gorra de visera dura",
+  "chaleco con bolsillos, hombreras y franja lisa",
+  "radio de mano en la hombrera",
+  "cinturón de servicio con fundas cerradas y linterna",
+  "botas altas"
+ ],
+ "animado": "según la pose: de pie hace guardia (respira, cambia el peso, barre con la mirada y se lleva la mano al radio del hombro), camina su ronda con paso medido mirando a los lados; de noche brillan la franja del chaleco, el radio y la linterna",
+ "gente": true,
+ "distancia_m": [
+  4,
+  40
+ ],
+ "caja_m": [
+  0.55,
+  0.62,
+  1.8
+ ],
+ "poses": [
+  "de_pie",
+  "caminar",
+  "vigilar"
+ ]
+}

@@ -6,7 +6,8 @@
 // - EL DRENAJE (un esquema: tubos a flor de tierra para que se lean): cada casa conectada baja a la calle por su tubo y su
 //   caja de registro; las que no tienen conexión (`sin_drenaje`) llevan una fosa en el patio, sin tubo. Las casas con v ≥
 //   `corte` (de `a_planta`) van por el colector a la PLANTA; las demás, a 1–3 DESAGÜES que bajan entre las casas del frente y
-//   salen crudos a la playa: chorro, hilo de agua por la arena y una MANCHA turbia en el lago que respira (solo de ellos).
+//   salen crudos a la playa: chorro, hilo de agua por la arena y una MANCHA turbia en el lago que respira (solo de ellos;
+//   `mancha_base` la achica y diluye, y con 0 no hay mancha: el lago queda limpio).
 // - LA PLANTA DE TRATAMIENTO genérica, cercada: canal de rejas, tanque rectangular con burbujas, dos sedimentadores redondos
 //   con su puente que gira, lechos de secado y un edificio bajo; su efluente sale a la orilla menos turbio y sin mancha (no se
 //   pinta como agua limpia: muchas plantas no cumplen).
@@ -139,6 +140,7 @@
         const geoLocal = (acc, P) => { const g = malla.geometria(acc); g.translate(-P[0], -P[1], -P[2]); return g; };
         const suelo = nueva(), agua = nueva(), solido = nueva(), techos = nueva(), vid = nueva(), plantas = nueva(), dren = nueva(), marcas = nueva();
         const luces = [];
+        const MB = clamp(p.mancha_base == null ? 1 : +p.mancha_base, 0, 1);
         const A_PL = clamp(p.a_planta, 0, 1), SIN = clamp(p.sin_drenaje, 0, 1), VC = p.corte, DES = p.desagues || [];
 
         // ================= el lago, la playa en rampa y la tierra
@@ -436,14 +438,16 @@
         const cFlujo = { crudo: cTurbio.clone().multiplyScalar(lTop * (oscuro ? 1.2 : 1)), planta: cTurbio.clone().multiplyScalar(lTop * (oscuro ? 1.2 : 1)), clara: cClara.clone().multiplyScalar(lTop * 1.05) };
 
         // ================= la mancha turbia frente a cada desagüe crudo (respira) y los anillos que salen de la boca
+        // mancha_base: 1 = la de siempre; menos = más chica y más diluida en el agua; 0 = sin mancha ni anillos (el lago queda limpio)
         const manchas = [], anillos = [];
         DES.forEach((g, k) => {
-          const R = 15 + 4 * hz(k, 90), cu = R * 0.55 + 1.5, cv = g + 3 * (hz(k, 91) - 0.5), a = nueva(), n = 40, NR = 6;
+          if (MB <= 0.001) return;
+          const R = (15 + 4 * hz(k, 90)) * (0.45 + 0.55 * MB), cu = R * 0.55 + 1.5, cv = g + 3 * (hz(k, 91) - 0.5), a = nueva(), n = 40, NR = 6;
           const borde = (th) => R * (0.78 + 0.3 * ruido(Math.cos(th) * 3 + k * 7, Math.sin(th) * 3, 1.3, 92)) * (Math.cos(th) < 0 ? 0.5 + 0.5 * (1 + Math.cos(th)) : 1);
           const C = E(cu, cv, HA + 0.012);
           for (let rg = 0; rg < NR; rg++) for (let i = 0; i < n; i++) {
             const a0 = TAU * i / n, a1 = TAU * (i + 1) / n, f0 = rg / NR, f1 = (rg + 1) / NR;
-            const ca = cTurbio.clone().lerp(cAguaB, Math.pow(f0, 1.6)), cb = cTurbio.clone().lerp(cAguaB, Math.pow(f1, 1.6));
+            const ca = cTurbio.clone().lerp(cAguaB, 1 - MB * (1 - Math.pow(f0, 1.6))), cb = cTurbio.clone().lerp(cAguaB, 1 - MB * (1 - Math.pow(f1, 1.6)));
             const P = (f, th) => E(cu + f * borde(th) * Math.cos(th) * 0.8, cv + f * borde(th) * Math.sin(th) * 1.25, HA + 0.012), q = a.pos.length / 3, l = sombra(0, 1, 0);
             for (const [Q, c] of [[P(f0, a0), ca], [P(f1, a0), cb], [P(f1, a1), cb], [P(f0, a1), ca]]) { a.pos.push(Q[0], Q[1], Q[2]); a.col.push(c.r * l, c.g * l, c.b * l); }
             a.idx.push(q, q + 1, q + 2, q, q + 2, q + 3);
@@ -455,7 +459,7 @@
             const b = nueva(), nn = 28;
             for (let i = 0; i < nn; i++) { const a0 = TAU * i / nn, a1 = TAU * (i + 1) / nn; cara(b, [[0.86 * Math.cos(a0), 0, 0.86 * Math.sin(a0)], [Math.cos(a0), 0, Math.sin(a0)], [Math.cos(a1), 0, Math.sin(a1)], [0.86 * Math.cos(a1), 0, 0.86 * Math.sin(a1)]], cTurbio.clone().multiplyScalar(0.8), [0, 1, 0]); }
             const mm = new THREE.Mesh(malla.geometria(b), malla.material({ alfa: 0.6, desfase: 4 })); mm.frustumCulled = false; mm.renderOrder = 3; scene.add(mm);
-            anillos.push({ m: mm, P: E(1.2, g, HA + 0.02), ph: j * 0.5 + hz(k, 94) });
+            anillos.push({ m: mm, P: E(1.2, g, HA + 0.02), ph: j * 0.5 + hz(k, 94), a: MB });
           }
         });
         // ================= los chorros de las bocas: gotas que caen de la boca a la arena
@@ -537,7 +541,7 @@
         for (const A of s.anillos) {
           const f = (((t / 5 + A.ph) % 1) + 1) % 1, R = (1.5 + 13 * f) * s.M;
           A.m.position.set(A.P[0], A.P[1], A.P[2]); A.m.scale.set(R, 1, R * 1.3); A.m.rotation.set(0, s.r, 0);
-          A.m.material.uniforms.uAlfa.value = 0.55 * (1 - f) * Math.min(1, f * 6);
+          A.m.material.uniforms.uAlfa.value = 0.55 * A.a * (1 - f) * Math.min(1, f * 6);
         }
         // ---- las gotas de los chorros: de la boca a la arena (caída con gravedad), en bucle
         for (const G of s.gotas) {

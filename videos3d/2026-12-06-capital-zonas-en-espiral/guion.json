@@ -1,0 +1,4444 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "hoy",
+      "secuencia": 1,
+      "texto": "Las zonas de la Ciudad de Guatemala llegan a la veinticinco, pero son veintidós.",
+      "titular": {
+        "texto": "Zonas hasta la 25, pero solo 22"
+      },
+      "camara": [
+        {
+          "mira": "zona-1",
+          "azimut": 0,
+          "elevacion": 74,
+          "dist_m": 4200
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.505,
+            14.618
+          ],
+          "azimut": 0,
+          "elevacion": 66,
+          "dist_m": 8800
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.2,
+          "tipo": "resaltar",
+          "pieza": "ciudad",
+          "elemento": "ciudad.zona-1",
+          "sfx": "lampara"
+        },
+        {
+          "t": 0,
+          "dur": 6.5,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "encender",
+          "de": 0,
+          "a": 1,
+          "curva": "lineal"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "son veintidós",
+          "valor": "22",
+          "rotulo": "zonas, numeradas hasta la 25",
+          "cifra": "zonas-c01",
+          "dura": 2.8
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "hechos": [
+        "visual-hoy-h01"
+      ]
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "hoy",
+      "texto": "Faltan las zonas 20, 22 y 23. ¿Quién se saltó esos tres números?",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.505,
+            14.612
+          ],
+          "azimut": 0,
+          "elevacion": 58,
+          "dist_m": 9000
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "¿Quién se saltó esos tres números?",
+          "dur": 2.6,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "limite",
+          "de": 0,
+          "a": 1,
+          "sfx": "grave"
+        }
+      ],
+      "hechos": [
+        "visual-hoy-h02"
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "damero",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "La ciudad se trazó en 1776 como un damero alrededor de una plaza.",
+      "titular": {
+        "kicker": "Ciudad de Guatemala",
+        "texto": "El viejo damero del centro",
+        "hasta": 3
+      },
+      "camara": [
+        {
+          "mira": "damero.plaza",
+          "azimut": 200,
+          "elevacion": 40,
+          "dist_m": 520
+        },
+        {
+          "al": "fin",
+          "mira": "damero.plaza",
+          "azimut": 215,
+          "elevacion": 32,
+          "dist_m": 380
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "alrededor de una plaza",
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "damero.plaza",
+          "sfx": "foco"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "alrededor de una plaza",
+          "dura": 2.6,
+          "tipo": "pulso",
+          "sobre": [
+            "damero.plaza"
+          ],
+          "radio_m": 40
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "alrededor de una plaza",
+          "lugar": "damero.plaza",
+          "texto": "Plaza mayor",
+          "sub": "1776",
+          "alto": 30
+        }
+      ],
+      "hechos": [
+        "visual-centro-h01"
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "damero",
+      "texto": "En 1877, sus calles cambiaron el nombre por un número: el damero quedó en 12 avenidas en un sentido y 18 calles en el otro.",
+      "camara": [
+        {
+          "dice": "el damero quedó en 12 avenidas",
+          "mira": "damero.plaza",
+          "azimut": 230,
+          "elevacion": 48,
+          "dist_m": 560
+        },
+        {
+          "al": "fin",
+          "mira": "damero.plaza",
+          "azimut": 245,
+          "elevacion": 44,
+          "dist_m": 520
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "por un número",
+          "dur": 2.6,
+          "tipo": "resaltar",
+          "lugar": "damero.plaza",
+          "sfx": "marcador"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "12 avenidas",
+          "valor": "12",
+          "rotulo": "avenidas y 18 calles",
+          "cifra": "crecer-c17",
+          "fuente": "Gellert",
+          "dura": 3.4
+        }
+      ],
+      "hechos": [
+        "visual-centro-h08"
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "damero",
+      "texto": "En 1880, la mayor parte de la ciudad todavía vivía en ese damero.",
+      "camara": [
+        {
+          "dice": "la mayor parte de la ciudad",
+          "mira": "damero.portal",
+          "azimut": 232,
+          "elevacion": 30,
+          "dist_m": 240
+        },
+        {
+          "al": "fin",
+          "mira": "damero.mercado",
+          "azimut": 218,
+          "elevacion": 24,
+          "dist_m": 130
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "la mayor parte de la ciudad",
+          "lugar": "damero.portal",
+          "texto": "1880",
+          "sub": "La ciudad vive en el damero",
+          "alto": 20
+        }
+      ],
+      "hechos": [
+        "visual-centro-c01"
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "bulevar",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Pero la ciudad está sobre una meseta rodeada de barrancos, y al norte quedan más cerca: por eso se salió del damero hacia el sur.",
+      "titular": {
+        "kicker": "Ciudad de Guatemala",
+        "texto": "La ciudad sale hacia el sur",
+        "hasta": 6
+      },
+      "camara": [
+        {
+          "mira": "bulevar.fuente-3",
+          "azimut": 185,
+          "elevacion": 22,
+          "dist_m": 110
+        },
+        {
+          "dice": "hacia el sur",
+          "al": "fin",
+          "mira": "bulevar.fuente-3",
+          "azimut": 178,
+          "elevacion": 20,
+          "dist_m": 75
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "por eso se salió del damero hacia el sur",
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "pieza": "bulevar",
+          "elemento": "fuente-3",
+          "sfx": "whoosh"
+        }
+      ],
+      "hechos": [
+        "visual-hoy-h05"
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "bulevar",
+      "texto": "Y en 1892, el presidente Reina Barrios abrió hacia el sur un bulevar inspirado en los Campos Elíseos de París: hoy es la avenida La Reforma.",
+      "camara": [
+        {
+          "dice": "abrió hacia el sur",
+          "mira": "bulevar.tramo-2",
+          "azimut": 180,
+          "elevacion": 24,
+          "dist_m": 90
+        },
+        {
+          "dice": "de París",
+          "mira": "bulevar.tramo-4",
+          "azimut": 185,
+          "elevacion": 24,
+          "dist_m": 145
+        },
+        {
+          "al": "fin",
+          "mira": "bulevar.plaza",
+          "azimut": 180,
+          "elevacion": 28,
+          "dist_m": 140
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "Y en 1892",
+          "valor": "1892",
+          "rotulo": "se abre el bulevar",
+          "cifra": "anio-1892",
+          "fuente": "Prensa Libre",
+          "dura": 2.6
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "inspirado en los Campos Elíseos de París",
+          "lugar": "bulevar.tramo-4",
+          "texto": "El bulevar",
+          "sub": "Inspirado en los Campos Elíseos",
+          "dura": 2.8,
+          "alto": 10
+        }
+      ],
+      "hechos": [
+        "visual-bulevar-h02",
+        "crecer-h07"
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "bulevar",
+      "texto": "Desde la Navidad de 1917, una serie de terremotos echó abajo buena parte de la ciudad.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "bulevar.plaza",
+          "azimut": 178,
+          "elevacion": 26,
+          "dist_m": 160
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "una serie de terremotos",
+          "dur": 6.0,
+          "tipo": "terremoto",
+          "pieza": "bulevar",
+          "intensidad": 0.85,
+          "danos": 0.45,
+          "centro": "bulevar.plaza",
+          "radio_m": 320,
+          "lugares": [
+            "bulevar.palacio-frente",
+            "bulevar.palacio-ala-este"
+          ],
+          "refugio": "bulevar.plaza",
+          "radio_refugio_m": 30,
+          "polvo": true,
+          "personas": 12
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "Desde la Navidad de 1917",
+          "valor": "1917",
+          "rotulo": "los terremotos",
+          "cifra": "anio-1917",
+          "fuente": "Peláez Almengor (USAC-CEUR)",
+          "dura": 2.8
+        }
+      ],
+      "hechos": [
+        "visual-bulevar-h14",
+        "crecer-h13",
+        "crecer-h30"
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "bulevar",
+      "texto": "La ciudad se rehízo llenando los cantones del sur.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "bulevar.palacio",
+          "azimut": 180,
+          "elevacion": 42,
+          "dist_m": 460,
+          "dice": "llenando los cantones del sur"
+        }
+      ],
+      "hechos": [
+        "crecer-h24"
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "oficina",
+      "transicion": "oscuro",
+      "texto": "En 1949, la Municipalidad puso al ingeniero Raúl Aguilar Batres al frente de su oficina de planificación.",
+      "titular": {
+        "kicker": "1949",
+        "texto": "La oficina de planificación",
+        "hasta": 10
+      },
+      "camara": [
+        {
+          "mira": "oficina.oficina",
+          "azimut": 0,
+          "elevacion": 26,
+          "dist_m": 22
+        },
+        {
+          "dice": "Raúl Aguilar Batres",
+          "al": "fin",
+          "mira": "oficina.ventanal",
+          "azimut": 10,
+          "elevacion": 18,
+          "dist_m": 9
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "al frente de su oficina",
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "oficina.ventanal",
+          "sfx": "papel"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Raúl Aguilar Batres",
+          "lugar": "oficina.ventanal",
+          "texto": "Raúl Aguilar Batres",
+          "sub": "Jefe de planificación"
+        }
+      ],
+      "hechos": [
+        "visual-oficina-h01"
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "oficina",
+      "texto": "Para 1950, en el viejo damero vivía solo el 27 por ciento de la ciudad.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "oficina.mesa-plano",
+          "azimut": 0,
+          "elevacion": 24,
+          "dist_m": 16
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "el 27 por ciento",
+          "valor": "27 %",
+          "rotulo": "de la ciudad vivía en el centro en 1950",
+          "cifra": "crecer-c16",
+          "fuente": "Gellert",
+          "dura": 4.0
+        }
+      ],
+      "hechos": []
+    },
+    {
+      "n": 12,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "oficina",
+      "texto": "Aguilar Batres diseñó las zonas y la manera de numerar calles, avenidas y casas.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "oficina.mesa-plano",
+          "azimut": 5,
+          "elevacion": 34,
+          "dist_m": 11
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Aguilar Batres diseñó las zonas",
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "oficina",
+          "nombre": "desenrollar",
+          "de": 0,
+          "a": 1,
+          "sfx": "papel"
+        }
+      ],
+      "hechos": [
+        "visual-oficina-h02"
+      ]
+    },
+    {
+      "n": 13,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "oficina",
+      "texto": "Partió de una cuadrícula de calles y avenidas, y de ella salió una espiral: un eje que puede crecer sin límite.",
+      "camara": [
+        {
+          "dice": "y de ella salió una espiral",
+          "mira": "oficina.mesa-plano",
+          "azimut": 10,
+          "elevacion": 60,
+          "dist_m": 6.5,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": "oficina.mesa-plano",
+          "azimut": 0,
+          "elevacion": 34,
+          "dist_m": 16.2
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "y de ella salió una espiral",
+          "dur": 4.0,
+          "tipo": "fase",
+          "pieza": "oficina",
+          "nombre": "espiral",
+          "de": 0,
+          "a": 1,
+          "sfx": "marcador"
+        }
+      ],
+      "hechos": [
+        "visual-oficina-h02"
+      ]
+    },
+    {
+      "n": 14,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 5,
+      "mundo": "espiral",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "En el viejo damero quedó la zona {1:m}, y en el antiguo pueblo de Jocotenango, que la ciudad se anexó en 1879, la zona 2.",
+      "titular": {
+        "kicker": "El plano de 1954",
+        "texto": "Las zonas en espiral",
+        "hasta": 14
+      },
+      "camara": [
+        {
+          "mira": "zona-1",
+          "azimut": 0,
+          "elevacion": 68,
+          "dist_m": 2600
+        },
+        {
+          "dice": "y en el antiguo pueblo de Jocotenango",
+          "al": "fin",
+          "mira": [
+            -90.51536,
+            14.62926
+          ],
+          "azimut": 0,
+          "elevacion": 62,
+          "dist_m": 7800
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.1,
+          "dur": 1.0,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "encender",
+          "de": 0,
+          "a": 0.0476,
+          "sfx": "papel"
+        },
+        {
+          "t": 0.4,
+          "dur": 7.5,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "espiral",
+          "de": 0,
+          "a": 0.15,
+          "curva": "lineal"
+        },
+        {
+          "dice": "la zona 2",
+          "dur": 1.2,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "encender",
+          "de": 0.0476,
+          "a": 0.0952
+        },
+        {
+          "dice": "la zona 2",
+          "dur": 2.2,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "zona-2",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "zona-1",
+          "texto": "Zona 1",
+          "sub": "El viejo damero",
+          "dura": 2.0,
+          "dice": "quedó la zona {1:m}"
+        }
+      ],
+      "hechos": [
+        "visual-espiral-h02",
+        "crecer-h02"
+      ],
+      "cifras": [
+        {
+          "dice": "se anexó en 1879",
+          "valor": "1879",
+          "rotulo": "la ciudad se anexa Jocotenango",
+          "cifra": "anio-1879",
+          "dura": 2.6
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 5,
+      "mundo": "espiral",
+      "texto": "De la zona 2 a la 6 le dan la vuelta al centro, y de la 7 a la 14 siguen hacia el sur.",
+      "camara": [
+        {
+          "mira": [
+            -90.51536,
+            14.62926
+          ],
+          "azimut": 0,
+          "elevacion": 62,
+          "dist_m": 7800,
+          "dice": "al centro",
+          "para": true
+        },
+        {
+          "mira": [
+            -90.5265,
+            14.60574
+          ],
+          "azimut": 0,
+          "elevacion": 62,
+          "dist_m": 8800,
+          "dice": "a la 14",
+          "para": true
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "De la zona 2 a la 6",
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "encender",
+          "de": 0.0952,
+          "a": 0.2857,
+          "curva": "lineal",
+          "sfx": "marcador"
+        },
+        {
+          "dice": "de la 7 a la 14",
+          "dur": 0.6,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "encender",
+          "de": 0.2857,
+          "a": 0.4286,
+          "curva": "lineal",
+          "sfx": "sello"
+        },
+        {
+          "dice": "De la zona 2 a la 6",
+          "dur": 5.5,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "espiral",
+          "de": 0.15,
+          "a": 0.4,
+          "curva": "lineal"
+        },
+        {
+          "dice": "siguen",
+          "dur": 0.6,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "encender",
+          "de": 0.4286,
+          "a": 0.5714,
+          "curva": "lineal"
+        }
+      ],
+      "hechos": [
+        "visual-espiral-h02"
+      ],
+      "marcas": [
+        {
+          "dice": "le dan",
+          "lugar": "ciudad.numero-5",
+          "texto": "Zona 5",
+          "dura": 1.2,
+          "alto": 90
+        },
+        {
+          "dice": "a la 6",
+          "lugar": "ciudad.numero-4",
+          "texto": "Zona 4",
+          "dura": 1.2,
+          "alto": 90
+        },
+        {
+          "dice": "De la zona 2",
+          "lugar": "ciudad.numero-2",
+          "texto": "Zona 2",
+          "dura": 1.2,
+          "alto": 90
+        },
+        {
+          "dice": "De la zona 2",
+          "lugar": "ciudad.numero-3",
+          "texto": "Zona 3",
+          "dura": 1.2,
+          "alto": 90
+        },
+        {
+          "dice": "le dan",
+          "lugar": "ciudad.numero-6",
+          "texto": "Zona 6",
+          "dura": 1.2,
+          "alto": 90
+        },
+        {
+          "dice": "la 7",
+          "lugar": "ciudad.numero-7",
+          "texto": "Zona 7",
+          "dura": 1.2,
+          "alto": 90
+        },
+        {
+          "dice": "la 7",
+          "lugar": "ciudad.numero-8",
+          "texto": "Zona 8",
+          "dura": 1.2,
+          "alto": 90
+        },
+        {
+          "dice": "la 7",
+          "lugar": "ciudad.numero-9",
+          "texto": "Zona 9",
+          "dura": 1.2,
+          "alto": 90
+        },
+        {
+          "dice": "siguen",
+          "lugar": "ciudad.numero-10",
+          "texto": "Zona 10",
+          "dura": 1.2,
+          "alto": 90
+        },
+        {
+          "dice": "siguen",
+          "lugar": "ciudad.numero-11",
+          "texto": "Zona 11",
+          "dura": 1.2,
+          "alto": 90
+        },
+        {
+          "dice": "siguen",
+          "lugar": "ciudad.numero-12",
+          "texto": "Zona 12",
+          "dura": 1.2,
+          "alto": 90
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 5,
+      "mundo": "espiral",
+      "texto": "Solo se contemplaron esas 14: lo demás no estaba urbanizado o era área verde.",
+      "camara": [
+        {
+          "mira": [
+            -90.5265,
+            14.60574
+          ],
+          "azimut": 0,
+          "elevacion": 62,
+          "dist_m": 8800,
+          "dice": "esas 14",
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.5,
+            14.615
+          ],
+          "azimut": 0,
+          "elevacion": 62,
+          "dist_m": 8600
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "lo demás no estaba urbanizado",
+          "dur": 4.0,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "limite",
+          "de": 0,
+          "a": 1,
+          "sfx": "lampara"
+        },
+        {
+          "t": 0.2,
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "espiral",
+          "de": 0.4,
+          "a": 0.5,
+          "curva": "lineal"
+        },
+        {
+          "dice": "Solo se contemplaron",
+          "dur": 0.6,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "encender",
+          "de": 0.5714,
+          "a": 0.6667,
+          "curva": "lineal"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "esas 14",
+          "valor": "14",
+          "rotulo": "zonas en 1954",
+          "cifra": "zonas-c04",
+          "fuente": "Prensa Libre"
+        }
+      ],
+      "hechos": [
+        "visual-espiral-h02"
+      ],
+      "marcas": [
+        {
+          "dice": "Solo se contemplaron",
+          "lugar": "ciudad.numero-13",
+          "texto": "Zona 13",
+          "dura": 1.2,
+          "alto": 90
+        },
+        {
+          "dice": "Solo se contemplaron",
+          "lugar": "ciudad.numero-14",
+          "texto": "Zona 14",
+          "dura": 1.2,
+          "alto": 90
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 5,
+      "mundo": "espiral",
+      "texto": "La espiral se pensó para seguir girando, contra las agujas del reloj, y sumar zonas cuando la ciudad creciera.",
+      "camara": [
+        {
+          "dice": "contra las agujas del reloj",
+          "mira": [
+            -90.5,
+            14.615
+          ],
+          "azimut": 12,
+          "elevacion": 63,
+          "dist_m": 8800
+        },
+        {
+          "dice": "y sumar zonas",
+          "al": "fin",
+          "mira": [
+            -90.495,
+            14.615
+          ],
+          "azimut": 24,
+          "elevacion": 64,
+          "dist_m": 9000
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "seguir girando",
+          "dur": 6.5,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "espiral",
+          "de": 0.5,
+          "a": 0.8,
+          "curva": "lineal"
+        }
+      ],
+      "hechos": [
+        "visual-espiral-h01",
+        "visual-espiral-h03"
+      ]
+    },
+    {
+      "n": 18,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 5,
+      "mundo": "espiral",
+      "texto": "Y creció: tras los censos de 1964 entraron 7 más: las zonas 16, 17, 18, 19, {21:m}, 24 y 25.",
+      "camara": [
+        {
+          "dice": "Y creció",
+          "mira": [
+            -90.49,
+            14.62
+          ],
+          "azimut": 10,
+          "elevacion": 62,
+          "dist_m": 7500
+        },
+        {
+          "dice": "las zonas 16",
+          "mira": [
+            -90.5,
+            14.625
+          ],
+          "azimut": -20,
+          "elevacion": 60,
+          "dist_m": 7500
+        },
+        {
+          "dice": "{21:m}, 24 y 25",
+          "al": "fin",
+          "mira": [
+            -90.52,
+            14.62
+          ],
+          "azimut": -20,
+          "elevacion": 62,
+          "dist_m": 9000
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "entraron 7 más",
+          "dur": 5.5,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "encender",
+          "de": 0.6667,
+          "a": 1,
+          "curva": "lineal",
+          "sfx": "marcador"
+        },
+        {
+          "dice": "Y creció",
+          "dur": 9.0,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "espiral",
+          "de": 0.8,
+          "a": 1,
+          "curva": "lineal"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "entraron 7 más",
+          "valor": "7",
+          "rotulo": "zonas más tras los censos de 1964",
+          "cifra": "zonas-c07",
+          "fuente": "Prensa Libre"
+        }
+      ],
+      "hechos": [
+        "visual-espiral-h04"
+      ]
+    },
+    {
+      "n": 19,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 5,
+      "mundo": "espiral",
+      "texto": "La zona 19 quedó como una isla, rodeada de colonias de Mixco.",
+      "camara": [
+        {
+          "dice": "una isla",
+          "mira": [
+            -90.5493,
+            14.649
+          ],
+          "azimut": -85,
+          "elevacion": 42,
+          "dist_m": 9000
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.5493,
+            14.649
+          ],
+          "azimut": -95,
+          "elevacion": 44,
+          "dist_m": 9000
+        }
+      ],
+      "hechos": [
+        "visual-espiral-h06"
+      ],
+      "eventos": [
+        {
+          "dur": 1.6,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "zona-19",
+          "de": 0,
+          "a": 1,
+          "sfx": "alfiler",
+          "dice": "una isla"
+        },
+        {
+          "dice": "rodeada",
+          "dur": 1.2,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "vecinos",
+          "de": 0,
+          "a": 1
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 6,
+      "mundo": "valle",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "¿Y las que faltan? Según la Municipalidad, nadie se las saltó: no fue un error de cálculo, sino el resultado de medir los límites de la ciudad.",
+      "titular": {
+        "kicker": "La pregunta",
+        "texto": "¿Quién se saltó esos tres números?",
+        "hasta": 20
+      },
+      "camara": [
+        {
+          "mira": "guatemala",
+          "azimut": 0,
+          "elevacion": 60,
+          "dist_km": 24
+        },
+        {
+          "dice": "Según la Municipalidad",
+          "mira": "guatemala",
+          "azimut": 10,
+          "elevacion": 56,
+          "dist_km": 30
+        },
+        {
+          "dice": "medir los límites de la ciudad",
+          "al": "fin",
+          "mira": [
+            -90.53,
+            14.6
+          ],
+          "azimut": -6,
+          "elevacion": 50,
+          "dist_km": 42
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "medir los límites de la ciudad",
+          "dur": 2.4,
+          "tipo": "trazar",
+          "trazo": "lim-guatemala",
+          "sfx": "marcador"
+        },
+        {
+          "dice": "medir los límites de la ciudad",
+          "dur": 1.6,
+          "tipo": "encender",
+          "lugares": [
+            "guatemala"
+          ]
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "¿Y las que faltan?",
+          "lugar": "guatemala",
+          "texto": "Ciudad de Guatemala"
+        }
+      ],
+      "hechos": [
+        "zonas-h07"
+      ]
+    },
+    {
+      "n": 21,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 6,
+      "mundo": "valle",
+      "texto": "Según esa explicación, las zonas 20, 22 y 23 caían en municipios vecinos, no en la capital.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.55,
+            14.6
+          ],
+          "azimut": 0,
+          "elevacion": 55,
+          "dist_km": 57
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "municipios vecinos",
+          "dur": 2.0,
+          "tipo": "trazar",
+          "trazo": "lim-mixco"
+        },
+        {
+          "dice": "municipios vecinos",
+          "dur": 2.0,
+          "tipo": "trazar",
+          "trazo": "lim-chinautla"
+        },
+        {
+          "dice": "municipios vecinos",
+          "dur": 2.0,
+          "tipo": "trazar",
+          "trazo": "lim-santa-catarina-pinula"
+        },
+        {
+          "dice": "municipios vecinos",
+          "dur": 2.0,
+          "tipo": "trazar",
+          "trazo": "lim-petapa"
+        },
+        {
+          "dice": "municipios vecinos",
+          "dur": 2.0,
+          "tipo": "trazar",
+          "trazo": "lim-villa-nueva"
+        },
+        {
+          "dice": "municipios vecinos",
+          "dur": 2.0,
+          "tipo": "encender",
+          "lugares": [
+            "mixco",
+            "villa-nueva",
+            "san-miguel-petapa",
+            "santa-catarina-pinula",
+            "chinautla"
+          ],
+          "sfx": "lampara"
+        }
+      ],
+      "hechos": [
+        "visual-espiral-h08",
+        "zonas-h20",
+        "zonas-h25"
+      ],
+      "marcas": [
+        {
+          "dice": "municipios vecinos",
+          "lugar": "mixco",
+          "texto": "Mixco",
+          "dura": 1.2
+        },
+        {
+          "dice": "municipios vecinos",
+          "lugar": "chinautla",
+          "texto": "Chinautla",
+          "dura": 1.2
+        },
+        {
+          "dice": "municipios vecinos",
+          "lugar": "villa-nueva",
+          "texto": "Villa Nueva",
+          "dura": 1.2
+        },
+        {
+          "dice": "no en la capital",
+          "lugar": "santa-catarina-pinula",
+          "texto": "Santa Catarina Pinula",
+          "dura": 1.5
+        },
+        {
+          "dice": "no en la capital",
+          "lugar": "san-miguel-petapa",
+          "texto": "San Miguel Petapa",
+          "dura": 1.5
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 6,
+      "mundo": "valle",
+      "texto": "Y del otro lado del límite, Mixco lleva su propia cuenta: 11 zonas. Villa Nueva también numera las suyas.",
+      "camara": [
+        {
+          "dice": "Mixco lleva su propia cuenta",
+          "mira": [
+            -90.606,
+            14.69
+          ],
+          "azimut": 0,
+          "elevacion": 55,
+          "dist_km": 46.0
+        },
+        {
+          "dice": "Villa Nueva también numera las suyas",
+          "al": "fin",
+          "mira": "villa-nueva",
+          "azimut": 0,
+          "elevacion": 55,
+          "dist_km": 30
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "Mixco lleva su propia cuenta",
+          "dura": 2.6,
+          "tipo": "pulso",
+          "sobre": [
+            "mixco"
+          ],
+          "radio_m": 2500
+        },
+        {
+          "dice": "Villa Nueva también numera las suyas",
+          "dura": 2.6,
+          "tipo": "pulso",
+          "sobre": [
+            "villa-nueva"
+          ],
+          "radio_m": 2500
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Mixco lleva su propia cuenta",
+          "lugar": "mixco",
+          "texto": "Mixco",
+          "alto": 0
+        },
+        {
+          "dice": "Villa Nueva también numera las suyas",
+          "lugar": "villa-nueva",
+          "texto": "Villa Nueva"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "11 zonas",
+          "valor": "11",
+          "rotulo": "zonas de Mixco",
+          "cifra": "zonas-c08",
+          "hasta_dice": "Villa Nueva también"
+        }
+      ],
+      "hechos": [
+        "visual-hoy-h07",
+        "zonas-h16",
+        "zonas-h17"
+      ]
+    },
+    {
+      "n": 23,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 7,
+      "mundo": "hoy",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "La calzada que entra desde el sur lleva el nombre del autor de la espiral, Raúl Aguilar Batres. Las zonas terminan en el límite; la ciudad, no.",
+      "final": "Las zonas terminan en el límite de la capital. La ciudad, no.",
+      "invitacion": "Sígueme: en la tercera parte, dónde quedó la ciudad que ya no cupo.",
+      "velo_dice": "Sígueme: en la tercera parte",
+      "camara": [
+        {
+          "mira": [
+            -90.524,
+            14.606
+          ],
+          "azimut": 0,
+          "elevacion": 64,
+          "dist_m": 8800
+        },
+        {
+          "dice": "Las zonas terminan en el límite",
+          "mira": [
+            -90.545,
+            14.628
+          ],
+          "azimut": -70,
+          "elevacion": 56,
+          "dist_m": 9000
+        },
+        {
+          "dice": "Sígueme: en la tercera parte",
+          "al": "fin",
+          "mira": "zona-1",
+          "azimut": 0,
+          "elevacion": 74,
+          "dist_m": 4200
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 0.3,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "encender",
+          "de": 1,
+          "a": 1,
+          "sfx": "ninguno"
+        },
+        {
+          "dice": "La calzada que entra desde el sur",
+          "dur": 2.6,
+          "tipo": "resaltar",
+          "pieza": "ciudad",
+          "elemento": "ciudad.calzada",
+          "sfx": "lampara"
+        },
+        {
+          "dice": "el nombre del autor de la espiral",
+          "dur": 5.0,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "espiral",
+          "de": 0,
+          "a": 1,
+          "curva": "lineal"
+        },
+        {
+          "dice": "Las zonas terminan en el límite",
+          "dur": 2.0,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "limite",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dice": "Las zonas terminan en el límite",
+          "dur": 1.8,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "vecinos",
+          "de": 0,
+          "a": 0.5
+        },
+        {
+          "dice": "la ciudad, no",
+          "dur": 6.0,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "vecinos",
+          "de": 0.5,
+          "a": 1
+        }
+      ],
+      "hechos": [
+        "visual-hoy-h03",
+        "visual-hoy-h04",
+        "zonas-h15"
+      ],
+      "consecuencia": {
+        "quien": "ciudad",
+        "verbo": "sigue"
+      },
+      "marcas": [
+        {
+          "dice": "lleva el nombre del autor de la espiral",
+          "lugar": "ciudad.calzada",
+          "texto": "Calzada Raúl Aguilar Batres",
+          "sub": "La entrada desde el sur",
+          "dura": 3.6
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "contorno",
+    "razon": "Parte 2 de 3: hereda de la parte 1 el estilo global contorno y la paleta jacaranda, y el usuario pidió la ciudad de cerca (las zonas, el crecimiento, la espiral) en contorno y los mapas de país en papel. Contorno lleva la idea visual: las zonas como una lámina de tinta y colores planos sobre la ciudad, que se lee como plano y no como foto, y un 1892 y un 1950 que ya no existen dibujados como reconstrucción. El segundo mejor para las escenas de cerca era plano (línea clara sobre azul, retícula), que dibuja bien un plano de zonificación, pero rompe la serie y su azul técnico no separa el bulevar de 1892 ni la oficina de 1950 de la ciudad de hoy. El mundo valle va en papel, como el mapa de la parte 1 (altiplano): solo usa luces, encender, pulso y etiquetas sobre lugares fijos del set, que Blender dibuja; el segundo mejor para ese mapa era contorno en three.js (más barato), pero la serie ya fijó el papel para sus mapas.",
+    "confianza": "alta",
+    "candidatos": [
+      "contorno"
+    ],
+    "propuesta_por_mundo": {
+      "hoy": "contorno",
+      "centro": "contorno",
+      "bulevar": "contorno",
+      "oficina": "contorno",
+      "espiral": "contorno",
+      "valle": "papel"
+    }
+  },
+  "idea_visual": "La ciudad de hoy dibujada en tinta, partida en sus zonas, que se encienden una tras otra en espiral desde el viejo damero de la zona 1 hasta el borde del municipio: la cuenta llega a la 25 y en la 20, la 22 y la 23 no se enciende nada.",
+  "protagonista": "ciudad",
+  "mundos": {
+    "hoy": {
+      "escala": "ciudad",
+      "set": "capital",
+      "exageracion": 1.5,
+      "estilo": "contorno",
+      "sonido": "amb-ciudad",
+      "protagonista": "ciudad",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ciudad",
+          "tipo": "zonasespiral",
+          "vestido": "hoy",
+          "limites": "sesiones/video3d-capital-zonas-en-espiral/osm_zonas_limites.json",
+          "encendidas": [],
+          "espiral": 0,
+          "carros": 0.85,
+          "techos": 0.7,
+          "vecinos": [
+            "mixco",
+            "villa-nueva"
+          ],
+          "vecinos_encendidos": []
+        }
+      ],
+      "notas": "Gancho y cierre (el cierre vuelve al mundo del gancho, C3D13). Las 22 zonas con sus límites reales de OpenStreetMap (osm_zonas_limites.json, admin_level 8) se encienden por número en el gancho (lila encendida contra beige apagada) con la cámara que sube desde la zona 1; en el cierre siguen encendidas (fase «encender» fija en 1), la calzada Aguilar Batres se aviva entera con su marca, la espiral se dibuja sobre la ciudad y, con «Las zonas terminan en el límite», la cámara gira al poniente: el límite pulsa y se encienden las vías y techos de Mixco y luego Villa Nueva (la ciudad sigue más allá del límite, puente a la parte 3), sin que ninguna zona que falta se dibuje en un vecino. El velo de la frase final entra con la invitación, para que el encendido de los vecinos se vea.",
+      "escena": {
+        "que_pasa": "la Ciudad de Guatemala de hoy, partida en sus 22 zonas: la numeración llega a la 25 y en la 20, la 22 y la 23 no se enciende nada; en el cierre, la calzada que entra desde el sur y la ciudad que sigue más allá del límite",
+        "quien": "nadie",
+        "con_que": "las vías principales de OpenStreetMap, techos bajos genéricos, los límites de las zonas y del municipio, carros y buses en las vías principales y la calzada",
+        "se_mueve": "las zonas se encienden una tras otra por número; los carros y los buses corren por las vías principales y la calzada Aguilar Batres; el límite del municipio pulsa; en el cierre se encienden las calles de Mixco y Villa Nueva",
+        "sostiene": [
+          {
+            "que": "22 zonas hoy, con la numeración hasta la 25",
+            "hecho": "visual-hoy-h01"
+          },
+          {
+            "que": "la 20, la 22 y la 23 no existen: en la cuenta no se enciende nada",
+            "hecho": "visual-hoy-h02"
+          },
+          {
+            "que": "la calzada Aguilar Batres como la entrada desde el sur, con buses",
+            "hecho": "visual-hoy-h03"
+          },
+          {
+            "que": "la calzada sigue al sur hacia Villa Nueva, más allá del límite",
+            "hecho": "visual-hoy-h04"
+          },
+          {
+            "que": "Mixco con su propia cuenta de zonas (no continúa la de la capital: no se rotula)",
+            "hecho": "visual-hoy-h07"
+          },
+          {
+            "que": "los límites de las zonas y del municipio (OpenStreetMap y geoBoundaries, el pie los nombra)",
+            "generico": true
+          },
+          {
+            "que": "cuántos carros, buses y techos (ilustran, no cuentan)",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "damero": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "colinas",
+      "tamano_m": 3000,
+      "semilla": 1877,
+      "estilo": "contorno",
+      "sonido": "amb-pueblo",
+      "protagonista": "damero",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "damero",
+          "tipo": "ciudadcolonial",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "manzanas": 25,
+          "personas": 30,
+          "volcan_fondo": false,
+          "semilla": 1877
+        }
+      ],
+      "notas": "Esquema (reconstrucción ilustrativa): un damero colonial cualquiera alrededor de su plaza, no el trazado real calle por calle ni su número de manzanas. Sirve para 1776 (el recordatorio de la parte 1) y para 1877-1880 (casas bajas de teja con patios y portales, gente). Nombres genéricos en las marcas (plaza mayor). El empedrado y el mercado de la pieza son genéricos (el pavimento de 1877-1880 está en disputa: no se afirma). Sin carros. La zona 1 se nombra en el mundo espiral, no aquí.",
+      "escena": {
+        "que_pasa": "la ciudad de fines del siglo XIX en su damero alrededor de la plaza mayor: casas bajas de teja con patios, portales, la catedral y el palacio; gente en la plaza y en los portales; en 1877 sus calles reciben número",
+        "quien": "vecinos que caminan por la plaza y los portales, vendedores que atienden y un cargador",
+        "con_que": "puestos de mercado, una carreta y un carretón de mano",
+        "se_mueve": "la gente camina por la plaza y las calles, los vendedores atienden, el cargador baja sacos, el carretón da la vuelta a la plaza, el agua de la fuente cae",
+        "sostiene": [
+          {
+            "que": "el damero de calles trazadas a cordel alrededor de la plaza",
+            "hecho": "visual-centro-h01"
+          },
+          {
+            "que": "las calles numeradas en 1877",
+            "hecho": "visual-centro-h08"
+          },
+          {
+            "que": "casas bajas de uno y dos pisos con patios",
+            "hecho": "visual-centro-h04"
+          },
+          {
+            "que": "edificios de un piso con portales en arcada",
+            "hecho": "visual-centro-h05"
+          },
+          {
+            "que": "la mayor parte de la ciudad vivía en el centro en 1880",
+            "hecho": "visual-centro-c01"
+          },
+          {
+            "que": "la forma de la catedral, el palacio, la fuente y el mercado de la plaza",
+            "generico": true
+          },
+          {
+            "que": "el pavimento de las calles y cuánta gente",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un damero colonial cualquiera: el centro real de 1877-1880 no está dibujado calle por calle"
+      }
+    },
+    "bulevar": {
+      "escala": "ciudad",
+      "set": "capital",
+      "exageracion": 1.5,
+      "estilo": "contorno",
+      "sonido": "amb-pueblo",
+      "protagonista": "bulevar",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "bulevar",
+          "tipo": "bulevar1890",
+          "desde": [
+            -90.514801,
+            14.609813
+          ],
+          "hacia": [
+            -90.5166536,
+            14.5950971
+          ],
+          "estatuas": 8,
+          "carruajes": 8,
+          "paseantes": 20,
+          "grupos_paseantes": 8,
+          "escala_gente": 2,
+          "quintas": 8,
+          "palacio": true,
+          "semilla": 1,
+          "ancho_inicio_m": 70,
+          "ancho_fin_m": 70,
+          "estatua_ecuestre": true,
+          "edificios_publicos": true,
+          "quintas_sur": 3,
+          "paseantes_explanada": 18,
+          "carruajes_explanada": 3
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 1.0,
+          "radio_m": 1500,
+          "semilla": 1892
+        },
+        {
+          "id": "coche",
+          "tipo": "actor",
+          "objeto": "carruaje",
+          "camino": "bulevar.carruajes-1",
+          "pose": "trote",
+          "claves": [
+            {
+              "t": 0,
+              "s": "80%",
+              "vel_kmh": 12
+            }
+          ],
+          "tamano": 1.6
+        },
+        {
+          "id": "coche2",
+          "tipo": "actor",
+          "objeto": "carruaje",
+          "camino": "bulevar.carruajes-2",
+          "pose": "trote",
+          "claves": [
+            {
+              "t": 0,
+              "s": "8%",
+              "vel_kmh": 11
+            }
+          ],
+          "tamano": 1.6
+        },
+        {
+          "id": "paseante1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "camino": "bulevar.peatones-oeste",
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "78%",
+              "vel_kmh": 4
+            }
+          ],
+          "tamano": 1.8,
+          "variante": 4
+        },
+        {
+          "id": "paseante2",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "camino": "bulevar.peatones-oeste",
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "79%",
+              "vel_kmh": 4
+            }
+          ],
+          "tamano": 1.8,
+          "variante": 2
+        },
+        {
+          "id": "paseante3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "camino": "bulevar.peatones-este",
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "84%",
+              "vel_kmh": 4
+            }
+          ],
+          "tamano": 1.8,
+          "variante": 6
+        },
+        {
+          "id": "paseante4",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "camino": "bulevar.peatones-este",
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "85%",
+              "vel_kmh": 4
+            }
+          ],
+          "tamano": 1.8,
+          "variante": 3
+        }
+      ],
+      "notas": "El bulevar sobre el relieve del set: primero su jardín central (la última fuente), con carruajes y paseantes; la cámara lo recorre hacia el sur hasta la explanada del final, con la estatua ecuestre, los edificios públicos a los lados y el palacio al fondo (volumen genérico, sin nombrarse). Los terremotos de 1917-18 sacuden la explanada: caen el frente y un ala del palacio (no se afirma si cayó entero) y la gente se junta en la explanada, lejos de los muros; sin víctimas. Después la cámara se alza hacia el sur, donde quedan pocas quintas.",
+      "escena": {
+        "que_pasa": "el paseo abierto al sur de la ciudad en los 1890, con carruajes y paseantes entre jardines, árboles y algunas estatuas, que termina en una explanada con una estatua ecuestre frente a un palacio; en la Navidad de 1917 los terremotos lo sacuden, el palacio se viene abajo en parte y la gente se refugia en la explanada",
+        "quien": "paseantes a pie y cocheros",
+        "con_que": "carruajes de caballos, calzadas, jardines, árboles, estatuas, fuentes, la estatua ecuestre, edificios públicos a los lados y el palacio al final",
+        "se_mueve": "los carruajes van y vienen al trote por las calzadas, los paseantes caminan por las aceras y la explanada; en el terremoto el suelo tiembla, cae parte del palacio, sube el polvo y la gente se junta en la explanada",
+        "sostiene": [
+          {
+            "que": "dos calzadas centrales para carruajes y dos laterales para peatones",
+            "hecho": "visual-bulevar-h01"
+          },
+          {
+            "que": "el paseo inspirado en los Campos Elíseos",
+            "hecho": "visual-bulevar-h02"
+          },
+          {
+            "que": "el paseo lleno de árboles",
+            "hecho": "visual-bulevar-h03"
+          },
+          {
+            "que": "algunas esculturas, pocas y genéricas",
+            "hecho": "visual-bulevar-h05"
+          },
+          {
+            "que": "el sur casi vacío, con pocas quintas",
+            "hecho": "visual-bulevar-h10"
+          },
+          {
+            "que": "escombro tras los terremotos de 1917-18",
+            "hecho": "visual-bulevar-h14"
+          },
+          {
+            "que": "la plaza al final del bulevar con la estatua ecuestre frente al palacio",
+            "hecho": "visual-bulevar-h04"
+          },
+          {
+            "que": "edificios públicos grandes a los lados",
+            "hecho": "visual-bulevar-h06"
+          },
+          {
+            "que": "el palacio del final (volumen genérico) que cae en parte con los terremotos (la referencia visual lo permite; su sitio exacto y si cayó entero no se afirman)",
+            "generico": true
+          },
+          {
+            "que": "la gente que se junta en la explanada, a cielo abierto, lejos de los muros",
+            "generico": true
+          },
+          {
+            "que": "la forma de las fuentes, del palacio y de las quintas (genéricas de la pieza)",
+            "generico": true
+          },
+          {
+            "que": "cuántos carruajes y paseantes",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "oficina": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "horizonte": "ciudad",
+      "tamano_m": 600,
+      "semilla": 1949,
+      "estilo": "contorno",
+      "sonido": "amb-ciudad",
+      "protagonista": "oficina",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "oficina",
+          "tipo": "oficinaplanos",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "tamano": 1,
+          "mesas": 6,
+          "dibujantes": 6,
+          "oficinistas": 2,
+          "jefe": true,
+          "ciudad": true,
+          "semilla": 1
+        },
+        {
+          "id": "visita",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": "oficina.ventanal",
+          "lado_m": 1.6,
+          "rumbo": 90,
+          "pose": "hablar",
+          "variante": 3
+        }
+      ],
+      "notas": "Una oficina de planificación cualquiera de mediados del siglo XX (esquema: el plano de la mesa es de una ciudad genérica). Entra con oscuro (salto de 1917 a 1949). El rollo se desenrolla, la espiral se dibuja y el plano sube a la pared con la voz; sale con fundido del plano colgado a la lámina de la ciudad.",
+      "escena": {
+        "que_pasa": "una oficina municipal de planificación de mediados del siglo XX: dibujantes en sus mesas; en la mesa grande, el plano de una ciudad donde se traza una espiral que reparte zonas; al final el plano sube a la pared",
+        "quien": "el jefe de planificación, los dibujantes que trazan y dos ayudantes que cuelgan el plano",
+        "con_que": "mesas de dibujo, reglas T, escuadras, rollos de planos, una máquina de escribir",
+        "se_mueve": "los dibujantes trazan; el jefe deja el ventanal, camina a la mesa grande y señala; la tinta dibuja la espiral y los sectores se tiñen; los ayudantes cuelgan el plano",
+        "sostiene": [
+          {
+            "que": "un jefe de urbanismo municipal al frente, en 1949 (sin rostro ni parecido)",
+            "hecho": "visual-oficina-h01"
+          },
+          {
+            "que": "la espiral como eje directriz del sistema de calles y avenidas",
+            "hecho": "visual-oficina-h02"
+          },
+          {
+            "que": "el dibujo a mano con regla T y escuadra",
+            "hecho": "visual-oficina-h03"
+          },
+          {
+            "que": "la oficina, sus muebles, cuántos dibujantes y que el plano suba a la pared",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "no se halló cómo era la oficina municipal de planificación en 1949-1954: se dibuja una oficina de planificación cualquiera de la época, sin afirmar el lugar ni cuántos dibujantes tenía"
+      }
+    },
+    "espiral": {
+      "escala": "ciudad",
+      "set": "capital",
+      "exageracion": 1.5,
+      "estilo": "contorno",
+      "sonido": "ninguno",
+      "protagonista": "ciudad",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ciudad",
+          "tipo": "zonasespiral",
+          "vestido": "lamina",
+          "limites": "sesiones/video3d-capital-zonas-en-espiral/osm_zonas_limites.json",
+          "zonas": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "16",
+            "17",
+            "18",
+            "19",
+            "21",
+            "24",
+            "25"
+          ],
+          "encendidas": [],
+          "espiral": 0,
+          "vueltas": 2.5,
+          "inicio_rumbo": 90,
+          "color_espiral": "secundario",
+          "vecinos": [
+            "mixco"
+          ]
+        }
+      ],
+      "notas": "El mismo lugar que hoy en otro momento: la lámina del plano de 1954 (sin edificios). Se dibujan las 21 zonas cuya fecha se cuenta (1 a 14 en 1954; 16 a 19, 21, 24 y 25 tras 1964); la 15 no se dibuja porque no está verificado cuándo entró (1952 dice 15 zonas, 1954 dice 14). La fase «encender» va en orden numérico: j/21 a (j+1)/21 es la zona j-ésima (1/21 = la 1, 2/21 = la 2, 6/21 = hasta la 6, 9/21 = hasta la 9, 12/21 = hasta la 12, 14/21 = hasta la 14, 21/21 = las de 1964). Cada zona de la 2 a la 14 entra con su número (marca «Zona N» en «ciudad.numero-N», el lugar que publica zonasespiral para la toma de la lámina entera): la 1 a la 6 con la cámara quieta en el anillo ([-90.51536, 14.62926], 7.8 km) y la 7 a la 14 con la cámara al sur ([-90.5265, 14.60574], 8.8 km), nunca más de 3 a la vez (M3D4). Los límites son los de hoy (OSM). La espiral es idealizada. La 19 pulsa cuando la voz la nombra (fase-pulso «zona-19»: fuera de la caja del set, sin lugar para su número); de las siete de 1964 no hay lugar para la marca de la 17, 18, 19, 21, 24 ni 25, y la 16 cae en el pie y bajo la cifra «7»: se cuentan con la voz y la cifra.",
+      "escena": {
+        "que_pasa": "el sistema de 1954 sobre la ciudad: la zona 1 al centro, de la 2 a la 6 alrededor, de la 7 a la 14 hacia el sur; una espiral que gira contra las agujas del reloj y suma zonas cuando la ciudad crece: siete más tras los censos de 1964",
+        "quien": "nadie",
+        "con_que": "los límites de las zonas, la línea de la espiral, el relieve del valle y sus barrancos",
+        "se_mueve": "las zonas se encienden cuando la voz las nombra; la espiral se dibuja desde la zona 1; la cámara se aleja a medida que la espiral crece",
+        "sostiene": [
+          {
+            "que": "la espiral que parte de la zona 1 y suma zonas con el crecimiento",
+            "hecho": "visual-espiral-h01"
+          },
+          {
+            "que": "la zona 1 al centro, de la 2 a la 6 alrededor, de la 7 a la 14 hacia el sur; 14 en 1954",
+            "hecho": "visual-espiral-h02"
+          },
+          {
+            "que": "el giro contra las agujas del reloj",
+            "hecho": "visual-espiral-h03"
+          },
+          {
+            "que": "las siete zonas de 1964",
+            "hecho": "visual-espiral-h04"
+          },
+          {
+            "que": "la zona 19, isla dentro de Mixco",
+            "hecho": "visual-espiral-h06"
+          },
+          {
+            "que": "la 22 de 1972 contada dentro de la 21 (sin polígono)",
+            "hecho": "visual-espiral-h07"
+          },
+          {
+            "que": "la 20, la 22 y la 23 sin encender",
+            "hecho": "visual-espiral-h08"
+          },
+          {
+            "que": "los límites de las zonas (los de hoy, OSM)",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "la espiral es el eje directriz idealizado que describe la Municipalidad, no un trazo que pase por cada zona en un orden verificado"
+      }
+    },
+    "valle": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5,
+      "estilo": "papel",
+      "protagonista": "vecinos",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "vecinos",
+          "tipo": "luces",
+          "lugares": [
+            "guatemala",
+            "mixco",
+            "villa-nueva",
+            "san-miguel-petapa",
+            "santa-catarina-pinula",
+            "chinautla"
+          ],
+          "encendidas": false
+        },
+        {
+          "id": "lim-guatemala",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.5293,
+              14.6651
+            ],
+            [
+              -90.5362,
+              14.6576
+            ],
+            [
+              -90.5661,
+              14.6493
+            ],
+            [
+              -90.5659,
+              14.633
+            ],
+            [
+              -90.5728,
+              14.6286
+            ],
+            [
+              -90.5738,
+              14.625
+            ],
+            [
+              -90.5721,
+              14.597
+            ],
+            [
+              -90.579,
+              14.5793
+            ],
+            [
+              -90.5758,
+              14.5767
+            ],
+            [
+              -90.5612,
+              14.5803
+            ],
+            [
+              -90.5565,
+              14.5765
+            ],
+            [
+              -90.5551,
+              14.5679
+            ],
+            [
+              -90.5497,
+              14.5646
+            ],
+            [
+              -90.5556,
+              14.5554
+            ],
+            [
+              -90.5566,
+              14.5444
+            ],
+            [
+              -90.5469,
+              14.5435
+            ],
+            [
+              -90.5375,
+              14.5371
+            ],
+            [
+              -90.5319,
+              14.5538
+            ],
+            [
+              -90.5244,
+              14.56
+            ],
+            [
+              -90.5163,
+              14.5741
+            ],
+            [
+              -90.5042,
+              14.5775
+            ],
+            [
+              -90.4823,
+              14.5786
+            ],
+            [
+              -90.4715,
+              14.5936
+            ],
+            [
+              -90.4573,
+              14.5991
+            ],
+            [
+              -90.4464,
+              14.6095
+            ],
+            [
+              -90.4344,
+              14.6139
+            ],
+            [
+              -90.4226,
+              14.6109
+            ],
+            [
+              -90.391,
+              14.6198
+            ],
+            [
+              -90.3863,
+              14.6288
+            ],
+            [
+              -90.3908,
+              14.6682
+            ],
+            [
+              -90.3807,
+              14.7032
+            ],
+            [
+              -90.3841,
+              14.7083
+            ],
+            [
+              -90.3966,
+              14.7132
+            ],
+            [
+              -90.4142,
+              14.7084
+            ],
+            [
+              -90.4237,
+              14.7092
+            ],
+            [
+              -90.4339,
+              14.7067
+            ],
+            [
+              -90.4411,
+              14.7093
+            ],
+            [
+              -90.4447,
+              14.7064
+            ],
+            [
+              -90.4519,
+              14.7059
+            ],
+            [
+              -90.4606,
+              14.6942
+            ],
+            [
+              -90.4708,
+              14.6931
+            ],
+            [
+              -90.4715,
+              14.6883
+            ],
+            [
+              -90.4806,
+              14.6821
+            ],
+            [
+              -90.4844,
+              14.6732
+            ],
+            [
+              -90.5054,
+              14.6769
+            ],
+            [
+              -90.5293,
+              14.6651
+            ]
+          ],
+          "color": "linea",
+          "ancho_px": 5,
+          "brillo": true
+        },
+        {
+          "id": "lim-mixco",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.5251,
+              14.7075
+            ],
+            [
+              -90.537,
+              14.7098
+            ],
+            [
+              -90.5473,
+              14.7021
+            ],
+            [
+              -90.5565,
+              14.6905
+            ],
+            [
+              -90.5644,
+              14.6852
+            ],
+            [
+              -90.5759,
+              14.682
+            ],
+            [
+              -90.5851,
+              14.6719
+            ],
+            [
+              -90.6063,
+              14.6636
+            ],
+            [
+              -90.6181,
+              14.667
+            ],
+            [
+              -90.6299,
+              14.6636
+            ],
+            [
+              -90.6324,
+              14.6566
+            ],
+            [
+              -90.6385,
+              14.6532
+            ],
+            [
+              -90.6433,
+              14.6264
+            ],
+            [
+              -90.6331,
+              14.621
+            ],
+            [
+              -90.6333,
+              14.6171
+            ],
+            [
+              -90.6383,
+              14.6121
+            ],
+            [
+              -90.6365,
+              14.6002
+            ],
+            [
+              -90.6292,
+              14.5945
+            ],
+            [
+              -90.6137,
+              14.59
+            ],
+            [
+              -90.6129,
+              14.5827
+            ],
+            [
+              -90.5976,
+              14.5768
+            ],
+            [
+              -90.579,
+              14.5793
+            ],
+            [
+              -90.5721,
+              14.597
+            ],
+            [
+              -90.5738,
+              14.625
+            ],
+            [
+              -90.5728,
+              14.6286
+            ],
+            [
+              -90.5659,
+              14.633
+            ],
+            [
+              -90.5661,
+              14.6493
+            ],
+            [
+              -90.5588,
+              14.6525
+            ],
+            [
+              -90.547,
+              14.6532
+            ],
+            [
+              -90.5329,
+              14.6594
+            ],
+            [
+              -90.5293,
+              14.6651
+            ],
+            [
+              -90.5322,
+              14.6693
+            ],
+            [
+              -90.5282,
+              14.6796
+            ],
+            [
+              -90.5187,
+              14.6841
+            ],
+            [
+              -90.5159,
+              14.6881
+            ],
+            [
+              -90.5161,
+              14.6908
+            ],
+            [
+              -90.5228,
+              14.6945
+            ],
+            [
+              -90.5251,
+              14.7075
+            ]
+          ],
+          "color": "secundario",
+          "ancho_px": 3
+        },
+        {
+          "id": "lim-villa-nueva",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.6105,
+              14.4906
+            ],
+            [
+              -90.5811,
+              14.4812
+            ],
+            [
+              -90.5768,
+              14.4875
+            ],
+            [
+              -90.5803,
+              14.498
+            ],
+            [
+              -90.5757,
+              14.5067
+            ],
+            [
+              -90.5754,
+              14.5137
+            ],
+            [
+              -90.5633,
+              14.5246
+            ],
+            [
+              -90.5583,
+              14.5357
+            ],
+            [
+              -90.5556,
+              14.5554
+            ],
+            [
+              -90.5497,
+              14.5646
+            ],
+            [
+              -90.5551,
+              14.5679
+            ],
+            [
+              -90.5565,
+              14.5765
+            ],
+            [
+              -90.5612,
+              14.5803
+            ],
+            [
+              -90.5695,
+              14.5771
+            ],
+            [
+              -90.5758,
+              14.5767
+            ],
+            [
+              -90.579,
+              14.5793
+            ],
+            [
+              -90.5976,
+              14.5768
+            ],
+            [
+              -90.6129,
+              14.5827
+            ],
+            [
+              -90.6219,
+              14.5795
+            ],
+            [
+              -90.6314,
+              14.5803
+            ],
+            [
+              -90.6302,
+              14.5698
+            ],
+            [
+              -90.6346,
+              14.5635
+            ],
+            [
+              -90.6415,
+              14.5753
+            ],
+            [
+              -90.6514,
+              14.5831
+            ],
+            [
+              -90.6643,
+              14.5849
+            ],
+            [
+              -90.668,
+              14.5809
+            ],
+            [
+              -90.6678,
+              14.5741
+            ],
+            [
+              -90.6488,
+              14.5596
+            ],
+            [
+              -90.6502,
+              14.5563
+            ],
+            [
+              -90.6584,
+              14.5527
+            ],
+            [
+              -90.6576,
+              14.5423
+            ],
+            [
+              -90.663,
+              14.5293
+            ],
+            [
+              -90.6433,
+              14.5197
+            ],
+            [
+              -90.6282,
+              14.516
+            ],
+            [
+              -90.6238,
+              14.5102
+            ],
+            [
+              -90.6222,
+              14.4984
+            ],
+            [
+              -90.6105,
+              14.4906
+            ]
+          ],
+          "color": "secundario",
+          "ancho_px": 3
+        },
+        {
+          "id": "lim-petapa",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.5566,
+              14.5444
+            ],
+            [
+              -90.5633,
+              14.5246
+            ],
+            [
+              -90.5733,
+              14.5173
+            ],
+            [
+              -90.5803,
+              14.498
+            ],
+            [
+              -90.5768,
+              14.4875
+            ],
+            [
+              -90.5684,
+              14.4866
+            ],
+            [
+              -90.5686,
+              14.4834
+            ],
+            [
+              -90.5472,
+              14.4718
+            ],
+            [
+              -90.5436,
+              14.4735
+            ],
+            [
+              -90.5378,
+              14.4852
+            ],
+            [
+              -90.5427,
+              14.4977
+            ],
+            [
+              -90.5377,
+              14.5118
+            ],
+            [
+              -90.5399,
+              14.5265
+            ],
+            [
+              -90.5375,
+              14.5371
+            ],
+            [
+              -90.5469,
+              14.5435
+            ],
+            [
+              -90.5566,
+              14.5444
+            ]
+          ],
+          "color": "secundario",
+          "ancho_px": 3
+        },
+        {
+          "id": "lim-santa-catarina-pinula",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.4294,
+              14.547
+            ],
+            [
+              -90.4248,
+              14.558
+            ],
+            [
+              -90.4141,
+              14.561
+            ],
+            [
+              -90.4355,
+              14.5875
+            ],
+            [
+              -90.4071,
+              14.6146
+            ],
+            [
+              -90.4226,
+              14.6109
+            ],
+            [
+              -90.4344,
+              14.6139
+            ],
+            [
+              -90.4464,
+              14.6095
+            ],
+            [
+              -90.4573,
+              14.5991
+            ],
+            [
+              -90.4715,
+              14.5936
+            ],
+            [
+              -90.4823,
+              14.5786
+            ],
+            [
+              -90.5042,
+              14.5775
+            ],
+            [
+              -90.5163,
+              14.5741
+            ],
+            [
+              -90.5244,
+              14.56
+            ],
+            [
+              -90.5179,
+              14.5593
+            ],
+            [
+              -90.5199,
+              14.5545
+            ],
+            [
+              -90.5184,
+              14.5433
+            ],
+            [
+              -90.5132,
+              14.5453
+            ],
+            [
+              -90.508,
+              14.5386
+            ],
+            [
+              -90.4941,
+              14.5366
+            ],
+            [
+              -90.4931,
+              14.5327
+            ],
+            [
+              -90.4838,
+              14.5291
+            ],
+            [
+              -90.4807,
+              14.5211
+            ],
+            [
+              -90.4742,
+              14.5198
+            ],
+            [
+              -90.4652,
+              14.5255
+            ],
+            [
+              -90.4504,
+              14.5229
+            ],
+            [
+              -90.447,
+              14.5285
+            ],
+            [
+              -90.4462,
+              14.5395
+            ],
+            [
+              -90.4337,
+              14.5433
+            ],
+            [
+              -90.4294,
+              14.547
+            ]
+          ],
+          "color": "secundario",
+          "ancho_px": 3
+        },
+        {
+          "id": "lim-chinautla",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.4519,
+              14.7059
+            ],
+            [
+              -90.4558,
+              14.7127
+            ],
+            [
+              -90.4734,
+              14.7294
+            ],
+            [
+              -90.4738,
+              14.7555
+            ],
+            [
+              -90.4823,
+              14.7564
+            ],
+            [
+              -90.4898,
+              14.7626
+            ],
+            [
+              -90.4936,
+              14.7789
+            ],
+            [
+              -90.4872,
+              14.7972
+            ],
+            [
+              -90.4951,
+              14.806
+            ],
+            [
+              -90.5032,
+              14.8044
+            ],
+            [
+              -90.505,
+              14.7929
+            ],
+            [
+              -90.5103,
+              14.7919
+            ],
+            [
+              -90.5166,
+              14.7826
+            ],
+            [
+              -90.5102,
+              14.768
+            ],
+            [
+              -90.5104,
+              14.7629
+            ],
+            [
+              -90.5125,
+              14.7608
+            ],
+            [
+              -90.5294,
+              14.7607
+            ],
+            [
+              -90.533,
+              14.7665
+            ],
+            [
+              -90.5399,
+              14.7585
+            ],
+            [
+              -90.537,
+              14.7452
+            ],
+            [
+              -90.5188,
+              14.7433
+            ],
+            [
+              -90.5136,
+              14.7367
+            ],
+            [
+              -90.5131,
+              14.7274
+            ],
+            [
+              -90.5247,
+              14.7103
+            ],
+            [
+              -90.5254,
+              14.701
+            ],
+            [
+              -90.5228,
+              14.6945
+            ],
+            [
+              -90.5161,
+              14.6908
+            ],
+            [
+              -90.5159,
+              14.6881
+            ],
+            [
+              -90.5187,
+              14.6841
+            ],
+            [
+              -90.5282,
+              14.6796
+            ],
+            [
+              -90.5322,
+              14.6693
+            ],
+            [
+              -90.5293,
+              14.6651
+            ],
+            [
+              -90.5054,
+              14.6769
+            ],
+            [
+              -90.4844,
+              14.6732
+            ],
+            [
+              -90.4806,
+              14.6821
+            ],
+            [
+              -90.4715,
+              14.6883
+            ],
+            [
+              -90.4708,
+              14.6931
+            ],
+            [
+              -90.4606,
+              14.6942
+            ],
+            [
+              -90.4519,
+              14.7059
+            ]
+          ],
+          "color": "secundario",
+          "ancho_px": 3
+        }
+      ],
+      "mapa_razon": "Lo que se cuenta es el territorio: qué números quedaron dentro de la capital y cuáles del otro lado de su límite, en los municipios vecinos que llevan su propia cuenta; eso se entiende desde arriba, con la capital y sus vecinos encendiéndose uno tras otro.",
+      "notas": "Mismo set (guatemala) y estilo (papel) que el mapa de la parte 1 y el valle de la parte 3. Solo lo que Blender dibuja: luces + encender, linea + trazar, pulso y marcas en la capa. Los límites son los anillos de geoBoundaries del set (design/sets3d/guatemala/divisiones.json: GT01-guatemala, GT01-mixco, GT01-villa-nueva, GT01-petapa, GT01-santa-catarina-pinula, GT01-chinautla), aproximados; el pie lo dice. Con «medir los límites de la ciudad» se traza el del municipio de Guatemala; con «municipios vecinos» se trazan y se encienden los de cinco vecinos con su nombre, en dos tandas y nunca al ritmo de los números: ninguna zona que falta se rotula ni se dibuja en un vecino (en disputa). Entra con acercamiento desde la lámina y sale con fundido a la ciudad de hoy."
+    }
+  },
+  "pie": "Relieve: Mapzen Terrain Tiles · Calles, zonas y lugares: © OpenStreetMap (ODbL) · Municipios: geoBoundaries (CC BY 3.0 IGO), aprox.",
+  "gancho": {
+    "id": "g1",
+    "familia": "escala",
+    "elegido_por": "usuario"
+  },
+  "serie": {
+    "slug": "como-se-armo-la-capital",
+    "parte": 2,
+    "de": 3,
+    "titulo": "Las zonas en espiral (y las que no existen)"
+  },
+  "aviso": "Esquema · reconstrucción ilustrativa",
+  "promesa": {
+    "dice": "¿Quién se saltó esos tres números?",
+    "pago": 20
+  },
+  "palabra_clave": "zonas de la Ciudad de Guatemala",
+  "narracion": "Las zonas de la Ciudad de Guatemala llegan a la veinticinco, pero son veintidós. Faltan las zonas 20, 22 y 23. ¿Quién se saltó esos tres números? La ciudad se trazó en 1776 como un damero alrededor de una plaza. En 1877, sus calles cambiaron el nombre por un número: el damero quedó en 12 avenidas en un sentido y 18 calles en el otro. En 1880, la mayor parte de la ciudad todavía vivía en ese damero. Pero la ciudad está sobre una meseta rodeada de barrancos, y al norte quedan más cerca: por eso se salió del damero hacia el sur. Y en 1892, el presidente Reina Barrios abrió hacia el sur un bulevar inspirado en los Campos Elíseos de París: hoy es la avenida La Reforma. Desde la Navidad de 1917, una serie de terremotos echó abajo buena parte de la ciudad. La ciudad se rehízo llenando los cantones del sur. En 1949, la Municipalidad puso al ingeniero Raúl Aguilar Batres al frente de su oficina de planificación. Para 1950, en el viejo damero vivía solo el 27 por ciento de la ciudad. Aguilar Batres diseñó las zonas y la manera de numerar calles, avenidas y casas. Partió de una cuadrícula de calles y avenidas, y de ella salió una espiral: un eje que puede crecer sin límite. En el viejo damero quedó la zona {1:m}, y en el antiguo pueblo de Jocotenango, que la ciudad se anexó en 1879, la zona 2. De la zona 2 a la 6 le dan la vuelta al centro, y de la 7 a la 14 siguen hacia el sur. Solo se contemplaron esas 14: lo demás no estaba urbanizado o era área verde. La espiral se pensó para seguir girando, contra las agujas del reloj, y sumar zonas cuando la ciudad creciera. Y creció: tras los censos de 1964 entraron 7 más: las zonas 16, 17, 18, 19, {21:m}, 24 y 25. La zona 19 quedó como una isla, rodeada de colonias de Mixco. ¿Y las que faltan? Según la Municipalidad, nadie se las saltó: no fue un error de cálculo, sino el resultado de medir los límites de la ciudad. Según esa explicación, las zonas 20, 22 y 23 caían en municipios vecinos, no en la capital. Y del otro lado del límite, Mixco lleva su propia cuenta: 11 zonas. Villa Nueva también numera las suyas. La calzada que entra desde el sur lleva el nombre del autor de la espiral, Raúl Aguilar Batres. Las zonas terminan en el límite; la ciudad, no. Sígueme: en la tercera parte, dónde quedó la ciudad que ya no cupo.",
+  "no_afirmar": [
+    "Dónde cayeron la 20, la 22 y la 23 (Mixco, San Miguel Petapa y Santa Catarina Pinula, en disputa): ninguna se rotula ni se dibuja en un vecino.",
+    "El porqué de la ausencia como hecho: es la explicación de la Municipalidad y la voz la atribuye.",
+    "Cuál fue la zona 23 del acuerdo de 1972 ni cuántas zonas delimitó ese acuerdo.",
+    "Cuándo entró la zona 15 (1952 dice 15 zonas, 1954 dice 14): no se nombra; en la lámina no se dibuja.",
+    "El orden en que la espiral pasa por cada zona: la espiral es idealizada.",
+    "De qué municipio venía La Florida ni en qué año pasó a la capital (en disputa).",
+    "Que la zona 20 fuera el Cementerio General.",
+    "Dónde quedaba el Palacio de la Reforma respecto de lo que hay hoy (en disputa), su forma y si cayó entero.",
+    "Cuántas estatuas y fuentes tenía el bulevar, ni muertos o heridos de los terremotos.",
+    "Que la zona 1 coincida calle por calle con el damero de 1776 o de 1877, ni qué calle de hoy tenía qué número en 1877.",
+    "Cómo era la oficina de planificación por dentro ni cuántos dibujantes tenía; la cara o el parecido de Aguilar Batres.",
+    "El año en que la calzada recibió el nombre de Aguilar Batres (en disputa).",
+    "Que las zonas de Mixco y Villa Nueva continúen la numeración de la capital; el límite municipal es de OSM/geoBoundaries.",
+    "El porcentaje de barrancos (una sola fuente de 1996).",
+    "Que en 1972 se delimitara una zona 22 que los censos contaron dentro de la 21 (una sola fuente, contradice la explicación municipal): no se dice."
+  ],
+  "caption": {
+    "tiktok": "Zonas de la Ciudad de Guatemala · Parte 2 de 3: la numeración llega a la 25, pero son 22 zonas. Faltan las zonas 20, 22 y 23. En 1877 el centro quedó en 12 avenidas y 18 calles; en 1949 la Municipalidad puso a Raúl Aguilar Batres al frente de su oficina de planificación, y él diseñó las zonas en espiral desde la zona 1: solo 14 al principio, 7 más tras los censos de 1964. Según la Municipalidad, los números que faltan no fueron un error de cálculo, sino el resultado de medir los límites de la ciudad. Mixco lleva su propia cuenta: 11 zonas. Las zonas terminan en el límite de la capital. La ciudad, no. Empieza por la Parte 1, fijada en mi perfil. #Guatemala #CiudadDeGuatemala #zonas #historia",
+    "instagram": "Parte 2 de 3 · Cómo se armó la capital\n\nLas zonas de la Ciudad de Guatemala llegan a la 25, pero son 22. Faltan las zonas 20, 22 y 23.\n\nEn 1877 las calles del centro cambiaron el nombre por un número: 12 avenidas y 18 calles. La ciudad, sobre una meseta rodeada de barrancos, creció hacia el sur. En 1949, la Municipalidad puso al ingeniero Raúl Aguilar Batres al frente de su oficina de planificación: él diseñó las zonas y la numeración de calles, avenidas y casas, en espiral desde la zona 1. Empezó con 14 zonas; tras los censos de 1964 entraron 7 más.\n\nSegún la Municipalidad, los números que faltan no fueron un error de cálculo: salieron de medir los límites de la ciudad, y en esa explicación las zonas 20, 22 y 23 caían en municipios vecinos. Mixco lleva su propia cuenta: 11 zonas.\n\nLas zonas terminan en el límite de la capital. La ciudad, no.\n\nEmpieza por la Parte 1, fijada en mi perfil.\n\n#Guatemala #CiudadDeGuatemala #zonas #historia #urbanismo",
+    "facebook": "Parte 2 de 3 de «Cómo se armó la capital». Las zonas de la Ciudad de Guatemala llegan a la 25, pero son 22: faltan las zonas 20, 22 y 23. El sistema lo diseñó el ingeniero Raúl Aguilar Batres, al frente de la oficina municipal de planificación desde 1949: una espiral que parte de la zona 1 y suma zonas a medida que la ciudad crece. Empezó con 14 y tras los censos de 1964 entraron 7 más. Según la Municipalidad, los números que faltan no fueron un error de cálculo, sino el resultado de medir los límites de la ciudad. Las zonas terminan en el límite de la capital. La ciudad, no. Empieza por la Parte 1, fijada en mi perfil."
+  },
+  "portada_t": 2.6,
+  "ajustes": [
+    {
+      "fecha": "2026-12-05",
+      "escena": 16,
+      "quita": [],
+      "por": "3C11 crítico: números en el anillo (escena 16)",
+      "elemento": "marcas:0",
+      "antes": null,
+      "cambios": {
+        "dice": "le dan la vuelta al centro",
+        "lugar": "zona-5",
+        "texto": "Zona 5",
+        "dura": 2.2
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 16,
+      "quita": [],
+      "por": "3C11 crítico: números en el anillo (escena 16)",
+      "elemento": "marcas:1",
+      "antes": null,
+      "cambios": {
+        "dice": "le dan la vuelta al centro",
+        "lugar": "zona-4",
+        "texto": "Zona 4",
+        "dura": 2.2
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 16,
+      "quita": [],
+      "por": "floja espiral (crítico): sonido en los golpes de la lámina y la isla de la zona 19 más cerca",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "marcador"
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 16,
+      "quita": [],
+      "por": "floja espiral (crítico): sonido en los golpes de la lámina y la isla de la zona 19 más cerca",
+      "elemento": "eventos:1",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "sello"
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 17,
+      "quita": [],
+      "por": "floja espiral (crítico): sonido en los golpes de la lámina y la isla de la zona 19 más cerca",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "lampara"
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 19,
+      "quita": [],
+      "por": "floja espiral (crítico): sonido en los golpes de la lámina y la isla de la zona 19 más cerca",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "marcador"
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 20,
+      "quita": [],
+      "por": "floja espiral (crítico): sonido en los golpes de la lámina y la isla de la zona 19 más cerca",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "alfiler"
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 20,
+      "quita": [],
+      "por": "floja espiral (crítico): sonido en los golpes de la lámina y la isla de la zona 19 más cerca",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 8000
+      },
+      "cambios": {
+        "dist_m": 6000
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 20,
+      "quita": [],
+      "por": "floja espiral (crítico): sonido en los golpes de la lámina y la isla de la zona 19 más cerca",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 8000
+      },
+      "cambios": {
+        "dist_m": 6000
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 15,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -90.508,
+          14.648
+        ],
+        "azimut": 0,
+        "elevacion": 66,
+        "dist_m": 6000
+      },
+      "cambios": {
+        "mira": [
+          -90.51536,
+          14.62926
+        ],
+        "azimut": 0,
+        "elevacion": 62,
+        "dist_m": 7800
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [
+        "al"
+      ],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -90.515,
+          14.615
+        ],
+        "azimut": 0,
+        "elevacion": 66,
+        "dist_m": 6000,
+        "dice": null,
+        "para": null,
+        "al": "fin"
+      },
+      "cambios": {
+        "mira": [
+          -90.51536,
+          14.62926
+        ],
+        "azimut": 0,
+        "elevacion": 62,
+        "dist_m": 7800,
+        "dice": "al centro",
+        "para": true
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "camara:1",
+      "antes": null,
+      "cambios": {
+        "mira": [
+          -90.5265,
+          14.60574
+        ],
+        "azimut": 0,
+        "elevacion": 62,
+        "dist_m": 8800,
+        "dice": "y de la 7",
+        "para": true
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "marcas:0",
+      "antes": {
+        "dice": "le dan la vuelta al centro",
+        "lugar": "zona-5",
+        "texto": "Zona 5",
+        "dura": 2.2,
+        "alto": null
+      },
+      "cambios": {
+        "dice": "le dan",
+        "lugar": "ciudad.numero-5",
+        "texto": "Zona 5",
+        "dura": 1.2,
+        "alto": 90
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "marcas:1",
+      "antes": {
+        "dice": "le dan la vuelta al centro",
+        "lugar": "zona-4",
+        "texto": "Zona 4",
+        "dura": 2.2,
+        "alto": null
+      },
+      "cambios": {
+        "dice": "a la 6",
+        "lugar": "ciudad.numero-4",
+        "texto": "Zona 4",
+        "dura": 1.2,
+        "alto": 90
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "marcas:2",
+      "antes": null,
+      "cambios": {
+        "dice": "De la zona 2",
+        "lugar": "ciudad.numero-2",
+        "texto": "Zona 2",
+        "dura": 1.2,
+        "alto": 90
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "marcas:3",
+      "antes": null,
+      "cambios": {
+        "dice": "De la zona 2",
+        "lugar": "ciudad.numero-3",
+        "texto": "Zona 3",
+        "dura": 1.2,
+        "alto": 90
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "marcas:4",
+      "antes": null,
+      "cambios": {
+        "dice": "le dan",
+        "lugar": "ciudad.numero-6",
+        "texto": "Zona 6",
+        "dura": 1.2,
+        "alto": 90
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "marcas:5",
+      "antes": null,
+      "cambios": {
+        "dice": "y de la 7",
+        "lugar": "ciudad.numero-7",
+        "texto": "Zona 7",
+        "dura": 1.2,
+        "alto": 90
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "marcas:6",
+      "antes": null,
+      "cambios": {
+        "dice": "y de la 7",
+        "lugar": "ciudad.numero-8",
+        "texto": "Zona 8",
+        "dura": 1.2,
+        "alto": 90
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "marcas:7",
+      "antes": null,
+      "cambios": {
+        "dice": "y de la 7",
+        "lugar": "ciudad.numero-9",
+        "texto": "Zona 9",
+        "dura": 1.2,
+        "alto": 90
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "marcas:8",
+      "antes": null,
+      "cambios": {
+        "dice": "siguen",
+        "lugar": "ciudad.numero-10",
+        "texto": "Zona 10",
+        "dura": 1.2,
+        "alto": 90
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "marcas:9",
+      "antes": null,
+      "cambios": {
+        "dice": "siguen",
+        "lugar": "ciudad.numero-11",
+        "texto": "Zona 11",
+        "dura": 1.2,
+        "alto": 90
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "marcas:10",
+      "antes": null,
+      "cambios": {
+        "dice": "siguen",
+        "lugar": "ciudad.numero-12",
+        "texto": "Zona 12",
+        "dura": 1.2,
+        "alto": 90
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 17,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "marcas:0",
+      "antes": null,
+      "cambios": {
+        "dice": "Solo se contemplaron",
+        "lugar": "ciudad.numero-13",
+        "texto": "Zona 13",
+        "dura": 1.2,
+        "alto": 90
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 17,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "marcas:1",
+      "antes": null,
+      "cambios": {
+        "dice": "Solo se contemplaron",
+        "lugar": "ciudad.numero-14",
+        "texto": "Zona 14",
+        "dura": 1.2,
+        "alto": 90
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "eventos:1",
+      "antes": {
+        "de": 0.2857,
+        "a": 0.6667,
+        "dur": 2.6
+      },
+      "cambios": {
+        "de": 0.2857,
+        "a": 0.4286,
+        "dur": 0.6
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "eventos:3",
+      "antes": null,
+      "cambios": {
+        "dice": "siguen",
+        "dur": 0.6,
+        "tipo": "fase",
+        "pieza": "ciudad",
+        "nombre": "encender",
+        "de": 0.4286,
+        "a": 0.5714,
+        "curva": "lineal"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 17,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "eventos:2",
+      "antes": null,
+      "cambios": {
+        "dice": "Solo se contemplaron",
+        "dur": 0.6,
+        "tipo": "fase",
+        "pieza": "ciudad",
+        "nombre": "encender",
+        "de": 0.5714,
+        "a": 0.6667,
+        "curva": "lineal"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 17,
+      "quita": [
+        "al"
+      ],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -90.5,
+          14.615
+        ],
+        "azimut": 0,
+        "elevacion": 62,
+        "dist_m": 8600,
+        "dice": null,
+        "para": null,
+        "al": "fin"
+      },
+      "cambios": {
+        "mira": [
+          -90.5265,
+          14.60574
+        ],
+        "azimut": 0,
+        "elevacion": 62,
+        "dist_m": 8800,
+        "dice": "esas 14",
+        "para": true
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 17,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "camara:1",
+      "antes": null,
+      "cambios": {
+        "al": "fin",
+        "mira": [
+          -90.5,
+          14.615
+        ],
+        "azimut": 0,
+        "elevacion": 62,
+        "dist_m": 8600
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 2.0
+      },
+      "cambios": {
+        "dur": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 19,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 9000
+      },
+      "cambios": {
+        "dist_m": 7500
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 19,
+      "quita": [],
+      "por": "3C11 crítico (falta 3, bloquea): el número de cada zona en la lámina con los lugares ciudad.numero-N que registró el constructor (b1 zonasespiral); 1–6 con la cámara quieta en el anillo, 7–14 hacia el sur, cada zona se enciende con su número; falta 5: escena 19 a 7500 m",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 8600
+      },
+      "cambios": {
+        "dist_m": 7500
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C5 esc 8, 3C2 esc 9, 3C14 esc 12 y 14, 3C11 esc 19, 3C7 esc 23, 3C12 captions con el cierre elegido",
+      "elemento": "eventos:0",
+      "antes": {
+        "danos": 0.7
+      },
+      "cambios": {
+        "danos": 0.45
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 9,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C5 esc 8, 3C2 esc 9, 3C14 esc 12 y 14, 3C11 esc 19, 3C7 esc 23, 3C12 captions con el cierre elegido",
+      "elemento": "camara:0",
+      "antes": {
+        "dice": null,
+        "elevacion": 34,
+        "dist_m": 260
+      },
+      "cambios": {
+        "dice": "llenando los cantones del sur",
+        "elevacion": 42,
+        "dist_m": 460
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 12,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C5 esc 8, 3C2 esc 9, 3C14 esc 12 y 14, 3C11 esc 19, 3C7 esc 23, 3C12 captions con el cierre elegido",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "papel"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 14,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C5 esc 8, 3C2 esc 9, 3C14 esc 12 y 14, 3C11 esc 19, 3C7 esc 23, 3C12 captions con el cierre elegido",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "sello"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 19,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C5 esc 8, 3C2 esc 9, 3C14 esc 12 y 14, 3C11 esc 19, 3C7 esc 23, 3C12 captions con el cierre elegido",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -90.492,
+          14.63
+        ],
+        "dist_m": 7500,
+        "azimut": -20,
+        "elevacion": 60
+      },
+      "cambios": {
+        "mira": [
+          -90.5,
+          14.625
+        ],
+        "dist_m": 7500,
+        "azimut": -20,
+        "elevacion": 60
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 23,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C5 esc 8, 3C2 esc 9, 3C14 esc 12 y 14, 3C11 esc 19, 3C7 esc 23, 3C12 captions con el cierre elegido",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Las zonas 20 y 22 eran territorio de municipios vecinos, no de la capital."
+      },
+      "cambios": {
+        "frase": "Las zonas 20, 22 y 23 eran territorio de municipios vecinos, no de la capital."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": null,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C5 esc 8, 3C2 esc 9, 3C14 esc 12 y 14, 3C11 esc 19, 3C7 esc 23, 3C12 captions con el cierre elegido",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Zonas de la Ciudad de Guatemala · Parte 2 de 3: la numeración llega a la 25, pero son 22 zonas. Faltan las zonas 20, 22 y 23. En 1877 el centro quedó en 12 avenidas y 18 calles; en 1949 la Municipalidad puso a Raúl Aguilar Batres al frente de su oficina de planificación, y las zonas entraron en vigencia en 1954, en espiral desde la zona 1: solo 14 al principio, 7 más tras los censos de 1964. Según la Municipalidad, los números que faltan no fueron un error de cálculo, sino el resultado de medir los límites de la ciudad. Mixco lleva su propia cuenta: 11 zonas. Empieza por la Parte 1, fijada en mi perfil. #Guatemala #CiudadDeGuatemala #zonas #historia",
+        "instagram": "Parte 2 de 3 · Cómo se armó la capital\n\nLas zonas de la Ciudad de Guatemala llegan a la 25, pero son 22. Faltan las zonas 20, 22 y 23.\n\nEn 1877 las calles del centro cambiaron el nombre por un número: 12 avenidas y 18 calles. La ciudad, sobre una meseta rodeada de barrancos, creció hacia el sur. En 1949, la Municipalidad puso al ingeniero Raúl Aguilar Batres al frente de su oficina de planificación: él diseñó las zonas y la numeración de calles, avenidas y casas, en espiral desde la zona 1. Entró en vigencia en marzo de 1954 con 14 zonas; tras los censos de 1964 entraron 7 más.\n\nSegún la Municipalidad, los números que faltan no fueron un error de cálculo: salieron de medir los límites de la ciudad. Las zonas 20 y 22 eran territorio de municipios vecinos. Mixco lleva su propia cuenta: 11 zonas.\n\nEmpieza por la Parte 1, fijada en mi perfil.\n\n#Guatemala #CiudadDeGuatemala #zonas #historia #urbanismo",
+        "facebook": "Parte 2 de 3 de «Cómo se armó la capital». Las zonas de la Ciudad de Guatemala llegan a la 25, pero son 22: faltan las zonas 20, 22 y 23. El sistema lo diseñó el ingeniero Raúl Aguilar Batres, al frente de la oficina municipal de planificación desde 1949, y entró en vigencia en marzo de 1954: una espiral que parte de la zona 1 y suma zonas a medida que la ciudad crece. Empezó con 14 y tras los censos de 1964 entraron 7 más. Según la Municipalidad, los números que faltan no fueron un error de cálculo, sino el resultado de medir los límites de la ciudad. Empieza por la Parte 1, fijada en mi perfil."
+      },
+      "cambios": {
+        "tiktok": "Zonas de la Ciudad de Guatemala · Parte 2 de 3: la numeración llega a la 25, pero son 22 zonas. Faltan las zonas 20, 22 y 23. En 1877 el centro quedó en 12 avenidas y 18 calles; en 1949 la Municipalidad puso a Raúl Aguilar Batres al frente de su oficina de planificación, y las zonas entraron en vigencia en 1954, en espiral desde la zona 1: solo 14 al principio, 7 más tras los censos de 1964. Según la Municipalidad, los números que faltan no fueron un error de cálculo, sino el resultado de medir los límites de la ciudad. Mixco lleva su propia cuenta: 11 zonas. Las zonas terminan en el límite de la capital. La ciudad, no. Empieza por la Parte 1, fijada en mi perfil. #Guatemala #CiudadDeGuatemala #zonas #historia",
+        "instagram": "Parte 2 de 3 · Cómo se armó la capital\n\nLas zonas de la Ciudad de Guatemala llegan a la 25, pero son 22. Faltan las zonas 20, 22 y 23.\n\nEn 1877 las calles del centro cambiaron el nombre por un número: 12 avenidas y 18 calles. La ciudad, sobre una meseta rodeada de barrancos, creció hacia el sur. En 1949, la Municipalidad puso al ingeniero Raúl Aguilar Batres al frente de su oficina de planificación: él diseñó las zonas y la numeración de calles, avenidas y casas, en espiral desde la zona 1. Entró en vigencia en marzo de 1954 con 14 zonas; tras los censos de 1964 entraron 7 más.\n\nSegún la Municipalidad, los números que faltan no fueron un error de cálculo: salieron de medir los límites de la ciudad. Las zonas 20, 22 y 23 eran territorio de municipios vecinos. Mixco lleva su propia cuenta: 11 zonas.\n\nLas zonas terminan en el límite de la capital. La ciudad, no.\n\nEmpieza por la Parte 1, fijada en mi perfil.\n\n#Guatemala #CiudadDeGuatemala #zonas #historia #urbanismo",
+        "facebook": "Parte 2 de 3 de «Cómo se armó la capital». Las zonas de la Ciudad de Guatemala llegan a la 25, pero son 22: faltan las zonas 20, 22 y 23. El sistema lo diseñó el ingeniero Raúl Aguilar Batres, al frente de la oficina municipal de planificación desde 1949, y entró en vigencia en marzo de 1954: una espiral que parte de la zona 1 y suma zonas a medida que la ciudad crece. Empezó con 14 y tras los censos de 1964 entraron 7 más. Según la Municipalidad, los números que faltan no fueron un error de cálculo, sino el resultado de medir los límites de la ciudad. Las zonas terminan en el límite de la capital. La ciudad, no. Empieza por la Parte 1, fijada en mi perfil."
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 25,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "La calzada que entra desde el sur lleva el nombre del autor de la espiral, Raúl Aguilar Batres. Las zonas terminan en el límite; la ciudad, no.",
+        "final": "Las zonas terminan en el límite de la capital. La ciudad, no."
+      },
+      "cambios": {
+        "texto": "La calzada que entra desde el sur lleva el nombre del autor de la espiral, Raúl Aguilar Batres. Las zonas terminan en el límite; la ciudad, no.",
+        "final": "Las zonas terminan en el límite de la capital. La ciudad, no."
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 22,
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -90.55,
+          14.6
+        ],
+        "dist_km": 36,
+        "azimut": 0,
+        "elevacion": 55
+      },
+      "cambios": {
+        "mira": [
+          -90.55,
+          14.6
+        ],
+        "dist_km": 57,
+        "azimut": 0,
+        "elevacion": 55
+      },
+      "quita": [],
+      "por": "corrección del usuario (C): el mapa de papel dibuja los límites del municipio y de sus vecinos con su nombre; encuadre"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [],
+      "por": "mejora 3C14 del crítico (escena 16): el vuelo del anillo al sur dura 1.5 s y la Zona 7 entra con su número, ya con la cámara llegando",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": "y de la 7"
+      },
+      "cambios": {
+        "dice": "a la 14"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [],
+      "por": "mejora 3C14 del crítico (escena 16): el vuelo del anillo al sur dura 1.5 s y la Zona 7 entra con su número, ya con la cámara llegando",
+      "elemento": "marcas:5",
+      "antes": {
+        "dice": "y de la 7"
+      },
+      "cambios": {
+        "dice": "la 7"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 24,
+      "elemento": "camara:2",
+      "antes": {
+        "elevacion": 68,
+        "dist_m": 3600
+      },
+      "cambios": {
+        "elevacion": 74,
+        "dist_m": 4200
+      },
+      "quita": [],
+      "por": "cierre elegido c1: su última clave vuelve al encuadre del gancho (C3D10)"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": null,
+      "quita": [],
+      "por": "corrección del usuario (B): la 20, la 22 y la 23 en municipios vecinos van atribuidas a la explicación municipal también en el caption",
+      "elemento": "caption",
+      "antes": {
+        "instagram": "Parte 2 de 3 · Cómo se armó la capital\n\nLas zonas de la Ciudad de Guatemala llegan a la 25, pero son 22. Faltan las zonas 20, 22 y 23.\n\nEn 1877 las calles del centro cambiaron el nombre por un número: 12 avenidas y 18 calles. La ciudad, sobre una meseta rodeada de barrancos, creció hacia el sur. En 1949, la Municipalidad puso al ingeniero Raúl Aguilar Batres al frente de su oficina de planificación: él diseñó las zonas y la numeración de calles, avenidas y casas, en espiral desde la zona 1. Entró en vigencia en marzo de 1954 con 14 zonas; tras los censos de 1964 entraron 7 más.\n\nSegún la Municipalidad, los números que faltan no fueron un error de cálculo: salieron de medir los límites de la ciudad. Las zonas 20, 22 y 23 eran territorio de municipios vecinos. Mixco lleva su propia cuenta: 11 zonas.\n\nLas zonas terminan en el límite de la capital. La ciudad, no.\n\nEmpieza por la Parte 1, fijada en mi perfil.\n\n#Guatemala #CiudadDeGuatemala #zonas #historia #urbanismo"
+      },
+      "cambios": {
+        "instagram": "Parte 2 de 3 · Cómo se armó la capital\n\nLas zonas de la Ciudad de Guatemala llegan a la 25, pero son 22. Faltan las zonas 20, 22 y 23.\n\nEn 1877 las calles del centro cambiaron el nombre por un número: 12 avenidas y 18 calles. La ciudad, sobre una meseta rodeada de barrancos, creció hacia el sur. En 1949, la Municipalidad puso al ingeniero Raúl Aguilar Batres al frente de su oficina de planificación: él diseñó las zonas y la numeración de calles, avenidas y casas, en espiral desde la zona 1. Entró en vigencia en marzo de 1954 con 14 zonas; tras los censos de 1964 entraron 7 más.\n\nSegún la Municipalidad, los números que faltan no fueron un error de cálculo: salieron de medir los límites de la ciudad, y en esa explicación las zonas 20, 22 y 23 caían en municipios vecinos. Mixco lleva su propia cuenta: 11 zonas.\n\nLas zonas terminan en el límite de la capital. La ciudad, no.\n\nEmpieza por la Parte 1, fijada en mi perfil.\n\n#Guatemala #CiudadDeGuatemala #zonas #historia #urbanismo"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 21,
+      "quita": [],
+      "elemento": "escena",
+      "por": "corrección del usuario (A): se quita la escena 21 (una sola fuente; contradecía la escena de los municipios vecinos); las escenas 22–25 pasan a 21–24 y la promesa se paga en la 21",
+      "antes": {
+        "texto": "En 1972 se delimitó una zona 22, pero los censos la contaron dentro de la zona {21:m}.",
+        "hechos": [
+          "visual-espiral-h07"
+        ],
+        "cifras": [
+          {
+            "dice": "En 1972",
+            "valor": "1972",
+            "rotulo": "se delimita una zona 22",
+            "cifra": "anio-1972",
+            "fuente": "Prensa Libre",
+            "dura": 2.8
+          }
+        ]
+      },
+      "cambios": {
+        "escena": null
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": null,
+      "quita": [],
+      "elemento": "mundos.valle",
+      "por": "corrección del usuario (C): el mapa de papel dibuja el límite del municipio de Guatemala (con «medir los límites de la ciudad») y el de cinco vecinos con su nombre (con «municipios vecinos»), anillos de geoBoundaries del set guatemala como en la parte 3",
+      "antes": {
+        "piezas": [
+          "vecinos"
+        ]
+      },
+      "cambios": {
+        "piezas": [
+          "vecinos",
+          "lim-guatemala",
+          "lim-mixco",
+          "lim-villa-nueva",
+          "lim-petapa",
+          "lim-santa-catarina-pinula",
+          "lim-chinautla"
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": null,
+      "quita": [],
+      "elemento": "hechos",
+      "por": "corrección del usuario (D) / mejora 3C5: hechos de verificacion_crecer y verificacion_zonas (traídos de la parte 1) en las escenas que los dicen",
+      "antes": {},
+      "cambios": {
+        "7": [
+          "crecer-h07"
+        ],
+        "8": [
+          "crecer-h13",
+          "crecer-h30"
+        ],
+        "9": [
+          "crecer-h24"
+        ],
+        "15": [
+          "crecer-h02"
+        ],
+        "21": [
+          "zonas-h07"
+        ],
+        "22": [
+          "zonas-h20",
+          "zonas-h25"
+        ],
+        "23": [
+          "zonas-h16",
+          "zonas-h17"
+        ],
+        "24": [
+          "zonas-h15"
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [],
+      "por": "mejoras del crítico aprobadas: 3C2 escena 20 (la cámara gira hacia el oeste-noroeste y deja la 19 encendida entre Mixco; la 19 se aviva con «La zona 19» y la espiral termina en la 19) y 3C14 escena 16 (Zona 7, 8 y 9 entran juntas con «la 7», ya con la cámara llegando)",
+      "elemento": "camara:0",
+      "antes": {
+        "dice": "como una isla",
+        "mira": [
+          -90.545,
+          14.645
+        ],
+        "azimut": -85,
+        "elevacion": 46,
+        "dist_m": 6000
+      },
+      "cambios": {
+        "dice": "colonias de Mixco",
+        "mira": [
+          -90.5493,
+          14.6357
+        ],
+        "azimut": 55,
+        "elevacion": 44,
+        "dist_m": 8500
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [],
+      "por": "mejoras del crítico aprobadas: 3C2 escena 20 (la cámara gira hacia el oeste-noroeste y deja la 19 encendida entre Mixco; la 19 se aviva con «La zona 19» y la espiral termina en la 19) y 3C14 escena 16 (Zona 7, 8 y 9 entran juntas con «la 7», ya con la cámara llegando)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -90.545,
+          14.645
+        ],
+        "azimut": -88,
+        "elevacion": 46,
+        "dist_m": 6000
+      },
+      "cambios": {
+        "mira": [
+          -90.5493,
+          14.6357
+        ],
+        "azimut": 58,
+        "elevacion": 44,
+        "dist_m": 8500
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [],
+      "por": "mejoras del crítico aprobadas: 3C2 escena 20 (la cámara gira hacia el oeste-noroeste y deja la 19 encendida entre Mixco; la 19 se aviva con «La zona 19» y la espiral termina en la 19) y 3C14 escena 16 (Zona 7, 8 y 9 entran juntas con «la 7», ya con la cámara llegando)",
+      "elemento": "eventos:1",
+      "antes": {
+        "t": 0.2,
+        "dur": 9.0,
+        "tipo": "fase",
+        "pieza": "ciudad",
+        "nombre": "espiral",
+        "de": 0.92,
+        "a": 1,
+        "curva": "lineal"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [
+        "dice"
+      ],
+      "por": "mejoras del crítico aprobadas: 3C2 escena 20 (la cámara gira hacia el oeste-noroeste y deja la 19 encendida entre Mixco; la 19 se aviva con «La zona 19» y la espiral termina en la 19) y 3C14 escena 16 (Zona 7, 8 y 9 entran juntas con «la 7», ya con la cámara llegando)",
+      "elemento": "eventos:0",
+      "antes": {
+        "t": null,
+        "dur": 2.4,
+        "dice": "como una isla"
+      },
+      "cambios": {
+        "t": 0.0,
+        "dur": 1.6
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 19,
+      "quita": [],
+      "por": "mejoras del crítico aprobadas: 3C2 escena 20 (la cámara gira hacia el oeste-noroeste y deja la 19 encendida entre Mixco; la 19 se aviva con «La zona 19» y la espiral termina en la 19) y 3C14 escena 16 (Zona 7, 8 y 9 entran juntas con «la 7», ya con la cámara llegando)",
+      "elemento": "eventos:1",
+      "antes": {
+        "a": 0.92,
+        "dur": 7.0
+      },
+      "cambios": {
+        "a": 1,
+        "dur": 9.0
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [],
+      "por": "mejoras del crítico aprobadas: 3C2 escena 20 (la cámara gira hacia el oeste-noroeste y deja la 19 encendida entre Mixco; la 19 se aviva con «La zona 19» y la espiral termina en la 19) y 3C14 escena 16 (Zona 7, 8 y 9 entran juntas con «la 7», ya con la cámara llegando)",
+      "elemento": "marcas:6",
+      "antes": {
+        "dice": "y de la 7"
+      },
+      "cambios": {
+        "dice": "la 7"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 16,
+      "quita": [],
+      "por": "mejoras del crítico aprobadas: 3C2 escena 20 (la cámara gira hacia el oeste-noroeste y deja la 19 encendida entre Mixco; la 19 se aviva con «La zona 19» y la espiral termina en la 19) y 3C14 escena 16 (Zona 7, 8 y 9 entran juntas con «la 7», ya con la cámara llegando)",
+      "elemento": "marcas:7",
+      "antes": {
+        "dice": "y de la 7"
+      },
+      "cambios": {
+        "dice": "la 7"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 19,
+      "quita": [],
+      "por": "mejora 3C2 escena 20: la 19 se ve como isla entre el beige de Mixco desde «rodeada» (la cámara gira desde el final de la 19, que ya mira a -20°) y al final sube a 64° para no terminar el tramo en el borde del suelo (m519); M3D6 y M3D17: la 19 se aviva 1.2 s con «La zona 19» y la espiral de la escena 15 se dibuja en 7.5 s",
+      "elemento": "camara:2",
+      "antes": {
+        "azimut": -40
+      },
+      "cambios": {
+        "azimut": -20
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [],
+      "por": "mejora 3C2 escena 20: la 19 se ve como isla entre el beige de Mixco desde «rodeada» (la cámara gira desde el final de la 19, que ya mira a -20°) y al final sube a 64° para no terminar el tramo en el borde del suelo (m519); M3D6 y M3D17: la 19 se aviva 1.2 s con «La zona 19» y la espiral de la escena 15 se dibuja en 7.5 s",
+      "elemento": "camara:0",
+      "antes": {
+        "dice": "colonias de Mixco",
+        "mira": [
+          -90.5493,
+          14.6357
+        ],
+        "azimut": 55,
+        "elevacion": 44,
+        "dist_m": 8500
+      },
+      "cambios": {
+        "dice": "rodeada",
+        "mira": [
+          -90.5493,
+          14.6357
+        ],
+        "azimut": 55,
+        "elevacion": 44,
+        "dist_m": 8500
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [],
+      "por": "mejora 3C2 escena 20: la 19 se ve como isla entre el beige de Mixco desde «rodeada» (la cámara gira desde el final de la 19, que ya mira a -20°) y al final sube a 64° para no terminar el tramo en el borde del suelo (m519); M3D6 y M3D17: la 19 se aviva 1.2 s con «La zona 19» y la espiral de la escena 15 se dibuja en 7.5 s",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -90.5493,
+          14.6357
+        ],
+        "azimut": 58,
+        "elevacion": 44,
+        "dist_m": 8500
+      },
+      "cambios": {
+        "mira": [
+          -90.5493,
+          14.6357
+        ],
+        "azimut": 56,
+        "elevacion": 64,
+        "dist_m": 9000
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [],
+      "por": "mejora 3C2 escena 20: la 19 se ve como isla entre el beige de Mixco desde «rodeada» (la cámara gira desde el final de la 19, que ya mira a -20°) y al final sube a 64° para no terminar el tramo en el borde del suelo (m519); M3D6 y M3D17: la 19 se aviva 1.2 s con «La zona 19» y la espiral de la escena 15 se dibuja en 7.5 s",
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 1.6
+      },
+      "cambios": {
+        "dur": 1.2
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 15,
+      "quita": [],
+      "por": "mejora 3C2 escena 20: la 19 se ve como isla entre el beige de Mixco desde «rodeada» (la cámara gira desde el final de la 19, que ya mira a -20°) y al final sube a 64° para no terminar el tramo en el borde del suelo (m519); M3D6 y M3D17: la 19 se aviva 1.2 s con «La zona 19» y la espiral de la escena 15 se dibuja en 7.5 s",
+      "elemento": "eventos:1",
+      "antes": {
+        "dur": 6.0
+      },
+      "cambios": {
+        "dur": 7.5
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 44,
+        "dist_m": 8500
+      },
+      "cambios": {
+        "elevacion": 52,
+        "dist_m": 9000
+      },
+      "quita": [],
+      "por": "mejora 3C2 escena 20: la 19 queda bajo la barra de progreso y casi sin borde del suelo arriba (m519)"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 7,
+      "elemento": "camara:1",
+      "antes": {
+        "dice": "inspirado en los Campos Elíseos de París"
+      },
+      "cambios": {
+        "dice": "de París"
+      },
+      "quita": [],
+      "por": "M3D3 paneo 0.95 de la clave 3 a la 4 (1.7 s) con la voz real"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 14,
+      "quita": [],
+      "por": "M3D6 9:16: el centro de la fase «colgar» (esc. 14) y de la fase-pulso «zona-19» (esc. 20) quedaban 56 % en cámara; clave calculada con encuadre",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "oficina.pared",
+        "dist_m": 10,
+        "azimut": 0,
+        "elevacion": 16
+      },
+      "cambios": {
+        "mira": "oficina.pared",
+        "dist_m": 15.5,
+        "azimut": 0,
+        "elevacion": 16
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [],
+      "por": "M3D6 9:16: el centro de la fase «colgar» (esc. 14) y de la fase-pulso «zona-19» (esc. 20) quedaban 56 % en cámara; clave calculada con encuadre",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -90.5493,
+          14.6357
+        ],
+        "dist_m": 9000,
+        "azimut": 55,
+        "elevacion": 52
+      },
+      "cambios": {
+        "mira": [
+          -90.5493,
+          14.6357
+        ],
+        "dist_m": 9000,
+        "azimut": 25,
+        "elevacion": 52
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [],
+      "por": "M3D21 (m519): el cierre del tramo espiral-5 dejaba ver el borde del mundo (44 %/55 %); la mira se corre 1.5 km hacia la ciudad y la zona 19 sigue en cuadro",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -90.5493,
+          14.6357
+        ]
+      },
+      "cambios": {
+        "mira": [
+          -90.535,
+          14.628
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [],
+      "por": "M3D21 (m519): el cierre del tramo espiral-5 dejaba ver el borde del mundo (44 %/55 %); la mira se corre 1.5 km hacia la ciudad y la zona 19 sigue en cuadro",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -90.5493,
+          14.6357
+        ]
+      },
+      "cambios": {
+        "mira": [
+          -90.535,
+          14.628
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [],
+      "por": "deshace el corrimiento de la mira: la zona 19 salía del cuadro; vuelve a mirar la isla",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -90.535,
+          14.628
+        ]
+      },
+      "cambios": {
+        "mira": [
+          -90.5493,
+          14.6357
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [],
+      "por": "deshace el corrimiento de la mira: la zona 19 salía del cuadro; vuelve a mirar la isla",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -90.535,
+          14.628
+        ]
+      },
+      "cambios": {
+        "mira": [
+          -90.5493,
+          14.6357
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 13,
+      "quita": [],
+      "por": "crítico: 3C14 espiral sin sonido (esc 13) y tirón de cámara en «rodeada» (esc 20)",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "marcador"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [
+        "para"
+      ],
+      "por": "crítico: 3C14 espiral sin sonido (esc 13) y tirón de cámara en «rodeada» (esc 20)",
+      "elemento": "camara:0",
+      "antes": {
+        "para": true
+      },
+      "cambios": {}
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": null,
+      "quita": [],
+      "por": "crítico: 3C2 la 19 «rodeada de colonias de Mixco»: dibujar el límite de Mixco (paso intermedio, hasta el brief del set al poniente)",
+      "elemento": "mundos.espiral.ciudad",
+      "antes": {
+        "vecinos": null
+      },
+      "cambios": {
+        "vecinos": [
+          "mixco"
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": null,
+      "quita": [
+        "vecinos"
+      ],
+      "por": "deshace el paso intermedio de 3C2 (vecinos mixco): el cuadro de 138.07 s y el de 140.3 s salen iguales con y sin él; queda el brief del set al poniente",
+      "elemento": "mundos.espiral.ciudad",
+      "antes": {
+        "vecinos": [
+          "mixco"
+        ]
+      },
+      "cambios": {}
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": null,
+      "quita": [],
+      "por": "brief b1: Mixco alrededor de la isla de la zona 19 (zonasespiral con vecinos)",
+      "elemento": "mundos.espiral.ciudad",
+      "antes": {
+        "vecinos": null
+      },
+      "cambios": {
+        "vecinos": [
+          "mixco"
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [
+        "t"
+      ],
+      "por": "brief b1: la 19 como isla dentro de Mixco (pulso al nombrarla, Mixco se enciende con «rodeada», cámara desde el poniente)",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": null,
+        "dur": 1.2,
+        "t": 0.0
+      },
+      "cambios": {
+        "dice": "La zona 19",
+        "dur": 1.6
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [],
+      "por": "brief b1: la 19 como isla dentro de Mixco (pulso al nombrarla, Mixco se enciende con «rodeada», cámara desde el poniente)",
+      "elemento": "eventos:1",
+      "antes": null,
+      "cambios": {
+        "dice": "rodeada",
+        "dur": 1.2,
+        "tipo": "fase",
+        "pieza": "ciudad",
+        "nombre": "vecinos",
+        "de": 0,
+        "a": 1
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [],
+      "por": "brief b1: la 19 como isla dentro de Mixco (pulso al nombrarla, Mixco se enciende con «rodeada», cámara desde el poniente)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -90.5493,
+          14.6357
+        ],
+        "azimut": 25,
+        "elevacion": 52,
+        "dist_m": 9000
+      },
+      "cambios": {
+        "mira": [
+          -90.5493,
+          14.645
+        ],
+        "azimut": -80,
+        "elevacion": 50,
+        "dist_m": 8000
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [],
+      "por": "brief b1: la 19 como isla dentro de Mixco (pulso al nombrarla, Mixco se enciende con «rodeada», cámara desde el poniente)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -90.5493,
+          14.6357
+        ],
+        "azimut": 56,
+        "elevacion": 64,
+        "dist_m": 9000
+      },
+      "cambios": {
+        "mira": [
+          -90.5493,
+          14.645
+        ],
+        "azimut": -95,
+        "elevacion": 58,
+        "dist_m": 8500
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [],
+      "por": "b1: la isla 19 dentro de Mixco a la vista: la cámara llega desde el poniente con «una isla» (la 19 pulsa ahí) y Mixco destella con «rodeada»",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "La zona 19",
+        "dur": 1.6
+      },
+      "cambios": {
+        "dice": "una isla",
+        "dur": 1.6
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [],
+      "por": "b1: la isla 19 dentro de Mixco a la vista: la cámara llega desde el poniente con «una isla» (la 19 pulsa ahí) y Mixco destella con «rodeada»",
+      "elemento": "camara:0",
+      "antes": {
+        "dice": "rodeada",
+        "mira": [
+          -90.5493,
+          14.645
+        ],
+        "azimut": -80,
+        "elevacion": 50,
+        "dist_m": 8000
+      },
+      "cambios": {
+        "dice": "una isla",
+        "mira": [
+          -90.5493,
+          14.649
+        ],
+        "azimut": -85,
+        "elevacion": 42,
+        "dist_m": 9000
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 20,
+      "quita": [],
+      "por": "b1: la isla 19 dentro de Mixco a la vista: la cámara llega desde el poniente con «una isla» (la 19 pulsa ahí) y Mixco destella con «rodeada»",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -90.5493,
+          14.645
+        ],
+        "azimut": -95,
+        "elevacion": 58,
+        "dist_m": 8500
+      },
+      "cambios": {
+        "mira": [
+          -90.5493,
+          14.649
+        ],
+        "azimut": -95,
+        "elevacion": 44,
+        "dist_m": 9000
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 13,
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 6.0
+      },
+      "cambios": {
+        "dur": 4.0
+      },
+      "quita": [],
+      "por": "3C11 la espiral de la mesa se completa con «sin límite» (probado por el crítico)"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "elemento": "titular",
+      "antes": {
+        "kicker": "Parte 2 de 3"
+      },
+      "cambios": {},
+      "quita": [
+        "kicker"
+      ],
+      "por": "S3D2 (usuario, 2026-12-06): el sello del script dice la parte"
+    },
+    {
+      "fecha": "2026-12-08",
+      "escena": 14,
+      "elemento": "eliminar",
+      "antes": {
+        "escena": {
+          "n": 14,
+          "tipo": "desarrollo",
+          "acto": 2,
+          "secuencia": 4,
+          "mundo": "oficina",
+          "texto": "El sistema entró en vigencia en marzo de 1954.",
+          "camara": [
+            {
+              "al": "fin",
+              "mira": "oficina.pared",
+              "azimut": 0,
+              "elevacion": 16,
+              "dist_m": 15.5
+            }
+          ],
+          "eventos": [
+            {
+              "t": 0.2,
+              "dur": 4.5,
+              "tipo": "fase",
+              "pieza": "oficina",
+              "nombre": "colgar",
+              "de": 0,
+              "a": 1,
+              "sfx": "sello"
+            }
+          ],
+          "cifras": [
+            {
+              "dice": "marzo de 1954",
+              "valor": "1954",
+              "rotulo": "entra en vigencia",
+              "cifra": "anio-1954",
+              "fuente": "Prensa Libre"
+            }
+          ],
+          "hechos": [
+            "visual-espiral-c02"
+          ]
+        }
+      },
+      "cambios": {},
+      "quita": [],
+      "por": "Instagram: cada parte ≤ 3 min (usuario, 2026-12-08); el usuario eligió quitar la vigencia de 1954 (y del caption); la marca de la calzada, a una frase posterior: M3D13 con el fundido"
+    },
+    {
+      "fecha": "2026-12-08",
+      "escena": 23,
+      "quita": [],
+      "por": "Instagram: cada parte ≤ 3 min (usuario, 2026-12-08); el usuario eligió quitar la vigencia de 1954 (y del caption); la marca de la calzada, a una frase posterior: M3D13 con el fundido",
+      "elemento": "marcas:0",
+      "antes": {
+        "dice": "La calzada que entra desde el sur"
+      },
+      "cambios": {
+        "dice": "lleva el nombre del autor de la espiral"
+      }
+    },
+    {
+      "fecha": "2026-12-08",
+      "escena": null,
+      "quita": [],
+      "por": "Instagram: cada parte ≤ 3 min (usuario, 2026-12-08); el usuario eligió quitar la vigencia de 1954 (y del caption); la marca de la calzada, a una frase posterior: M3D13 con el fundido",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Zonas de la Ciudad de Guatemala · Parte 2 de 3: la numeración llega a la 25, pero son 22 zonas. Faltan las zonas 20, 22 y 23. En 1877 el centro quedó en 12 avenidas y 18 calles; en 1949 la Municipalidad puso a Raúl Aguilar Batres al frente de su oficina de planificación, y las zonas entraron en vigencia en 1954, en espiral desde la zona 1: solo 14 al principio, 7 más tras los censos de 1964. Según la Municipalidad, los números que faltan no fueron un error de cálculo, sino el resultado de medir los límites de la ciudad. Mixco lleva su propia cuenta: 11 zonas. Las zonas terminan en el límite de la capital. La ciudad, no. Empieza por la Parte 1, fijada en mi perfil. #Guatemala #CiudadDeGuatemala #zonas #historia",
+        "instagram": "Parte 2 de 3 · Cómo se armó la capital\n\nLas zonas de la Ciudad de Guatemala llegan a la 25, pero son 22. Faltan las zonas 20, 22 y 23.\n\nEn 1877 las calles del centro cambiaron el nombre por un número: 12 avenidas y 18 calles. La ciudad, sobre una meseta rodeada de barrancos, creció hacia el sur. En 1949, la Municipalidad puso al ingeniero Raúl Aguilar Batres al frente de su oficina de planificación: él diseñó las zonas y la numeración de calles, avenidas y casas, en espiral desde la zona 1. Entró en vigencia en marzo de 1954 con 14 zonas; tras los censos de 1964 entraron 7 más.\n\nSegún la Municipalidad, los números que faltan no fueron un error de cálculo: salieron de medir los límites de la ciudad, y en esa explicación las zonas 20, 22 y 23 caían en municipios vecinos. Mixco lleva su propia cuenta: 11 zonas.\n\nLas zonas terminan en el límite de la capital. La ciudad, no.\n\nEmpieza por la Parte 1, fijada en mi perfil.\n\n#Guatemala #CiudadDeGuatemala #zonas #historia #urbanismo",
+        "facebook": "Parte 2 de 3 de «Cómo se armó la capital». Las zonas de la Ciudad de Guatemala llegan a la 25, pero son 22: faltan las zonas 20, 22 y 23. El sistema lo diseñó el ingeniero Raúl Aguilar Batres, al frente de la oficina municipal de planificación desde 1949, y entró en vigencia en marzo de 1954: una espiral que parte de la zona 1 y suma zonas a medida que la ciudad crece. Empezó con 14 y tras los censos de 1964 entraron 7 más. Según la Municipalidad, los números que faltan no fueron un error de cálculo, sino el resultado de medir los límites de la ciudad. Las zonas terminan en el límite de la capital. La ciudad, no. Empieza por la Parte 1, fijada en mi perfil."
+      },
+      "cambios": {
+        "tiktok": "Zonas de la Ciudad de Guatemala · Parte 2 de 3: la numeración llega a la 25, pero son 22 zonas. Faltan las zonas 20, 22 y 23. En 1877 el centro quedó en 12 avenidas y 18 calles; en 1949 la Municipalidad puso a Raúl Aguilar Batres al frente de su oficina de planificación, y él diseñó las zonas en espiral desde la zona 1: solo 14 al principio, 7 más tras los censos de 1964. Según la Municipalidad, los números que faltan no fueron un error de cálculo, sino el resultado de medir los límites de la ciudad. Mixco lleva su propia cuenta: 11 zonas. Las zonas terminan en el límite de la capital. La ciudad, no. Empieza por la Parte 1, fijada en mi perfil. #Guatemala #CiudadDeGuatemala #zonas #historia",
+        "instagram": "Parte 2 de 3 · Cómo se armó la capital\n\nLas zonas de la Ciudad de Guatemala llegan a la 25, pero son 22. Faltan las zonas 20, 22 y 23.\n\nEn 1877 las calles del centro cambiaron el nombre por un número: 12 avenidas y 18 calles. La ciudad, sobre una meseta rodeada de barrancos, creció hacia el sur. En 1949, la Municipalidad puso al ingeniero Raúl Aguilar Batres al frente de su oficina de planificación: él diseñó las zonas y la numeración de calles, avenidas y casas, en espiral desde la zona 1. Empezó con 14 zonas; tras los censos de 1964 entraron 7 más.\n\nSegún la Municipalidad, los números que faltan no fueron un error de cálculo: salieron de medir los límites de la ciudad, y en esa explicación las zonas 20, 22 y 23 caían en municipios vecinos. Mixco lleva su propia cuenta: 11 zonas.\n\nLas zonas terminan en el límite de la capital. La ciudad, no.\n\nEmpieza por la Parte 1, fijada en mi perfil.\n\n#Guatemala #CiudadDeGuatemala #zonas #historia #urbanismo",
+        "facebook": "Parte 2 de 3 de «Cómo se armó la capital». Las zonas de la Ciudad de Guatemala llegan a la 25, pero son 22: faltan las zonas 20, 22 y 23. El sistema lo diseñó el ingeniero Raúl Aguilar Batres, al frente de la oficina municipal de planificación desde 1949: una espiral que parte de la zona 1 y suma zonas a medida que la ciudad crece. Empezó con 14 y tras los censos de 1964 entraron 7 más. Según la Municipalidad, los números que faltan no fueron un error de cálculo, sino el resultado de medir los límites de la ciudad. Las zonas terminan en el límite de la capital. La ciudad, no. Empieza por la Parte 1, fijada en mi perfil."
+      }
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-capital-zonas-en-espiral",
+  "slug": "capital-zonas-en-espiral",
+  "tema": "Las zonas en espiral (y las que no existen): la Ciudad de Guatemala rebasa el trazo colonial, se divide en zonas numeradas en espiral desde la zona 1, y las zonas 20, 22 y 23 no existen",
+  "fecha": "2026-12-06",
+  "paleta": "jacaranda",
+  "musica": "jacaranda-2",
+  "desde": "sesiones/video3d-capital-1776-el-trazo",
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 177.7,
+  "creditos_voz": 2722.9
+}

@@ -1,0 +1,1213 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "tractores",
+      "secuencia": 1,
+      "texto": "En Guatemala, los tractores aplanaron una ciudad maya para hacer colonias.",
+      "titular": {
+        "kicker": "KAMINALJUYÚ · ESQUEMA",
+        "texto": "Tractores sobre una ciudad maya"
+      },
+      "camara": [
+        {
+          "mira": "arrasado.monticulo",
+          "azimut": 30,
+          "elevacion": 28,
+          "dist_m": 220
+        },
+        {
+          "mira": "arrasado.monticulo",
+          "azimut": 45,
+          "elevacion": 24,
+          "dist_m": 170,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 5.5,
+          "tipo": "fase",
+          "pieza": "arrasado",
+          "nombre": "arrasar",
+          "de": 0,
+          "a": 1,
+          "sfx": "derrumbe"
+        },
+        {
+          "t": 0,
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "arrasado"
+        }
+      ],
+      "hechos_voz": [
+        "hoy-h10",
+        "hoy-h11",
+        "hoy-h08"
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "tractores",
+      "texto": "Fue entre fines de los años cincuenta e inicios de los sesenta, con colonias nuevas en las zonas 7 y 11: la tierra de los montículos se usó para adobes y ladrillos, y en su lugar subieron casas.",
+      "camara": [
+        {
+          "dice": "años cincuenta",
+          "mira": "arrasado.monticulo",
+          "azimut": 60,
+          "elevacion": 30,
+          "dist_m": 230
+        },
+        {
+          "dice": "subieron casas",
+          "al": "fin",
+          "mira": "arrasado.colonia",
+          "azimut": 80,
+          "elevacion": 34,
+          "dist_m": 260
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "subieron casas",
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "arrasado",
+          "nombre": "poblar",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dice": "tierra de los montículos",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "arrasado"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "inicios de los sesenta",
+          "valor": "1960",
+          "rotulo": "hacia ese año, la primera gran destrucción",
+          "cifra": "anio-1960",
+          "fuente": "B. Arroyo, MCD"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "adobes y ladrillos",
+          "lugar": "arrasado.pila",
+          "texto": "Tierra para adobes",
+          "dura": 3
+        }
+      ],
+      "hechos": [
+        "hoy-h08",
+        "visual-tractores-h03"
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "zona7",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Esa ciudad es Kaminaljuyú, y quedó bajo las casas de la zona 7.",
+      "camara": [
+        {
+          "mira": "monticulos.centro",
+          "azimut": 180,
+          "elevacion": 22,
+          "dist_m": 420
+        },
+        {
+          "al": "fin",
+          "mira": "monticulos.centro",
+          "azimut": 195,
+          "elevacion": 18,
+          "dist_m": 360
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Kaminaljuyú",
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "monticulos",
+          "nombre": "encender",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "zona-7",
+          "texto": "Zona 7",
+          "sub": "Ciudad de Guatemala",
+          "dura": 3.0
+        }
+      ],
+      "hechos": [
+        "ciudad-h27",
+        "hoy-h13",
+        "hoy-h06"
+      ],
+      "fuente": "Prensa Libre, 2016"
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "antigua",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Tuvo más de 200 montículos de barro y talpetate, casi sin piedra, alrededor de un lago: el de Miraflores, que ya no existe.",
+      "camara": [
+        {
+          "mira": "monticulos.lago",
+          "azimut": 90,
+          "elevacion": 30,
+          "dist_m": 1500
+        },
+        {
+          "dice": "alrededor de un lago",
+          "mira": "monticulos.lago",
+          "azimut": 120,
+          "elevacion": 34,
+          "dist_m": 1440,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Tuvo más de 200 montículos",
+          "dur": 4.0,
+          "tipo": "fase",
+          "pieza": "monticulos",
+          "nombre": "levantar",
+          "de": 0,
+          "a": 1,
+          "sfx": "riser"
+        },
+        {
+          "dice": "alrededor de un lago",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "monticulos",
+          "elemento": "lago"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "monticulos.monticulo-mayor",
+          "texto": "Kaminaljuyú",
+          "sub": "Reconstrucción"
+        },
+        {
+          "dice": "el de Miraflores",
+          "lugar": "monticulos.lago",
+          "texto": "El lago",
+          "sub": "Hoy ya no existe",
+          "dura": 2.4
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "más de 200",
+          "valor": "+200",
+          "rotulo": "montículos",
+          "cifra": "hoy-c01",
+          "dura": 3.0
+        }
+      ],
+      "hechos": [
+        "hoy-h04",
+        "ciudad-h09"
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "antigua",
+      "texto": "Su apogeo fue en el Preclásico Tardío, desde el año 400 antes de Cristo.",
+      "camara": [
+        {
+          "mira": "monticulos.monticulo-mayor",
+          "azimut": 90,
+          "elevacion": 24,
+          "dist_m": 700
+        },
+        {
+          "al": "fin",
+          "mira": "monticulos.monticulo-mayor",
+          "azimut": 70,
+          "elevacion": 20,
+          "dist_m": 420
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "400 antes de Cristo",
+          "valor": "400 a. C.",
+          "rotulo": "inicio del Preclásico Tardío",
+          "cifra": "ciudad-c08",
+          "fuente": "Ministerio de Cultura (AGN)",
+          "dura": 3.0
+        }
+      ],
+      "hechos": [
+        "ciudad-h02"
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "antigua",
+      "texto": "Sobre los montículos había estructuras de madera y paja, y entre ellos, juegos de pelota.",
+      "camara": [
+        {
+          "dice": "madera y paja",
+          "mira": "monticulos.monticulo-mayor",
+          "mira_lev_m": 18,
+          "azimut": 120,
+          "elevacion": 22,
+          "dist_m": 395
+        },
+        {
+          "dice": "juegos de pelota",
+          "para": true,
+          "mira": "monticulos.juego-pelota-1",
+          "azimut": 85,
+          "elevacion": 30,
+          "dist_m": 540
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "juegos de pelota",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "monticulos",
+          "elemento": "juego-pelota-1",
+          "sfx": "lampara"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "madera y paja",
+          "lugar": "monticulos.monticulo-mayor",
+          "texto": "Madera y paja",
+          "dura": 1.6
+        },
+        {
+          "dice": "juegos de pelota",
+          "lugar": "monticulos.juego-pelota-1",
+          "texto": "Juego de pelota",
+          "dura": 2.0
+        }
+      ],
+      "hechos": [
+        "ciudad-h10"
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "antigua",
+      "texto": "Del lago salían canales, y uno llegaba hasta una barranca. Cuando el lago se secó, la ciudad entró en crisis.",
+      "camara": [
+        {
+          "dice": "hasta una barranca",
+          "mira": "monticulos.canal",
+          "azimut": 60,
+          "elevacion": 30,
+          "dist_m": 1260
+        },
+        {
+          "dice": "el lago se secó",
+          "al": "fin",
+          "mira": "monticulos.lago",
+          "azimut": 90,
+          "elevacion": 36,
+          "dist_m": 1200
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "salían canales",
+          "dur": 3.5,
+          "tipo": "fase",
+          "pieza": "monticulos",
+          "nombre": "canal",
+          "de": 0,
+          "a": 1,
+          "sfx": "crecida"
+        },
+        {
+          "dice": "el lago se secó",
+          "dur": 3.5,
+          "tipo": "fase",
+          "pieza": "monticulos",
+          "nombre": "secar",
+          "de": 0,
+          "a": 1,
+          "sfx": "filtracion"
+        }
+      ],
+      "marcas": [],
+      "hechos": [
+        "ciudad-h11",
+        "ciudad-h13",
+        "ciudad-h03"
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "parque",
+      "transicion": "fundido",
+      "texto": "Según el Ministerio de Cultura, el crecimiento de la ciudad hizo desaparecer cerca del 90 % del sitio.",
+      "camara": [
+        {
+          "mira": {
+            "actor": "visita-2"
+          },
+          "azimut": 280,
+          "elevacion": 48,
+          "dist_m": 150,
+          "mira_lev_m": 0.8
+        },
+        {
+          "dice": "cerca del 90 %",
+          "mira": "monticulos.centro",
+          "azimut": 310,
+          "elevacion": 30,
+          "dist_m": 480
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "monticulos.centro",
+          "texto": "Parque Kaminaljuyú",
+          "sub": "Zona 7, hoy",
+          "dura": 2.5
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "cerca del 90 %",
+          "valor": "90 %",
+          "rotulo": "del sitio desapareció",
+          "cifra": "hoy-c06",
+          "fuente": "Ministerio de Cultura (AGN)",
+          "dura": 2.8
+        }
+      ],
+      "hechos": [
+        "hoy-h03"
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "parque",
+      "texto": "Hoy quedan más de 30 montículos: en un parque de 10 hectáreas, entre las casas, y algunos dentro de casas particulares.",
+      "camara": [
+        {
+          "mira": "monticulos.centro",
+          "azimut": 300,
+          "elevacion": 30,
+          "dist_m": 420
+        },
+        {
+          "dice": "casas particulares",
+          "mira": [
+            -90.5487,
+            14.6285
+          ],
+          "azimut": 330,
+          "elevacion": 42,
+          "dist_m": 540
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "más de 30 montículos",
+          "dur": 2.6,
+          "tipo": "fase",
+          "pieza": "monticulos",
+          "nombre": "encender",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "más de 30",
+          "valor": "+30",
+          "rotulo": "montículos quedan",
+          "cifra": "hoy-c04",
+          "dura": 2.3
+        },
+        {
+          "dice": "10 hectáreas",
+          "valor": "10 ha",
+          "rotulo": "el parque",
+          "cifra": "hoy-c07"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "algunos dentro",
+          "lugar": "colonia-kaminal-juyu-1",
+          "texto": "Kaminal Juyú",
+          "sub": "Montículos en casas"
+        }
+      ],
+      "hechos": [
+        "hoy-h06",
+        "hoy-h13",
+        "hoy-h12"
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "parque",
+      "texto": "Esas colonias caminan sobre una ciudad que tuvo su lago, sus canales y sus juegos de pelota.",
+      "final": "La zona 7 camina sobre una ciudad maya.",
+      "camara": [
+        {
+          "dice": "sus canales",
+          "mira": "monticulos.centro",
+          "azimut": 320,
+          "elevacion": 34,
+          "dist_m": 470
+        },
+        {
+          "al": "fin",
+          "mira": "monticulos.centro",
+          "azimut": 300,
+          "elevacion": 40,
+          "dist_m": 580
+        }
+      ],
+      "hechos": [
+        "ciudad-h11",
+        "ciudad-h30",
+        "hoy-h04"
+      ],
+      "eventos": [
+        {
+          "dice": "sus canales",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "monticulos"
+        }
+      ],
+      "consecuencia": {
+        "mecanismo": "quien",
+        "quien": "colonias",
+        "verbo": "camina"
+      }
+    }
+  ],
+  "estilo": {
+    "id": "contorno",
+    "razon": "El global es el del mundo que lleva la idea visual: la ciudad maya que ya no existe, dibujada en tinta y colores planos para que se note que es una reconstrucción (contorno: «un tiempo que ya no existe»); también los sesenta de los tractores van en contorno porque es otra época. El presente (zona7 y parque) va en `dia`: los montículos de pasto se leen por su sombra entre las casas, y el cambio de tinta a luz real cuenta el salto entre tiempos. Segundo mejor para la ciudad antigua: `dia` (la vería como si existiera hoy y borraría el contraste entre tiempos, además de que domina los últimos videos); segundo mejor para el presente: `plano` (dice «lo que hay debajo», pero los montículos de pasto se vuelven líneas y se pierde que siguen ahí, verdes, entre las casas).",
+    "confianza": "alta",
+    "candidatos": [
+      "contorno",
+      "dia",
+      "plano"
+    ],
+    "propuesta_por_mundo": {
+      "zona7": "dia",
+      "antigua": "contorno",
+      "tractores": "contorno",
+      "parque": "dia"
+    }
+  },
+  "idea_visual": "El mismo valle en dos tiempos: la zona 7 de hoy, de día, con sus montículos verdes entre las casas, y debajo, dibujada en tinta, la ciudad de barro que rodeaba un lago que ya no existe.",
+  "protagonista": "monticulos",
+  "mundos": {
+    "zona7": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-ciudad",
+      "lugares": {
+        "parque-kaminaljuyu": {
+          "lon": -90.5483244,
+          "lat": 14.6321934,
+          "nombre": "Parque Arqueológico Kaminaljuyú",
+          "hecho": "hoy-h13",
+          "nota": "coordenada aproximada (Nominatim, verificada en verificacion_hoy: hoy-lugar-parque)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial"
+          ]
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios"
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.6,
+          "radio_m": 1500,
+          "centro": "zona-7",
+          "semilla": 7
+        },
+        {
+          "id": "monticulos",
+          "tipo": "monticulosparque",
+          "lugar": "parque-kaminaljuyu",
+          "area_ha": 10,
+          "rumbo": 0,
+          "monticulos": 9,
+          "alto_max_m": 12,
+          "arboles": 0.3,
+          "senderos": true,
+          "cerca": true,
+          "visitantes": 0,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "monticulos",
+      "escena": {
+        "que_pasa": "Colonias residenciales de la zona 7 de la capital, con calles y casas, y entre ellas los montículos del parque arqueológico.",
+        "quien": "nadie",
+        "con_que": "carros en las calles",
+        "se_mueve": "tráfico ligero en las calles; los montículos se encienden en el acento",
+        "sostiene": [
+          {
+            "que": "colonias de la zona 7 con calles y casas y los montículos del parque entre ellas",
+            "hecho": "hoy-h13"
+          },
+          {
+            "que": "la ciudad maya bajo Ciudad de Plata, Quinta Samayoa, La Verbena y Castillo Lara (Prensa Libre 2016)",
+            "hecho": "ciudad-h27"
+          },
+          {
+            "que": "montículos que sobreviven en el parque y en colonias de la zona 7",
+            "hecho": "hoy-h06"
+          },
+          {
+            "que": "el parque con un conjunto de montículos y sus plazas, sin contarlos",
+            "hecho": "visual-zona7-h01"
+          },
+          {
+            "que": "calles y edificios (OpenStreetMap), carros y su cantidad",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Las marcas de colonia señalan dónde están hoy, no el contorno de la ciudad antigua."
+    },
+    "antigua": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "contorno",
+      "sonido": "amb-pueblo",
+      "piezas": [
+        {
+          "id": "monticulos",
+          "tipo": "ciudadbarro",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano_m": 1200,
+          "monticulos": 36,
+          "alto_max_m": 20,
+          "juegos_pelota": 3,
+          "canal": true,
+          "personas": 28,
+          "levantado": 0,
+          "canal_lleno": 0,
+          "seco": 0,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "monticulos",
+      "escena": {
+        "que_pasa": "Una ciudad de montículos de barro y talpetate con estructuras de madera y paja encima, juegos de pelota y canales, alrededor de un lago; luego el lago se seca.",
+        "quien": "gente de la ciudad que camina por las plazas y sube a los montículos (genérica)",
+        "con_que": "canales que salen del lago",
+        "se_mueve": "gente que camina y sube; agua del canal; el lago que baja",
+        "sostiene": [
+          {
+            "que": "montículos de barro y talpetate, casi sin piedra, lisos y de un tono de barro",
+            "hecho": "visual-antigua-h01"
+          },
+          {
+            "que": "más de 200 montículos alrededor de la laguna de Miraflores",
+            "hecho": "hoy-h04"
+          },
+          {
+            "que": "estructuras de madera y paja sobre la cima, genéricas",
+            "hecho": "visual-antigua-h02"
+          },
+          {
+            "que": "escalinata simple de barro en una cara",
+            "hecho": "visual-antigua-h04"
+          },
+          {
+            "que": "juegos de pelota como patio genérico entre montículos, sin cifra",
+            "hecho": "visual-antigua-h05"
+          },
+          {
+            "que": "canal excavado que sale de la orilla del lago hacia una barranca",
+            "hecho": "ciudad-h14"
+          },
+          {
+            "que": "el lago que se seca y la ciudad en crisis, sin causa",
+            "hecho": "ciudad-h03"
+          },
+          {
+            "que": "la gente, su ropa y su cantidad; la disposición de montículos y el trazo del canal",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "La disposición es una reconstrucción genérica: no hay un plano verificado de dónde estaba cada montículo; por eso es Esquema y sus marcas usan nombres genéricos (lago, canal, juego de pelota)."
+      },
+      "notas": "Reconstrucción genérica: ni la disposición ni el número de montículos o juegos de pelota dibujados es dato."
+    },
+    "tractores": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "contorno",
+      "sonido": "amb-fabrica",
+      "piezas": [
+        {
+          "id": "arrasado",
+          "tipo": "monticuloarrasado",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano_m": 220,
+          "alto_monticulo_m": 12,
+          "tractores": 3,
+          "volteos": 2,
+          "obreros": 6,
+          "lotes": 36,
+          "estado": "intacto",
+          "semilla": 1
+        },
+        {
+          "id": "obrero-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": "arrasado.calle",
+          "pose": "de_pie",
+          "tamano": 1.6
+        },
+        {
+          "id": "obrero-2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": "arrasado.pila",
+          "pose": "rastrillar",
+          "tamano": 1.6
+        }
+      ],
+      "protagonista": "arrasado",
+      "escena": {
+        "que_pasa": "Un área abierta para vivienda: tractores destruyen un montículo y en su lugar se trazan lotes y suben casas de colonia.",
+        "quien": "operadores de tractor y obreros (≥ 2, genéricos)",
+        "con_que": "tractores, volteos",
+        "se_mueve": "los tractores empujan la tierra, el montículo baja, los volteos salen, las casas suben",
+        "sostiene": [
+          {
+            "que": "tractores que empujan y arrasan un montículo en un área abierta para vivienda",
+            "hecho": "visual-tractores-h01"
+          },
+          {
+            "que": "lotes y casas de colonia que suben en el lugar del montículo, zonas 7 y 11",
+            "hecho": "visual-tractores-h02"
+          },
+          {
+            "que": "volteos que salen cargados con la tierra del montículo",
+            "hecho": "visual-tractores-h03"
+          },
+          {
+            "que": "inicios de los sesenta, desarrollos residenciales en las zonas 7 y 11",
+            "hecho": "hoy-h08"
+          },
+          {
+            "que": "los tractores destruyeron los montículos",
+            "hecho": "hoy-h11"
+          },
+          {
+            "que": "modelo, color y número de tractores y volteos; las casas y los obreros",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "El orden arrasar → poblar es ilustrativo (Esquema); ningún montículo concreto."
+    },
+    "parque": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-ciudad",
+      "lugares": {
+        "parque-kaminaljuyu": {
+          "lon": -90.5483244,
+          "lat": 14.6321934,
+          "nombre": "Parque Arqueológico Kaminaljuyú",
+          "hecho": "hoy-h13"
+        }
+      },
+      "piezas": [
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial"
+          ]
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios"
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.8,
+          "radio_m": 900,
+          "centro": "parque-kaminaljuyu",
+          "semilla": 11
+        },
+        {
+          "id": "monticulos",
+          "tipo": "monticulosparque",
+          "lugar": "parque-kaminaljuyu",
+          "area_ha": 10,
+          "rumbo": 0,
+          "monticulos": 9,
+          "alto_max_m": 12,
+          "arboles": 0,
+          "senderos": true,
+          "cerca": true,
+          "visitantes": 10,
+          "semilla": 1,
+          "encendido": 0
+        },
+        {
+          "id": "visita-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": "monticulos.entrada",
+          "pose": "caminar",
+          "tamano": 2.5
+        },
+        {
+          "id": "visita-2",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "monticulos.centro",
+          "pose": "caminar",
+          "tamano": 2
+        }
+      ],
+      "protagonista": "monticulos",
+      "escena": {
+        "que_pasa": "El parque arqueológico de hoy, abierto de día: lomas de tierra con sus plazas entre las casas de la zona 7, con visitantes que caminan.",
+        "quien": "visitantes que caminan entre los montículos (genéricos)",
+        "con_que": "senderos, cerca",
+        "se_mueve": "visitantes caminando; las lomas se encienden una por una",
+        "sostiene": [
+          {
+            "que": "parque abierto de día con visitantes caminando",
+            "hecho": "visual-parque-h01"
+          },
+          {
+            "que": "parque en la colonia Kaminaljuyú I, zona 7, rodeado de calles y casas",
+            "hecho": "visual-parque-h09"
+          },
+          {
+            "que": "parque de 10 hectáreas",
+            "hecho": "hoy-h13"
+          },
+          {
+            "que": "más de 30 montículos en el parque y en colonias de la zona 7",
+            "hecho": "hoy-h06"
+          },
+          {
+            "que": "montículos dentro de casas particulares en Kaminal Juyú y Quinta Samayoa",
+            "hecho": "hoy-h12"
+          },
+          {
+            "que": "montículos como lomas neutras sin pasto ni árboles; trazo de senderos y cerca; cantidad de visitantes",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Lomas neutras: ninguna fuente dice pasto ni árboles sobre los montículos sin excavar."
+    }
+  },
+  "aviso": "Esquema · reconstrucción ilustrativa",
+  "gancho": {
+    "id": "g2",
+    "familia": "ruptura",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, los tractores aplanaron una ciudad maya para hacer colonias. Empezó a inicios de los años sesenta, con colonias nuevas en las zonas siete y once: la tierra de los montículos se fue en volteos y en su lugar subieron casas. Esa ciudad es Kaminaljuyú, y quedó bajo las casas de la zona siete. Tuvo más de doscientos montículos de barro y talpetate, casi sin piedra, alrededor de un lago: el de Miraflores, que ya no existe. Su apogeo fue en el Preclásico Tardío, desde el año cuatrocientos antes de Cristo. Sobre los montículos había estructuras de madera y paja, y entre ellos, juegos de pelota. Del lago salían canales, y uno llegaba hasta una barranca. Cuando el lago se secó, la ciudad entró en crisis. Según el Ministerio de Cultura, el crecimiento de la ciudad hizo desaparecer cerca del noventa por ciento del sitio. Hoy quedan más de treinta montículos: en un parque de diez hectáreas, entre las casas, y algunos dentro de casas particulares. Esas colonias caminan sobre una ciudad que tuvo su lago, sus canales y sus juegos de pelota.",
+  "no_afirmar": [
+    "Población de la ciudad antigua (sin fuente).",
+    "Duración de la ocupación y superficie (en disputa: UVG ~1,500 años/7 km² vs MCD más de 2 mil años/5 km²).",
+    "Un número exacto de montículos que quedan (se dice «más de 30»; 32 solo atribuido a B. Arroyo).",
+    "El 90 % como montículos: es del sitio y se atribuye al Ministerio de Cultura.",
+    "Altura de 20 m sin atribuir a la UVG; el número de juegos de pelota (13 solo del MCD).",
+    "Años a. C. fuera de las épocas; nunca «año 1».",
+    "Conquista teotihuacana; monopolio de la obsidiana de El Chayal.",
+    "En qué zona está el Museo Miraflores y quién lo administra.",
+    "Templos de piedra tipo Tikal; perfil talud-tablero; forma en I de los juegos de pelota.",
+    "Pasto o árboles sobre los montículos; el contorno del parque; qué montículo concreto se arrasó; que el gobierno ordenó destruir.",
+    "La causa del secado del lago; compuertas en los canales; la longitud del canal San Jorge (inferida)."
+  ],
+  "caption": {
+    "tiktok": "Kaminaljuyú: la ciudad maya bajo la zona 7. Tuvo más de 200 montículos de barro alrededor de un lago que ya no existe; según el Ministerio de Cultura, cerca del 90 % del sitio desapareció con el crecimiento de la capital. Hoy quedan más de 30 montículos, en un parque de 10 hectáreas y entre las casas. La zona 7 camina sobre una ciudad maya. #Guatemala #Kaminaljuyú #mayas #historia",
+    "instagram": "Kaminaljuyú, debajo de la zona 7 de Guatemala.\n\nEntre fines de los años cincuenta e inicios de los sesenta, las colonias nuevas se levantaron sobre una ciudad maya de más de 200 montículos de barro y talpetate que rodeaba el lago de Miraflores. Según el Ministerio de Cultura, cerca del 90 % del sitio desapareció. Hoy quedan más de 30 montículos: en un parque de 10 hectáreas, entre las casas y algunos dentro de casas particulares.\n\nEsas colonias caminan sobre una ciudad que tuvo su lago, sus canales y sus juegos de pelota. La zona 7 camina sobre una ciudad maya.\n\n#Guatemala #Kaminaljuyú #zona7 #mayas #historia",
+    "facebook": "Debajo de la zona 7 hay una ciudad maya: Kaminaljuyú. Tuvo más de 200 montículos de barro alrededor de un lago que se secó. Entre fines de los años cincuenta e inicios de los sesenta empezó su gran destrucción para hacer colonias; según el Ministerio de Cultura, cerca del 90 % del sitio desapareció. Hoy quedan más de 30 montículos, en un parque de 10 hectáreas y entre las casas. La zona 7 camina sobre una ciudad maya.",
+    "shorts": "Kaminaljuyú: la ciudad maya que quedó debajo de la zona 7 de Guatemala\nMás de 200 montículos de barro alrededor de un lago; hoy quedan más de 30, en un parque de 10 hectáreas y entre las casas. La zona 7 camina sobre una ciudad maya. #Shorts #Guatemala #Kaminaljuyú"
+  },
+  "palabra_clave": "Kaminaljuyú",
+  "ajustes": [
+    {
+      "fecha": "2026-12-04",
+      "escena": 8,
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "90 %",
+        "dura": null
+      },
+      "cambios": {
+        "dice": "cerca del 90 %",
+        "dura": 2.8
+      },
+      "quita": [],
+      "por": "la cifra del pago se lee"
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 2,
+      "quita": [],
+      "por": "crítico: 3C12 E2, 3C5 E7, 3C11 E8",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Empezó a inicios de los años sesenta, con colonias nuevas en las zonas 7 y 11: la tierra de los montículos se fue en volteos y en su lugar subieron casas."
+      },
+      "cambios": {
+        "frase": "Fue entre fines de los años cincuenta e inicios de los sesenta, con colonias nuevas en las zonas 7 y 11: la tierra de los montículos se usó para adobes y ladrillos, y en su lugar subieron casas."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 2,
+      "quita": [],
+      "por": "crítico: 3C12 E2, 3C5 E7, 3C11 E8",
+      "elemento": "camara:0",
+      "antes": {
+        "dice": "años sesenta"
+      },
+      "cambios": {
+        "dice": "años cincuenta"
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 2,
+      "quita": [],
+      "por": "crítico: 3C12 E2, 3C5 E7, 3C11 E8",
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "años sesenta",
+        "rotulo": "inicio de las colonias"
+      },
+      "cambios": {
+        "dice": "inicios de los sesenta",
+        "rotulo": "hacia ese año, la primera gran destrucción"
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 2,
+      "quita": [],
+      "por": "crítico: 3C12 E2, 3C5 E7, 3C11 E8",
+      "elemento": "marcas:0",
+      "antes": {
+        "dice": "se fue en volteos",
+        "texto": "La tierra, en volteos"
+      },
+      "cambios": {
+        "dice": "adobes y ladrillos",
+        "texto": "Tierra para adobes"
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico: 3C12 E2, 3C5 E7, 3C11 E8",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Del lago salían canales que llegaban hasta una barranca."
+      },
+      "cambios": {
+        "frase": "Del lago salían canales, y uno llegaba hasta una barranca."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "crítico: 3C12 E2, 3C5 E7, 3C11 E8",
+      "elemento": "mundos.parque.ambiente",
+      "antes": {
+        "ambiente": "plaza",
+        "densidad": 0.5,
+        "radio_m": 400
+      },
+      "cambios": {
+        "ambiente": "ciudad",
+        "densidad": 0.8,
+        "radio_m": 900
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "crítico: 3C12 E2, 3C5 E7, 3C11 E8",
+      "elemento": "mundos.parque.visita-1",
+      "antes": {
+        "tamano": null
+      },
+      "cambios": {
+        "tamano": 2.5
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "crítico: 3C12 E2, 3C5 E7, 3C11 E8",
+      "elemento": "mundos.parque.visita-2",
+      "antes": {
+        "tamano": null
+      },
+      "cambios": {
+        "tamano": 2
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico: 3C12 E2, 3C5 E7, 3C11 E8",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "monticulos.centro",
+        "dist_m": 560,
+        "azimut": 280,
+        "elevacion": 48,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": {
+          "actor": "visita-2"
+        },
+        "dist_m": 150,
+        "azimut": 280,
+        "elevacion": 48,
+        "mira_lev_m": 0.8
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 2,
+      "quita": [],
+      "por": "corrección del crítico: 3C11 esc 2, 3C14 esc 6, 3C12 captions",
+      "elemento": "eventos:1",
+      "antes": null,
+      "cambios": {
+        "dice": "tierra de los montículos",
+        "dur": 2.5,
+        "tipo": "resaltar",
+        "pieza": "arrasado"
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 6,
+      "quita": [],
+      "por": "corrección del crítico: 3C11 esc 2, 3C14 esc 6, 3C12 captions",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "lampara"
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "corrección del crítico: 3C11 esc 2, 3C14 esc 6, 3C12 captions",
+      "elemento": "caption",
+      "antes": {
+        "instagram": "Kaminaljuyú, debajo de la zona 7 de Guatemala.\n\nDesde inicios de los años sesenta, las colonias nuevas se levantaron sobre una ciudad maya de más de 200 montículos de barro y talpetate que rodeaba el lago de Miraflores. Según el Ministerio de Cultura, cerca del 90 % del sitio desapareció. Hoy quedan más de 30 montículos: en un parque de 10 hectáreas, entre las casas y algunos dentro de casas particulares.\n\n#Guatemala #Kaminaljuyú #zona7 #mayas #historia",
+        "facebook": "Debajo de la zona 7 hay una ciudad maya: Kaminaljuyú. Tuvo más de 200 montículos de barro alrededor de un lago que se secó. Desde inicios de los años sesenta, los tractores la aplanaron para hacer colonias; según el Ministerio de Cultura, cerca del 90 % del sitio desapareció. Hoy quedan más de 30 montículos, en un parque de 10 hectáreas y entre las casas."
+      },
+      "cambios": {
+        "instagram": "Kaminaljuyú, debajo de la zona 7 de Guatemala.\n\nEntre fines de los años cincuenta e inicios de los sesenta, las colonias nuevas se levantaron sobre una ciudad maya de más de 200 montículos de barro y talpetate que rodeaba el lago de Miraflores. Según el Ministerio de Cultura, cerca del 90 % del sitio desapareció. Hoy quedan más de 30 montículos: en un parque de 10 hectáreas, entre las casas y algunos dentro de casas particulares.\n\n#Guatemala #Kaminaljuyú #zona7 #mayas #historia",
+        "facebook": "Debajo de la zona 7 hay una ciudad maya: Kaminaljuyú. Tuvo más de 200 montículos de barro alrededor de un lago que se secó. Entre fines de los años cincuenta e inicios de los sesenta empezó su gran destrucción para hacer colonias; según el Ministerio de Cultura, cerca del 90 % del sitio desapareció. Hoy quedan más de 30 montículos, en un parque de 10 hectáreas y entre las casas."
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 10,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Esas colonias caminan sobre una ciudad que tuvo su lago, sus canales y sus juegos de pelota.",
+        "final": "La zona 7 camina sobre una ciudad maya."
+      },
+      "cambios": {
+        "texto": "Esas colonias caminan sobre una ciudad que tuvo su lago, sus canales y sus juegos de pelota.",
+        "final": "La zona 7 camina sobre una ciudad maya."
+      }
+    },
+    {
+      "escena": 8,
+      "cambio": "transicion oscuro -> fundido",
+      "por": "3C14 (mejora aprobada): el cuadro de 49.67 s salía casi negro"
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "m495: captions desde el guion final, terminan con el cierre c1",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Kaminaljuyú: la ciudad maya bajo la zona 7. Tuvo más de 200 montículos de barro alrededor de un lago que ya no existe; según el Ministerio de Cultura, cerca del 90 % del sitio desapareció con el crecimiento de la capital. Hoy quedan más de 30 montículos, en un parque de 10 hectáreas y entre las casas. #Guatemala #Kaminaljuyú #mayas #historia",
+        "instagram": "Kaminaljuyú, debajo de la zona 7 de Guatemala.\n\nEntre fines de los años cincuenta e inicios de los sesenta, las colonias nuevas se levantaron sobre una ciudad maya de más de 200 montículos de barro y talpetate que rodeaba el lago de Miraflores. Según el Ministerio de Cultura, cerca del 90 % del sitio desapareció. Hoy quedan más de 30 montículos: en un parque de 10 hectáreas, entre las casas y algunos dentro de casas particulares.\n\n#Guatemala #Kaminaljuyú #zona7 #mayas #historia",
+        "facebook": "Debajo de la zona 7 hay una ciudad maya: Kaminaljuyú. Tuvo más de 200 montículos de barro alrededor de un lago que se secó. Entre fines de los años cincuenta e inicios de los sesenta empezó su gran destrucción para hacer colonias; según el Ministerio de Cultura, cerca del 90 % del sitio desapareció. Hoy quedan más de 30 montículos, en un parque de 10 hectáreas y entre las casas.",
+        "shorts": "Kaminaljuyú: la ciudad maya que quedó debajo de la zona 7 de Guatemala\nMás de 200 montículos de barro alrededor de un lago; hoy quedan más de 30, en un parque de 10 hectáreas y entre las casas. #Shorts #Guatemala #Kaminaljuyú"
+      },
+      "cambios": {
+        "tiktok": "Kaminaljuyú: la ciudad maya bajo la zona 7. Tuvo más de 200 montículos de barro alrededor de un lago que ya no existe; según el Ministerio de Cultura, cerca del 90 % del sitio desapareció con el crecimiento de la capital. Hoy quedan más de 30 montículos, en un parque de 10 hectáreas y entre las casas. La zona 7 camina sobre una ciudad maya. #Guatemala #Kaminaljuyú #mayas #historia",
+        "instagram": "Kaminaljuyú, debajo de la zona 7 de Guatemala.\n\nEntre fines de los años cincuenta e inicios de los sesenta, las colonias nuevas se levantaron sobre una ciudad maya de más de 200 montículos de barro y talpetate que rodeaba el lago de Miraflores. Según el Ministerio de Cultura, cerca del 90 % del sitio desapareció. Hoy quedan más de 30 montículos: en un parque de 10 hectáreas, entre las casas y algunos dentro de casas particulares.\n\nEsas colonias caminan sobre una ciudad que tuvo su lago, sus canales y sus juegos de pelota. La zona 7 camina sobre una ciudad maya.\n\n#Guatemala #Kaminaljuyú #zona7 #mayas #historia",
+        "facebook": "Debajo de la zona 7 hay una ciudad maya: Kaminaljuyú. Tuvo más de 200 montículos de barro alrededor de un lago que se secó. Entre fines de los años cincuenta e inicios de los sesenta empezó su gran destrucción para hacer colonias; según el Ministerio de Cultura, cerca del 90 % del sitio desapareció. Hoy quedan más de 30 montículos, en un parque de 10 hectáreas y entre las casas. La zona 7 camina sobre una ciudad maya.",
+        "shorts": "Kaminaljuyú: la ciudad maya que quedó debajo de la zona 7 de Guatemala\nMás de 200 montículos de barro alrededor de un lago; hoy quedan más de 30, en un parque de 10 hectáreas y entre las casas. La zona 7 camina sobre una ciudad maya. #Shorts #Guatemala #Kaminaljuyú"
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 9,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 2.7
+      },
+      "cambios": {
+        "dura": 2.3
+      },
+      "quita": [],
+      "por": "M3D5: +30 y 10 ha a la vez en pantalla"
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 9,
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -90.5487,
+          14.6285
+        ],
+        "dist_m": 620,
+        "azimut": 330,
+        "elevacion": 42
+      },
+      "cambios": {
+        "mira": [
+          -90.5487,
+          14.6285
+        ],
+        "dist_m": 540,
+        "azimut": 330,
+        "elevacion": 42
+      },
+      "quita": [],
+      "por": "M3D15 4:5: encuadre, más cerca"
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-kaminaljuyu",
+  "slug": "kaminaljuyu",
+  "tema": "Debajo de la zona 7 hay una ciudad maya (Kaminaljuyú)",
+  "fecha": "2026-12-04",
+  "paleta": "jacaranda",
+  "musica": "jacaranda-1",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 73.6,
+  "creditos_voz": 1091
+}

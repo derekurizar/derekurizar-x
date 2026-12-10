@@ -1,0 +1,1887 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "plano",
+  "paleta": "atitlan",
+  "fps": 30,
+  "duracion_s": 83.7,
+  "protagonista": "cable",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "CABLE SUBMARINO · ESQUEMA",
+        "texto": "Tu internet viaja bajo el mar",
+        "hasta": 4.7
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "más del 99 %",
+        "rotulo": "de los datos que cruzan entre países",
+        "fuente": "UIT",
+        "t": 17.5667,
+        "hasta": 24.3667
+      },
+      {
+        "valor": "2001",
+        "rotulo": "ARCOS y el cable de Telxius",
+        "fuente": "TeleGeography",
+        "t": 30.0667,
+        "hasta": 34.1667
+      },
+      {
+        "valor": "2014",
+        "rotulo": "el cable de América Móvil",
+        "fuente": "TeleGeography",
+        "t": 34.2667,
+        "hasta": 37.5667
+      },
+      {
+        "valor": "7,300 km",
+        "rotulo": "de Mistral hasta Valparaíso, Chile",
+        "t": 38.9333,
+        "hasta": 42.8333
+      },
+      {
+        "valor": "2021",
+        "rotulo": "Mistral en servicio",
+        "fuente": "TeleGeography",
+        "t": 42.9667,
+        "hasta": 44.9667
+      },
+      {
+        "valor": "14,640",
+        "rotulo": "radiobases de telefonía móvil en 2021",
+        "fuente": "SIT",
+        "t": 57.3667,
+        "hasta": 62.2
+      },
+      {
+        "valor": "95 %",
+        "rotulo": "vive con cobertura móvil",
+        "fuente": "GSMA (estimación)",
+        "t": 64.2667,
+        "hasta": 69.7333
+      },
+      {
+        "valor": "49 %",
+        "rotulo": "tiene cobertura y no usa internet móvil",
+        "fuente": "GSMA (estimación)",
+        "t": 70.2333,
+        "hasta": 75.1
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.126
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.158,
+        "end": 0.781
+      },
+      {
+        "text": "el",
+        "start": 0.824,
+        "end": 0.907
+      },
+      {
+        "text": "internet",
+        "start": 0.971,
+        "end": 1.394
+      },
+      {
+        "text": "de",
+        "start": 1.467,
+        "end": 1.562
+      },
+      {
+        "text": "tu",
+        "start": 1.605,
+        "end": 1.689
+      },
+      {
+        "text": "celular",
+        "start": 1.731,
+        "end": 2.111
+      },
+      {
+        "text": "viaja",
+        "start": 2.216,
+        "end": 2.555
+      },
+      {
+        "text": "por",
+        "start": 2.596,
+        "end": 2.723
+      },
+      {
+        "text": "un",
+        "start": 2.765,
+        "end": 2.818
+      },
+      {
+        "text": "cable",
+        "start": 2.882,
+        "end": 3.208
+      },
+      {
+        "text": "en",
+        "start": 3.251,
+        "end": 3.315
+      },
+      {
+        "text": "el",
+        "start": 3.377,
+        "end": 3.441
+      },
+      {
+        "text": "fondo",
+        "start": 3.505,
+        "end": 3.81
+      },
+      {
+        "text": "del",
+        "start": 3.863,
+        "end": 3.968
+      },
+      {
+        "text": "mar.",
+        "start": 4.032,
+        "end": 4.485
+      },
+      {
+        "text": "Es",
+        "start": 4.9,
+        "end": 5.08
+      },
+      {
+        "text": "tan",
+        "start": 5.165,
+        "end": 5.355
+      },
+      {
+        "text": "ancho",
+        "start": 5.47,
+        "end": 5.776
+      },
+      {
+        "text": "como",
+        "start": 5.829,
+        "end": 6.008
+      },
+      {
+        "text": "una",
+        "start": 6.083,
+        "end": 6.209
+      },
+      {
+        "text": "manguera",
+        "start": 6.262,
+        "end": 6.663
+      },
+      {
+        "text": "de",
+        "start": 6.715,
+        "end": 6.779
+      },
+      {
+        "text": "jardín.",
+        "start": 6.821,
+        "end": 7.444
+      },
+      {
+        "text": "Adentro,",
+        "start": 7.845,
+        "end": 8.405
+      },
+      {
+        "text": "unos",
+        "start": 8.478,
+        "end": 8.689
+      },
+      {
+        "text": "láseres",
+        "start": 8.774,
+        "end": 9.175
+      },
+      {
+        "text": "disparan",
+        "start": 9.217,
+        "end": 9.629
+      },
+      {
+        "text": "pulsos",
+        "start": 9.692,
+        "end": 10.083
+      },
+      {
+        "text": "de",
+        "start": 10.135,
+        "end": 10.199
+      },
+      {
+        "text": "luz",
+        "start": 10.252,
+        "end": 10.495
+      },
+      {
+        "text": "por",
+        "start": 10.557,
+        "end": 10.695
+      },
+      {
+        "text": "fibras",
+        "start": 10.769,
+        "end": 11.138
+      },
+      {
+        "text": "de",
+        "start": 11.18,
+        "end": 11.244
+      },
+      {
+        "text": "vidrio",
+        "start": 11.307,
+        "end": 11.676
+      },
+      {
+        "text": "delgadas.",
+        "start": 11.708,
+        "end": 12.415
+      },
+      {
+        "text": "Las",
+        "start": 12.833,
+        "end": 12.981
+      },
+      {
+        "text": "fibras",
+        "start": 13.033,
+        "end": 13.34
+      },
+      {
+        "text": "van",
+        "start": 13.392,
+        "end": 13.498
+      },
+      {
+        "text": "envueltas",
+        "start": 13.551,
+        "end": 13.962
+      },
+      {
+        "text": "en",
+        "start": 14.026,
+        "end": 14.1
+      },
+      {
+        "text": "capas",
+        "start": 14.162,
+        "end": 14.48
+      },
+      {
+        "text": "de",
+        "start": 14.511,
+        "end": 14.564
+      },
+      {
+        "text": "metal",
+        "start": 14.606,
+        "end": 14.944
+      },
+      {
+        "text": "y",
+        "start": 15.029,
+        "end": 15.091
+      },
+      {
+        "text": "plástico.",
+        "start": 15.176,
+        "end": 15.925
+      },
+      {
+        "text": "Por",
+        "start": 16.327,
+        "end": 16.485
+      },
+      {
+        "text": "cables",
+        "start": 16.538,
+        "end": 16.801
+      },
+      {
+        "text": "así",
+        "start": 16.865,
+        "end": 17.086
+      },
+      {
+        "text": "pasa",
+        "start": 17.192,
+        "end": 17.456
+      },
+      {
+        "text": "más",
+        "start": 17.509,
+        "end": 17.635
+      },
+      {
+        "text": "del",
+        "start": 17.667,
+        "end": 17.772
+      },
+      {
+        "text": "99 %",
+        "start": 17.815,
+        "end": 19.007
+      },
+      {
+        "text": "de",
+        "start": 19.061,
+        "end": 19.102
+      },
+      {
+        "text": "los",
+        "start": 19.134,
+        "end": 19.261
+      },
+      {
+        "text": "datos",
+        "start": 19.303,
+        "end": 19.609
+      },
+      {
+        "text": "que",
+        "start": 19.651,
+        "end": 19.725
+      },
+      {
+        "text": "cruzan",
+        "start": 19.778,
+        "end": 20.084
+      },
+      {
+        "text": "entre",
+        "start": 20.137,
+        "end": 20.337
+      },
+      {
+        "text": "países.",
+        "start": 20.38,
+        "end": 21.034
+      },
+      {
+        "text": "Y",
+        "start": 21.287,
+        "end": 21.361
+      },
+      {
+        "text": "el",
+        "start": 21.424,
+        "end": 21.488
+      },
+      {
+        "text": "tramo",
+        "start": 21.551,
+        "end": 21.815
+      },
+      {
+        "text": "más",
+        "start": 21.857,
+        "end": 22.037
+      },
+      {
+        "text": "difícil",
+        "start": 22.079,
+        "end": 22.596
+      },
+      {
+        "text": "no",
+        "start": 22.754,
+        "end": 22.933
+      },
+      {
+        "text": "está",
+        "start": 22.976,
+        "end": 23.198
+      },
+      {
+        "text": "bajo",
+        "start": 23.271,
+        "end": 23.514
+      },
+      {
+        "text": "el",
+        "start": 23.546,
+        "end": 23.609
+      },
+      {
+        "text": "agua.",
+        "start": 23.683,
+        "end": 24.221
+      },
+      {
+        "text": "Al",
+        "start": 24.667,
+        "end": 24.899
+      },
+      {
+        "text": "país",
+        "start": 24.951,
+        "end": 25.216
+      },
+      {
+        "text": "llegan",
+        "start": 25.248,
+        "end": 25.574
+      },
+      {
+        "text": "por",
+        "start": 25.628,
+        "end": 25.743
+      },
+      {
+        "text": "Puerto",
+        "start": 25.807,
+        "end": 26.091
+      },
+      {
+        "text": "Barrios,",
+        "start": 26.144,
+        "end": 26.599
+      },
+      {
+        "text": "en",
+        "start": 26.629,
+        "end": 26.672
+      },
+      {
+        "text": "el",
+        "start": 26.725,
+        "end": 26.789
+      },
+      {
+        "text": "Caribe,",
+        "start": 26.83,
+        "end": 27.359
+      },
+      {
+        "text": "y",
+        "start": 27.549,
+        "end": 27.632
+      },
+      {
+        "text": "por",
+        "start": 27.707,
+        "end": 27.822
+      },
+      {
+        "text": "Puerto",
+        "start": 27.875,
+        "end": 28.139
+      },
+      {
+        "text": "San",
+        "start": 28.181,
+        "end": 28.308
+      },
+      {
+        "text": "José,",
+        "start": 28.35,
+        "end": 28.762
+      },
+      {
+        "text": "en",
+        "start": 28.794,
+        "end": 28.889
+      },
+      {
+        "text": "el",
+        "start": 28.941,
+        "end": 28.994
+      },
+      {
+        "text": "Pacífico.",
+        "start": 29.047,
+        "end": 29.775
+      },
+      {
+        "text": "En",
+        "start": 30.168,
+        "end": 30.295
+      },
+      {
+        "text": "2001",
+        "start": 30.327,
+        "end": 30.928
+      },
+      {
+        "text": "llegaron",
+        "start": 30.959,
+        "end": 31.308
+      },
+      {
+        "text": "a",
+        "start": 31.36,
+        "end": 31.382
+      },
+      {
+        "text": "Puerto",
+        "start": 31.424,
+        "end": 31.699
+      },
+      {
+        "text": "Barrios",
+        "start": 31.772,
+        "end": 32.163
+      },
+      {
+        "text": "ARCOS",
+        "start": 32.269,
+        "end": 32.68
+      },
+      {
+        "text": "y",
+        "start": 32.733,
+        "end": 32.796
+      },
+      {
+        "text": "el",
+        "start": 32.839,
+        "end": 32.901
+      },
+      {
+        "text": "cable",
+        "start": 32.965,
+        "end": 33.26
+      },
+      {
+        "text": "de",
+        "start": 33.313,
+        "end": 33.377
+      },
+      {
+        "text": "Telxius;",
+        "start": 33.45,
+        "end": 34.105
+      },
+      {
+        "text": "en",
+        "start": 34.359,
+        "end": 34.464
+      },
+      {
+        "text": "2014,",
+        "start": 34.506,
+        "end": 35.403
+      },
+      {
+        "text": "el",
+        "start": 35.456,
+        "end": 35.55
+      },
+      {
+        "text": "de",
+        "start": 35.604,
+        "end": 35.657
+      },
+      {
+        "text": "América",
+        "start": 35.699,
+        "end": 36.131
+      },
+      {
+        "text": "Móvil.",
+        "start": 36.184,
+        "end": 36.659
+      },
+      {
+        "text": "Desde",
+        "start": 37.207,
+        "end": 37.44
+      },
+      {
+        "text": "Puerto",
+        "start": 37.492,
+        "end": 37.745
+      },
+      {
+        "text": "San",
+        "start": 37.788,
+        "end": 37.904
+      },
+      {
+        "text": "José,",
+        "start": 37.946,
+        "end": 38.304
+      },
+      {
+        "text": "Mistral",
+        "start": 38.336,
+        "end": 38.801
+      },
+      {
+        "text": "corre",
+        "start": 38.874,
+        "end": 39.149
+      },
+      {
+        "text": "7,300 km",
+        "start": 39.191,
+        "end": 40.859
+      },
+      {
+        "text": "hasta",
+        "start": 40.911,
+        "end": 41.091
+      },
+      {
+        "text": "Valparaíso,",
+        "start": 41.133,
+        "end": 41.903
+      },
+      {
+        "text": "en",
+        "start": 41.935,
+        "end": 42.072
+      },
+      {
+        "text": "Chile,",
+        "start": 42.157,
+        "end": 42.653
+      },
+      {
+        "text": "desde",
+        "start": 42.874,
+        "end": 43.149
+      },
+      {
+        "text": "2021,",
+        "start": 43.212,
+        "end": 44.394
+      },
+      {
+        "text": "con",
+        "start": 44.531,
+        "end": 44.658
+      },
+      {
+        "text": "paradas",
+        "start": 44.701,
+        "end": 45.028
+      },
+      {
+        "text": "en",
+        "start": 45.091,
+        "end": 45.143
+      },
+      {
+        "text": "Ecuador",
+        "start": 45.197,
+        "end": 45.608
+      },
+      {
+        "text": "y",
+        "start": 45.651,
+        "end": 45.671
+      },
+      {
+        "text": "Perú.",
+        "start": 45.724,
+        "end": 46.273
+      },
+      {
+        "text": "Cerca",
+        "start": 46.733,
+        "end": 47.061
+      },
+      {
+        "text": "de",
+        "start": 47.102,
+        "end": 47.155
+      },
+      {
+        "text": "la",
+        "start": 47.198,
+        "end": 47.261
+      },
+      {
+        "text": "costa,",
+        "start": 47.314,
+        "end": 47.694
+      },
+      {
+        "text": "el",
+        "start": 47.736,
+        "end": 47.841
+      },
+      {
+        "text": "cable",
+        "start": 47.905,
+        "end": 48.169
+      },
+      {
+        "text": "lleva",
+        "start": 48.19,
+        "end": 48.496
+      },
+      {
+        "text": "acero",
+        "start": 48.538,
+        "end": 48.865
+      },
+      {
+        "text": "extra",
+        "start": 48.929,
+        "end": 49.245
+      },
+      {
+        "text": "y",
+        "start": 49.435,
+        "end": 49.509
+      },
+      {
+        "text": "va",
+        "start": 49.572,
+        "end": 49.636
+      },
+      {
+        "text": "enterrado",
+        "start": 49.668,
+        "end": 50.195
+      },
+      {
+        "text": "bajo",
+        "start": 50.248,
+        "end": 50.481
+      },
+      {
+        "text": "el",
+        "start": 50.501,
+        "end": 50.554
+      },
+      {
+        "text": "lecho",
+        "start": 50.596,
+        "end": 50.881
+      },
+      {
+        "text": "hasta",
+        "start": 50.934,
+        "end": 51.145
+      },
+      {
+        "text": "una",
+        "start": 51.209,
+        "end": 51.377
+      },
+      {
+        "text": "caseta",
+        "start": 51.42,
+        "end": 51.873
+      },
+      {
+        "text": "en",
+        "start": 51.915,
+        "end": 51.969
+      },
+      {
+        "text": "tierra.",
+        "start": 52.021,
+        "end": 52.56
+      },
+      {
+        "text": "Y",
+        "start": 53.033,
+        "end": 53.118
+      },
+      {
+        "text": "el",
+        "start": 53.171,
+        "end": 53.212
+      },
+      {
+        "text": "último",
+        "start": 53.297,
+        "end": 53.582
+      },
+      {
+        "text": "tramo,",
+        "start": 53.624,
+        "end": 54.057
+      },
+      {
+        "text": "hasta",
+        "start": 54.078,
+        "end": 54.311
+      },
+      {
+        "text": "tu",
+        "start": 54.363,
+        "end": 54.469
+      },
+      {
+        "text": "mano,",
+        "start": 54.532,
+        "end": 54.943
+      },
+      {
+        "text": "llega",
+        "start": 54.965,
+        "end": 55.229
+      },
+      {
+        "text": "por",
+        "start": 55.271,
+        "end": 55.398
+      },
+      {
+        "text": "el",
+        "start": 55.44,
+        "end": 55.492
+      },
+      {
+        "text": "aire.",
+        "start": 55.545,
+        "end": 55.936
+      },
+      {
+        "text": "En",
+        "start": 56.231,
+        "end": 56.401
+      },
+      {
+        "text": "2021",
+        "start": 56.431,
+        "end": 57.276
+      },
+      {
+        "text": "había",
+        "start": 57.329,
+        "end": 57.561
+      },
+      {
+        "text": "14,640",
+        "start": 57.603,
+        "end": 59.532
+      },
+      {
+        "text": "radiobases",
+        "start": 59.595,
+        "end": 60.176
+      },
+      {
+        "text": "de",
+        "start": 60.208,
+        "end": 60.261
+      },
+      {
+        "text": "telefonía",
+        "start": 60.302,
+        "end": 60.862
+      },
+      {
+        "text": "móvil",
+        "start": 60.915,
+        "end": 61.221
+      },
+      {
+        "text": "en",
+        "start": 61.273,
+        "end": 61.326
+      },
+      {
+        "text": "el",
+        "start": 61.38,
+        "end": 61.432
+      },
+      {
+        "text": "país.",
+        "start": 61.485,
+        "end": 62.023
+      },
+      {
+        "text": "Según",
+        "start": 62.4,
+        "end": 62.801
+      },
+      {
+        "text": "GSMA,",
+        "start": 62.875,
+        "end": 64.142
+      },
+      {
+        "text": "el",
+        "start": 64.3,
+        "end": 64.437
+      },
+      {
+        "text": "95 %",
+        "start": 64.5,
+        "end": 65.777
+      },
+      {
+        "text": "de",
+        "start": 65.82,
+        "end": 65.883
+      },
+      {
+        "text": "los",
+        "start": 65.925,
+        "end": 66.031
+      },
+      {
+        "text": "guatemaltecos",
+        "start": 66.073,
+        "end": 66.906
+      },
+      {
+        "text": "vive",
+        "start": 67.16,
+        "end": 67.435
+      },
+      {
+        "text": "bajo",
+        "start": 67.476,
+        "end": 67.698
+      },
+      {
+        "text": "la",
+        "start": 67.741,
+        "end": 67.804
+      },
+      {
+        "text": "señal",
+        "start": 67.846,
+        "end": 68.205
+      },
+      {
+        "text": "de",
+        "start": 68.268,
+        "end": 68.332
+      },
+      {
+        "text": "una",
+        "start": 68.416,
+        "end": 68.585
+      },
+      {
+        "text": "red",
+        "start": 68.722,
+        "end": 68.891
+      },
+      {
+        "text": "móvil.",
+        "start": 68.955,
+        "end": 69.44
+      },
+      {
+        "text": "Pero",
+        "start": 70.008,
+        "end": 70.229
+      },
+      {
+        "text": "el",
+        "start": 70.281,
+        "end": 70.419
+      },
+      {
+        "text": "49 %",
+        "start": 70.471,
+        "end": 71.76
+      },
+      {
+        "text": "tiene",
+        "start": 71.865,
+        "end": 72.192
+      },
+      {
+        "text": "esa",
+        "start": 72.224,
+        "end": 72.403
+      },
+      {
+        "text": "señal",
+        "start": 72.446,
+        "end": 72.847
+      },
+      {
+        "text": "y",
+        "start": 73.142,
+        "end": 73.248
+      },
+      {
+        "text": "no",
+        "start": 73.353,
+        "end": 73.522
+      },
+      {
+        "text": "usa",
+        "start": 73.554,
+        "end": 73.733
+      },
+      {
+        "text": "internet",
+        "start": 73.775,
+        "end": 74.219
+      },
+      {
+        "text": "en",
+        "start": 74.282,
+        "end": 74.335
+      },
+      {
+        "text": "el",
+        "start": 74.388,
+        "end": 74.451
+      },
+      {
+        "text": "celular.",
+        "start": 74.482,
+        "end": 75.084
+      },
+      {
+        "text": "La",
+        "start": 75.641,
+        "end": 75.747
+      },
+      {
+        "text": "luz",
+        "start": 75.779,
+        "end": 75.937
+      },
+      {
+        "text": "cruza",
+        "start": 76.01,
+        "end": 76.379
+      },
+      {
+        "text": "miles",
+        "start": 76.464,
+        "end": 76.749
+      },
+      {
+        "text": "de",
+        "start": 76.791,
+        "end": 76.844
+      },
+      {
+        "text": "kilómetros",
+        "start": 76.887,
+        "end": 77.414
+      },
+      {
+        "text": "de",
+        "start": 77.446,
+        "end": 77.499
+      },
+      {
+        "text": "mar",
+        "start": 77.551,
+        "end": 77.752
+      },
+      {
+        "text": "y",
+        "start": 78.005,
+        "end": 78.089
+      },
+      {
+        "text": "se",
+        "start": 78.164,
+        "end": 78.238
+      },
+      {
+        "text": "queda",
+        "start": 78.29,
+        "end": 78.522
+      },
+      {
+        "text": "a",
+        "start": 78.554,
+        "end": 78.575
+      },
+      {
+        "text": "la",
+        "start": 78.628,
+        "end": 78.691
+      },
+      {
+        "text": "orilla",
+        "start": 78.733,
+        "end": 79.05
+      },
+      {
+        "text": "de",
+        "start": 79.103,
+        "end": 79.177
+      },
+      {
+        "text": "casi",
+        "start": 79.25,
+        "end": 79.536
+      },
+      {
+        "text": "la",
+        "start": 79.599,
+        "end": 79.662
+      },
+      {
+        "text": "mitad",
+        "start": 79.715,
+        "end": 80.053
+      },
+      {
+        "text": "del",
+        "start": 80.074,
+        "end": 80.19
+      },
+      {
+        "text": "país.",
+        "start": 80.253,
+        "end": 80.887
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        24.6667,
+        53.0333
+      ]
+    },
+    "seguir": {
+      "t": 41.8667,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen · Frontera: Natural Earth · Lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 76.5667,
+      "frase": "Cruza el mar y se queda a la orilla de casi la mitad.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "fondo": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "mar",
+      "estilo": "plano",
+      "piezas": [
+        {
+          "id": "cable",
+          "tipo": "cablesubmarino",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "tramo": "fondo",
+          "fibras": 12,
+          "luz": 0,
+          "corte": 0,
+          "capas": 0,
+          "enterrar": 0,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "cable",
+      "sonido": "amb-costa",
+      "escena": {
+        "que_pasa": "un cable de fibra óptica tendido en el lecho marino lleva los datos como pulsos de luz",
+        "quien": "nadie",
+        "con_que": "el cable, sus fibras de vidrio y sus capas de metal y plástico",
+        "se_mueve": "los pulsos de luz corriendo por las fibras; el corte que se abre y deja ver las capas",
+        "sostiene": [
+          {
+            "que": "cable del ancho de una manguera de jardín",
+            "hecho": "cables-h16"
+          },
+          {
+            "que": "pulsos de láser por fibras de vidrio delgadas",
+            "hecho": "cables-h11"
+          },
+          {
+            "que": "fibras envueltas en capas de metal y plástico",
+            "hecho": "cables-h12"
+          },
+          {
+            "que": "el corte de adentro hacia afuera: unidad óptica, alambres de acero, tubo de cobre, vaina de polietileno (diseño típico)",
+            "hecho": "visual-fondo-h01"
+          },
+          {
+            "que": "el tubo de cobre como capa",
+            "hecho": "visual-fondo-h02"
+          },
+          {
+            "que": "el cable apoyado sobre el lecho del mar profundo, sin enterrar",
+            "hecho": "visual-fondo-h03"
+          },
+          {
+            "que": "el relieve y la arena del lecho",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un mecanismo: el cable de cualquier tramo del océano, sin lugar real"
+      },
+      "notas": "Abre el video: el cable delgado sobre el lecho oscuro y un pulso de luz que corre por él en el cuadro 0. Aviso «Esquema»."
+    },
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "arquitecto",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "mistral",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.81918,
+              13.92461
+            ],
+            [
+              -90.2,
+              12.9
+            ]
+          ],
+          "color": "ruta",
+          "raya_m": 6000
+        }
+      ],
+      "protagonista": "mistral",
+      "sonido": "ninguno",
+      "mapa_razon": "Los cables entran por las dos costas del país, el Caribe y el Pacífico: solo desde arriba se ve que Guatemala tiene una puerta en cada mar y qué cables llegan a cada una.",
+      "notas": "Tres frases y algo nuevo en cada una: pulso en los dos puertos; etiquetas de ARCOS, SAm-1 y AMX-1 en Puerto Barrios; trazar Mistral desde Puerto San José hacia el sur. La línea de Mistral solo dice el rumbo (hacia Chile), no el trazado; va a rayas y corta."
+    },
+    "costa": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "mar",
+      "estilo": "plano",
+      "piezas": [
+        {
+          "id": "cable-costa",
+          "tipo": "cablesubmarino",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "tramo": "costa",
+          "fibras": 12,
+          "luz": 1,
+          "corte": 0,
+          "capas": 1,
+          "enterrar": 0,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "cable-costa",
+      "sonido": "amb-costa",
+      "escena": {
+        "que_pasa": "el cable sale del mar: cerca de la costa lleva acero extra y en algunos tramos va enterrado, y sube por la playa",
+        "quien": "nadie",
+        "con_que": "el cable con su blindaje de acero, la zanja bajo la arena",
+        "se_mueve": "el corte del lecho que se abre y muestra el cable enterrado; la luz que sigue corriendo hasta tierra",
+        "sostiene": [
+          {
+            "que": "acero extra cerca de la costa",
+            "hecho": "cables-h12"
+          },
+          {
+            "que": "doble armadura de alambre de acero en el extremo de costa",
+            "hecho": "visual-costa-h02"
+          },
+          {
+            "que": "el cable enterrado en una zanja pequeña bajo el lecho",
+            "hecho": "visual-costa-h04"
+          },
+          {
+            "que": "la cámara de playa donde se empalma con el cable de tierra",
+            "hecho": "visual-costa-h03"
+          },
+          {
+            "que": "la caseta de llegada, edificio pequeño junto a la costa",
+            "hecho": "visual-costa-h06"
+          },
+          {
+            "que": "la playa, las palmeras y el agua",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "una costa cualquiera: el mecanismo de cómo un cable toca tierra, sin nombrar playa real"
+      },
+      "notas": "Aviso «Esquema». No se rotula como Puerto Barrios ni Puerto San José.",
+      "ambiente": false
+    },
+    "antena": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "horizonte": "montanas",
+      "estilo": "dia",
+      "hora": "dia",
+      "piezas": [
+        {
+          "id": "radiobase",
+          "tipo": "radiobase",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "personas": 14,
+          "torres_lejos": 4,
+          "senal": 0,
+          "cubrir": 0,
+          "pantallas": 0,
+          "apagadas": 0.5,
+          "alcance": 75,
+          "mano_pantalla": "apagada",
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "plaza",
+          "densidad": 0.6,
+          "radio_m": 220,
+          "semilla": 9
+        }
+      ],
+      "protagonista": "radiobase",
+      "sonido": "amb-pueblo",
+      "escena": {
+        "que_pasa": "la torre de una radiobase cubre un pueblo con su señal y la gente usa el celular, o lo tiene sin usar internet",
+        "quien": "vecinos de un pueblo: gente en la plaza y en las puertas, algunos con el celular en la mano",
+        "con_que": "torre de celosía con antenas, caseta de equipos, celulares",
+        "se_mueve": "la señal que sale de la torre por sectores; las pantallas que se encienden; gente que camina y conversa",
+        "sostiene": [
+          {
+            "que": "sitio con torre de celosía, antenas, caseta de equipos y cable entre ambos",
+            "hecho": "visual-antena-h01"
+          },
+          {
+            "que": "antenas sectoriales en abanico, tres por torre",
+            "hecho": "visual-antena-h02"
+          },
+          {
+            "que": "caseta de equipos metálica junto a la torre",
+            "hecho": "visual-antena-h04"
+          },
+          {
+            "que": "radiobases en todo el país (torres lejanas)",
+            "hecho": "red-h09"
+          },
+          {
+            "que": "el pueblo bajo la cobertura móvil",
+            "hecho": "red-h06"
+          },
+          {
+            "que": "pantallas apagadas con señal (ilustración; el 49 % va en la capa)",
+            "hecho": "uso-h11"
+          },
+          {
+            "que": "las casas, la plaza y la gente",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un pueblo cualquiera bajo una radiobase: la cantidad de pantallas encendidas y apagadas es ilustración; los porcentajes van en la capa"
+      },
+      "notas": "Aviso «Esquema». Personas: ≥ 2 haciendo algo (C3D17). Al final, una pantalla de cerca en una mano (telefono a 0.3–5 m)."
+    }
+  },
+  "tramos": [
+    {
+      "id": "fondo-1",
+      "mundo": "fondo",
+      "desde": 0.0,
+      "hasta": 24.6667,
+      "camara": [
+        {
+          "mira": "cable.corte",
+          "azimut": 20,
+          "elevacion": 20,
+          "dist_m": 10,
+          "t": 0.0
+        },
+        {
+          "mira": "cable.corte",
+          "azimut": 30,
+          "elevacion": 18,
+          "dist_m": 17.3,
+          "t": 4.5
+        },
+        {
+          "mira": "cable.corte",
+          "azimut": 12,
+          "elevacion": 20,
+          "dist_m": 12,
+          "t": 6.2667
+        },
+        {
+          "mira": "cable.corte",
+          "azimut": 15,
+          "elevacion": 16,
+          "dist_m": 12,
+          "para": true,
+          "t": 7.8333
+        },
+        {
+          "mira": "cable.corte",
+          "azimut": 10,
+          "elevacion": 16,
+          "dist_m": 14,
+          "t": 12.6333
+        },
+        {
+          "mira": [
+            -0.5,
+            -2.0
+          ],
+          "azimut": -20,
+          "elevacion": 14,
+          "dist_m": 26,
+          "para": true,
+          "mira_lev_m": 2.9,
+          "t": 16.3333
+        },
+        {
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "azimut": 15,
+          "elevacion": 26,
+          "dist_m": 18.0,
+          "mira_lev_m": 1.0,
+          "t": 22.6
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 3.5,
+          "tipo": "fase",
+          "pieza": "cable",
+          "nombre": "luz",
+          "de": 0,
+          "a": 1,
+          "sfx": "corriente"
+        },
+        {
+          "t": 0.0,
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "pieza": "cable",
+          "sfx": "ninguno"
+        },
+        {
+          "dur": 2.6,
+          "tipo": "fase",
+          "pieza": "cable",
+          "nombre": "corte",
+          "de": 0,
+          "a": 1,
+          "sfx": "lampara",
+          "t": 7.8333
+        },
+        {
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "cable",
+          "nombre": "capas",
+          "de": 0,
+          "a": 1,
+          "t": 14.1667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "cable.cable",
+          "texto": "Fondo del mar",
+          "t": 3.2667,
+          "hasta": 5.0667
+        },
+        {
+          "lugar": "cable.corte",
+          "texto": "Ancho de una manguera",
+          "t": 6.0,
+          "hasta": 8.4
+        },
+        {
+          "lugar": "cable.corte",
+          "texto": "Fibras de vidrio",
+          "t": 10.5333,
+          "hasta": 12.6333
+        },
+        {
+          "lugar": "cable.corte",
+          "texto": "Metal y plástico",
+          "t": 13.9,
+          "hasta": 16.5
+        }
+      ]
+    },
+    {
+      "id": "mapa-2",
+      "mundo": "mapa",
+      "desde": 24.6667,
+      "hasta": 46.7333,
+      "camara": [
+        {
+          "mira": [
+            -89.7,
+            14.85
+          ],
+          "dist_km": 810.0,
+          "azimut": 0.0,
+          "elevacion": 60,
+          "t": 24.6667
+        },
+        {
+          "mira": [
+            -89.7,
+            14.85
+          ],
+          "dist_km": 750.0,
+          "azimut": 4.0,
+          "elevacion": 60,
+          "t": 29.7667
+        },
+        {
+          "mira": "puerto-barrios",
+          "dist_km": 600.0,
+          "azimut": 8.0,
+          "elevacion": 58,
+          "para": true,
+          "t": 30.9667
+        },
+        {
+          "mira": "puerto-san-jose",
+          "dist_km": 600.0,
+          "azimut": 4.0,
+          "elevacion": 58,
+          "t": 36.9333
+        },
+        {
+          "mira": [
+            -90.5,
+            13.5
+          ],
+          "dist_km": 637.5,
+          "azimut": 0.0,
+          "elevacion": 60,
+          "t": 46.2667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3,
+          "tipo": "trazar",
+          "trazo": "mistral",
+          "sfx": "whoosh",
+          "t": 38.3333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "puerto-barrios",
+          "texto": "Puerto Barrios",
+          "sub": "Caribe",
+          "t": 25.5667,
+          "hasta": 29.9667
+        },
+        {
+          "lugar": "puerto-san-jose",
+          "texto": "Puerto San José",
+          "sub": "Pacífico",
+          "t": 27.6333,
+          "hasta": 29.9667
+        },
+        {
+          "lugar": "puerto-barrios",
+          "texto": "Puerto Barrios",
+          "sub": "Caribe",
+          "t": 30.7,
+          "hasta": 32.7
+        },
+        {
+          "lugar": "puerto-san-jose",
+          "texto": "Puerto San José",
+          "sub": "Pacífico",
+          "t": 37.2333,
+          "hasta": 39.7333
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "puerto-barrios"
+          ],
+          "radio_m": 18000,
+          "t": 25.5667,
+          "hasta": 29.0667
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "puerto-san-jose"
+          ],
+          "radio_m": 18000,
+          "t": 27.6333,
+          "hasta": 30.1333
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "puerto-barrios"
+          ],
+          "radio_m": 12000,
+          "t": 30.7,
+          "hasta": 34.7
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "costa-3",
+      "mundo": "costa",
+      "desde": 46.7333,
+      "hasta": 53.0333,
+      "camara": [
+        {
+          "mira": "cable-costa.playa",
+          "azimut": 25,
+          "elevacion": 22,
+          "dist_m": 30,
+          "t": 46.7333
+        },
+        {
+          "mira": [
+            3.2,
+            -3.4
+          ],
+          "azimut": 40,
+          "elevacion": 18,
+          "dist_m": 37,
+          "mira_lev_m": 6.8,
+          "t": 49.6667
+        },
+        {
+          "mira": "cable-costa.caseta",
+          "azimut": 50,
+          "elevacion": 20,
+          "dist_m": 28,
+          "t": 52.5667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2,
+          "tipo": "fase",
+          "pieza": "cable-costa",
+          "nombre": "enterrar",
+          "de": 0,
+          "a": 1,
+          "sfx": "roce",
+          "t": 49.6667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "cable-costa.playa",
+          "texto": "La costa",
+          "sub": "Esquema",
+          "t": 47.0333,
+          "hasta": 48.5333
+        },
+        {
+          "lugar": "cable-costa.cable",
+          "texto": "Acero extra",
+          "t": 48.3,
+          "hasta": 50.7
+        },
+        {
+          "lugar": "cable-costa.caseta",
+          "texto": "Caseta de llegada",
+          "t": 51.1667,
+          "hasta": 52.7
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "antena-4",
+      "mundo": "antena",
+      "desde": 53.0333,
+      "hasta": 75.3667,
+      "camara": [
+        {
+          "mira": "radiobase.antenas",
+          "azimut": 64,
+          "elevacion": 14,
+          "dist_m": 40,
+          "t": 53.0333
+        },
+        {
+          "mira": "radiobase.antenas",
+          "azimut": 40,
+          "elevacion": 26,
+          "dist_m": 140.0,
+          "para": true,
+          "t": 54.9667
+        },
+        {
+          "mira": "radiobase.plaza",
+          "azimut": 60,
+          "elevacion": 24,
+          "dist_m": 110,
+          "t": 62.0333
+        },
+        {
+          "mira": "radiobase.plaza",
+          "azimut": 95,
+          "elevacion": 34,
+          "dist_m": 120,
+          "t": 69.4333
+        },
+        {
+          "mira": "radiobase.barrio",
+          "azimut": 120,
+          "elevacion": 22,
+          "dist_m": 30,
+          "t": 75.1
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "radiobase",
+          "nombre": "senal",
+          "de": 0,
+          "a": 1,
+          "sfx": "pulso",
+          "t": 54.9667
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "radiobase",
+          "nombre": "cubrir",
+          "de": 0,
+          "a": 1,
+          "t": 67.4667
+        },
+        {
+          "dur": 2.6,
+          "tipo": "fase",
+          "pieza": "radiobase",
+          "nombre": "pantallas",
+          "de": 0,
+          "a": 1,
+          "sfx": "grave",
+          "t": 71.8667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "radiobase.torre",
+          "texto": "Radiobase",
+          "sub": "Torre de telefonía móvil",
+          "alto": 40,
+          "t": 54.7,
+          "hasta": 57.7
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "fondo-5",
+      "mundo": "fondo",
+      "desde": 75.3667,
+      "hasta": 83.7,
+      "camara": [
+        {
+          "mira": "cable.corte",
+          "azimut": 15,
+          "elevacion": 20,
+          "dist_m": 15,
+          "t": 75.3667
+        },
+        {
+          "mira": "cable.corte",
+          "azimut": 15,
+          "elevacion": 20,
+          "dist_m": 15,
+          "t": 75.6333
+        },
+        {
+          "mira": "cable.corte",
+          "azimut": 20,
+          "elevacion": 20,
+          "dist_m": 10,
+          "t": 79.0667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "cable",
+          "nombre": "luz",
+          "de": 0,
+          "a": 1,
+          "sfx": "corriente",
+          "t": 75.6333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "cable.corte",
+          "texto": "Bajo el mar",
+          "t": 76.6333,
+          "hasta": 78.8333
+        }
+      ],
+      "transicion": "fundido"
+    }
+  ]
+}

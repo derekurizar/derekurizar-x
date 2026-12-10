@@ -1,0 +1,3711 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "contorno",
+  "paleta": "jacaranda",
+  "fps": 30,
+  "duracion_s": 177.2,
+  "protagonista": "traza",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "",
+        "texto": "Una capital bajo un rancho de paja",
+        "hasta": 3.5,
+        "sello": {
+          "texto": "Parte 1 de 3",
+          "nota": "",
+          "hasta": 3.3
+        }
+      },
+      {
+        "t": 42.6333,
+        "kicker": "29 de julio de 1773",
+        "texto": "Santiago de Guatemala, hoy Antigua",
+        "hasta": 53.9
+      },
+      {
+        "t": 99.2333,
+        "kicker": "Mayo de 1776",
+        "texto": "Nueva Guatemala de la Asunción",
+        "hasta": 106.8333
+      },
+      {
+        "t": 106.8333,
+        "kicker": "Primer proyecto",
+        "texto": "Luis Diez de Navarro",
+        "hasta": 113.6
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "27",
+        "rotulo": "grupos familiares",
+        "fuente": "CEUR",
+        "t": 75.5,
+        "hasta": 81.2667
+      },
+      {
+        "valor": "230",
+        "rotulo": "años en Santiago",
+        "t": 96.6333,
+        "hasta": 99.0
+      },
+      {
+        "valor": "12",
+        "rotulo": "calles",
+        "t": 112.2667,
+        "hasta": 114.3667
+      },
+      {
+        "valor": "100",
+        "rotulo": "varas por lado",
+        "fuente": "Prensa Libre",
+        "t": 114.6,
+        "hasta": 120.2
+      },
+      {
+        "valor": "4",
+        "rotulo": "barrios con su plaza",
+        "t": 122.6333,
+        "hasta": 126.2
+      },
+      {
+        "valor": "18",
+        "rotulo": "calles del Centro Histórico",
+        "t": 147.4,
+        "hasta": 149.8
+      },
+      {
+        "valor": "4",
+        "rotulo": "sedes de la capital",
+        "t": 160.7333,
+        "hasta": 162.9333
+      }
+    ],
+    "palabras": [
+      {
+        "text": "La",
+        "start": 0.0,
+        "end": 0.126
+      },
+      {
+        "text": "nueva",
+        "start": 0.158,
+        "end": 0.369
+      },
+      {
+        "text": "capital",
+        "start": 0.401,
+        "end": 0.781
+      },
+      {
+        "text": "de",
+        "start": 0.845,
+        "end": 0.897
+      },
+      {
+        "text": "Guatemala",
+        "start": 0.939,
+        "end": 1.425
+      },
+      {
+        "text": "empezó",
+        "start": 1.488,
+        "end": 1.847
+      },
+      {
+        "text": "bajo",
+        "start": 1.889,
+        "end": 2.1
+      },
+      {
+        "text": "un",
+        "start": 2.143,
+        "end": 2.227
+      },
+      {
+        "text": "rancho",
+        "start": 2.333,
+        "end": 2.638
+      },
+      {
+        "text": "de",
+        "start": 2.692,
+        "end": 2.745
+      },
+      {
+        "text": "paja.",
+        "start": 2.797,
+        "end": 3.315
+      },
+      {
+        "text": "Son",
+        "start": 3.5,
+        "end": 3.838
+      },
+      {
+        "text": "tres",
+        "start": 3.922,
+        "end": 4.134
+      },
+      {
+        "text": "partes:",
+        "start": 4.196,
+        "end": 4.777
+      },
+      {
+        "text": "hoy,",
+        "start": 4.935,
+        "end": 5.336
+      },
+      {
+        "text": "cómo",
+        "start": 5.41,
+        "end": 5.653
+      },
+      {
+        "text": "se",
+        "start": 5.695,
+        "end": 5.769
+      },
+      {
+        "text": "trazó",
+        "start": 5.812,
+        "end": 6.096
+      },
+      {
+        "text": "la",
+        "start": 6.17,
+        "end": 6.223
+      },
+      {
+        "text": "capital;",
+        "start": 6.265,
+        "end": 6.877
+      },
+      {
+        "text": "en",
+        "start": 7.173,
+        "end": 7.268
+      },
+      {
+        "text": "la",
+        "start": 7.331,
+        "end": 7.395
+      },
+      {
+        "text": "segunda,",
+        "start": 7.437,
+        "end": 7.923
+      },
+      {
+        "text": "sus",
+        "start": 7.985,
+        "end": 8.144
+      },
+      {
+        "text": "zonas",
+        "start": 8.196,
+        "end": 8.482
+      },
+      {
+        "text": "en",
+        "start": 8.535,
+        "end": 8.576
+      },
+      {
+        "text": "espiral;",
+        "start": 8.629,
+        "end": 9.157
+      },
+      {
+        "text": "en",
+        "start": 9.453,
+        "end": 9.558
+      },
+      {
+        "text": "la",
+        "start": 9.601,
+        "end": 9.654
+      },
+      {
+        "text": "tercera,",
+        "start": 9.706,
+        "end": 10.128
+      },
+      {
+        "text": "cuando",
+        "start": 10.149,
+        "end": 10.382
+      },
+      {
+        "text": "se",
+        "start": 10.424,
+        "end": 10.487
+      },
+      {
+        "text": "desbordó",
+        "start": 10.529,
+        "end": 10.983
+      },
+      {
+        "text": "del",
+        "start": 11.046,
+        "end": 11.163
+      },
+      {
+        "text": "valle.",
+        "start": 11.215,
+        "end": 12.07
+      },
+      {
+        "text": "Fue",
+        "start": 12.241,
+        "end": 12.462
+      },
+      {
+        "text": "el",
+        "start": 12.484,
+        "end": 12.579
+      },
+      {
+        "text": "2",
+        "start": 12.684,
+        "end": 12.917
+      },
+      {
+        "text": "de",
+        "start": 12.979,
+        "end": 13.075
+      },
+      {
+        "text": "enero",
+        "start": 13.159,
+        "end": 13.476
+      },
+      {
+        "text": "de",
+        "start": 13.549,
+        "end": 13.634
+      },
+      {
+        "text": "1776,",
+        "start": 13.739,
+        "end": 15.692
+      },
+      {
+        "text": "en",
+        "start": 15.798,
+        "end": 15.903
+      },
+      {
+        "text": "el",
+        "start": 15.967,
+        "end": 16.03
+      },
+      {
+        "text": "Valle",
+        "start": 16.093,
+        "end": 16.368
+      },
+      {
+        "text": "de",
+        "start": 16.42,
+        "end": 16.484
+      },
+      {
+        "text": "la",
+        "start": 16.526,
+        "end": 16.589
+      },
+      {
+        "text": "Ermita:",
+        "start": 16.642,
+        "end": 17.307
+      },
+      {
+        "text": "ahí",
+        "start": 17.56,
+        "end": 17.835
+      },
+      {
+        "text": "el",
+        "start": 17.899,
+        "end": 17.993
+      },
+      {
+        "text": "Ayuntamiento",
+        "start": 18.046,
+        "end": 18.616
+      },
+      {
+        "text": "celebró",
+        "start": 18.659,
+        "end": 18.985
+      },
+      {
+        "text": "su",
+        "start": 19.028,
+        "end": 19.122
+      },
+      {
+        "text": "primer",
+        "start": 19.175,
+        "end": 19.534
+      },
+      {
+        "text": "cabildo.",
+        "start": 19.598,
+        "end": 20.23
+      },
+      {
+        "text": "El",
+        "start": 20.548,
+        "end": 20.696
+      },
+      {
+        "text": "escribano,",
+        "start": 20.749,
+        "end": 21.351
+      },
+      {
+        "text": "Joseph",
+        "start": 21.393,
+        "end": 21.752
+      },
+      {
+        "text": "Laparte,",
+        "start": 21.784,
+        "end": 22.375
+      },
+      {
+        "text": "anotó",
+        "start": 22.48,
+        "end": 22.839
+      },
+      {
+        "text": "que",
+        "start": 22.924,
+        "end": 23.018
+      },
+      {
+        "text": "«sólo",
+        "start": 23.103,
+        "end": 23.355
+      },
+      {
+        "text": "habían",
+        "start": 23.377,
+        "end": 23.641
+      },
+      {
+        "text": "unas",
+        "start": 23.704,
+        "end": 23.925
+      },
+      {
+        "text": "cuantas",
+        "start": 23.989,
+        "end": 24.411
+      },
+      {
+        "text": "casas",
+        "start": 24.475,
+        "end": 24.813
+      },
+      {
+        "text": "con",
+        "start": 24.865,
+        "end": 24.981
+      },
+      {
+        "text": "paredes",
+        "start": 25.034,
+        "end": 25.435
+      },
+      {
+        "text": "enlucidas,",
+        "start": 25.498,
+        "end": 26.385
+      },
+      {
+        "text": "techadas",
+        "start": 26.491,
+        "end": 27.029
+      },
+      {
+        "text": "de",
+        "start": 27.082,
+        "end": 27.135
+      },
+      {
+        "text": "teja,",
+        "start": 27.208,
+        "end": 27.705
+      },
+      {
+        "text": "y",
+        "start": 27.895,
+        "end": 27.968
+      },
+      {
+        "text": "luego",
+        "start": 28.042,
+        "end": 28.295
+      },
+      {
+        "text": "el",
+        "start": 28.327,
+        "end": 28.369
+      },
+      {
+        "text": "rancherío",
+        "start": 28.433,
+        "end": 29.024
+      },
+      {
+        "text": "pajizo».",
+        "start": 29.076,
+        "end": 29.752
+      },
+      {
+        "text": "En",
+        "start": 30.233,
+        "end": 30.359
+      },
+      {
+        "text": "esa",
+        "start": 30.412,
+        "end": 30.549
+      },
+      {
+        "text": "sesión",
+        "start": 30.592,
+        "end": 30.95
+      },
+      {
+        "text": "acordaron",
+        "start": 31.035,
+        "end": 31.541
+      },
+      {
+        "text": "traer",
+        "start": 31.584,
+        "end": 31.868
+      },
+      {
+        "text": "el",
+        "start": 31.921,
+        "end": 31.985
+      },
+      {
+        "text": "agua",
+        "start": 32.069,
+        "end": 32.385
+      },
+      {
+        "text": "y",
+        "start": 32.575,
+        "end": 32.618
+      },
+      {
+        "text": "construir",
+        "start": 32.692,
+        "end": 33.283
+      },
+      {
+        "text": "el",
+        "start": 33.315,
+        "end": 33.367
+      },
+      {
+        "text": "alcantarillado,",
+        "start": 33.42,
+        "end": 34.412
+      },
+      {
+        "text": "la",
+        "start": 34.571,
+        "end": 34.665
+      },
+      {
+        "text": "cárcel",
+        "start": 34.718,
+        "end": 35.109
+      },
+      {
+        "text": "y",
+        "start": 35.267,
+        "end": 35.352
+      },
+      {
+        "text": "los",
+        "start": 35.405,
+        "end": 35.52
+      },
+      {
+        "text": "edificios",
+        "start": 35.563,
+        "end": 36.037
+      },
+      {
+        "text": "públicos.",
+        "start": 36.08,
+        "end": 36.765
+      },
+      {
+        "text": "Y",
+        "start": 37.167,
+        "end": 37.23
+      },
+      {
+        "text": "lo",
+        "start": 37.305,
+        "end": 37.367
+      },
+      {
+        "text": "que",
+        "start": 37.41,
+        "end": 37.473
+      },
+      {
+        "text": "trazaron",
+        "start": 37.525,
+        "end": 37.927
+      },
+      {
+        "text": "después",
+        "start": 37.969,
+        "end": 38.37
+      },
+      {
+        "text": "sobre",
+        "start": 38.392,
+        "end": 38.687
+      },
+      {
+        "text": "ese",
+        "start": 38.729,
+        "end": 38.887
+      },
+      {
+        "text": "valle",
+        "start": 38.94,
+        "end": 39.331
+      },
+      {
+        "text": "todavía",
+        "start": 39.553,
+        "end": 40.017
+      },
+      {
+        "text": "se",
+        "start": 40.059,
+        "end": 40.144
+      },
+      {
+        "text": "camina",
+        "start": 40.185,
+        "end": 40.534
+      },
+      {
+        "text": "en",
+        "start": 40.576,
+        "end": 40.629
+      },
+      {
+        "text": "el",
+        "start": 40.693,
+        "end": 40.755
+      },
+      {
+        "text": "centro",
+        "start": 40.808,
+        "end": 41.188
+      },
+      {
+        "text": "de",
+        "start": 41.231,
+        "end": 41.284
+      },
+      {
+        "text": "la",
+        "start": 41.325,
+        "end": 41.378
+      },
+      {
+        "text": "capital.",
+        "start": 41.421,
+        "end": 42.181
+      },
+      {
+        "text": "¿Por",
+        "start": 42.633,
+        "end": 42.855
+      },
+      {
+        "text": "qué",
+        "start": 42.908,
+        "end": 43.024
+      },
+      {
+        "text": "en",
+        "start": 43.087,
+        "end": 43.14
+      },
+      {
+        "text": "un",
+        "start": 43.203,
+        "end": 43.267
+      },
+      {
+        "text": "rancho?",
+        "start": 43.351,
+        "end": 43.963
+      },
+      {
+        "text": "Porque",
+        "start": 44.311,
+        "end": 44.618
+      },
+      {
+        "text": "el",
+        "start": 44.66,
+        "end": 44.723
+      },
+      {
+        "text": "29",
+        "start": 44.786,
+        "end": 45.346
+      },
+      {
+        "text": "de",
+        "start": 45.399,
+        "end": 45.461
+      },
+      {
+        "text": "julio",
+        "start": 45.504,
+        "end": 45.99
+      },
+      {
+        "text": "de",
+        "start": 46.053,
+        "end": 46.127
+      },
+      {
+        "text": "1773,",
+        "start": 46.211,
+        "end": 48.101
+      },
+      {
+        "text": "día",
+        "start": 48.238,
+        "end": 48.491
+      },
+      {
+        "text": "de",
+        "start": 48.544,
+        "end": 48.607
+      },
+      {
+        "text": "Santa",
+        "start": 48.65,
+        "end": 48.892
+      },
+      {
+        "text": "Marta,",
+        "start": 48.945,
+        "end": 49.472
+      },
+      {
+        "text": "un",
+        "start": 49.631,
+        "end": 49.715
+      },
+      {
+        "text": "terremoto",
+        "start": 49.758,
+        "end": 50.17
+      },
+      {
+        "text": "destruyó",
+        "start": 50.211,
+        "end": 50.665
+      },
+      {
+        "text": "Santiago",
+        "start": 50.729,
+        "end": 51.278
+      },
+      {
+        "text": "de",
+        "start": 51.32,
+        "end": 51.383
+      },
+      {
+        "text": "Guatemala,",
+        "start": 51.414,
+        "end": 52.185
+      },
+      {
+        "text": "la",
+        "start": 52.301,
+        "end": 52.375
+      },
+      {
+        "text": "capital",
+        "start": 52.417,
+        "end": 52.85
+      },
+      {
+        "text": "del",
+        "start": 52.903,
+        "end": 52.998
+      },
+      {
+        "text": "Reino.",
+        "start": 53.071,
+        "end": 53.631
+      },
+      {
+        "text": "Los",
+        "start": 54.175,
+        "end": 54.333
+      },
+      {
+        "text": "vecinos",
+        "start": 54.375,
+        "end": 54.724
+      },
+      {
+        "text": "describieron",
+        "start": 54.765,
+        "end": 55.273
+      },
+      {
+        "text": "una",
+        "start": 55.325,
+        "end": 55.442
+      },
+      {
+        "text": "ciudad",
+        "start": 55.473,
+        "end": 55.811
+      },
+      {
+        "text": "casi",
+        "start": 55.885,
+        "end": 56.18
+      },
+      {
+        "text": "toda",
+        "start": 56.265,
+        "end": 56.55
+      },
+      {
+        "text": "en",
+        "start": 56.603,
+        "end": 56.655
+      },
+      {
+        "text": "el",
+        "start": 56.708,
+        "end": 56.771
+      },
+      {
+        "text": "suelo,",
+        "start": 56.813,
+        "end": 57.309
+      },
+      {
+        "text": "y",
+        "start": 57.467,
+        "end": 57.531
+      },
+      {
+        "text": "entre",
+        "start": 57.605,
+        "end": 57.805
+      },
+      {
+        "text": "las",
+        "start": 57.837,
+        "end": 57.953
+      },
+      {
+        "text": "ruinas",
+        "start": 58.016,
+        "end": 58.407
+      },
+      {
+        "text": "se",
+        "start": 58.438,
+        "end": 58.523
+      },
+      {
+        "text": "abrió",
+        "start": 58.565,
+        "end": 58.808
+      },
+      {
+        "text": "una",
+        "start": 58.871,
+        "end": 58.987
+      },
+      {
+        "text": "pelea:",
+        "start": 59.03,
+        "end": 59.589
+      },
+      {
+        "text": "reconstruir",
+        "start": 59.99,
+        "end": 60.739
+      },
+      {
+        "text": "o",
+        "start": 60.898,
+        "end": 61.035
+      },
+      {
+        "text": "irse.",
+        "start": 61.087,
+        "end": 61.615
+      },
+      {
+        "text": "En",
+        "start": 62.175,
+        "end": 62.29
+      },
+      {
+        "text": "las",
+        "start": 62.333,
+        "end": 62.417
+      },
+      {
+        "text": "juntas",
+        "start": 62.459,
+        "end": 62.745
+      },
+      {
+        "text": "del",
+        "start": 62.786,
+        "end": 62.871
+      },
+      {
+        "text": "presidente",
+        "start": 62.924,
+        "end": 63.462
+      },
+      {
+        "text": "Martín",
+        "start": 63.525,
+        "end": 63.947
+      },
+      {
+        "text": "de",
+        "start": 64.0,
+        "end": 64.064
+      },
+      {
+        "text": "Mayorga,",
+        "start": 64.116,
+        "end": 64.696
+      },
+      {
+        "text": "la",
+        "start": 64.855,
+        "end": 64.929
+      },
+      {
+        "text": "mayoría",
+        "start": 64.971,
+        "end": 65.319
+      },
+      {
+        "text": "prefirió",
+        "start": 65.362,
+        "end": 65.752
+      },
+      {
+        "text": "el",
+        "start": 65.805,
+        "end": 65.9
+      },
+      {
+        "text": "cercano",
+        "start": 65.953,
+        "end": 66.47
+      },
+      {
+        "text": "Valle",
+        "start": 66.544,
+        "end": 66.829
+      },
+      {
+        "text": "de",
+        "start": 66.871,
+        "end": 66.935
+      },
+      {
+        "text": "la",
+        "start": 66.976,
+        "end": 67.029
+      },
+      {
+        "text": "Ermita.",
+        "start": 67.061,
+        "end": 67.684
+      },
+      {
+        "text": "Del",
+        "start": 68.04,
+        "end": 68.178
+      },
+      {
+        "text": "otro",
+        "start": 68.241,
+        "end": 68.399
+      },
+      {
+        "text": "lado,",
+        "start": 68.452,
+        "end": 68.737
+      },
+      {
+        "text": "el",
+        "start": 68.769,
+        "end": 68.864
+      },
+      {
+        "text": "arzobispo",
+        "start": 68.917,
+        "end": 69.444
+      },
+      {
+        "text": "Pedro",
+        "start": 69.529,
+        "end": 69.835
+      },
+      {
+        "text": "Cortés",
+        "start": 69.877,
+        "end": 70.287
+      },
+      {
+        "text": "y",
+        "start": 70.392,
+        "end": 70.434
+      },
+      {
+        "text": "Larraz",
+        "start": 70.519,
+        "end": 70.972
+      },
+      {
+        "text": "encabezó",
+        "start": 71.269,
+        "end": 71.859
+      },
+      {
+        "text": "a",
+        "start": 71.912,
+        "end": 71.933
+      },
+      {
+        "text": "los",
+        "start": 71.965,
+        "end": 72.081
+      },
+      {
+        "text": "terronistas,",
+        "start": 72.134,
+        "end": 72.883
+      },
+      {
+        "text": "los",
+        "start": 72.989,
+        "end": 73.116
+      },
+      {
+        "text": "que",
+        "start": 73.169,
+        "end": 73.231
+      },
+      {
+        "text": "querían",
+        "start": 73.284,
+        "end": 73.643
+      },
+      {
+        "text": "reconstruir.",
+        "start": 73.717,
+        "end": 74.561
+      },
+      {
+        "text": "Con",
+        "start": 74.848,
+        "end": 75.017
+      },
+      {
+        "text": "ellos",
+        "start": 75.059,
+        "end": 75.239
+      },
+      {
+        "text": "estaban",
+        "start": 75.292,
+        "end": 75.704
+      },
+      {
+        "text": "27",
+        "start": 75.745,
+        "end": 76.379
+      },
+      {
+        "text": "grupos",
+        "start": 76.432,
+        "end": 76.769
+      },
+      {
+        "text": "familiares",
+        "start": 76.822,
+        "end": 77.403
+      },
+      {
+        "text": "que",
+        "start": 77.445,
+        "end": 77.508
+      },
+      {
+        "text": "controlaban",
+        "start": 77.561,
+        "end": 78.11
+      },
+      {
+        "text": "la",
+        "start": 78.163,
+        "end": 78.205
+      },
+      {
+        "text": "Iglesia,",
+        "start": 78.236,
+        "end": 78.817
+      },
+      {
+        "text": "la",
+        "start": 78.954,
+        "end": 79.028
+      },
+      {
+        "text": "Universidad",
+        "start": 79.081,
+        "end": 79.83
+      },
+      {
+        "text": "y",
+        "start": 79.988,
+        "end": 80.094
+      },
+      {
+        "text": "el",
+        "start": 80.146,
+        "end": 80.199
+      },
+      {
+        "text": "Ejército.",
+        "start": 80.252,
+        "end": 81.002
+      },
+      {
+        "text": "En",
+        "start": 81.541,
+        "end": 81.699
+      },
+      {
+        "text": "1775,",
+        "start": 81.762,
+        "end": 83.758
+      },
+      {
+        "text": "el",
+        "start": 83.873,
+        "end": 83.989
+      },
+      {
+        "text": "rey",
+        "start": 84.074,
+        "end": 84.211
+      },
+      {
+        "text": "Carlos",
+        "start": 84.274,
+        "end": 84.623
+      },
+      {
+        "text": "Tercero",
+        "start": 84.686,
+        "end": 85.15
+      },
+      {
+        "text": "ordenó",
+        "start": 85.224,
+        "end": 85.615
+      },
+      {
+        "text": "el",
+        "start": 85.647,
+        "end": 85.699
+      },
+      {
+        "text": "traslado,",
+        "start": 85.752,
+        "end": 86.407
+      },
+      {
+        "text": "y",
+        "start": 86.597,
+        "end": 86.659
+      },
+      {
+        "text": "la",
+        "start": 86.734,
+        "end": 86.797
+      },
+      {
+        "text": "orden",
+        "start": 86.871,
+        "end": 87.135
+      },
+      {
+        "text": "fue",
+        "start": 87.198,
+        "end": 87.357
+      },
+      {
+        "text": "terminante:",
+        "start": 87.399,
+        "end": 88.232
+      },
+      {
+        "text": "todos",
+        "start": 88.633,
+        "end": 89.088
+      },
+      {
+        "text": "debían",
+        "start": 89.15,
+        "end": 89.573
+      },
+      {
+        "text": "irse.",
+        "start": 89.636,
+        "end": 90.228
+      },
+      {
+        "text": "No",
+        "start": 90.7,
+        "end": 90.985
+      },
+      {
+        "text": "era",
+        "start": 91.016,
+        "end": 91.122
+      },
+      {
+        "text": "la",
+        "start": 91.165,
+        "end": 91.227
+      },
+      {
+        "text": "primera",
+        "start": 91.27,
+        "end": 91.576
+      },
+      {
+        "text": "mudanza",
+        "start": 91.607,
+        "end": 92.019
+      },
+      {
+        "text": "de",
+        "start": 92.062,
+        "end": 92.115
+      },
+      {
+        "text": "la",
+        "start": 92.156,
+        "end": 92.209
+      },
+      {
+        "text": "capital:",
+        "start": 92.252,
+        "end": 92.853
+      },
+      {
+        "text": "antes",
+        "start": 93.149,
+        "end": 93.486
+      },
+      {
+        "text": "estuvo",
+        "start": 93.56,
+        "end": 93.93
+      },
+      {
+        "text": "en",
+        "start": 93.972,
+        "end": 94.035
+      },
+      {
+        "text": "Iximché",
+        "start": 94.12,
+        "end": 94.615
+      },
+      {
+        "text": "y",
+        "start": 94.721,
+        "end": 94.774
+      },
+      {
+        "text": "en",
+        "start": 94.837,
+        "end": 94.89
+      },
+      {
+        "text": "Almolonga,",
+        "start": 94.954,
+        "end": 95.639
+      },
+      {
+        "text": "y",
+        "start": 95.829,
+        "end": 95.882
+      },
+      {
+        "text": "en",
+        "start": 95.945,
+        "end": 95.988
+      },
+      {
+        "text": "Santiago",
+        "start": 96.041,
+        "end": 96.515
+      },
+      {
+        "text": "llevaba",
+        "start": 96.536,
+        "end": 96.854
+      },
+      {
+        "text": "230",
+        "start": 96.895,
+        "end": 97.919
+      },
+      {
+        "text": "años.",
+        "start": 97.951,
+        "end": 98.764
+      },
+      {
+        "text": "En",
+        "start": 99.233,
+        "end": 99.465
+      },
+      {
+        "text": "mayo",
+        "start": 99.508,
+        "end": 99.719
+      },
+      {
+        "text": "de",
+        "start": 99.771,
+        "end": 99.867
+      },
+      {
+        "text": "1776,",
+        "start": 99.951,
+        "end": 102.031
+      },
+      {
+        "text": "una",
+        "start": 102.326,
+        "end": 102.505
+      },
+      {
+        "text": "real",
+        "start": 102.59,
+        "end": 102.843
+      },
+      {
+        "text": "orden",
+        "start": 102.917,
+        "end": 103.171
+      },
+      {
+        "text": "le",
+        "start": 103.233,
+        "end": 103.297
+      },
+      {
+        "text": "dio",
+        "start": 103.361,
+        "end": 103.497
+      },
+      {
+        "text": "nombre:",
+        "start": 103.55,
+        "end": 104.067
+      },
+      {
+        "text": "Nueva",
+        "start": 104.415,
+        "end": 104.732
+      },
+      {
+        "text": "Guatemala",
+        "start": 104.774,
+        "end": 105.387
+      },
+      {
+        "text": "de",
+        "start": 105.44,
+        "end": 105.502
+      },
+      {
+        "text": "la",
+        "start": 105.545,
+        "end": 105.608
+      },
+      {
+        "text": "Asunción.",
+        "start": 105.661,
+        "end": 106.463
+      },
+      {
+        "text": "El",
+        "start": 107.202,
+        "end": 107.308
+      },
+      {
+        "text": "primer",
+        "start": 107.35,
+        "end": 107.571
+      },
+      {
+        "text": "proyecto",
+        "start": 107.613,
+        "end": 108.036
+      },
+      {
+        "text": "fue",
+        "start": 108.099,
+        "end": 108.226
+      },
+      {
+        "text": "del",
+        "start": 108.258,
+        "end": 108.352
+      },
+      {
+        "text": "ingeniero",
+        "start": 108.405,
+        "end": 108.911
+      },
+      {
+        "text": "Luis",
+        "start": 108.975,
+        "end": 109.229
+      },
+      {
+        "text": "Diez",
+        "start": 109.291,
+        "end": 109.503
+      },
+      {
+        "text": "de",
+        "start": 109.556,
+        "end": 109.609
+      },
+      {
+        "text": "Navarro:",
+        "start": 109.661,
+        "end": 110.379
+      },
+      {
+        "text": "una",
+        "start": 110.78,
+        "end": 110.96
+      },
+      {
+        "text": "traza",
+        "start": 111.022,
+        "end": 111.35
+      },
+      {
+        "text": "cuadrada",
+        "start": 111.402,
+        "end": 111.825
+      },
+      {
+        "text": "cruzada",
+        "start": 111.867,
+        "end": 112.3
+      },
+      {
+        "text": "por",
+        "start": 112.363,
+        "end": 112.48
+      },
+      {
+        "text": "12",
+        "start": 112.532,
+        "end": 112.785
+      },
+      {
+        "text": "calles.",
+        "start": 112.838,
+        "end": 113.408
+      },
+      {
+        "text": "Manzanas",
+        "start": 113.774,
+        "end": 114.217
+      },
+      {
+        "text": "cuadradas",
+        "start": 114.259,
+        "end": 114.713
+      },
+      {
+        "text": "de",
+        "start": 114.755,
+        "end": 114.818
+      },
+      {
+        "text": "100",
+        "start": 114.861,
+        "end": 115.125
+      },
+      {
+        "text": "varas",
+        "start": 115.188,
+        "end": 115.484
+      },
+      {
+        "text": "por",
+        "start": 115.536,
+        "end": 115.674
+      },
+      {
+        "text": "lado",
+        "start": 115.736,
+        "end": 116.043
+      },
+      {
+        "text": "y",
+        "start": 116.265,
+        "end": 116.37
+      },
+      {
+        "text": "calles",
+        "start": 116.475,
+        "end": 116.835
+      },
+      {
+        "text": "rectas,",
+        "start": 116.951,
+        "end": 117.563
+      },
+      {
+        "text": "el",
+        "start": 117.858,
+        "end": 117.975
+      },
+      {
+        "text": "patrón",
+        "start": 118.037,
+        "end": 118.365
+      },
+      {
+        "text": "de",
+        "start": 118.407,
+        "end": 118.46
+      },
+      {
+        "text": "las",
+        "start": 118.502,
+        "end": 118.618
+      },
+      {
+        "text": "ciudades",
+        "start": 118.639,
+        "end": 119.115
+      },
+      {
+        "text": "españolas.",
+        "start": 119.167,
+        "end": 119.948
+      },
+      {
+        "text": "Al",
+        "start": 120.432,
+        "end": 120.558
+      },
+      {
+        "text": "centro,",
+        "start": 120.6,
+        "end": 121.033
+      },
+      {
+        "text": "la",
+        "start": 121.085,
+        "end": 121.16
+      },
+      {
+        "text": "plaza",
+        "start": 121.202,
+        "end": 121.455
+      },
+      {
+        "text": "mayor;",
+        "start": 121.497,
+        "end": 121.973
+      },
+      {
+        "text": "alrededor,",
+        "start": 122.268,
+        "end": 122.87
+      },
+      {
+        "text": "4",
+        "start": 122.891,
+        "end": 123.26
+      },
+      {
+        "text": "barrios,",
+        "start": 123.303,
+        "end": 123.946
+      },
+      {
+        "text": "cada",
+        "start": 124.105,
+        "end": 124.336
+      },
+      {
+        "text": "uno",
+        "start": 124.421,
+        "end": 124.601
+      },
+      {
+        "text": "con",
+        "start": 124.664,
+        "end": 124.78
+      },
+      {
+        "text": "su",
+        "start": 124.833,
+        "end": 124.938
+      },
+      {
+        "text": "propia",
+        "start": 125.002,
+        "end": 125.339
+      },
+      {
+        "text": "plaza.",
+        "start": 125.382,
+        "end": 125.994
+      },
+      {
+        "text": "Frente",
+        "start": 126.4,
+        "end": 126.675
+      },
+      {
+        "text": "a",
+        "start": 126.706,
+        "end": 126.727
+      },
+      {
+        "text": "la",
+        "start": 126.759,
+        "end": 126.823
+      },
+      {
+        "text": "plaza",
+        "start": 126.885,
+        "end": 127.181
+      },
+      {
+        "text": "se",
+        "start": 127.234,
+        "end": 127.308
+      },
+      {
+        "text": "ubicaron",
+        "start": 127.35,
+        "end": 127.794
+      },
+      {
+        "text": "el",
+        "start": 127.856,
+        "end": 127.92
+      },
+      {
+        "text": "Palacio",
+        "start": 127.994,
+        "end": 128.543
+      },
+      {
+        "text": "Real",
+        "start": 128.616,
+        "end": 128.902
+      },
+      {
+        "text": "al",
+        "start": 128.955,
+        "end": 129.007
+      },
+      {
+        "text": "poniente",
+        "start": 129.071,
+        "end": 129.556
+      },
+      {
+        "text": "y",
+        "start": 129.852,
+        "end": 129.925
+      },
+      {
+        "text": "la",
+        "start": 130.01,
+        "end": 130.074
+      },
+      {
+        "text": "Catedral",
+        "start": 130.115,
+        "end": 130.538
+      },
+      {
+        "text": "al",
+        "start": 130.58,
+        "end": 130.623
+      },
+      {
+        "text": "oriente;",
+        "start": 130.675,
+        "end": 131.224
+      },
+      {
+        "text": "a",
+        "start": 131.773,
+        "end": 131.815
+      },
+      {
+        "text": "los",
+        "start": 131.868,
+        "end": 131.995
+      },
+      {
+        "text": "lados,",
+        "start": 132.058,
+        "end": 132.48
+      },
+      {
+        "text": "el",
+        "start": 132.596,
+        "end": 132.734
+      },
+      {
+        "text": "Ayuntamiento",
+        "start": 132.775,
+        "end": 133.387
+      },
+      {
+        "text": "y",
+        "start": 133.451,
+        "end": 133.472
+      },
+      {
+        "text": "el",
+        "start": 133.504,
+        "end": 133.546
+      },
+      {
+        "text": "Portal",
+        "start": 133.609,
+        "end": 133.947
+      },
+      {
+        "text": "del",
+        "start": 134.0,
+        "end": 134.105
+      },
+      {
+        "text": "Comercio.",
+        "start": 134.147,
+        "end": 134.781
+      },
+      {
+        "text": "Quince",
+        "start": 135.265,
+        "end": 135.634
+      },
+      {
+        "text": "años",
+        "start": 135.676,
+        "end": 135.898
+      },
+      {
+        "text": "después",
+        "start": 135.93,
+        "end": 136.278
+      },
+      {
+        "text": "del",
+        "start": 136.31,
+        "end": 136.415
+      },
+      {
+        "text": "traslado",
+        "start": 136.457,
+        "end": 136.921
+      },
+      {
+        "text": "había",
+        "start": 136.974,
+        "end": 137.27
+      },
+      {
+        "text": "calles",
+        "start": 137.333,
+        "end": 137.608
+      },
+      {
+        "text": "trazadas,",
+        "start": 137.64,
+        "end": 138.272
+      },
+      {
+        "text": "pero",
+        "start": 138.293,
+        "end": 138.494
+      },
+      {
+        "text": "también",
+        "start": 138.568,
+        "end": 138.927
+      },
+      {
+        "text": "solares",
+        "start": 138.991,
+        "end": 139.423
+      },
+      {
+        "text": "vacíos,",
+        "start": 139.465,
+        "end": 140.109
+      },
+      {
+        "text": "ranchos,",
+        "start": 140.331,
+        "end": 140.859
+      },
+      {
+        "text": "potreros",
+        "start": 140.89,
+        "end": 141.439
+      },
+      {
+        "text": "y",
+        "start": 141.491,
+        "end": 141.534
+      },
+      {
+        "text": "barrancas.",
+        "start": 141.576,
+        "end": 142.325
+      },
+      {
+        "text": "Ese",
+        "start": 142.9,
+        "end": 143.216
+      },
+      {
+        "text": "trazo",
+        "start": 143.269,
+        "end": 143.66
+      },
+      {
+        "text": "sigue",
+        "start": 143.765,
+        "end": 144.093
+      },
+      {
+        "text": "ahí:",
+        "start": 144.135,
+        "end": 144.536
+      },
+      {
+        "text": "hoy",
+        "start": 144.832,
+        "end": 145.116
+      },
+      {
+        "text": "es",
+        "start": 145.169,
+        "end": 145.306
+      },
+      {
+        "text": "el",
+        "start": 145.37,
+        "end": 145.444
+      },
+      {
+        "text": "Centro",
+        "start": 145.507,
+        "end": 145.887
+      },
+      {
+        "text": "Histórico,",
+        "start": 145.908,
+        "end": 146.615
+      },
+      {
+        "text": "de",
+        "start": 146.837,
+        "end": 146.911
+      },
+      {
+        "text": "la",
+        "start": 146.964,
+        "end": 147.016
+      },
+      {
+        "text": "primera",
+        "start": 147.048,
+        "end": 147.417
+      },
+      {
+        "text": "a",
+        "start": 147.47,
+        "end": 147.491
+      },
+      {
+        "text": "la",
+        "start": 147.534,
+        "end": 147.596
+      },
+      {
+        "text": "18",
+        "start": 147.639,
+        "end": 148.166
+      },
+      {
+        "text": "calle",
+        "start": 148.219,
+        "end": 148.473
+      },
+      {
+        "text": "de",
+        "start": 148.515,
+        "end": 148.568
+      },
+      {
+        "text": "la",
+        "start": 148.61,
+        "end": 148.674
+      },
+      {
+        "text": "zona",
+        "start": 148.726,
+        "end": 148.979
+      },
+      {
+        "text": "1.",
+        "start": 149.085,
+        "end": 149.56
+      },
+      {
+        "text": "La",
+        "start": 150.032,
+        "end": 150.137
+      },
+      {
+        "text": "plaza",
+        "start": 150.169,
+        "end": 150.401
+      },
+      {
+        "text": "mayor",
+        "start": 150.444,
+        "end": 150.707
+      },
+      {
+        "text": "es",
+        "start": 150.749,
+        "end": 150.813
+      },
+      {
+        "text": "hoy",
+        "start": 150.865,
+        "end": 151.003
+      },
+      {
+        "text": "la",
+        "start": 151.108,
+        "end": 151.172
+      },
+      {
+        "text": "Plaza",
+        "start": 151.235,
+        "end": 151.552
+      },
+      {
+        "text": "de",
+        "start": 151.594,
+        "end": 151.646
+      },
+      {
+        "text": "la",
+        "start": 151.688,
+        "end": 151.752
+      },
+      {
+        "text": "Constitución,",
+        "start": 151.805,
+        "end": 152.681
+      },
+      {
+        "text": "con",
+        "start": 152.839,
+        "end": 152.976
+      },
+      {
+        "text": "la",
+        "start": 153.04,
+        "end": 153.082
+      },
+      {
+        "text": "Catedral",
+        "start": 153.124,
+        "end": 153.599
+      },
+      {
+        "text": "al",
+        "start": 153.641,
+        "end": 153.694
+      },
+      {
+        "text": "oriente.",
+        "start": 153.736,
+        "end": 154.306
+      },
+      {
+        "text": "De",
+        "start": 154.766,
+        "end": 154.85
+      },
+      {
+        "text": "las",
+        "start": 154.892,
+        "end": 154.998
+      },
+      {
+        "text": "4",
+        "start": 155.051,
+        "end": 155.282
+      },
+      {
+        "text": "plazas",
+        "start": 155.325,
+        "end": 155.673
+      },
+      {
+        "text": "de",
+        "start": 155.716,
+        "end": 155.769
+      },
+      {
+        "text": "barrio",
+        "start": 155.821,
+        "end": 156.106
+      },
+      {
+        "text": "quedan",
+        "start": 156.159,
+        "end": 156.465
+      },
+      {
+        "text": "San",
+        "start": 156.539,
+        "end": 156.697
+      },
+      {
+        "text": "Sebastián",
+        "start": 156.75,
+        "end": 157.331
+      },
+      {
+        "text": "y",
+        "start": 157.383,
+        "end": 157.425
+      },
+      {
+        "text": "la",
+        "start": 157.5,
+        "end": 157.562
+      },
+      {
+        "text": "Plaza",
+        "start": 157.626,
+        "end": 157.964
+      },
+      {
+        "text": "Vieja,",
+        "start": 158.017,
+        "end": 158.608
+      },
+      {
+        "text": "hoy",
+        "start": 158.956,
+        "end": 159.262
+      },
+      {
+        "text": "Parque",
+        "start": 159.368,
+        "end": 159.705
+      },
+      {
+        "text": "Colón.",
+        "start": 159.748,
+        "end": 160.275
+      },
+      {
+        "text": "Fueron",
+        "start": 160.641,
+        "end": 160.916
+      },
+      {
+        "text": "4",
+        "start": 160.969,
+        "end": 161.296
+      },
+      {
+        "text": "sedes;",
+        "start": 161.349,
+        "end": 161.866
+      },
+      {
+        "text": "la",
+        "start": 162.119,
+        "end": 162.193
+      },
+      {
+        "text": "última",
+        "start": 162.257,
+        "end": 162.573
+      },
+      {
+        "text": "empezó",
+        "start": 162.615,
+        "end": 162.953
+      },
+      {
+        "text": "bajo",
+        "start": 163.006,
+        "end": 163.217
+      },
+      {
+        "text": "un",
+        "start": 163.249,
+        "end": 163.312
+      },
+      {
+        "text": "rancho",
+        "start": 163.386,
+        "end": 163.67
+      },
+      {
+        "text": "de",
+        "start": 163.713,
+        "end": 163.776
+      },
+      {
+        "text": "paja,",
+        "start": 163.829,
+        "end": 164.261
+      },
+      {
+        "text": "y",
+        "start": 164.451,
+        "end": 164.504
+      },
+      {
+        "text": "en",
+        "start": 164.558,
+        "end": 164.599
+      },
+      {
+        "text": "ese",
+        "start": 164.652,
+        "end": 164.789
+      },
+      {
+        "text": "valle",
+        "start": 164.831,
+        "end": 165.169
+      },
+      {
+        "text": "la",
+        "start": 165.275,
+        "end": 165.359
+      },
+      {
+        "text": "ciudad",
+        "start": 165.391,
+        "end": 165.708
+      },
+      {
+        "text": "ya",
+        "start": 165.771,
+        "end": 165.877
+      },
+      {
+        "text": "lleva",
+        "start": 165.898,
+        "end": 166.14
+      },
+      {
+        "text": "más",
+        "start": 166.214,
+        "end": 166.447
+      },
+      {
+        "text": "años",
+        "start": 166.499,
+        "end": 166.827
+      },
+      {
+        "text": "que",
+        "start": 166.879,
+        "end": 166.942
+      },
+      {
+        "text": "en",
+        "start": 167.006,
+        "end": 167.079
+      },
+      {
+        "text": "Antigua.",
+        "start": 167.132,
+        "end": 167.819
+      },
+      {
+        "text": "Sígueme:",
+        "start": 168.368,
+        "end": 169.032
+      },
+      {
+        "text": "en",
+        "start": 169.19,
+        "end": 169.275
+      },
+      {
+        "text": "la",
+        "start": 169.328,
+        "end": 169.38
+      },
+      {
+        "text": "segunda",
+        "start": 169.423,
+        "end": 169.739
+      },
+      {
+        "text": "parte,",
+        "start": 169.792,
+        "end": 170.204
+      },
+      {
+        "text": "por",
+        "start": 170.246,
+        "end": 170.383
+      },
+      {
+        "text": "qué",
+        "start": 170.489,
+        "end": 170.7
+      },
+      {
+        "text": "las",
+        "start": 170.774,
+        "end": 170.9
+      },
+      {
+        "text": "zonas",
+        "start": 170.953,
+        "end": 171.228
+      },
+      {
+        "text": "de",
+        "start": 171.269,
+        "end": 171.312
+      },
+      {
+        "text": "la",
+        "start": 171.354,
+        "end": 171.418
+      },
+      {
+        "text": "ciudad",
+        "start": 171.449,
+        "end": 171.809
+      },
+      {
+        "text": "van",
+        "start": 171.871,
+        "end": 172.051
+      },
+      {
+        "text": "en",
+        "start": 172.114,
+        "end": 172.157
+      },
+      {
+        "text": "espiral",
+        "start": 172.209,
+        "end": 172.684
+      },
+      {
+        "text": "y",
+        "start": 172.979,
+        "end": 173.032
+      },
+      {
+        "text": "faltan",
+        "start": 173.107,
+        "end": 173.434
+      },
+      {
+        "text": "tres.",
+        "start": 173.487,
+        "end": 174.415
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        90.7,
+        142.9
+      ]
+    },
+    "seguir": {
+      "t": 88.6,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Calles, edificios y lugares: © OpenStreetMap (ODbL)",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · reconstrucción ilustrativa",
+    "cierre": {
+      "t": 165.7667,
+      "frase": "La capital ya lleva más años en la Ermita que en Antigua.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    },
+    "temario": {
+      "t": 3.5,
+      "hasta": 12.0667,
+      "parte": 1,
+      "kicker": "En tres partes",
+      "partes": [
+        {
+          "n": 1,
+          "titulo": "1776: el trazo de la Nueva Guatemala",
+          "t_on": 3.5
+        },
+        {
+          "n": 2,
+          "titulo": "Las zonas en espiral (y las que no existen)",
+          "t_on": 7.4333
+        },
+        {
+          "n": 3,
+          "titulo": "Mixco y Villa Nueva: cuando la ciudad se desbordó",
+          "t_on": 9.7
+        }
+      ]
+    },
+    "etiqueta": {
+      "texto": "Parte 1/3",
+      "t": 3.3,
+      "hasta": 165.7667
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "santiago": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "tamano_m": 2000,
+      "semilla": 1773,
+      "sonido": "amb-pueblo",
+      "piezas": [
+        {
+          "id": "santiago",
+          "tipo": "ciudadcolonial",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "manzanas": 12,
+          "personas": 14,
+          "volcan_fondo": true,
+          "semilla": 1773
+        },
+        {
+          "id": "junta-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            25.5,
+            0
+          ],
+          "rumbo": 0,
+          "pose": "hablar",
+          "variante": 1,
+          "tamano": 2
+        },
+        {
+          "id": "junta-2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            30.5,
+            0
+          ],
+          "rumbo": 180,
+          "pose": "hablar",
+          "variante": 2,
+          "tamano": 2
+        },
+        {
+          "id": "junta-3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            28,
+            2.5
+          ],
+          "rumbo": 270,
+          "pose": "hablar",
+          "variante": 3,
+          "tamano": 2
+        },
+        {
+          "id": "junta-4",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            28,
+            -2.5
+          ],
+          "rumbo": 90,
+          "pose": "hablar",
+          "variante": 4,
+          "tamano": 2
+        },
+        {
+          "id": "terron-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            9.5,
+            34
+          ],
+          "rumbo": 0,
+          "pose": "hablar",
+          "variante": 11,
+          "tamano": 2
+        },
+        {
+          "id": "terron-2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            14.5,
+            34
+          ],
+          "rumbo": 180,
+          "pose": "hablar",
+          "variante": 12,
+          "tamano": 2
+        },
+        {
+          "id": "terron-3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            12,
+            36.5
+          ],
+          "rumbo": 270,
+          "pose": "hablar",
+          "variante": 13,
+          "tamano": 2
+        },
+        {
+          "id": "terron-4",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            12,
+            31.5
+          ],
+          "rumbo": 90,
+          "pose": "hablar",
+          "variante": 14,
+          "tamano": 2
+        },
+        {
+          "id": "sale-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "desde": "santiago.plaza",
+          "hacia": "santiago.portal",
+          "lado_m": -2,
+          "pose": "caminar",
+          "pose_param": {
+            "mochila": 1
+          },
+          "variante": 21,
+          "tamano": 1.4
+        },
+        {
+          "id": "sale-2",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "desde": "santiago.plaza",
+          "hacia": "santiago.portal",
+          "lado_m": 0,
+          "pose": "caminar",
+          "pose_param": {
+            "mochila": 1
+          },
+          "variante": 22,
+          "tamano": 1.4
+        },
+        {
+          "id": "sale-3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "desde": "santiago.plaza",
+          "hacia": "santiago.portal",
+          "lado_m": 2,
+          "pose": "caminar",
+          "pose_param": {
+            "mochila": 1
+          },
+          "variante": 23,
+          "tamano": 1.4
+        }
+      ],
+      "protagonista": "santiago",
+      "escena": {
+        "que_pasa": "El terremoto de Santa Marta (29 de julio de 1773) arruina buena parte de la capital del Reino; después, dos juntas deliberan por separado (la del presidente, por el traslado; la del arzobispo, por reconstruir) y, con la orden del rey, unos vecinos salen con sus bultos.",
+        "quien": "vecinos de la ciudad; la junta de Mayorga junto al palacio y los terronistas junto a la catedral, que hablan entre ellos sin enfrentarse; vecinos que salen",
+        "con_que": "bultos a cuestas",
+        "se_mueve": "la sacudida: caen techos, torres y muros por partes y sube el polvo; la gente corre a la plaza; aparecen las dos juntas; tres vecinos caminan con bultos hacia el portal",
+        "sostiene": [
+          {
+            "que": "ciudad en damero con su plaza mayor",
+            "hecho": "visual-santiago-h01"
+          },
+          {
+            "que": "ruinas con partes en pie (daños parciales, no total)",
+            "hecho": "visual-santiago-h02"
+          },
+          {
+            "que": "techos de teja, muros encalados, torres bajas",
+            "hecho": "visual-santiago-h04"
+          },
+          {
+            "que": "plaza rodeada de palacio, catedral, cabildo y portal",
+            "hecho": "visual-santiago-h05"
+          },
+          {
+            "que": "el terremoto de tarde, con luz de día",
+            "hecho": "visual-santiago-h06"
+          },
+          {
+            "que": "ruina de muchos edificios",
+            "hecho": "visual-santiago-h07"
+          },
+          {
+            "que": "Santiago es la actual Antigua Guatemala",
+            "hecho": "visual-santiago-h09"
+          },
+          {
+            "que": "los dos bandos",
+            "hecho": "traslado-h06"
+          },
+          {
+            "que": "la orden: todos debían trasladarse",
+            "hecho": "traslado-h11"
+          },
+          {
+            "que": "dónde y cuántos deliberan, sus gestos y la hora",
+            "generico": true
+          },
+          {
+            "que": "la fuente, el mercado, el volcán al fondo y la cantidad de gente",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Gancho: el terremoto en el cuadro cero (evento terremoto sobre la pieza santiago, intensidad alta y danos ≈ 0.8 por la destrucción casi total; sin cifra de víctimas). Bandos: dos grupos de actores persona (≥ 3 cada uno, pose gesticular/hablar) a los lados de la plaza, con etiqueta «Traslacionistas» y «Terronistas»; sin parecido de personas reales. La salida: actores persona con mochila (pose caminar) por la calle de salida. Esquema: marcas con nombres genéricos (plaza mayor, catedral); el lugar real lo dicen la voz y el titular. Transición a altiplano: acercamiento (punto de unión: panchoy).",
+      "estilo": "contorno"
+    },
+    "cabildo": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "colinas",
+      "tamano_m": 900,
+      "semilla": 1776,
+      "sonido": "amb-pueblo",
+      "piezas": [
+        {
+          "id": "cabildo",
+          "tipo": "cabildoranchos",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 180,
+          "tamano": 1,
+          "ranchos": 5,
+          "enlucidas": 1,
+          "cabildantes": 5,
+          "llegan": 2,
+          "vecinos": 6,
+          "mulas": 1,
+          "carretas": 1,
+          "iglesia": true,
+          "llegada_s": 20,
+          "semilla": 2
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 300,
+          "semilla": 9
+        },
+        {
+          "id": "fogon",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "cabildo.ranchos",
+          "lado_m": 2,
+          "rumbo": 150,
+          "pose": "cuclillas",
+          "tamano": 1.2
+        },
+        {
+          "id": "carga",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": "cabildo.llegada",
+          "lado_m": 3,
+          "rumbo": 20,
+          "pose": "cargar",
+          "tamano": 1.2
+        }
+      ],
+      "protagonista": "cabildo",
+      "escena": {
+        "que_pasa": "La mañana del 2 de enero de 1776 el Ayuntamiento celebra su primer cabildo en el Valle de la Ermita bajo un rancho de paja, entre ranchos y unas pocas casas enlucidas, y acuerda traer el agua y construir alcantarillado, cárcel y edificios públicos.",
+        "quien": "los capitulares que llegan de sus ranchos y se sientan, el escribano que anota y vecinos que van y vienen",
+        "con_que": "papeles sobre una mesa (genérico de época); mulas con carga y una carreta",
+        "se_mueve": "el escribano escribe; capitulares que llegan al rancho; vecinos con bultos; la carreta y las mulas que entran por el camino y se detienen",
+        "sostiene": [
+          {
+            "que": "el rancho de paja del primer cabildo",
+            "hecho": "visual-cabildo-h01"
+          },
+          {
+            "que": "capitulares que salen de sus ranchos y entran al del cabildo, de mañana",
+            "hecho": "visual-cabildo-h02"
+          },
+          {
+            "que": "pocas casas enlucidas con teja y el rancherío de paja",
+            "hecho": "visual-cabildo-h03"
+          },
+          {
+            "que": "la ermita humilde sobre la loma",
+            "hecho": "visual-cabildo-h04"
+          },
+          {
+            "que": "el escribano que levanta el acta",
+            "hecho": "visual-cabildo-h07"
+          },
+          {
+            "que": "lo acordado: agua, alcantarillado, cárcel y edificios públicos",
+            "hecho": "visual-cabildo-h08"
+          },
+          {
+            "que": "ranchos provisionales mientras se construía",
+            "hecho": "visual-cabildo-h09"
+          },
+          {
+            "que": "luz de mañana",
+            "hecho": "visual-cabildo-h10"
+          },
+          {
+            "que": "la mesa, el tintero y la pluma",
+            "generico": true
+          },
+          {
+            "que": "cuántos ranchos, vecinos, mulas y carretas",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "iglesia: true dibuja la ermita sencilla sobre la loma al fondo, al poniente del rancho (rumbo 180; visual-cabildo-h04), no una iglesia junto al rancho (eso va en no_afirmar). Es de mañana (visual-cabildo-h10); el estilo contorno no tiene horas: la luz es neutra. La cita del escribano se lee literal y con su autor (cita: lleva atribución hablada). Transición a santiago: oscuro (salto atrás en el tiempo).",
+      "estilo": "contorno"
+    },
+    "traza": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "colinas",
+      "tamano_m": 2800,
+      "semilla": 1778,
+      "sonido": "amb-campo",
+      "piezas": [
+        {
+          "id": "traza",
+          "tipo": "trazanueva",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "calles": 12,
+          "manzana_m": 84,
+          "plazas_barrio": 4,
+          "barranca": true,
+          "lado_barranca": "norte",
+          "personas": 36,
+          "medidores": 3,
+          "mulas": 2,
+          "carretas": 1,
+          "trazado": 1,
+          "plazas_marcadas": 1,
+          "edificado": 1,
+          "poblado": 1,
+          "semilla": 1,
+          "tamano_gente": 4.5
+        }
+      ],
+      "protagonista": "traza",
+      "escena": {
+        "que_pasa": "Sobre el valle se dibuja la traza del primer proyecto: doce calles rectas, manzanas cuadradas, la plaza mayor al centro y cuatro barrios con su plaza; frente a la plaza suben en obra el palacio, el ayuntamiento, la catedral y el portal; los barrios se llenan a medias de ranchos, pocas casas de teja y solares vacíos, con la barranca al borde.",
+        "quien": "medidores (genéricos) y vecinos que llegan con bultos, mulas y cargadores",
+        "con_que": "mulas cargadas de madera y una carreta",
+        "se_mueve": "las calles se dibujan con la voz; las plazas se marcan; los cuatro frentes suben; ranchos y casas brotan lote a lote; gente que entra por los caminos",
+        "sostiene": [
+          {
+            "que": "cuadrícula de doce calles, plaza mayor al centro y cuatro plazas de barrio",
+            "hecho": "trazo-h05"
+          },
+          {
+            "que": "plazas secundarias equidistantes",
+            "hecho": "trazo-h10"
+          },
+          {
+            "que": "palacio al poniente, ayuntamiento al norte, catedral al oriente, portal al sur",
+            "hecho": "traslado-h19"
+          },
+          {
+            "que": "ranchos de paja y unas pocas casas de teja",
+            "hecho": "visual-traza-h01"
+          },
+          {
+            "que": "solares para familias y manzanas reservadas a los edificios de la plaza",
+            "hecho": "visual-traza-h02"
+          },
+          {
+            "que": "gente con bultos, mulas y cargadores con materiales",
+            "hecho": "visual-traza-h03"
+          },
+          {
+            "que": "mulas cargadas de madera",
+            "hecho": "visual-traza-h06"
+          },
+          {
+            "que": "edificios mayores con teja a dos aguas y muros encalados",
+            "hecho": "visual-traza-h04"
+          },
+          {
+            "que": "calles trazadas con solares vacíos, ranchos, potreros y barrancas",
+            "hecho": "trazo-h19"
+          },
+          {
+            "que": "los medidores y cómo se marcaba la traza",
+            "generico": true
+          },
+          {
+            "que": "qué lotes se llenan, la proporción de ranchos y casas y el lado de la barranca",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Esquema: es el primer proyecto (la plaza al centro geométrico, como lo describe trazo-h05), no un mapa de dónde quedó cada calle. Marcas con nombres genéricos (plaza mayor, palacio, ayuntamiento, catedral, portal, plaza de barrio). Luz neutra (el estilo contorno no tiene horas). El lado de la barranca es ilustrativo (ninguna fuente lo fija). Transición a catedral: fundido (la misma ciudad, de cerca).",
+      "estilo": "contorno"
+    },
+    "hoy": {
+      "escala": "ciudad",
+      "set": "capital",
+      "exageracion": 1.5,
+      "sonido": "amb-ciudad",
+      "lugares": {
+        "plaza": {
+          "lon": -90.5132908,
+          "lat": 14.6418068,
+          "nombre": "Plaza de la Constitución",
+          "hecho": "trazo-h01",
+          "nota": "trazo-lugar-plaza (Nominatim/OSM, aproximada)"
+        },
+        "catedral": {
+          "lon": -90.5120464,
+          "lat": 14.6414825,
+          "nombre": "Catedral Metropolitana",
+          "hecho": "trazo-h15",
+          "nota": "trazo-lugar-catedral (Nominatim/OSM, aproximada)"
+        },
+        "palacio": {
+          "lon": -90.5130674,
+          "lat": 14.642919,
+          "nombre": "Palacio Nacional de la Cultura",
+          "hecho": "trazo-h11",
+          "nota": "trazo-lugar-palacio: donde estuvo el Ayuntamiento"
+        },
+        "cerrito": {
+          "lon": -90.5053109,
+          "lat": 14.6469385,
+          "nombre": "Cerrito del Carmen",
+          "hecho": "traslado-h17",
+          "nota": "trazo-lugar-cerrito"
+        },
+        "parque-colon": {
+          "lon": -90.50776,
+          "lat": 14.63987,
+          "nombre": "Parque Colón",
+          "hecho": "trazo-h25",
+          "nota": "centro del polígono OSM del set capital (zonas.json · parque-colon)"
+        },
+        "parque-san-sebastian": {
+          "lon": -90.51298,
+          "lat": 14.64637,
+          "nombre": "Parque San Sebastián",
+          "hecho": "trazo-h25",
+          "nota": "centro del polígono OSM del set capital (zonas.json · parque-san-sebastian)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "suelo",
+          "tipo": "sueloosm",
+          "lugar": "centro-historico",
+          "radio_m": 1400,
+          "clases": [
+            "todas"
+          ],
+          "cesped_variacion": 0.5,
+          "setos": true,
+          "losa_nucleo_radio_m": 0,
+          "semilla": 1
+        },
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial",
+            "peatonal"
+          ]
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "vestido": "vernaculo",
+          "nucleo": "centro-historico",
+          "nucleo_radio_m": 600,
+          "portales": true,
+          "torres": 0.1,
+          "tono_variado": 0.4,
+          "semilla": 3
+        },
+        {
+          "id": "vida",
+          "tipo": "vidacallesosm",
+          "lugar": "plaza",
+          "radio_m": 400,
+          "clases": [
+            "peatonal",
+            "residencial"
+          ],
+          "gente": 80,
+          "grupos": 6,
+          "bancas": true,
+          "faroles": true,
+          "pavimento": true,
+          "plazas": true,
+          "plazas_area_max_m2": 12000,
+          "tamano_gente": 2.5,
+          "semilla": 1
+        },
+        {
+          "id": "arbolado",
+          "tipo": "arboladotraficoosm",
+          "lugar": "centro-historico",
+          "radio_m": 1500,
+          "arboles_clases": [
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial"
+          ],
+          "arboles_sep_m": 8,
+          "jardineras": true,
+          "luminarias": true,
+          "carros_clases": [
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial"
+          ],
+          "carros_densidad": 1.0,
+          "vel_kmh": 30,
+          "tamano": 3.5,
+          "semilla": 4,
+          "carros_max": 400,
+          "arboles_max": 4000
+        }
+      ],
+      "protagonista": "edificios",
+      "escena": {
+        "que_pasa": "Hoy el Centro Histórico de la zona 1 ocupa el área del trazo: la Plaza de la Constitución con la Catedral al oriente y el Palacio al norte, y dos de las cuatro plazas de barrio, San Sebastián y el Parque Colón.",
+        "quien": "nadie",
+        "con_que": "bancas y faroles; carros en las calles",
+        "se_mueve": "la gente camina y se sienta en la plaza; la cámara sube de la plaza al cuadro entero de calles",
+        "sostiene": [
+          {
+            "que": "la plaza abierta con gente, el Palacio al norte y la Catedral al este",
+            "hecho": "visual-hoy-h01"
+          },
+          {
+            "que": "el Centro Histórico como núcleo de edificios",
+            "hecho": "visual-hoy-h02"
+          },
+          {
+            "que": "el cuadro original de calles es el corazón de la ciudad",
+            "hecho": "visual-hoy-h03"
+          },
+          {
+            "que": "Parque Colón, antes Plaza Vieja",
+            "hecho": "visual-hoy-h09"
+          },
+          {
+            "que": "Parque San Sebastián",
+            "hecho": "visual-hoy-h10"
+          },
+          {
+            "que": "gente a pie alrededor de la plaza",
+            "hecho": "visual-hoy-h12"
+          },
+          {
+            "que": "calles, edificios y parques de OpenStreetMap (el pie lo nombra)",
+            "generico": true
+          },
+          {
+            "que": "cuánta gente y cuántos carros",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Marcas previstas: plaza, catedral, palacio y las zonas del set parque-colon y parque-san-sebastian (resaltar o zona). No se dibuja cada calle de 1776 sobre una calle de hoy: solo el área del Centro Histórico, que la fuente da como el área del trazo. Aquí va el cierre y la invitación; la cámara termina subiendo sobre la ciudad sin ver el borde del set.",
+      "estilo": "contorno"
+    }
+  },
+  "tramos": [
+    {
+      "id": "cabildo-1",
+      "mundo": "cabildo",
+      "desde": 0.0,
+      "hasta": 42.6333,
+      "camara": [
+        {
+          "mira": "centro",
+          "azimut": 170,
+          "elevacion": 80,
+          "dist_m": 360,
+          "t": 0.0
+        },
+        {
+          "mira": "centro",
+          "azimut": 205,
+          "elevacion": 20,
+          "dist_m": 42,
+          "t": 3.3
+        },
+        {
+          "mira": "centro",
+          "azimut": 185,
+          "elevacion": 62,
+          "dist_m": 220,
+          "t": 12.0667
+        },
+        {
+          "mira": "cabildo.mesa",
+          "azimut": 215,
+          "elevacion": 18,
+          "dist_m": 20,
+          "t": 20.2333
+        },
+        {
+          "mira": "cabildo.mesa",
+          "azimut": 190,
+          "elevacion": 16,
+          "dist_m": 18.6,
+          "para": true,
+          "t": 22.4667
+        },
+        {
+          "mira": "cabildo.ranchos",
+          "azimut": 160,
+          "elevacion": 22,
+          "dist_m": 80,
+          "t": 26.4
+        },
+        {
+          "mira": "cabildo.rancho",
+          "azimut": 200,
+          "elevacion": 20,
+          "dist_m": 45,
+          "t": 31.0333
+        },
+        {
+          "mira": "centro",
+          "azimut": 180,
+          "elevacion": 48,
+          "dist_m": 230,
+          "t": 38.3667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "pieza": "cabildo",
+          "sfx": "foco"
+        },
+        {
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "cabildo.llano",
+          "t": 38.4
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "cabildo.rancho",
+          "texto": "Primer cabildo",
+          "sub": "2 de enero de 1776",
+          "t": 12.0667,
+          "hasta": 20.4
+        },
+        {
+          "lugar": "cabildo.mesa",
+          "texto": "El escribano",
+          "sub": "Joseph Laparte",
+          "t": 20.4,
+          "hasta": 25.2
+        },
+        {
+          "lugar": "cabildo.ranchos",
+          "texto": "«El rancherío pajizo»",
+          "sub": "Laparte",
+          "t": 27.6333,
+          "hasta": 30.0
+        },
+        {
+          "lugar": "cabildo.rancho",
+          "texto": "Lo acordado",
+          "sub": "Agua · alcantarillado · cárcel · edificios públicos",
+          "alto": 230,
+          "t": 30.8,
+          "hasta": 38.7667
+        }
+      ]
+    },
+    {
+      "id": "santiago-2",
+      "mundo": "santiago",
+      "desde": 42.6333,
+      "hasta": 99.2333,
+      "camara": [
+        {
+          "mira": "santiago.plaza",
+          "azimut": 200,
+          "elevacion": 38,
+          "dist_m": 520,
+          "t": 42.6333
+        },
+        {
+          "mira": "santiago.plaza",
+          "azimut": 228,
+          "elevacion": 30,
+          "dist_m": 400,
+          "t": 48.2333
+        },
+        {
+          "mira": "santiago.plaza",
+          "azimut": 215,
+          "elevacion": 32,
+          "dist_m": 380,
+          "t": 52.2
+        },
+        {
+          "mira": [
+            7.5,
+            31.5
+          ],
+          "azimut": 235,
+          "elevacion": 22,
+          "dist_m": 185.0,
+          "t": 61.6
+        },
+        {
+          "mira": [
+            28,
+            0
+          ],
+          "azimut": 270,
+          "elevacion": 24,
+          "dist_m": 46,
+          "mira_lev_m": 1.8,
+          "para": true,
+          "t": 64.7
+        },
+        {
+          "mira": [
+            28,
+            0
+          ],
+          "dist_m": 41,
+          "azimut": 262,
+          "elevacion": 22,
+          "mira_lev_m": 1.8,
+          "t": 67.7
+        },
+        {
+          "mira": [
+            12,
+            34
+          ],
+          "azimut": 345,
+          "elevacion": 24,
+          "dist_m": 46,
+          "mira_lev_m": 1.8,
+          "para": true,
+          "t": 70.9667
+        },
+        {
+          "mira": [
+            12,
+            34
+          ],
+          "dist_m": 41,
+          "azimut": 352,
+          "elevacion": 22,
+          "mira_lev_m": 1.8,
+          "t": 74.5667
+        },
+        {
+          "mira": "santiago.catedral",
+          "azimut": 250,
+          "elevacion": 24,
+          "dist_m": 110,
+          "t": 81.0
+        },
+        {
+          "mira": "santiago.portal",
+          "azimut": 180,
+          "elevacion": 32,
+          "dist_m": 70,
+          "t": 83.8667
+        },
+        {
+          "mira": "santiago.plaza",
+          "azimut": 200,
+          "elevacion": 39,
+          "dist_m": 485,
+          "t": 90.2333
+        },
+        {
+          "mira": "santiago.plaza",
+          "azimut": 230,
+          "elevacion": 50,
+          "dist_m": 900,
+          "t": 98.6333
+        },
+        {
+          "mira": "santiago.plaza",
+          "azimut": 230,
+          "elevacion": 50,
+          "dist_m": 1313.4266,
+          "t": 99.2333
+        },
+        {
+          "mira": "santiago.plaza",
+          "azimut": 230,
+          "elevacion": 50,
+          "dist_m": 1489.7964,
+          "t": 99.4333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 7,
+          "tipo": "terremoto",
+          "pieza": "santiago",
+          "intensidad": 0.85,
+          "danos": 0.65,
+          "polvo": true,
+          "personas": 14,
+          "refugio": "santiago.plaza",
+          "radio_refugio_m": 24,
+          "t": 49.6333
+        },
+        {
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "junta-1",
+          "t": 62.3333
+        },
+        {
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "junta-2",
+          "t": 62.3333
+        },
+        {
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "junta-3",
+          "t": 62.3333
+        },
+        {
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "junta-4",
+          "t": 62.3333
+        },
+        {
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "terron-1",
+          "t": 71.2667
+        },
+        {
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "terron-2",
+          "t": 71.2667
+        },
+        {
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "terron-3",
+          "t": 71.2667
+        },
+        {
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "terron-4",
+          "t": 71.2667
+        },
+        {
+          "dur": 2.2,
+          "tipo": "resaltar",
+          "lugar": "santiago.catedral",
+          "t": 77.5667
+        },
+        {
+          "dur": 6,
+          "tipo": "mover",
+          "actor": "sale-1",
+          "a": "santiago.portal",
+          "t": 88.6333
+        },
+        {
+          "dur": 6,
+          "tipo": "mover",
+          "actor": "sale-2",
+          "a": "santiago.portal",
+          "t": 88.6333
+        },
+        {
+          "dur": 6,
+          "tipo": "mover",
+          "actor": "sale-3",
+          "a": "santiago.portal",
+          "t": 88.6333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "santiago.catedral",
+          "texto": "Ruinas",
+          "sub": "Informes de los vecinos",
+          "t": 55.0667,
+          "hasta": 61.9
+        },
+        {
+          "lugar": "santiago.plaza",
+          "texto": "¿Reconstruir o irse?",
+          "t": 59.7333,
+          "hasta": 61.9
+        },
+        {
+          "lugar": [
+            30,
+            0
+          ],
+          "texto": "Junta de Mayorga",
+          "sub": "Por el traslado",
+          "alto": 126,
+          "t": 64.6,
+          "hasta": 67.2
+        },
+        {
+          "lugar": [
+            12,
+            34
+          ],
+          "texto": "Terronistas",
+          "sub": "Reconstruir",
+          "alto": 126,
+          "t": 71.0333,
+          "hasta": 74.7
+        },
+        {
+          "lugar": "santiago.plaza",
+          "texto": "Real orden",
+          "sub": "1775",
+          "alto": 145,
+          "t": 86.5,
+          "hasta": 90.7
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "traza-3",
+      "mundo": "traza",
+      "desde": 99.2333,
+      "hasta": 142.9,
+      "camara": [
+        {
+          "mira": "traza.plaza",
+          "azimut": 20,
+          "elevacion": 52,
+          "dist_m": 579.5358,
+          "t": 99.0333
+        },
+        {
+          "mira": "traza.plaza",
+          "azimut": 20,
+          "elevacion": 52,
+          "dist_m": 657.3572,
+          "t": 99.2333
+        },
+        {
+          "mira": "traza.plaza",
+          "azimut": 20,
+          "elevacion": 52,
+          "dist_m": 1400,
+          "t": 100.4333
+        },
+        {
+          "mira": "traza.plaza",
+          "azimut": 30,
+          "elevacion": 22,
+          "dist_m": 700,
+          "t": 106.4667
+        },
+        {
+          "mira": "traza.plaza",
+          "azimut": 45,
+          "elevacion": 42,
+          "dist_m": 1100,
+          "t": 111.8333
+        },
+        {
+          "mira": [
+            -48.0,
+            -48.0
+          ],
+          "azimut": 30,
+          "elevacion": 40,
+          "dist_m": 370.0,
+          "t": 119.9333
+        },
+        {
+          "mira": "centro",
+          "azimut": 5,
+          "elevacion": 55,
+          "dist_m": 1500,
+          "t": 126.0
+        },
+        {
+          "mira": [
+            9.0,
+            1.0
+          ],
+          "azimut": 15,
+          "elevacion": 30,
+          "dist_m": 620.0,
+          "t": 127.8667
+        },
+        {
+          "mira": "traza.plaza",
+          "azimut": 25,
+          "elevacion": 26,
+          "dist_m": 330,
+          "t": 134.7667
+        },
+        {
+          "mira": [
+            -43.0,
+            277.0
+          ],
+          "azimut": 45,
+          "elevacion": 48,
+          "dist_m": 1500.0,
+          "t": 136.9667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "traza.plaza",
+          "sfx": "foco",
+          "t": 102.3333
+        },
+        {
+          "dur": 3.2,
+          "tipo": "fase",
+          "pieza": "traza",
+          "nombre": "trazar",
+          "de": 0,
+          "a": 1,
+          "curva": "lineal",
+          "sfx": "marcador",
+          "t": 110.7667
+        },
+        {
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "traza",
+          "nombre": "plazas",
+          "de": 0,
+          "a": 1,
+          "t": 120.4333
+        },
+        {
+          "tipo": "fase",
+          "pieza": "traza",
+          "nombre": "edificios",
+          "de": 0,
+          "a": 1,
+          "curva": "lineal",
+          "t": 126.4,
+          "dur": 8.381
+        },
+        {
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "traza",
+          "nombre": "poblar",
+          "de": 0,
+          "a": 1,
+          "sfx": "hojas",
+          "curva": "lineal",
+          "t": 136.9667
+        },
+        {
+          "dur": 2,
+          "tipo": "resaltar",
+          "lugar": "traza.barranca",
+          "t": 140.9
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "traza.plaza",
+          "texto": "Plaza mayor",
+          "t": 120.8333,
+          "hasta": 126.2
+        },
+        {
+          "lugar": "traza.plaza-norte",
+          "texto": "Plaza de barrio",
+          "t": 123.8667,
+          "hasta": 126.2
+        },
+        {
+          "lugar": "traza.palacio",
+          "texto": "Palacio Real",
+          "t": 127.6,
+          "hasta": 130.0
+        },
+        {
+          "lugar": "traza.catedral",
+          "texto": "Catedral",
+          "t": 129.7667,
+          "hasta": 132.1667
+        },
+        {
+          "lugar": "traza.ayuntamiento",
+          "texto": "Ayuntamiento",
+          "t": 132.3333,
+          "hasta": 134.3333
+        },
+        {
+          "lugar": "traza.portal",
+          "texto": "Portal del Comercio",
+          "t": 133.2667,
+          "hasta": 135.0333
+        },
+        {
+          "lugar": "traza.manzana",
+          "texto": "Solares y ranchos",
+          "t": 138.7333,
+          "hasta": 142.5
+        },
+        {
+          "lugar": "traza.barranca",
+          "texto": "Barranca",
+          "alto": 20,
+          "t": 140.6333,
+          "hasta": 142.5
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "medida",
+          "en": "traza.manzana",
+          "radio_m": 84,
+          "forma": "regla",
+          "rotulo": "Manzana",
+          "t": 113.6,
+          "hasta": 117.6
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "traza.plaza-norte",
+            "traza.plaza-sur",
+            "traza.plaza-oriente",
+            "traza.plaza-poniente"
+          ],
+          "radio_m": 40,
+          "t": 123.8667,
+          "hasta": 126.8667
+        }
+      ],
+      "transicion": "acercamiento"
+    },
+    {
+      "id": "hoy-4",
+      "mundo": "hoy",
+      "desde": 142.9,
+      "hasta": 177.2,
+      "camara": [
+        {
+          "mira": [
+            -90.51369,
+            14.64019
+          ],
+          "azimut": 30,
+          "elevacion": 30,
+          "dist_m": 800.0,
+          "t": 142.9
+        },
+        {
+          "mira": [
+            -90.51369,
+            14.64019
+          ],
+          "azimut": 38,
+          "elevacion": 33,
+          "dist_m": 900.0,
+          "t": 149.5667
+        },
+        {
+          "mira": [
+            -90.51267,
+            14.64164
+          ],
+          "azimut": 40,
+          "elevacion": 28,
+          "dist_m": 380,
+          "mira_lev_m": 8,
+          "t": 152.6667
+        },
+        {
+          "mira": [
+            -90.5097,
+            14.6418
+          ],
+          "azimut": 38,
+          "elevacion": 34,
+          "dist_m": 1800,
+          "t": 160.2667
+        },
+        {
+          "mira": "plaza",
+          "azimut": 42,
+          "elevacion": 30,
+          "dist_m": 1100,
+          "t": 162.1333
+        },
+        {
+          "mira": "plaza",
+          "azimut": 45,
+          "elevacion": 30,
+          "dist_m": 560.0,
+          "t": 164.5667
+        },
+        {
+          "mira": "plaza",
+          "azimut": 170,
+          "elevacion": 80,
+          "dist_m": 650,
+          "t": 170.2
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "centro-historico",
+          "t": 144.8333
+        },
+        {
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "catedral",
+          "sfx": "lampara",
+          "t": 152.8333
+        },
+        {
+          "dur": 2,
+          "tipo": "resaltar",
+          "lugar": "parque-san-sebastian",
+          "t": 156.1667
+        },
+        {
+          "dur": 2,
+          "tipo": "resaltar",
+          "lugar": "parque-colon",
+          "t": 158.9667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "centro-historico",
+          "texto": "Centro Histórico",
+          "sub": "Zona 1",
+          "t": 144.5667,
+          "hasta": 146.7667
+        },
+        {
+          "lugar": "plaza",
+          "texto": "Plaza de la Constitución",
+          "sub": "La plaza mayor",
+          "t": 150.8667,
+          "hasta": 154.5333
+        },
+        {
+          "lugar": "catedral",
+          "texto": "Catedral",
+          "t": 152.6,
+          "hasta": 154.5333
+        },
+        {
+          "lugar": "parque-san-sebastian",
+          "texto": "Parque San Sebastián",
+          "alto": 40,
+          "t": 155.9,
+          "hasta": 160.4667
+        },
+        {
+          "lugar": "parque-colon",
+          "texto": "Parque Colón",
+          "sub": "Antes Plaza Vieja",
+          "t": 157.2333,
+          "hasta": 160.4667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "plaza"
+          ],
+          "radio_m": 60,
+          "t": 150.8667,
+          "hasta": 153.8667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    }
+  ]
+}

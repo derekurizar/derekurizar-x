@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "fecha": "2026-12-07T09:15:23",
+ "momento": "entrega",
+ "nucleo": {
+  "video/maqueta/motor.js": "8997aafe4bc5700bedf5e399c3291da0a873fed8",
+  "video/maqueta/capa.js": "88ebedcb524d7b469822678c3f7f4178dac5e676"
+ },
+ "tipos": {
+  "ambiente": {
+   "video/maqueta/piezas/ambiente.js": "393c5fe3f4b7c9c3d7e896e6c7657c691f7bfe87",
+   "video/maqueta/piezas/ambiente.json": "672d292ec7ba1518773b62f2cab0de645b94fb68",
+   "scripts/maqueta_tipos/ambiente.py": "801244ff665fa50a4f4f2d76662e95454bbd42e6"
+  },
+  "bicicleta": {
+   "video/maqueta/objetos/bicicleta.js": "ede1bd68163588fc75bda16f34ac079e8ab7fa0d",
+   "video/maqueta/objetos/bicicleta.json": "bac72ce2a48c54fba9ceef8a0eda0d1f9308241b"
+  },
+  "cablesubmarino": {
+   "video/maqueta/piezas/cablesubmarino.js": "11344225a024e3e7b1f5370f3c69dce222f733a0",
+   "video/maqueta/piezas/cablesubmarino.json": "a367a956d6a3595edc0cb02556d856171d58eaa7",
+   "scripts/maqueta_tipos/cablesubmarino.py": "edad4e107329a8fa16fb9205e6b3489d3120f33d"
+  },
+  "esquema": {
+   "video/maqueta/mundos/esquema.js": "8ae6f20853c0f1f4a7c3b3e6d8f0c7074b8822ec",
+   "video/maqueta/mundos/esquema.json": "34fb2b376e374c75ac84a007d7947cfb429023b5",
+   "scripts/maqueta_tipos/esquema.py": "b191d4a386a54e4f49ac2e1f60313e012f228864"
+  },
+  "fase": {
+   "video/maqueta/eventos/fase.js": "1a3a5c693331d8a8b4c1226499127e5af50b94b0",
+   "video/maqueta/eventos/fase.json": "38ddf9623f5012d8bc030bdf0de2ee47705e03f8",
+   "scripts/maqueta_tipos/fase.py": "7974d3b9b491a4ebf24cf7c8fa60b551242969fa"
+  },
+  "frontera": {
+   "video/maqueta/piezas/frontera.js": "1953b583a7dbedbaa1428c55bdad64db8b244256",
+   "video/maqueta/piezas/frontera.json": "dbbcd29efdad08e4c316c6eb4f3f1aea4b0766ea",
+   "scripts/maqueta_tipos/frontera.py": "cdd0ed51320b63fd7f3188e28b581d56bfb092a8"
+  },
+  "linea": {
+   "video/maqueta/piezas/linea.js": "56418604239c18230bfc184c27e2a1557a7ae370",
+   "video/maqueta/piezas/linea.json": "ab60fe568ec1045fd511fb3b8301ed64d43b0aa1",
+   "scripts/maqueta_tipos/linea.py": "6808bcf6c52cd00695ec5cd93ceb5fe005959b11"
+  },
+  "pais": {
+   "video/maqueta/mundos/pais.js": "b32d6ba0a45aa1f7f00238215ab90bd23e884103",
+   "video/maqueta/mundos/pais.json": "8dc09d182a40c7abb85b5d620764397100787d2d",
+   "scripts/maqueta_tipos/pais.py": "3ce1fbc0cac2fbcb52dbcf14532a276854ef1a4e"
+  },
+  "persona": {
+   "video/maqueta/objetos/persona.js": "0818830f096d542d67db11b4c284d7c162961509",
+   "video/maqueta/objetos/persona.json": "0086c09c084af6bc31f63f947284deaae2e8c62e"
+  },
+  "pulso": {
+   "video/maqueta/anotaciones/pulso.js": "83b1c3e69be52fc640c0e28cb2efc80d79507974",
+   "video/maqueta/anotaciones/pulso.json": "a82d92eee64ef65d94ef9fb3e7da28a9b42ade1e",
+   "scripts/maqueta_tipos/pulso.py": "d32f0116085642f700ef5fc55db1abb0a9fbc234"
+  },
+  "radiobase": {
+   "video/maqueta/piezas/radiobase.js": "7565c792d7d7037ef0ff8f4b278ad13b73e4ed46",
+   "video/maqueta/piezas/radiobase.json": "a66f68ebe49f7d3ed1557d3f1608f59d4e5940f2",
+   "scripts/maqueta_tipos/radiobase.py": "e5c2a0c026a28947334e39481e9fc1461f7c5ff9"
+  },
+  "resaltar": {
+   "video/maqueta/eventos/resaltar.js": "8bb2f24187931d9a05190e7f931762bbf5265c83",
+   "video/maqueta/eventos/resaltar.json": "50872c538c1a97c8f990b6bd838ae542e15b76c7",
+   "scripts/maqueta_tipos/resaltar.py": "3ae57d93ee7593b9ec9fe01f93df170665851d03"
+  },
+  "trazar": {
+   "video/maqueta/eventos/trazar.js": "2f3f4f4da3e76c67c0af78f33fe16d049957064e",
+   "video/maqueta/eventos/trazar.json": "9fbe8fd5ec22c66d5166be7a06d5a930eb373c5a",
+   "scripts/maqueta_tipos/trazar.py": "d81959992dd69e2369a25a6d7d66f30af895871f"
+  }
+ }
+}

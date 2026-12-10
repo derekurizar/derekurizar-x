@@ -15,9 +15,12 @@ cita existe.
   D6  ninguna guía describe un flujo retirado (/noticias, /semana) salvo para decir que se retiró
   D7  guías por modo: cada referencias/roles/<rol>/<modo>.md está citado en el núcleo del rol y cada archivo que citan
       el núcleo o los workflows (guia('rol', 'modo')) existe
+  D8  todo comando con una parada del usuario (elegir_gancho, «el usuario elige», «pregunta al usuario»,
+      AskUserQuestion…) cita referencias/fragmentos/preguntas.md: las decisiones se preguntan con AskUserQuestion,
+      no en texto (usuario, 2026-12-07)
 
 Uso:
-  python3 scripts/check_docs.py                      corre D0–D7 (exit 1 con fallas)
+  python3 scripts/check_docs.py                      corre D0–D8 (exit 1 con fallas)
   python3 scripts/check_docs.py --congelar ARCHIVO   escribe la lista de identificadores de ARCHIVO (el CLAUDE.md largo)
   python3 scripts/check_docs.py --faltan             lista los identificadores de D0 que no están en ninguna parte
   python3 scripts/check_docs.py --raiz DIR           otra raíz (pruebas)
@@ -33,6 +36,10 @@ PALABRAS_MAX = 3300
 CONGELADOS = "scripts/pruebas/claude_md_identificadores.txt"
 RETIRADOS = "scripts/pruebas/claude_md_retirados.txt"
 FLUJOS_RETIRADOS = ("noticias", "semana")
+PREGUNTAS = "referencias/fragmentos/preguntas.md"
+# lo que delata una parada del usuario en un comando (D8)
+PARADA = re.compile(r"elegir_(?:gancho|cierre|estilo)|AskUserQuestion|[Ee]l usuario elige|[Pp]regunta\s+(?:al\s+usuario|siempre)|"
+                    r"\b[Pp]regunta\s+(?:si|qué|cuál)\b|pregúntale|[Mm]uéstrale|[Ee]nséñale|[Ee]spera su sí")
 GATE = re.compile(r"\b(?:[A-Z]{1,2}3?[A-Z]?-?C?\d{1,2}[a-z]?)\b")
 # (expresión regular, archivo donde tiene que estar): lo que un agente busca con grep cuando duda de una regla
 ANCLAS = [
@@ -86,6 +93,7 @@ ANCLAS = [
     (r"generations_count", "referencias/fragmentos/voz-mcp.md"),
     (r"--nodos", "referencias/fragmentos/voz-mcp.md"),
     (r"\bI1\b", "referencias/flujo-investigacion.md"),
+    (r"AskUserQuestion", PREGUNTAS),
 ]
 
 
@@ -252,6 +260,18 @@ def d7(raiz, D):
     return f
 
 
+def d8(D):
+    f = []
+    for nombre, texto in sorted(D.items()):
+        if not (nombre.startswith(os.path.join(".claude", "commands") + os.sep) and nombre.endswith(".md")):
+            continue
+        m = PARADA.search(texto)
+        if m and PREGUNTAS not in texto and "fragmentos/preguntas.md" not in texto:
+            f.append("D8 %s tiene una parada del usuario («%s») y no cita %s (se pregunta con AskUserQuestion)"
+                     % (nombre, m.group(0), PREGUNTAS))
+    return f
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--congelar", metavar="ARCHIVO", help="escribe la lista de identificadores de ese CLAUDE.md")
@@ -275,7 +295,7 @@ def main():
     if a.faltan:
         print("\n".join(faltan))
         return 1 if faltan else 0
-    fallas = f0 + d1(D) + d2(raiz, D) + d3(raiz, D) + d4(raiz) + d5(raiz) + d6(D) + d7(raiz, D)
+    fallas = f0 + d1(D) + d2(raiz, D) + d3(raiz, D) + d4(raiz) + d5(raiz) + d6(D) + d7(raiz, D) + d8(D)
     for x in fallas:
         print("FALLA  " + x)
     print("[check_docs] %d falla(s) · CLAUDE.md %d palabras" % (len(fallas), len(D.get("CLAUDE.md", "").split())))

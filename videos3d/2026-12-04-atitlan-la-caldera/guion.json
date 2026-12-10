@@ -1,0 +1,1391 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "caldera",
+      "secuencia": 1,
+      "protagonista": "caldera",
+      "texto": "En Guatemala, dos ríos entran al lago de Atitlán y ninguno sale al mar.",
+      "titular": {
+        "kicker": "ATITLÁN · ESQUEMA",
+        "texto": "Atitlán no tiene salida al mar"
+      },
+      "camara": [
+        {
+          "mira": [
+            280.4,
+            271.8
+          ],
+          "dist_m": 3460,
+          "azimut": 0,
+          "elevacion": 30,
+          "mira_lev_m": 860
+        },
+        {
+          "mira": "caldera.centro",
+          "azimut": 0,
+          "elevacion": 40,
+          "dist_m": 4200,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "caldera",
+          "nombre": "salidas",
+          "de": 0,
+          "a": 0.4,
+          "sfx": "crecida"
+        },
+        {
+          "t": 0,
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "caldera.rio-1"
+        },
+        {
+          "t": 0,
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "caldera.rio-2"
+        }
+      ],
+      "hechos_voz": [
+        "caldera-h13",
+        "cuenca-h01",
+        "cuenca-h03"
+      ],
+      "marcas": [
+        {
+          "dice": "dos ríos",
+          "lugar": "caldera.rio-1",
+          "texto": "Río",
+          "dura": 1.6
+        },
+        {
+          "dice": "ninguno sale al mar",
+          "lugar": "caldera.rio-2",
+          "texto": "Río"
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "caldera",
+      "texto": "Entonces, ¿adónde se va el agua? Para entenderlo hay que mirar debajo del lago.",
+      "camara": [
+        {
+          "dice": "mirar debajo del lago",
+          "al": "fin",
+          "mira": "caldera.fondo",
+          "azimut": 0,
+          "elevacion": 14,
+          "dist_m": 2600
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "t": 0,
+          "dur": 1.0,
+          "nombre": "salidas",
+          "de": 0.4,
+          "a": 0,
+          "sfx": "ninguno"
+        },
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dice": "mirar debajo del lago",
+          "dur": 2.0,
+          "nombre": "abrir",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "mirar debajo del lago",
+          "lugar": "caldera.fondo",
+          "texto": "Debajo del lago"
+        }
+      ],
+      "hechos": [
+        "cuenca-h01"
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "caldera",
+      "texto": "Ahí abajo quedó la huella de un volcán que explotó: la erupción Los Chocoyos. Pasó hace entre 75 mil y 85 mil años, según los geólogos.",
+      "camara": [
+        {
+          "mira": "caldera.centro",
+          "azimut": 0,
+          "elevacion": 26,
+          "dist_m": 4745,
+          "dice": "un volcán que explotó"
+        },
+        {
+          "dice": "la erupción Los Chocoyos",
+          "al": "fin",
+          "mira": "caldera.centro",
+          "azimut": 10,
+          "elevacion": 28,
+          "dist_m": 4400
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dice": "un volcán que explotó",
+          "dur": 1.6,
+          "nombre": "epoca",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dice": "la erupción Los Chocoyos",
+          "dur": 4.0,
+          "nombre": "erupcion",
+          "de": 0,
+          "a": 0.55,
+          "sfx": "erupcion"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "un volcán que explotó",
+          "lugar": "caldera.centro",
+          "texto": "El volcán",
+          "sub": "Esquema",
+          "hasta_dice": "la erupción Los Chocoyos"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "entre 75 mil y 85 mil años",
+          "valor": "75 mil-85 mil",
+          "rotulo": "años atrás",
+          "cifra": "caldera-c15",
+          "disputa": true,
+          "fuente": "USGS · Cisneros de León"
+        }
+      ],
+      "hechos": [
+        "caldera-h02",
+        "caldera-h05"
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "caldera",
+      "texto": "Echó entre {270:m} y 280 kilómetros cúbicos de magma, y su ceniza llegó hasta el Pacífico y el Caribe.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "caldera.centro",
+          "azimut": -25,
+          "elevacion": 34,
+          "dist_m": 4200
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dice": "Echó entre {270:m} y 280 kilómetros cúbicos de magma",
+          "dur": 4.5,
+          "nombre": "erupcion",
+          "de": 0.55,
+          "a": 1
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "su ceniza llegó hasta el Pacífico y el Caribe",
+          "lugar": "caldera.centro",
+          "texto": "Ceniza",
+          "sub": "Hasta el Pacífico y el Caribe"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "entre {270:m} y 280 kilómetros cúbicos",
+          "valor": "270 a 280",
+          "rotulo": "km³ de magma",
+          "cifra": "caldera-c02",
+          "fuente": "Rose et al. · USGS"
+        }
+      ],
+      "hechos": [
+        "caldera-h15"
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "caldera",
+      "texto": "Cuando terminó, quedó una olla enorme hundida en la tierra: la caldera.",
+      "camara": [
+        {
+          "dice": "la caldera",
+          "al": "fin",
+          "mira": "caldera.fondo",
+          "azimut": -10,
+          "elevacion": 38,
+          "dist_m": 3000
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dice": "Cuando terminó",
+          "dur": 2.8,
+          "nombre": "caldera",
+          "de": 0,
+          "a": 1,
+          "sfx": "hundimiento"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "quedó una olla enorme",
+          "lugar": "caldera.fondo",
+          "texto": "Caldera"
+        }
+      ],
+      "hechos": [
+        "caldera-h02"
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "caldera",
+      "texto": "Con el tiempo se llenó de agua, y así nació el lago. Después, dentro de ella, crecieron tres volcanes: San Pedro, Tolimán y Atitlán.",
+      "camara": [
+        {
+          "dice": "se llenó de agua",
+          "mira": "caldera.centro",
+          "azimut": 0,
+          "elevacion": 40,
+          "dist_m": 4200
+        },
+        {
+          "dice": "crecieron tres volcanes",
+          "al": "fin",
+          "mira": "caldera.cono-2",
+          "azimut": -45,
+          "elevacion": 44,
+          "dist_m": 4200
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dice": "se llenó de agua",
+          "dur": 3.5,
+          "nombre": "llenar",
+          "de": 0,
+          "a": 1,
+          "sfx": "crecida"
+        },
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dice": "crecieron tres volcanes",
+          "dur": 2.4,
+          "nombre": "volcanes",
+          "de": 0,
+          "a": 1,
+          "sfx": "retumbo"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "tres volcanes",
+          "valor": "3",
+          "rotulo": "volcanes dentro de la caldera",
+          "cifra": "caldera-c13"
+        }
+      ],
+      "hechos": [
+        "caldera-h13",
+        "cuenca-h05",
+        "caldera-h03",
+        "caldera-h14"
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "caldera",
+      "texto": "Hoy el lago tiene más de 300 metros de hondo. Y el piso de aquella olla quedó unos 300 metros debajo del fondo de hoy.",
+      "camara": [
+        {
+          "dice": "el piso de aquella olla",
+          "al": "fin",
+          "mira": "caldera.piso",
+          "azimut": 0,
+          "elevacion": 8,
+          "dist_m": 1600
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dice": "el piso de aquella olla",
+          "dur": 1.2,
+          "nombre": "piso",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "más de 300 metros de hondo",
+          "lugar": "caldera.fondo",
+          "texto": "Fondo de hoy",
+          "hasta_dice": "el piso de aquella olla"
+        },
+        {
+          "dice": "el piso de aquella olla",
+          "lugar": "caldera.piso",
+          "texto": "Piso viejo",
+          "dura": 1.5
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "más de 300 metros",
+          "valor": "+300",
+          "rotulo": "metros de hondo",
+          "cifra": "cuenca-c17",
+          "dura": 3.9
+        },
+        {
+          "dice": "unos 300 metros",
+          "valor": "300",
+          "rotulo": "metros bajo el fondo de hoy",
+          "cifra": "cuenca-c18"
+        }
+      ],
+      "hechos": [
+        "cuenca-h14"
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "caldera",
+      "texto": "Por arriba, ningún río sale de él. Para la autoridad del lago, el agua se va por debajo de la tierra, y con el calor, que la evapora. Tarda unos 80 años en renovarse.",
+      "titular": {
+        "kicker": "SIN SALIDA AL MAR",
+        "texto": "¿Adónde se va el agua?"
+      },
+      "camara": [
+        {
+          "mira": "caldera.centro",
+          "azimut": 0,
+          "elevacion": 40,
+          "dist_m": 4200,
+          "dice": "ningún río sale de él"
+        },
+        {
+          "dice": "el agua se va por debajo de la tierra",
+          "mira": "caldera.fondo",
+          "azimut": 0,
+          "elevacion": 12,
+          "dist_m": 2200,
+          "para": true
+        },
+        {
+          "dice": "Tarda unos 80 años en renovarse",
+          "al": "fin",
+          "mira": "caldera.centro",
+          "azimut": 15,
+          "elevacion": 26,
+          "dist_m": 4200
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dice": "ningún río sale de él",
+          "dur": 1.6,
+          "nombre": "salidas",
+          "de": 0,
+          "a": 0.4,
+          "sfx": "whoosh"
+        },
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dice": "el agua se va por debajo de la tierra",
+          "dur": 4.0,
+          "nombre": "salidas",
+          "de": 0.4,
+          "a": 1,
+          "sfx": "filtracion"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "el agua se va por debajo de la tierra",
+          "lugar": "caldera.fondo",
+          "texto": "Se filtra",
+          "sub": "Fuente: AMSCLAE",
+          "hasta_dice": "y con el calor"
+        },
+        {
+          "dice": "que la evapora",
+          "lugar": "caldera.centro",
+          "texto": "Se evapora"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "Tarda unos 80 años",
+          "valor": "80",
+          "rotulo": "años tarda en renovarse",
+          "cifra": "cuenca-c12",
+          "fuente": "Neher et al. 2021",
+          "dura": 2.2
+        }
+      ],
+      "hechos": [
+        "cuenca-h01",
+        "cuenca-h03",
+        "cuenca-h02",
+        "cuenca-h07",
+        "cuenca-h06"
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "orilla",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Y su nivel depende del cielo. De enero a octubre de 2025, el calor le quitó treinta centímetros.",
+      "camara": [
+        {
+          "mira": [
+            0,
+            120
+          ],
+          "azimut": 0,
+          "elevacion": 9,
+          "dist_m": 300
+        },
+        {
+          "dice": "el calor le quitó treinta centímetros",
+          "al": "fin",
+          "mira": [
+            27.6,
+            36.0
+          ],
+          "dist_m": 380,
+          "azimut": 20,
+          "elevacion": 12
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "el calor le quitó treinta centímetros",
+          "dur": 3.0,
+          "tipo": "bajarlago",
+          "pieza": "orilla",
+          "de": 0,
+          "baja": 0.25,
+          "seca": 0,
+          "tul": 0.4,
+          "sfx": "filtracion"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "orilla.muelle",
+          "texto": "Orilla del lago",
+          "sub": "Hoy",
+          "hasta_dice": "el calor le quitó treinta centímetros"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "De enero a octubre de 2025",
+          "valor": "0.30",
+          "rotulo": "m menos · enero a octubre de 2025",
+          "cifra": "cuenca-c09"
+        }
+      ],
+      "hechos": [
+        "cuenca-h07",
+        "cuenca-h08"
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "orilla",
+      "texto": "Desde 2014 ya bajó unos 3 metros. Un lago en el hueco de un volcán vive de lo que le llueve y de lo que le traen sus ríos.",
+      "final": "Sin salida al mar, Atitlán vive de la lluvia y de sus ríos.",
+      "camara": [
+        {
+          "dice": "Un lago en el hueco de un volcán",
+          "al": "fin",
+          "mira": [
+            0,
+            120
+          ],
+          "azimut": 0,
+          "elevacion": 9,
+          "dist_m": 360
+        }
+      ],
+      "hechos": [
+        "cuenca-h08",
+        "cuenca-h05",
+        "caldera-h02",
+        "cuenca-h07"
+      ],
+      "eventos": [
+        {
+          "dice": "Desde 2014 ya bajó unos 3 metros",
+          "dur": 2.6,
+          "tipo": "bajarlago",
+          "pieza": "orilla",
+          "de": 0.25,
+          "baja": 0.55,
+          "seca": 0.1,
+          "tul": 0.7,
+          "sfx": "filtracion"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "unos 3 metros",
+          "valor": "3",
+          "rotulo": "metros menos desde 2014",
+          "cifra": "cuenca-c08",
+          "dura": 2.2
+        }
+      ],
+      "velo_dice": "vive de lo que le llueve",
+      "marcas": [
+        {
+          "dice": "Un lago en el hueco de un volcán",
+          "lugar": "orilla.muelle",
+          "texto": "Nivel de hoy",
+          "dura": 1.7
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "plano",
+    "razon": "La idea visual es un corte: lo que hay DEBAJO del lago (la olla, el relleno, el piso viejo 300 m abajo, el agua que se filtra), y `plano` es el estilo de los cortes de un mecanismo y de lo que hay por dentro, con línea clara que deja leer capas y niveles. El segundo mejor es `contorno` (un tiempo que ya no existe: la erupción de hace decenas de miles de años como lámina), pero su tinta de colores planos y siempre de día aplana justo la diferencia entre agua, relleno y roca que cuenta el corte. La orilla de hoy va en `dia`: es un lugar vivido a ras de agua, y el sol con sombras hace leer el lodo al aire y el tul seco que deja el nivel que baja; `plano` ahí volvería lámina lo que es una escena con gente.",
+    "confianza": "alta",
+    "candidatos": [
+      "plano",
+      "contorno"
+    ],
+    "propuesta_por_mundo": {
+      "caldera": "plano",
+      "orilla": "dia"
+    }
+  },
+  "idea_visual": "El lago de Atitlán cortado de lado como un pastel: bajo el agua azul está la olla que dejó una explosión, y en ese corte se ve cómo entra el agua por dos ríos y por qué no sale por ningún lado hacia el mar.",
+  "protagonista": "caldera",
+  "mundos": {
+    "caldera": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 8501,
+      "tamano_m": 6000,
+      "estilo": "plano",
+      "sonido": "amb-viento",
+      "protagonista": "caldera",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "caldera",
+          "tipo": "calderacorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "conos_sur": 3,
+          "exageracion_vertical": 2,
+          "relleno": 0.5,
+          "rios": 2,
+          "ceniza": 1,
+          "semilla": 1,
+          "columna_tono": "claro",
+          "contraste": 1
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un volcán revienta, deja una olla que con el tiempo se llena de agua hasta ser lago, crecen tres conos en su lado sur, y el agua solo sale por debajo de la tierra y por evaporación.",
+        "quien": "nadie",
+        "con_que": "roca, ceniza, agua, tres conos volcánicos",
+        "se_mueve": "la columna de ceniza, el piso de la olla, el agua que sube, los conos que crecen, las gotas que se filtran y el vapor",
+        "sostiene": [
+          {
+            "que": "erupción por fracturas en anillo con columna de ceniza",
+            "hecho": "visual-caldera-h01"
+          },
+          {
+            "que": "primero sale la ceniza, después queda la olla",
+            "hecho": "visual-caldera-h02"
+          },
+          {
+            "que": "lago de más de 300 m en la olla, fondo plano",
+            "hecho": "visual-caldera-h03"
+          },
+          {
+            "que": "dos cauces que entran por el norte",
+            "hecho": "visual-caldera-h04"
+          },
+          {
+            "que": "tres conos al sur",
+            "hecho": "visual-caldera-h05"
+          },
+          {
+            "que": "piso viejo unos 300 m bajo el fondo, como una línea",
+            "hecho": "visual-caldera-h06"
+          },
+          {
+            "que": "fondo limpio, sin bocas ni fallas",
+            "hecho": "visual-caldera-h07"
+          },
+          {
+            "que": "Los Chocoyos forma la caldera; ceniza; ríos; salida subterránea y evaporación",
+            "hecho": "caldera-h02"
+          },
+          {
+            "que": "forma del cono previo y del bloque",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un esquema del mecanismo, no la geometría real de Atitlán: el cono previo, el corte y las proporciones son ilustrativos"
+      },
+      "notas": "Gancho y mecanismo. Marcas genéricas; los nombres reales solo en la voz. Sin magma, fallas ni flechas al mar; solo gotas hacia abajo.",
+      "capas": {
+        "curvas": false,
+        "batimetria": false,
+        "reticula": false
+      }
+    },
+    "orilla": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 8502,
+      "tamano_m": 400,
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-pueblo",
+      "protagonista": "orilla",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "orilla",
+          "tipo": "orillalago",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1.2,
+          "tul": 0,
+          "seco": 0,
+          "construcciones": 0.6,
+          "epoca": "hoy",
+          "camino": "tierra",
+          "personas": 6,
+          "cargadores": 0,
+          "vendedoras": 0,
+          "cayucos": 0,
+          "lanchas": 3,
+          "aves": 0,
+          "dispersion": 0.5,
+          "gente_escala": 1.6,
+          "volcanes_fondo": 3,
+          "volcanes_lado": "centro",
+          "semilla": 11
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un día cualquiera en la orilla de un pueblo del lago: las lanchas públicas van y vienen, la gente camina por la orilla y el agua se retira y deja la playa erosionada.",
+        "quien": "vecinos que caminan por la orilla y lancheros",
+        "con_que": "lanchas, muelles pequeños, tular",
+        "se_mueve": "las lanchas que cruzan, la gente por el camino, las aves y la orilla del agua que se va",
+        "sostiene": [
+          {
+            "que": "el agua más abajo de los muelles, con la orilla erosionada",
+            "hecho": "visual-orilla-h02"
+          },
+          {
+            "que": "muelles en la orilla, sin quedar en seco",
+            "hecho": "visual-orilla-h01"
+          },
+          {
+            "que": "tul en el agua somera de la orilla",
+            "hecho": "visual-orilla-h03"
+          },
+          {
+            "que": "muelles pequeños",
+            "hecho": "visual-orilla-h04"
+          },
+          {
+            "que": "lanchas públicas entre poblados",
+            "hecho": "visual-orilla-h05"
+          },
+          {
+            "que": "sube con la lluvia y baja con el calor",
+            "hecho": "visual-orilla-h06"
+          },
+          {
+            "que": "el nivel bajó 0.30 m en 2025",
+            "hecho": "cuenca-h07"
+          },
+          {
+            "que": "tendencia a bajar desde 2014",
+            "hecho": "cuenca-h08"
+          },
+          {
+            "que": "las casas, la gente y los tres conos al otro lado",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Consecuencia y cierre. Fundido desde caldera. Sin cayucos, cargadores ni vendedoras (visual-orilla-h07 no confirmado). bajarlago con seca baja: orilla erosionada, no lodo seco."
+    }
+  },
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g5",
+    "familia": "recorrido",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, dos ríos entran al lago de Atitlán y ninguno sale al mar. Entonces, ¿adónde se va el agua? Para entenderlo hay que mirar debajo del lago. Ahí abajo quedó la huella de un volcán que explotó: la erupción Los Chocoyos. Pasó hace entre 75 mil y 85 mil años, según los geólogos. Echó entre {270:m} y 280 kilómetros cúbicos de magma, y su ceniza llegó hasta el Pacífico y el Caribe. Cuando terminó, quedó una olla enorme hundida en la tierra: la caldera. Con el tiempo se llenó de agua, y así nació el lago. Después, dentro de ella, crecieron tres volcanes: San Pedro, Tolimán y Atitlán. Hoy el lago tiene más de 300 metros de hondo. Y el piso de aquella olla quedó unos 300 metros debajo del fondo de hoy. Por arriba, ningún río sale de él. Para la autoridad del lago, el agua se va por debajo de la tierra, y con el calor, que la evapora. Tarda unos 80 años en renovarse. Y su nivel depende del cielo. De enero a octubre de 2025, el calor le quitó treinta centímetros. Desde 2014 ya bajó unos 3 metros. Un lago en el hueco de un volcán vive de lo que le llueve y de lo que le traen sus ríos.",
+  "no_afirmar": [
+    "La forma del volcán antes de Los Chocoyos (se dibuja genérico, con aviso «Esquema»).",
+    "Que el piso colapsó a lo largo de fallas (una presunción de una fuente): no se dibujan fallas.",
+    "Que aún hay magma bajo el lago (los autores «creen»): no se enciende magma en el corte.",
+    "El trazado ni el destino del agua subterránea (Madre Vieja, una fuente, sin trazado): ninguna flecha hacia el mar.",
+    "Cuánta agua sale por filtración y cuánta por evaporación (no hay balance hídrico).",
+    "Caudal de los ríos ni lluvia sobre el lago.",
+    "Que Agatha 2010 subió el lago o que el terremoto de 1976 lo bajó 2 m (no documentado).",
+    "El volumen de 730 km³ (2024) frente a 270–280 km³: no se usan los dos; si sale uno, con su fuente.",
+    "Una edad única de la erupción: está en disputa; se dice el rango «entre 75 y 85 mil años».",
+    "Que los volcanes del sur taparon una salida antigua al mar (no verificado).",
+    "No traducir «Cuaternario» a un número de años (Baudry 2024, una fuente, VEI > 8): «la mayor de su era» y su fuente en pantalla.",
+    "Que los muelles quedaron en seco; cuántos muelles o lanchas hay hoy; un pueblo en particular.",
+    "Lodo o suelo seco: la orilla se ve erosionada (bajarlago con seca baja).",
+    "Duración de la erupción o altura de la columna; domo resurgente; magma bajo el lago.",
+    "Que la caldera cerrada sea la causa de no tener salida (se muestra la cuenca cerrada, sin afirmarlo)."
+  ],
+  "promesa": {
+    "dice": "Entonces, ¿adónde se va el agua?",
+    "pago": 8
+  },
+  "caption": {
+    "tiktok": "Lago de Atitlán: 2 ríos entran y ninguno sale al mar. Debajo del agua está la caldera que dejó la erupción Los Chocoyos, hace entre 75 mil y 85 mil años según los geólogos. El piso de esa olla quedó unos 300 m bajo el fondo de hoy. Sin salida al mar, Atitlán vive de la lluvia y de sus ríos. #Guatemala #Atitlan #volcanes #geologia",
+    "instagram": "El lago de Atitlán no tiene salida al mar.\n\nOcupa la caldera que dejó la erupción Los Chocoyos. Con el tiempo se llenó de agua, y después crecieron 3 volcanes en su lado sur. El agua se va por debajo de la tierra (AMSCLAE) y con la evaporación, y tarda unos 80 años en renovarse. De enero a octubre de 2025 el lago bajó 0.30 m.\n\nSin salida al mar, Atitlán vive de la lluvia y de sus ríos.\n\n#Guatemala #Atitlan #LagoDeAtitlan #volcanes #geologia",
+    "facebook": "El lago de Atitlán ocupa el hueco que dejó un volcán que explotó: la caldera de Los Chocoyos. Dos ríos entran y ninguno sale al mar; el agua se va por debajo de la tierra y con el calor. Por eso su nivel depende de la lluvia: de mayo de 2014 a octubre de 2025 bajó unos 3 m (AMSCLAE). Sin salida al mar, Atitlán vive de la lluvia y de sus ríos.",
+    "shorts": "Por qué el lago de Atitlán no tiene salida al mar\nDebajo del lago está la caldera de la erupción Los Chocoyos. El agua sale por debajo de la tierra y por evaporación, y tarda unos 80 años en renovarse. Sin salida al mar, Atitlán vive de la lluvia y de sus ríos. #Shorts #Guatemala #Atitlan"
+  },
+  "palabra_clave": "lago de Atitlán",
+  "pie": "Fuentes: USGS (Newhall et al. 1987; Rose et al. 1987), Cisneros de León et al. 2025, AMSCLAE, Neher et al. 2021",
+  "ajustes": [
+    {
+      "fecha": "2026-12-04",
+      "escena": 3,
+      "elemento": "cifras:0",
+      "antes": {
+        "valor": "75 mil a 85 mil"
+      },
+      "cambios": {
+        "valor": "75 mil-85 mil"
+      },
+      "quita": [],
+      "por": "storyboard: la cifra no cabía en 9:16"
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 9,
+      "quita": [],
+      "por": "storyboard: menos lecho al aire (visual-orilla no afirma lodo)",
+      "elemento": "eventos:0",
+      "antes": {
+        "baja": 0.35,
+        "seca": 0.2
+      },
+      "cambios": {
+        "baja": 0.25,
+        "seca": 0
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 10,
+      "quita": [],
+      "por": "storyboard: menos lecho al aire (visual-orilla no afirma lodo)",
+      "elemento": "eventos:0",
+      "antes": {
+        "de": 0.35,
+        "baja": 0.8,
+        "seca": 0.3
+      },
+      "cambios": {
+        "de": 0.25,
+        "baja": 0.55,
+        "seca": 0.1
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 3,
+      "quita": [],
+      "por": "crítico: 3C11, 3C12, 3C14",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 4600,
+        "elevacion": 20
+      },
+      "cambios": {
+        "dist_m": 4745,
+        "elevacion": 26
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 3,
+      "quita": [],
+      "por": "crítico: 3C11, 3C12, 3C14",
+      "elemento": "camara:1",
+      "antes": {
+        "elevacion": 22
+      },
+      "cambios": {
+        "elevacion": 28
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 4,
+      "quita": [],
+      "por": "crítico: 3C11, 3C12, 3C14",
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 28
+      },
+      "cambios": {
+        "elevacion": 34
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 4,
+      "quita": [],
+      "por": "crítico: 3C11, 3C12, 3C14",
+      "elemento": "voz",
+      "antes": {
+        "frase": "kilómetros cúbicos de material"
+      },
+      "cambios": {
+        "frase": "kilómetros cúbicos de magma"
+      },
+      "anclas": [
+        "eventos:0.dice"
+      ]
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 4,
+      "quita": [],
+      "por": "crítico: 3C11, 3C12, 3C14",
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "km³ de material"
+      },
+      "cambios": {
+        "rotulo": "km³ de magma"
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico: 3C11, 3C12, 3C14",
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "unos 80 años",
+        "dura": null
+      },
+      "cambios": {
+        "dice": "Tarda unos 80 años",
+        "dura": 2.2
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico: 3C11, 3C12, 3C14",
+      "elemento": "marcas:0",
+      "antes": {
+        "hasta_dice": "que la evapora"
+      },
+      "cambios": {
+        "hasta_dice": "y con el calor"
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "elemento": "mundos.caldera.caldera",
+      "antes": {
+        "ceniza": 0.8
+      },
+      "cambios": {
+        "ceniza": 1
+      },
+      "quita": [],
+      "por": "escena floja caldera: más ceniza visible en la erupción"
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "constructor b1: calderacorte con columna clara y paraguas de ceniza (columna_tono)",
+      "elemento": "mundos.caldera.caldera",
+      "antes": {
+        "columna_tono": null
+      },
+      "cambios": {
+        "columna_tono": "claro"
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 1,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C14 resaltar duplicados, sfx bajarlago, 3C8 marca E10",
+      "elemento": "eventos:3",
+      "antes": {
+        "t": 0,
+        "dur": 3.0,
+        "tipo": "resaltar",
+        "lugar": "caldera.rio-1"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 1,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C14 resaltar duplicados, sfx bajarlago, 3C8 marca E10",
+      "elemento": "eventos:3",
+      "antes": {
+        "t": 0,
+        "dur": 3.0,
+        "tipo": "resaltar",
+        "lugar": "caldera.rio-2"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 1,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C14 resaltar duplicados, sfx bajarlago, 3C8 marca E10",
+      "elemento": "eventos:3",
+      "antes": {
+        "t": 0,
+        "dur": 3.0,
+        "tipo": "resaltar",
+        "lugar": "caldera.rio-1"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 1,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C14 resaltar duplicados, sfx bajarlago, 3C8 marca E10",
+      "elemento": "eventos:3",
+      "antes": {
+        "t": 0,
+        "dur": 3.0,
+        "tipo": "resaltar",
+        "lugar": "caldera.rio-2"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 1,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C14 resaltar duplicados, sfx bajarlago, 3C8 marca E10",
+      "elemento": "eventos:3",
+      "antes": {
+        "t": 0,
+        "dur": 3.0,
+        "tipo": "resaltar",
+        "lugar": "caldera.rio-1"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 1,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C14 resaltar duplicados, sfx bajarlago, 3C8 marca E10",
+      "elemento": "eventos:3",
+      "antes": {
+        "t": 0,
+        "dur": 3.0,
+        "tipo": "resaltar",
+        "lugar": "caldera.rio-2"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 1,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C14 resaltar duplicados, sfx bajarlago, 3C8 marca E10",
+      "elemento": "eventos:3",
+      "antes": {
+        "t": 0,
+        "dur": 3.0,
+        "tipo": "resaltar",
+        "lugar": "caldera.rio-1"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 1,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C14 resaltar duplicados, sfx bajarlago, 3C8 marca E10",
+      "elemento": "eventos:3",
+      "antes": {
+        "t": 0,
+        "dur": 3.0,
+        "tipo": "resaltar",
+        "lugar": "caldera.rio-2"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 1,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C14 resaltar duplicados, sfx bajarlago, 3C8 marca E10",
+      "elemento": "eventos:3",
+      "antes": {
+        "t": 0,
+        "dur": 3.0,
+        "tipo": "resaltar",
+        "lugar": "caldera.rio-1"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 1,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C14 resaltar duplicados, sfx bajarlago, 3C8 marca E10",
+      "elemento": "eventos:3",
+      "antes": {
+        "t": 0,
+        "dur": 3.0,
+        "tipo": "resaltar",
+        "lugar": "caldera.rio-2"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 9,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C14 resaltar duplicados, sfx bajarlago, 3C8 marca E10",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "filtracion"
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 10,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C14 resaltar duplicados, sfx bajarlago, 3C8 marca E10",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "filtracion"
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 10,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C14 resaltar duplicados, sfx bajarlago, 3C8 marca E10",
+      "elemento": "marcas:0",
+      "antes": {
+        "texto": "Sin salida al mar"
+      },
+      "cambios": {
+        "texto": "Nivel de hoy"
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 10,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Desde 2014 ya bajó unos 3 metros. Un lago en el hueco de un volcán vive de lo que le llueve y de lo que le traen sus ríos.",
+        "final": "Sin salida al mar, Atitlán vive de la lluvia y de sus ríos."
+      },
+      "cambios": {
+        "texto": "Desde 2014 ya bajó unos 3 metros. Un lago en el hueco de un volcán vive de lo que le llueve y de lo que le traen sus ríos.",
+        "final": "Sin salida al mar, Atitlán vive de la lluvia y de sus ríos."
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 6,
+      "quita": [],
+      "por": "correcciones del usuario: escena 6 sin ríos que llenan, captions con el cierre c1",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Los ríos San Francisco y Quiskab la fueron llenando, y así nació el lago."
+      },
+      "cambios": {
+        "frase": "Con el tiempo se llenó de agua, y así nació el lago."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 6,
+      "quita": [],
+      "por": "correcciones del usuario: escena 6 sin ríos que llenan, captions con el cierre c1",
+      "elemento": "camara:0",
+      "antes": {
+        "dice": "la fueron llenando"
+      },
+      "cambios": {
+        "dice": "se llenó de agua"
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 6,
+      "quita": [],
+      "por": "correcciones del usuario: escena 6 sin ríos que llenan, captions con el cierre c1",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "la fueron llenando"
+      },
+      "cambios": {
+        "dice": "se llenó de agua"
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 6,
+      "quita": [],
+      "por": "correcciones del usuario: escena 6 sin ríos que llenan, captions con el cierre c1",
+      "elemento": "marcas:1",
+      "antes": {
+        "dice": "la fueron llenando",
+        "lugar": "caldera.rio-2",
+        "texto": "Río",
+        "hasta_dice": "crecieron tres volcanes"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 6,
+      "quita": [],
+      "por": "correcciones del usuario: escena 6 sin ríos que llenan, captions con el cierre c1",
+      "elemento": "marcas:0",
+      "antes": {
+        "dice": "Los ríos San Francisco y Quiskab",
+        "lugar": "caldera.rio-1",
+        "texto": "Río",
+        "dura": 1.6
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "correcciones del usuario: escena 6 sin ríos que llenan, captions con el cierre c1",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Lago de Atitlán: 2 ríos entran y ninguno sale al mar. Debajo del agua está la caldera que dejó la erupción Los Chocoyos, hace entre 75 mil y 85 mil años según los geólogos. El piso de esa olla quedó unos 300 m bajo el fondo de hoy. #Guatemala #Atitlan #volcanes #geologia",
+        "instagram": "El lago de Atitlán no tiene salida al mar.\n\nOcupa la caldera que dejó la erupción Los Chocoyos. Los ríos San Francisco y Quiskab la llenaron; después crecieron 3 volcanes en su lado sur. El agua se va por debajo de la tierra (AMSCLAE) y con la evaporación, y tarda unos 80 años en renovarse. De enero a octubre de 2025 el lago bajó 0.30 m.\n\n#Guatemala #Atitlan #LagoDeAtitlan #volcanes #geologia",
+        "facebook": "El lago de Atitlán ocupa el hueco que dejó un volcán que explotó: la caldera de Los Chocoyos. Dos ríos entran y ninguno sale al mar; el agua se va por debajo de la tierra y con el calor. Por eso su nivel depende de la lluvia: de mayo de 2014 a octubre de 2025 bajó unos 3 m (AMSCLAE).",
+        "shorts": "Por qué el lago de Atitlán no tiene salida al mar\nDebajo del lago está la caldera de la erupción Los Chocoyos. El agua sale por debajo de la tierra y por evaporación, y tarda unos 80 años en renovarse. #Shorts #Guatemala #Atitlan"
+      },
+      "cambios": {
+        "tiktok": "Lago de Atitlán: 2 ríos entran y ninguno sale al mar. Debajo del agua está la caldera que dejó la erupción Los Chocoyos, hace entre 75 mil y 85 mil años según los geólogos. El piso de esa olla quedó unos 300 m bajo el fondo de hoy. Sin salida al mar, Atitlán vive de la lluvia y de sus ríos. #Guatemala #Atitlan #volcanes #geologia",
+        "instagram": "El lago de Atitlán no tiene salida al mar.\n\nOcupa la caldera que dejó la erupción Los Chocoyos. Con el tiempo se llenó de agua, y después crecieron 3 volcanes en su lado sur. El agua se va por debajo de la tierra (AMSCLAE) y con la evaporación, y tarda unos 80 años en renovarse. De enero a octubre de 2025 el lago bajó 0.30 m.\n\nSin salida al mar, Atitlán vive de la lluvia y de sus ríos.\n\n#Guatemala #Atitlan #LagoDeAtitlan #volcanes #geologia",
+        "facebook": "El lago de Atitlán ocupa el hueco que dejó un volcán que explotó: la caldera de Los Chocoyos. Dos ríos entran y ninguno sale al mar; el agua se va por debajo de la tierra y con el calor. Por eso su nivel depende de la lluvia: de mayo de 2014 a octubre de 2025 bajó unos 3 m (AMSCLAE). Sin salida al mar, Atitlán vive de la lluvia y de sus ríos.",
+        "shorts": "Por qué el lago de Atitlán no tiene salida al mar\nDebajo del lago está la caldera de la erupción Los Chocoyos. El agua sale por debajo de la tierra y por evaporación, y tarda unos 80 años en renovarse. Sin salida al mar, Atitlán vive de la lluvia y de sus ríos. #Shorts #Guatemala #Atitlan"
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 10,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Desde 2014 ya bajó unos 3 metros. Un lago en el hueco de un volcán vive de lo que le llueve y de lo que le traen sus ríos.",
+        "final": "Sin salida al mar, Atitlán vive de la lluvia y de sus ríos."
+      },
+      "cambios": {
+        "texto": "Desde 2014 ya bajó unos 3 metros. Un lago en el hueco de un volcán vive de lo que le llueve y de lo que le traen sus ríos.",
+        "final": "Sin salida al mar, Atitlán vive de la lluvia y de sus ríos."
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "usuario: más contraste roca/relleno/agua en el mundo caldera (calderacorte del constructor)",
+      "elemento": "mundos.caldera.caldera",
+      "antes": {
+        "contraste": null
+      },
+      "cambios": {
+        "contraste": 1
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 7,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 4.3
+      },
+      "cambios": {
+        "dura": 3.9
+      },
+      "quita": [],
+      "por": "M3D5: +300 y 300 a la vez en pantalla con la voz real"
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 10,
+      "elemento": "marcas:0",
+      "antes": {
+        "dura": 2.4
+      },
+      "cambios": {
+        "dura": 1.7
+      },
+      "quita": [],
+      "por": "M3D4: el ancla de «Nivel de hoy» sale del cuadro al final de su ventana"
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 8,
+      "elemento": "voz",
+      "antes": {
+        "frase": "Para la AMSCLAE"
+      },
+      "cambios": {
+        "frase": "Para la autoridad del lago"
+      },
+      "anclas": [],
+      "quita": [],
+      "por": "V16: la voz alarga la sigla AMSCLAE (2.14 s); el usuario pidió regrabar"
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-atitlan-la-caldera",
+  "slug": "atitlan-la-caldera",
+  "tema": "Debajo de Atitlán hay un volcán que explotó: la caldera, y por qué el lago no tiene salida al mar",
+  "fecha": "2026-12-04",
+  "paleta": "atitlan",
+  "musica": "obsidiana-1",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 82.4,
+  "creditos_voz": 1359.86
+}

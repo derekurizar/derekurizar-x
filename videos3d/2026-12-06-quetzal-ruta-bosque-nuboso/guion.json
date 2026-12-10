@@ -1,0 +1,1961 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "dosel",
+      "secuencia": 1,
+      "protagonista": "quetzal",
+      "texto": "En Guatemala, un quetzal con radiotransmisor reveló adónde se iba.",
+      "titular": {
+        "kicker": "BIOTOPO DEL QUETZAL · BAJA VERAPAZ",
+        "texto": "Lo siguieron por radio"
+      },
+      "camara": [
+        {
+          "mira": {
+            "actor": "quetzal"
+          },
+          "mira_lev_m": 21.25,
+          "azimut": 40,
+          "elevacion": 70,
+          "dist_m": 19
+        },
+        {
+          "mira": {
+            "actor": "quetzal"
+          },
+          "mira_lev_m": 20.75,
+          "azimut": 45,
+          "elevacion": 10,
+          "dist_m": 6.5,
+          "al": "fin"
+        },
+        {
+          "mira": {
+            "actor": "quetzal"
+          },
+          "dice": "radiotransmisor",
+          "azimut": 50,
+          "elevacion": 45,
+          "dist_m": 10,
+          "mira_lev_m": 20.75
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 0.6,
+          "tipo": "resaltar",
+          "pieza": "quetzal",
+          "sfx": "pulso"
+        }
+      ],
+      "hechos_voz": [
+        "migracion-h01"
+      ],
+      "n": 1,
+      "tipo": "gancho"
+    },
+    {
+      "n": 2,
+      "mundo": "dosel",
+      "acto": 1,
+      "secuencia": 1,
+      "texto": "Un equipo de la USAC se lo puso a un macho en julio de 2010.",
+      "hechos": [
+        "migracion-h01"
+      ],
+      "camara": [
+        {
+          "mira": {
+            "actor": "quetzal"
+          },
+          "mira_lev_m": 20.75,
+          "azimut": 10,
+          "elevacion": 10,
+          "dist_m": 6.5,
+          "al": "fin"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2010",
+          "valor": "2010",
+          "rotulo": "con radiotransmisor",
+          "cifra": "anio-2010",
+          "fuente": "USAC",
+          "dura": 2.2
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "mundo": "dosel",
+      "acto": 1,
+      "secuencia": 1,
+      "texto": "Dormía en una percha a 1,959 metros. Cada día bajaba a comer a 1,600 metros y al atardecer volvía a subir.",
+      "hechos": [
+        "migracion-h02"
+      ],
+      "camara": [
+        {
+          "dice": "a 1,959 metros",
+          "mira": {
+            "actor": "quetzal"
+          },
+          "mira_lev_m": 20.75,
+          "azimut": 0,
+          "elevacion": 14,
+          "dist_m": 10
+        },
+        {
+          "dice": "Cada día bajaba a comer",
+          "mira": {
+            "actor": "quetzal-come"
+          },
+          "mira_lev_m": 7.53,
+          "azimut": 25,
+          "elevacion": 20,
+          "dist_m": 40,
+          "al": "fin"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "1,959",
+          "valor": "1,959",
+          "rotulo": "metros: la percha",
+          "cifra": "migracion-c04",
+          "fuente": "USAC",
+          "dura": 2.6
+        },
+        {
+          "dice": "1,600",
+          "valor": "1,600",
+          "rotulo": "metros: donde come",
+          "cifra": "migracion-c05",
+          "fuente": "USAC"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "mundo": "dosel",
+      "acto": 1,
+      "secuencia": 1,
+      "texto": "Su alimento principal son los frutos de los aguacatillos, y los toma al vuelo.",
+      "hechos": [
+        "migracion-h18",
+        "visual-dosel-h02"
+      ],
+      "camara": [
+        {
+          "mira": {
+            "actor": "quetzal-come"
+          },
+          "mira_lev_m": 7.53,
+          "azimut": 15,
+          "elevacion": 22,
+          "dist_m": 9
+        },
+        {
+          "dice": "los toma al vuelo",
+          "mira": {
+            "actor": "quetzal-come"
+          },
+          "mira_lev_m": 7.53,
+          "azimut": 35,
+          "elevacion": 14,
+          "dist_m": 7.5,
+          "al": "fin"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "mundo": "mapa",
+      "acto": 1,
+      "secuencia": 2,
+      "transicion": "fundido",
+      "texto": "Es el Biotopo del Quetzal, en Purulhá, Baja Verapaz: poco más de mil hectáreas.",
+      "hechos": [
+        "habitat-h04"
+      ],
+      "camara": [
+        {
+          "mira": "purulha",
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 55
+        },
+        {
+          "mira": "purulha",
+          "dist_km": 70,
+          "azimut": 10,
+          "elevacion": 48,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.2,
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "purulha",
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Purulhá",
+          "lugar": "purulha",
+          "texto": "Purulhá, Baja Verapaz",
+          "sub": "Biotopo del Quetzal"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "mundo": "ladera",
+      "acto": 2,
+      "secuencia": 3,
+      "transicion": "fundido",
+      "texto": "Por pequeño, probablemente no alcanza todo el año para los quetzales que anidan ahí.",
+      "hechos": [
+        "migracion-h13"
+      ],
+      "camara": [
+        {
+          "mira": "sierra.percha",
+          "azimut": 72,
+          "elevacion": 26,
+          "dist_m": 3300
+        },
+        {
+          "mira": "sierra.lindero",
+          "azimut": 60,
+          "elevacion": 28,
+          "dist_m": 4600,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Por pequeño",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "sierra.lindero",
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "sierra.percha",
+          "texto": "Reserva",
+          "sub": "bosque nuboso",
+          "hasta": 7
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "mundo": "ladera",
+      "acto": 2,
+      "secuencia": 3,
+      "texto": "A fin de año tienden a salir de la reserva, cuando dentro bajan los frutos. Se cree que van tras la comida, pero no todos: una parte se queda arriba todo el año.",
+      "hechos": [
+        "migracion-h16",
+        "migracion-h28",
+        "migracion-h12"
+      ],
+      "camara": [
+        {
+          "mira": "sierra.lindero",
+          "azimut": 58,
+          "elevacion": 28,
+          "dist_m": 4600,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "cuando dentro bajan los frutos",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "sierra",
+          "nombre": "apagar",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "una parte se queda arriba",
+          "dura": 2.5,
+          "tipo": "pulso",
+          "sobre": [
+            "sierra.percha"
+          ],
+          "radio_m": 90,
+          "periodo_s": 1.2,
+          "anillos": 2
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "mundo": "ladera",
+      "acto": 2,
+      "secuencia": 3,
+      "texto": "El macho marcado sí bajó. En noviembre ya dormía fuera, a 600 metros en línea recta, en una finca de helecho con el bosque degradado.",
+      "hechos": [
+        "migracion-h03"
+      ],
+      "camara": [
+        {
+          "mira": [
+            522.5,
+            121.0
+          ],
+          "dist_m": 4400,
+          "azimut": 60,
+          "elevacion": 28,
+          "al": "fin"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "ya dormía fuera",
+          "dura": 3,
+          "tipo": "pulso",
+          "sobre": [
+            "sierra.finca-helecho"
+          ],
+          "radio_m": 90,
+          "periodo_s": 1.2,
+          "anillos": 2
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "una finca de helecho",
+          "lugar": "sierra.finca-helecho",
+          "texto": "Finca de helecho",
+          "sub": "noviembre"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "600",
+          "valor": "600",
+          "rotulo": "metros en línea recta, fuera de la reserva",
+          "cifra": "migracion-c14",
+          "fuente": "USAC"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "ya dormía fuera",
+          "dur": 1.2,
+          "tipo": "resaltar",
+          "lugar": "sierra.finca-helecho",
+          "sfx": "pulso"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "mundo": "ladera",
+      "acto": 2,
+      "secuencia": 3,
+      "texto": "En diciembre llegó a 5.5 kilómetros, de {1,350:m} a 1,479 metros de altura.",
+      "hechos": [
+        "migracion-h04"
+      ],
+      "camara": [
+        {
+          "mira": "sierra.zona-baja",
+          "azimut": 62,
+          "elevacion": 28,
+          "dist_m": 4400,
+          "al": "fin"
+        }
+      ],
+      "anotaciones": [
+        {
+          "t": 0.2,
+          "dura": 3,
+          "tipo": "pulso",
+          "sobre": [
+            "sierra.zona-baja"
+          ],
+          "radio_m": 120,
+          "periodo_s": 1.2,
+          "anillos": 2
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "sierra.zona-baja",
+          "texto": "Zona baja",
+          "sub": "diciembre"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "5.5",
+          "valor": "5.5",
+          "rotulo": "km de su sitio previo",
+          "cifra": "migracion-c03",
+          "fuente": "USAC",
+          "dura": 3.0
+        },
+        {
+          "dice": "1,479 metros",
+          "valor": "1,350–1,479",
+          "rotulo": "metros de altura",
+          "cifra": "migracion-c06",
+          "fuente": "USAC"
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.2,
+          "dur": 1.2,
+          "tipo": "resaltar",
+          "lugar": "sierra.zona-baja",
+          "sfx": "pulso"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "mundo": "bajo",
+      "acto": 2,
+      "secuencia": 4,
+      "transicion": "fundido",
+      "texto": "Ahí abajo hay cultivos, carreteras y casas, y esos parches de bosque no tienen protección.",
+      "hechos": [
+        "migracion-h06",
+        "migracion-h08"
+      ],
+      "camara": [
+        {
+          "mira": {
+            "actor": "quetzal-b"
+          },
+          "mira_lev_m": 7.8,
+          "dist_m": 9,
+          "azimut": 415,
+          "elevacion": 22
+        },
+        {
+          "dice": "esos parches de bosque",
+          "mira": "bajo.rama",
+          "dist_m": 110,
+          "azimut": 300,
+          "elevacion": 24,
+          "al": "fin"
+        }
+      ],
+      "titular": {
+        "kicker": "FUERA DE LA RESERVA",
+        "texto": "Parches sin protección"
+      }
+    },
+    {
+      "n": 11,
+      "mundo": "bajo",
+      "acto": 3,
+      "secuencia": 4,
+      "texto": "El macho pasó 3 meses fuera de la reserva, en valles más fáciles de ocupar con siembras, casas y caminos.",
+      "hechos": [
+        "migracion-h06",
+        "migracion-h20"
+      ],
+      "camara": [
+        {
+          "mira": "bajo.rama",
+          "dist_m": 140,
+          "azimut": 275,
+          "elevacion": 26
+        },
+        {
+          "dice": "en valles más fáciles de ocupar",
+          "mira": "bajo.rama",
+          "dist_m": 155,
+          "azimut": 280,
+          "elevacion": 20,
+          "al": "fin"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "3",
+          "valor": "3",
+          "rotulo": "meses fuera de la reserva",
+          "cifra": "migracion-c18",
+          "fuente": "USAC"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "con siembras",
+          "lugar": "bajo.finca-helecho",
+          "texto": "Finca de helecho"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "mundo": "ladera",
+      "acto": 3,
+      "secuencia": 5,
+      "transicion": "fundido",
+      "texto": "A finales de enero de 2011 volvió a su bosque. Arriba lo cuida una reserva; abajo, ninguna.",
+      "hechos": [
+        "migracion-h05",
+        "migracion-h08"
+      ],
+      "final": "Arriba lo cuida una reserva. Abajo, adonde bajó, ninguna.",
+      "camara": [
+        {
+          "mira": "sierra.percha",
+          "azimut": 72,
+          "elevacion": 16,
+          "dist_m": 2600
+        },
+        {
+          "dice": "Arriba lo cuida una reserva",
+          "mira": "sierra.lindero",
+          "azimut": 64,
+          "elevacion": 16,
+          "dist_m": 3000
+        },
+        {
+          "dice": "abajo",
+          "mira": [
+            -11.0,
+            49.5
+          ],
+          "azimut": 120,
+          "elevacion": 16,
+          "dist_m": 4600,
+          "al": "fin",
+          "mira_lev_m": 9.9
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2011",
+          "valor": "2011",
+          "rotulo": "finales de enero",
+          "cifra": "anio-2011",
+          "fuente": "USAC",
+          "dura": 2.0
+        }
+      ],
+      "velo_dice": "ninguna",
+      "marcas": [
+        {
+          "dice": "Arriba lo cuida una reserva",
+          "lugar": "sierra.percha",
+          "texto": "Reserva",
+          "sub": "Biotopo del Quetzal",
+          "dura": 2.0
+        },
+        {
+          "dice": "abajo",
+          "lugar": "sierra.zona-baja",
+          "texto": "Sin protección",
+          "sub": "zona baja"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "volvió a su bosque",
+          "dura": 2.5,
+          "tipo": "pulso",
+          "sobre": [
+            "sierra.percha"
+          ],
+          "radio_m": 90,
+          "periodo_s": 1.2,
+          "anillos": 2
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Arriba lo cuida una reserva",
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "sierra.lindero",
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "abajo",
+          "dur": 1.6,
+          "tipo": "resaltar",
+          "lugar": "sierra.zona-baja"
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "color",
+    "razon": "La idea es la altitud: `color` tiñe el relieve por altura con sol, así la ladera se lee de 1,959 a 1,350 m sin rotular cada banda, y el mapa de Baja Verapaz sale claro y amable. El segundo mejor es `dia` (luz y sombra de cerca, mejor para el dosel y la zona baja, que lo llevan como estilo propio), pero como global no dice altura y ya es el dominante de los últimos videos; `contorno` no, porque esto no es un tiempo que ya no existe.",
+    "confianza": "alta",
+    "candidatos": [
+      "color",
+      "dia"
+    ],
+    "propuesta_por_mundo": {
+      "dosel": "color",
+      "mapa": "color",
+      "ladera": "color",
+      "bajo": "color"
+    }
+  },
+  "idea_visual": "Un solo punto vivo de verde jade y rojo que baja por la ladera nublada siguiendo la fruta: el quetzal sale del biotopo, cruza su lindero hacia valles con cultivos y carreteras, y en enero vuelve a subir.",
+  "protagonista": "quetzal",
+  "mundos": {
+    "dosel": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "color",
+      "sonido": "amb-selva",
+      "piezas": [
+        {
+          "id": "bosque",
+          "tipo": "bosquenuboso",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 80,
+          "desnivel_m": 30,
+          "niebla": 0.55,
+          "frutos": 0.8,
+          "semilla": 1
+        },
+        {
+          "id": "quetzal",
+          "tipo": "actor",
+          "objeto": "quetzal",
+          "lugar": "percha",
+          "rumbo": 0,
+          "tamano": 3,
+          "pose": "posado",
+          "pose_param": {
+            "periodo": 8,
+            "tronco": 0
+          },
+          "lev_m": 20.35
+        },
+        {
+          "id": "quetzal-come",
+          "tipo": "actor",
+          "objeto": "quetzal",
+          "lugar": "comedero",
+          "rumbo": 0,
+          "tamano": 3,
+          "pose": "come",
+          "pose_desde": 0,
+          "pose_param": {
+            "periodo": 6,
+            "tronco": 0
+          },
+          "lev_m": 7.13
+        }
+      ],
+      "protagonista": "bosque",
+      "escena": {
+        "que_pasa": "un quetzal macho duerme en una percha alta del bosque nuboso, baja a comer frutos a un árbol más abajo y vuelve a subir; el quetzal toma el fruto al vuelo; en enero el macho vuelve a su percha",
+        "quien": "nadie",
+        "con_que": "árboles de bosque nuboso con musgo y epífitas, helechos arborescentes, aguacatillos con fruto chico y oscuro, niebla",
+        "se_mueve": "el quetzal posado en la percha mira a los lados y mece la cola; en el comedero un quetzal sale, toma un fruto al vuelo y vuelve a su rama; la niebla cruza entre las copas; las frondas y el musgo se mecen",
+        "sostiene": [
+          {
+            "que": "bosque nuboso con orquídeas, bromelias y helecho arborescente",
+            "hecho": "visual-dosel-h03"
+          },
+          {
+            "que": "musgo epífito en troncos y ramas",
+            "hecho": "visual-dosel-h04"
+          },
+          {
+            "que": "fruto de aguacatillo chico, oscuro y suelto",
+            "hecho": "visual-dosel-h01"
+          },
+          {
+            "que": "toma la fruta al vuelo y se posa en ramas",
+            "hecho": "visual-dosel-h02"
+          },
+          {
+            "que": "ambiente húmedo con nubes persistentes",
+            "hecho": "visual-dosel-h05"
+          },
+          {
+            "que": "percha a 1,959 m y comedero a 1,600 m",
+            "hecho": "migracion-h02"
+          },
+          {
+            "que": "el macho vuelve al biotopo a finales de enero",
+            "hecho": "migracion-h05"
+          },
+          {
+            "que": "el plumaje del macho y el largo de la cola (sin rotular)",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "ladera": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "color",
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "sierra",
+          "tipo": "laderaaltitud",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 0.55,
+          "frutos_arriba": 1,
+          "nubes": true,
+          "casas_abajo": 8,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "sierra",
+      "escena": {
+        "que_pasa": "a fin de año los quetzales tienden a salir del biotopo, cuando bajan los frutos dentro, y una parte se queda arriba; el macho marcado duerme en noviembre fuera, en una finca de helecho, y en diciembre está en la zona baja, a 5.5 km",
+        "quien": "nadie",
+        "con_que": "la ladera en corte: bosque nuboso con nubes arriba, el lindero de la reserva, la carretera por su borde, la finca de helecho cultivado y la zona baja con parcelas, casas y un parche de bosque",
+        "se_mueve": "las nubes pasan pegadas al dosel; los frutos de arriba se apagan; el sitio del macho late con la señal en cada mes; los vehículos recorren la carretera",
+        "sostiene": [
+          {
+            "que": "bosque nuboso con neblina arriba",
+            "hecho": "visual-ladera-h02"
+          },
+          {
+            "que": "ladera empinada con cumbres; el largo y el desnivel son de esquema",
+            "hecho": "visual-ladera-h03"
+          },
+          {
+            "que": "percha y comedero cerca del límite de la reserva",
+            "hecho": "visual-ladera-h01"
+          },
+          {
+            "que": "la carretera por el borde del biotopo",
+            "hecho": "visual-ladera-h08"
+          },
+          {
+            "que": "noviembre: finca de helecho cultivado a 600 m",
+            "hecho": "visual-ladera-h04"
+          },
+          {
+            "que": "diciembre: punto a 5.5 km, a 1,350–1,479 m",
+            "hecho": "visual-ladera-h05"
+          },
+          {
+            "que": "zona baja con parche de bosque bien conservado y rocoso",
+            "hecho": "visual-ladera-h06"
+          },
+          {
+            "que": "campos, carreteras y casas abajo",
+            "hecho": "visual-ladera-h07"
+          },
+          {
+            "que": "frutos genéricos que se apagan arriba",
+            "hecho": "visual-ladera-h09"
+          },
+          {
+            "que": "salen a fin de año cuando bajan los frutos",
+            "hecho": "migracion-h16"
+          },
+          {
+            "que": "el lindero (línea genérica, sin cerco)",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Sin quetzal dibujado en la ladera: a 4 km sería un punto; cada sitio donde lo ubicó la señal late con un pulso (puntos, no trayecto: no se afirma la dirección).",
+      "tamano_m": 6000
+    },
+    "bajo": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "color",
+      "sonido": "amb-campo",
+      "piezas": [
+        {
+          "id": "bajo",
+          "tipo": "zonabaja",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 200,
+          "desnivel_m": 55,
+          "parcelas": 0.7,
+          "casas": 6,
+          "vehiculos": 2,
+          "helecho": true,
+          "semilla": 1
+        },
+        {
+          "id": "quetzal-b",
+          "tipo": "actor",
+          "objeto": "quetzal",
+          "lugar": "bajo.rama",
+          "lev_m": 7.2,
+          "rumbo": 0,
+          "tamano": 2,
+          "pose": "posado",
+          "pose_param": {
+            "periodo": 8,
+            "tronco": 0
+          }
+        }
+      ],
+      "protagonista": "bajo",
+      "escena": {
+        "que_pasa": "fuera de la reserva, en la época no reproductiva, el macho pasa meses en un paisaje bajo con cultivos, carreteras y casas, en parches de bosque sin protección",
+        "quien": "nadie",
+        "con_que": "un parche de bosque denso en ladera rocosa con barranco, parcelas con setos, una finca de helecho cultivado, un camino genérico con pocos vehículos y casas genéricas",
+        "se_mueve": "el quetzal posado mira a los lados y mece la cola; pasan vehículos por el camino; las copas, los setos y el helecho se mecen",
+        "sostiene": [
+          {
+            "que": "paisaje modificado con campos, carretera y asentamientos",
+            "hecho": "visual-bajo-h01"
+          },
+          {
+            "que": "parche de bosque sin lindero ni rótulo",
+            "hecho": "visual-bajo-h02"
+          },
+          {
+            "que": "finca de helecho cultivado",
+            "hecho": "visual-bajo-h03"
+          },
+          {
+            "que": "parche denso y bien conservado en ladera rocosa con barranco",
+            "hecho": "visual-bajo-h04"
+          },
+          {
+            "que": "el quetzal posado en un árbol cerca de un camino (licencia visual)",
+            "hecho": "visual-bajo-h05"
+          },
+          {
+            "que": "luz de día",
+            "hecho": "visual-bajo-h06"
+          },
+          {
+            "que": "pasó tres meses en un paisaje con cultivos y carreteras",
+            "hecho": "migracion-h06"
+          },
+          {
+            "que": "el tipo de camino, de vehículo, de casa y de cultivo",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5.0,
+      "estilo": "color",
+      "piezas": [],
+      "notas": "Un momento para decir dónde: solo la cabecera de Purulhá (habitat-h04). Sin corredor ni ruta: su trazado no está verificado."
+    }
+  },
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g4",
+    "familia": "caida",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, un quetzal con radiotransmisor reveló adónde se iba. Un equipo de la USAC se lo puso a un macho en julio de 2010. Dormía en una percha a 1,959 metros. Cada día bajaba a comer a 1,600 metros y al atardecer volvía a subir. Su alimento principal son los frutos de los aguacatillos, y los toma al vuelo. Es el Biotopo del Quetzal, en Purulhá, Baja Verapaz: poco más de mil hectáreas. Por pequeño, probablemente no alcanza todo el año para los quetzales que anidan ahí. A fin de año tienden a salir de la reserva, cuando dentro bajan los frutos. Se cree que van tras la comida, pero no todos: una parte se queda arriba todo el año. El macho marcado sí bajó. En noviembre ya dormía fuera, a 600 metros en línea recta, en una finca de helecho con el bosque degradado. En diciembre llegó a 5.5 kilómetros, de {1,350:m} a 1,479 metros de altura. Ahí abajo hay cultivos, carreteras y casas, y esos parches de bosque no tienen protección. El macho pasó 3 meses fuera de la reserva, en valles más fáciles de ocupar con siembras, casas y caminos. A finales de enero de 2011 volvió a su bosque. Arriba lo cuida una reserva; abajo, ninguna.",
+  "no_afirmar": [
+    "que todos los quetzales migran: la migración es parcial (migracion-h12); el recorrido es de UN macho",
+    "que el fruto de las lauráceas o del aguacatillo cause la migración (migracion-h28 es opinión)",
+    "la trayectoria y la dirección entre puntos: solo puntos y distancias",
+    "el trazado del Corredor Biológico del Bosque Nuboso",
+    "la hora de la bajada (el amanecer no es un dato); la hora en la zona baja",
+    "qué cultivos hay en la zona baja aparte del helecho; tráfico, camiones y tipo de camino",
+    "un cerco o postes en el lindero; una cota para el lindero",
+    "el color exacto del fruto; Ocotea o Persea concretos; un vuelo ondulante",
+    "el largo de la cola del macho; la hembra en el dosel",
+    "que el parche del Panimá esté degradado",
+    "cifras de Costa Rica o México como si fueran de Guatemala",
+    "la fecha de creación del biotopo y su rango de altitud (en disputa)",
+    "que la comida cause la salida como hecho: va atribuido («se cree que…», migracion-h28)",
+    "que lo que hizo este macho sea el patrón de todos: es UN ave"
+  ],
+  "caption": {
+    "tiktok": "En Guatemala, un quetzal con radiotransmisor reveló adónde se iba. En 2010 un equipo de la USAC marcó a un macho del Biotopo del Quetzal: en noviembre ya dormía a 600 m fuera de la reserva y en diciembre llegó a 5.5 km de su sitio previo, entre 1,350 y 1,479 m de altura. Pasó 3 meses fuera. Arriba lo cuida una reserva. Abajo, adonde bajó, ninguna. #Guatemala #quetzal #BosqueNuboso #BajaVerapaz",
+    "instagram": "Un quetzal con radiotransmisor mostró adónde se iba.\n\nEl Biotopo del Quetzal, en Purulhá, Baja Verapaz, tiene poco más de mil hectáreas. En 2010, un macho marcado por la USAC dormía en una percha a 1,959 m y bajaba cada día a comer a 1,600 m. En noviembre ya dormía a 600 m fuera de la reserva; en diciembre llegó a 5.5 km, entre cultivos, carreteras y casas. Pasó 3 meses fuera y a finales de enero de 2011 volvió a su bosque. No todos bajan: una parte se queda arriba todo el año.\n\nFuente: USAC.\n\nArriba lo cuida una reserva. Abajo, adonde bajó, ninguna.\n\n#Guatemala #quetzal #BosqueNuboso #BajaVerapaz #naturaleza",
+    "facebook": "El quetzal y la ladera que nadie cuida.\n\nEn 2010, un equipo de la USAC le puso un radiotransmisor a un quetzal macho en el Biotopo del Quetzal (Purulhá, Baja Verapaz), una reserva de poco más de mil hectáreas. En noviembre ya dormía a 600 m fuera de la reserva, en una finca de helecho; en diciembre llegó a 5.5 km, entre 1,350 y 1,479 m de altura. Pasó 3 meses fuera, en valles con cultivos, carreteras y casas, y esos parches de bosque no tienen protección. A finales de enero de 2011 volvió a su bosque.\n\nFuente: USAC.\n\nArriba lo cuida una reserva. Abajo, adonde bajó, ninguna.",
+    "shorts": "El quetzal que se fue del bosque: lo siguieron por radio en Guatemala\nUn macho del Biotopo del Quetzal llegó en diciembre de 2010 a 5.5 km de su sitio previo y volvió a finales de enero de 2011 (fuente: USAC). Arriba lo cuida una reserva. Abajo, adonde bajó, ninguna.\n#Shorts #Guatemala #quetzal"
+  },
+  "palabra_clave": "quetzal",
+  "portada_t": 3.4,
+  "ajustes": [
+    {
+      "fecha": "2026-12-06",
+      "escena": 6,
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "sierra.lindero",
+        "dist_m": 4200,
+        "azimut": 65,
+        "elevacion": 28
+      },
+      "cambios": {
+        "mira": "sierra.percha",
+        "dist_m": 3300,
+        "azimut": 72,
+        "elevacion": 26
+      },
+      "quita": [],
+      "por": "director: el plano cambia"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C1, 3C14, 3C2, 3C12)",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 10,
+        "mira_lev_m": 19.4
+      },
+      "cambios": {
+        "dist_m": 19.0,
+        "mira_lev_m": 19.9
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 8,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C1, 3C14, 3C2, 3C12)",
+      "elemento": "eventos:0",
+      "antes": null,
+      "cambios": {
+        "dice": "ya dormía fuera",
+        "dur": 1.2,
+        "tipo": "resaltar",
+        "lugar": "sierra.finca-helecho",
+        "sfx": "pulso"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 9,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C1, 3C14, 3C2, 3C12)",
+      "elemento": "eventos:0",
+      "antes": null,
+      "cambios": {
+        "t": 0.2,
+        "dur": 1.2,
+        "tipo": "resaltar",
+        "lugar": "sierra.zona-baja",
+        "sfx": "pulso"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 11,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C1, 3C14, 3C2, 3C12)",
+      "elemento": "marcas:0",
+      "antes": {
+        "dice": "casas y caminos"
+      },
+      "cambios": {
+        "dice": "con siembras"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": null,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C1, 3C14, 3C2, 3C12)",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "El quetzal no se queda siempre en su bosque. En 2010 la USAC le puso radiotransmisor a un macho del Biotopo del Quetzal: en noviembre ya dormía a 600 m fuera de la reserva y en diciembre llegó a 5.5 km, a tierras bajas sin protección. #Guatemala #quetzal #BosqueNuboso #BajaVerapaz",
+        "shorts": "El quetzal que se fue del bosque: lo siguieron por radio en Guatemala\nUn macho del Biotopo del Quetzal bajó en 2010 a 5.5 km, a tierras sin protección, y volvió en enero de 2011. Fuente: USAC.\n#Shorts #Guatemala #quetzal"
+      },
+      "cambios": {
+        "tiktok": "El quetzal no se queda siempre en su bosque. En 2010 la USAC le puso radiotransmisor a un macho del Biotopo del Quetzal: en noviembre ya dormía a 600 m fuera de la reserva y en diciembre llegó a 5.5 km de su sitio previo, entre 1,350 y 1,479 m. Arriba lo cuida una reserva; abajo, ninguna. #Guatemala #quetzal #BosqueNuboso #BajaVerapaz",
+        "shorts": "El quetzal que se fue del bosque: lo siguieron por radio en Guatemala\nUn macho del Biotopo del Quetzal bajó en diciembre de 2010 a 5.5 km de su sitio previo y volvió en enero de 2011 (fuente: USAC). Arriba lo cuida una reserva; abajo, ninguna.\n#Shorts #Guatemala #quetzal"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 12,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "A finales de enero de 2011 volvió a su bosque. Arriba lo cuida una reserva; abajo, ninguna.",
+        "final": "Arriba lo cuida una reserva. Abajo, adonde bajó, ninguna."
+      },
+      "cambios": {
+        "texto": "A finales de enero de 2011 volvió a su bosque. Arriba lo cuida una reserva; abajo, ninguna.",
+        "final": "Arriba lo cuida una reserva. Abajo, adonde bajó, ninguna."
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 5,
+      "quita": [],
+      "por": "correcciones del usuario 1–3",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Es el Biotopo del Quetzal, en Purulhá, Baja Verapaz: 1,153 hectáreas."
+      },
+      "cambios": {
+        "frase": "Es el Biotopo del Quetzal, en Purulhá, Baja Verapaz: poco más de mil hectáreas."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 5,
+      "quita": [],
+      "por": "correcciones del usuario 1–3",
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "1,153",
+        "valor": "1,153",
+        "rotulo": "hectáreas",
+        "cifra": "migracion-c08",
+        "fuente": "USAC"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "quita": [],
+      "por": "correcciones del usuario 1–3",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": -20,
+        "elevacion": 80,
+        "dist_m": 19.0,
+        "mira_lev_m": 19.9
+      },
+      "cambios": {
+        "azimut": -25,
+        "elevacion": 20,
+        "dist_m": 30,
+        "mira_lev_m": 6
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 10,
+      "quita": [],
+      "por": "correcciones del usuario 1–3",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 230,
+        "elevacion": 22,
+        "dist_m": 9,
+        "mira_lev_m": 7.4
+      },
+      "cambios": {
+        "azimut": 340,
+        "elevacion": 22,
+        "dist_m": 9,
+        "mira_lev_m": 7.8
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 10,
+      "quita": [
+        "mira_lev_m"
+      ],
+      "por": "correcciones del usuario 1–3",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": {
+          "actor": "quetzal-b"
+        },
+        "azimut": 240,
+        "elevacion": 22,
+        "dist_m": 14,
+        "mira_lev_m": 7.4
+      },
+      "cambios": {
+        "mira": "bajo.rama",
+        "azimut": 300,
+        "elevacion": 24,
+        "dist_m": 110
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 11,
+      "quita": [
+        "mira_lev_m"
+      ],
+      "por": "correcciones del usuario 1–3",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": {
+          "actor": "quetzal-b"
+        },
+        "dist_m": 9,
+        "azimut": 245,
+        "elevacion": 22,
+        "mira_lev_m": 7.4
+      },
+      "cambios": {
+        "mira": "bajo.rama",
+        "dist_m": 140,
+        "azimut": 275,
+        "elevacion": 26
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 11,
+      "quita": [],
+      "por": "correcciones del usuario 1–3",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 140,
+        "azimut": 250,
+        "elevacion": 22
+      },
+      "cambios": {
+        "dist_m": 120,
+        "azimut": 250,
+        "elevacion": 20
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "elemento": "eventos:0",
+      "antes": {
+        "pieza": "quetzal"
+      },
+      "cambios": {
+        "pieza": "quetzal"
+      },
+      "quita": [],
+      "por": "vuelve al ave"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": -25,
+        "elevacion": 20,
+        "dist_m": 30,
+        "mira_lev_m": 6
+      },
+      "cambios": {
+        "azimut": -20,
+        "elevacion": 25,
+        "dist_m": 28,
+        "mira_lev_m": 7
+      },
+      "quita": [],
+      "por": "usuario 2: cuadro 0 de frente con el ave entera; el resaltar del ave se mide en el suelo (brief)"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": -20,
+        "elevacion": 25,
+        "dist_m": 28,
+        "mira_lev_m": 7
+      },
+      "cambios": {
+        "azimut": -15,
+        "elevacion": 15,
+        "dist_m": 45,
+        "mira_lev_m": 8
+      },
+      "quita": [],
+      "por": "usuario 2: cuadro 0 de frente"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": -15,
+        "elevacion": 15,
+        "dist_m": 45,
+        "mira_lev_m": 8
+      },
+      "cambios": {
+        "azimut": -20,
+        "elevacion": 70,
+        "dist_m": 19,
+        "mira_lev_m": 19.9
+      },
+      "quita": [],
+      "por": "usuario 2 (parcial): lo más bajo que dejan M3D6/M3D9; el resto pide el brief b1"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 12,
+      "elemento": "camara:3",
+      "antes": {
+        "azimut": -25,
+        "elevacion": 34,
+        "dist_m": 12,
+        "mira_lev_m": 19.4
+      },
+      "cambios": {
+        "azimut": -20,
+        "elevacion": 70,
+        "dist_m": 19,
+        "mira_lev_m": 19.9
+      },
+      "quita": [],
+      "por": "C3D10: el cierre vuelve al encuadre del gancho"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": null,
+      "quita": [],
+      "por": "m495: captions del guion final (cierre c1, sin 1,153 ha)",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "El quetzal no se queda siempre en su bosque. En 2010 la USAC le puso radiotransmisor a un macho del Biotopo del Quetzal: en noviembre ya dormía a 600 m fuera de la reserva y en diciembre llegó a 5.5 km de su sitio previo, entre 1,350 y 1,479 m. Arriba lo cuida una reserva; abajo, ninguna. #Guatemala #quetzal #BosqueNuboso #BajaVerapaz",
+        "instagram": "Un quetzal con radiotransmisor mostró adónde se iba.\n\nEl Biotopo del Quetzal, en Baja Verapaz, tiene 1,153 hectáreas. En 2010, un macho marcado por la USAC dormía arriba y bajaba cada día a comer. En noviembre ya dormía a 600 m fuera de la reserva; en diciembre llegó a 5.5 km, entre cultivos, carreteras y casas. Pasó 3 meses fuera. No todos bajan: una parte se queda arriba todo el año.\n\nFuente: USAC.\n\n#Guatemala #quetzal #BosqueNuboso #BajaVerapaz #naturaleza",
+        "facebook": "El quetzal y la ladera que nadie cuida.\n\nEn 2010, un equipo de la USAC le puso un radiotransmisor a un quetzal macho en el Biotopo del Quetzal (Purulhá, Baja Verapaz). En noviembre ya dormía a 600 m fuera de la reserva, en una finca de helecho; en diciembre llegó a 5.5 km, entre 1,350 y 1,479 m de altura. Pasó 3 meses fuera, en valles con cultivos, carreteras y casas, y esos parches de bosque no tienen protección. A finales de enero de 2011 volvió a su bosque.\n\nFuente: USAC.",
+        "shorts": "El quetzal que se fue del bosque: lo siguieron por radio en Guatemala\nUn macho del Biotopo del Quetzal bajó en diciembre de 2010 a 5.5 km de su sitio previo y volvió en enero de 2011 (fuente: USAC). Arriba lo cuida una reserva; abajo, ninguna.\n#Shorts #Guatemala #quetzal"
+      },
+      "cambios": {
+        "tiktok": "En Guatemala, un quetzal con radiotransmisor reveló adónde se iba. En 2010 un equipo de la USAC marcó a un macho del Biotopo del Quetzal: en noviembre ya dormía a 600 m fuera de la reserva y en diciembre llegó a 5.5 km de su sitio previo, entre 1,350 y 1,479 m de altura. Pasó 3 meses fuera. Arriba lo cuida una reserva. Abajo, adonde bajó, ninguna. #Guatemala #quetzal #BosqueNuboso #BajaVerapaz",
+        "instagram": "Un quetzal con radiotransmisor mostró adónde se iba.\n\nEl Biotopo del Quetzal, en Purulhá, Baja Verapaz, tiene poco más de mil hectáreas. En 2010, un macho marcado por la USAC dormía en una percha a 1,959 m y bajaba cada día a comer a 1,600 m. En noviembre ya dormía a 600 m fuera de la reserva; en diciembre llegó a 5.5 km, entre cultivos, carreteras y casas. Pasó 3 meses fuera y a finales de enero de 2011 volvió a su bosque. No todos bajan: una parte se queda arriba todo el año.\n\nFuente: USAC.\n\nArriba lo cuida una reserva. Abajo, adonde bajó, ninguna.\n\n#Guatemala #quetzal #BosqueNuboso #BajaVerapaz #naturaleza",
+        "facebook": "El quetzal y la ladera que nadie cuida.\n\nEn 2010, un equipo de la USAC le puso un radiotransmisor a un quetzal macho en el Biotopo del Quetzal (Purulhá, Baja Verapaz), una reserva de poco más de mil hectáreas. En noviembre ya dormía a 600 m fuera de la reserva, en una finca de helecho; en diciembre llegó a 5.5 km, entre 1,350 y 1,479 m de altura. Pasó 3 meses fuera, en valles con cultivos, carreteras y casas, y esos parches de bosque no tienen protección. A finales de enero de 2011 volvió a su bosque.\n\nFuente: USAC.\n\nArriba lo cuida una reserva. Abajo, adonde bajó, ninguna.",
+        "shorts": "El quetzal que se fue del bosque: lo siguieron por radio en Guatemala\nUn macho del Biotopo del Quetzal llegó en diciembre de 2010 a 5.5 km de su sitio previo y volvió a finales de enero de 2011 (fuente: USAC). Arriba lo cuida una reserva. Abajo, adonde bajó, ninguna.\n#Shorts #Guatemala #quetzal"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 11,
+      "quita": [],
+      "por": "usuario 3: E11 sin cuadro verde (la clave 1 quedaba tras el follaje); la marca de E12 no pisa el final",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "bajo.rama",
+        "dist_m": 120,
+        "azimut": 250,
+        "elevacion": 20
+      },
+      "cambios": {
+        "mira": "bajo.rama",
+        "dist_m": 155,
+        "azimut": 280,
+        "elevacion": 20
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 12,
+      "quita": [],
+      "por": "usuario 3: E11 sin cuadro verde (la clave 1 quedaba tras el follaje); la marca de E12 no pisa el final",
+      "elemento": "marcas:0",
+      "antes": {
+        "dura": null
+      },
+      "cambios": {
+        "dura": 2.0
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": -20,
+        "elevacion": 70,
+        "dist_m": 19,
+        "mira_lev_m": 19.9
+      },
+      "cambios": {
+        "azimut": 60,
+        "elevacion": 10,
+        "dist_m": 40,
+        "mira_lev_m": 7
+      },
+      "quita": [],
+      "por": "usuario 2: cuadro 0 con el macho de tres cuartos (pecho rojo y cola), sin la vista cenital"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 60,
+        "elevacion": 10,
+        "dist_m": 40,
+        "mira_lev_m": 7
+      },
+      "cambios": {
+        "azimut": -20,
+        "elevacion": 70,
+        "dist_m": 19,
+        "mira_lev_m": 19.9
+      },
+      "quita": [],
+      "por": "deshace la prueba de cuadro 0 bajo (el ave quedaba tapada por el follaje)"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "quita": [],
+      "por": "usuario 2: la caída llega al macho de tres cuartos (pecho rojo y cola) en ≈ 2 s; el cuadro 0 queda donde M3D6/M3D9 lo exigen",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": -20,
+        "elevacion": 70,
+        "dist_m": 19,
+        "mira_lev_m": 19.9
+      },
+      "cambios": {
+        "azimut": 40,
+        "elevacion": 70,
+        "dist_m": 19,
+        "mira_lev_m": 19.9
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "quita": [],
+      "por": "usuario 2: la caída llega al macho de tres cuartos (pecho rojo y cola) en ≈ 2 s; el cuadro 0 queda donde M3D6/M3D9 lo exigen",
+      "elemento": "camara:2",
+      "antes": null,
+      "cambios": {
+        "mira": {
+          "actor": "quetzal"
+        },
+        "dice": "radiotransmisor",
+        "azimut": 50,
+        "elevacion": 32,
+        "dist_m": 10,
+        "mira_lev_m": 19.4
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "quita": [],
+      "por": "usuario 2: la caída llega al macho de tres cuartos (pecho rojo y cola) en ≈ 2 s; el cuadro 0 queda donde M3D6/M3D9 lo exigen",
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": -10,
+        "elevacion": 12,
+        "dist_m": 6.5
+      },
+      "cambios": {
+        "azimut": 45,
+        "elevacion": 10,
+        "dist_m": 6.5
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "quita": [],
+      "por": "usuario 2: la caída llega al macho de tres cuartos (pecho rojo y cola) en ≈ 2 s; el cuadro 0 queda donde M3D6/M3D9 lo exigen",
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 1.2
+      },
+      "cambios": {
+        "dur": 0.8
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 12,
+      "elemento": "camara:3",
+      "antes": {
+        "azimut": -20
+      },
+      "cambios": {
+        "azimut": 40
+      },
+      "quita": [],
+      "por": "C3D10: el cierre vuelve al encuadre nuevo del gancho"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 12,
+      "elemento": "mundo",
+      "antes": {
+        "mundo": "dosel",
+        "camara": [
+          {
+            "mira": {
+              "actor": "quetzal"
+            },
+            "mira_lev_m": 19.4,
+            "azimut": 0,
+            "elevacion": 25,
+            "dist_m": 14
+          },
+          {
+            "mira": {
+              "actor": "quetzal"
+            },
+            "mira_lev_m": 19.4,
+            "azimut": -15,
+            "elevacion": 12,
+            "dist_m": 7,
+            "dice": "volvió a su bosque"
+          },
+          {
+            "mira": {
+              "actor": "quetzal"
+            },
+            "mira_lev_m": 19.4,
+            "azimut": -5,
+            "elevacion": 16,
+            "dist_m": 8,
+            "dice": "Arriba lo cuida una reserva"
+          },
+          {
+            "dice": "abajo, ninguna",
+            "mira": {
+              "actor": "quetzal"
+            },
+            "mira_lev_m": 19.9,
+            "azimut": 40,
+            "elevacion": 70,
+            "dist_m": 19,
+            "al": "fin"
+          }
+        ],
+        "marcas": [
+          {
+            "dice": "Arriba lo cuida una reserva",
+            "lugar": "bosque.percha",
+            "texto": "Reserva",
+            "sub": "Biotopo del Quetzal",
+            "dura": 2.0
+          }
+        ],
+        "eventos": null,
+        "anotaciones": null
+      },
+      "cambios": {
+        "mundo": "ladera"
+      },
+      "quita": [],
+      "por": "usuario 4: en los últimos segundos entra el contraste arriba/abajo (la reserva con su lindero y la zona baja sin protección) en vez del plano quieto del dosel (C3D7); el texto del cierre c1 no cambia"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 12,
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "sierra.zona-baja",
+        "dist_m": 4600,
+        "azimut": 60,
+        "elevacion": 28,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          -11.0,
+          49.5
+        ],
+        "dist_m": 4600,
+        "azimut": 120,
+        "elevacion": 16,
+        "mira_lev_m": 9.9
+      },
+      "quita": [],
+      "por": "usuario 4: el contraste arriba/abajo, la zona baja en cuadro"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 10,
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 340,
+        "dist_m": 9,
+        "elevacion": 22,
+        "mira_lev_m": 7.8
+      },
+      "cambios": {
+        "azimut": 415,
+        "dist_m": 9,
+        "elevacion": 22,
+        "mira_lev_m": 7.8
+      },
+      "quita": [],
+      "por": "usuario 3: E10 abre con el ave de frente, con el pecho rojo"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 12,
+      "quita": [],
+      "por": "usuario 4: la zona baja sin protección entra con «abajo», antes del velo del final",
+      "elemento": "camara:2",
+      "antes": {
+        "dice": "abajo, ninguna"
+      },
+      "cambios": {
+        "dice": "abajo"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 12,
+      "quita": [],
+      "por": "usuario 4: la zona baja sin protección entra con «abajo», antes del velo del final",
+      "elemento": "eventos:1",
+      "antes": {
+        "dice": "abajo, ninguna"
+      },
+      "cambios": {
+        "dice": "abajo"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 12,
+      "quita": [],
+      "por": "usuario 4: la zona baja sin protección entra con «abajo», antes del velo del final",
+      "elemento": "marcas:1",
+      "antes": {
+        "dice": "abajo, ninguna"
+      },
+      "cambios": {
+        "dice": "abajo"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "quita": [],
+      "por": "M3D3 con la voz real: cabeceo 30.78°/s de la clave 0 a la 1 (tope 30)",
+      "elemento": "camara:2",
+      "antes": {
+        "elevacion": 32
+      },
+      "cambios": {
+        "elevacion": 45
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "quita": [],
+      "por": "M3D6 con la voz real: el centro del resaltar solo 56 % en cámara",
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 0.8
+      },
+      "cambios": {
+        "dur": 0.6
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 9,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 4.0
+      },
+      "cambios": {
+        "dura": 3.0
+      },
+      "quita": [],
+      "por": "deja sitio al rango 1,350–1,479 al decir la frase de la retoma V11 (de… a…)"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 9,
+      "elemento": "voz",
+      "antes": {
+        "frase": "entre {1,350:m} y 1,479 metros de altura"
+      },
+      "cambios": {
+        "frase": "de {1,350:m} a 1,479 metros de altura"
+      },
+      "anclas": [],
+      "quita": [],
+      "por": "V11: whisper oyó «entre 1.351.479 metros» (la «y» entre las dos cifras se oye como «y un mil»)"
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": null,
+      "quita": [],
+      "por": "el quetzal flotaba 1.4 m bajo la rama de la percha: lev_m sobre la rama y las cámaras que lo miran, +1.45",
+      "elemento": "mundos.dosel.quetzal",
+      "antes": {
+        "lev_m": 19
+      },
+      "cambios": {
+        "lev_m": 20.45
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 1,
+      "quita": [],
+      "por": "el quetzal flotaba 1.4 m bajo la rama de la percha: lev_m sobre la rama y las cámaras que lo miran, +1.45",
+      "elemento": "camara:0",
+      "antes": {
+        "mira_lev_m": 19.9
+      },
+      "cambios": {
+        "mira_lev_m": 21.35
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 1,
+      "quita": [],
+      "por": "el quetzal flotaba 1.4 m bajo la rama de la percha: lev_m sobre la rama y las cámaras que lo miran, +1.45",
+      "elemento": "camara:1",
+      "antes": {
+        "mira_lev_m": 19.4
+      },
+      "cambios": {
+        "mira_lev_m": 20.85
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 1,
+      "quita": [],
+      "por": "el quetzal flotaba 1.4 m bajo la rama de la percha: lev_m sobre la rama y las cámaras que lo miran, +1.45",
+      "elemento": "camara:2",
+      "antes": {
+        "mira_lev_m": 19.4
+      },
+      "cambios": {
+        "mira_lev_m": 20.85
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 2,
+      "quita": [],
+      "por": "el quetzal flotaba 1.4 m bajo la rama de la percha: lev_m sobre la rama y las cámaras que lo miran, +1.45",
+      "elemento": "camara:0",
+      "antes": {
+        "mira_lev_m": 19.4
+      },
+      "cambios": {
+        "mira_lev_m": 20.85
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 3,
+      "quita": [],
+      "por": "el quetzal flotaba 1.4 m bajo la rama de la percha: lev_m sobre la rama y las cámaras que lo miran, +1.45",
+      "elemento": "camara:0",
+      "antes": {
+        "mira_lev_m": 19.4
+      },
+      "cambios": {
+        "mira_lev_m": 20.85
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": null,
+      "quita": [],
+      "por": "el quetzal del comedero flotaba frente a la copa del aguacatillo (suelo del comedero 1.40 m sobre el del tronco): lo pongo sobre la copa, lev_m 12.85, y las cámaras +0.85",
+      "elemento": "mundos.dosel.quetzal-come",
+      "antes": {
+        "lev_m": 12
+      },
+      "cambios": {
+        "lev_m": 12.85
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 3,
+      "quita": [],
+      "por": "el quetzal del comedero flotaba frente a la copa del aguacatillo (suelo del comedero 1.40 m sobre el del tronco): lo pongo sobre la copa, lev_m 12.85, y las cámaras +0.85",
+      "elemento": "camara:1",
+      "antes": {
+        "mira_lev_m": 12.4
+      },
+      "cambios": {
+        "mira_lev_m": 13.25
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 4,
+      "quita": [],
+      "por": "el quetzal del comedero flotaba frente a la copa del aguacatillo (suelo del comedero 1.40 m sobre el del tronco): lo pongo sobre la copa, lev_m 12.85, y las cámaras +0.85",
+      "elemento": "camara:0",
+      "antes": {
+        "mira_lev_m": 12.4
+      },
+      "cambios": {
+        "mira_lev_m": 13.25
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 4,
+      "quita": [],
+      "por": "el quetzal del comedero flotaba frente a la copa del aguacatillo (suelo del comedero 1.40 m sobre el del tronco): lo pongo sobre la copa, lev_m 12.85, y las cámaras +0.85",
+      "elemento": "camara:1",
+      "antes": {
+        "mira_lev_m": 12.4
+      },
+      "cambios": {
+        "mira_lev_m": 13.25
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": null,
+      "quita": [],
+      "por": "el quetzal del comedero quedaba dentro de la copa y las cámaras la atravesaban: sobre la copa del aguacatillo (lev_m 13.9), mirado desde el lado del claro",
+      "elemento": "mundos.dosel.quetzal-come",
+      "antes": {
+        "lev_m": 12.85
+      },
+      "cambios": {
+        "lev_m": 13.9
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 3,
+      "quita": [],
+      "por": "el quetzal del comedero quedaba dentro de la copa y las cámaras la atravesaban: sobre la copa del aguacatillo (lev_m 13.9), mirado desde el lado del claro",
+      "elemento": "camara:1",
+      "antes": {
+        "mira_lev_m": 13.25,
+        "azimut": 90,
+        "elevacion": 16,
+        "dist_m": 38
+      },
+      "cambios": {
+        "mira_lev_m": 14.3,
+        "azimut": 25,
+        "elevacion": 20,
+        "dist_m": 40
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 4,
+      "quita": [],
+      "por": "el quetzal del comedero quedaba dentro de la copa y las cámaras la atravesaban: sobre la copa del aguacatillo (lev_m 13.9), mirado desde el lado del claro",
+      "elemento": "camara:0",
+      "antes": {
+        "mira_lev_m": 13.25,
+        "azimut": 130,
+        "elevacion": 22,
+        "dist_m": 9
+      },
+      "cambios": {
+        "mira_lev_m": 14.3,
+        "azimut": 15,
+        "elevacion": 22,
+        "dist_m": 9
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 4,
+      "quita": [],
+      "por": "el quetzal del comedero quedaba dentro de la copa y las cámaras la atravesaban: sobre la copa del aguacatillo (lev_m 13.9), mirado desde el lado del claro",
+      "elemento": "camara:1",
+      "antes": {
+        "mira_lev_m": 13.25,
+        "azimut": 145,
+        "elevacion": 16,
+        "dist_m": 7.5
+      },
+      "cambios": {
+        "mira_lev_m": 14.3,
+        "azimut": 35,
+        "elevacion": 14,
+        "dist_m": 7.5
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": null,
+      "quita": [],
+      "por": "el quetzal flotaba bajo la rama: lev_m al lev que publican percha y comedero (constructor b1) y mira_lev_m en la misma cantidad",
+      "elemento": "mundos.dosel.quetzal",
+      "antes": {
+        "lev_m": 20.45
+      },
+      "cambios": {
+        "lev_m": 20.35
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": null,
+      "quita": [],
+      "por": "el quetzal flotaba bajo la rama: lev_m al lev que publican percha y comedero (constructor b1) y mira_lev_m en la misma cantidad",
+      "elemento": "mundos.dosel.quetzal-come",
+      "antes": {
+        "lev_m": 13.9
+      },
+      "cambios": {
+        "lev_m": 7.13
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 1,
+      "quita": [],
+      "por": "el quetzal flotaba bajo la rama: lev_m al lev que publican percha y comedero (constructor b1) y mira_lev_m en la misma cantidad",
+      "elemento": "camara:0",
+      "antes": {
+        "mira_lev_m": 21.35
+      },
+      "cambios": {
+        "mira_lev_m": 21.25
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 1,
+      "quita": [],
+      "por": "el quetzal flotaba bajo la rama: lev_m al lev que publican percha y comedero (constructor b1) y mira_lev_m en la misma cantidad",
+      "elemento": "camara:1",
+      "antes": {
+        "mira_lev_m": 20.85
+      },
+      "cambios": {
+        "mira_lev_m": 20.75
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 1,
+      "quita": [],
+      "por": "el quetzal flotaba bajo la rama: lev_m al lev que publican percha y comedero (constructor b1) y mira_lev_m en la misma cantidad",
+      "elemento": "camara:2",
+      "antes": {
+        "mira_lev_m": 20.85
+      },
+      "cambios": {
+        "mira_lev_m": 20.75
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 2,
+      "quita": [],
+      "por": "el quetzal flotaba bajo la rama: lev_m al lev que publican percha y comedero (constructor b1) y mira_lev_m en la misma cantidad",
+      "elemento": "camara:0",
+      "antes": {
+        "mira_lev_m": 20.85
+      },
+      "cambios": {
+        "mira_lev_m": 20.75
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 3,
+      "quita": [],
+      "por": "el quetzal flotaba bajo la rama: lev_m al lev que publican percha y comedero (constructor b1) y mira_lev_m en la misma cantidad",
+      "elemento": "camara:0",
+      "antes": {
+        "mira_lev_m": 20.85
+      },
+      "cambios": {
+        "mira_lev_m": 20.75
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 3,
+      "quita": [],
+      "por": "el quetzal flotaba bajo la rama: lev_m al lev que publican percha y comedero (constructor b1) y mira_lev_m en la misma cantidad",
+      "elemento": "camara:1",
+      "antes": {
+        "mira_lev_m": 14.3
+      },
+      "cambios": {
+        "mira_lev_m": 7.53
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 4,
+      "quita": [],
+      "por": "el quetzal flotaba bajo la rama: lev_m al lev que publican percha y comedero (constructor b1) y mira_lev_m en la misma cantidad",
+      "elemento": "camara:0",
+      "antes": {
+        "mira_lev_m": 14.3
+      },
+      "cambios": {
+        "mira_lev_m": 7.53
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 4,
+      "quita": [],
+      "por": "el quetzal flotaba bajo la rama: lev_m al lev que publican percha y comedero (constructor b1) y mira_lev_m en la misma cantidad",
+      "elemento": "camara:1",
+      "antes": {
+        "mira_lev_m": 14.3
+      },
+      "cambios": {
+        "mira_lev_m": 7.53
+      }
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-quetzal-ruta-bosque-nuboso",
+  "slug": "quetzal-ruta-bosque-nuboso",
+  "tema": "El quetzal: la ruta del ave entre el bosque nuboso y las tierras bajas",
+  "fecha": "2026-12-06",
+  "paleta": "jade",
+  "musica": "jade-2",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 86.3,
+  "creditos_voz": 1393.86
+}

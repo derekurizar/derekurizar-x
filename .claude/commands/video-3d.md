@@ -1,5 +1,5 @@
 ---
-description: Un video vertical 100 % en 3D, la «maqueta que vuela» (9:16 + 4:5, de 45 s a 3 min; una parte de serie, hasta 6 min y sin YouTube), para temas donde el lugar o el mecanismo se entienden mejor viéndolos moverse: una cámara recorre un mundo simple mientras la voz cuenta (uso — /video-3d &lt;tema|desde:&lt;pieza&gt;&gt; [serie de 2–3 partes, solo si se pide] [sin-voz])
+description: Un video vertical 100 % en 3D, la «maqueta que vuela» (9:16 + 4:5, de 45 s a 3 min; una parte de serie, hasta 3 min y sin YouTube), para temas donde el lugar o el mecanismo se entienden mejor viéndolos moverse: una cámara recorre un mundo simple mientras la voz cuenta (uso — /video-3d &lt;tema|desde:&lt;pieza&gt;&gt; [serie de 2–3 partes, solo si se pide] [sin-voz])
 ---
 
 # /video-3d $ARGUMENTS
@@ -8,13 +8,15 @@ description: Un video vertical 100 % en 3D, la «maqueta que vuela» (9:16 + 4:5
 
 Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contrato del motor:
 `referencias/diseno/maqueta3d.md`. El guion lo escribe el Workflow `video3d` (director, constructor y crítico); la sesión prepara, investiga, pregunta y produce.
+**Cada parada se pregunta con AskUserQuestion** (`referencias/fragmentos/preguntas.md`; usuario, 2026-12-07): el texto de
+antes solo da las rutas, lo comprobado y la recomendación; las decisiones de la parada van juntas en una llamada.
 
 1. **Preflight.** `make doctor`. Decide si el tema es de 3D: **el lugar o el mecanismo se entienden mejor viéndolos
    moverse** (una falla, una ruta, un barrio; cómo se forma una cola, cómo viaja una señal). Si no, propón el flujo que sí le
    toca y no sigas.
    **¿Es una serie?** Solo si el usuario lo dice en su pedido («serie», «en 2/3 partes», «parte 2 de 3», o el nombre de
    una serie del § 11 de `ideas/video-3d.md`): nunca la infieras del tema ni la propongas a mitad de la corrida. Si la
-   pide: tope 3 partes (ninguna serie pasa de 3); cada parte puede durar hasta 360 s (`--duracion`, con `--serie`) y va a
+   pide: tope 3 partes (ninguna serie pasa de 3); cada parte dura hasta 180 s (`--duracion`, con `--serie`; el tope de Instagram, 2026-12-08) y va a
    TikTok, Instagram y Facebook, **nunca a YouTube** (caption sin `shorts`); acuerda con él el plan (título de la serie y, por parte, título, lo nuevo y
    el puente) y sigue «Serie 3D» de la guía: `preparar … --serie <slug> --parte N --de M` por parte, una investigación
    compartida, el Workflow por parte con `args.serie = {slug, parte, de, titulo, puente}` y **`video3d.py serie <slug>
@@ -23,7 +25,7 @@ Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contra
    «PARTE N DE M» que pone el script (S3D2: el kicker del gancho ya no dice la parte). Si una parte ya está entregada como
    video suelto, dilo: entra a la serie rehaciendo su gancho y su cierre, no tal cual.
 2. **Preparar.** `python3 scripts/video3d.py preparar <slug> --tema "<tema>" --musica-tema <tema de MUSICA_TEMAS>
-   [--desde <trabajo o entrega ya investigada>] [--duracion 45]` (de 20 a 180 s: hasta 3 min, como los demás videos; una parte de serie, hasta 360 s; elige la duración por lo que hay que recorrer, y un estilo de Blender en un video largo tarda más de una hora por formato). Con `desde:` se reutilizan las cifras verificadas.
+   [--desde <trabajo o entrega ya investigada>] [--duracion 45]` (de 20 a 180 s: hasta 3 min, como los demás videos; una parte de serie, también hasta 180 s; elige la duración por lo que hay que recorrer, y un estilo de Blender en un video largo tarda más de una hora por formato). Con `desde:` se reutilizan las cifras verificadas.
 3. **Investigación.** Lo que falte se investiga y verifica con los agentes de /historia (`historia-investigador` ⇢
    `historia-verificador`, cita literal guardada con `historia.py leer`). **Los geodatos también se verifican**: qué
    tramo, de dónde a dónde, hacia dónde. Los agentes **sí corren** `historia.py digesto <TRABAJO> --para
@@ -55,7 +57,7 @@ Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contra
    "retoque_visual", notas: "<lo que pidió>"}` → `retoque_listo`; luego `video3d.py producir <TRABAJO> --desde render`.
 5. **El estilo, si hay duda o si se repite el dominante** (`veredicto: "elegir_estilo"`; C3D1: un estilo global que va
    en ≥ 3 de los últimos 6 videos no se repite sin enseñarle al usuario otro candidato): muestra al usuario los cuadros de `<TRABAJO>/estilos/<id>/`
-   de cada candidato con la `razon`; reanuda con `resumeFromRunId` y los args de `reanudar`, con `estilo` (un id, o `{mundo: estilo}` tal cual `propuesta_por_mundo`, m349). Un estilo por mundo (con varios mundos, cada uno el suyo si hace sentido). Con `plano`, **pregunta siempre** si
+   de cada candidato con la `razon` y pregunta con AskUserQuestion (un botón por candidato, `preview` con la razón; las capas del plano, en la misma llamada); reanuda con `resumeFromRunId` y los args de `reanudar`, con `estilo` (un id, o `{mundo: estilo}` tal cual `propuesta_por_mundo`, m349). Un estilo por mundo (con varios mundos, cada uno el suyo si hace sentido). Con `plano`, **pregunta siempre** si
    quiere todas las capas o una versión limpia (`mundo.capas`: `curvas`, `batimetria`, `reticula`), con el mismo cuadro
    en las dos. **Esa pregunta no es una parada propia del Workflow** (m594): hazla aquí si `plano` es candidato, o en la
    parada del gancho si el Workflow no paró por el estilo (ahí el retorno trae `capas_plano`); la respuesta va en
@@ -65,8 +67,10 @@ Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contra
    args a mano (si falta `datos` o `pistas`, el guion se rehace). Si una fase falla tras sus reparaciones y arreglas la
    causa fuera (un gate, un dato), **no lances una corrida nueva**: el error termina con «REANUDAR» y los args con su
    `reintento`, que fuerza solo esa fase.
-6. **El gancho** (`veredicto: "elegir_gancho"`): muéstrale las hojas de `<TRABAJO>/ganchos/<id>/` y la voz de cada uno
-   (y la recomendación del crítico); reanuda con `reanudar` y su `gancho`. Si elige una familia marcada «NO REPETIR» (G3D2), díselo.
+6. **El gancho** (`veredicto: "elegir_gancho"`): da las rutas de las hojas de `<TRABAJO>/ganchos/<id>/` (míralas tú) y
+   pregunta con AskUserQuestion: 4 botones con `preview` (titular, voz, lo que se ve), el recomendado del crítico
+   primero, el quinto escrito en la pregunta y «Otro» para dictar el suyo (`fragmentos/preguntas.md`); la familia
+   marcada «NO REPETIR» (G3D2) lo dice en su `description`. Reanuda con `reanudar` y su `gancho`.
    `args.auto` deja la recomendación del crítico (solo si el usuario lo pide).
 7. **El cierre** (`veredicto: "elegir_cierre"`, `cierres`, `mejoras`): el usuario elige uno de los 5 o dicta el suyo, y
    dice cuáles de las `mejoras` sin probar del crítico quiere y qué cambiaría del texto. Reanuda con `resumeFromRunId`
@@ -78,7 +82,9 @@ Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contra
    **Antes de que elija** (m591), enséñale `ver` (el storyboard y una hoja por mundo, 9:16 y 4:5; si `ver.hojas` es
    null, `video3d.py ver <TRABAJO> --generar`) y la línea de `mapa` (C3D20); si `previa.recomendada` (tema nuevo) o él
    la pide, súmala con `previa: true` y, tras `listo_para_voz`, corre sus `comandos` (una copia, voz falsa, ≈ 7 min),
-   enséñale el video y borra la copia antes de la voz real.
+   enséñale el video y borra la copia antes de la voz real. **Una sola llamada a AskUserQuestion** con hasta 4
+   preguntas: el cierre (4 botones con la frase final literal, el quinto en la pregunta), el sí al mapa si hay `AVISO
+   C3D20`, las `mejoras` y correcciones (`multiSelect`) y la previa.
    **Parada única** (m584, solo si el usuario la pidió: `una_parada: true` en los args; el defecto son las dos paradas):
    el Workflow no para en el gancho y para una vez con `elegir_gancho_y_cierre` (ganchos, cierres, mejoras, `mapa`,
    `ver`, `previa`); reanuda con `reanudar` llenando `gancho` y `cierre` (`flujo-video3d.md`, «Parada única»). Nada de eso se hace ya a mano ni con agentes
@@ -99,7 +105,7 @@ Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contra
 8. **Voz.** **Antes de gastar créditos, el mapa** (C3D20; usuario, 2026-11-30: el mapa del país es un momento, primero
    se ve la cosa en 3D como es): lee la línea «mapa del país: X s (Y %)» de `video3d.py guion <TRABAJO> --check`. Si
    trae `AVISO C3D20` (un mapa con `mapa_razon` que pasa de 30 % del video), enséñale al usuario el storyboard, los
-   segundos y la razón, y espera su sí; si no lo convence, vuelve al Workflow con esas notas.
+   segundos y la razón, y espera su sí (AskUserQuestion; si ya lo dio en la parada del cierre, no se repite); si no lo convence, vuelve al Workflow con esas notas.
    Sigue `referencias/fragmentos/voz-mcp.md` con `<script>` = `video3d.py` y el flow «Video 3D · <slug>»: `video3d.py
    voz <TRABAJO> --plan` imprime las llamadas lote por lote, cada lote descargado antes del siguiente. Si el MCP se cae
    a mitad, no relances nada: «Si el MCP se cae a mitad» en ese fragmento (`voz --pendientes --plan`, y una previa con

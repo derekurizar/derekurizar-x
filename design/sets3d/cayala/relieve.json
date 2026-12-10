@@ -1,0 +1,52 @@
+{
+ "set": "cayala",
+ "archivo": "relieve.png",
+ "ancho": 273,
+ "alto": 251,
+ "caja": {
+  "lon_min": -90.505,
+  "lon_max": -90.467,
+  "lat_min": 14.594,
+  "lat_max": 14.628
+ },
+ "desfase_m": 8000,
+ "codificacion": "altura_m = R*256 + G - desfase_m; fila 0 = norte; la celda es el centro de su casilla",
+ "min_m": 1413,
+ "max_m": 1650,
+ "proyeccion": {
+  "lon0": -90.48599999999999,
+  "lat0": 14.611,
+  "km_lon": 107.72,
+  "km_lat": 110.574,
+  "m_lon": 107720.0,
+  "m_lat": 110574.0
+ },
+ "muestras": [
+  [
+   39,
+   50,
+   1492
+  ],
+  [
+   136,
+   125,
+   1503
+  ],
+  [
+   204,
+   83,
+   1497
+  ],
+  [
+   91,
+   200,
+   1473
+  ],
+  [
+   268,
+   4,
+   1532
+  ]
+ ],
+ "base_m": 1413
+}

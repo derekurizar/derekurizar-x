@@ -80,14 +80,16 @@ REDES = [{"red": "tiktok", "nombre": "TikTok", "handle": "@derekurizargt"},
 PLATAFORMAS = (("tiktok", "TikTok"), ("instagram", "Instagram Reels (y feed con video_4x5.mp4)"),
                ("facebook", "Facebook Reels (y feed con video_4x5.mp4)"), ("shorts", "YouTube Shorts"))
 SHORTS_MAX_S, SHORTS_TITULO = 180, 100
-# Series (decisión del usuario, 2026-12-05): una serie (/serie y la serie 3D) va en 2–3 partes de hasta 6 min y sus partes
+# Series (decisión del usuario, 2026-12-05): una serie (/serie y la serie 3D) va en 2–3 partes (de hasta 3 min desde el 2026-12-08) y sus partes
 # NO se suben a YouTube: van a TikTok, Instagram y Facebook; a YouTube va solo el video completo (/youtube-long, 16:9).
 # Lo empezado antes de SERIE_LARGA_DESDE sigue con sus reglas (3–5 o 3–8 partes, 180 s, caption de Shorts).
 SERIE_LARGA_DESDE = "2026-12-05"
-PARTE_SERIE_MAX_S = 360          # el tope de una parte, con el resumen SE14 y un anuncio incluidos
-SERIE_TOTAL_MIN_S = 600          # partes × objetivo: el montaje de /youtube-long llega a sus 8 min (YT7) tras los cortes
+# 2026-12-08 (usuario): «que no dure más de 3 mins cada parte … porque Instagram de momento nos limita a eso»: el tope de
+# una parte (/serie y la serie 3D) baja de 6 min a 3; la serie ya no tiene que juntar 600 s (lo que le falte al video de
+# YouTube para sus 8 min lo agrega /youtube-long con información nueva).
+PARTE_SERIE_MAX_S = 180          # el tope de una parte, con el resumen SE14 y un anuncio incluidos (Instagram: 3 min)
 PALABRAS_POR_MIN = 145           # la voz real (medido en /historia: 416 palabras en 172 s)
-PARTE_OBJETIVO_MAX_S = 300       # el objetivo de una parte: su 1.2× (el máximo que el gate deja pasar) es el tope de 360 s
+PARTE_OBJETIVO_MIN_S, PARTE_OBJETIVO_MAX_S = 90, 150   # el objetivo de una parte: su 1.2× (el máximo que el gate deja pasar) es el tope de 180 s
 # El temario y el sello (decisión del usuario, 2026-12-06; /serie SE21–SE22, serie 3D S3D2 y S3D8): la parte 1 dice tras el
 # gancho (en la mesa, tras la promesa: P5–P6) qué cuenta cada parte, en UNA escena `temario_serie` (voz + la lista de las
 # partes en pantalla, que pone el script), y cada parte abre con el sello «PARTE N DE M» grande (desde la 2, con «Empieza
@@ -807,7 +809,7 @@ def estado(trabajo):
 
 
 def serie_larga(fecha):
-    """¿Una serie (o su parte) empezada en `fecha` va con las reglas del 2026-12-05 (2–3 partes de hasta 6 min, sin Shorts)?"""
+    """¿Una serie (o su parte) empezada en `fecha` va con las reglas del 2026-12-05 (2–3 partes de hasta 3 min, sin Shorts)?"""
     return str(fecha or "9") >= SERIE_LARGA_DESDE
 
 
@@ -2850,7 +2852,7 @@ ESCENA_CLAVES = {
     "i": "acto correcta cuenta n numero puesto top tuit",
     "n": "dur",
     "b": "atribuida continua corrige dictado_por_usuario ejemplo escucha_omitir estado foco giro intuicion "
-         "resumen_serie saldo ventana",
+         "resumen_serie saldo temario_serie ventana",
     "l": "afirma afirmaciones aristas barras capas de_cada diputados dividida etiquetas fases focos fotos hechos lados nodos opciones paga pasos personas piezas puntos ruta "
          "renglones sfx tomas",
     "d": "adivina audio chip cifra cinetico grafico rotulo rotulos umbral visual_datos",
@@ -3841,7 +3843,17 @@ def renumerar_audio(trabajo, insertadas):
             if n - 1 in v["escenas"] and n in v["escenas"]:
                 v["roto"] = True
             v["escenas"] = [x + 1 if x >= n else x for x in v["escenas"]]
-    # cada secuencia viva toma el número que le da locucion.json (por sus escenas); la rota, o sin par, va a _previo/
+    rehacer_secuencias(trabajo, reg)
+    print("renumerar_audio: escenas %s insertadas; audios corridos%s" % (", ".join(map(str, insertadas)),
+          " · secuencias rotas en audio/_previo/" if os.path.isdir(previo) else ""))
+
+
+def rehacer_secuencias(trabajo, reg):
+    """audio/secuencias.json con las `escenas` de cada secuencia ya corridas: cada secuencia viva toma el número que le da
+    locucion.json (por sus escenas); la rota (`roto`), o sin par, va a audio/_previo/ con su voz_sec, sin pisar lo que ya
+    había ahí (una inserción anterior: el temario de una parte 1)."""
+    audio = os.path.join(trabajo, "audio")
+    previo, ruta_sec = os.path.join(audio, "_previo"), os.path.join(audio, "secuencias.json")
     loc = leer(os.path.join(trabajo, "locucion.json")) if os.path.exists(os.path.join(trabajo, "locucion.json")) else {}
     k_de = {tuple(s["escenas"]): s["k"] for s in loc.get("secuencias") or []}
     archivos = lambda k: ["voz_sec_%s.mp3" % k, "voz_sec_%s.wav" % k, "palabras_sec_%s.json" % k]  # noqa: E731
@@ -3854,7 +3866,11 @@ def renumerar_audio(trabajo, insertadas):
                 continue
             if kn is None:
                 os.makedirs(previo, exist_ok=True)
-                os.replace(src, os.path.join(previo, f))
+                dst, i = os.path.join(previo, f), 2
+                while os.path.exists(dst):
+                    base, ext = os.path.splitext(f)
+                    dst, i = os.path.join(previo, "%s.%d%s" % (base, i, ext)), i + 1
+                os.replace(src, dst)
             else:
                 tmp = os.path.join(audio, "_tmp_" + f.replace("_%s." % k, "_%s." % kn))
                 os.replace(src, tmp)
@@ -3865,8 +3881,73 @@ def renumerar_audio(trabajo, insertadas):
         os.replace(tmp, os.path.join(audio, os.path.basename(tmp)[5:]))
     if reg:
         escribir(ruta_sec, dict(sorted(nuevo.items(), key=lambda kv: int(kv[0]))))
-    print("renumerar_audio: escenas %s insertadas; audios corridos%s" % (", ".join(map(str, insertadas)),
-          " · secuencias rotas en audio/_previo/" if os.path.isdir(previo) else ""))
+
+
+def quitar_audio(trabajo, quitadas):
+    """El espejo de renumerar_audio para escenas que SALEN de un guion con voz (video3d.py aplicar --eliminar): los audios
+    de cada escena quitada (AUDIO_POR_ESCENA) van a audio/_quitadas/<hora>/ con su número de antes; los de las que siguen
+    bajan tantas posiciones como escenas quitadas tienen antes; escucha.json y creditos.json siguen a su escena. Las
+    voces se conservan: lo que queda suena igual. Las secuencias van aparte (`quitar_secuencias`, con locucion.json ya
+    rehecho). → una función que lo deshace (si los gates fallan)."""
+    audio = os.path.join(trabajo, "audio")
+    Q = sorted(set(quitadas or []))
+    if not Q or not os.path.isdir(audio):
+        return lambda: None
+    nuevo = lambda m: m - sum(1 for q in Q if q < m)  # noqa: E731
+    destino = os.path.join(audio, "_quitadas", datetime.datetime.now().strftime("%Y%m%d-%H%M%S"))
+    nums = sorted({int(m.group(1)) for f in os.listdir(audio) for m in [re.match(r"(?:voz|palabras|escucha)_(\d+)(?:_r)?\.", f)] if m})
+    movidas = []
+    for m in nums:   # de menor a mayor: el número al que baja cada una ya quedó libre
+        for pat in AUDIO_POR_ESCENA:
+            src = os.path.join(audio, pat % m)
+            if not os.path.exists(src) or (m not in Q and nuevo(m) == m):
+                continue
+            if m in Q:
+                os.makedirs(destino, exist_ok=True)
+            dst = os.path.join(destino, pat % m) if m in Q else os.path.join(audio, pat % nuevo(m))
+            os.replace(src, dst)
+            movidas.append((src, dst))
+    antes = {}
+    for nombre in ("escucha.json", "creditos.json"):
+        ruta = os.path.join(audio, nombre)
+        if not os.path.exists(ruta):
+            continue
+        with open(ruta, encoding="utf-8") as f:
+            antes[ruta] = f.read()
+        d = json.loads(antes[ruta])
+        if nombre == "escucha.json" and isinstance(d.get("escenas"), dict):
+            d["escenas"] = {str(nuevo(int(k))): v for k, v in d["escenas"].items() if int(k) not in Q}
+        for x in (d.get("generaciones") or {}).values() if nombre == "creditos.json" else []:
+            if isinstance(x.get("n"), int) and not isinstance(x.get("n"), bool):
+                x["n"] = "quitada_%d" % x["n"] if x["n"] in Q else nuevo(x["n"])
+        escribir(ruta, d)
+
+    def deshacer():
+        for src, dst in reversed(movidas):
+            os.replace(dst, src)
+        for d in (destino, os.path.dirname(destino)):   # la carpeta de las quitadas, si quedó vacía
+            if os.path.isdir(d) and not os.listdir(d):
+                os.rmdir(d)
+        for ruta, texto in antes.items():
+            with open(ruta, "w", encoding="utf-8") as f:
+                f.write(texto)
+    return deshacer
+
+
+def quitar_secuencias(trabajo, quitadas):
+    """Tras `quitar_audio` y con locucion.json ya rehecho: en audio/secuencias.json la secuencia que perdió una escena
+    queda rota (su voz_sec va a audio/_previo/) y las demás bajan sus escenas y toman su número de locucion.json."""
+    ruta_sec = os.path.join(trabajo, "audio", "secuencias.json")
+    Q = set(quitadas or [])
+    if not Q or not os.path.exists(ruta_sec):
+        return
+    nuevo = lambda m: m - sum(1 for q in Q if q < m)  # noqa: E731
+    reg = leer(ruta_sec)
+    for v in reg.values():
+        if Q & set(v["escenas"]):
+            v["roto"] = True
+        v["escenas"] = [nuevo(x) for x in v["escenas"] if x not in Q]
+    rehacer_secuencias(trabajo, reg)
 
 
 CIERRE_CAMPOS_APLICAR = ("texto", "final", "tipo", "forma", "consecuencia", "invitacion", "rotulo", "resumen")

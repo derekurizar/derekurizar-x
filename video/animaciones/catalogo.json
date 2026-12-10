@@ -817,6 +817,39 @@
       }
     },
     {
+      "id": "recorte-columnas",
+      "origen": "parte-1",
+      "usos": [
+        "parte-1"
+      ],
+      "descripcion": "lo pedido contra lo aprobado: columnas llenas que pierden su tramo de arriba al decir el recorte, el hueco marcado con su cifra",
+      "mecanismo": "proporcion",
+      "temas": [
+        "presupuesto",
+        "recorte",
+        "pedido",
+        "aprobado",
+        "ministerios",
+        "partidas",
+        "asignacion"
+      ],
+      "pasos": [
+        2,
+        6
+      ],
+      "ejemplo": {
+        "titulo": "Lo que perdió cada uno",
+        "pasos": [
+          "Salud",
+          "Perdió 40 %",
+          "Educación",
+          "Escuelas",
+          "900 millones",
+          "El mayor"
+        ]
+      }
+    },
+    {
       "id": "riel-anios",
       "origen": "parte-5",
       "usos": [

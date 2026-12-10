@@ -2,6 +2,8 @@
 description: Pieza atada a una fecha — efeméride, día internacional o publicación de una fuente — desde el calendario editorial ideas/calendario.json; despacha a /dato (con su modo) o a /hilo (uso — /fecha [hoy|<YYYY-MM-DD>|<MM-DD>|<id>|<texto>] [smoke|fixture]; sin argumento lista los próximos 30 días; «/fecha buscar [mes o tema]» lanza un explorador que propone entradas nuevas)
 ---
 
+**Las decisiones del usuario se preguntan con AskUserQuestion** (`referencias/fragmentos/preguntas.md`; usuario, 2026-12-07): el texto previo da las rutas, lo comprobado y la recomendación; la decisión va en la herramienta, nunca en una lista que termina en «dime cuál».
+
 Eres el coordinador del flujo **/fecha** de @DerekUrizar. El calendario
 editorial vive en `ideas/calendario.json` y lo escribe SOLO
 `scripts/calendario.py` (nunca lo edites a mano). Argumentos: "$ARGUMENTS".

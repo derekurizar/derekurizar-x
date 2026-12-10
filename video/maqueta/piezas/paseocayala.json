@@ -1,0 +1,147 @@
+{
+ "tipo": "paseocayala",
+ "clase": "pieza",
+ "epocas": true,
+ "cuando": "El Paseo Cayalá sobre su traza de OSM, de cerca: salón cívico en gradas, mercado, iglesia, plazas y gente; o su obra; de obra a hoy con «transformar»",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": false,
+   "defecto": "ciudad-cayala",
+   "descripcion": "cerca de dónde está el paseo (hasta 320 m): el centro es el promedio de las vías peatonales de OSM alrededor; por defecto, el punto «ciudad-cayala» del set"
+  },
+  "epoca": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "obra",
+    "hoy"
+   ],
+   "defecto": "hoy",
+   "descripcion": "hoy: el paseo terminado (casas de fachada blanca y teja con pisos y techos ilustrativos, piedra en calles y plazas, salón cívico, mercado, iglesia con cúpula y campanario, mobiliario y gente) · obra: tierra movida en la huella del paseo, zanjas con su bordo por las calles que vendrán, montones, tubos y bloques, volteos y obreros genéricos; sin iglesia. Con un «transformar» de «obra» a «hoy» sobre ella, la obra se queda y las casas suben del centro hacia afuera; al final, la piedra, el mobiliario, la iglesia y la gente"
+  },
+  "gente": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    40
+   ],
+   "defecto": 24,
+   "descripcion": "hoy: gente genérica que camina por las vías y cruza la plaza (la mitad), se sienta en las bancas y compra en los puestos; obra: la mitad más dos de obreros (hasta 16). Ilustrativa: sin cifra"
+  },
+  "volteos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 3,
+   "descripcion": "obra: volteos genéricos que dan vueltas por la obra (ilustrativos)"
+  },
+  "radio_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    120,
+    280
+   ],
+   "defecto": 190,
+   "descripcion": "hasta dónde llega el paseo desde su centro: las huellas de OSM con su centro adentro se dibujan"
+  },
+  "salon": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "dónde va el salón cívico (ninguna fuente da coordenadas: sin él, en el fondo del claro más grande de la red peatonal, de frente a lo abierto)"
+  },
+  "mercado": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "cerca de dónde va el mercado (la huella de OSM grande más cercana); sin él, la más grande cerca del centro"
+  },
+  "iglesia": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "dónde va la iglesia (sin él, el siguiente claro a ≥ 70 m del salón)"
+  },
+  "ocultar_areas_osm": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "publica la huella del paseo (`_recorte`): `calles` no dibuja dentro y la pieza pone su piedra; sus casas envuelven las huellas de OSM (0.4 m más anchas y más altas que los 6 m del set). Para el salón y la iglesia, que se ponen donde OSM tiene bloques, añade a la pieza `edificios` `quitar: [{\"lugar\": [lon, lat del centro], \"radio_m\": radio_m}]`"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: cómo se parte cada huella en casas, pisos, techos, portales, ventanas encendidas, gente y montones"
+  }
+ },
+ "escalas": [
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "capas": [
+  "calles",
+  "edificios"
+ ],
+ "usa": [
+  "persona",
+  "volteo"
+ ],
+ "camara_prueba": {
+  "mira": "plaza",
+  "azimut": 200,
+  "elevacion": 24,
+  "dist": 260
+ },
+ "ejemplo": {
+  "id": "paseo",
+  "tipo": "paseocayala",
+  "lugar": "ciudad-cayala",
+  "epoca": "hoy",
+  "gente": 30,
+  "volteos": 3,
+  "radio_m": 190,
+  "ocultar_areas_osm": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "calles peatonales y compartidas de piedra (adoquín y losas) sobre la traza de OSM, con la zona de carros apenas marcada, y una plaza de losas con su anillo",
+  "casas bajas de fachada blanca y techo de teja (de cuatro o dos aguas, o planas con pretil) sobre las huellas de OSM, con zócalo, cornisa, ventanas por piso, vitrinas con toldo y portales de columnas que abren a las tiendas (pisos y techos ilustrativos)",
+  "el salón cívico sobre una pirámide de gradas con escalinata y alfardas, pórtico de seis columnas, entablamento y frontón blanco",
+  "el mercado: nave con portal de columnas alrededor, techo de teja y linternilla con ventanas",
+  "la iglesia: nave con arcos, fachada con columnas y frontón, crucero, cúpula sobre tambor con ventanas, linternilla y campanario genérico (solo hoy)",
+  "faroles de cuello curvo, bancas de madera, puestos con toldo y árboles en maceta",
+  "obra: tierra movida, zanjas con su bordo, montones de tierra, tubos y bloques, volteos y obreros"
+ ],
+ "animado": "la gente camina por las vías (va y viene), cruza la plaza, se sienta en las bancas y compra en los puestos; en obra, los obreros rastrillan, cargan, caminan o se agachan y los volteos dan vueltas; con «transformar» de obra a hoy, las casas suben una a una del centro hacia afuera y luego la piedra, el mobiliario, la iglesia y la gente; «resaltar» aviva el paseo o, con `elemento`, el salón (1), el mercado (2), la iglesia (3) o la plaza (4); de noche, ventanas, vitrinas, faroles con su charco, el pórtico y la fachada de la iglesia encendidos",
+ "gente": true,
+ "distancia_m": [
+  120,
+  700
+ ],
+ "caja_m": [
+  380,
+  380,
+  31
+ ],
+ "poses": [
+  "caminar",
+  "sentado",
+  "atender",
+  "hablar",
+  "de_pie",
+  "rastrillar",
+  "cargar",
+  "cuclillas"
+ ]
+}

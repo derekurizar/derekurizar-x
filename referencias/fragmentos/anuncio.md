@@ -11,7 +11,7 @@ La guía completa es `referencias/flujo-anuncio.md`.
 
 ## Pasos (tras la entrega normal)
 
-1. **La marca**: `python3 scripts/anuncio.py marcas`. Si `<marca>` no tiene ficha, pregunta al usuario nombre, frase
+1. **La marca**: `python3 scripts/anuncio.py marcas` (los anunciantes viven en `ads/<id>/`; lee su `empresa.md`). Si `<marca>` no tiene ficha, pregunta al usuario nombre, frase
    (≤ 12 palabras), dónde encontrarla y el archivo del logo; `anuncio.py marca nueva <id> …`, `anuncio.py previa <id>`,
    enséñale las hojas (`sesiones/_anuncios/<id>/`) y, con su visto bueno, `anuncio.py marca aprobar <id> --por usuario`.
    Una marca sin aprobar no entra. `anuncio:libre` no necesita ficha. Otra plantilla: `--plantilla <id>`
@@ -32,5 +32,5 @@ La guía completa es `referencias/flujo-anuncio.md`.
 Deshacer: `anuncio.py quitar <TRABAJO>` y volver a grabar; en la entrega, lo de `sin_anuncio/` vuelve a su sitio a mano.
 
 La voz del anuncio (El Faraon 4 por ahora; `voz` en la ficha) se graba **una vez por marca** con el protocolo de
-`referencias/fragmentos/voz-mcp.md`, como `design/anuncios/marcas/<id>/voz.mp3`, y se anota en `voz.archivo`. Sin ese
+`referencias/fragmentos/voz-mcp.md`, como `ads/<id>/voz.mp3`, y se anota en `voz.archivo`. Sin ese
 audio, la pausa va con música.

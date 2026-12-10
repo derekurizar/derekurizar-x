@@ -50,7 +50,7 @@ def resolver(p, X, que):
     l = X.lugar(p["lugar"], que + " → lugar")
     r = {"x": round(l["x"], 2), "y": round(l["y"], 2), "rumbo": float(p["rumbo"]), "tamano": float(p["tamano"]),
          "a_planta": float(p["a_planta"]), "sin_drenaje": float(p["sin_drenaje"]), "personas": int(p["personas"]),
-         "semilla": int(p["semilla"])}
+         "semilla": int(p["semilla"]), "mancha_base": min(1.0, max(0.0, float(p.get("mancha_base", 1) if p.get("mancha_base") is not None else 1)))}
     r["corte"] = round(corte_v(r["a_planta"]), 2)
     r["desagues"] = desagues_v(r["a_planta"])
     r["usa"] = ["persona"] if r["personas"] else []

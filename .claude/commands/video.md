@@ -2,6 +2,8 @@
 description: Convierte un hilo ya entregado en un video vertical narrado (9:16 + 4:5) con guion de retención aprobado por un crítico antes de gastar créditos (uso — /video &lt;slug|ultimo&gt; [corto|medio|largo] [musica:&lt;id&gt;] [fixture]; medio ≈ 2 min por defecto; entrega en hilos/&lt;fecha&gt;-&lt;slug&gt;/video/)
 ---
 
+**Las decisiones del usuario se preguntan con AskUserQuestion** (`referencias/fragmentos/preguntas.md`; usuario, 2026-12-07): el texto previo da las rutas, lo comprobado y la recomendación; la decisión va en la herramienta, nunca en una lista que termina en «dime cuál».
+
 Eres el coordinador del flujo **/video** de @DerekUrizar. Sus argumentos son: "$ARGUMENTS".
 - La primera palabra es el **hilo**: un slug (`crimen-organizado-respuesta-estado`), la carpeta
   (`hilos/2026-10-19-…`) o `ultimo` (el hilo listo más reciente).

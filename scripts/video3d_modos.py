@@ -37,6 +37,16 @@ MODOS = ("pueblo", "relieve", "express")   # las sagas (.claude/commands/pueblo-
 DIVISIONES = os.path.join(RAIZ, "design", "sets3d", "guatemala", "divisiones.json")
 TOL_SUMA = 1.5        # partes que «suman 100»: entre 98.5 y 101.5 (redondeos de la fuente)
 TOL_VALOR = 1e-6
+# RL5–RL7 (usuario, 2026-12-07): el relieve no solo da el dato; dice POR QUÉ los primeros son los primeros y los últimos
+# los últimos. La voz nombra los EXTREMOS_K de arriba y los EXTREMOS_K de abajo (por municipio, la mitad si hay menos de
+# 2×EXTREMOS_K); el guion lleva ≥ RAZONES_MIN hecho verificado con `razon: "arriba"` y otro con `razon: "abajo"` (una
+# razón por lado basta: el video no se alarga); y los VALOR_K de cada punta llevan su valor en la voz y en `cifras` (RL7),
+# los demás del extremo en la etiqueta del mapa (`sub` de su marca) cuando se pueda (aviso).
+# Falla en los TRABAJOS de EXTREMOS_DESDE en adelante; antes, aviso.
+EXTREMOS_K = 8
+RAZONES_MIN = 1
+VALOR_K = 3
+EXTREMOS_DESDE = "2026-12-06"
 PCT = re.compile(r"%|por ?ciento|porcentaje|de cada 100", re.I)
 
 
@@ -174,7 +184,22 @@ def forma_relieve(trabajo):
     for m in mapas:
         orden = sorted(m["valores"].items(), key=lambda kv: -kv[1])
         m["ranking"] = [{"id": k, "nombre": nombres.get(k, k), "valor": v} for k, v in orden]
+        m["extremos"] = extremos(m)
+    escenas.append({"id": "R7", "nombre": "Los extremos y sus razones", "serie": principal["serie"],
+                    "arriba": [r["nombre"] for r in principal["extremos"]["arriba"]],
+                    "abajo": [r["nombre"] for r in principal["extremos"]["abajo"]], "razones_min": RAZONES_MIN})
     return {"modo": "relieve", "mapas": mapas, "escenas": escenas}, []
+
+
+def extremos(m):
+    """Los K de arriba y los K de abajo del ranking de un mapa (RL5): K = EXTREMOS_K, o la mitad de las unidades si hay
+    menos de 2×K. Un empate en la frontera entra (el que vale lo mismo que el K-ésimo también es de ese extremo)."""
+    r = m["ranking"]
+    k = min(EXTREMOS_K, len(r) // 2)
+    if not k:
+        return {"k": 0, "arriba": [], "abajo": []}
+    techo, piso = r[k - 1]["valor"], r[-k]["valor"]
+    return {"k": k, "arriba": [x for x in r if x["valor"] >= techo], "abajo": [x for x in r if x["valor"] <= piso]}
 
 
 def forma_pueblo(trabajo):
@@ -333,6 +358,100 @@ def gates(g, trabajo, modo):
             u = id_unidad(an.get("texto"), D)
             if u and u != uid:
                 fallas.append("RL4 escena %s: la etiqueta «%s» va pegada a %s, que es otra unidad" % (e.get("n"), an.get("texto"), an["sigue"]))
+    f5, a5 = gates_extremos(g, trabajo, F)
+    st = leer(os.path.join(trabajo, "video3d.json"), {}) or {}
+    avisos += a5
+    if str(st.get("fecha") or "") >= EXTREMOS_DESDE:
+        fallas += f5
+    else:
+        avisos += ["(aviso: el TRABAJO es anterior a %s) %s" % (EXTREMOS_DESDE, x) for x in f5]
+    return fallas, avisos
+
+
+def _norm(s):
+    return " %s " % " ".join(slug(s).split("-"))
+
+
+def nombrada(u, escenas):
+    """¿La voz nombra la unidad u ({id, nombre})? El departamento de Guatemala (gt01) se confunde con el país: cuenta con
+    «departamento de Guatemala», «la capital» o «Guatemala» en una escena que pega una etiqueta a esa unidad."""
+    n = _norm(u["nombre"])
+    for e in escenas:
+        t = _norm(e.get("texto") or "")
+        if u["id"] != "gt01":
+            if n in t:
+                return True
+            continue
+        if " departamento de guatemala " in t or " la capital " in t:
+            return True
+        pega = any(str(an.get("sigue") or "").lower().endswith("." + u["id"]) for an in e.get("anotaciones") or [])
+        if pega and n in t:
+            return True
+    return False
+
+
+def razones(trabajo):
+    """{id: hecho} de los verificacion_*.json con `razon` (arriba | abajo) y estado que se puede afirmar."""
+    out = {}
+    for n in sorted(os.listdir(trabajo)) if os.path.isdir(trabajo) else []:
+        if not (n.startswith("verificacion") and n.endswith(".json")):
+            continue
+        for h in (leer(os.path.join(trabajo, n), {}) or {}).get("hechos") or []:
+            if isinstance(h, dict) and h.get("razon") in ("arriba", "abajo") and h.get("estado") in ("confirmado", "una_fuente"):
+                out.setdefault(h["id"], h)
+    return out
+
+
+def gates_extremos(g, trabajo, F):
+    """RL5 los extremos nombrados · RL6 sus razones (usuario, 2026-12-07)."""
+    fallas, avisos = [], []
+    escenas = g.get("escenas") or []
+    principal = next((m for m in F["mapas"] if m["serie"] == next((e["serie"] for e in F["escenas"] if e["id"] == "R7"), None)), None)
+    if not principal or not principal.get("extremos", {}).get("k"):
+        return fallas, avisos
+    ex = principal["extremos"]
+    for lado in ("arriba", "abajo"):
+        faltan = [u["nombre"] for u in ex[lado] if not nombrada(u, escenas)]
+        dichos = len(ex[lado]) - len(faltan)
+        if dichos < ex["k"]:
+            fallas.append("RL5 la voz nombra %d de los %d de %s (%s): faltan %s. El relieve dice quiénes están en cada extremo, "
+                          "no solo el primero y el último" % (dichos, ex["k"], "arriba" if lado == "arriba" else "abajo",
+                                                             "los más altos" if lado == "arriba" else "los más bajos", ", ".join(faltan)))
+    R = razones(trabajo)
+    usados = {i for e in escenas for i in (e.get("hechos") if isinstance(e.get("hechos"), list) else [])} | set(g.get("hechos_voz") or [])
+    for lado in ("arriba", "abajo"):
+        dados = sorted(i for i in usados if (R.get(i) or {}).get("razon") == lado)
+        if len(dados) < RAZONES_MIN:
+            disp = sorted(i for i, h in R.items() if h["razon"] == lado and i not in dados)
+            fallas.append("RL6 el guion explica %d razón(es) de por qué los de %s están %s (hechos con `razon: \"%s\"` en `hechos` de una "
+                          "escena); pide ≥ %d%s" % (len(dados), lado, "arriba" if lado == "arriba" else "abajo", lado, RAZONES_MIN,
+                                                    "; verificadas y sin usar: " + ", ".join(disp) if disp else
+                                                    "; los verificacion_*.json no traen ninguna: falta investigarlas"))
+    # RL7: el valor de las 3 puntas de cada lado, dicho y en pantalla; el de los demás del extremo, en su etiqueta
+    for lado in ("arriba", "abajo"):
+        orden = ex[lado] if lado == "arriba" else list(reversed(ex[lado]))
+        for i, u in enumerate(orden):
+            vs = {("%g" % u["valor"]), ("%.1f" % u["valor"])}
+            vs |= {v.replace(".", ",") for v in vs}
+            if i < VALOR_K:
+                dicho = any(nombrada(u, [e]) and any(re.search(r"(?<![\d.,])%s(?![\d])" % re.escape(v), e.get("texto") or "") for v in vs) for e in escenas)
+                cifra = any(str(c.get("cifra")) == principal["cifras"].get(u["id"]) or
+                            (str(c.get("valor")) in vs and u["nombre"].lower() in str(c.get("rotulo") or "").lower())
+                            for e in escenas for c in e.get("cifras") or [])
+                if not (dicho and cifra):
+                    fallas.append("RL7 %s (%s, puesto %d %s): su valor va %s; las %d puntas de cada lado llevan su valor en la voz, en la "
+                                  "misma frase que su nombre, y en `cifras` (con su `cifra` %s)" % (
+                                      u["nombre"], u["valor"], i + 1, "de arriba" if lado == "arriba" else "de abajo",
+                                      " y ".join(x for x, ok in (("en la voz", dicho), ("en pantalla", cifra)) if not ok) and
+                                      "sin decir " + " ni ".join(x for x, ok in (("en la voz", dicho), ("en pantalla", cifra)) if not ok),
+                                      VALOR_K, principal["cifras"].get(u["id"])))
+            else:
+                en_mapa = any((str(k.get("lugar") or k.get("sigue") or "").lower().endswith("." + u["id"]))
+                              and any(v in "%s %s" % (k.get("texto") or "", k.get("sub") or "") for v in vs)
+                              for e in escenas for k in (e.get("marcas") or []) + (e.get("anotaciones") or []))
+                if not en_mapa:
+                    avisos.append("RL7 %s (%s): su valor puede ir en la etiqueta del mapa (`sub: \"%s\"` en su marca), sin decirlo"
+                                  % (u["nombre"], u["valor"], u["valor"]))
     return fallas, avisos
 
 
@@ -346,6 +465,9 @@ def resumen(F):
             L.append("serie %s · %s%s · %s · %s %s" % (m["serie"], m["nivel"], " " + m["departamento"] if m["departamento"] else "", m["anio"],
                                                      m.get("unidad") or "", "· país %s" % m["nacional"]["valor"] if m.get("nacional") else ""))
             L.append("  peores: " + ", ".join("%s %s" % (r["nombre"], r["valor"]) for r in m["ranking"][:5]))
+            if m.get("extremos", {}).get("k"):
+                L.append("  RL5 · los %d de arriba: %s" % (m["extremos"]["k"], ", ".join("%s %s" % (r["nombre"], r["valor"]) for r in m["extremos"]["arriba"])))
+                L.append("  RL5 · los %d de abajo: %s" % (m["extremos"]["k"], ", ".join("%s %s" % (r["nombre"], r["valor"]) for r in m["extremos"]["abajo"])))
             L.append("  valores: " + json.dumps(m["valores"], ensure_ascii=False))
     else:
         L.append("números que el pueblo puede mostrar: " + ", ".join(sorted(F["permitidos"], key=int)))

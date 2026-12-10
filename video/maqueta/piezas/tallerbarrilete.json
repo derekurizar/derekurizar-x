@@ -1,0 +1,178 @@
+{
+ "tipo": "tallerbarrilete",
+ "clase": "pieza",
+ "cuando": "el taller nocturno de un barrilete gigante: patio con focos, el lienzo en el suelo que se colorea con pliegos, gente, goma y cañas (`noche`: de noche)",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del lienzo (un lugar del mundo o [x, y] en metros en un esquema). Va mejor sobre una base lisa y sin `ambiente` a 25 m a la redonda; el `ambiente` automático de la receta esquiva solo ~24 m alrededor del lienzo: para despejar el arco de una cámara a 20–40 m, declara la pieza `ambiente` con `evitar` (la huella del taller [x, y, 25] y unos círculos sobre ese arco)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 90,
+   "descripcion": "hacia dónde queda el muro de la casa (el fondo, con el haz de cañas) desde el lienzo (grados; 0 = este, 90 = norte); el patio se abre del lado contrario. El taller de frente: mira «lienzo», azimut ≈ rumbo − 90 (± 30), elevación 10–15° (más alto, la lámina tapa el lienzo), dist 1.6–2.2 × diametro_m; el frente del color de cerca: mira «lienzo», dist 8–12, elevación 25–40°; el haz de cañas: mira «canas»; desde arriba, con `techo` ≤ 0.4"
+  },
+  "diametro_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    4,
+    22
+   ],
+   "defecto": 16,
+   "descripcion": "el diámetro del lienzo en metros (redondo como forma genérica, con el borde que ondula apenas; el patio crece con él)"
+  },
+  "gente": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    4,
+    12
+   ],
+   "defecto": 8,
+   "descripcion": "cuántas personas trabajan: dos pegan pliegos en cuclillas en el frente de lo coloreado (se corren con él), una forra el borde, dos preparan en la mesa de la goma, una lleva pliegos de la mesa al frente, una mira el diseño y señala; las demás, en cuclillas en el borde. Sin número en pantalla"
+  },
+  "mujeres": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 3,
+   "descripcion": "cuántas de `gente` son mujeres (objeto mujer): grupo mixto genérico, no atribuido a un grupo real; 0 = solo `persona`"
+  },
+  "colorear": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.5,
+   "descripcion": "cuánto del diseño ya tiene sus pliegos (0–1): doce gajos que se llenan uno tras otro, del centro al borde y de vuelta. La fase «colorear» (evento `fase`) manda sobre este valor"
+  },
+  "forro": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.15,
+   "descripcion": "qué tramo del borde lleva ya el forro de lazo por dentro y la pita encima (0–1 de la vuelta, desde el borde del frente). La fase «forro» manda"
+  },
+  "canas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "alguien entra por el frente con un haz de cañas al hombro (0 = no está; 0–0.82 camina hasta la pila; 0.85–1 lo deja encima). La fase «canas» manda: con el evento `fase` {nombre: \"canas\", de: 0, a: 1, dur: 6–9}"
+  },
+  "techo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto del patio cubre el techo de lámina, desde el muro del fondo (1 = todo, sobre el lienzo; 0 = sin techo ni focos). Para tomas desde arriba, ≤ 0.4"
+  },
+  "noche": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la noche del taller en un mundo de día (0 = como siempre): los focos colgados se encienden con su charco de luz sobre el lienzo (la fila que el techo no cubre cuelga de un cable de muro a muro, así que también con `techo` bajo), las ventanas de la casa se prenden y el patio, los muros, el techo y el suelo alrededor quedan en penumbra (más oscuro cuanto más cerca de 1; vuelve a nada a 40 m del borde del lienzo). Con un mundo de hora noche no hace falta: ya se encienden solos. 0.8–1 para «trabajan de noche». No oscurece a las personas ni al `ambiente` de la receta"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el giro y el tono de cada pliego, las cañas, los montones, el borde del lienzo y los vecinos"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "mujer"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "lienzo",
+  "azimut": -20,
+  "elevacion": 13,
+  "dist": 28
+ },
+ "ejemplo": {
+  "id": "taller",
+  "tipo": "tallerbarrilete",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 90,
+  "diametro_m": 16,
+  "gente": 8,
+  "mujeres": 3,
+  "colorear": 0.45,
+  "forro": 0.15,
+  "canas": 0,
+  "techo": 0.35,
+  "noche": 1,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el lienzo redondo en el suelo: papel base, la traza del diseño (anillos y gajos genéricos) y los pliegos de papel de china de colores, cada uno con su giro y su tono, que llenan el diseño por secciones (con tonos oscuros que se mezclan)",
+  "el forro de lazo por dentro de un tramo del borde y la pita encima",
+  "la mesa de la goma (tablones sobre caballetes) con cubetas de goma, montones de pliegos de colores encima y en el piso, y un banco",
+  "el haz de cañas secas apilado contra el muro del fondo sobre tacos, con sus amarres, y cañas recostadas en la esquina con sus nudos",
+  "el patio: piso de torta en losas con su sardinel, techo de lámina acanalada a un agua sobre cerchas de montantes y diagonales, costaneras y postes",
+  "focos colgados de su cable sobre el lienzo (de noche, o con `noche`, encendidos y con su charco de luz en el piso; sin techo encima, de un cable de muro a muro sobre dos tubos)",
+  "la casa al fondo con puerta y ventanas enrejadas (encendidas de noche), muros de block a los lados con pilastras e hiladas",
+  "techos de los vecinos detrás de los muros, árboles y la tierra del frente",
+  "gente (hombres y mujeres, genéricos) pegando pliegos en cuclillas, forrando el borde, en la mesa, llevando pliegos y señalando el diseño",
+  "con `noche` en un mundo de día: el patio, los muros, el techo y el suelo alrededor en penumbra, y el lienzo iluminado al centro"
+ ],
+ "animado": "las fases «colorear» (los pliegos aparecen uno a uno por gajos), «forro» (la banda y la pita avanzan por el borde) y «canas» (alguien entra con un haz de cañas al hombro y lo deja en la pila); quienes pegan se corren con el frente del color, con su cubeta al lado; uno va y viene de la mesa al frente con pliegos en las manos; en la mesa las manos barren; alguien gesticula señalando el diseño; de noche (o con `noche`) los focos tiemblan apenas",
+ "gente": true,
+ "distancia_m": [
+  6,
+  70
+ ],
+ "caja_m": [
+  36,
+  32,
+  6
+ ],
+ "poses": [
+  "cuclillas",
+  "clasificar",
+  "caminar",
+  "de_pie",
+  "gesticular"
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "version": 1,
+ "fecha": "2026-12-07T00:25:40",
+ "momento": "entrega",
+ "nucleo": {
+  "video/maqueta/motor.js": "8997aafe4bc5700bedf5e399c3291da0a873fed8",
+  "video/maqueta/capa.js": "88ebedcb524d7b469822678c3f7f4178dac5e676"
+ },
+ "tipos": {
+  "actor": {
+   "video/maqueta/piezas/actor.js": "5e871e510384d9920d16592a0ad573a4b8dae7a8",
+   "video/maqueta/piezas/actor.json": "96c8cd17fcd9a47755bd7d2556cfb07959cd7ed2",
+   "scripts/maqueta_tipos/actor.py": "42c18f8efebd38db64c5964cae4256d104766ae9"
+  },
+  "ambiente": {
+   "video/maqueta/piezas/ambiente.js": "393c5fe3f4b7c9c3d7e896e6c7657c691f7bfe87",
+   "video/maqueta/piezas/ambiente.json": "672d292ec7ba1518773b62f2cab0de645b94fb68",
+   "scripts/maqueta_tipos/ambiente.py": "801244ff665fa50a4f4f2d76662e95454bbd42e6"
+  },
+  "bosquenuboso": {
+   "video/maqueta/piezas/bosquenuboso.js": "8caf6623c00dbeee84d13cef8f09c0e23f7fc31e",
+   "video/maqueta/piezas/bosquenuboso.json": "cce0d475a7c3f3e1c79ac7b30c1be0efe4d1d32a",
+   "scripts/maqueta_tipos/bosquenuboso.py": "ea23ed9150e1f750942d879f20be61b4c8d13992"
+  },
+  "carro": {
+   "video/maqueta/objetos/carro.js": "e6fd84ff7a4f28f9266744ed40dffd5977da843b",
+   "video/maqueta/objetos/carro.json": "82c524844dcfd083bef241c0ebae46b7945b7698"
+  },
+  "esquema": {
+   "video/maqueta/mundos/esquema.js": "8ae6f20853c0f1f4a7c3b3e6d8f0c7074b8822ec",
+   "video/maqueta/mundos/esquema.json": "34fb2b376e374c75ac84a007d7947cfb429023b5",
+   "scripts/maqueta_tipos/esquema.py": "b191d4a386a54e4f49ac2e1f60313e012f228864"
+  },
+  "fase": {
+   "video/maqueta/eventos/fase.js": "1a3a5c693331d8a8b4c1226499127e5af50b94b0",
+   "video/maqueta/eventos/fase.json": "38ddf9623f5012d8bc030bdf0de2ee47705e03f8",
+   "scripts/maqueta_tipos/fase.py": "7974d3b9b491a4ebf24cf7c8fa60b551242969fa"
+  },
+  "laderaaltitud": {
+   "video/maqueta/piezas/laderaaltitud.js": "71b5e4698a818488764a732ffac867f891a9c79d",
+   "video/maqueta/piezas/laderaaltitud.json": "700ef0f100e99842698ba525215c93583537b7df",
+   "scripts/maqueta_tipos/laderaaltitud.py": "de0f480ed03e483bfdce4e9cb14b84d5e5701ff9"
+  },
+  "pais": {
+   "video/maqueta/mundos/pais.js": "b32d6ba0a45aa1f7f00238215ab90bd23e884103",
+   "video/maqueta/mundos/pais.json": "8dc09d182a40c7abb85b5d620764397100787d2d",
+   "scripts/maqueta_tipos/pais.py": "3ce1fbc0cac2fbcb52dbcf14532a276854ef1a4e"
+  },
+  "pulso": {
+   "video/maqueta/anotaciones/pulso.js": "83b1c3e69be52fc640c0e28cb2efc80d79507974",
+   "video/maqueta/anotaciones/pulso.json": "a82d92eee64ef65d94ef9fb3e7da28a9b42ade1e",
+   "scripts/maqueta_tipos/pulso.py": "d32f0116085642f700ef5fc55db1abb0a9fbc234"
+  },
+  "quetzal": {
+   "video/maqueta/objetos/quetzal.js": "1f20d0a23d8860e41442e88921c2463a99b0d083",
+   "video/maqueta/objetos/quetzal.json": "255e046cfb4b7c59e36e672267ee610cd04eed22"
+  },
+  "resaltar": {
+   "video/maqueta/eventos/resaltar.js": "8bb2f24187931d9a05190e7f931762bbf5265c83",
+   "video/maqueta/eventos/resaltar.json": "50872c538c1a97c8f990b6bd838ae542e15b76c7",
+   "scripts/maqueta_tipos/resaltar.py": "3ae57d93ee7593b9ec9fe01f93df170665851d03"
+  },
+  "zonabaja": {
+   "video/maqueta/piezas/zonabaja.js": "9b7c6aab05ca3aabd04283528e7c9987bc9c758b",
+   "video/maqueta/piezas/zonabaja.json": "1ef9dfb2f021aec3a596de8a9616af713700cacc",
+   "scripts/maqueta_tipos/zonabaja.py": "11885b3b2650aa04575487290eafe8ff958a3a6f"
+  }
+ }
+}

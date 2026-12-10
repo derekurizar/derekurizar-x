@@ -1,8 +1,10 @@
 ---
-description: "El mapa de un dato — la saga de /video-3d en modo relieve (9:16 + 4:5, 45–60 s): los 22 departamentos (o los municipios de UNO) vistos desde arriba en un gradiente, con su nombre, y el peor que se levanta; sin pista busca, verifica y elige el tema solo (uso — /relieve [tema|pista] [sin-voz])"
+description: "El mapa de un dato — la saga de /video-3d en modo relieve (9:16 + 4:5, 75–100 s): los 22 departamentos (o los municipios de UNO) vistos desde arriba en un gradiente, con su nombre, el peor que se levanta, los 8 de cada extremo y por qué están ahí; sin pista busca, verifica y elige el tema solo (uso — /relieve [tema|pista] [sin-voz])"
 ---
 
 # /relieve $ARGUMENTS
+
+**Las decisiones del usuario se preguntan con AskUserQuestion** (`referencias/fragmentos/preguntas.md`; usuario, 2026-12-07): el texto previo da las rutas, lo comprobado y la recomendación; la decisión va en la herramienta, nunca en una lista que termina en «dime cuál».
 
 - `anuncio:<marca>` o `anuncio:libre` (el espacio sin anunciante): **solo si viene en los argumentos**, tras la entrega normal sigue `referencias/fragmentos/anuncio.md` (el video se vuelve a grabar con la pausa de anuncio y se guarda la versión sin él). Sin el sufijo no hay anuncio: no lo propongas ni lo añadas.
 
@@ -11,7 +13,11 @@ pueblo y relieve») con estas diferencias. Usuario, 2026-11-19: **sin barras**; 
 con su forma y su nombre, y se tiene que entender cuál tiene el problema. **El país va siempre por departamento; por
 municipio, el mapa entra a UN departamento en grande (nunca los 340).** La escena la elige la forma del dato
 (`scripts/video3d_modos.py`): gradiente (R1), peor que el país (R2), uno por uno (R3), el peor se levanta (R4, el gancho),
-mejoró o empeoró (R5, dos años) y un departamento por dentro (R6, municipios).
+mejoró o empeoró (R5, dos años), un departamento por dentro (R6, municipios) y los extremos con sus razones (R7).
+Usuario, 2026-12-07: **no solo el dato: por qué.** La voz nombra **los 8 de arriba y los 8 de abajo** (por municipio, la
+mitad si hay menos de 16) y explica, con hechos verificados, por qué los primeros son los primeros y los últimos los
+últimos con **una razón verificada por lado** (RL5–RL6; basta una, para no alargar). **Los 3 de cada punta llevan
+su valor dicho y en pantalla**; los demás del extremo, el dato en su etiqueta del mapa cuando se pueda (RL7). 75–100 s.
 
 1. **Tema.** Con argumento, ese es el tema (o la pista; si nombra un departamento y el dato existe por municipio, es R6).
    **Sin argumento:** lanza UN `ideas-explorador` con esta directiva: «Propón 5 indicadores de Guatemala publicados para
@@ -20,12 +26,19 @@ mejoró o empeoró (R5, dos años) y un departamento por dentro (R6, municipios)
    (R6). Confirma con ≤ 1 fetch la tabla por departamento. No repitas los de `memoria/videos3d.json` con `modo: relieve`.
    Escribe sesiones/_ideas/<fecha>/relieve.json [{tema, indicador, fuente, url, anio, otra_edicion, por_municipio,
    interes 1–5}]». Elige el de mayor interés, díselo al usuario en una línea y sigue.
-2. **Preparar:** `python3 scripts/video3d.py preparar <slug> --tema "<tema>" --modo relieve --musica-tema <tema> --duracion 50`.
+2. **Preparar:** `python3 scripts/video3d.py preparar <slug> --tema "<tema>" --modo relieve --musica-tema <tema> --duracion 90`.
 3. **Investigación** (agentes de /historia), con este brief añadido: «Una cifra por departamento (los 22) o por
    municipio (todos los del departamento), de la MISMA tabla, edición y año; cada una con `serie` (id de la tabla y el
    año), `clave` (el código GT01–GT22, el nombre del departamento, o «Municipio, Departamento») y la cita de su fila
    guardada con `historia.py leer`; más la del país con `clave: nacional`. Tasa por habitante con su denominador INE del
    mismo año (`calculo`); un absoluto solo si la voz lo pide. Sin las 22 no hay mapa.» Suma con `datos --sumar`.
+   **Y un eje `razones`** (RL6), con este brief: «Por qué los más altos están arriba y los más bajos abajo: hechos con
+   fuente (estudios, informes del observatorio o la institución que publica la tabla, academia, prensa de investigación)
+   que expliquen el patrón de cada extremo: geografía, rutas, economía, estructura de la población, cómo se registra el
+   dato. Cada hecho lleva `razon: \"arriba\"` o `\"abajo\"`, `unidades` (los departamentos a los que aplica) y su cita
+   guardada con `historia.py leer`; ≥ 2 por lado (el guion usa una). Una explicación de un analista es `una_fuente` y se atribuye («según
+   …»); nunca una razón deducida del mapa. Si un extremo no tiene explicación publicada, se dice qué tienen en común sin
+   causalidad.» Los extremos salen de `video3d.py forma` (corre `forma` en cuanto estén las 22 cifras).
 4. **La forma:** `python3 scripts/video3d.py forma <TRABAJO>` → `forma.json` (los mapas, el ranking, los `valores` exactos
    que la pieza `mapadato` lleva y las escenas). Ids: `python3 scripts/video3d_modos.py ids [--departamento GTxx]`.
 5. **Workflow `video3d`** con `modo: "relieve"`: el director lo recibe como su guía de saga

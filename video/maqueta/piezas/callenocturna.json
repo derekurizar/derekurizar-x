@@ -1,0 +1,184 @@
+{
+ "tipo": "callenocturna",
+ "clase": "pieza",
+ "cuando": "cuadra genérica de vida nocturna sin marcas: bares y un club con neones sin texto, terraza con gente, fila con guardia, faroles y patrulla opcional; calma",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el pie de las fachadas, al medio de la cuadra (un lugar del mundo, o [x, y] en metros en un esquema): los locales ocupan 11 m hacia atrás; la acera 5.2 m, la calle 12 m (carril de estacionamiento y dos carriles) y la acera de enfrente 4 m hacia adelante; a lo largo, de 35 m (4 locales) a 49 m (6), más un vecino de 8 m en cada punta"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde miran las fachadas (la calle), en grados (0 = este, 90 = norte). Cuadro cero del gancho, plano medio desde la calle hacia las fachadas: azimut ≈ rumbo + 90…115, elevación 8–14°, dist 18–26, mirando a «<id>.terraza» o «<id>.club». La patrulla que pasa: azimut ≈ rumbo + 120…150, elevación 12–18°, dist 16–22, mirando a «<id>.calle» con `patrulla_t` en el segundo de la frase. Cierre, la cuadra abierta: azimut ≈ rumbo + 60…80 (o + 120), elevación 22–32°, dist 45–60, mirando a «<id>.acera»"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.8,
+    1.5
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: la gente 1.75 m, la planta baja 4 m, un segundo piso 3.2 m más)"
+  },
+  "locales": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    4,
+    6
+   ],
+   "defecto": 5,
+   "descripcion": "cuántos locales seguidos, en este orden a lo largo de la acera: bar, restaurante-bar con terraza, club nocturno, bar, barra abierta a la acera, bar (con 4 quedan los cuatro primeros)"
+  },
+  "gente": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 2,
+   "descripcion": "la densidad de gente: 0 = solo quien atiende, 1 = poca, 2 = una noche normal, 3 = llena (gente de pie en las mesas altas de la terraza, clientes en las barras y de 0 a 6 peatones por las aceras)"
+  },
+  "fila": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 4,
+   "descripcion": "cuántas personas esperan en la fila del club, junto al cordón; cada 9 s la de adelante entra, las demás avanzan y llega una nueva por la acera"
+  },
+  "guardias": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "guardias de seguridad privada en la puerta del club: camisa clara, chaleco oscuro con franja y radio; sin arma. El primero hace pasar a quien entra"
+  },
+  "patrulla": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "una patrulla genérica de policía (sedán de dos tonos, sin rótulo ni escudo) con su barra de luces azul y roja suave"
+  },
+  "patrulla_modo": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "pasa",
+    "estacionada"
+   ],
+   "defecto": "pasa",
+   "descripcion": "«pasa»: avanza despacio (3.2 m/s) por el carril de acá, a lo largo de la cuadra; «estacionada»: parada junto al bordillo, 8 m antes de la puerta del club"
+  },
+  "patrulla_t": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    -600,
+    600
+   ],
+   "defecto": 0,
+   "descripcion": "con «pasa»: el segundo en que la patrulla va frente al centro de la cuadra (ponlo en el segundo de la frase; entra ≈ 9–11 s antes y sale ≈ 9–11 s después; da la vuelta cada ≈ 20–23 s)"
+  },
+  "balizas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la barra de luces de la patrulla destella despacio, roja y azul, y tiñe el asfalto (false = apagada)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el color de cada neón y de cada fachada, la forma de los rótulos (copa, anillo, onda, flecha), qué ventanas están encendidas, las camisas, los carros parados"
+  }
+ },
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "carro"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "terraza",
+  "azimut": 112,
+  "elevacion": 12,
+  "dist": 26
+ },
+ "ejemplo": {
+  "id": "cuadra",
+  "tipo": "callenocturna",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "locales": 5,
+  "gente": 2,
+  "fila": 4,
+  "guardias": 1,
+  "patrulla": true,
+  "patrulla_modo": "pasa",
+  "patrulla_t": 3,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "4–6 locales seguidos de una y dos plantas, sin texto, marcas ni números",
+  "bares con vidriera cálida, barra, contrabarra con botellas iluminadas, lámparas colgantes, quien atiende y clientes de pie",
+  "restaurante-bar con el frente abierto, toldo con guirnalda de focos, tarima con barandal de jardineras y mesas altas con gente conversando",
+  "club nocturno de fachada oscura de listones, marco y rombo de neón, marquesina con focos y rótulo de bandera con círculos de luz",
+  "cordón de postes con su cuerda, la fila que avanza y guardias de seguridad privada con chaleco oscuro (sin arma)",
+  "barra abierta a la acera con la cortina enrollada arriba y bancos altos",
+  "rótulos de neón de formas abstractas (copa, anillo, onda, flecha) con su halo y el lavado de luz en la fachada",
+  "segundos pisos con ventanas encendidas, cortinas, un balcón, tinacos y aires en los techos",
+  "dos vecinos más altos con la cortina metálica bajada",
+  "acera de losetas, bordillo, faroles de brazo con su charco de luz, dos árboles",
+  "calle con carril de estacionamiento, carros parados, dos carriles con su raya, la acera de enfrente con su seto",
+  "patrulla genérica opcional, de dos tonos y sin rótulo, con barra de luces roja y azul"
+ ],
+ "animado": "la gente conversa y bebe en la terraza y en las barras; cada 9 s la primera de la fila entra al club (el guardia hace pasar), la fila avanza y llega alguien nuevo; peatones por las dos aceras; un carro pasa por cada carril; la patrulla pasa despacio con su baliza suave; los neones y los focos respiran apenas",
+ "gente": true,
+ "distancia_m": [
+  12,
+  70
+ ],
+ "caja_m": [
+  57,
+  32,
+  12
+ ],
+ "poses": [
+  "atender",
+  "sorber",
+  "hablar",
+  "gesticular",
+  "de_pie",
+  "caminar"
+ ]
+}

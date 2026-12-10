@@ -79,7 +79,7 @@ lo escribe y lo registra; si te devuelve `reutilizado`, usa el tipo que ya exist
 La directiva dice «SERIE 3D … PARTE N DE M» y trae sus reglas; el digesto, lo que ya contaron las otras partes.
 `guion.serie`, el kicker «Parte N de M» en el titular del gancho, lo nuevo de esta parte (≤ 2 hechos ya contados, en
 una frase), el mismo estilo global y, si se puede, el mismo mundo de país de la parte 1, los captions de TikTok, Instagram y Facebook con «Parte N de M», sin `shorts` (la parte no va a YouTube y puede durar
-hasta 360 s) (y «Empieza por la Parte 1, fijada en mi perfil» desde la 2) y, si no es la última, `invitacion` en la escena de
+hasta 180 s) (y «Empieza por la Parte 1, fijada en mi perfil» desde la 2) y, si no es la última, `invitacion` en la escena de
 cierre: la última oración de la voz, tras la frase final («Sígueme: en la segunda parte, …»).
 
 ## Lo que no se negocia
@@ -94,6 +94,9 @@ cierre: la última oración de la voz, tras la frase final («Sígueme: en la se
   dibuja. Una cámara rasante puede pegar dos cosas que están lejos, una onda puede dibujar una hipótesis como un hecho
   y unas flechas largas dicen que todo ese tramo se movió: se revisa en el storyboard. **Lo que se mueve no inventa
   datos**: un tráfico o una multitud ilustran; si un número se lee en pantalla, pasa por una cifra verificada (C3D5).
+- **Un plan que cambió no se cuenta como lo que existe** (H38, 2026-12-08, capital-1776; `guion --check`): si una escena ancla un hecho
+  con `desenlace.cambio`, la voz nombra lo que lo reemplazó (`desenlace.nombra`) antes de unirlo con el presente, y la
+  maqueta no presenta el plan como la ciudad construida.
 - **Lo que no se verificó no se dice** (usuario, 2026-11-21; H37 en `guion --check`, m504): ni «no se sabe», ni «nunca
   se publicó», ni «sigue en disputa», en la voz, la pantalla, el `final`, los cierres candidatos o los captions. Cada
   escena que afirma algo sin número lleva `hechos: [ids]` de los `verificacion_*.json` (o el guion, `hechos_voz`); un

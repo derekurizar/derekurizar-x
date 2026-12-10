@@ -1,7 +1,7 @@
 # /serie: un tema en 2–3 partes
 
 Las series convierten vistas en seguidores: quien ve la Parte 1 y quiere la 2 sigue la cuenta. `/serie` cuenta un tema
-en **2–3 partes de hasta 6 min** con **una sola investigación** y un **plan versionado**, sobre uno de dos motores.
+en **2–3 partes de hasta 3 min** (desde el 2026-12-08; el tope de Instagram) con **una sola investigación** y un **plan versionado**, sobre uno de dos motores.
 
 ## Partes largas, sin YouTube (decisión del usuario, 2026-12-05)
 
@@ -9,10 +9,10 @@ Las partes **no se suben a YouTube** (ni como Shorts): van a TikTok, Instagram y
 **solo el video completo**, el montaje 16:9 de `/youtube-long` cuando la serie está entregada. Sin el techo de 180 s de
 Shorts, una serie se cuenta en menos partes y más largas:
 
-- **2–3 partes** (también en modo caso). `serie.py preparar --duracion S` fija el **objetivo** de cada parte: 240 s por
-  defecto, 300 s en caso o con 2 partes; va de ⌈600/M⌉ a 300 s, porque las partes juntan ≥ 600 s
-  (`video.SERIE_TOTAL_MIN_S`, SE1) para que el montaje de `/youtube-long` llegue a sus 8 min (YT7) tras los cortes.
-- De ese objetivo sale todo (`video.rangos_parte`): mínimo 0.8×, aviso 1.1×, falla min(1.2×, **360 s**,
+- **2–3 partes** (también en modo caso). `serie.py preparar --duracion S` fija el **objetivo** de cada parte: 150 s por
+  defecto, de 90 a 150 s (`video.PARTE_OBJETIVO_MIN_S`–`MAX_S`). La serie ya no junta un mínimo (2026-12-08): lo que le
+  falte al montaje de `/youtube-long` para sus 8 min (YT7) lo agrega con información nueva.
+- De ese objetivo sale todo (`video.rangos_parte`): mínimo 0.8×, aviso 1.1×, falla min(1.2×, **180 s**,
   `PARTE_SERIE_MAX_S`); palabras a 145 por minuto (±13 %); hechos (4 por cada 90 s; caso, 8 por cada 130 s), hilos
   (hasta 6) y escenas (`escenas_max_parte`: 19 por cada ≈ 170 s; la voz va por secuencias y lotes de 3 nodos, así que el
   viejo tope de 20 nodos ya no aplica).
@@ -99,13 +99,13 @@ investigación que la sostienen), en lugar de `periodo`, `actos`, `espina` e `hi
 
 | Gate | Dónde | Qué comprueba |
 |---|---|---|
-| SE1 | `serie.py plan --check` | 2–3 partes en orden (3–5 en una serie anterior al 2026-12-05) que juntan ≥ 600 s con su objetivo, cada una con título (≤ 6 palabras), pregunta, periodo (o mecanismo con su frase, intuición y ejes), actos y espina (historia), 1–4 hilos sin ids repetidos entre partes, 1–3 revelaciones; con /historia, además H8 sobre el encuadre que tendrá cada parte (títulos de acto ≤ 4 palabras, espina, hilos; m420), antes de aprobar el plan |
+| SE1 | `serie.py plan --check` | 2–3 partes en orden (3–5 en una serie anterior al 2026-12-05), cada una con título (≤ 6 palabras), pregunta, periodo (o mecanismo con su frase, intuición y ejes), actos y espina (historia), 1–4 hilos sin ids repetidos entre partes, 1–3 revelaciones; con /historia, además H8 sobre el encuadre que tendrá cada parte (títulos de acto ≤ 4 palabras, espina, hilos; m420), antes de aprobar el plan |
 | SE2 | `serie.py plan --check` | la cadena de puentes: el puente de la parte N comparte raíz con la pregunta de la N+1; la última no tiene puente; ningún puente dice un número de una revelación posterior; los periodos van en orden y no se pisan (ni comparten un mes sin día) |
 | SE3 | `serie.py cobertura --check` | ≥ 4 hechos publicables por cada 90 s de parte en su periodo (historia); ≥ 2 afirmaciones o cifras por cada 90 s en sus ejes (temario) |
 | SE4 | `guion --check` de la parte | cada parte se entiende sola: sin «como vimos», «en la parte anterior», «en el video anterior» |
 | SE5 | `guion --check` | paleta y música de la serie |
 | SE6 | `guion --check` | partes 1…M−1: cierre forma `puente` cuya frase final deja la pregunta del puente; la última: sin puente y sin hilos que pasen |
-| SE7 | `guion --check` | de 0.8× a 1.2× el objetivo de la parte, nunca más de 360 s (< 61 s falla: TikTok Creator Rewards; bajo el mínimo, aviso); antes del 2026-12-05, 75–110 s (caso 115–150); el video real además pasa el piso de 61 s |
+| SE7 | `guion --check` | de 0.8× a 1.2× el objetivo de la parte, nunca más de 180 s (< 61 s falla: TikTok Creator Rewards; bajo el mínimo, aviso); antes del 2026-12-05, 75–110 s (caso 115–150); el video real además pasa el piso de 61 s |
 | SE8 | `guion --check` | captions de TikTok, Instagram y Facebook que abren con «Serie · Parte N de M: <título>»; en las partes 2…M, esos tres captions dicen que la Parte 1 está fijada en el perfil; sin Shorts (antes del 2026-12-05, el título de Shorts con «(N/M)») |
 | SE9 | `guion --check` | partes 1…M−1: `cierre.invitacion`, la última oración de la voz (después de la frase final): pide seguir la cuenta («Sígueme»), nombra la parte siguiente en palabras («en la segunda parte») y dice qué cuenta (una raíz de su título o su pregunta); ≤ 18 palabras, sin cifras, sin cebo; la última parte no lleva |
 | SE20 | `guion --check` de la parte y `serie.py completa --check` | nada de `serie.fuera` vuelve a entrar (m382): un id suyo en `hechos`, `cifras` o `cita` de una escena, o uno de sus `terminos` (`{id: {motivo, terminos: […]}}`) en la voz, la pantalla o un caption, falla. Un id que salió por duplicado («duplica…», «mismo hecho…») puede ir como segunda fuente. En una serie anterior al 2026-11-20, aviso en la parte |
@@ -124,7 +124,7 @@ Las partes de una serie no llevan tomas de video (retiradas el 2026-11-06: mucha
 
 ## Modo caso (decisión del usuario, 2026-11-06)
 
-`/serie <tema> 3 caso` (`serie.py preparar … --partes 3 --caso`) cuenta un caso complejo **por temas**: 2–3 partes de ≈ 300 s por defecto (hasta 360 s), con el formato `historia-caso` y al menos 8 hechos por cada 130 s de parte (19 en una de 300 s). Una serie de caso anterior al 2026-12-05: 3–8 partes de ≈ 130 s (115–150), 290–350 palabras y ≥ 8 hechos.
+`/serie <tema> 3 caso` (`serie.py preparar … --partes 3 --caso`) cuenta un caso complejo **por temas**: 2–3 partes de ≈ 150 s por defecto (hasta 180 s), con el formato `historia-caso` y al menos 8 hechos por cada 130 s de parte (19 en una de 300 s). Una serie de caso anterior al 2026-12-05: 3–8 partes de ≈ 130 s (115–150), 290–350 palabras y ≥ 8 hechos.
 
 El editor escribe:
 - `serie.columna`: los temas en orden.
@@ -176,7 +176,7 @@ lo que pasó, y con impacto (termina en lo que más pesa).
   si hay menos), y **cada número de su voz ya se dijo en la voz** de una parte anterior (su `locucion.json`, en palabras)
   o de esta misma (m153: en tráfico, el id del Aerómetro se había contado, pero «5,500 por hora» nunca se dijo). Los alegatos se atribuyen igual que en el resto del video («para la acusación…», H4).
 - **Fuera de SE13** (repetir es su trabajo), de V1 (no cuenta como explica) y del aviso de flashback.
-- **Duración:** sus segundos se suman al límite de la parte: +30 s en SE7 y en H5/V4, sin pasar del tope (360 s en una
+- **Duración:** sus segundos se suman al límite de la parte: +30 s en SE7 y en H5/V4, sin pasar del tope (180 s en una
   serie desde el 2026-12-05; 180 s, el de Shorts, en una anterior). El Workflow `historia` suma al tope de palabras de la
   última parte las +72 del resumen (m132; W12 lo vigila); `/explica` (E9) también.
 - Primera vez: La Línea, Parte 7 (147 → 172 s).

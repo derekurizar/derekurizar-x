@@ -23,11 +23,11 @@ export const meta = {
 // igual que los rangos C3D1–C3D<N> y M3D1–M3D<N> que nombran las directivas (video3d.C3D_ULTIMO, maqueta3d.M3D_ULTIMO).
 // ESCENAS_MAX = 9 NO es el tope de escenas: es el PISO del tope (C3D1: max(9, duración objetivo // 7) → 10 a 75 s, 12 a
 // 90 s). Aquí el Workflow no conoce la duración del TRABAJO: admite hasta ESCENAS_TOPE_EF (≈ una cada 7 s del tope: 180 s,
-// o 360 s en una parte de serie) y el gate decide (m594).
+// o 180 s también en una parte de serie) y el gate decide (m594).
 const ESCENAS_MIN = 4, ESCENAS_MAX = 9
 const GANCHO_VOZ_S = 6.0
 const DURACION_MIN_S = 20, DURACION_MAX_S = 180
-const DURACION_MAX_PARTE_S = 360   // 2026-12-05: una parte de serie 3D no va a YouTube y llega a 6 min (W15: video3d.py)
+const DURACION_MAX_PARTE_S = 180   // 2026-12-08: una parte de serie 3D no va a YouTube y llega a 3 min (Instagram) (W15: video3d.py)
 const CANDIDATOS = 5, CIERRES_N = 5, BRIEFS_MAX = 12, BRIEFS_POR_MUNDO = 3, CONSTRUCTORES_MAX = 3   // encargos al constructor: ≤ 3 por mundo, ≤ 12 por video, 3 a la vez
 const BRIEFS_CORRECCION = 2   // lo que la corrección de un retoque puede pedir al constructor
 const TANDA_MUNDOS = 3, TANDA_DESDE = 5   // retoque: con 5 o más mundos de cerca, el director trabaja de 3 en 3 (una pasada con 7 llegó a 325 K de contexto)
@@ -57,7 +57,7 @@ if (SAGA && !SAGAS.includes(SAGA)) throw new Error(`args.modo: ${SAGAS.join(', '
 // Serie 3D (solo si el usuario la pidió; la sesión la prepara con `preparar --serie`): {slug, parte, de, titulo, puente?}
 const SE = A.serie && typeof A.serie === 'object' ? A.serie : null
 if (SE && !(SE.slug && SE.parte >= 1 && SE.de >= 2 && SE.de <= 3 && SE.parte <= SE.de)) throw new Error('args.serie: {slug, parte, de} con de 2 o 3 y parte de 1 a de (lo de video3d.json → serie).')
-// una parte de serie llega a 6 min (no va a YouTube): el tope de escenas y de duración del Workflow es el suyo
+// una parte de serie llega a 3 min (no va a YouTube): el tope de escenas y de duración del Workflow es el suyo
 const DURACION_TOPE = SE ? DURACION_MAX_PARTE_S : DURACION_MAX_S
 const ESCENAS_TOPE_EF = Math.max(ESCENAS_MAX, Math.floor(DURACION_TOPE / 7))   // un video largo lleva las que necesite (video3d.py: SEG_POR_ESCENA)
 const SERIE = SE ? ` SERIE 3D «${SE.slug}»: ESTA ES LA PARTE ${SE.parte} DE ${SE.de}${SE.titulo ? ` («${SE.titulo}»)` : ''} (referencias/flujo-video3d.md § «Serie 3D»; el digesto trae lo que ya contaron las otras partes). La parte va a TikTok, Instagram y Facebook, NUNCA a YouTube: caption sin \`shorts\` y hasta ${DURACION_MAX_PARTE_S} s (la duración es la de video3d.json). Se entiende sola y trae lo nuevo (≤ 2 hechos ya contados, en una frase; nunca «como vimos»); guion.serie = {slug, parte, de, titulo}; el titular del gancho entra en el cuadro 0 (sin \`dice\`) y su kicker NO dice la parte: el script le pone el sello «PARTE ${SE.parte} DE ${SE.de}»${SE.parte > 1 ? ' con «Empieza por la Parte 1 · fijada en mi perfil»' : ''} y luego la etiqueta chica (S3D2; en una serie anterior al 2026-12-05 el digesto pide el kicker «Parte N de M»)${SE.parte === 1 ? '; la escena 2 (o la 3, si la 2 abre la promesa) es el TEMARIO: \`temario_serie: true\`, su voz dice en ≤ 28 palabras cuántas partes son y qué cuenta cada una («Hoy, …; en la segunda, …»), sin cifras ni años, en el mundo del gancho, sin titular, marcas, cifras ni eventos (la lista de las partes la pone el script; reglas en el digesto, S3D8)' : ''}; cada caption (tiktok, instagram, facebook) dice «Parte ${SE.parte} de ${SE.de}»${SE.parte > 1 ? ' y «Empieza por la Parte 1, fijada en mi perfil»; el estilo global, la paleta y, si se puede, el mundo `pais` son los de la parte 1 (no elijas otro estilo: confianza alta)' : ''}; ${SE.parte < SE.de ? `el cierre lleva \`invitacion\`, la última oración de la voz tras la frase final («Sígueme: en la … parte, …», ≤ 18 palabras, sin adelantar una cifra)${SE.puente ? `: el puente acordado es «${SE.puente}»` : ''}` : 'es la última: sin `invitacion`, paga lo que las partes anteriores dejaron abierto'}. Gates S3D1–S3D6 y S3D8 en \`guion --check\`.` : ''

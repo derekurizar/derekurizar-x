@@ -1,0 +1,1076 @@
+{
+"set":"capital-oriente",
+"lugares":{
+"capital":{
+"nombre":"Capital",
+"lon":-90.525,
+"lat":14.615,
+"clase":"receta",
+"peso":1.0
+},
+"zona-24":{
+"nombre":"Zona 24",
+"lon":-90.44816,
+"lat":14.623633,
+"clase":"quarter",
+"peso":0.7
+},
+"zona-5":{
+"nombre":"Zona 5",
+"lon":-90.499264,
+"lat":14.62552,
+"clase":"quarter",
+"peso":0.7
+},
+"oakland":{
+"nombre":"Oakland",
+"lon":-90.503804,
+"lat":14.596687,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-vista-hermosa-2":{
+"nombre":"Colonia Vista Hermosa 2",
+"lon":-90.494273,
+"lat":14.588607,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-vista-hermosa-i":{
+"nombre":"Colonia Vista Hermosa I",
+"lon":-90.492181,
+"lat":14.595948,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-el-maestro-ii":{
+"nombre":"Colonia El Maestro II",
+"lon":-90.494702,
+"lat":14.599623,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-el-maestro-i":{
+"nombre":"Colonia El Maestro I",
+"lon":-90.499401,
+"lat":14.59927,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"mercado-de-artesanias":{
+"nombre":"Mercado de Artesanías",
+"lon":-90.526702,
+"lat":14.596888,
+"clase":"attraction",
+"peso":0.5
+},
+"sanatorio-los-pinos":{
+"nombre":"Sanatorio los Pinos",
+"lon":-90.526085,
+"lat":14.572446,
+"clase":"hospital",
+"peso":0.5
+},
+"centro-hospitalario-la-paz-zona-10":{
+"nombre":"Centro Hospitalario La Paz - Zona 10",
+"lon":-90.505469,
+"lat":14.61052,
+"clase":"hospital",
+"peso":0.5
+},
+"clinicas-multimedica":{
+"nombre":"Clínicas Multimédica",
+"lon":-90.483114,
+"lat":14.574124,
+"clase":"hospital",
+"peso":0.5
+},
+"hospital-santa-margarita":{
+"nombre":"Hospital Santa Margarita",
+"lon":-90.516882,
+"lat":14.638478,
+"clase":"hospital",
+"peso":0.5
+},
+"hospital-privado-la-asuncion":{
+"nombre":"Hospital Privado La Asuncion",
+"lon":-90.503537,
+"lat":14.624131,
+"clase":"hospital",
+"peso":0.5
+},
+"lomas-del-norte":{
+"nombre":"Lomas del Norte",
+"lon":-90.457063,
+"lat":14.644092,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"zona-17":{
+"nombre":"Zona 17",
+"lon":-90.465398,
+"lat":14.645335,
+"clase":"quarter",
+"peso":0.7
+},
+"zona-15":{
+"nombre":"Zona 15",
+"lon":-90.492226,
+"lat":14.591608,
+"clase":"quarter",
+"peso":0.7
+},
+"puerta-de-hierro":{
+"nombre":"Puerta de Hierro",
+"lon":-90.455418,
+"lat":14.625549,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"igss":{
+"nombre":"IGSS",
+"lon":-90.532338,
+"lat":14.608273,
+"clase":"hospital",
+"peso":0.5
+},
+"museo-popol-vuh":{
+"nombre":"Museo Popol Vuh",
+"lon":-90.50514,
+"lat":14.608027,
+"clase":"museum",
+"peso":0.5
+},
+"museo-de-la-iglesia-de-san-francisco":{
+"nombre":"Museo de la Iglesia de San Francisco",
+"lon":-90.514061,
+"lat":14.635863,
+"clase":"museum",
+"peso":0.5
+},
+"cristo-rey-piedra-parada":{
+"nombre":"Cristo Rey (Piedra Parada)",
+"lon":-90.444011,
+"lat":14.574659,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"lotificacion-las-nubes":{
+"nombre":"Lotificacion Las Nubes",
+"lon":-90.473544,
+"lat":14.57826,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"residenciales-la-encantada":{
+"nombre":"Residenciales La Encantada",
+"lon":-90.473915,
+"lat":14.570329,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"residencial-santa-rosalia-la-laguna":{
+"nombre":"Residencial Santa Rosalía La Laguna",
+"lon":-90.470986,
+"lat":14.571752,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"residenciales-montebello-ii":{
+"nombre":"Residenciales Montebello II",
+"lon":-90.47609,
+"lat":14.576506,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"residenciales-vista-al-valle":{
+"nombre":"Residenciales Vista Al Valle",
+"lon":-90.477901,
+"lat":14.573065,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"residenciales-la-mirada":{
+"nombre":"Residenciales La Mirada",
+"lon":-90.478749,
+"lat":14.583854,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"lotificacion-la-montana":{
+"nombre":"Lotificacion La Montaña",
+"lon":-90.472097,
+"lat":14.590102,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"residenciales-de-vista-hermosa-cuatro":{
+"nombre":"Residenciales de Vista Hermosa Cuatro",
+"lon":-90.462188,
+"lat":14.598364,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"san-gaspar":{
+"nombre":"San Gaspar",
+"lon":-90.471644,
+"lat":14.604364,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"canalitos":{
+"nombre":"Canalitos",
+"lon":-90.452546,
+"lat":14.62257,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"el-porvenir":{
+"nombre":"El Porvenir",
+"lon":-90.453147,
+"lat":14.616331,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"centro-de-salud":{
+"nombre":"Centro de Salud",
+"lon":-90.451111,
+"lat":14.62587,
+"clase":"hospital",
+"peso":0.5
+},
+"el-bordo":{
+"nombre":"El Bordo",
+"lon":-90.448982,
+"lat":14.627969,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"los-encuentros":{
+"nombre":"Los Encuentros",
+"lon":-90.450185,
+"lat":14.632877,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"el-jaguey":{
+"nombre":"El Jaguey",
+"lon":-90.441553,
+"lat":14.630968,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"pueblo-ralo":{
+"nombre":"Pueblo Ralo",
+"lon":-90.446588,
+"lat":14.621778,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"las-delicas":{
+"nombre":"Las Delicas",
+"lon":-90.447191,
+"lat":14.617681,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"las-pilas":{
+"nombre":"Las Pilas",
+"lon":-90.448636,
+"lat":14.612919,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"las-huertas":{
+"nombre":"Las Huertas",
+"lon":-90.442324,
+"lat":14.611596,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"lourdes":{
+"nombre":"Lourdes",
+"lon":-90.443675,
+"lat":14.601889,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"piedra-parada":{
+"nombre":"Piedra Parada",
+"lon":-90.444423,
+"lat":14.593796,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"camposeco":{
+"nombre":"Camposeco",
+"lon":-90.480917,
+"lat":14.598197,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"mini-muni":{
+"nombre":"Mini Muni",
+"lon":-90.518683,
+"lat":14.600482,
+"clase":"townhall",
+"peso":0.5
+},
+"condominio-firenze":{
+"nombre":"Condominio Firenze",
+"lon":-90.499053,
+"lat":14.589858,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"condominio-st-tropez":{
+"nombre":"Condominio St. Tropez",
+"lon":-90.490791,
+"lat":14.577785,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-san-lazaro":{
+"nombre":"Colonia San Lázaro",
+"lon":-90.482563,
+"lat":14.586066,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"escuela-de-negocios-ufm":{
+"nombre":"Escuela de Negocios UFM",
+"lon":-90.505769,
+"lat":14.604225,
+"clase":"university",
+"peso":0.5
+},
+"las-torres":{
+"nombre":"Las Torres",
+"lon":-90.533335,
+"lat":14.645006,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-aurora-ii":{
+"nombre":"Colonia Aurora II",
+"lon":-90.532353,
+"lat":14.578759,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"hospital-de-rehabilitacion-doctor-jorge-von-ahn":{
+"nombre":"Hospital de Rehabilitación Doctor Jorge Von Ahn",
+"lon":-90.521917,
+"lat":14.637158,
+"clase":"hospital",
+"peso":0.5
+},
+"aprofam-zona-5":{
+"nombre":"APROFAM, zona 5",
+"lon":-90.502856,
+"lat":14.623546,
+"clase":"hospital",
+"peso":0.5
+},
+"museo-del-ejercito-de-guatemala":{
+"nombre":"Museo del Ejército de Guatemala",
+"lon":-90.516631,
+"lat":14.627881,
+"clase":"museum",
+"peso":0.5
+},
+"plaza-del-comercio-popular":{
+"nombre":"Plaza del Comercio Popular",
+"lon":-90.511973,
+"lat":14.62963,
+"clase":"marketplace",
+"peso":0.5
+},
+"edificio-academico-ufm":{
+"nombre":"Edificio Académico UFM",
+"lon":-90.506223,
+"lat":14.605091,
+"clase":"university",
+"peso":0.5
+},
+"condominio-la-laguna":{
+"nombre":"Condominio La Laguna",
+"lon":-90.469074,
+"lat":14.57385,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"sabana-arriba":{
+"nombre":"Sábana Arriba",
+"lon":-90.484612,
+"lat":14.635803,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"residenciales-citadella":{
+"nombre":"Residenciales Citadella",
+"lon":-90.485398,
+"lat":14.638755,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"aldea-acatan":{
+"nombre":"Aldea Acatán",
+"lon":-90.474672,
+"lat":14.622816,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"residenciales-san-isidro":{
+"nombre":"Residenciales San Isidro",
+"lon":-90.467298,
+"lat":14.605352,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-el-refugio":{
+"nombre":"Colonia El Refugio",
+"lon":-90.483857,
+"lat":14.582094,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-loma-alta-i":{
+"nombre":"Colonia Loma Alta I",
+"lon":-90.481819,
+"lat":14.579306,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"condominio-la-joya":{
+"nombre":"Condominio La Joya",
+"lon":-90.493915,
+"lat":14.604635,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-jardines-de-minerva":{
+"nombre":"Colonia Jardines de Minerva",
+"lon":-90.498506,
+"lat":14.603815,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-villa-el-pedregal":{
+"nombre":"Colonia Villa El Pedregal",
+"lon":-90.496983,
+"lat":14.602123,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-lomas-de-ciudad-vieja-i":{
+"nombre":"Colonia Lomas de Ciudad Vieja I",
+"lon":-90.486169,
+"lat":14.597862,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-covias":{
+"nombre":"Colonia Covías",
+"lon":-90.49352,
+"lat":14.622042,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-san-jose-la-chacara":{
+"nombre":"Colonia San José La Chacara",
+"lon":-90.489808,
+"lat":14.628637,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"aldea-las-vacas":{
+"nombre":"Aldea Las Vacas",
+"lon":-90.485115,
+"lat":14.630191,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-vivibien":{
+"nombre":"Colonia Vivibien",
+"lon":-90.500242,
+"lat":14.622852,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-forestal":{
+"nombre":"Colonia Forestal",
+"lon":-90.533839,
+"lat":14.590033,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-aurora-i":{
+"nombre":"Colonia Aurora I",
+"lon":-90.532869,
+"lat":14.584697,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"vision-integral":{
+"nombre":"Visión Integral",
+"lon":-90.523812,
+"lat":14.606598,
+"clase":"hospital",
+"peso":0.5
+},
+"centro-de-salud-zona-3":{
+"nombre":"Centro de Salud, zona 3",
+"lon":-90.528373,
+"lat":14.62572,
+"clase":"hospital",
+"peso":0.5
+},
+"portal-de-san-isidro-iii-zona-16":{
+"nombre":"Portal de San Isidro III Zona 16",
+"lon":-90.458958,
+"lat":14.61793,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"igss-de-jubilados":{
+"nombre":"IGSS De Jubilados",
+"lon":-90.533162,
+"lat":14.608941,
+"clase":"hospital",
+"peso":0.5
+},
+"igss-de-rehabilitacion":{
+"nombre":"IGSS De Rehabilitación",
+"lon":-90.532273,
+"lat":14.606979,
+"clase":"hospital",
+"peso":0.5
+},
+"ferrari":{
+"nombre":"Ferrari",
+"lon":-90.485456,
+"lat":14.610418,
+"clase":"museum",
+"peso":0.5
+},
+"centro-de-salud-zona-1":{
+"nombre":"Centro de Salud Zona 1",
+"lon":-90.510754,
+"lat":14.634017,
+"clase":"hospital",
+"peso":0.5
+},
+"las-calaveras":{
+"nombre":"Las Calaveras",
+"lon":-90.525045,
+"lat":14.640797,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"aprofan":{
+"nombre":"APROFAN",
+"lon":-90.520534,
+"lat":14.642119,
+"clase":"hospital",
+"peso":0.5
+},
+"zona-10":{
+"nombre":"Zona 10",
+"lon":-90.510754,
+"lat":14.602933,
+"clase":"quarter",
+"peso":0.7
+},
+"casa-mima":{
+"nombre":"Casa Mima",
+"lon":-90.512725,
+"lat":14.634412,
+"clase":"museum",
+"peso":0.5
+},
+"zona-1":{
+"nombre":"Zona 1",
+"lon":-90.510237,
+"lat":14.636892,
+"clase":"quarter",
+"peso":0.7
+},
+"zona-3":{
+"nombre":"Zona 3",
+"lon":-90.526468,
+"lat":14.631275,
+"clase":"quarter",
+"peso":0.7
+},
+"zona-4":{
+"nombre":"Zona 4",
+"lon":-90.516727,
+"lat":14.619415,
+"clase":"quarter",
+"peso":0.7
+},
+"zona-8":{
+"nombre":"Zona 8",
+"lon":-90.526018,
+"lat":14.617602,
+"clase":"quarter",
+"peso":0.7
+},
+"zona-9":{
+"nombre":"Zona 9",
+"lon":-90.520867,
+"lat":14.607117,
+"clase":"quarter",
+"peso":0.7
+},
+"zona-13":{
+"nombre":"Zona 13",
+"lon":-90.529613,
+"lat":14.571328,
+"clase":"quarter",
+"peso":0.7
+},
+"zona-14":{
+"nombre":"Zona 14",
+"lon":-90.513716,
+"lat":14.583563,
+"clase":"quarter",
+"peso":0.7
+},
+"liga-guatemalteca-del-corazon":{
+"nombre":"Liga Guatemalteca del Corazón",
+"lon":-90.518202,
+"lat":14.63467,
+"clase":"hospital",
+"peso":0.5
+},
+"liga-guatemalteca-del-corazon-central":{
+"nombre":"Liga Guatemalteca del Corazón - Central.",
+"lon":-90.518517,
+"lat":14.635043,
+"clase":"hospital",
+"peso":0.5
+},
+"condominio-alta-bosque":{
+"nombre":"Condominio Alta Bosque",
+"lon":-90.474435,
+"lat":14.600786,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"concepcion-las-lomas":{
+"nombre":"Concepción Las Lomas",
+"lon":-90.48404,
+"lat":14.598409,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"ciudad-cayala":{
+"nombre":"Ciudad Cayalá",
+"lon":-90.485806,
+"lat":14.611042,
+"clase":"quarter",
+"peso":0.7
+},
+"fundacion-rozas-botran":{
+"nombre":"Fundación Rozas-Botrán",
+"lon":-90.520511,
+"lat":14.580147,
+"clase":"museum",
+"peso":0.5
+},
+"universidad-mariano-galvez":{
+"nombre":"Universidad Mariano Galvez",
+"lon":-90.481703,
+"lat":14.645577,
+"clase":"university",
+"peso":0.5
+},
+"colonia-aguilar":{
+"nombre":"Colonia Aguilar",
+"lon":-90.532866,
+"lat":14.619233,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"ciudad-olimpica":{
+"nombre":"Ciudad Olímpica",
+"lon":-90.510827,
+"lat":14.624445,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"hospital-inside-health":{
+"nombre":"Hospital Inside Health",
+"lon":-90.51416,
+"lat":14.592743,
+"clase":"hospital",
+"peso":0.5
+},
+"igss-de-autonomia-consulta-externa-de-enfermedades":{
+"nombre":"Igss de autonomía consulta externa de enfermedades",
+"lon":-90.52789,
+"lat":14.604107,
+"clase":"hospital",
+"peso":0.5
+},
+"oftalmo":{
+"nombre":"Oftalmó",
+"lon":-90.510238,
+"lat":14.608204,
+"clase":"hospital",
+"peso":0.5
+},
+"igss-zona-9-biopsias":{
+"nombre":"Igss zona 9 biopsias",
+"lon":-90.517308,
+"lat":14.605098,
+"clase":"hospital",
+"peso":0.5
+},
+"santa-rosita":{
+"nombre":"Santa Rosita",
+"lon":-90.478293,
+"lat":14.622671,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"distrito-moda":{
+"nombre":"Distrito Moda",
+"lon":-90.485544,
+"lat":14.610213,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-las-victorias":{
+"nombre":"Colonia las Victorias",
+"lon":-90.501559,
+"lat":14.583644,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-mirador":{
+"nombre":"Colonia Mirador",
+"lon":-90.48224,
+"lat":14.573691,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"residenciales-mirador-de-san-rafael":{
+"nombre":"Residenciales Mirador de San Rafael",
+"lon":-90.48033,
+"lat":14.576165,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"zher-medical":{
+"nombre":"Zher Medical",
+"lon":-90.509691,
+"lat":14.611667,
+"clase":"hospital",
+"peso":0.5
+},
+"hospital-miraflores":{
+"nombre":"Hospital Miraflores",
+"lon":-90.514568,
+"lat":14.592619,
+"clase":"hospital",
+"peso":0.5
+},
+"condominio-montefiore":{
+"nombre":"Condominio Montefiore",
+"lon":-90.461799,
+"lat":14.605118,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"canton-victoria":{
+"nombre":"Cantón Victoria",
+"lon":-90.511964,
+"lat":14.578135,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"pamplona":{
+"nombre":"Pamplona",
+"lon":-90.5308,
+"lat":14.602939,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"barrio-el-gallito":{
+"nombre":"Barrio El Gallito",
+"lon":-90.526237,
+"lat":14.636211,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-lourdes":{
+"nombre":"Colonia Lourdes",
+"lon":-90.480098,
+"lat":14.628504,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"residenciales-hacienda-real":{
+"nombre":"Residenciales Hacienda Real",
+"lon":-90.460604,
+"lat":14.611894,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"canton-tivoli":{
+"nombre":"Cantón Tivoli",
+"lon":-90.522043,
+"lat":14.603931,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"la-trinidad":{
+"nombre":"La Trinidad",
+"lon":-90.528465,
+"lat":14.641025,
+"clase":"suburb",
+"peso":0.8
+},
+"colonia-saravia":{
+"nombre":"Colonia Saravia",
+"lon":-90.491455,
+"lat":14.624863,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"la-limonada":{
+"nombre":"La Limonada",
+"lon":-90.500725,
+"lat":14.630334,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"asentamiento-san-jose-el-esfuerzo":{
+"nombre":"Asentamiento San José El Esfuerzo",
+"lon":-90.500038,
+"lat":14.628597,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-arrivillaga":{
+"nombre":"Colonia Arrivillaga",
+"lon":-90.495006,
+"lat":14.624621,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-la-palmita":{
+"nombre":"Colonia La Palmita",
+"lon":-90.504498,
+"lat":14.625682,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-providencia":{
+"nombre":"Colonia Providencia",
+"lon":-90.502261,
+"lat":14.616274,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-santa-ana":{
+"nombre":"Colonia Santa Ana",
+"lon":-90.500123,
+"lat":14.61956,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"barrio-gerona":{
+"nombre":"Barrio Gerona",
+"lon":-90.504442,
+"lat":14.633492,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"oakland-ii":{
+"nombre":"Oakland II",
+"lon":-90.503526,
+"lat":14.593759,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"monja-blanca":{
+"nombre":"Monja Blanca",
+"lon":-90.490923,
+"lat":14.638882,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"barrio-san-pedrito":{
+"nombre":"Barrio San Pedrito",
+"lon":-90.507708,
+"lat":14.619269,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"canton-21":{
+"nombre":"Cantón 21",
+"lon":-90.506091,
+"lat":14.581829,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"canton-exposicion":{
+"nombre":"Cantón Exposición",
+"lon":-90.515919,
+"lat":14.618728,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"santo-domingo":{
+"nombre":"Santo Domingo",
+"lon":-90.490129,
+"lat":14.635091,
+"clase":"suburb",
+"peso":0.8
+},
+"los-angeles":{
+"nombre":"Los Ángeles",
+"lon":-90.495547,
+"lat":14.644561,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"la-ruedita":{
+"nombre":"La Ruedita",
+"lon":-90.523336,
+"lat":14.64217,
+"clase":"suburb",
+"peso":0.8
+},
+"el-administrador":{
+"nombre":"El Administrador",
+"lon":-90.505371,
+"lat":14.628703,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"asentamiento-lourdes":{
+"nombre":"Asentamiento Lourdes",
+"lon":-90.507725,
+"lat":14.62597,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"5-de-octubre":{
+"nombre":"5 de Octubre",
+"lon":-90.503094,
+"lat":14.630353,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"centro-historico":{
+"nombre":"Centro Histórico",
+"lon":-90.51408,
+"lat":14.638564,
+"clase":"suburb",
+"peso":0.8
+},
+"el-eden":{
+"nombre":"El Edén",
+"lon":-90.497138,
+"lat":14.635136,
+"clase":"suburb",
+"peso":0.8
+},
+"jardines-de-la-asuncion":{
+"nombre":"Jardines de la Asunción",
+"lon":-90.494399,
+"lat":14.632816,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-20-de-octubre":{
+"nombre":"Colonia 20 de Octubre",
+"lon":-90.50391,
+"lat":14.61706,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"canton-guarda-viejo":{
+"nombre":"Cantón Guarda Viejo",
+"lon":-90.526866,
+"lat":14.616606,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-abril":{
+"nombre":"Colonia Abril",
+"lon":-90.497559,
+"lat":14.631583,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-aceituno":{
+"nombre":"Colonia Aceituno",
+"lon":-90.472062,
+"lat":14.644631,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"reyna-barrios":{
+"nombre":"Reyna Barrios",
+"lon":-90.533497,
+"lat":14.58255,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-25-de-junio":{
+"nombre":"Colonia 25 de Junio",
+"lon":-90.507887,
+"lat":14.624001,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-tecun-uman":{
+"nombre":"Colonia Tecun Umán",
+"lon":-90.501034,
+"lat":14.607056,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"la-canada":{
+"nombre":"La Cañada",
+"lon":-90.51927,
+"lat":14.573607,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"los-pinos":{
+"nombre":"Los Pinos",
+"lon":-90.456443,
+"lat":14.640242,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"villa-de-guadalupe":{
+"nombre":"Villa de Guadalupe",
+"lon":-90.507841,
+"lat":14.591547,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"residencial-vistasur":{
+"nombre":"Residencial Vistasur",
+"lon":-90.469709,
+"lat":14.645113,
+"clase":"neighbourhood",
+"peso":0.6
+},
+"colonia-meyer":{
+"nombre":"Colonia Meyer",
+"lon":-90.464473,
+"lat":14.644297,
+"clase":"neighbourhood",
+"peso":0.6
+}
+}
+}

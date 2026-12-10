@@ -2,7 +2,7 @@
  "tipo": "alud",
  "clase": "evento",
  "sfx": "derrumbe",
- "cuando": "alud de lodo sin erupción: lo alto de la ladera se desprende, baja por el cauce de una faldavolcan, faldalago o faldacanton y sepulta el pueblo",
+ "cuando": "alud de lodo sin erupción: baja por el cauce de una ladera y sepulta el pueblo bajo un depósito café de piedras y troncos",
  "parametros": {
   "pieza": {
    "tipo": "pieza",
@@ -61,6 +61,26 @@
    "requerido": false,
    "defecto": false,
    "descripcion": "true: las casas de la faldavolcan que el lodo alcanza se hunden en él y se apagan sus ventanas (m306); false: el lodo solo las tapa"
+  },
+  "bloques": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    120
+   ],
+   "defecto": 36,
+   "descripcion": "bloques de piedra oscura y troncos tendidos (≈ 3 de cada 10) que quedan medio enterrados sobre el depósito, hasta cerca de la orilla; 0 = el depósito sin ellos"
+  },
+  "deposito": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "cafe",
+    "arena"
+   ],
+   "defecto": "cafe",
+   "descripcion": "el tono del depósito (genérico, no un dato): «cafe» = lodo café con manchas de arena y grava; «arena» = más arena clara y gris con las piedras"
   }
  },
  "escalas": [
@@ -73,7 +93,7 @@
   "dur": 0.3
  },
  "usa": [],
- "animado": "el frente baja con la cabeza abultada y revuelta (más clara), las orillas atrasadas y ondas que corren; piedras que ruedan, árboles que caen y flotan, techos, vigas y adobes que salen del lodo; en lo alto queda la cicatriz y en la ladera el lodo escurre; en el llano se queda y tapa las casas y la luz de sus ventanas",
+ "animado": "el frente baja con la cabeza abultada y revuelta (más clara), las orillas atrasadas y ondas que corren; piedras que ruedan, árboles que caen y flotan, techos, vigas y adobes que salen del lodo; en lo alto queda la cicatriz y en la ladera el lodo escurre; en el llano se queda y tapa las casas y la luz de sus ventanas; al detenerse queda un depósito café con montículos, manchas de arena y grava, bloques y troncos medio enterrados y una orilla irregular (lenguas y dedos, nunca un óvalo liso), más delgado en el pueblo: asoman techos y la torre de la iglesia",
  "ejemplo": {
   "t": 0.6,
   "dur": 6.5,
@@ -83,6 +103,14 @@
   "hacia": "pueblo",
   "ancho_m": 120,
   "cubre": 0.7,
-  "arboles": 12
+  "arboles": 12,
+  "casas": true,
+  "bloques": 36
+ },
+ "camara_prueba": {
+  "mira": "falda.pueblo",
+  "azimut": 20,
+  "elevacion": 24,
+  "dist": 650
  }
 }

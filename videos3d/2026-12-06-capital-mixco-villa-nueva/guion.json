@@ -1,0 +1,3144 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "colonia",
+      "secuencia": 1,
+      "protagonista": "colonia",
+      "texto": "En Villa Nueva, Guatemala, mil quinientas familias invadieron El Mezquital.",
+      "titular": {
+        "texto": "1,500 familias invadieron El Mezquital"
+      },
+      "camara": [
+        {
+          "mira": "colonia.conjunto",
+          "azimut": -50,
+          "elevacion": 32,
+          "dist_m": 240
+        },
+        {
+          "mira": "colonia.conjunto",
+          "azimut": -40,
+          "elevacion": 34,
+          "dist_m": 310,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "colonia"
+        },
+        {
+          "t": 0,
+          "dur": 8.0,
+          "tipo": "fase",
+          "pieza": "colonia",
+          "nombre": "invadir",
+          "de": 0.08,
+          "a": 1,
+          "curva": "lineal",
+          "sfx": "papel"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "mil quinientas familias",
+          "valor": "1,500",
+          "rotulo": "familias en la invasión definitiva",
+          "cifra": "periferia-c18",
+          "fuente": "USAC-DIGI (2006)",
+          "dura": 2.6
+        }
+      ],
+      "hechos_voz": [
+        "periferia-c18",
+        "visual-colonia-h07",
+        "visual-colonia-h08"
+      ],
+      "tipo": "gancho",
+      "acto": 1,
+      "n": 1
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "colonia",
+      "texto": "Levantaron champas de lámina, madera y nylon en las áreas verdes de un proyecto de vivienda del Estado.",
+      "camara": [
+        {
+          "dice": "en las áreas verdes",
+          "mira": "colonia.conjunto",
+          "azimut": -20,
+          "elevacion": 26,
+          "dist_m": 160
+        },
+        {
+          "al": "fin",
+          "mira": "colonia.conjunto",
+          "azimut": -5,
+          "elevacion": 22,
+          "dist_m": 110
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Levantaron champas",
+          "lugar": [
+            0,
+            0
+          ],
+          "texto": "Champas",
+          "sub": "Lámina, madera y nylon"
+        }
+      ],
+      "hechos": [
+        "visual-colonia-h01",
+        "visual-colonia-h08",
+        "visual-colonia-h07"
+      ],
+      "n": 2
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "colonia",
+      "texto": "Eran familias de la ciudad y del interior, en pleno conflicto armado.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "colonia.conjunto",
+          "azimut": 20,
+          "elevacion": 16,
+          "dist_m": 70
+        }
+      ],
+      "hechos": [
+        "visual-colonia-h06",
+        "periferia-c10",
+        "anio-1983"
+      ],
+      "n": 3
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "colonia",
+      "texto": "¿Cómo quedaron dos pueblos vecinos, Villa Nueva y Mixco, pegados a la capital?",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "colonia.conjunto",
+          "azimut": 95,
+          "elevacion": 42,
+          "dist_m": 420
+        }
+      ],
+      "hechos": [
+        "visual-metropoli-h01",
+        "visual-metropoli-h06"
+      ],
+      "n": 4
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "fundacion",
+      "transicion": "oscuro",
+      "texto": "Villa Nueva nació de una mudanza: en 1762, una inundación destruyó Petapa.",
+      "titular": {
+        "kicker": "Villa Nueva",
+        "texto": "Nació de una mudanza"
+      },
+      "camara": [
+        {
+          "mira": "villa.plaza",
+          "azimut": -58,
+          "elevacion": 38,
+          "dist_m": 190
+        },
+        {
+          "al": "fin",
+          "mira": "villa.plaza",
+          "azimut": -45,
+          "elevacion": 42,
+          "dist_m": 300
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "villa",
+          "sfx": "hojas"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "una inundación destruyó Petapa",
+          "lugar": "villa.plaza",
+          "texto": "El sitio nuevo",
+          "sub": "Tras la inundación de 1762",
+          "dura": 3.0
+        }
+      ],
+      "hechos": [
+        "anio-1762"
+      ],
+      "n": 5
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "fundacion",
+      "texto": "Sus sobrevivientes pidieron un sitio nuevo, y en 1763 se trazó para ellos Villa Nueva.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "villa.plaza",
+          "azimut": -20,
+          "elevacion": 58,
+          "dist_m": 520
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "en 1763 se trazó",
+          "dur": 8,
+          "tipo": "fase",
+          "pieza": "villa",
+          "nombre": "traza",
+          "de": 0,
+          "a": 1,
+          "sfx": "marcador"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "en 1763",
+          "valor": "1763",
+          "rotulo": "se traza Villa Nueva",
+          "cifra": "anio-1763",
+          "fuente": "Prensa Libre (Hemeroteca)"
+        }
+      ],
+      "hechos": [
+        "anio-1762",
+        "anio-1763",
+        "visual-pueblos-h01"
+      ],
+      "n": 6
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "fundacion",
+      "texto": "Tras el terremoto de 1773, que destruyó la capital, hoy Antigua, muchos de sus vecinos se quedaron a vivir ahí.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "villa.plaza",
+          "azimut": -75,
+          "elevacion": 26,
+          "dist_m": 300
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "muchos de sus vecinos",
+          "dur": 9,
+          "tipo": "fase",
+          "pieza": "villa",
+          "nombre": "llegan",
+          "de": 0,
+          "a": 1,
+          "curva": "lineal"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "muchos de sus vecinos",
+          "lugar": "villa.plaza",
+          "texto": "Llegan familias",
+          "sub": "Tras el terremoto de 1773",
+          "dura": 2.8
+        }
+      ],
+      "hechos": [
+        "anio-1773",
+        "periferia-h03"
+      ],
+      "n": 7
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "pueblos",
+      "transicion": "fundido",
+      "texto": "Para el censo de 1950, Villa Nueva tenía 7,428 habitantes, y Mixco, {11,784:m}.",
+      "titular": {
+        "kicker": "Censo de 1950",
+        "texto": "Dos pueblos vecinos de la capital"
+      },
+      "camara": [
+        {
+          "mira": "pueblo.plaza",
+          "azimut": -58,
+          "elevacion": 30,
+          "dist_m": 480
+        },
+        {
+          "al": "fin",
+          "mira": "pueblo.plaza",
+          "azimut": -45,
+          "elevacion": 26,
+          "dist_m": 330
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "pueblo",
+          "sfx": "hojas"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "7,428 habitantes",
+          "valor": "7,428",
+          "rotulo": "habitantes en Villa Nueva (1950)",
+          "cifra": "crecer-c26",
+          "dura": 2.9
+        },
+        {
+          "dice": "y Mixco, {11,784:m}",
+          "valor": "11,784",
+          "rotulo": "habitantes en Mixco (1950)",
+          "cifra": "crecer-c24"
+        }
+      ],
+      "hechos": [
+        "crecer-c26",
+        "crecer-c24"
+      ],
+      "n": 8
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "pueblos",
+      "texto": "Desde 1922, los autobuses de La Morena unían Mixco con la capital.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            300,
+            0
+          ],
+          "azimut": -75,
+          "elevacion": 20,
+          "dist_m": 220
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "unían Mixco con la capital",
+          "lugar": [
+            300,
+            0
+          ],
+          "texto": "El bus a la capital",
+          "sub": "Desde 1922",
+          "dura": 2.7
+        }
+      ],
+      "hechos": [
+        "visual-pueblos-h04"
+      ],
+      "n": 9
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "pueblos",
+      "texto": "Ese mismo censo contó {294,344:m} en el municipio de Guatemala, el de la capital.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            700,
+            0
+          ],
+          "azimut": -90,
+          "elevacion": 18,
+          "dist_m": 700
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "contó {294,344:m}",
+          "valor": "294,344",
+          "rotulo": "habitantes en el municipio de Guatemala (1950)",
+          "cifra": "censos-c01"
+        }
+      ],
+      "hechos": [
+        "censos-c01"
+      ],
+      "n": 10
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "pueblos",
+      "texto": "Después, en Mixco, sobre antiguas fincas y haciendas, empezaron a subir colonias.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            190,
+            20
+          ],
+          "azimut": -60,
+          "elevacion": 40,
+          "dist_m": 650
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "sobre antiguas fincas",
+          "dur": 13,
+          "tipo": "fase",
+          "pieza": "pueblo",
+          "nombre": "colonias",
+          "de": 0,
+          "a": 1,
+          "sfx": "marcador"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "empezaron a subir colonias",
+          "lugar": [
+            190,
+            20
+          ],
+          "texto": "Colonias",
+          "sub": "Sobre fincas y haciendas",
+          "dura": 2.6
+        }
+      ],
+      "hechos": [
+        "visual-pueblos-h05"
+      ],
+      "n": 11
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "pueblos",
+      "texto": "Según la Universidad de San Carlos, Mixco pasó de 36,940 habitantes en 1964 a {129,878:m} en 1973.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            200,
+            0
+          ],
+          "azimut": -30,
+          "elevacion": 48,
+          "dist_m": 800
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "36,940 habitantes en 1964",
+          "valor": "36,940",
+          "rotulo": "habitantes en Mixco (1964)",
+          "cifra": "censos-c09",
+          "dura": 4.8
+        },
+        {
+          "dice": "a {129,878:m} en 1973",
+          "valor": "129,878",
+          "rotulo": "habitantes en Mixco (1973)",
+          "cifra": "censos-c10",
+          "disputa": true,
+          "fuente": "USAC-DIGI (Valladares, 2008) con datos del INE"
+        }
+      ],
+      "hechos": [
+        "censos-c09",
+        "censos-c10"
+      ],
+      "n": 12
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "terremoto",
+      "transicion": "oscuro",
+      "texto": "La madrugada del 4 de febrero de 1976, un terremoto sacudió Guatemala.",
+      "titular": {
+        "kicker": "4 de febrero de 1976",
+        "texto": "La capital, de madrugada"
+      },
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 3,
+          "azimut": 0,
+          "elevacion": 50,
+          "dist_m": 70
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 3,
+          "azimut": 15,
+          "elevacion": 36,
+          "dist_m": 58
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "un terremoto sacudió Guatemala",
+          "dur": 10,
+          "tipo": "sacudircasas",
+          "pieza": "lote",
+          "intensidad": 0.8,
+          "danos": 0.7,
+          "polvo": true,
+          "personas": 6,
+          "acento": false,
+          "semilla": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "de 1976",
+          "valor": "1976",
+          "rotulo": "el terremoto",
+          "cifra": "anio-1976",
+          "fuente": "Prensa Libre (Hemeroteca)",
+          "dura": 2.4
+        }
+      ],
+      "hechos": [
+        "anio-1976",
+        "visual-terremoto-h01"
+      ],
+      "n": 13
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "terremoto",
+      "texto": "En la capital cayeron casas de adobe, sobre todo en las zonas 3, 6, 7 y 19.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 3,
+          "azimut": 35,
+          "elevacion": 28,
+          "dist_m": 45
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "cayeron casas de adobe",
+          "lugar": [
+            9,
+            1
+          ],
+          "texto": "Adobe y teja",
+          "sub": "Zonas 3, 6, 7 y 19 · Prensa Libre",
+          "dura": 4.2
+        }
+      ],
+      "hechos": [
+        "anio-1976",
+        "visual-terremoto-h03"
+      ],
+      "n": 14
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "terremoto",
+      "texto": "Con techo de teja, eran las casas más comunes del país, y fueron las primeras en ceder.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 3,
+          "azimut": 55,
+          "elevacion": 22,
+          "dist_m": 34
+        }
+      ],
+      "hechos": [
+        "visual-terremoto-h02"
+      ],
+      "n": 15
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "terremoto",
+      "texto": "La gente salió a la calle y esperó ahí el amanecer, sin volver a entrar.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 3,
+          "azimut": 0,
+          "elevacion": 40,
+          "dist_m": 66
+        }
+      ],
+      "hechos": [
+        "visual-terremoto-h05"
+      ],
+      "n": 16,
+      "eventos": [
+        {
+          "dice": "La gente salió a la calle",
+          "dur": 0.6,
+          "tipo": "aparecer",
+          "pieza": "vecino"
+        }
+      ]
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "valle",
+      "transicion": "acercamiento",
+      "texto": "En la reconstrucción, el Estado levantó en Villa Nueva el proyecto de El Mezquital.",
+      "camara": [
+        {
+          "mira": "guatemala",
+          "azimut": 0,
+          "elevacion": 60,
+          "dist_km": 45
+        },
+        {
+          "dice": "el proyecto de El Mezquital",
+          "al": "fin",
+          "mira": "villa-nueva",
+          "azimut": 0,
+          "elevacion": 55,
+          "dist_km": 38
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "en Villa Nueva",
+          "dur": 2.4,
+          "tipo": "trazar",
+          "trazo": "lim-villa-nueva",
+          "sfx": "marcador"
+        },
+        {
+          "dice": "en Villa Nueva",
+          "dur": 1.4,
+          "tipo": "encender",
+          "lugares": [
+            "villa-nueva"
+          ]
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "en Villa Nueva",
+          "lugar": "villa-nueva",
+          "texto": "Villa Nueva",
+          "sub": "El Mezquital",
+          "hasta": 18,
+          "alto": 230
+        }
+      ],
+      "hechos": [
+        "visual-colonia-h07"
+      ],
+      "n": 17
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "valle",
+      "texto": "En el censo de 2018, Mixco tenía 465,773 habitantes y Villa Nueva, {433,734:m}.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.59,
+            14.54
+          ],
+          "azimut": 12,
+          "elevacion": 50,
+          "dist_km": 44
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Mixco tenía",
+          "dur": 2.4,
+          "tipo": "trazar",
+          "trazo": "lim-mixco"
+        },
+        {
+          "dice": "Mixco tenía",
+          "dur": 1.4,
+          "tipo": "encender",
+          "lugares": [
+            "mixco"
+          ]
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "y Villa Nueva, {433,734:m}",
+          "dura": 2.4,
+          "tipo": "pulso",
+          "sobre": [
+            "villa-nueva"
+          ],
+          "radio_m": 3000
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Mixco tenía",
+          "lugar": "mixco",
+          "texto": "Mixco",
+          "hasta": 18,
+          "alto": 40
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "465,773 habitantes",
+          "valor": "465,773",
+          "rotulo": "habitantes en Mixco (2018)",
+          "cifra": "censos-c14",
+          "dura": 4.1
+        },
+        {
+          "dice": "y Villa Nueva, {433,734:m}",
+          "valor": "433,734",
+          "rotulo": "habitantes en Villa Nueva (2018)",
+          "cifra": "censos-c21"
+        }
+      ],
+      "hechos": [
+        "censos-c14",
+        "censos-c21"
+      ],
+      "n": 18
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "valle",
+      "texto": "Juntos sumaban {899,507:m}. La capital, {923,392:m}: menos que en 2002.",
+      "camara": [
+        {
+          "dice": "La capital",
+          "al": "fin",
+          "mira": "guatemala",
+          "azimut": 0,
+          "elevacion": 60,
+          "dist_km": 34
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "La capital",
+          "dur": 2.4,
+          "tipo": "trazar",
+          "trazo": "lim-guatemala"
+        },
+        {
+          "dice": "La capital",
+          "dur": 1.4,
+          "tipo": "encender",
+          "lugares": [
+            "guatemala"
+          ]
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "La capital",
+          "lugar": "guatemala",
+          "texto": "Municipio de Guatemala",
+          "hasta": 20,
+          "alto": 190
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "Juntos sumaban {899,507:m}",
+          "valor": "899,507",
+          "rotulo": "habitantes en Mixco y Villa Nueva (2018)",
+          "cifra": "censos-c50",
+          "dura": 3.8
+        },
+        {
+          "dice": "La capital, {923,392:m}",
+          "valor": "923,392",
+          "rotulo": "habitantes en el municipio de Guatemala (2018)",
+          "cifra": "censos-c07"
+        }
+      ],
+      "hechos": [
+        "censos-c50",
+        "censos-c07",
+        "censos-c06"
+      ],
+      "n": 19
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "valle",
+      "texto": "Un estudio de la San Carlos lo explica así: la ciudad rebasó sus límites y se desbordó hacia los municipios vecinos.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.54,
+            14.59
+          ],
+          "azimut": 10,
+          "elevacion": 52,
+          "dist_km": 58
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "la ciudad rebasó sus límites",
+          "dura": 3.0,
+          "tipo": "pulso",
+          "sobre": [
+            "guatemala",
+            "mixco",
+            "villa-nueva"
+          ],
+          "radio_m": 4000
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "se desbordó hacia los municipios vecinos",
+          "dur": 2.4,
+          "tipo": "trazar",
+          "trazo": "lim-petapa"
+        },
+        {
+          "dice": "se desbordó hacia los municipios vecinos",
+          "dur": 2.4,
+          "tipo": "trazar",
+          "trazo": "lim-santa-catarina-pinula"
+        },
+        {
+          "dice": "se desbordó hacia los municipios vecinos",
+          "dur": 2.0,
+          "tipo": "encender",
+          "lugares": [
+            "san-miguel-petapa",
+            "santa-catarina-pinula",
+            "villa-canales",
+            "amatitlan"
+          ],
+          "sfx": "lampara"
+        }
+      ],
+      "hechos": [
+        "censos-h07",
+        "censos-h08",
+        "visual-metropoli-h01",
+        "visual-metropoli-h06"
+      ],
+      "n": 20
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 6,
+      "mundo": "trebol",
+      "transicion": "acercamiento",
+      "texto": "Y cada día, al menos 650,000 vehículos de municipios dormitorio y de otros departamentos entran y salen de la ciudad.",
+      "camara": [
+        {
+          "mira": "el-trebol",
+          "azimut": 200,
+          "elevacion": 34,
+          "dist_m": 320
+        },
+        {
+          "al": "fin",
+          "mira": "el-trebol",
+          "azimut": 235,
+          "elevacion": 28,
+          "dist_m": 250
+        },
+        {
+          "dice": "de otros departamentos",
+          "mira": "el-trebol",
+          "azimut": 215,
+          "elevacion": 30,
+          "dist_m": 280
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": [
+            -90.53475,
+            14.61171
+          ],
+          "texto": "El Trébol",
+          "sub": "Ciudad de Guatemala",
+          "hasta": 21,
+          "alto": 55
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "al menos 650,000 vehículos",
+          "valor": "650,000",
+          "rotulo": "vehículos entran y salen cada día (al menos)",
+          "cifra": "censos-c53",
+          "fuente": "PMT de la capital · Prensa Libre y La Hora"
+        }
+      ],
+      "hechos": [
+        "censos-c53"
+      ],
+      "n": 21
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 6,
+      "mundo": "trebol",
+      "texto": "Solo de Villa Nueva salen unos 150,000, la mayoría hacia la ciudad.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "el-trebol",
+          "azimut": 255,
+          "elevacion": 27,
+          "dist_m": 230
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "unos 150,000",
+          "valor": "150,000",
+          "rotulo": "vehículos salen de Villa Nueva cada día",
+          "cifra": "censos-c54",
+          "fuente": "La Hora · PMT de Villa Nueva"
+        }
+      ],
+      "hechos": [
+        "censos-c54"
+      ],
+      "n": 22
+    },
+    {
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 6,
+      "mundo": "trebol",
+      "texto": "Y Mixco mueve unos {450,000:m} por 7 ejes que lo conectan con la ciudad.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "el-trebol",
+          "azimut": 290,
+          "elevacion": 32,
+          "dist_m": 280
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "unos {450,000:m}",
+          "valor": "450,000",
+          "rotulo": "vehículos mueve Mixco cada día, por 7 ejes",
+          "cifra": "censos-c55",
+          "fuente": "La Hora · Emixtra"
+        }
+      ],
+      "hechos": [
+        "censos-c55",
+        "censos-c58"
+      ],
+      "n": 23
+    },
+    {
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 7,
+      "mundo": "colonia",
+      "transicion": "fundido",
+      "texto": "Con los años, parte de esas champas pasó a casas de block. La capital no volvió a mudarse: esta vez, se desbordó.",
+      "final": "La capital no volvió a mudarse: esta vez se desbordó.",
+      "velo_dice": "La capital no volvió a mudarse",
+      "camara": [
+        {
+          "mira": "colonia.conjunto",
+          "azimut": 10,
+          "elevacion": 28,
+          "dist_m": 180
+        },
+        {
+          "dice": "La capital no volvió a mudarse",
+          "al": "fin",
+          "mira": "colonia.conjunto",
+          "azimut": -50,
+          "elevacion": 32,
+          "dist_m": 240
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "pasó a casas de block",
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "colonia",
+          "nombre": "consolidar",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh"
+        },
+        {
+          "t": 0,
+          "dur": 0.5,
+          "tipo": "fase",
+          "pieza": "colonia",
+          "nombre": "invadir",
+          "de": 1,
+          "a": 1
+        },
+        {
+          "t": 0,
+          "dur": 0.5,
+          "tipo": "fase",
+          "pieza": "colonia",
+          "nombre": "salen",
+          "de": 1,
+          "a": 1
+        }
+      ],
+      "hechos": [
+        "visual-colonia-h11",
+        "traslado-c08",
+        "anio-1776",
+        "visual-metropoli-h01",
+        "visual-metropoli-h06"
+      ],
+      "n": 24
+    }
+  ],
+  "estilo": {
+    "id": "contorno",
+    "razon": "Parte 3 de 3: hereda de la parte 1 el estilo global contorno y la paleta jacaranda (confianza alta, no se elige otro). Por pedido del usuario, lo de cerca (El Mezquital, Villa Nueva en 1763, el pueblo de 1950, el barrio del terremoto y El Trébol) va en contorno: tiempos que ya no existen dibujados como reconstrucción; y el mapa del área (la capital, Mixco y Villa Nueva con sus límites) va en papel, como el mapa de las sedes de la parte 1, con solo lo que Blender dibuja (luces, encender, linea, trazar, pulso).",
+    "confianza": "alta",
+    "candidatos": [
+      "contorno"
+    ],
+    "propuesta_por_mundo": {
+      "colonia": "contorno",
+      "fundacion": "contorno",
+      "pueblos": "contorno",
+      "terremoto": "contorno",
+      "valle": "papel",
+      "trebol": "contorno"
+    }
+  },
+  "idea_visual": "Champas que llenan los baldíos de un proyecto de vivienda en Villa Nueva y, en el mapa de papel de la serie, los límites de Villa Nueva, Mixco y la capital que se trazan uno junto al otro hasta que se lee una sola ciudad: dos pueblos de plaza que terminan pegados a la capital.",
+  "protagonista": "colonia",
+  "mundos": {
+    "colonia": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "colinas",
+      "tamano_m": 1400,
+      "semilla": 1983,
+      "estilo": "contorno",
+      "sonido": "amb-pueblo",
+      "protagonista": "colonia",
+      "piezas": [
+        {
+          "id": "colonia",
+          "tipo": "coloniainvasion",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano_m": 240,
+          "lotes": 150,
+          "casas_proyecto": 30,
+          "familias": 14,
+          "familias_salen": 5,
+          "salen_por": "camino",
+          "orden_invadir": "desde_camino",
+          "cargan": false,
+          "miden": false,
+          "proyecto": 1,
+          "invadir": 0,
+          "semilla": 1983
+        },
+        {
+          "id": "vecina",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "colonia.vereda",
+          "pose": "rastrillar",
+          "tamano": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "En los terrenos de El Mezquital, un proyecto de vivienda del Estado en Villa Nueva levantado en la reconstrucción tras el terremoto de 1976, familias de la ciudad y del interior invaden las áreas verdes y levantan champas lote a lote; después, un grupo sale de ahí (las familias que fundaron Ciudad Peronia); con los años, parte de las champas pasa a casas de block.",
+        "quien": "familias (hombres, mujeres y niños) que levantan sus champas y se quedan en su patio",
+        "con_que": "palos, lámina, madera y nylon; las casas iguales del proyecto",
+        "se_mueve": "las familias bajan por el camino y se meten en los baldíos; suben champas lote a lote; un grupo sale por el camino; al cierre las champas pasan a casitas de block",
+        "sostiene": [
+          {
+            "que": "casas iguales de una planta del proyecto del Estado (BANVI), de la reconstrucción tras 1976",
+            "hecho": "visual-colonia-h07"
+          },
+          {
+            "que": "la invasión ocupa áreas verdes y de equipamiento de la colonia ya entregada",
+            "hecho": "visual-colonia-h08"
+          },
+          {
+            "que": "champas de madera, lámina usada, cartón y nylon",
+            "hecho": "visual-colonia-h01"
+          },
+          {
+            "que": "calles de tierra sin urbanizar",
+            "hecho": "visual-colonia-h02"
+          },
+          {
+            "que": "lotes pequeños de tamaño parecido, apretados",
+            "hecho": "visual-colonia-h03"
+          },
+          {
+            "que": "familias de la ciudad y del interior, sin atuendo identificable",
+            "hecho": "visual-colonia-h06"
+          },
+          {
+            "que": "un grupo de familias que se va (Peronia), por el camino y sin afirmar adónde",
+            "hecho": "visual-colonia-h12"
+          },
+          {
+            "que": "con los años, de las champas a casas de bloque",
+            "hecho": "visual-colonia-h11"
+          },
+          {
+            "que": "cuántas familias, champas y casas se ven; el borde de la ciudad al fondo",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Esquema: un terreno genérico de lotificación en la orilla de una ciudad, sin nombre en las marcas; la voz nombra El Mezquital. Las casas del proyecto ya están (proyecto 1); la fase «invadir» llena los baldíos en el gancho, «salen» (por el camino, sin vereda ni loma: visual-colonia-h12) con Peronia y «consolidar» en el cierre. Sin cargar bultos ni medir con cordel (no_confirmado en la verificación visual)."
+    },
+    "fundacion": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "colinas",
+      "tamano_m": 2000,
+      "semilla": 1763,
+      "estilo": "contorno",
+      "sonido": "amb-campo",
+      "protagonista": "villa",
+      "piezas": [
+        {
+          "id": "villa",
+          "tipo": "pueblovecino",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "lado_ciudad": "poniente",
+          "tamano": 1,
+          "manzanas": 8,
+          "epoca": 1763,
+          "personas": 12,
+          "mulas": 2,
+          "carreta": true,
+          "familias": 6,
+          "trazado": 0,
+          "llegado": 0,
+          "colonizado": 0,
+          "tamano_gente": 1.6,
+          "semilla": 1763
+        }
+      ],
+      "escena": {
+        "que_pasa": "Villa Nueva se traza en 1763 para los sobrevivientes de la inundación que destruyó el pueblo de Petapa en 1762; tras el terremoto de 1773, vecinos de la destruida Santiago llegan a vivir ahí.",
+        "quien": "vecinos en la plaza y familias que llegan por el camino",
+        "con_que": "mulas y una carreta (ilustrativas)",
+        "se_mueve": "la traza se dibuja manzana por manzana y suben ranchos y casitas; una columna de familias entra por el camino y se queda en la plaza",
+        "sostiene": [
+          {
+            "que": "Villa Nueva trazada en 1763",
+            "hecho": "anio-1763"
+          },
+          {
+            "que": "la inundación de 1762 que destruyó Petapa, cuyos sobrevivientes pidieron mudarse",
+            "hecho": "anio-1762"
+          },
+          {
+            "que": "Santiago destruida por el terremoto de 1773 (que sus vecinos se avecindaran en Villa Nueva es periferia-h03, confirmado en la verificación de la parte 1)",
+            "hecho": "anio-1773"
+          },
+          {
+            "que": "chozas y casas pequeñas de los vecinos y una iglesia colonial sencilla",
+            "hecho": "visual-pueblos-h01"
+          },
+          {
+            "que": "nopales alrededor del trazo, en lugar de milpa",
+            "hecho": "visual-pueblos-h02"
+          },
+          {
+            "que": "la forma de la plaza, la iglesia, el cabildo y las calles",
+            "generico": true
+          },
+          {
+            "que": "mulas, carreta y cuántas familias llegan",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Esquema: un pueblo genérico de 1763, sin ciudad en el horizonte (no se afirma una ciudad en ese valle en 1763). El titular dice el nombre; las marcas, genéricas. Fases «traza» y «llegan» con la voz."
+    },
+    "pueblos": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "colinas",
+      "tamano_m": 3200,
+      "semilla": 1950,
+      "estilo": "contorno",
+      "sonido": "amb-pueblo",
+      "protagonista": "pueblo",
+      "piezas": [
+        {
+          "id": "pueblo",
+          "tipo": "pueblovecino",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "lado_ciudad": "oriente",
+          "tamano": 1,
+          "manzanas": 8,
+          "epoca": 1950,
+          "personas": 16,
+          "mulas": 2,
+          "carreta": true,
+          "familias": 0,
+          "lotes": 120,
+          "orden": "desde_ciudad",
+          "buses": 3,
+          "carros": 8,
+          "trazado": 1,
+          "llegado": 0,
+          "colonizado": 0,
+          "tamano_gente": 1.6,
+          "semilla": 1950
+        }
+      ],
+      "escena": {
+        "que_pasa": "Hacia 1950, un pueblo vecino de la capital de pocos miles de habitantes, con su bus a la ciudad; después, sobre antiguas fincas y haciendas del lado de la ciudad, se abren calles y suben colonias.",
+        "quien": "vecinos en la plaza, vendedoras que atienden y gente que camina; un frente que abre los lotes",
+        "con_que": "un bus de época por el camino; buses y carros en la calzada de las colonias",
+        "se_mueve": "el bus va y viene; la gente camina en la plaza; un frente abre calles, se clavan estacas y suben hileras de casas",
+        "sostiene": [
+          {
+            "que": "Villa Nueva de 7,428 habitantes en 1950",
+            "hecho": "crecer-c26"
+          },
+          {
+            "que": "Mixco de 11,784 habitantes en 1950",
+            "hecho": "crecer-c24"
+          },
+          {
+            "que": "casas de adobe y teja de barro, con alguna lámina y algunas cementadas",
+            "hecho": "visual-pueblos-h03"
+          },
+          {
+            "que": "el bus de Mixco a la capital (desde 1922)",
+            "hecho": "visual-pueblos-h04"
+          },
+          {
+            "que": "colonias que suben sobre antiguas fincas y haciendas",
+            "hecho": "visual-pueblos-h05"
+          },
+          {
+            "que": "la plaza, la iglesia, las milpas y el camino (pueblo genérico)",
+            "generico": true
+          },
+          {
+            "que": "cuántos buses, carros y casas",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Esquema: un solo pueblo genérico hace de los dos (la voz nombra Villa Nueva y Mixco; las cifras van en la capa). El borde de la ciudad en el horizonte del lado oriente. Fase «colonias» con la voz."
+    },
+    "terremoto": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "horizonte": "ciudad",
+      "tamano_m": 700,
+      "manzana_m": 60,
+      "altura_max_m": 6,
+      "semilla": 1976,
+      "estilo": "contorno",
+      "sonido": "amb-noche",
+      "protagonista": "lote",
+      "piezas": [
+        {
+          "id": "lote",
+          "tipo": "casaconfinada",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "obra": "terminada",
+          "refuerzo_visible": false,
+          "casas_alrededor": 19,
+          "albaniles": 0,
+          "vecinos": 0,
+          "semilla": 1,
+          "disposicion": "cuadra",
+          "calle": "asfalto",
+          "banqueta": true
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.5,
+          "radio_m": 300,
+          "semilla": 5
+        },
+        {
+          "id": "vecino",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            -3,
+            -7
+          ],
+          "rumbo": 20,
+          "pose": "hablar"
+        }
+      ],
+      "escena": {
+        "que_pasa": "La madrugada del 4 de febrero de 1976 tiembla en la capital: en una cuadra de casas de adobe de una planta, en fila y con las fachadas seguidas a la orilla de la banqueta, con techo de teja de barro, los muros se agrietan y se abren y los techos caen entre polvo; la gente sale a la calle y espera ahí el amanecer, lejos de lo que cae.",
+        "quien": "vecinos que salen de sus casas a la calle y se quedan ahí",
+        "con_que": "nada: casas de adobe de una planta en fila, banqueta, calle y postes de luz",
+        "se_mueve": "el suelo tiembla, el adobe se agrieta y su techo cae, sube el polvo; los vecinos caminan a la calle y se quedan lejos de los muros",
+        "sostiene": [
+          {
+            "que": "casas de adobe con techo de teja, la construcción más común y la primera en ceder",
+            "hecho": "visual-terremoto-h02"
+          },
+          {
+            "que": "caen casas de adobe en la capital",
+            "hecho": "visual-terremoto-h03"
+          },
+          {
+            "que": "sube polvo de los escombros",
+            "hecho": "visual-terremoto-h07"
+          },
+          {
+            "que": "la gente sale a la calle y espera el amanecer",
+            "hecho": "visual-terremoto-h05"
+          },
+          {
+            "que": "de madrugada",
+            "hecho": "visual-terremoto-h01"
+          },
+          {
+            "que": "la cuadra urbana genérica (casas de adobe en fila con fachadas seguidas, banqueta y calle, como las de las zonas 3, 6, 7 y 19, pero no una cuadra real) y la casa de block que queda en pie",
+            "generico": true
+          },
+          {
+            "que": "cuánta gente sale y cuántas casas caen",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Esquema: una cuadra genérica de la capital, como las de las zonas 3, 6, 7 y 19 (no una cuadra real): casas de adobe de una planta en fila, con las fachadas seguidas a la orilla de la banqueta, techo de teja de barro terracota (como la teja de la parte 1, no lámina gris), banqueta y calle; y el sismo sobre ella (sacudircasas): el adobe se agrieta, se abre y su techo cae; la gente sale de sus casas con el sismo y en ≤ 2 s se aparta a la calle, a ≥ 6 m de los muros, donde espera mirando la cuadra (m520); sin víctimas a la vista; postes en pie; sin acento en el refuerzo de la confinada (la voz no habla de ella). Pedido del usuario (2026-12-06): teja terracota y cuadra urbana; va en brief al constructor (casaconfinada y sacudircasas, modificar). Contorno no tiene hora: la madrugada la dicen la voz, el titular y la cama amb-noche."
+    },
+    "valle": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5,
+      "estilo": "papel",
+      "sonido": "ninguno",
+      "protagonista": "cabeceras",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "cabeceras",
+          "tipo": "luces",
+          "lugares": [
+            "guatemala",
+            "mixco",
+            "villa-nueva",
+            "san-miguel-petapa",
+            "santa-catarina-pinula",
+            "villa-canales",
+            "amatitlan"
+          ],
+          "encendidas": false
+        },
+        {
+          "id": "lim-villa-nueva",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.6105,
+              14.4906
+            ],
+            [
+              -90.5811,
+              14.4812
+            ],
+            [
+              -90.5768,
+              14.4875
+            ],
+            [
+              -90.5803,
+              14.498
+            ],
+            [
+              -90.5757,
+              14.5067
+            ],
+            [
+              -90.5754,
+              14.5137
+            ],
+            [
+              -90.5633,
+              14.5246
+            ],
+            [
+              -90.5583,
+              14.5357
+            ],
+            [
+              -90.5556,
+              14.5554
+            ],
+            [
+              -90.5497,
+              14.5646
+            ],
+            [
+              -90.5551,
+              14.5679
+            ],
+            [
+              -90.5565,
+              14.5765
+            ],
+            [
+              -90.5612,
+              14.5803
+            ],
+            [
+              -90.5695,
+              14.5771
+            ],
+            [
+              -90.5758,
+              14.5767
+            ],
+            [
+              -90.579,
+              14.5793
+            ],
+            [
+              -90.5976,
+              14.5768
+            ],
+            [
+              -90.6129,
+              14.5827
+            ],
+            [
+              -90.6219,
+              14.5795
+            ],
+            [
+              -90.6314,
+              14.5803
+            ],
+            [
+              -90.6302,
+              14.5698
+            ],
+            [
+              -90.6346,
+              14.5635
+            ],
+            [
+              -90.6415,
+              14.5753
+            ],
+            [
+              -90.6514,
+              14.5831
+            ],
+            [
+              -90.6643,
+              14.5849
+            ],
+            [
+              -90.668,
+              14.5809
+            ],
+            [
+              -90.6678,
+              14.5741
+            ],
+            [
+              -90.6488,
+              14.5596
+            ],
+            [
+              -90.6502,
+              14.5563
+            ],
+            [
+              -90.6584,
+              14.5527
+            ],
+            [
+              -90.6576,
+              14.5423
+            ],
+            [
+              -90.663,
+              14.5293
+            ],
+            [
+              -90.6433,
+              14.5197
+            ],
+            [
+              -90.6282,
+              14.516
+            ],
+            [
+              -90.6238,
+              14.5102
+            ],
+            [
+              -90.6222,
+              14.4984
+            ],
+            [
+              -90.6105,
+              14.4906
+            ]
+          ],
+          "color": "ruta",
+          "ancho_px": 6,
+          "brillo": true
+        },
+        {
+          "id": "lim-mixco",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.5251,
+              14.7075
+            ],
+            [
+              -90.537,
+              14.7098
+            ],
+            [
+              -90.5473,
+              14.7021
+            ],
+            [
+              -90.5565,
+              14.6905
+            ],
+            [
+              -90.5644,
+              14.6852
+            ],
+            [
+              -90.5759,
+              14.682
+            ],
+            [
+              -90.5851,
+              14.6719
+            ],
+            [
+              -90.6063,
+              14.6636
+            ],
+            [
+              -90.6181,
+              14.667
+            ],
+            [
+              -90.6299,
+              14.6636
+            ],
+            [
+              -90.6324,
+              14.6566
+            ],
+            [
+              -90.6385,
+              14.6532
+            ],
+            [
+              -90.6433,
+              14.6264
+            ],
+            [
+              -90.6331,
+              14.621
+            ],
+            [
+              -90.6333,
+              14.6171
+            ],
+            [
+              -90.6383,
+              14.6121
+            ],
+            [
+              -90.6365,
+              14.6002
+            ],
+            [
+              -90.6292,
+              14.5945
+            ],
+            [
+              -90.6137,
+              14.59
+            ],
+            [
+              -90.6129,
+              14.5827
+            ],
+            [
+              -90.5976,
+              14.5768
+            ],
+            [
+              -90.579,
+              14.5793
+            ],
+            [
+              -90.5721,
+              14.597
+            ],
+            [
+              -90.5738,
+              14.625
+            ],
+            [
+              -90.5728,
+              14.6286
+            ],
+            [
+              -90.5659,
+              14.633
+            ],
+            [
+              -90.5661,
+              14.6493
+            ],
+            [
+              -90.5588,
+              14.6525
+            ],
+            [
+              -90.547,
+              14.6532
+            ],
+            [
+              -90.5329,
+              14.6594
+            ],
+            [
+              -90.5293,
+              14.6651
+            ],
+            [
+              -90.5322,
+              14.6693
+            ],
+            [
+              -90.5282,
+              14.6796
+            ],
+            [
+              -90.5187,
+              14.6841
+            ],
+            [
+              -90.5159,
+              14.6881
+            ],
+            [
+              -90.5161,
+              14.6908
+            ],
+            [
+              -90.5228,
+              14.6945
+            ],
+            [
+              -90.5251,
+              14.7075
+            ]
+          ],
+          "color": "ruta",
+          "ancho_px": 6,
+          "brillo": true
+        },
+        {
+          "id": "lim-guatemala",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.5293,
+              14.6651
+            ],
+            [
+              -90.5362,
+              14.6576
+            ],
+            [
+              -90.5661,
+              14.6493
+            ],
+            [
+              -90.5659,
+              14.633
+            ],
+            [
+              -90.5728,
+              14.6286
+            ],
+            [
+              -90.5738,
+              14.625
+            ],
+            [
+              -90.5721,
+              14.597
+            ],
+            [
+              -90.579,
+              14.5793
+            ],
+            [
+              -90.5758,
+              14.5767
+            ],
+            [
+              -90.5612,
+              14.5803
+            ],
+            [
+              -90.5565,
+              14.5765
+            ],
+            [
+              -90.5551,
+              14.5679
+            ],
+            [
+              -90.5497,
+              14.5646
+            ],
+            [
+              -90.5556,
+              14.5554
+            ],
+            [
+              -90.5566,
+              14.5444
+            ],
+            [
+              -90.5469,
+              14.5435
+            ],
+            [
+              -90.5375,
+              14.5371
+            ],
+            [
+              -90.5319,
+              14.5538
+            ],
+            [
+              -90.5244,
+              14.56
+            ],
+            [
+              -90.5163,
+              14.5741
+            ],
+            [
+              -90.5042,
+              14.5775
+            ],
+            [
+              -90.4823,
+              14.5786
+            ],
+            [
+              -90.4715,
+              14.5936
+            ],
+            [
+              -90.4573,
+              14.5991
+            ],
+            [
+              -90.4464,
+              14.6095
+            ],
+            [
+              -90.4344,
+              14.6139
+            ],
+            [
+              -90.4226,
+              14.6109
+            ],
+            [
+              -90.391,
+              14.6198
+            ],
+            [
+              -90.3863,
+              14.6288
+            ],
+            [
+              -90.3908,
+              14.6682
+            ],
+            [
+              -90.3807,
+              14.7032
+            ],
+            [
+              -90.3841,
+              14.7083
+            ],
+            [
+              -90.3966,
+              14.7132
+            ],
+            [
+              -90.4142,
+              14.7084
+            ],
+            [
+              -90.4237,
+              14.7092
+            ],
+            [
+              -90.4339,
+              14.7067
+            ],
+            [
+              -90.4411,
+              14.7093
+            ],
+            [
+              -90.4447,
+              14.7064
+            ],
+            [
+              -90.4519,
+              14.7059
+            ],
+            [
+              -90.4606,
+              14.6942
+            ],
+            [
+              -90.4708,
+              14.6931
+            ],
+            [
+              -90.4715,
+              14.6883
+            ],
+            [
+              -90.4806,
+              14.6821
+            ],
+            [
+              -90.4844,
+              14.6732
+            ],
+            [
+              -90.5054,
+              14.6769
+            ],
+            [
+              -90.5293,
+              14.6651
+            ]
+          ],
+          "color": "linea",
+          "ancho_px": 5
+        },
+        {
+          "id": "lim-petapa",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.5566,
+              14.5444
+            ],
+            [
+              -90.5633,
+              14.5246
+            ],
+            [
+              -90.5733,
+              14.5173
+            ],
+            [
+              -90.5803,
+              14.498
+            ],
+            [
+              -90.5768,
+              14.4875
+            ],
+            [
+              -90.5684,
+              14.4866
+            ],
+            [
+              -90.5686,
+              14.4834
+            ],
+            [
+              -90.5472,
+              14.4718
+            ],
+            [
+              -90.5436,
+              14.4735
+            ],
+            [
+              -90.5378,
+              14.4852
+            ],
+            [
+              -90.5427,
+              14.4977
+            ],
+            [
+              -90.5377,
+              14.5118
+            ],
+            [
+              -90.5399,
+              14.5265
+            ],
+            [
+              -90.5375,
+              14.5371
+            ],
+            [
+              -90.5469,
+              14.5435
+            ],
+            [
+              -90.5566,
+              14.5444
+            ]
+          ],
+          "color": "secundario",
+          "ancho_px": 3
+        },
+        {
+          "id": "lim-santa-catarina-pinula",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.4294,
+              14.547
+            ],
+            [
+              -90.4248,
+              14.558
+            ],
+            [
+              -90.4141,
+              14.561
+            ],
+            [
+              -90.4355,
+              14.5875
+            ],
+            [
+              -90.4071,
+              14.6146
+            ],
+            [
+              -90.4226,
+              14.6109
+            ],
+            [
+              -90.4344,
+              14.6139
+            ],
+            [
+              -90.4464,
+              14.6095
+            ],
+            [
+              -90.4573,
+              14.5991
+            ],
+            [
+              -90.4715,
+              14.5936
+            ],
+            [
+              -90.4823,
+              14.5786
+            ],
+            [
+              -90.5042,
+              14.5775
+            ],
+            [
+              -90.5163,
+              14.5741
+            ],
+            [
+              -90.5244,
+              14.56
+            ],
+            [
+              -90.5179,
+              14.5593
+            ],
+            [
+              -90.5199,
+              14.5545
+            ],
+            [
+              -90.5184,
+              14.5433
+            ],
+            [
+              -90.5132,
+              14.5453
+            ],
+            [
+              -90.508,
+              14.5386
+            ],
+            [
+              -90.4941,
+              14.5366
+            ],
+            [
+              -90.4931,
+              14.5327
+            ],
+            [
+              -90.4838,
+              14.5291
+            ],
+            [
+              -90.4807,
+              14.5211
+            ],
+            [
+              -90.4742,
+              14.5198
+            ],
+            [
+              -90.4652,
+              14.5255
+            ],
+            [
+              -90.4504,
+              14.5229
+            ],
+            [
+              -90.447,
+              14.5285
+            ],
+            [
+              -90.4462,
+              14.5395
+            ],
+            [
+              -90.4337,
+              14.5433
+            ],
+            [
+              -90.4294,
+              14.547
+            ]
+          ],
+          "color": "secundario",
+          "ancho_px": 3
+        }
+      ],
+      "mapa_razon": "Lo contado es el territorio: la capital que rebasó su municipio hacia Mixco al oeste y Villa Nueva al sur, y los municipios vecinos del desbordamiento; dónde empieza cada municipio y qué tan pegados quedan solo se lee desde arriba, y en cada frase se traza un límite, se enciende una cabecera o pulsa su cifra.",
+      "notas": "El mapa de papel de la serie (set guatemala, exageración 5, como el altiplano de la parte 1). Solo lo que Blender dibuja: luces + encender, linea + trazar, pulso. Los límites de los municipios son los anillos de geoBoundaries del set (design/sets3d/guatemala/divisiones.json: GT01-villa-nueva, GT01-mixco, GT01-guatemala, GT01-petapa, GT01-santa-catarina-pinula), aproximados; el pie lo dice. Entra con acercamiento desde el barrio del terremoto y sale con acercamiento a El Trébol."
+    },
+    "trebol": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "contorno",
+      "sonido": "amb-ciudad",
+      "protagonista": "trebol",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "trebol",
+          "tipo": "trebol",
+          "lugar": [
+            -90.5384,
+            14.6158
+          ],
+          "epoca": "hoy",
+          "fabrica": false,
+          "obreros": 0,
+          "carros": 12,
+          "detalle_ramales": true,
+          "ocultar_areas_osm": true,
+          "semilla": 3,
+          "islas": 1,
+          "trafico": 60,
+          "recorte_vias": true,
+          "carros_tamano": 1.6,
+          "carros_color": "variado"
+        },
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "autopista",
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial"
+          ]
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "vestido": "bloque",
+          "tono_variado": 0.5,
+          "niveles_visuales": [
+            2,
+            5
+          ],
+          "equipos_techo": true,
+          "semilla": 4
+        },
+        {
+          "id": "arbolado",
+          "tipo": "arboladotraficoosm",
+          "lugar": [
+            -90.5384,
+            14.6158
+          ],
+          "radio_m": 1200,
+          "arboles_sep_m": 9,
+          "arboles_max": 3000,
+          "carros_clases": [
+            "autopista",
+            "primaria",
+            "secundaria",
+            "terciaria"
+          ],
+          "carros_densidad": 1.0,
+          "carros_max": 400,
+          "vel_kmh": 20,
+          "tamano": 1.6,
+          "semilla": 4,
+          "carros_color": "variado"
+        },
+        {
+          "id": "trafico",
+          "tipo": "flujo",
+          "carriles": [
+            "trebol.a-roosevelt"
+          ],
+          "tipos": {
+            "carro": 0.75,
+            "bus": 0.15,
+            "moto": 0.1
+          },
+          "densidad": 30,
+          "vel_kmh": 25,
+          "tamano": 2.5
+        }
+      ],
+      "escena": {
+        "que_pasa": "Hoy, cada día, cientos de miles de vehículos de municipios dormitorio y de otros departamentos entran y salen de la capital; en El Trébol, uno de sus nudos, el tráfico es denso en sus ramales.",
+        "quien": "nadie",
+        "con_que": "carros, buses y motos",
+        "se_mueve": "el tráfico corre por los ramales, a ras y por los puentes",
+        "sostiene": [
+          {
+            "que": "la calzada Aguilar Batres lleva tráfico hacia El Trébol",
+            "hecho": "visual-trebol-h01"
+          },
+          {
+            "que": "la calzada Roosevelt con su carril auxiliar hacia El Trébol",
+            "hecho": "visual-trebol-h02"
+          },
+          {
+            "que": "circulación notoria en ambos carriles de El Trébol",
+            "hecho": "visual-trebol-h03"
+          },
+          {
+            "que": "al menos 650 mil vehículos entran y salen de la ciudad",
+            "hecho": "censos-c53"
+          },
+          {
+            "que": "la traza del nudo y de sus calzadas (OpenStreetMap)",
+            "generico": true
+          },
+          {
+            "que": "cuántos vehículos se ven, de qué tipo y por qué ramal",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Ciudad real (set capital, El Trébol sobre su traza de OSM; la pieza va en el centro del nudo, -90.5384, 14.6158, el de la ficha de la pieza trebol; la cámara y la marca miran el lugar «el-trebol» del set, ≈ 450 m al sureste, donde la orilla del nudo y la ciudad llenan el cuadro). El flujo ilustra: no afirma que todos esos vehículos pasen por El Trébol ni que un ramal se frene (sin cola ni hora pico). Entra con acercamiento desde el mapa; sale con fundido al cierre en la colonia."
+    }
+  },
+  "pie": "Relieve: Mapzen Terrain Tiles · Calles y edificios: © OpenStreetMap (ODbL) · Límites: geoBoundaries (CC BY 3.0 IGO), aproximados",
+  "gancho": {
+    "id": "g5",
+    "familia": "contraste",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Villa Nueva, Guatemala, mil quinientas familias invadieron El Mezquital. Levantaron champas de lámina, madera y nylon en las áreas verdes de un proyecto de vivienda del Estado. Eran familias de la ciudad y del interior, en pleno conflicto armado. ¿Cómo quedaron dos pueblos vecinos, Villa Nueva y Mixco, pegados a la capital? Villa Nueva nació de una mudanza: en 1762, una inundación destruyó Petapa. Sus sobrevivientes pidieron un sitio nuevo, y en 1763 se trazó para ellos Villa Nueva. Tras el terremoto de 1773, que destruyó la capital, hoy Antigua, muchos de sus vecinos se quedaron a vivir ahí. Para el censo de 1950, Villa Nueva tenía 7,428 habitantes, y Mixco, {11,784:m}. Desde 1922, los autobuses de La Morena unían Mixco con la capital. Ese mismo censo contó {294,344:m} en el municipio de Guatemala, el de la capital. Después, en Mixco, sobre antiguas fincas y haciendas, empezaron a subir colonias. Según la Universidad de San Carlos, Mixco pasó de 36,940 habitantes en 1964 a {129,878:m} en 1973. La madrugada del 4 de febrero de 1976, un terremoto sacudió Guatemala. En la capital cayeron casas de adobe, sobre todo en las zonas 3, 6, 7 y 19. Con techo de teja, eran las casas más comunes del país, y fueron las primeras en ceder. La gente salió a la calle y esperó ahí el amanecer, sin volver a entrar. En la reconstrucción, el Estado levantó en Villa Nueva el proyecto de El Mezquital. En el censo de 2018, Mixco tenía 465,773 habitantes y Villa Nueva, {433,734:m}. Juntos sumaban {899,507:m}. La capital, {923,392:m}: menos que en 2002. Un estudio de la San Carlos lo explica así: la ciudad rebasó sus límites y se desbordó hacia los municipios vecinos. Y cada día, al menos 650,000 vehículos de municipios dormitorio y de otros departamentos entran y salen de la ciudad. Solo de Villa Nueva salen unos 150,000, la mayoría hacia la ciudad. Y Mixco mueve unos {450,000:m} por 7 ejes que lo conectan con la ciudad. Con los años, parte de esas champas pasó a casas de block. La capital no volvió a mudarse: esta vez, se desbordó.",
+  "serie": {
+    "slug": "como-se-armo-la-capital",
+    "parte": 3,
+    "de": 3,
+    "titulo": "Mixco y Villa Nueva: cuando la ciudad se desbordó"
+  },
+  "promesa": {
+    "dice": "¿Cómo quedaron dos pueblos vecinos, Villa Nueva y Mixco, pegados a la capital?",
+    "pago": 20
+  },
+  "aviso": "Esquema · reconstrucción ilustrativa",
+  "palabra_clave": "Mixco y Villa Nueva",
+  "caption": {
+    "tiktok": "Mixco y Villa Nueva · Parte 3 de 3: cuando la ciudad se desbordó. En el censo de 1950, Villa Nueva tenía 7,428 habitantes y Mixco, 11,784. En el de 2018, Mixco tenía 465,773 y Villa Nueva, 433,734: juntos, 899,507. El municipio de Guatemala tenía 923,392, menos que en 2002. La capital no volvió a mudarse: esta vez se desbordó. Empieza por la Parte 1, fijada en mi perfil. #Guatemala #Mixco #VillaNueva #CiudadDeGuatemala #historia",
+    "instagram": "Parte 3 de 3 · Cómo se armó la capital\n\nMixco y Villa Nueva: cuando la ciudad se desbordó.\n\nEn Villa Nueva, 1,500 familias invadieron El Mezquital, un proyecto de vivienda del Estado levantado en la reconstrucción tras el terremoto de 1976.\n\nVilla Nueva se trazó en 1763 para los sobrevivientes de una inundación que destruyó Petapa. En el censo de 1950 tenía 7,428 habitantes; Mixco, 11,784. En el de 2018, Mixco tenía 465,773 y Villa Nueva, 433,734: juntos, 899,507, frente a 923,392 en el municipio de Guatemala.\n\nCada día, al menos 650,000 vehículos de municipios dormitorio y de otros departamentos entran y salen de la ciudad, según la Policía Municipal de Tránsito capitalina.\n\nCon los años, parte de esas champas pasó a casas de block. La capital no volvió a mudarse: esta vez se desbordó.\n\nEmpieza por la Parte 1, fijada en mi perfil.\n\n#Guatemala #Mixco #VillaNueva #CiudadDeGuatemala #historia",
+    "facebook": "Parte 3 de 3 de «Cómo se armó la capital»: Mixco y Villa Nueva, cuando la ciudad se desbordó.\n\nEn el censo de 1950, Villa Nueva tenía 7,428 habitantes y Mixco, 11,784. En el de 2018, Mixco tenía 465,773 y Villa Nueva, 433,734: juntos, 899,507. El municipio de Guatemala tenía 923,392, menos que en 2002. En Villa Nueva, 1,500 familias invadieron El Mezquital, un proyecto de vivienda del Estado de la reconstrucción tras el terremoto de 1976.\n\nLa capital no volvió a mudarse: esta vez se desbordó.\n\nEmpieza por la Parte 1, fijada en mi perfil.\n\n#Guatemala #Mixco #VillaNueva #CiudadDeGuatemala"
+  },
+  "no_afirmar": [
+    "Que la ciudad «se salió del valle» o que Mixco y Villa Nueva estén fuera del valle (ninguna fuente lo dice): no aparece en la voz, la pantalla, el caption ni los títulos; se dice «se desbordó», como el CEUR-USAC.",
+    "Que el terremoto de 1976 causó el crecimiento de Mixco o de Villa Nueva: el salto de Mixco es anterior (1964–1973); se cuenta en orden, sin causa.",
+    "Muertos, heridos y damnificados del terremoto de 1976 (en disputa); ninguna víctima a la vista.",
+    "La hora exacta del sismo: solo «la madrugada».",
+    "Manzanas enteras de adobe aplanadas, una calle o casa real de las zonas 3, 6, 7 o 19, postes caídos, grietas o la falla de Mixco.",
+    "Que las familias de El Mezquital fueran desplazadas del conflicto: la voz dice solo que la invasión fue en pleno conflicto armado.",
+    "El año de la invasión de El Mezquital (1983 o 1984, en disputa), que llegaran a pie, con bultos, cordel o herramientas, y cómo se fundó Peronia (sin vereda ni loma: las familias salen por el camino).",
+    "Material y forma de las casas del proyecto estatal y de las colonias: casas genéricas de una planta.",
+    "Cómo eran la plaza, la iglesia y las calles de Villa Nueva en 1763 o de los pueblos en 1950; milpas, mulas, carreta y el bus son ilustrativos.",
+    "Los detalles de Valladares sobre la fundación de Villa Nueva (los 500 pesos, el 17 de abril, el alcalde).",
+    "Mixco en 1950 con 11,785 y en 1973 con 129,627 (en disputa): se usan 11,784 (Gellert) y 129,878 atribuido a la USAC.",
+    "Que el límite entre la capital y Mixco «ya no se nota»; la mancha urbana por año; que todos los vehículos de los municipios dormitorio pasen por El Trébol; colas, horas pico o un ramal que se frene.",
+    "Cuántas casas, familias o vehículos se ven: ilustrativo (los números van en la capa con su fuente).",
+    "Las zonas 20 y 23 y las 11 zonas de Mixco (contadas en la parte 2).",
+    "La cara o el parecido de cualquier persona real."
+  ],
+  "hechos_voz": [
+    "periferia-c18",
+    "visual-colonia-h07",
+    "visual-colonia-h08",
+    "visual-colonia-h01",
+    "visual-colonia-h06",
+    "periferia-c10",
+    "anio-1983",
+    "visual-colonia-h12",
+    "visual-metropoli-h01",
+    "visual-metropoli-h06",
+    "anio-1762",
+    "anio-1763",
+    "visual-pueblos-h01",
+    "anio-1773",
+    "crecer-c26",
+    "crecer-c24",
+    "visual-pueblos-h04",
+    "censos-c01",
+    "visual-pueblos-h05",
+    "censos-c09",
+    "censos-c10",
+    "anio-1976",
+    "visual-terremoto-h01",
+    "visual-terremoto-h03",
+    "visual-terremoto-h02",
+    "visual-terremoto-h05",
+    "censos-c14",
+    "censos-c21",
+    "censos-c50",
+    "censos-c07",
+    "censos-c06",
+    "censos-c53",
+    "censos-c54",
+    "censos-c55",
+    "censos-c58",
+    "visual-colonia-h11",
+    "traslado-c08",
+    "anio-1776",
+    "periferia-h03",
+    "censos-h07",
+    "censos-h08"
+  ],
+  "portada_t": 4.0,
+  "ajustes": [
+    {
+      "fecha": "2026-12-05",
+      "escena": 4,
+      "quita": [],
+      "por": "crítico: 3C5 escena 4 (Peronia, verbo de la fuente) · 3C5 escena 14 (sin personas propias en sacudircasas, m520) · 3C2 escena 25 (la colonia arranca invadida para que consolidar se vea)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "De ahí salieron después las familias que fundaron Ciudad Peronia."
+      },
+      "cambios": {
+        "frase": "De ahí salieron después las familias que se trasladaron a Ciudad Peronia."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 14,
+      "quita": [],
+      "por": "crítico: 3C5 escena 4 (Peronia, verbo de la fuente) · 3C5 escena 14 (sin personas propias en sacudircasas, m520) · 3C2 escena 25 (la colonia arranca invadida para que consolidar se vea)",
+      "elemento": "eventos:0",
+      "antes": {
+        "personas": 6
+      },
+      "cambios": {
+        "personas": 0
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 25,
+      "quita": [],
+      "por": "crítico: 3C5 escena 4 (Peronia, verbo de la fuente) · 3C5 escena 14 (sin personas propias en sacudircasas, m520) · 3C2 escena 25 (la colonia arranca invadida para que consolidar se vea)",
+      "elemento": "eventos:1",
+      "antes": null,
+      "cambios": {
+        "t": 0,
+        "dur": 0.5,
+        "tipo": "fase",
+        "pieza": "colonia",
+        "nombre": "invadir",
+        "de": 1,
+        "a": 1
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": 25,
+      "quita": [],
+      "por": "crítico: 3C5 escena 4 (Peronia, verbo de la fuente) · 3C5 escena 14 (sin personas propias en sacudircasas, m520) · 3C2 escena 25 (la colonia arranca invadida para que consolidar se vea)",
+      "elemento": "eventos:2",
+      "antes": null,
+      "cambios": {
+        "t": 0,
+        "dur": 0.5,
+        "tipo": "fase",
+        "pieza": "colonia",
+        "nombre": "salen",
+        "de": 1,
+        "a": 1
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": null,
+      "quita": [],
+      "por": "3C5 escena 14 (crítico): tras quitar las personas del evento, dos vecinos de la pieza siguen al borde del techo caído (hoja terremoto-4, 101–109 s); m520",
+      "elemento": "mundos.terremoto.lote",
+      "antes": {
+        "vecinos": 6
+      },
+      "cambios": {
+        "vecinos": 4
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": null,
+      "quita": [],
+      "por": "3C5 escena 14 (crítico): prueba sin vecinos de la pieza para saber quiénes quedan al borde del techo caído",
+      "elemento": "mundos.terremoto.lote",
+      "antes": {
+        "vecinos": 4
+      },
+      "cambios": {
+        "vecinos": 0
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": null,
+      "quita": [],
+      "por": "3C5 escena 14 / 3C2 escena 17 (crítico): sin vecinos de la pieza (los que quedaban al borde del techo caído), los dos actores pasan de fuera de cuadro (y −34) a la calle, a ≥ 6 m de los muros (m520)",
+      "elemento": "mundos.terremoto.vecino",
+      "antes": {
+        "lugar": [
+          -8,
+          -34
+        ]
+      },
+      "cambios": {
+        "lugar": [
+          -3,
+          -7
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "escena": null,
+      "quita": [],
+      "por": "3C5 escena 14 / 3C2 escena 17 (crítico): sin vecinos de la pieza (los que quedaban al borde del techo caído), los dos actores pasan de fuera de cuadro (y −34) a la calle, a ≥ 6 m de los muros (m520)",
+      "elemento": "mundos.terremoto.vecina",
+      "antes": {
+        "lugar": [
+          -6,
+          -35
+        ]
+      },
+      "cambios": {
+        "lugar": [
+          -1.5,
+          -8
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 14,
+      "quita": [],
+      "por": "corrección: el constructor rehízo sacudircasas (b1): la gente del evento sale de sus casas con el sismo y se aparta a ≥ 6 m de los muros antes de que caiga el techo (m520, 3C5 E14 y 3C2 E17 del crítico)",
+      "elemento": "eventos:0",
+      "antes": {
+        "personas": 0
+      },
+      "cambios": {
+        "personas": 6
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": null,
+      "quita": [
+        "vecino",
+        "vecina"
+      ],
+      "por": "corrección: con la gente de sacudircasas, sobran los dos actores que estaban en la calle antes del sismo (de madrugada); el protagonista del mundo pasa a la casa (lote)",
+      "elemento": "mundos.terremoto",
+      "antes": {
+        "protagonista": "vecina",
+        "piezas": [
+          {
+            "id": "vecino",
+            "tipo": "actor",
+            "objeto": "persona",
+            "lugar": [
+              -3,
+              -7
+            ],
+            "rumbo": 20,
+            "pose": "gesticular"
+          },
+          {
+            "id": "vecina",
+            "tipo": "actor",
+            "objeto": "mujer",
+            "lugar": [
+              -1.5,
+              -8
+            ],
+            "rumbo": 300,
+            "pose": "hablar"
+          }
+        ]
+      },
+      "cambios": {
+        "protagonista": "lote"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 17,
+      "quita": [],
+      "por": "corrección: un vecino más entra a la calle cuando la voz dice «La gente salió a la calle» (aparecer, en la calle a ≥ 6 m de los muros, donde estaba el actor aprobado) y se suma a los que sacó el sismo; C3D17 no cuenta la gente que dibuja un evento",
+      "elemento": "mundos.terremoto.vecino + eventos:0",
+      "antes": null,
+      "cambios": {
+        "pieza": {
+          "id": "vecino",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            -3,
+            -7
+          ],
+          "rumbo": 20,
+          "pose": "hablar"
+        },
+        "evento": {
+          "dice": "La gente salió a la calle",
+          "dur": 0.6,
+          "tipo": "aparecer",
+          "pieza": "vecino"
+        }
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 6,
+      "quita": [],
+      "por": "corrección del crítico, vuelta 2: mejoras probadas (3C14 esc. 6, 7, 12, 19; 3C7 esc. 8; 3C12 esc. 11, 22 y caption de Instagram)",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 750
+      },
+      "cambios": {
+        "dist_m": 190
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 6,
+      "quita": [],
+      "por": "corrección del crítico, vuelta 2: mejoras probadas (3C14 esc. 6, 7, 12, 19; 3C7 esc. 8; 3C12 esc. 11, 22 y caption de Instagram)",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 600
+      },
+      "cambios": {
+        "dist_m": 300
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 7,
+      "quita": [],
+      "por": "corrección del crítico, vuelta 2: mejoras probadas (3C14 esc. 6, 7, 12, 19; 3C7 esc. 8; 3C12 esc. 11, 22 y caption de Instagram)",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "marcador"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 12,
+      "quita": [],
+      "por": "corrección del crítico, vuelta 2: mejoras probadas (3C14 esc. 6, 7, 12, 19; 3C7 esc. 8; 3C12 esc. 11, 22 y caption de Instagram)",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "marcador"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 8,
+      "quita": [],
+      "por": "corrección del crítico, vuelta 2: mejoras probadas (3C14 esc. 6, 7, 12, 19; 3C7 esc. 8; 3C12 esc. 11, 22 y caption de Instagram)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Tras el terremoto de 1773, que destruyó Santiago, hoy Antigua, muchos de sus vecinos se quedaron a vivir ahí."
+      },
+      "cambios": {
+        "frase": "Tras el terremoto de 1773, que destruyó la capital, hoy Antigua, muchos de sus vecinos se quedaron a vivir ahí."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 11,
+      "quita": [],
+      "por": "corrección del crítico, vuelta 2: mejoras probadas (3C14 esc. 6, 7, 12, 19; 3C7 esc. 8; 3C12 esc. 11, 22 y caption de Instagram)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "En el municipio de Guatemala, el de la capital, vivían {294,344:m}."
+      },
+      "cambios": {
+        "frase": "Ese mismo censo contó {294,344:m} en el municipio de Guatemala, el de la capital."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 11,
+      "quita": [],
+      "por": "corrección del crítico, vuelta 2: mejoras probadas (3C14 esc. 6, 7, 12, 19; 3C7 esc. 8; 3C12 esc. 11, 22 y caption de Instagram)",
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "vivían {294,344:m}"
+      },
+      "cambios": {
+        "dice": "contó {294,344:m}"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 19,
+      "quita": [],
+      "por": "corrección del crítico, vuelta 2: mejoras probadas (3C14 esc. 6, 7, 12, 19; 3C7 esc. 8; 3C12 esc. 11, 22 y caption de Instagram)",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 0,
+        "elevacion": 55
+      },
+      "cambios": {
+        "azimut": 12,
+        "elevacion": 50
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 22,
+      "quita": [],
+      "por": "corrección del crítico, vuelta 2: mejoras probadas (3C14 esc. 6, 7, 12, 19; 3C7 esc. 8; 3C12 esc. 11, 22 y caption de Instagram)",
+      "elemento": "cifras:0",
+      "antes": {
+        "fuente": null
+      },
+      "cambios": {
+        "fuente": "PMT de la capital · Prensa Libre y La Hora"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": null,
+      "quita": [],
+      "por": "corrección del crítico, vuelta 2: mejoras probadas (3C14 esc. 6, 7, 12, 19; 3C7 esc. 8; 3C12 esc. 11, 22 y caption de Instagram)",
+      "elemento": "caption",
+      "antes": {
+        "instagram": "Parte 3 de 3 · Cómo se armó la capital\n\nMixco y Villa Nueva: cuando la ciudad se desbordó.\n\nEn Villa Nueva, 1,500 familias invadieron El Mezquital, un proyecto de vivienda del Estado levantado en la reconstrucción tras el terremoto de 1976.\n\nVilla Nueva se trazó en 1763 para los sobrevivientes de una inundación que destruyó el pueblo de Petapa. En el censo de 1950 tenía 7,428 habitantes; Mixco, 11,784. En el de 2018, Mixco tenía 465,773 y Villa Nueva, 433,734: juntos, 899,507, frente a 923,392 en el municipio de Guatemala.\n\nCada día, al menos 650,000 vehículos de municipios dormitorio y de otros departamentos entran y salen de la capital.\n\nEmpieza por la Parte 1, fijada en mi perfil.\n\n#Guatemala #Mixco #VillaNueva #CiudadDeGuatemala #historia"
+      },
+      "cambios": {
+        "instagram": "Parte 3 de 3 · Cómo se armó la capital\n\nMixco y Villa Nueva: cuando la ciudad se desbordó.\n\nEn Villa Nueva, 1,500 familias invadieron El Mezquital, un proyecto de vivienda del Estado levantado en la reconstrucción tras el terremoto de 1976.\n\nVilla Nueva se trazó en 1763 para los sobrevivientes de una inundación que destruyó el pueblo de Petapa. En el censo de 1950 tenía 7,428 habitantes; Mixco, 11,784. En el de 2018, Mixco tenía 465,773 y Villa Nueva, 433,734: juntos, 899,507, frente a 923,392 en el municipio de Guatemala.\n\nCada día, al menos 650,000 vehículos de municipios dormitorio y de otros departamentos entran y salen de la capital, según la Policía Municipal de Tránsito capitalina.\n\nEmpieza por la Parte 1, fijada en mi perfil.\n\n#Guatemala #Mixco #VillaNueva #CiudadDeGuatemala #historia"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 25,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Con los años, parte de esas champas pasó a casas de block. La capital no volvió a mudarse: esta vez, se desbordó.",
+        "final": "La capital no volvió a mudarse: esta vez se desbordó."
+      },
+      "cambios": {
+        "texto": "Con los años, parte de esas champas pasó a casas de block. La capital no volvió a mudarse: esta vez, se desbordó.",
+        "final": "La capital no volvió a mudarse: esta vez se desbordó."
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico 3C5 (mejora aprobada por el usuario): la frase se apoya en hechos que la escena no enlazaba; sin cambio de voz",
+      "elemento": "hechos",
+      "antes": {
+        "hechos": [
+          "anio-1773"
+        ]
+      },
+      "cambios": {
+        "hechos": [
+          "anio-1773",
+          "periferia-h03"
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 21,
+      "quita": [],
+      "por": "crítico 3C5 (mejora aprobada por el usuario): la frase se apoya en hechos que la escena no enlazaba; sin cambio de voz",
+      "elemento": "hechos",
+      "antes": {
+        "hechos": [
+          "visual-metropoli-h01",
+          "visual-metropoli-h06"
+        ]
+      },
+      "cambios": {
+        "hechos": [
+          "censos-h07",
+          "censos-h08",
+          "visual-metropoli-h01",
+          "visual-metropoli-h06"
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 25,
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 250
+      },
+      "cambios": {
+        "dist_m": 240
+      },
+      "quita": [],
+      "por": "C3D10: la última clave del cierre c1 vuelve al encuadre del gancho"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": null,
+      "quita": [],
+      "por": "m495: captions rehechos desde el guion final; terminan con el cierre elegido c1",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Mixco y Villa Nueva · Parte 3 de 3: cuando la ciudad se desbordó. En el censo de 1950, Villa Nueva tenía 7,428 habitantes y Mixco, 11,784. En el de 2018, Mixco tenía 465,773 y Villa Nueva, 433,734: juntos, 899,507. El municipio de Guatemala, 923,392. Empieza por la Parte 1, fijada en mi perfil. #Guatemala #Mixco #VillaNueva #CiudadDeGuatemala #historia",
+        "instagram": "Parte 3 de 3 · Cómo se armó la capital\n\nMixco y Villa Nueva: cuando la ciudad se desbordó.\n\nEn Villa Nueva, 1,500 familias invadieron El Mezquital, un proyecto de vivienda del Estado levantado en la reconstrucción tras el terremoto de 1976.\n\nVilla Nueva se trazó en 1763 para los sobrevivientes de una inundación que destruyó el pueblo de Petapa. En el censo de 1950 tenía 7,428 habitantes; Mixco, 11,784. En el de 2018, Mixco tenía 465,773 y Villa Nueva, 433,734: juntos, 899,507, frente a 923,392 en el municipio de Guatemala.\n\nCada día, al menos 650,000 vehículos de municipios dormitorio y de otros departamentos entran y salen de la capital, según la Policía Municipal de Tránsito capitalina.\n\nEmpieza por la Parte 1, fijada en mi perfil.\n\n#Guatemala #Mixco #VillaNueva #CiudadDeGuatemala #historia",
+        "facebook": "Parte 3 de 3 de «Cómo se armó la capital»: Mixco y Villa Nueva, cuando la ciudad se desbordó.\n\nEn 1950, Villa Nueva tenía 7,428 habitantes y Mixco, 11,784. En el censo de 2018, Mixco tenía 465,773 y Villa Nueva, 433,734: juntos, 899,507, casi tantos como el municipio de Guatemala, con 923,392. En Villa Nueva, 1,500 familias invadieron El Mezquital, un proyecto de vivienda del Estado de la reconstrucción tras el terremoto de 1976.\n\nEmpieza por la Parte 1, fijada en mi perfil.\n\n#Guatemala #Mixco #VillaNueva #CiudadDeGuatemala"
+      },
+      "cambios": {
+        "tiktok": "Mixco y Villa Nueva · Parte 3 de 3: cuando la ciudad se desbordó. En el censo de 1950, Villa Nueva tenía 7,428 habitantes y Mixco, 11,784. En el de 2018, Mixco tenía 465,773 y Villa Nueva, 433,734: juntos, 899,507. El municipio de Guatemala tenía 923,392, menos que en 2002. La capital no volvió a mudarse: esta vez se desbordó. Empieza por la Parte 1, fijada en mi perfil. #Guatemala #Mixco #VillaNueva #CiudadDeGuatemala #historia",
+        "instagram": "Parte 3 de 3 · Cómo se armó la capital\n\nMixco y Villa Nueva: cuando la ciudad se desbordó.\n\nEn Villa Nueva, 1,500 familias invadieron El Mezquital, un proyecto de vivienda del Estado levantado en la reconstrucción tras el terremoto de 1976.\n\nVilla Nueva se trazó en 1763 para los sobrevivientes de una inundación que destruyó Petapa. En el censo de 1950 tenía 7,428 habitantes; Mixco, 11,784. En el de 2018, Mixco tenía 465,773 y Villa Nueva, 433,734: juntos, 899,507, frente a 923,392 en el municipio de Guatemala.\n\nCada día, al menos 650,000 vehículos de municipios dormitorio y de otros departamentos entran y salen de la ciudad, según la Policía Municipal de Tránsito capitalina.\n\nCon los años, parte de esas champas pasó a casas de block. La capital no volvió a mudarse: esta vez se desbordó.\n\nEmpieza por la Parte 1, fijada en mi perfil.\n\n#Guatemala #Mixco #VillaNueva #CiudadDeGuatemala #historia",
+        "facebook": "Parte 3 de 3 de «Cómo se armó la capital»: Mixco y Villa Nueva, cuando la ciudad se desbordó.\n\nEn el censo de 1950, Villa Nueva tenía 7,428 habitantes y Mixco, 11,784. En el de 2018, Mixco tenía 465,773 y Villa Nueva, 433,734: juntos, 899,507. El municipio de Guatemala tenía 923,392, menos que en 2002. En Villa Nueva, 1,500 familias invadieron El Mezquital, un proyecto de vivienda del Estado de la reconstrucción tras el terremoto de 1976.\n\nLa capital no volvió a mudarse: esta vez se desbordó.\n\nEmpieza por la Parte 1, fijada en mi perfil.\n\n#Guatemala #Mixco #VillaNueva #CiudadDeGuatemala"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": null,
+      "quita": [],
+      "por": "corrección del usuario (lo que se ve, sin tocar la voz): mundo terremoto como cuadra urbana de la capital con techo de teja terracota; la pieza nueva va en brief al constructor",
+      "elemento": "mundos.terremoto.escena/notas",
+      "antes": {
+        "que_pasa": "La madrugada del 4 de febrero de 1976 tiembla en la capital: la casa de adobe con techo de teja se agrieta, sus muros se abren y el techo cae entre polvo; la gente sale a la calle y espera ahí el amanecer.",
+        "con_que": "nada: casas de una planta y postes de luz",
+        "notas": "Esquema: una cuadra genérica de la ciudad (casaconfinada con sus casas alrededor, de adobe con teja y de block con lámina) y el sismo sobre ella (sacudircasas, rehecho por el constructor): el adobe se agrieta, se abre y su techo cae; la gente sale de sus casas con el sismo (personas del evento, sin vecinos en la calle antes de las tres de la madrugada) y en ≤ 2 s se aparta a la calle, a ≥ 6 m de los muros, donde espera mirando la casa (m520); sin víctimas a la vista; postes en pie; sin acento en el refuerzo de la confinada (la voz no habla de ella). Contorno no tiene hora: la madrugada la dicen la voz, el titular y la cama amb-noche."
+      },
+      "cambios": {
+        "que_pasa": "La madrugada del 4 de febrero de 1976 tiembla en la capital: en una cuadra de casas de adobe de una planta, en fila y con las fachadas seguidas a la orilla de la banqueta, con techo de teja de barro, los muros se agrietan y se abren y los techos caen entre polvo; la gente sale a la calle y espera ahí el amanecer, lejos de lo que cae.",
+        "con_que": "nada: casas de adobe de una planta en fila, banqueta, calle y postes de luz",
+        "notas": "Esquema: una cuadra genérica de la capital, como las de las zonas 3, 6, 7 y 19 (no una cuadra real): casas de adobe de una planta en fila, con las fachadas seguidas a la orilla de la banqueta, techo de teja de barro terracota (como la teja de la parte 1, no lámina gris), banqueta y calle; y el sismo sobre ella (sacudircasas): el adobe se agrieta, se abre y su techo cae; la gente sale de sus casas con el sismo y en ≤ 2 s se aparta a la calle, a ≥ 6 m de los muros, donde espera mirando la cuadra (m520); sin víctimas a la vista; postes en pie; sin acento en el refuerzo de la confinada (la voz no habla de ella). Pedido del usuario (2026-12-06): teja terracota y cuadra urbana; va en brief al constructor (casaconfinada y sacudircasas, modificar). Contorno no tiene hora: la madrugada la dicen la voz, el titular y la cama amb-noche."
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": null,
+      "quita": [],
+      "por": "corrección del usuario (lo que se ve, sin tocar la voz): el constructor hizo casaconfinada con disposicion cuadra (b1) y sacudircasas sobre ella (b2): cuadra de la capital con casas de adobe en fila, fachadas seguidas, banqueta, calle asfaltada y techo de teja de barro; semilla 1 como la probó el constructor",
+      "elemento": "mundos.terremoto.lote",
+      "antes": {
+        "disposicion": null,
+        "calle": null,
+        "banqueta": null,
+        "casas_alrededor": 16,
+        "semilla": 1976
+      },
+      "cambios": {
+        "disposicion": "cuadra",
+        "calle": "asfalto",
+        "banqueta": true,
+        "casas_alrededor": 19,
+        "semilla": 1
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 14,
+      "quita": [],
+      "por": "corrección del usuario (lo que se ve, sin tocar la voz): el constructor hizo casaconfinada con disposicion cuadra (b1) y sacudircasas sobre ella (b2): cuadra de la capital con casas de adobe en fila, fachadas seguidas, banqueta, calle asfaltada y techo de teja de barro; semilla 1 como la probó el constructor",
+      "elemento": "eventos:0",
+      "antes": {
+        "semilla": 1976
+      },
+      "cambios": {
+        "semilla": 1
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": null,
+      "quita": [],
+      "por": "crítico 3C11 (mejora aprobada por el usuario): el constructor dio a la pieza trebol islas y trafico (b3): el centro del nudo se llena con taludes, pasto, puentes y tráfico por sus ramales",
+      "elemento": "mundos.trebol.trebol",
+      "antes": {
+        "islas": null,
+        "trafico": null
+      },
+      "cambios": {
+        "islas": 1,
+        "trafico": 36
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 22,
+      "quita": [
+        "hasta"
+      ],
+      "por": "crítico 3C11 (mejora aprobada por el usuario): con el trébol lleno (b3), la escena 22 abre sobre el nudo y su marca «El Trébol» clava en su centro (-90.5384, 14.6158), no en el edificio del lugar el-trebol del set; luego la cámara baja a la ciudad que lo rodea (M3D15 del tramo)",
+      "elemento": "marcas:0",
+      "antes": {
+        "lugar": "el-trebol",
+        "dura": null,
+        "hasta": 22
+      },
+      "cambios": {
+        "lugar": [
+          -90.5384,
+          14.6158
+        ],
+        "dura": 3.0
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 22,
+      "quita": [],
+      "por": "crítico 3C11 (mejora aprobada por el usuario): con el trébol lleno (b3), la escena 22 abre sobre el nudo y su marca «El Trébol» clava en su centro (-90.5384, 14.6158), no en el edificio del lugar el-trebol del set; luego la cámara baja a la ciudad que lo rodea (M3D15 del tramo)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "el-trebol",
+        "azimut": 200,
+        "elevacion": 34,
+        "dist_m": 320
+      },
+      "cambios": {
+        "mira": [
+          -90.53877,
+          14.6162
+        ],
+        "azimut": 205,
+        "elevacion": 22,
+        "dist_m": 700
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 22,
+      "quita": [],
+      "por": "crítico 3C11 (mejora aprobada por el usuario): con el trébol lleno (b3), la escena 22 abre sobre el nudo y su marca «El Trébol» clava en su centro (-90.5384, 14.6158), no en el edificio del lugar el-trebol del set; luego la cámara baja a la ciudad que lo rodea (M3D15 del tramo)",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": "de otros departamentos",
+        "mira": "el-trebol",
+        "azimut": 215,
+        "elevacion": 30,
+        "dist_m": 280
+      },
+      "cambios": {
+        "dice": "650,000 vehículos",
+        "mira": [
+          -90.53877,
+          14.6162
+        ],
+        "azimut": 208,
+        "elevacion": 22,
+        "dist_m": 690
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 22,
+      "quita": [],
+      "por": "crítico 3C11 (mejora aprobada por el usuario): con el trébol lleno (b3), la escena 22 abre sobre el nudo y su marca «El Trébol» clava en su centro (-90.5384, 14.6158), no en el edificio del lugar el-trebol del set; luego la cámara baja a la ciudad que lo rodea (M3D15 del tramo)",
+      "elemento": "camara:3",
+      "antes": null,
+      "cambios": {
+        "dice": "de otros departamentos",
+        "mira": "el-trebol",
+        "azimut": 215,
+        "elevacion": 30,
+        "dist_m": 280
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 22,
+      "quita": [
+        "dura"
+      ],
+      "por": "crítico 3C11 (mejora aprobada por el usuario): en el storyboard los lazos del trébol (ya llenos con islas y tráfico, b3) quedan alrededor del lugar el-trebol, y en (-90.5384, 14.6158) la pieza dibuja una avenida de acceso; la marca «El Trébol» pasa del edificio al lazo sureste del nudo (-90.53475, 14.61171), visible en las tres claves, y la escena 22 vuelve a su órbita aprobada sobre el nudo (M3D15 del tramo)",
+      "elemento": "marcas:0",
+      "antes": {
+        "lugar": [
+          -90.5384,
+          14.6158
+        ],
+        "hasta": null,
+        "alto": null,
+        "dura": 3.0
+      },
+      "cambios": {
+        "lugar": [
+          -90.53475,
+          14.61171
+        ],
+        "hasta": 22,
+        "alto": 55
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 22,
+      "quita": [],
+      "por": "crítico 3C11 (mejora aprobada por el usuario): en el storyboard los lazos del trébol (ya llenos con islas y tráfico, b3) quedan alrededor del lugar el-trebol, y en (-90.5384, 14.6158) la pieza dibuja una avenida de acceso; la marca «El Trébol» pasa del edificio al lazo sureste del nudo (-90.53475, 14.61171), visible en las tres claves, y la escena 22 vuelve a su órbita aprobada sobre el nudo (M3D15 del tramo)",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": "650,000 vehículos",
+        "mira": [
+          -90.53877,
+          14.6162
+        ],
+        "azimut": 208,
+        "elevacion": 22,
+        "dist_m": 690
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 22,
+      "quita": [],
+      "por": "crítico 3C11 (mejora aprobada por el usuario): en el storyboard los lazos del trébol (ya llenos con islas y tráfico, b3) quedan alrededor del lugar el-trebol, y en (-90.5384, 14.6158) la pieza dibuja una avenida de acceso; la marca «El Trébol» pasa del edificio al lazo sureste del nudo (-90.53475, 14.61171), visible en las tres claves, y la escena 22 vuelve a su órbita aprobada sobre el nudo (M3D15 del tramo)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -90.53877,
+          14.6162
+        ],
+        "azimut": 205,
+        "elevacion": 22,
+        "dist_m": 700
+      },
+      "cambios": {
+        "mira": "el-trebol",
+        "azimut": 200,
+        "elevacion": 34,
+        "dist_m": 320
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 13,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 5.5
+      },
+      "cambios": {
+        "dura": 4.8
+      },
+      "quita": [],
+      "por": "M3D5 cifras 36,940 y 129,878 a la vez con la voz real"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 19,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 4.5
+      },
+      "cambios": {
+        "dura": 4.1
+      },
+      "quita": [],
+      "por": "M3D5 cifras 465,773 y 433,734 a la vez con la voz real"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "elemento": "titular",
+      "antes": {
+        "kicker": "Parte 3 de 3 · Villa Nueva"
+      },
+      "cambios": {},
+      "quita": [
+        "kicker"
+      ],
+      "por": "S3D2 (usuario, 2026-12-06): el sello del script dice la parte"
+    },
+    {
+      "fecha": "2026-12-08",
+      "escena": 4,
+      "elemento": "eliminar",
+      "antes": {
+        "escena": {
+          "tipo": "desarrollo",
+          "acto": 1,
+          "secuencia": 1,
+          "mundo": "colonia",
+          "texto": "De ahí salieron después las familias que se trasladaron a Ciudad Peronia.",
+          "camara": [
+            {
+              "al": "fin",
+              "mira": "colonia.conjunto",
+              "azimut": 60,
+              "elevacion": 30,
+              "dist_m": 230
+            }
+          ],
+          "eventos": [
+            {
+              "dice": "salieron después las familias",
+              "dur": 6.5,
+              "tipo": "fase",
+              "pieza": "colonia",
+              "nombre": "salen",
+              "de": 0,
+              "a": 1,
+              "curva": "lineal"
+            }
+          ],
+          "hechos": [
+            "visual-colonia-h12"
+          ],
+          "n": 4
+        }
+      },
+      "cambios": {},
+      "quita": [],
+      "por": "Instagram: cada parte ≤ 3 min (usuario, 2026-12-08); el usuario eligió quitar Ciudad Peronia"
+    },
+    {
+      "fecha": "2026-12-08",
+      "escena": null,
+      "elemento": "mundos.trebol.trebol",
+      "antes": {
+        "recorte_vias": null,
+        "carros_tamano": null,
+        "carros_color": null,
+        "trafico": 36
+      },
+      "cambios": {
+        "recorte_vias": true,
+        "carros_tamano": 1.6,
+        "carros_color": "variado",
+        "trafico": 60
+      },
+      "quita": [],
+      "por": "El Trébol: calles de OSM recortadas bajo el nudo (sin parches blancos ni serrucho del manto) y tráfico legible a 250 m"
+    },
+    {
+      "fecha": "2026-12-08",
+      "escena": null,
+      "elemento": "mundos.trebol.arbolado",
+      "antes": {
+        "tamano": 3,
+        "carros_color": null
+      },
+      "cambios": {
+        "tamano": 1.6,
+        "carros_color": "variado"
+      },
+      "quita": [],
+      "por": "El Trébol: arbolado y tráfico de OSM a la escala de una toma de 250 m (tamano 3 es para el mapa de lejos: carros gigantes sobre el pasto)"
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-capital-mixco-villa-nueva",
+  "slug": "capital-mixco-villa-nueva",
+  "tema": "Mixco y Villa Nueva: cuando la ciudad se desbordó. De pueblos vecinos a una sola mancha urbana con la capital: el terremoto de 1976, las colonias y lo que dicen los censos",
+  "fecha": "2026-12-06",
+  "paleta": "jacaranda",
+  "musica": "jacaranda-2",
+  "desde": "sesiones/video3d-capital-1776-el-trazo",
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 177.4,
+  "creditos_voz": 2765
+}

@@ -13,6 +13,10 @@
 // agua; juntas en anillo por todo el arco, grietas a los dos lados, el pozo del tragante entero con el cielo arriba.
 // `represa: false`: la basura se arrima contra el recodo de una boca lateral (pared del fondo) y el agua pasa libre.
 // `robot_aspecto: "generico"`: cuerpo cerrado con faldón y una cámara al frente; sin orugas, faros, haz ni cable.
+// `descargas_t`: cada boca empieza a descargar en su segundo (el chorro nace en la boca y baja; un golpe al abrir y su
+// pluma parda que se suma a la corriente). `corriente` (0–1): la lámina se vuelve un flujo café con rayas y espuma que
+// avanzan aguas abajo (+u), más rápido y más espeso. `pozo_luz`: el pozo de visita es el único foco: un haz cenital que
+// alumbra el agua y las paredes a su alrededor; lo demás cae a lo oscuro.
 // Seek puro (todo de t); sin colores escritos (ctx.tonos, ctx.COL, ctx.lin); sin texto ni números.
 (function (MAQ) {
   const TAU = 2 * Math.PI;
@@ -77,6 +81,7 @@
         const sem = p.semilla * 7919 + np * 104729, hz = (i, k) => hash(i + sem, k);
         const BAS = clamp(p.basura, 0, 1), LL = clamp(p.lluvia, 0, 1), GR = clamp(p.grietas, 0, 1);
         const DEN = p.vista === "dentro", REP = p.represa !== false, GEN = p.robot_aspecto === "generico";
+        const CO = clamp(+p.corriente || 0, 0, 1), PL = !!p.pozo_luz, DT = Array.isArray(p.descargas_t) ? p.descargas_t.map((x) => (x === null || x === undefined || x === "" ? null : +x)) : [];
         const vc = DEN ? -B : VC, vs = DEN ? -0.7 : VS, VRB = DEN || !REP ? 0.15 : V_ROBOT;   // el borde del perfil, el pozo, el robot
         const G = geo(p.largo_m, p.descargas, BAS, p.robot_hasta, p.vista === "dentro"), L = G.L, UT = G.ut, UB = G.ub;
         const y0 = ctx.suelo(p.x, p.y);
@@ -91,7 +96,9 @@
         // sin represa: la pila contra el recodo (pared del fondo, aguas arriba de la boca lateral) y el cauce libre
         const PU0 = UB - 1.9, PU1 = UB + 0.5, PV0 = B - 1.45, BOCA = [UB + 0.6, UB + 2.9];
         const enPila = (u, v) => !REP && BAS > 0.05 && u > PU0 - 0.2 && u < PU1 + 0.2 && v > PV0 - 0.15;
-        const lejos = (u) => (DEN ? 0.5 + 0.5 * (1 - liso(0.45 * L, L, Math.abs(u))) : 1);       // el tubo se pierde en lo oscuro
+        const lejos0 = (u) => (DEN ? 0.5 + 0.5 * (1 - liso(0.45 * L, L, Math.abs(u))) : 1);      // el tubo se pierde en lo oscuro
+        const SPZ = Math.max(4, 0.32 * L), fPozo = (u) => (PL ? 0.22 + 1.25 * Math.exp(-(((u - UT) / SPZ) ** 2)) : 1);   // pozo_luz: el único foco
+        const lejos = (u) => lejos0(u) * fPozo(u);
         const ruido = (x, y, cel, k) => {
           const fx = x / cel, fy = y / cel, ix = Math.floor(fx), iy = Math.floor(fy), tx = fx - ix, ty = fy - iy;
           const q = (a, b) => hz((a & 4095) * 4099 + (b & 4095), k), sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty);
@@ -197,11 +204,12 @@
           const u = su * L, VSx = DEN ? pasos(-B - T - 0.6, B + T + 0.6, 0.2) : pasos(VC, VB, 0.3), ZSx = DEN ? pasos(ZB, ZW + B + T + 0.6, 0.2) : pasos(ZB, ZT, 0.3), l = sombra(...wd(su, 0, 0));
           for (let j = 0; j + 1 < ZSx.length; j++) for (let i = 0; i + 1 < VSx.length; i++) {
             const vm = (VSx[i] + VSx[i + 1]) / 2, zm = (ZSx[j] + ZSx[j + 1]) / 2;
-            let c = dentroDe(vm, zm) ? cHondo.clone() : enAro(vm, zm) ? cConc.clone().multiplyScalar(0.9) : tonoTierra(vm + 40 * su, zm, 5);
+            let c = dentroDe(vm, zm) ? cHondo.clone().multiplyScalar(DEN ? 0.45 * lejos(u) : 1) : enAro(vm, zm) ? cConc.clone().multiplyScalar(0.9) : tonoTierra(vm + 40 * su, zm, 5);
             if (dentroDe(vm, zm) && zm < zAgua(u)) c = cTurbiaC.clone().multiplyScalar(0.5);
             const q = tierra.pos.length / 3, kk = dentroDe(vm, zm) ? 1 / l : 1;
             for (const P of [Ew(u, VSx[i], ZSx[j]), Ew(u, VSx[i + 1], ZSx[j]), Ew(u, VSx[i + 1], ZSx[j + 1]), Ew(u, VSx[i], ZSx[j + 1])]) { tierra.pos.push(...P); tierra.col.push(c.r * l * kk, c.g * l * kk, c.b * l * kk); }
             tierra.idx.push(q, q + 1, q + 2, q, q + 2, q + 3);
+            if (DEN && dentroDe(vm, zm)) tierra.idx.push(q, q + 2, q + 1, q, q + 3, q + 2);   // visto desde dentro, mirando a cualquiera de los dos cabos
           }
         }
         if (!DEN) caja(tierra, -L, L, VB - 0.01, VB, ZB, ZT, cTierra.clone().multiplyScalar(0.8), { sinTope: true });
@@ -438,15 +446,15 @@
         }
 
         // ================= la luz fija del tragante: un cono que baja de la reja al agua y su charco
-        const kCielo = noche ? 0.45 : 1.0, cRayo = (noche ? cLuz.clone().lerp(cCielo, 0.4) : cCielo.clone());
+        const kCielo = (noche ? 0.45 : 1.0) * (PL ? 0.55 : 1), cRayo = (noche ? cLuz.clone().lerp(cCielo, 0.4) : cCielo.clone());
         { const n = 18, zt = ZT - 0.1, zf = zAgua(UT) + 0.02;
-          for (let i = 0; i < n; i++) { const a0 = TAU * i / n, a1 = TAU * (i + 1) / n, q = luzFija.pos.length / 3, R0 = RS * 0.8, R1 = DEN ? 1.2 : 1.5;
+          for (let i = 0; i < n; i++) { const a0 = TAU * i / n, a1 = TAU * (i + 1) / n, q = luzFija.pos.length / 3, R0 = RS * 0.8, R1 = DEN ? (PL ? 1.25 : 1.2) : 1.5;
             const ct = cRayo.clone().multiplyScalar((DEN ? 0.16 : 0.1) * kCielo), cb = cRayo.clone().multiplyScalar(0.03 * kCielo);
             for (const [P, c] of [[Ew(UT + R0 * Math.cos(a0), vs + R0 * Math.sin(a0), zt), ct], [Ew(UT + R0 * Math.cos(a1), vs + R0 * Math.sin(a1), zt), ct],
               [Ew(UT + R1 * Math.cos(a1), Math.max(vc + 0.02, vs + 0.3 + R1 * Math.sin(a1)), zf), cb], [Ew(UT + R1 * Math.cos(a0), Math.max(vc + 0.02, vs + 0.3 + R1 * Math.sin(a0)), zf), cb]]) { luzFija.pos.push(...P); luzFija.col.push(c.r, c.g, c.b); }
             luzFija.idx.push(q, q + 1, q + 2, q, q + 2, q + 3); }
-          const q = luzFija.pos.length / 3, c0 = cRayo.clone().multiplyScalar(0.18 * kCielo); luzFija.pos.push(...Ew(UT, vs + 0.4, zf + 0.01)); luzFija.col.push(c0.r, c0.g, c0.b);
-          for (let k = 0; k <= 24; k++) { const a = TAU * k / 24; luzFija.pos.push(...Ew(UT + 2.2 * Math.cos(a), Math.max(vc + 0.02, vs + 0.4 + 1.8 * Math.sin(a)), zf + 0.01)); luzFija.col.push(0, 0, 0); }
+          const q = luzFija.pos.length / 3, c0 = cRayo.clone().multiplyScalar(0.18 * kCielo * (PL ? 2.6 : 1)); luzFija.pos.push(...Ew(UT, vs + 0.4, zf + 0.01)); luzFija.col.push(c0.r, c0.g, c0.b);
+          for (let k = 0; k <= 24; k++) { const a = TAU * k / 24; luzFija.pos.push(...Ew(UT + (PL ? 3.4 : 2.2) * Math.cos(a), clamp(vs + 0.4 + (PL ? 2.4 : 1.8) * Math.sin(a), vc + 0.02, B - 0.02), zf + 0.01)); luzFija.col.push(0, 0, 0); }
           for (let k = 0; k < 24; k++) luzFija.idx.push(q, q + 1 + k, q + 2 + k);
           if (noche && !DEN) { const q2 = luzFija.pos.length / 3, c1 = cLuz.clone().multiplyScalar(0.16); luzFija.pos.push(...Ew(LUMIN[0], LUMIN[1], ZT + 0.03)); luzFija.col.push(c1.r, c1.g, c1.b);
             for (let k = 0; k <= 20; k++) { const a = TAU * k / 20; luzFija.pos.push(...Ew(LUMIN[0] + 5 * Math.cos(a), clamp(LUMIN[1] + 4 * Math.sin(a), vc, VA), ZT + S0 + 0.03)); luzFija.col.push(0, 0, 0); }
@@ -559,9 +567,39 @@
               : "uniform vec3 cA; varying float vA; void main(){ float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0) discard; float a = vA * (1.0 - smoothstep(0.55, 1.0, r)); if (a < 0.01) discard; gl_FragColor = vec4(srgb(cA), a); }") });
           const m = new THREE.Points(g, mat); m.frustumCulled = false; m.renderOrder = orden; scene.add(m); return g;
         };
-        const NCH = LL > 0 ? Math.round((DEN ? 90 : 30) + (DEN ? 90 : 50) * LL) : 0, NDS = G.du.length * (DEN ? 32 : 16), NFL = Math.round(60 * L / 30), NGT = GRIETAS.length ? 6 : 0, NCU = LL > 0 && !DEN ? 24 : 0;
+        const NCH = LL > 0 ? Math.round((DEN ? 90 : 30) + (DEN ? 90 : 50) * LL) : 0, NDS = G.du.length * (DEN ? 32 : 16), NFL = Math.round(60 * L / 30 * (1 + 0.6 * CO)), NGT = GRIETAS.length ? 6 : 0, NCU = LL > 0 && !DEN ? 24 : 0;
         const gLluviaP = mkPts(NCH + NCU, false, cAguaL.clone().multiplyScalar(oscuro ? 1 : 1.25), 9);
-        const gNegra = mkPts(NDS, false, cNegra.clone().multiplyScalar(1.35), 9);
+        const cCafe = C("tierra_alta").lerp(tonos.techo, 0.35).lerp(cNegra, 0.2);   // con corriente, las aguas negras van café (recurso gráfico)
+        const gNegra = mkPts(NDS, false, CO > 0 ? cCafe.clone().multiplyScalar(DK * 1.6) : cNegra.clone().multiplyScalar(1.35), 9);
+        // la pluma parda de cada descarga: se abre sobre el agua y se va con la corriente (desde que la boca empieza)
+        const NPLU = 36, gPluma = G.du.length ? mkPts(G.du.length * NPLU, false, (CO > 0 ? cCafe.clone().lerp(cEspuma, 0.25) : cNegra.clone().lerp(cEspuma, 0.18)).multiplyScalar(DK * 2.1 * (oscuro ? 1 : 1.15)), 9) : null;
+        // la corriente: una lámina viva sobre el agua con rayas y espuma que avanzan aguas abajo (shader puro de t)
+        let gCorr = null;
+        if (CO > 0) {
+          const US = pasos(-L, L, 0.4), VSw = pasos(vc + 0.02, B - 0.02, 0.25), nv = VSw.length, pos = [], uv = [], idx = [];
+          US.forEach((u) => VSw.forEach((v) => { pos.push(...Ew(u, v, zAgua(u) + 0.025)); uv.push(u, v); }));
+          for (let i = 0; i + 1 < US.length; i++) for (let j = 0; j + 1 < nv; j++) { const a = i * nv + j, b = a + 1, c = a + nv, d = c + 1; idx.push(a, c, b, b, c, d); }
+          const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pos), 3)); g.setAttribute("aP", new THREE.BufferAttribute(new Float32Array(uv), 2)); g.setIndex(idx);
+          const kLuz = DK * (noche ? 0.9 : 1);
+          const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8,
+            uniforms: { uT, uC: { value: CO }, uVel: { value: 0.9 + 2.6 * CO }, uL: { value: L }, uPz: { value: UT }, uSp: { value: SPZ }, uPL: { value: PL ? 1 : 0 }, uDen: { value: DEN ? 1 : 0 },
+              uV0: { value: vc }, uV1: { value: B }, cB: { value: cCafe.clone().multiplyScalar(kLuz * 1.2) }, cE: { value: cEspuma.clone().multiplyScalar(kLuz * 2.1) } },
+            vertexShader: "attribute vec2 aP; varying vec2 vP; void main(){ vP = aP; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+            fragmentShader: sRGB + "uniform float uT, uC, uVel, uL, uPz, uSp, uPL, uDen, uV0, uV1; uniform vec3 cB, cE; varying vec2 vP;"
+              + "float h(vec2 p){ p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }"
+              + "float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1.0, 0.0)), f.x), mix(h(i + vec2(0.0, 1.0)), h(i + vec2(1.0, 1.0)), f.x), f.y); }"
+              + "void main(){ float s = uT * uVel; vec2 p = vP;"
+              + " float a = 0.6 * n(vec2((p.x - s) * 0.8, p.y * 2.4)) + 0.4 * n(vec2((p.x - 1.3 * s) * 2.1, p.y * 5.5));"
+              + " float r = smoothstep(0.55, 0.85, n(vec2((p.x - 1.15 * s) * 0.3, p.y * 7.0)));"
+              + " float bd = smoothstep(0.9, 0.05, p.y - uV0) + smoothstep(0.9, 0.05, uV1 - p.y);"
+              + " float e = clamp(smoothstep(0.66 - 0.2 * uC, 0.9, a) + 0.45 * r * a + 0.6 * bd * a, 0.0, 1.0);"
+              + " float lej = uDen > 0.5 ? 0.5 + 0.5 * (1.0 - smoothstep(0.45 * uL, uL, abs(p.x))) : 1.0;"
+              + " float luz = lej * (uPL > 0.5 ? 0.22 + 1.25 * exp(-pow((p.x - uPz) / uSp, 2.0)) : 1.0);"
+              + " vec3 c = mix(cB * (0.7 + 0.6 * a), cE, e) * luz;"
+              + " float al = min(1.0, 0.35 + 0.75 * uC) * (0.8 + 0.2 * e) * smoothstep(uL, uL - 1.0, abs(p.x));"
+              + " gl_FragColor = vec4(srgb(c), al); }" });
+          const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = 4; scene.add(m); gCorr = m;
+        }
         const gFl = mkPts(NFL + NGT, false, cEspuma.clone().multiplyScalar(DK * 2.0), 9);
         // el brillo del agua que corre: chispas que avanzan con la corriente (la luz es convención del dibujo)
         const NBR = DEN ? Math.round(70 * L / 20) : 0, BRI = [];
@@ -599,7 +637,7 @@
         const flC = NCA ? ctx.flota("carro", NCA, { tamano: K, lev: 0, orden: 5, semilla: p.semilla % 997, luces: noche }) : null;
 
         return { id: p.id, DEN, REP, vc, vs, VRB, enPila, mPrenda, PRENDA, gBr, BRI, K, M, L, Ew, W2, ux, uy, wd, mats, matBas, matFoc, uPx, uT, lluvia, robot, flotan, zAgua, G, UT, UB, LL, BAS,
-          gLluviaP, gNegra, gFl, ZD, CHP, FL, NCH, NCU, GRIETAS, gLuz, LUCES, noche, flP, GENTE, flC, MOV, S0, PERF, ZPZ };
+          lejosU: lejos, gLluviaP, gNegra, gFl, ZD, DT, gPluma, NPLU, CO, PL, SPZ, gCorr, CHP, FL, NCH, NCU, GRIETAS, gLuz, LUCES, noche, flP, GENTE, flC, MOV, S0, PERF, ZPZ };
       });
     },
     en(t, lista, ctx) {
@@ -658,9 +696,9 @@
         // ---- lo que flota se mece en su sitio
         if (s.mPrenda) s.mPrenda.quaternion.setFromAxisAngle(s.PRENDA.ax, 0.1 * Math.sin(t * 1.15) + 0.04 * Math.sin(t * 2.7 + 1));
         if (s.gBr) { const P = s.gBr.attributes.position.array, S = s.gBr.attributes.aS.array, A = s.gBr.attributes.aA.array;
-          s.BRI.forEach((c, i) => { const span = 2 * L, q = ((c.f0 + t * c.vel / span) % 1 + 1) % 1, u = -L + span * q, v = c.v + 0.08 * Math.sin(t * 1.3 + c.w);
+          s.BRI.forEach((c, i) => { const span = 2 * L, q = ((c.f0 + t * c.vel * (1 + 1.8 * s.CO) / span) % 1 + 1) % 1, u = -L + span * q, v = c.v + 0.08 * Math.sin(t * 1.3 + c.w);
             P.set(E(u, v, zA(u) + 0.02), i * 3); S[i] = c.s * 0.07 * s.M;
-            A[i] = s.enPila(u, v) ? 0 : (0.35 + 0.35 * Math.sin(t * 5 + c.w * 3) ** 2) * liso(0, 0.04, q) * (1 - liso(0.9, 1, q)) * (1 - 0.6 * liso(0.4 * L, L, Math.abs(u))); });
+            A[i] = s.enPila(u, v) ? 0 : (0.35 + 0.35 * Math.sin(t * 5 + c.w * 3) ** 2) * liso(0, 0.04, q) * (1 - liso(0.9, 1, q)) * (1 - 0.6 * liso(0.4 * L, L, Math.abs(u))) * (s.PL ? Math.exp(-(((u - s.UT) / s.SPZ) ** 2)) * 1.4 : 1); });
           s.gBr.attributes.position.needsUpdate = true; s.gBr.attributes.aA.needsUpdate = true; s.gBr.attributes.aS.needsUpdate = true; }
         for (const { m, f } of s.flotan) { m.position.set(...E(f.u + 0.08 * Math.sin(t * 0.9 + f.f), f.v, zA(f.u) + 0.02 * Math.sin(t * 1.7 + f.f))); m.rotation.y = 0.2 * Math.sin(t * 0.5 + f.f); }
         // ---- los chorros: el del tragante (lluvia, azul) y el agua de la cuneta; las descargas (pardo)
@@ -674,19 +712,31 @@
           s.gLluviaP.attributes.position.needsUpdate = true; s.gLluviaP.attributes.aA.needsUpdate = true; s.gLluviaP.attributes.aS.needsUpdate = true; }
         { const P = s.gNegra.attributes.position.array, S = s.gNegra.attributes.aS.array, A = s.gNegra.attributes.aA.array; let i = 0;
           const nD = s.DEN ? 32 : 16, kD = s.DEN ? 1.9 : 1;
-          s.G.du.forEach((u, d) => { const zd = s.ZD[d], zf = zA(u);
-            for (let k = 0; k < nD; k++) { const q = ((k / nD + t / (0.9 + 0.1 * d)) % 1 + 1) % 1, z = zd + (zf - zd) * q * q;
-              P.set(E(u + 0.06 * Math.sin(k * 2.1) * kD, B - 0.36 - (s.DEN ? 0.45 : 0.55) * q, z), i * 3); S[i] = (0.11 + 0.05 * q) * s.M * kD; A[i] = 0.95 * liso(0, 0.05, q) * (1 - liso(0.9, 1, q)); i++; } });
+          s.G.du.forEach((u, d) => { const zd = s.ZD[d], zf = zA(u), Tf = 0.9 + 0.1 * d, td = s.DT[d] === undefined ? null : s.DT[d];
+            // con su segundo (descargas_t): nada sale antes; el chorro nace en la boca y baja, con un golpe al abrir
+            const golpe = td === null ? 0 : t >= td ? Math.exp(-(t - td) / 0.9) : 0;
+            for (let k = 0; k < nD; k++) { const q = ((k / nD + t / Tf) % 1 + 1) % 1, z = zd + (zf - zd) * q * q, sale = td === null || t - q * Tf >= td;
+              P.set(E(u + 0.06 * Math.sin(k * 2.1) * kD * (1 + 1.5 * golpe), B - 0.36 - (s.DEN ? 0.45 : 0.55) * q * (1 + 0.5 * golpe), z), i * 3); S[i] = (0.11 + 0.05 * q) * s.M * kD * (1 + 0.8 * golpe);
+              A[i] = sale ? 0.95 * liso(0, 0.05, q) * (1 - liso(0.9, 1, q)) : 0; i++; } });
           while (i < A.length) A[i++] = 0;
           s.gNegra.attributes.position.needsUpdate = true; s.gNegra.attributes.aA.needsUpdate = true; s.gNegra.attributes.aS.needsUpdate = true; }
+        // ---- la pluma parda de cada descarga: se abre donde cae y se la lleva la corriente
+        if (s.gPluma) { const P = s.gPluma.attributes.position.array, S = s.gPluma.attributes.aS.array, A = s.gPluma.attributes.aA.array; let i = 0;
+          const vel = 1.0 + 2.6 * s.CO;
+          s.G.du.forEach((u, d) => { const td = s.DT[d] === undefined ? null : s.DT[d], span = Math.max(2, Math.min(14, L - 0.5 - u)), Tp = span / vel, vb = B - 0.75;
+            for (let k = 0; k < s.NPLU; k++) { const q = ((k / s.NPLU + t / Tp) % 1 + 1) % 1, sale = td === null || t - q * Tp >= td;
+              const uu = u + span * q, w = 0.25 + 1.6 * Math.sqrt(q), vv = Math.max(s.vc + 0.2, vb - w * (0.3 + 0.7 * ((k * 0.618) % 1)));
+              S[i] = (0.35 + 0.9 * q) * s.M; P.set(E(uu, vv, zA(uu) + 0.02 + 0.5 * S[i] / s.M), i * 3); A[i] = sale ? 0.75 * liso(0, 0.06, q) * (1 - liso(0.6, 1, q)) : 0; i++; } });
+          while (i < A.length) A[i++] = 0;
+          s.gPluma.attributes.position.needsUpdate = true; s.gPluma.attributes.aA.needsUpdate = true; s.gPluma.attributes.aS.needsUpdate = true; }
         // ---- la espuma que corre con el agua (lenta antes de la pila, se junta contra ella) y el goteo de la primera grieta
         { const P = s.gFl.attributes.position.array, S = s.gFl.attributes.aS.array, A = s.gFl.attributes.aA.array; let i = 0;
           const tope = s.BAS > 0.05 && s.REP ? s.UB - 1.2 : L;
           s.FL.forEach((c) => {
             let u, a;
-            if (c.arriba || s.BAS <= 0.05 || !s.REP) { const span = tope + L, q = ((c.f0 + t * c.vel * (s.BAS > 0.05 && s.REP ? 0.6 : 1) / span) % 1 + 1) % 1; u = -L + span * q; a = liso(0, 0.03, q) * (1 - liso(0.94, 1, q)); }
+            if (c.arriba || s.BAS <= 0.05 || !s.REP) { const span = tope + L, q = ((c.f0 + t * c.vel * (1 + 2.2 * s.CO) * (s.BAS > 0.05 && s.REP ? 0.6 : 1) / span) % 1 + 1) % 1; u = -L + span * q; a = liso(0, 0.03, q) * (1 - liso(0.94, 1, q)); }
             else { const span = L - s.UB - 0.8, q = ((c.f0 + t * c.vel * 1.4 / span) % 1 + 1) % 1; u = s.UB + 0.8 + span * q; a = liso(0, 0.05, q) * (1 - liso(0.95, 1, q)); }
-            P.set(E(u, c.v, zA(u) + 0.03), i * 3); S[i] = c.s * 0.1 * s.M; A[i] = s.enPila(u, c.v) ? 0 : 0.85 * a; i++; });
+            S[i] = c.s * 0.1 * s.M * (1 + 0.3 * s.CO); P.set(E(u, c.v, zA(u) + 0.02 + 0.5 * S[i] / s.M), i * 3); A[i] = s.enPila(u, c.v) ? 0 : 0.85 * a * (s.PL ? 0.45 + 0.55 * Math.min(1, s.lejosU(u)) : 1); i++; });
           if (s.GRIETAS.length) { const g = s.GRIETAS[0], [ug, zg] = g[Math.min(2, g.length - 1)];
             for (let k = 0; k < 6; k++) { const q = ((k / 6 + t / 1.6) % 1 + 1) % 1; P.set(E(ug, B - 0.06, zg + (zA(ug) - zg) * q * q), i * 3); S[i] = 0.07 * s.M; A[i] = 0.8 * (1 - liso(0.85, 1, q)); i++; } }
           while (i < A.length) A[i++] = 0;

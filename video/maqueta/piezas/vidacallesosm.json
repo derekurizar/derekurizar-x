@@ -1,0 +1,173 @@
+{
+ "tipo": "vidacallesosm",
+ "clase": "pieza",
+ "cuando": "la vida de las calles y plazas peatonales de un lugar real sobre el trazo de OSM: gente, bancas, faroles, piedra y (plazas) los claros que encierra",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": false,
+   "defecto": "ciudad-cayala",
+   "descripcion": "el centro del círculo donde vive la calle; por defecto, el punto «ciudad-cayala» del set"
+  },
+  "radio_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    100,
+    400
+   ],
+   "defecto": 200,
+   "descripcion": "hasta dónde llegan las vías con vida desde el centro"
+  },
+  "clases": {
+   "tipo": "lista",
+   "requerido": false,
+   "defecto": [
+    "peatonal",
+    "residencial"
+   ],
+   "descripcion": "las clases de calle de OSM por donde camina la gente, de: autopista, primaria, secundaria, terciaria, residencial, peatonal (la piedra, los faroles, las bancas y los grupos van solo en las peatonales)"
+  },
+  "gente": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    80
+   ],
+   "defecto": 40,
+   "descripcion": "cuántas personas en total (hombres y mujeres genéricos, mitad y mitad por semilla): los grupos, ~20 % sentados en bancas y el resto camina. Ilustrativa: sin cifra"
+  },
+  "grupos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    10
+   ],
+   "defecto": 4,
+   "descripcion": "grupos de 2 o 3 que conversan, en los tramos peatonales más holgados (separados ≥ 22 m)"
+  },
+  "bancas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "bancas de madera al borde de las vías peatonales"
+  },
+  "faroles": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "faroles de cuello curvo a lo largo de las vías peatonales (encendidos de noche)"
+  },
+  "pavimento": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "losas de piedra con su orilla sobre las vías peatonales (sin rótulo)"
+  },
+  "plazas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "empiedra con la misma losa los claros que encierra la red peatonal de OSM dentro del radio (entre las vías peatonales y los edificios), sin rótulo ni edificios con nombre; lo que no encierra sigue en verde"
+  },
+  "plazas_area_max_m2": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    100,
+    20000
+   ],
+   "defecto": 2500,
+   "descripcion": "el claro más grande que se empiedra (para no empedrar manzanas enteras); los de menos de 30 m² tampoco"
+  },
+  "tamano_gente": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    2.5
+   ],
+   "defecto": 1.6,
+   "descripcion": "escala de la gente para que se lea a la distancia de la toma"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: quién va por dónde, a qué paso, hombre o mujer, el tono de la ropa"
+  }
+ },
+ "escalas": [
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "capas": [
+  "calles",
+  "edificios"
+ ],
+ "usa": [
+  "persona",
+  "mujer"
+ ],
+ "camara_prueba": {
+  "mira": "peatonal",
+  "azimut": 200,
+  "elevacion": 22,
+  "dist": 150
+ },
+ "ejemplo": {
+  "id": "vida",
+  "tipo": "vidacallesosm",
+  "lugar": "ciudad-cayala",
+  "radio_m": 220,
+  "clases": [
+   "peatonal",
+   "residencial"
+  ],
+  "gente": 40,
+  "grupos": 4,
+  "bancas": true,
+  "faroles": true,
+  "pavimento": true,
+  "tamano_gente": 1.6,
+  "semilla": 1,
+  "plazas": true,
+  "plazas_area_max_m2": 2500
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "losas de piedra con orilla de otro tono sobre las vías peatonales de OSM (sin rótulo)",
+  "con plazas=true, los claros encerrados por las vías peatonales empedrados con la misma losa (sin rótulo)",
+  "faroles de cuello curvo con linterna, al borde de las vías peatonales",
+  "bancas de madera con patas y respaldo de metal, de frente a la vía",
+  "gente que camina (hombres y mujeres genéricos) por las calles peatonales y residenciales de OSM",
+  "grupos de 2 o 3 que conversan y gesticulan",
+  "gente sentada en las bancas"
+ ],
+ "animado": "la gente va y viene por los tramos de OSM (posición = función de t; el desvío lateral nunca pasa de la holgura al edificio más cercano), los grupos hablan y gesticulan; de noche los faroles se encienden con su charco de luz; «resaltar» aviva la piedra",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "hablar",
+  "gesticular",
+  "de_pie",
+  "sentado"
+ ],
+ "distancia_m": [
+  40,
+  420
+ ],
+ "caja_m": [
+  400,
+  400,
+  6
+ ]
+}

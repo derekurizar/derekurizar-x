@@ -1,7 +1,7 @@
 {
  "tipo": "mapadato",
  "clase": "pieza",
- "cuando": "el mapa de un dato: los 22 departamentos (o los municipios de UNO) pintados sobre el relieve en gradiente por su valor",
+ "cuando": "el mapa de un dato: los 22 departamentos (o los municipios de UNO) sobre el relieve, cada uno con su tono de un gradiente continuo por su valor",
  "parametros": {
   "nivel": {
    "tipo": "texto",
@@ -62,9 +62,11 @@
  ],
  "nivel": "fondo",
  "contiene": [
-  "cara de cada unidad pintada sobre el relieve y sombreada por la luz del estilo",
+  "cara de cada unidad pintada sobre el relieve en su tono del gradiente (perceptual, del acento apagado al acento pleno) y sombreada por la luz del estilo",
   "borde de cada unidad en el color del fondo",
-  "paredes y sombra cuando una unidad se levanta"
+  "paredes y sombra cuando una unidad se levanta",
+  "las encendidas y las levantadas emiten luz (la hora no las tiñe): se siguen viendo de noche y bajo el velo del cierre",
+  "las atenuadas conservan su orden en el gradiente"
  ],
  "animado": "nada por sí sola: los eventos mapear la pintan (unidad por unidad), encienden unas y apagan las demás, levantan bloques con su sombra o muestran el cambio",
  "gente": false,

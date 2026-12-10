@@ -141,6 +141,34 @@
    ],
    "descripcion": "qué clases de calle del mundo se encienden: autopista, primaria, secundaria, terciaria, residencial, peatonal"
   },
+  "suelo_pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "pila"
+   ],
+   "requerido": false,
+   "descripcion": "lo que cubre el piso de la plaza (el id de una `pila` puesta sobre ella): la gente camina DENTRO, con los pies hundidos hasta `hundir_m` bajo su cara de arriba en vez de flotar encima; mientras la pila sube con `crecer`, la gente sigue con los pies en la plaza (o, si pasa de `hundir_m`, sube lo que sobra). Sin él, la gente pisa la plaza como siempre"
+  },
+  "hundir_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    0.5
+   ],
+   "defecto": 0.5,
+   "descripcion": "cuánto se hunden los pies bajo la cara de arriba de `suelo_pieza` (metros reales de la pila): 0 = caminan encima; 0.5 = con una pila de tortillas de 17 cm, los pies quedan en el piso y la pila les llega por encima del tobillo. Sin `suelo_pieza` no hace nada"
+  },
+  "paso": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "caminar",
+    "caminar_alto"
+   ],
+   "defecto": "caminar",
+   "descripcion": "cómo camina la gente: «caminar» (lo de siempre, 1.0–1.5 m/s) o «caminar_alto» (el paso lento de quien cruza algo suelto: 0.55–0.8 m/s, el cuerpo sube y baja un poco con cada paso)"
+  },
   "semilla": {
    "tipo": "entero",
    "requerido": false,
@@ -192,9 +220,10 @@
   "en el borde de la plaza, una hilera de árboles en su alcorque, farolas y bancas mirando adentro; el centro queda libre para la gente",
   "del otro lado y a los lados de la plaza, calles de asfalto con su línea y una acera con bordillo",
   "gente que cruza la plaza caminando en todas direcciones y que va y viene entre la plaza y la entrada del palacio",
-  "las salidas: un anillo que sale de la placa y cruza la plaza, y las calles del mundo que se encienden en el acento de adentro hacia fuera"
+  "las salidas: un anillo que sale de la placa y cruza la plaza, y las calles del mundo que se encienden en el acento de adentro hacia fuera",
+  "con `suelo_pieza`, la gente camina dentro de lo que cubre la plaza (una `pila`): los pies hundidos, la pila por encima del tobillo; con `paso` «caminar_alto», un paso lento que sube y baja"
  ],
- "animado": "la gente camina (posición = función de t): cruza la plaza de borde a borde y va y viene por el pasillo de la entrada; con `salidas_desde`, la placa destella, un anillo crece desde ella por la plaza y las calles se encienden desde la plaza hacia fuera durante `salidas_dur` y quedan encendidas, quietas; «resaltar» la pieza tiñe el palacio y aviva la placa; de noche, ventanas encendidas, farolas con su charco de luz y la placa con un brillo tenue",
+ "animado": "la gente camina (posición = función de t): cruza la plaza de borde a borde y va y viene por el pasillo de la entrada; con `salidas_desde`, la placa destella, un anillo crece desde ella por la plaza y las calles se encienden desde la plaza hacia fuera durante `salidas_dur` y quedan encendidas, quietas; «resaltar» la pieza tiñe el palacio y aviva la placa; de noche, ventanas encendidas, farolas con su charco de luz y la placa con un brillo tenue; con `suelo_pieza` la gente camina hundida en la pila mientras sube (lee su alto de MAQ.PILA en cada cuadro), con `paso` «caminar_alto» más lenta y meciéndose",
  "gente": true,
  "distancia_m": [
   150,
@@ -206,6 +235,7 @@
   30
  ],
  "poses": [
-  "caminar"
+  "caminar",
+  "caminar_alto"
  ]
 }

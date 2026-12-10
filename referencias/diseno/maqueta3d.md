@@ -111,6 +111,10 @@ pasan los mismos gates y dejan las mismas salidas (ver «Motor Blender»).
     Natural Earth con `build_set3d.py <set> --capa frontera` y quedan en `frontera.json → vecinos`), para que se entienda
     dónde queda cada cosa. Los dos motores los dibujan; nunca van en el acento.
   - `ruta`: una línea de rayas entre `lugares` (≥ 2), posada sobre el relieve.
+  - `ubicacion` (2026-12-09): dónde queda un lugar. Los 22 departamentos en gris, cada uno con su borde en la tinta de las
+    líneas; `departamento` (GT01–GT22) y `tambien` (hasta 2 más) se encienden en el acento con un `mapear` accion
+    `encender` (que aquí también los pinta) y los demás se atenúan. Es el dibujo de `mapadato` (la declara en `usa`) sin
+    dato; publica cada departamento como lugar `<pieza>.gt01…gt22`. Capa `divisiones`: el pie nombra geoBoundaries.
 - **`camara`**: claves ordenadas por `t`, la primera en `t = 0`. Cada clave: `mira` (id de lugar o `[lon, lat]`; en un
   esquema, `[x, y]` en metros; o algo que se MUEVE: `{"actor": id}` o un vehículo de un flujo `{"flujo": id, "n": k}` /
   `{"flujo": id, "carril": 2, "cerca": lugar, "t": s}`, con `desfase_m` (metros por delante, o `[adelante, izquierda]`): la
@@ -505,9 +509,12 @@ cámara la línea se apaga. Un estilo sin `cfg.tinta` no cambia. `contorno` no t
 - *Material* (`malla.material`): `sombra` (cuánto oscurece la sombra real sobre él; m379; también `ctx.sombraK(mat, k)`),
   `textura` y `juntas` (manchas, grano y losas fijos en el mundo; m265), `lejos` (contraste a lo lejos), `grupos: N` con
   `malla.marcarGrupo(acc, desde, g)`, `malla.hundir(mat, g, unidades)` y `malla.apagar(mat, g, 0–1)` (m306).
-- *Zonas* (`{x, y, r}` o `{poligono}`; `ctx.enZona`): una pieza publica su huella en `_recorte` (su resolver) y `calles` no
-  dibuja dentro (`ctx.recortes`; m379); un evento retira lo que se mueve de una pieza con `ctx.ocultar(pieza, zona, k)` (la
-  flota creada con `{pieza: id}`: actor, flujo y las que lo pasen; m365).
+- *Zonas* (`{x, y, r}`, `{poligono}` o `{franja: [x0, y0, …], r, caja?}`, lo que queda a ≤ r de una polilínea;
+  `ctx.enZona`, en Python `_mundo.en_zona`): una pieza publica su huella en `_recorte` (su resolver) y `calles` no
+  dibuja dentro (`ctx.recortes`; m379); `arboladotraficoosm` tampoco pone nada dentro de la de una pieza que va antes
+  (`_mundo.recortes(X)`; el trébol con `recorte_vias` publica una franja por vía, 2026-12-08); un evento retira lo que se
+  mueve de una pieza con `ctx.ocultar(pieza, zona, k)` (la flota creada con `{pieza: id}`: actor, flujo y las que lo
+  pasen; m365).
 - *Relieve de pieza* (m365): un campo con `hundir: true` resta (`_relieve.hundir(c)`; la malla pais lo dibuja: `ctx.hundido`)
   y uno con `solo_caminos: [nombres]` solo vale para lo que va por esos caminos (`_relieve.solo_caminos(c, nombres)`).
 - *Lugares publicados con `lev`* (m298): `_lugares` acepta `lev` (unidades sobre el suelo): marcas, cámara y anclas lo suben.
@@ -1223,8 +1230,7 @@ objeto que el resolver y los gates usan (`suelo`, `dentro`, `punto`, `lugares`, 
   dirección unitaria). Vienen de la receta del esquema y de cada `carretera` (`<id>`, `<id>.carril-k`).
 - `ctx.lugares = {id: {x, y, nombre}}`: los del mundo (ciudad y esquema) y los de `mundo.lugares`.
 
-**Sets de ciudad** (`scripts/build_set3d.py <set>`; `maqueta3d.py sets` los lista). Hay dos, de ≈ 6.5 × 7.2 km cada uno, y
-se elige por lo que cubre:
+**Sets de ciudad** (`scripts/build_set3d.py <set>`; `maqueta3d.py sets` los lista). Hay tres y se elige por lo que cubre:
 - `capital` (1 MB): el centro de la Ciudad de Guatemala, zonas 1–5, 8–11 y 13 (El Trébol, la Reforma, el Centro Histórico,
   el puente del Incienso); siete arterias. Es el de siempre: lo que cabe en él va en él.
 - `capital-norte` (0.7 MB, m503): el norte, del Centro Histórico a los barrancos del río Las Vacas (zonas 1, 2, 5, 6 y 17), con
@@ -1232,6 +1238,9 @@ se elige por lo que cubre:
   puente). Para lo que `capital` deja fuera al este de lon −90.49. Es un set aparte y no una caja más grande: ampliar
   `capital` le movería el origen y la altura base a las maquetas ya entregadas. Los dos se traslapan en las zonas 1, 2 y 5,
   pero sus metros locales no son los mismos: un mundo usa UN set (un lugar va por `lon`/`lat` o por su id).
+- `cayala` (0.3 MB, 2026-12-04): Ciudad Cayalá y su entorno (zonas 15 y 16, ≈ 3.8 × 3.7 km, lon −90.505…−90.467), con los
+  barrancos que la rodean; la caja más chica, para mirar calle por calle. Casi ningún edificio de OSM trae altura ahí (6 m por
+  defecto): una altura que la voz o la imagen afirme se verifica aparte.
 
 Todo en metros locales (`x = (lon − lon0)·m_lon`, `y = (lat − lat0)·m_lat`; la
 proyección en `relieve.json`): `relieve.png` (Mapzen terrarium z14, ≈ 15 m por celda, `base_m`), `calles.json` (por clase y

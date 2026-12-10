@@ -1,0 +1,3233 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "color",
+  "paleta": "jacaranda",
+  "fps": 30,
+  "duracion_s": 137.2667,
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "",
+        "texto": "22 metros de papel que no vuelan",
+        "hasta": 5.1667,
+        "sello": {
+          "texto": "Parte 1 de 3",
+          "nota": "",
+          "hasta": 3.0
+        }
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "22",
+        "rotulo": "metros de diámetro, los más grandes",
+        "t": 1.4333,
+        "hasta": 4.0333
+      },
+      {
+        "valor": "2 a 22",
+        "rotulo": "metros de diámetro",
+        "t": 14.1333,
+        "hasta": 22.9
+      },
+      {
+        "valor": "1",
+        "rotulo": "de noviembre, cada año",
+        "t": 25.8667,
+        "hasta": 31.1333
+      },
+      {
+        "valor": "2,000",
+        "rotulo": "pliegos de papel de china, al menos",
+        "fuente": "Prensa Libre",
+        "t": 39.2333,
+        "hasta": 43.0667
+      },
+      {
+        "valor": "19",
+        "rotulo": "metros de diámetro",
+        "fuente": "Prensa Libre",
+        "t": 92.5667,
+        "hasta": 98.6667
+      },
+      {
+        "valor": "4 a 5",
+        "rotulo": "metros de diámetro, como máximo",
+        "fuente": "Prensa Libre",
+        "t": 100.9,
+        "hasta": 108.8667
+      },
+      {
+        "valor": "2024",
+        "rotulo": "la Unesco reconoce su técnica",
+        "t": 124.0667,
+        "hasta": 126.4667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.116
+      },
+      {
+        "text": "Guatemala",
+        "start": 0.158,
+        "end": 0.728
+      },
+      {
+        "text": "hay",
+        "start": 0.792,
+        "end": 0.918
+      },
+      {
+        "text": "barriletes",
+        "start": 0.982,
+        "end": 1.52
+      },
+      {
+        "text": "de",
+        "start": 1.562,
+        "end": 1.615
+      },
+      {
+        "text": "veintidós",
+        "start": 1.667,
+        "end": 2.205
+      },
+      {
+        "text": "metros",
+        "start": 2.312,
+        "end": 2.702
+      },
+      {
+        "text": "que",
+        "start": 2.892,
+        "end": 2.987
+      },
+      {
+        "text": "no",
+        "start": 3.04,
+        "end": 3.198
+      },
+      {
+        "text": "están",
+        "start": 3.261,
+        "end": 3.567
+      },
+      {
+        "text": "hechos",
+        "start": 3.62,
+        "end": 3.895
+      },
+      {
+        "text": "para",
+        "start": 3.947,
+        "end": 4.116
+      },
+      {
+        "text": "volar.",
+        "start": 4.148,
+        "end": 4.686
+      },
+      {
+        "text": "Esto",
+        "start": 5.167,
+        "end": 5.526
+      },
+      {
+        "text": "va",
+        "start": 5.589,
+        "end": 5.673
+      },
+      {
+        "text": "en",
+        "start": 5.726,
+        "end": 5.789
+      },
+      {
+        "text": "tres",
+        "start": 5.831,
+        "end": 6.032
+      },
+      {
+        "text": "partes.",
+        "start": 6.085,
+        "end": 6.666
+      },
+      {
+        "text": "Hoy,",
+        "start": 6.887,
+        "end": 7.319
+      },
+      {
+        "text": "los",
+        "start": 7.372,
+        "end": 7.499
+      },
+      {
+        "text": "barriletes",
+        "start": 7.552,
+        "end": 8.027
+      },
+      {
+        "text": "de",
+        "start": 8.069,
+        "end": 8.122
+      },
+      {
+        "text": "Sumpango;",
+        "start": 8.164,
+        "end": 8.892
+      },
+      {
+        "text": "en",
+        "start": 9.082,
+        "end": 9.178
+      },
+      {
+        "text": "la",
+        "start": 9.219,
+        "end": 9.283
+      },
+      {
+        "text": "segunda,",
+        "start": 9.325,
+        "end": 9.769
+      },
+      {
+        "text": "las",
+        "start": 9.789,
+        "end": 9.895
+      },
+      {
+        "text": "alfombras",
+        "start": 9.959,
+        "end": 10.433
+      },
+      {
+        "text": "de",
+        "start": 10.465,
+        "end": 10.508
+      },
+      {
+        "text": "Semana",
+        "start": 10.549,
+        "end": 10.856
+      },
+      {
+        "text": "Santa;",
+        "start": 10.909,
+        "end": 11.426
+      },
+      {
+        "text": "en",
+        "start": 11.616,
+        "end": 11.71
+      },
+      {
+        "text": "la",
+        "start": 11.763,
+        "end": 11.816
+      },
+      {
+        "text": "tercera,",
+        "start": 11.859,
+        "end": 12.365
+      },
+      {
+        "text": "el",
+        "start": 12.407,
+        "end": 12.534
+      },
+      {
+        "text": "Palo",
+        "start": 12.639,
+        "end": 12.924
+      },
+      {
+        "text": "Volador.",
+        "start": 12.967,
+        "end": 13.621
+      },
+      {
+        "text": "Los",
+        "start": 13.974,
+        "end": 14.142
+      },
+      {
+        "text": "hay",
+        "start": 14.205,
+        "end": 14.332
+      },
+      {
+        "text": "de",
+        "start": 14.395,
+        "end": 14.469
+      },
+      {
+        "text": "dos",
+        "start": 14.533,
+        "end": 14.786
+      },
+      {
+        "text": "a",
+        "start": 14.849,
+        "end": 14.881
+      },
+      {
+        "text": "veintidós",
+        "start": 14.934,
+        "end": 15.387
+      },
+      {
+        "text": "metros",
+        "start": 15.472,
+        "end": 15.81
+      },
+      {
+        "text": "de",
+        "start": 15.852,
+        "end": 15.895
+      },
+      {
+        "text": "diámetro.",
+        "start": 15.947,
+        "end": 16.58
+      },
+      {
+        "text": "Y",
+        "start": 16.739,
+        "end": 16.813
+      },
+      {
+        "text": "el",
+        "start": 16.865,
+        "end": 16.929
+      },
+      {
+        "text": "reto",
+        "start": 17.013,
+        "end": 17.255
+      },
+      {
+        "text": "de",
+        "start": 17.298,
+        "end": 17.351
+      },
+      {
+        "text": "los",
+        "start": 17.393,
+        "end": 17.509
+      },
+      {
+        "text": "más",
+        "start": 17.562,
+        "end": 17.688
+      },
+      {
+        "text": "grandes",
+        "start": 17.731,
+        "end": 18.111
+      },
+      {
+        "text": "no",
+        "start": 18.216,
+        "end": 18.343
+      },
+      {
+        "text": "es",
+        "start": 18.406,
+        "end": 18.47
+      },
+      {
+        "text": "subir:",
+        "start": 18.491,
+        "end": 19.05
+      },
+      {
+        "text": "es",
+        "start": 19.272,
+        "end": 19.462
+      },
+      {
+        "text": "seguir",
+        "start": 19.483,
+        "end": 19.852
+      },
+      {
+        "text": "de",
+        "start": 19.915,
+        "end": 20.0
+      },
+      {
+        "text": "pie",
+        "start": 20.064,
+        "end": 20.306
+      },
+      {
+        "text": "frente",
+        "start": 20.359,
+        "end": 20.644
+      },
+      {
+        "text": "al",
+        "start": 20.686,
+        "end": 20.739
+      },
+      {
+        "text": "viento.",
+        "start": 20.792,
+        "end": 21.404
+      },
+      {
+        "text": "¿Cómo",
+        "start": 21.805,
+        "end": 22.205
+      },
+      {
+        "text": "lo",
+        "start": 22.248,
+        "end": 22.312
+      },
+      {
+        "text": "logran?",
+        "start": 22.365,
+        "end": 22.945
+      },
+      {
+        "text": "Es",
+        "start": 23.308,
+        "end": 23.603
+      },
+      {
+        "text": "Sumpango,",
+        "start": 23.652,
+        "end": 24.497
+      },
+      {
+        "text": "Sacatepéquez:",
+        "start": 24.613,
+        "end": 25.616
+      },
+      {
+        "text": "cada",
+        "start": 25.838,
+        "end": 26.081
+      },
+      {
+        "text": "primero",
+        "start": 26.122,
+        "end": 26.439
+      },
+      {
+        "text": "de",
+        "start": 26.481,
+        "end": 26.534
+      },
+      {
+        "text": "noviembre,",
+        "start": 26.576,
+        "end": 27.115
+      },
+      {
+        "text": "su",
+        "start": 27.136,
+        "end": 27.241
+      },
+      {
+        "text": "campo",
+        "start": 27.304,
+        "end": 27.558
+      },
+      {
+        "text": "de",
+        "start": 27.59,
+        "end": 27.653
+      },
+      {
+        "text": "fútbol,",
+        "start": 27.706,
+        "end": 28.117
+      },
+      {
+        "text": "junto",
+        "start": 28.139,
+        "end": 28.423
+      },
+      {
+        "text": "al",
+        "start": 28.455,
+        "end": 28.497
+      },
+      {
+        "text": "cementerio,",
+        "start": 28.54,
+        "end": 29.225
+      },
+      {
+        "text": "se",
+        "start": 29.257,
+        "end": 29.362
+      },
+      {
+        "text": "llena",
+        "start": 29.384,
+        "end": 29.68
+      },
+      {
+        "text": "de",
+        "start": 29.721,
+        "end": 29.785
+      },
+      {
+        "text": "barriletes.",
+        "start": 29.817,
+        "end": 30.671
+      },
+      {
+        "text": "Todo",
+        "start": 31.133,
+        "end": 31.513
+      },
+      {
+        "text": "empieza",
+        "start": 31.566,
+        "end": 31.957
+      },
+      {
+        "text": "en",
+        "start": 31.988,
+        "end": 32.051
+      },
+      {
+        "text": "julio:",
+        "start": 32.104,
+        "end": 32.663
+      },
+      {
+        "text": "el",
+        "start": 32.885,
+        "end": 32.981
+      },
+      {
+        "text": "grupo",
+        "start": 33.022,
+        "end": 33.265
+      },
+      {
+        "text": "elige",
+        "start": 33.308,
+        "end": 33.571
+      },
+      {
+        "text": "un",
+        "start": 33.635,
+        "end": 33.688
+      },
+      {
+        "text": "diseño",
+        "start": 33.73,
+        "end": 34.173
+      },
+      {
+        "text": "y",
+        "start": 34.215,
+        "end": 34.258
+      },
+      {
+        "text": "lo",
+        "start": 34.321,
+        "end": 34.394
+      },
+      {
+        "text": "pasa",
+        "start": 34.437,
+        "end": 34.659
+      },
+      {
+        "text": "a",
+        "start": 34.701,
+        "end": 34.721
+      },
+      {
+        "text": "tamaño",
+        "start": 34.774,
+        "end": 35.123
+      },
+      {
+        "text": "real",
+        "start": 35.176,
+        "end": 35.429
+      },
+      {
+        "text": "sobre",
+        "start": 35.492,
+        "end": 35.735
+      },
+      {
+        "text": "el",
+        "start": 35.756,
+        "end": 35.809
+      },
+      {
+        "text": "lienzo.",
+        "start": 35.861,
+        "end": 36.463
+      },
+      {
+        "text": "El",
+        "start": 36.811,
+        "end": 36.97
+      },
+      {
+        "text": "lienzo",
+        "start": 37.012,
+        "end": 37.371
+      },
+      {
+        "text": "es",
+        "start": 37.455,
+        "end": 37.519
+      },
+      {
+        "text": "solo",
+        "start": 37.551,
+        "end": 37.782
+      },
+      {
+        "text": "papel",
+        "start": 37.814,
+        "end": 38.11
+      },
+      {
+        "text": "de",
+        "start": 38.162,
+        "end": 38.237
+      },
+      {
+        "text": "china,",
+        "start": 38.279,
+        "end": 38.775
+      },
+      {
+        "text": "al",
+        "start": 38.881,
+        "end": 38.996
+      },
+      {
+        "text": "menos",
+        "start": 39.049,
+        "end": 39.376
+      },
+      {
+        "text": "dos",
+        "start": 39.481,
+        "end": 39.671
+      },
+      {
+        "text": "mil",
+        "start": 39.735,
+        "end": 39.915
+      },
+      {
+        "text": "pliegos,",
+        "start": 39.989,
+        "end": 40.611
+      },
+      {
+        "text": "pegados",
+        "start": 40.717,
+        "end": 41.15
+      },
+      {
+        "text": "con",
+        "start": 41.202,
+        "end": 41.319
+      },
+      {
+        "text": "goma",
+        "start": 41.371,
+        "end": 41.592
+      },
+      {
+        "text": "diluida",
+        "start": 41.635,
+        "end": 42.089
+      },
+      {
+        "text": "en",
+        "start": 42.141,
+        "end": 42.205
+      },
+      {
+        "text": "agua.",
+        "start": 42.279,
+        "end": 42.764
+      },
+      {
+        "text": "Por",
+        "start": 43.341,
+        "end": 43.499
+      },
+      {
+        "text": "dentro",
+        "start": 43.552,
+        "end": 43.816
+      },
+      {
+        "text": "del",
+        "start": 43.859,
+        "end": 43.943
+      },
+      {
+        "text": "borde",
+        "start": 43.996,
+        "end": 44.312
+      },
+      {
+        "text": "lleva",
+        "start": 44.344,
+        "end": 44.566
+      },
+      {
+        "text": "un",
+        "start": 44.619,
+        "end": 44.681
+      },
+      {
+        "text": "forro",
+        "start": 44.756,
+        "end": 45.04
+      },
+      {
+        "text": "con",
+        "start": 45.093,
+        "end": 45.219
+      },
+      {
+        "text": "lazo",
+        "start": 45.294,
+        "end": 45.705
+      },
+      {
+        "text": "o",
+        "start": 45.779,
+        "end": 45.842
+      },
+      {
+        "text": "pita:",
+        "start": 45.895,
+        "end": 46.412
+      },
+      {
+        "text": "de",
+        "start": 46.708,
+        "end": 46.781
+      },
+      {
+        "text": "ahí",
+        "start": 46.813,
+        "end": 46.982
+      },
+      {
+        "text": "se",
+        "start": 47.056,
+        "end": 47.129
+      },
+      {
+        "text": "amarra",
+        "start": 47.161,
+        "end": 47.573
+      },
+      {
+        "text": "a",
+        "start": 47.605,
+        "end": 47.626
+      },
+      {
+        "text": "la",
+        "start": 47.679,
+        "end": 47.742
+      },
+      {
+        "text": "estructura.",
+        "start": 47.784,
+        "end": 48.491
+      },
+      {
+        "text": "La",
+        "start": 48.956,
+        "end": 49.051
+      },
+      {
+        "text": "estructura",
+        "start": 49.082,
+        "end": 49.537
+      },
+      {
+        "text": "es",
+        "start": 49.599,
+        "end": 49.663
+      },
+      {
+        "text": "de",
+        "start": 49.705,
+        "end": 49.769
+      },
+      {
+        "text": "caña",
+        "start": 49.821,
+        "end": 50.075
+      },
+      {
+        "text": "de",
+        "start": 50.117,
+        "end": 50.169
+      },
+      {
+        "text": "castilla",
+        "start": 50.201,
+        "end": 50.698
+      },
+      {
+        "text": "o",
+        "start": 50.803,
+        "end": 50.909
+      },
+      {
+        "text": "bambú,",
+        "start": 50.972,
+        "end": 51.584
+      },
+      {
+        "text": "y",
+        "start": 51.774,
+        "end": 51.838
+      },
+      {
+        "text": "tiene",
+        "start": 51.911,
+        "end": 52.09
+      },
+      {
+        "text": "que",
+        "start": 52.133,
+        "end": 52.196
+      },
+      {
+        "text": "estar",
+        "start": 52.218,
+        "end": 52.481
+      },
+      {
+        "text": "bien",
+        "start": 52.534,
+        "end": 52.787
+      },
+      {
+        "text": "seca:",
+        "start": 52.861,
+        "end": 53.389
+      },
+      {
+        "text": "si",
+        "start": 53.684,
+        "end": 53.789
+      },
+      {
+        "text": "está",
+        "start": 53.821,
+        "end": 53.99
+      },
+      {
+        "text": "verde,",
+        "start": 54.043,
+        "end": 54.539
+      },
+      {
+        "text": "pesa",
+        "start": 54.645,
+        "end": 54.919
+      },
+      {
+        "text": "demasiado.",
+        "start": 54.961,
+        "end": 55.679
+      },
+      {
+        "text": "Muchos",
+        "start": 56.1,
+        "end": 56.437
+      },
+      {
+        "text": "grupos",
+        "start": 56.48,
+        "end": 56.849
+      },
+      {
+        "text": "viajan",
+        "start": 56.902,
+        "end": 57.303
+      },
+      {
+        "text": "hasta",
+        "start": 57.345,
+        "end": 57.545
+      },
+      {
+        "text": "Masagua,",
+        "start": 57.598,
+        "end": 58.285
+      },
+      {
+        "text": "en",
+        "start": 58.443,
+        "end": 58.58
+      },
+      {
+        "text": "Escuintla,",
+        "start": 58.665,
+        "end": 59.509
+      },
+      {
+        "text": "a",
+        "start": 59.667,
+        "end": 59.731
+      },
+      {
+        "text": "traer",
+        "start": 59.794,
+        "end": 60.079
+      },
+      {
+        "text": "la",
+        "start": 60.142,
+        "end": 60.205
+      },
+      {
+        "text": "caña",
+        "start": 60.269,
+        "end": 60.638
+      },
+      {
+        "text": "y",
+        "start": 60.702,
+        "end": 60.723
+      },
+      {
+        "text": "el",
+        "start": 60.765,
+        "end": 60.817
+      },
+      {
+        "text": "bambú.",
+        "start": 60.87,
+        "end": 61.409
+      },
+      {
+        "text": "Y",
+        "start": 61.757,
+        "end": 61.82
+      },
+      {
+        "text": "trabajan",
+        "start": 61.895,
+        "end": 62.275
+      },
+      {
+        "text": "de",
+        "start": 62.327,
+        "end": 62.39
+      },
+      {
+        "text": "noche,",
+        "start": 62.443,
+        "end": 62.886
+      },
+      {
+        "text": "por",
+        "start": 62.96,
+        "end": 63.15
+      },
+      {
+        "text": "meses,",
+        "start": 63.224,
+        "end": 63.794
+      },
+      {
+        "text": "hasta",
+        "start": 63.9,
+        "end": 64.121
+      },
+      {
+        "text": "que",
+        "start": 64.164,
+        "end": 64.237
+      },
+      {
+        "text": "llega",
+        "start": 64.258,
+        "end": 64.501
+      },
+      {
+        "text": "la",
+        "start": 64.544,
+        "end": 64.596
+      },
+      {
+        "text": "fecha.",
+        "start": 64.649,
+        "end": 65.631
+      },
+      {
+        "text": "La",
+        "start": 66.1,
+        "end": 66.237
+      },
+      {
+        "text": "última",
+        "start": 66.301,
+        "end": 66.585
+      },
+      {
+        "text": "noche",
+        "start": 66.627,
+        "end": 66.839
+      },
+      {
+        "text": "de",
+        "start": 66.881,
+        "end": 66.924
+      },
+      {
+        "text": "octubre,",
+        "start": 66.965,
+        "end": 67.472
+      },
+      {
+        "text": "en",
+        "start": 67.494,
+        "end": 67.567
+      },
+      {
+        "text": "la",
+        "start": 67.62,
+        "end": 67.673
+      },
+      {
+        "text": "Lunada,",
+        "start": 67.715,
+        "end": 68.264
+      },
+      {
+        "text": "el",
+        "start": 68.401,
+        "end": 68.527
+      },
+      {
+        "text": "lienzo",
+        "start": 68.57,
+        "end": 68.96
+      },
+      {
+        "text": "se",
+        "start": 69.024,
+        "end": 69.129
+      },
+      {
+        "text": "ata",
+        "start": 69.203,
+        "end": 69.477
+      },
+      {
+        "text": "a",
+        "start": 69.541,
+        "end": 69.562
+      },
+      {
+        "text": "la",
+        "start": 69.605,
+        "end": 69.657
+      },
+      {
+        "text": "estructura",
+        "start": 69.699,
+        "end": 70.269
+      },
+      {
+        "text": "en",
+        "start": 70.301,
+        "end": 70.343
+      },
+      {
+        "text": "la",
+        "start": 70.416,
+        "end": 70.48
+      },
+      {
+        "text": "cancha.",
+        "start": 70.533,
+        "end": 71.103
+      },
+      {
+        "text": "Los",
+        "start": 71.451,
+        "end": 71.599
+      },
+      {
+        "text": "grupos",
+        "start": 71.641,
+        "end": 71.958
+      },
+      {
+        "text": "colocan",
+        "start": 72.021,
+        "end": 72.401
+      },
+      {
+        "text": "los",
+        "start": 72.454,
+        "end": 72.559
+      },
+      {
+        "text": "parales,",
+        "start": 72.623,
+        "end": 73.204
+      },
+      {
+        "text": "troncos",
+        "start": 73.309,
+        "end": 73.815
+      },
+      {
+        "text": "y",
+        "start": 73.879,
+        "end": 73.921
+      },
+      {
+        "text": "bambúes",
+        "start": 73.985,
+        "end": 74.523
+      },
+      {
+        "text": "fuertes",
+        "start": 74.575,
+        "end": 75.04
+      },
+      {
+        "text": "que",
+        "start": 75.23,
+        "end": 75.325
+      },
+      {
+        "text": "van",
+        "start": 75.367,
+        "end": 75.473
+      },
+      {
+        "text": "a",
+        "start": 75.515,
+        "end": 75.535
+      },
+      {
+        "text": "sostener",
+        "start": 75.578,
+        "end": 76.053
+      },
+      {
+        "text": "cada",
+        "start": 76.158,
+        "end": 76.423
+      },
+      {
+        "text": "barrilete.",
+        "start": 76.465,
+        "end": 77.235
+      },
+      {
+        "text": "De",
+        "start": 77.574,
+        "end": 77.668
+      },
+      {
+        "text": "madrugada",
+        "start": 77.711,
+        "end": 78.175
+      },
+      {
+        "text": "lo",
+        "start": 78.227,
+        "end": 78.291
+      },
+      {
+        "text": "levantan,",
+        "start": 78.334,
+        "end": 78.925
+      },
+      {
+        "text": "y",
+        "start": 79.04,
+        "end": 79.093
+      },
+      {
+        "text": "amanece",
+        "start": 79.146,
+        "end": 79.621
+      },
+      {
+        "text": "de",
+        "start": 79.674,
+        "end": 79.747
+      },
+      {
+        "text": "pie",
+        "start": 79.8,
+        "end": 80.012
+      },
+      {
+        "text": "frente",
+        "start": 80.065,
+        "end": 80.349
+      },
+      {
+        "text": "al",
+        "start": 80.381,
+        "end": 80.434
+      },
+      {
+        "text": "viento.",
+        "start": 80.486,
+        "end": 81.109
+      },
+      {
+        "text": "Esa",
+        "start": 81.51,
+        "end": 81.826
+      },
+      {
+        "text": "es",
+        "start": 81.901,
+        "end": 81.964
+      },
+      {
+        "text": "la",
+        "start": 82.016,
+        "end": 82.059
+      },
+      {
+        "text": "respuesta:",
+        "start": 82.123,
+        "end": 82.872
+      },
+      {
+        "text": "el",
+        "start": 83.167,
+        "end": 83.273
+      },
+      {
+        "text": "gigante",
+        "start": 83.325,
+        "end": 83.864
+      },
+      {
+        "text": "no",
+        "start": 83.969,
+        "end": 84.085
+      },
+      {
+        "text": "vuela,",
+        "start": 84.138,
+        "end": 84.75
+      },
+      {
+        "text": "se",
+        "start": 84.909,
+        "end": 85.025
+      },
+      {
+        "text": "apoya.",
+        "start": 85.077,
+        "end": 85.764
+      },
+      {
+        "text": "Pero",
+        "start": 86.233,
+        "end": 86.476
+      },
+      {
+        "text": "no",
+        "start": 86.529,
+        "end": 86.687
+      },
+      {
+        "text": "siempre",
+        "start": 86.761,
+        "end": 87.204
+      },
+      {
+        "text": "aguanta.",
+        "start": 87.247,
+        "end": 87.953
+      },
+      {
+        "text": "Un",
+        "start": 88.25,
+        "end": 88.397
+      },
+      {
+        "text": "año,",
+        "start": 88.439,
+        "end": 88.83
+      },
+      {
+        "text": "el",
+        "start": 88.871,
+        "end": 88.967
+      },
+      {
+        "text": "viento",
+        "start": 89.031,
+        "end": 89.389
+      },
+      {
+        "text": "y",
+        "start": 89.452,
+        "end": 89.473
+      },
+      {
+        "text": "el",
+        "start": 89.505,
+        "end": 89.558
+      },
+      {
+        "text": "peso",
+        "start": 89.642,
+        "end": 90.033
+      },
+      {
+        "text": "quebraron",
+        "start": 90.096,
+        "end": 90.487
+      },
+      {
+        "text": "una",
+        "start": 90.592,
+        "end": 90.761
+      },
+      {
+        "text": "caña",
+        "start": 90.846,
+        "end": 91.151
+      },
+      {
+        "text": "de",
+        "start": 91.194,
+        "end": 91.257
+      },
+      {
+        "text": "bambú,",
+        "start": 91.3,
+        "end": 91.795
+      },
+      {
+        "text": "y",
+        "start": 92.049,
+        "end": 92.101
+      },
+      {
+        "text": "el",
+        "start": 92.154,
+        "end": 92.197
+      },
+      {
+        "text": "barrilete",
+        "start": 92.239,
+        "end": 92.682
+      },
+      {
+        "text": "de",
+        "start": 92.724,
+        "end": 92.788
+      },
+      {
+        "text": "diecinueve",
+        "start": 92.83,
+        "end": 93.283
+      },
+      {
+        "text": "metros",
+        "start": 93.337,
+        "end": 93.642
+      },
+      {
+        "text": "del",
+        "start": 93.674,
+        "end": 93.77
+      },
+      {
+        "text": "grupo",
+        "start": 93.822,
+        "end": 94.118
+      },
+      {
+        "text": "Descendencia",
+        "start": 94.191,
+        "end": 94.941
+      },
+      {
+        "text": "Cakchiquel",
+        "start": 95.004,
+        "end": 95.659
+      },
+      {
+        "text": "se",
+        "start": 95.954,
+        "end": 96.07
+      },
+      {
+        "text": "vino",
+        "start": 96.112,
+        "end": 96.291
+      },
+      {
+        "text": "abajo",
+        "start": 96.323,
+        "end": 96.651
+      },
+      {
+        "text": "poco",
+        "start": 96.724,
+        "end": 96.978
+      },
+      {
+        "text": "después",
+        "start": 97.031,
+        "end": 97.442
+      },
+      {
+        "text": "de",
+        "start": 97.474,
+        "end": 97.527
+      },
+      {
+        "text": "instalarlo.",
+        "start": 97.58,
+        "end": 98.477
+      },
+      {
+        "text": "Los",
+        "start": 98.933,
+        "end": 99.112
+      },
+      {
+        "text": "que",
+        "start": 99.155,
+        "end": 99.229
+      },
+      {
+        "text": "sí",
+        "start": 99.281,
+        "end": 99.398
+      },
+      {
+        "text": "vuelan",
+        "start": 99.451,
+        "end": 99.767
+      },
+      {
+        "text": "son",
+        "start": 99.831,
+        "end": 100.01
+      },
+      {
+        "text": "los",
+        "start": 100.052,
+        "end": 100.179
+      },
+      {
+        "text": "medianos,",
+        "start": 100.231,
+        "end": 100.875
+      },
+      {
+        "text": "de",
+        "start": 101.065,
+        "end": 101.129
+      },
+      {
+        "text": "hasta",
+        "start": 101.15,
+        "end": 101.34
+      },
+      {
+        "text": "cuatro",
+        "start": 101.403,
+        "end": 101.836
+      },
+      {
+        "text": "o",
+        "start": 101.878,
+        "end": 101.899
+      },
+      {
+        "text": "cinco",
+        "start": 101.941,
+        "end": 102.258
+      },
+      {
+        "text": "metros.",
+        "start": 102.311,
+        "end": 102.86
+      },
+      {
+        "text": "Más",
+        "start": 103.208,
+        "end": 103.43
+      },
+      {
+        "text": "de",
+        "start": 103.461,
+        "end": 103.503
+      },
+      {
+        "text": "una",
+        "start": 103.567,
+        "end": 103.693
+      },
+      {
+        "text": "docena",
+        "start": 103.736,
+        "end": 104.158
+      },
+      {
+        "text": "de",
+        "start": 104.2,
+        "end": 104.263
+      },
+      {
+        "text": "personas",
+        "start": 104.305,
+        "end": 104.875
+      },
+      {
+        "text": "sostienen",
+        "start": 104.897,
+        "end": 105.371
+      },
+      {
+        "text": "la",
+        "start": 105.424,
+        "end": 105.477
+      },
+      {
+        "text": "armazón,",
+        "start": 105.498,
+        "end": 106.142
+      },
+      {
+        "text": "y",
+        "start": 106.301,
+        "end": 106.363
+      },
+      {
+        "text": "otros",
+        "start": 106.47,
+        "end": 106.828
+      },
+      {
+        "text": "corren",
+        "start": 107.05,
+        "end": 107.388
+      },
+      {
+        "text": "con",
+        "start": 107.441,
+        "end": 107.546
+      },
+      {
+        "text": "un",
+        "start": 107.62,
+        "end": 107.672
+      },
+      {
+        "text": "lazo",
+        "start": 107.736,
+        "end": 108.0
+      },
+      {
+        "text": "fuerte.",
+        "start": 108.063,
+        "end": 108.696
+      },
+      {
+        "text": "Abajo",
+        "start": 109.014,
+        "end": 109.426
+      },
+      {
+        "text": "cuelga",
+        "start": 109.489,
+        "end": 109.774
+      },
+      {
+        "text": "la",
+        "start": 109.817,
+        "end": 109.879
+      },
+      {
+        "text": "Patzunga,",
+        "start": 109.932,
+        "end": 110.66
+      },
+      {
+        "text": "su",
+        "start": 110.914,
+        "end": 111.051
+      },
+      {
+        "text": "cola",
+        "start": 111.125,
+        "end": 111.368
+      },
+      {
+        "text": "de",
+        "start": 111.473,
+        "end": 111.537
+      },
+      {
+        "text": "retazos",
+        "start": 111.61,
+        "end": 112.075
+      },
+      {
+        "text": "de",
+        "start": 112.118,
+        "end": 112.18
+      },
+      {
+        "text": "tela",
+        "start": 112.244,
+        "end": 112.519
+      },
+      {
+        "text": "trenzados",
+        "start": 112.56,
+        "end": 113.141
+      },
+      {
+        "text": "con",
+        "start": 113.194,
+        "end": 113.31
+      },
+      {
+        "text": "pita.",
+        "start": 113.384,
+        "end": 113.901
+      },
+      {
+        "text": "Con",
+        "start": 114.302,
+        "end": 114.45
+      },
+      {
+        "text": "frenos",
+        "start": 114.513,
+        "end": 114.799
+      },
+      {
+        "text": "de",
+        "start": 114.84,
+        "end": 114.893
+      },
+      {
+        "text": "pita",
+        "start": 114.946,
+        "end": 115.22
+      },
+      {
+        "text": "lo",
+        "start": 115.263,
+        "end": 115.326
+      },
+      {
+        "text": "maniobran,",
+        "start": 115.369,
+        "end": 115.98
+      },
+      {
+        "text": "porque",
+        "start": 116.234,
+        "end": 116.498
+      },
+      {
+        "text": "si",
+        "start": 116.571,
+        "end": 116.677
+      },
+      {
+        "text": "el",
+        "start": 116.719,
+        "end": 116.772
+      },
+      {
+        "text": "viento",
+        "start": 116.825,
+        "end": 117.12
+      },
+      {
+        "text": "falla,",
+        "start": 117.184,
+        "end": 117.627
+      },
+      {
+        "text": "cae",
+        "start": 117.785,
+        "end": 118.059
+      },
+      {
+        "text": "sobre",
+        "start": 118.102,
+        "end": 118.345
+      },
+      {
+        "text": "la",
+        "start": 118.387,
+        "end": 118.461
+      },
+      {
+        "text": "gente.",
+        "start": 118.503,
+        "end": 119.094
+      },
+      {
+        "text": "Para",
+        "start": 119.567,
+        "end": 119.768
+      },
+      {
+        "text": "las",
+        "start": 119.809,
+        "end": 119.915
+      },
+      {
+        "text": "comunidades",
+        "start": 119.958,
+        "end": 120.549
+      },
+      {
+        "text": "kaqchikel,",
+        "start": 120.611,
+        "end": 121.309
+      },
+      {
+        "text": "el",
+        "start": 121.446,
+        "end": 121.561
+      },
+      {
+        "text": "barrilete",
+        "start": 121.614,
+        "end": 122.163
+      },
+      {
+        "text": "es",
+        "start": 122.205,
+        "end": 122.269
+      },
+      {
+        "text": "un",
+        "start": 122.374,
+        "end": 122.427
+      },
+      {
+        "text": "enlace",
+        "start": 122.479,
+        "end": 122.891
+      },
+      {
+        "text": "con",
+        "start": 122.944,
+        "end": 123.06
+      },
+      {
+        "text": "sus",
+        "start": 123.102,
+        "end": 123.239
+      },
+      {
+        "text": "difuntos.",
+        "start": 123.271,
+        "end": 123.947
+      },
+      {
+        "text": "En",
+        "start": 124.137,
+        "end": 124.274
+      },
+      {
+        "text": "dos",
+        "start": 124.306,
+        "end": 124.443
+      },
+      {
+        "text": "mil",
+        "start": 124.517,
+        "end": 124.675
+      },
+      {
+        "text": "veinticuatro,",
+        "start": 124.718,
+        "end": 125.456
+      },
+      {
+        "text": "la",
+        "start": 125.499,
+        "end": 125.572
+      },
+      {
+        "text": "Unesco",
+        "start": 125.646,
+        "end": 125.994
+      },
+      {
+        "text": "reconoció",
+        "start": 126.069,
+        "end": 126.554
+      },
+      {
+        "text": "su",
+        "start": 126.607,
+        "end": 126.701
+      },
+      {
+        "text": "técnica",
+        "start": 126.776,
+        "end": 127.198
+      },
+      {
+        "text": "como",
+        "start": 127.239,
+        "end": 127.429
+      },
+      {
+        "text": "patrimonio.",
+        "start": 127.461,
+        "end": 128.232
+      },
+      {
+        "text": "Sígueme:",
+        "start": 128.781,
+        "end": 129.34
+      },
+      {
+        "text": "en",
+        "start": 129.562,
+        "end": 129.615
+      },
+      {
+        "text": "la",
+        "start": 129.668,
+        "end": 129.73
+      },
+      {
+        "text": "segunda",
+        "start": 129.773,
+        "end": 130.11
+      },
+      {
+        "text": "parte,",
+        "start": 130.174,
+        "end": 130.596
+      },
+      {
+        "text": "la",
+        "start": 130.639,
+        "end": 130.723
+      },
+      {
+        "text": "alfombra",
+        "start": 130.765,
+        "end": 131.188
+      },
+      {
+        "text": "que",
+        "start": 131.229,
+        "end": 131.293
+      },
+      {
+        "text": "tarda",
+        "start": 131.356,
+        "end": 131.62
+      },
+      {
+        "text": "una",
+        "start": 131.683,
+        "end": 131.831
+      },
+      {
+        "text": "noche",
+        "start": 131.884,
+        "end": 132.159
+      },
+      {
+        "text": "en",
+        "start": 132.211,
+        "end": 132.264
+      },
+      {
+        "text": "hacerse",
+        "start": 132.306,
+        "end": 132.813
+      },
+      {
+        "text": "y",
+        "start": 132.876,
+        "end": 132.949
+      },
+      {
+        "text": "que",
+        "start": 133.024,
+        "end": 133.087
+      },
+      {
+        "text": "la",
+        "start": 133.139,
+        "end": 133.192
+      },
+      {
+        "text": "procesión",
+        "start": 133.235,
+        "end": 133.762
+      },
+      {
+        "text": "pisa.",
+        "start": 133.847,
+        "end": 134.469
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        31.1333,
+        98.9333
+      ]
+    },
+    "seguir": {
+      "t": 68.6333,
+      "dur": 3.0
+    },
+    "pie": "Fuentes: Ministerio de Cultura, Unesco, Prensa Libre, Publinews · Mapas: Mapzen, Natural Earth, geoBoundaries y © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 127.2333,
+      "frase": "Lo que amanece de pie lleva meses de noches.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    },
+    "temario": {
+      "t": 5.1667,
+      "hasta": 13.8,
+      "parte": 1,
+      "kicker": "En tres partes",
+      "partes": [
+        {
+          "n": 1,
+          "titulo": "Los barriletes gigantes de Sumpango",
+          "t_on": 5.1667
+        },
+        {
+          "n": 2,
+          "titulo": "Las alfombras de Semana Santa",
+          "t_on": 9.3333
+        },
+        {
+          "n": 3,
+          "titulo": "El Palo Volador de Joyabaj",
+          "t_on": 11.8667
+        }
+      ]
+    },
+    "etiqueta": {
+      "texto": "Parte 1/3",
+      "t": 3.0,
+      "hasta": 127.2333
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "campo": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "color",
+      "sonido": "amb-viento",
+      "protagonista": "barriletes",
+      "piezas": [
+        {
+          "id": "barriletes",
+          "tipo": "campobarriletes",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "diametro_m": 22,
+          "fondo": 3,
+          "publico": 0.7,
+          "levantado": 1,
+          "viento": 0.4,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 250,
+          "semilla": 11
+        },
+        {
+          "id": "gente1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "barriletes.publico",
+          "lado_m": -3,
+          "variante": 0
+        },
+        {
+          "id": "gente2",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "pose": "de_pie",
+          "lugar": "barriletes.publico",
+          "lado_m": 0,
+          "variante": 1
+        },
+        {
+          "id": "gente3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "barriletes.publico",
+          "lado_m": 3,
+          "variante": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un barrilete gigante circular de papel de china queda de pie sobre sus parales en el campo de fútbol del pueblo el 1 de noviembre, frente al viento, mientras la gente lo mira",
+        "quien": "vecinos y visitantes que miran; el grupo al pie",
+        "con_que": "el lienzo de papel de china con flecos, la estructura de caña o bambú, los parales (troncos o bambúes fuertes)",
+        "se_mueve": "el lienzo y los flecos ondean con el viento; la gente camina y señala",
+        "sostiene": [
+          {
+            "que": "barrilete de 2 a 22 m de diámetro",
+            "hecho": "barriletes-h02"
+          },
+          {
+            "que": "los más grandes no vuelan, el reto es mantenerlos de pie",
+            "hecho": "barriletes-h28"
+          },
+          {
+            "que": "se sostienen sobre parales o troncos fuertes y se levantan de madrugada",
+            "hecho": "barriletes-h26"
+          },
+          {
+            "que": "campo de fútbol cercano al cementerio, no dentro",
+            "hecho": "barriletes-h29"
+          },
+          {
+            "que": "flecos de papel de china",
+            "hecho": "barriletes-h19"
+          },
+          {
+            "que": "diseño del lienzo y vestimenta de la gente",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Mundo del gancho, del temario (escena 2: cámara lenta, sin titular, marcas, cifras ni eventos) y del cierre. Aviso «Esquema»: nombres genéricos (cancha, público), nunca «Sumpango» dentro del esquema. Momento: amanecer (Los grupos levantan el barrilete en la madrugada del 1 de noviembre y amanece de pie (barriletes-h26).); el estilo «color» no tiene horas."
+    },
+    "pais": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "ubic",
+          "tipo": "ubicacion",
+          "departamento": "GT03"
+        }
+      ],
+      "protagonista": "frontera",
+      "notas": "≤ 8 s, solo dice dónde: resaltar + pulso sobre `sumpango` del set. Sin mapa_razon. Estilo color: lo eligió el usuario para todo el video. Entra con transición «acercamiento» (la pone el guion)."
+    },
+    "taller": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "estilo": "color",
+      "sonido": "amb-pueblo",
+      "protagonista": "taller",
+      "piezas": [
+        {
+          "id": "taller",
+          "tipo": "tallerbarrilete",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "diametro_m": 16,
+          "gente": 8,
+          "mujeres": 3,
+          "colorear": 0.2,
+          "forro": 0.15,
+          "canas": 0,
+          "techo": 0.35,
+          "semilla": 1,
+          "noche": 1
+        },
+        {
+          "id": "gente1",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "pose": "cuclillas",
+          "lugar": "taller.lienzo",
+          "lado_m": -3,
+          "variante": 0
+        },
+        {
+          "id": "gente2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "cuclillas",
+          "lugar": "taller.lienzo",
+          "lado_m": 0,
+          "variante": 1
+        },
+        {
+          "id": "gente3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "cuclillas",
+          "lugar": "taller.lienzo",
+          "lado_m": 3,
+          "variante": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un grupo arma el lienzo de un barrilete en un patio techado de noche: lo dibuja a escala real, pega pliegos de papel de china con goma diluida, le pone el forro con pita al borde y junta la caña seca",
+        "quien": "jóvenes y adultos del grupo, hombres y mujeres",
+        "con_que": "pliegos de papel de china, cubetas de goma con agua, lazo o pita, cañas de castilla y bambú secas, focos colgados",
+        "se_mueve": "manos que pegan, el color que llena el diseño por secciones, alguien que llega con un haz de cañas",
+        "sostiene": [
+          {
+            "que": "diseño trasladado a escala real, lienzo que se colorea",
+            "hecho": "barriletes-h03"
+          },
+          {
+            "que": "papel de china nacional, goma diluida en agua",
+            "hecho": "barriletes-h14"
+          },
+          {
+            "que": "forro con lazo o pita por dentro del borde",
+            "hecho": "barriletes-h04"
+          },
+          {
+            "que": "caña bien seca; verde pesa demasiado",
+            "hecho": "barriletes-h15"
+          },
+          {
+            "que": "caña y bambú traídos de Masagua",
+            "hecho": "barriletes-h16"
+          },
+          {
+            "que": "trabajo de noche",
+            "hecho": "barriletes-h19"
+          },
+          {
+            "que": "el patio techado y los focos",
+            "generico": true
+          },
+          {
+            "que": "grupo mixto de varias edades, sin atribuirlo a un grupo real",
+            "generico": true
+          },
+          {
+            "que": "grupo mixto de varias edades, sin atribuirlo a un grupo real",
+            "generico": true
+          },
+          {
+            "que": "grupo mixto de varias edades, sin atribuirlo a un grupo real",
+            "generico": true
+          },
+          {
+            "que": "grupo mixto de varias edades, sin atribuirlo a un grupo real",
+            "generico": true
+          },
+          {
+            "que": "grupo mixto de varias edades, sin atribuirlo a un grupo real",
+            "generico": true
+          },
+          {
+            "que": "grupo mixto de varias edades, sin atribuirlo a un grupo real",
+            "generico": true
+          },
+          {
+            "que": "grupo mixto de varias edades, sin atribuirlo a un grupo real",
+            "generico": true
+          },
+          {
+            "que": "grupo mixto de varias edades, sin atribuirlo a un grupo real",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Entra con transición «oscuro» (la pone el guion). Momento: noche (Los grupos trabajan de noche, desde agosto hasta la Lunada (barriletes-h19); entra con transicion oscuro.); el estilo «color» no tiene horas."
+    },
+    "lunada": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "color",
+      "sonido": "amb-pueblo",
+      "protagonista": "barriletes",
+      "piezas": [
+        {
+          "id": "barriletes",
+          "tipo": "campobarriletes",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "diametro_m": 20,
+          "fondo": 2,
+          "publico": 0.4,
+          "levantado": 0,
+          "viento": 0.2,
+          "semilla": 2
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.4,
+          "radio_m": 250,
+          "semilla": 23
+        },
+        {
+          "id": "gente1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "cuclillas",
+          "lugar": "barriletes.borde",
+          "lado_m": -3,
+          "variante": 0
+        },
+        {
+          "id": "gente2",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "pose": "cuclillas",
+          "lugar": "barriletes.borde",
+          "lado_m": 0,
+          "variante": 1
+        },
+        {
+          "id": "gente3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "cuclillas",
+          "lugar": "barriletes.borde",
+          "lado_m": 3,
+          "variante": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "La Lunada: en la cancha de noche los grupos atan el lienzo a la estructura de caña, colocan los parales que lo sostendrán y de madrugada lo levantan",
+        "quien": "los integrantes de varios grupos",
+        "con_que": "el lienzo, la estructura de caña o bambú, lazo y pita, parales (troncos o bambúes fuertes), lámparas",
+        "se_mueve": "gente que ata el borde; el barrilete que pasa de tendido a de pie",
+        "sostiene": [
+          {
+            "que": "lienzo atado a la estructura la noche del 31",
+            "hecho": "barriletes-h06"
+          },
+          {
+            "que": "Lunada del Barrilete desde 1988, fiesta comunitaria",
+            "hecho": "barriletes-h18"
+          },
+          {
+            "que": "colocan los postes que sostendrán cada creación, estructuras de bambú",
+            "hecho": "barriletes-h13"
+          },
+          {
+            "que": "parales o troncos; levantado de madrugada",
+            "hecho": "barriletes-h26"
+          },
+          {
+            "que": "cómo se fijan los parales al suelo",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Entra con transición «fundido» (la pone el guion). Momento: noche (El lienzo se ata a la estructura la noche del 31 de octubre y se levanta en la madrugada (barriletes-h06, h18, h26); la última frase pasa a la madrugada.); el estilo «color» no tiene horas."
+    },
+    "madrugada": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "color",
+      "sonido": "amb-viento",
+      "protagonista": "barriletes",
+      "piezas": [
+        {
+          "id": "barriletes",
+          "tipo": "campobarriletes",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "diametro_m": 20,
+          "fondo": 2,
+          "publico": 0.6,
+          "levantado": 1,
+          "viento": 0.5,
+          "semilla": 2
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.4,
+          "radio_m": 250,
+          "semilla": 23
+        },
+        {
+          "id": "gente1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "barriletes.publico",
+          "lado_m": -3,
+          "variante": 0
+        },
+        {
+          "id": "gente2",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "pose": "de_pie",
+          "lugar": "barriletes.publico",
+          "lado_m": 0,
+          "variante": 1
+        },
+        {
+          "id": "gente3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "barriletes.publico",
+          "lado_m": 3,
+          "variante": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "De madrugada el barrilete de la Lunada ya está de pie sobre sus parales en la cancha y amanece frente al viento",
+        "quien": "los del grupo y los primeros que llegan a verlo, lejos del lienzo",
+        "con_que": "el lienzo con su estructura de caña o bambú y los parales detrás",
+        "se_mueve": "el lienzo y los flecos ondean; la gente se acerca a mirar",
+        "sostiene": [
+          {
+            "que": "se sostiene sobre parales o troncos fuertes; se levanta de madrugada y amanece de pie",
+            "hecho": "barriletes-h26"
+          },
+          {
+            "que": "los más grandes no vuelan: el reto es mantenerlos de pie frente al viento",
+            "hecho": "barriletes-h28"
+          },
+          {
+            "que": "cómo se izó (no se dibuja: solo el resultado, de pie)",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Mismo barrilete de la Lunada (semilla 2), ya de pie: se muestra el resultado y no el izado, que ninguna fuente describe. Entra con oscuro (salto de la noche a la madrugada). El estilo «color» no tiene horas."
+    },
+    "caida": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "color",
+      "sonido": "amb-viento",
+      "protagonista": "barriletes",
+      "piezas": [
+        {
+          "id": "barriletes",
+          "tipo": "campobarriletes",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "diametro_m": 19,
+          "fondo": 2,
+          "publico": 0.6,
+          "levantado": 1,
+          "viento": 0.7,
+          "semilla": 5
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.4,
+          "radio_m": 250,
+          "semilla": 5
+        },
+        {
+          "id": "gente1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "barriletes.publico",
+          "lado_m": -3,
+          "variante": 0
+        },
+        {
+          "id": "gente2",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "pose": "de_pie",
+          "lugar": "barriletes.publico",
+          "lado_m": 0,
+          "variante": 1
+        },
+        {
+          "id": "gente3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "barriletes.publico",
+          "lado_m": 3,
+          "variante": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "En 2014 el viento y el peso quebraron una caña de bambú y tumbaron un barrilete de 19 metros poco después de instalarlo",
+        "quien": "el público, lejos del barrilete",
+        "con_que": "el barrilete, su estructura de bambú",
+        "se_mueve": "el lienzo empujado por el viento, la caña que se quiebra, el barrilete que cae hacia adelante",
+        "sostiene": [
+          {
+            "que": "viento y peso quiebran una caña de bambú; cae el de 19 m",
+            "hecho": "barriletes-h17"
+          },
+          {
+            "que": "dirección de la caída, gente y diseño del lienzo",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Reconstrucción de 2014. Nadie se acerca al barrilete mientras cae: cae sobre la cancha vacía, lejos del público. Entra con transición «corte» (la pone el guion). Momento: dia; el estilo «color» no tiene horas."
+    },
+    "vuelo": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "color",
+      "sonido": "amb-viento",
+      "protagonista": "vuelo",
+      "piezas": [
+        {
+          "id": "vuelo",
+          "tipo": "vuelobarrilete",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "diametro_m": 4.5,
+          "sostienen": 13,
+          "corren": 4,
+          "largo_cola_m": 12,
+          "gigantes": 2,
+          "publico": 90,
+          "semilla": 1,
+          "suelo": "tierra",
+          "radio_suelo_m": 125
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 300,
+          "semilla": 31
+        },
+        {
+          "id": "gente1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "vuelo.publico",
+          "lado_m": -3,
+          "variante": 0
+        },
+        {
+          "id": "gente2",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "pose": "de_pie",
+          "lugar": "vuelo.publico",
+          "lado_m": 0,
+          "variante": 1
+        },
+        {
+          "id": "gente3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "vuelo.publico",
+          "lado_m": 3,
+          "variante": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un barrilete mediano se eleva: más de una docena de personas sostienen la armazón y otros corren con un lazo fuerte; sube con su cola Patzunga y se maniobra con los frenos de pita",
+        "quien": "el grupo (más de doce personas) y el público",
+        "con_que": "barrilete mediano, lazo fuerte, frenos de pita, cola de retazos trenzados con pita",
+        "se_mueve": "los que corren, el barrilete que sube, la cola que ondula, las pitas que se tensan",
+        "sostiene": [
+          {
+            "que": "más de una docena sostiene la armazón; otros corren con un lazo; si falla, cae sobre la multitud",
+            "hecho": "barriletes-h27"
+          },
+          {
+            "que": "los medianos son los que vuelan",
+            "hecho": "barriletes-h28"
+          },
+          {
+            "que": "cola Patzunga de retazos trenzados con pita",
+            "hecho": "barriletes-h15"
+          },
+          {
+            "que": "cola aerodinámica y frenos de pita para maniobrar",
+            "hecho": "barriletes-h05"
+          },
+          {
+            "que": "se elevan a las 14:00 los de cuatro metros",
+            "hecho": "barriletes-h12"
+          },
+          {
+            "que": "diseño del lienzo",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Entra con transición «fundido» (la pone el guion). Momento: dia; el estilo «color» no tiene horas."
+    }
+  },
+  "tramos": [
+    {
+      "id": "campo-1",
+      "mundo": "campo",
+      "desde": 0.0,
+      "hasta": 23.1333,
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            10.0
+          ],
+          "mira_lev_m": 12.2,
+          "azimut": 0,
+          "elevacion": 10,
+          "dist_m": 88,
+          "t": 0.0
+        },
+        {
+          "mira": [
+            0.0,
+            10.0
+          ],
+          "mira_lev_m": 12.2,
+          "azimut": -20,
+          "elevacion": 14,
+          "dist_m": 78,
+          "t": 4.7
+        },
+        {
+          "mira": "barriletes.barrilete",
+          "azimut": -50,
+          "elevacion": 14,
+          "dist_m": 52,
+          "t": 13.6333
+        },
+        {
+          "mira": "barriletes.publico",
+          "azimut": -30,
+          "elevacion": 12,
+          "dist_m": 45,
+          "t": 16.7333
+        },
+        {
+          "mira": "barriletes.parales",
+          "azimut": 20,
+          "elevacion": 10,
+          "dist_m": 40,
+          "t": 22.5333
+        },
+        {
+          "mira": "barriletes.parales",
+          "azimut": 20,
+          "elevacion": 10,
+          "dist_m": 58.3745,
+          "t": 23.1333
+        },
+        {
+          "mira": "barriletes.parales",
+          "azimut": 20,
+          "elevacion": 10,
+          "dist_m": 66.2132,
+          "t": 23.3333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "barriletes",
+          "nombre": "viento",
+          "de": 0.2,
+          "a": 0.8,
+          "sfx": "whoosh"
+        },
+        {
+          "t": 0.0,
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "barriletes.barrilete"
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "barriletes",
+          "nombre": "viento",
+          "de": 0.4,
+          "a": 1,
+          "t": 16.7333
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "barriletes.parales",
+          "sfx": "whoosh",
+          "t": 19.4667
+        }
+      ]
+    },
+    {
+      "id": "pais-2",
+      "mundo": "pais",
+      "desde": 23.1333,
+      "hasta": 31.1333,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 413.9542,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 22.9333
+        },
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 469.5408,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 23.1333
+        },
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 24.3333
+        },
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "para": true,
+          "t": 25.6
+        },
+        {
+          "mira": [
+            -90.8,
+            14.52
+          ],
+          "dist_km": 110,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 30.6667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "ubic",
+          "accion": "encender",
+          "unidades": [
+            "gt03"
+          ],
+          "dur": 0.8,
+          "t": 23.6667
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "sumpango",
+          "t": 27.3
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "sumpango",
+          "texto": "Sumpango",
+          "sub": "Sacatepéquez",
+          "t": 27.0667,
+          "hasta": 31.1333
+        },
+        {
+          "lugar": "ubic.gt03",
+          "texto": "Sacatepéquez",
+          "t": 23.4,
+          "hasta": 26.4667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "sumpango"
+          ],
+          "radio_m": 4000,
+          "t": 29.0,
+          "hasta": 31.1333
+        }
+      ],
+      "transicion": "acercamiento"
+    },
+    {
+      "id": "taller-3",
+      "mundo": "taller",
+      "desde": 31.1333,
+      "hasta": 66.1,
+      "camara": [
+        {
+          "mira": "taller.lienzo",
+          "azimut": 0,
+          "elevacion": 14,
+          "dist_m": 20,
+          "t": 31.1333
+        },
+        {
+          "mira": "taller.lienzo",
+          "azimut": -20,
+          "elevacion": 12,
+          "dist_m": 28,
+          "t": 36.8
+        },
+        {
+          "mira": "taller.lienzo",
+          "azimut": -35,
+          "elevacion": 16,
+          "dist_m": 26,
+          "t": 42.7667
+        },
+        {
+          "mira": "taller.borde",
+          "azimut": 10,
+          "elevacion": 13,
+          "dist_m": 20,
+          "t": 44.6333
+        },
+        {
+          "mira": "taller.canas",
+          "azimut": 30,
+          "elevacion": 12,
+          "dist_m": 20,
+          "t": 50.0667
+        },
+        {
+          "mira": "taller.canas",
+          "azimut": -30,
+          "elevacion": 14,
+          "dist_m": 30,
+          "t": 55.9
+        },
+        {
+          "mira": "taller.lienzo",
+          "azimut": 0,
+          "elevacion": 22,
+          "dist_m": 28,
+          "t": 62.9
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "taller",
+          "nombre": "colorear",
+          "de": 0.05,
+          "a": 0.25,
+          "t": 34.3333
+        },
+        {
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "taller",
+          "nombre": "colorear",
+          "de": 0.25,
+          "a": 1,
+          "t": 38.8667
+        },
+        {
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "taller",
+          "nombre": "forro",
+          "de": 0.15,
+          "a": 1,
+          "t": 44.6333
+        },
+        {
+          "dur": 3,
+          "tipo": "resaltar",
+          "lugar": "taller.canas",
+          "t": 48.9667
+        },
+        {
+          "dur": 7,
+          "tipo": "fase",
+          "pieza": "taller",
+          "nombre": "canas",
+          "de": 0,
+          "a": 1,
+          "t": 56.1
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "taller.lienzo",
+          "texto": "El taller",
+          "sub": "Por meses",
+          "t": 31.1333,
+          "hasta": 43.0667
+        },
+        {
+          "lugar": "taller.canas",
+          "texto": "Caña seca",
+          "sub": "verde, pesa demasiado",
+          "t": 49.5667,
+          "hasta": 55.9
+        }
+      ],
+      "transicion": "oscuro"
+    },
+    {
+      "id": "lunada-4",
+      "mundo": "lunada",
+      "desde": 66.1,
+      "hasta": 77.4,
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            10.3
+          ],
+          "mira_lev_m": 11.2,
+          "azimut": 20,
+          "elevacion": 18,
+          "dist_m": 75,
+          "t": 66.1
+        },
+        {
+          "mira": [
+            0.0,
+            10.3
+          ],
+          "mira_lev_m": 11.2,
+          "azimut": 40,
+          "elevacion": 15,
+          "dist_m": 65,
+          "t": 73.2
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "barriletes",
+          "nombre": "armar",
+          "de": 0,
+          "a": 1,
+          "t": 68.4
+        },
+        {
+          "dur": 3,
+          "tipo": "resaltar",
+          "lugar": "barriletes.parales",
+          "sfx": "impacto",
+          "t": 71.4667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "barriletes.barrilete",
+          "texto": "La Lunada",
+          "sub": "La cancha, la última noche de octubre",
+          "t": 66.3667,
+          "hasta": 77.4
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "madrugada-5",
+      "mundo": "madrugada",
+      "desde": 77.4,
+      "hasta": 86.2333,
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            10.3
+          ],
+          "mira_lev_m": 11.2,
+          "azimut": 45,
+          "elevacion": 10,
+          "dist_m": 55,
+          "t": 77.4
+        },
+        {
+          "mira": [
+            0.0,
+            13.0
+          ],
+          "azimut": 130,
+          "elevacion": 8,
+          "dist_m": 50,
+          "mira_lev_m": 8,
+          "t": 82.8667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "barriletes",
+          "nombre": "viento",
+          "de": 0.3,
+          "a": 0.8,
+          "sfx": "whoosh",
+          "t": 79.1333
+        },
+        {
+          "dur": 1.333,
+          "tipo": "resaltar",
+          "lugar": "barriletes.parales",
+          "t": 84.9
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "barriletes.parales",
+          "texto": "Los parales",
+          "sub": "de pie al amanecer",
+          "t": 77.4,
+          "hasta": 86.2333
+        }
+      ],
+      "transicion": "oscuro"
+    },
+    {
+      "id": "caida-6",
+      "mundo": "caida",
+      "desde": 86.2333,
+      "hasta": 98.9333,
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            10.0
+          ],
+          "mira_lev_m": 10.7,
+          "azimut": 0,
+          "elevacion": 12,
+          "dist_m": 90,
+          "t": 86.2333
+        },
+        {
+          "mira": [
+            -1.4,
+            10.2
+          ],
+          "mira_lev_m": 12,
+          "azimut": -20,
+          "elevacion": 12,
+          "dist_m": 85,
+          "t": 90.1
+        },
+        {
+          "mira": [
+            0.0,
+            4.0
+          ],
+          "azimut": -40,
+          "elevacion": 20,
+          "dist_m": 85,
+          "t": 96.6667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "barriletes",
+          "nombre": "viento",
+          "de": 0.6,
+          "a": 1,
+          "t": 88.8667
+        },
+        {
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "barriletes",
+          "nombre": "quebrar",
+          "de": 0,
+          "a": 0.25,
+          "sfx": "crujido",
+          "t": 90.1
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "barriletes",
+          "nombre": "quebrar",
+          "de": 0.25,
+          "a": 1,
+          "sfx": "derrumbe",
+          "t": 95.9667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "barriletes.barrilete",
+          "texto": "Reconstrucción",
+          "sub": "Grupo Descendencia Cakchiquel",
+          "t": 86.2333,
+          "hasta": 92.2
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "id": "vuelo-7",
+      "mundo": "vuelo",
+      "desde": 98.9333,
+      "hasta": 119.5667,
+      "camara": [
+        {
+          "mira": "vuelo.barrilete",
+          "azimut": 55,
+          "elevacion": 16,
+          "dist_m": 24,
+          "t": 98.9333
+        },
+        {
+          "mira": "vuelo.corredores",
+          "azimut": 70,
+          "elevacion": 10,
+          "dist_m": 36,
+          "t": 108.7
+        },
+        {
+          "mira": "vuelo.vuelo",
+          "azimut": 55,
+          "elevacion": 9,
+          "dist_m": 40,
+          "t": 110.9
+        },
+        {
+          "mira": "vuelo.aire",
+          "azimut": 55,
+          "elevacion": 40,
+          "dist_m": 24,
+          "t": 115.2333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2,
+          "tipo": "resaltar",
+          "lugar": "vuelo.grupo",
+          "t": 103.2
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "vuelo",
+          "nombre": "correr",
+          "sfx": "whoosh",
+          "t": 106.4667
+        },
+        {
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "vuelo",
+          "nombre": "elevar",
+          "t": 109.0
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "vuelo.cola",
+          "t": 110.9
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "vuelo",
+          "nombre": "frenos",
+          "t": 114.3
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "vuelo.barrilete",
+          "texto": "Los que vuelan",
+          "sub": "Medianos",
+          "t": 99.2,
+          "hasta": 108.8667
+        },
+        {
+          "lugar": "vuelo.cola",
+          "texto": "La Patzunga",
+          "sub": "cola de retazos trenzados",
+          "t": 109.5667,
+          "hasta": 119.3
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "campo-8",
+      "mundo": "campo",
+      "desde": 119.5667,
+      "hasta": 137.2667,
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            10.0
+          ],
+          "mira_lev_m": 12.2,
+          "azimut": -35,
+          "elevacion": 11,
+          "dist_m": 75,
+          "t": 119.5667
+        },
+        {
+          "mira": [
+            0.0,
+            10.0
+          ],
+          "mira_lev_m": 12.2,
+          "azimut": -15,
+          "elevacion": 12,
+          "dist_m": 82,
+          "t": 125.5
+        },
+        {
+          "mira": [
+            0.0,
+            10.0
+          ],
+          "mira_lev_m": 12.2,
+          "azimut": 0,
+          "elevacion": 10,
+          "dist_m": 88,
+          "t": 134.4667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "barriletes",
+          "nombre": "viento",
+          "de": 0.3,
+          "a": 0.7,
+          "t": 121.4333
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "barriletes.barrilete",
+          "t": 125.5
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "barriletes.barrilete",
+          "texto": "Un enlace con los difuntos",
+          "sub": "Comunidades kaqchikel",
+          "t": 119.8333,
+          "hasta": 125.8667
+        }
+      ],
+      "transicion": "fundido"
+    }
+  ]
+}

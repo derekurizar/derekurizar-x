@@ -1,0 +1,149 @@
+{
+ "tipo": "areaprotegida",
+ "clase": "pieza",
+ "cuando": "el polígono real de un área protegida (WDPA o CONAP) sobre el relieve: relleno tenue, borde en tinta que se traza con la voz y se tiñe al resaltarlo",
+ "parametros": {
+  "area": {
+   "tipo": "texto",
+   "requerido": true,
+   "descripcion": "el GeoJSON VERIFICADO del área (Polygon o MultiPolygon; Feature o FeatureCollection): ruta desde la raíz del proyecto (sesiones/<slug>/geodatos/…) o absoluta. Es un geodato: se verifica como una cifra y el pie nombra su fuente (WDPA, CONAP). «_ejemplo» = polígono ilustrativo del catálogo (nunca en un video)"
+  },
+  "elegir": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "en una FeatureCollection con varias áreas, solo las que tienen este texto en su nombre (NAME, ORIG_NAME, name, nombre; sin mayúsculas ni tildes)"
+  },
+  "nombre": {
+   "tipo": "texto",
+   "requerido": false,
+   "defecto": "Área protegida",
+   "descripcion": "el nombre de sus lugares publicados («<nombre> · centro»); no se escribe en el 3D"
+  },
+  "color": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "acento",
+    "secundario"
+   ],
+   "defecto": "acento",
+   "descripcion": "el color del relleno y de la línea: el acento si es la protagonista; secundario si acompaña"
+  },
+  "relleno": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.28,
+   "descripcion": "cuánto tapa el relleno (0 = solo el borde; 0.28 = tenue). «resaltar» lo sube"
+  },
+  "borde_px": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    8
+   ],
+   "defecto": 2.2,
+   "descripcion": "medio ancho de la línea del borde en píxeles (la tinta va debajo, más ancha)"
+  },
+  "desde": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "el punto alrededor del cual empieza el trazo: el borde arranca en su vértice más cercano (p. ej. el campo petrolero, un pueblo). Queda publicado como «<id>.borde»"
+  },
+  "sentido": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "horario",
+    "antihorario"
+   ],
+   "defecto": "horario",
+   "descripcion": "hacia dónde da la vuelta el trazo"
+  },
+  "dibujar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "cuánto del borde va trazado si nadie mueve la fase «dibujar» (sin él: 1, o 0 si un evento `fase` con nombre «dibujar» la mueve más tarde). La fase manda: `{\"tipo\": \"fase\", \"pieza\": <id>, \"nombre\": \"dibujar\", \"de\": 0, \"a\": 1}` la traza con la voz; el relleno entra cuando el trazo se cierra"
+  },
+  "traza_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "o el segundo en que empieza a trazarse (sin evento `fase`)"
+  },
+  "traza_hasta": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que el trazo se cierra (por defecto, 3 s después de traza_desde)"
+  }
+ },
+ "escalas": [
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "ejemplo": {
+  "id": "parque",
+  "tipo": "areaprotegida",
+  "area": "_ejemplo",
+  "nombre": "Área de ejemplo",
+  "color": "acento",
+  "relleno": 0.28,
+  "borde_px": 2.2,
+  "desde": [
+   -90.5,
+   17.25
+  ],
+  "traza_desde": 0.4,
+  "traza_hasta": 3.2
+ },
+ "camara_prueba": {
+  "mira": "parque.centro",
+  "azimut": 10,
+  "elevacion": 48,
+  "dist": 240
+ },
+ "nivel": "fondo",
+ "contiene": [
+  "relleno tenue recortado al polígono real, pegado al relieve",
+  "rayado fino fijo en el mundo, como en un mapa de áreas",
+  "resplandor hacia adentro junto al borde",
+  "borde en tinta: cinta oscura debajo, halo y línea del color",
+  "punta clara que avanza mientras el borde se traza",
+  "destello que recorre el borde y luz lenta que cruza el área ya cerrada"
+ ],
+ "animado": "el borde se traza alrededor desde `desde` con la fase «dibujar» (o traza_desde/traza_hasta) con una punta clara; al cerrarse entra el relleno, un destello recorre el borde y una luz lenta cruza el área; «resaltar» la tiñe y engruesa el borde",
+ "gente": false,
+ "distancia_m": [
+  40000,
+  400000
+ ],
+ "caja_m": [
+  80000,
+  60000,
+  500
+ ],
+ "fases": [
+  "dibujar"
+ ],
+ "publica": [
+  "centro",
+  "borde"
+ ]
+}

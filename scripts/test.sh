@@ -1277,6 +1277,40 @@ assert open(os.path.join(A, "_previo", "voz_sec_1.mp3")).read() == "sec1"
 assert {k: v["escenas"] for k, v in json.load(open(os.path.join(A, "secuencias.json"))).items()} == {"1": [5, 6]}
 assert json.load(open(os.path.join(A, "escucha.json")))["escenas"]["4"]["oido"] == "3"
 PY
+paso "aplicar eliminar (2026-12-08): las escenas salen de la narración, las de después bajan con sus hasta, la promesa y sus voces; el deshacer las devuelve" python3 - "$TMP" <<'PY'
+import json, os, sys; sys.path.insert(0, "scripts"); import video as VD, video3d as V3
+T = os.path.join(sys.argv[1], "eliminar"); A = os.path.join(T, "audio"); os.makedirs(A, exist_ok=True)
+g = {"narracion": "Uno. Dos. Tres. Cuatro. Cinco. Seis.", "promesa": {"dice": "Dos.", "pago": 5},
+     "escenas": [{"n": n, "texto": t} for n, t in enumerate(["Uno.", "Dos.", "Tres.", "Cuatro.", "Cinco.", "Seis."], 1)]}
+g["escenas"][1]["marcas"] = [{"hasta": 4}, {"hasta": 5}]   # la 4 sale: se queda en la 3; la 5 baja a 3
+assert V3.quitar_de_narracion(g["narracion"], "Dos")[1] is None and V3.quitar_de_narracion("Uno. Uno.", "Uno.")[1]
+narr, err = V3.quitar_de_narracion(g["narracion"], "Cuatro.")
+assert err is None and narr == "Uno. Dos. Tres. Cinco. Seis.", narr
+g["escenas"] = [e for e in g["escenas"] if e["n"] != 4]
+V3.renumerar_escenas_quitar(g, [4])
+assert [e["n"] for e in g["escenas"]] == [1, 2, 3, 4, 5] and g["promesa"]["pago"] == 4, g
+assert [m["hasta"] for m in g["escenas"][1]["marcas"]] == [3, 4], g["escenas"][1]
+for n in range(1, 7):
+    for pat in ("voz_%d_r.mp3", "palabras_%d.json"):
+        open(os.path.join(A, pat % n), "w").write(str(n))
+open(os.path.join(A, "voz_sec_1.mp3"), "w").write("sec1")
+json.dump({"1": {"escenas": [3, 4, 5]}, "2": {"escenas": [6]}}, open(os.path.join(A, "secuencias.json"), "w"))
+json.dump({"escenas": {str(n): {"oido": str(n)} for n in range(1, 7)}}, open(os.path.join(A, "escucha.json"), "w"))
+json.dump({"generaciones": {"a": {"n": 4, "creditos": 1}, "b": {"n": 6, "creditos": 1}, "c": {"n": "sec_1", "creditos": 1}}}, open(os.path.join(A, "creditos.json"), "w"))
+antes = {f: open(os.path.join(A, f)).read() for f in os.listdir(A)}
+deshacer = VD.quitar_audio(T, [2, 4])
+leer = lambda f: open(os.path.join(A, f)).read()
+assert [leer("voz_%d_r.mp3" % n) for n in (1, 2, 3, 4)] == ["1", "3", "5", "6"] and not os.path.exists(os.path.join(A, "voz_5_r.mp3"))
+assert json.load(open(os.path.join(A, "escucha.json")))["escenas"]["3"]["oido"] == "5"
+assert {x["n"] for x in json.load(open(os.path.join(A, "creditos.json")))["generaciones"].values()} == {"quitada_4", 4, "sec_1"}
+deshacer()
+assert {f: open(os.path.join(A, f)).read() for f in os.listdir(A)} == antes and not os.path.exists(os.path.join(A, "_quitadas"))
+VD.quitar_audio(T, [4])
+json.dump({"secuencias": [{"k": 1, "escenas": [3, 4]}, {"k": 2, "escenas": [5]}]}, open(os.path.join(T, "locucion.json"), "w"))
+VD.quitar_secuencias(T, [4])
+assert {k: v["escenas"] for k, v in json.load(open(os.path.join(A, "secuencias.json"))).items()} == {"2": [5]}
+assert leer("_previo/voz_sec_1.mp3") == "sec1" and len(os.listdir(os.path.join(A, "_quitadas"))) == 1
+PY
 paso "V24 (m109): una clave desconocida o de otro tipo en una escena falla con su nombre antes de los gates" python3 - <<'PY'
 import sys; sys.path.insert(0, "scripts"); import video as VD
 f = VD.revisar_esquema({"escenas": [{"tipo": "foto", "texto": "x", "resumen": ["a"]}, {"tipo": "foto", "acto": "3"}, {"tipo": "foto", "acto": 2, "giro": True}]})

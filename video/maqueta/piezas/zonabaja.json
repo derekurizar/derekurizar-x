@@ -1,0 +1,146 @@
+{
+ "tipo": "zonabaja",
+ "clase": "pieza",
+ "cuando": "zona baja de cerca: parche de bosque denso en ladera rocosa con barranco, parcelas con setos, finca de helecho, camino y casas; publica una rama",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del escenario (un lugar del mundo o [x, y] en metros en un esquema)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 90,
+   "descripcion": "hacia dónde sube la ladera del parche (grados; 0 = este, 90 = norte); se ve de frente desde los campos con la cámara en azimut ≈ rumbo − 90"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    120,
+    260
+   ],
+   "defecto": 200,
+   "descripcion": "el lado del escenario, en metros (árboles, casas y parcelas guardan su tamaño)"
+  },
+  "desnivel_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    20,
+    90
+   ],
+   "defecto": 55,
+   "descripcion": "cuánto sube la ladera del parche desde los campos (ilustrativo: no es una medida). Publica su relieve: lo que se posa en ella queda encima"
+  },
+  "parcelas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "la parte de las parcelas que está cultivada (hileras de cultivo genérico o tierra arada); el resto, pasto. Ningún cultivo con nombre"
+  },
+  "casas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 6,
+   "descripcion": "casas genéricas a los lados del camino (de noche, ventanas encendidas)"
+  },
+  "vehiculos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "vehículos genéricos que van y vienen por el camino (de noche con faros)"
+  },
+  "helecho": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la finca de helecho cultivado: hileras bajas de follaje verde y unos árboles ralos (sin mallas ni surcos); publica «finca-helecho»"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo de árboles, setos, rocas, casas y parcelas"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "carro"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": [
+   0,
+   10
+  ],
+  "azimut": 0,
+  "elevacion": 22,
+  "dist": 230
+ },
+ "ejemplo": {
+  "id": "bajo",
+  "tipo": "zonabaja",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 90,
+  "tamano": 200,
+  "desnivel_m": 55,
+  "parcelas": 0.7,
+  "casas": 6,
+  "vehiculos": 2,
+  "helecho": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "ladera empinada y rocosa con un barranco, la roca a la vista en lo más empinado y rocas que asoman",
+  "parche de bosque denso y bien conservado de árboles de copa ancha, con matas al pie",
+  "el árbol de la rama: copa ancha y una rama despejada a 6.5 m que apunta a los campos (lugar «rama» con su lev)",
+  "parcelas genéricas en mosaico: hileras de cultivo, tierra arada y pasto, con setos y árboles sueltos en los bordes",
+  "finca de helecho cultivado en hileras bajas de follaje verde, con árboles ralos",
+  "un camino genérico de firme neutro con sus huellas y su orilla, árboles a la orilla",
+  "casas genéricas: plataforma, zócalo, paredes, techo de dos aguas con alero, puerta y ventanas",
+  "vehículos genéricos que van y vienen por el camino",
+  "las caras del bloque en capas de humus, tierra y roca"
+ ],
+ "animado": "las copas, los setos, las hileras de cultivo y el helecho se mecen con el viento; los vehículos van y vienen por el camino (posición = función de t; de noche con faros); de noche se encienden ventanas de las casas",
+ "gente": false,
+ "distancia_m": [
+  6,
+  200
+ ],
+ "caja_m": [
+  200,
+  200,
+  80
+ ]
+}

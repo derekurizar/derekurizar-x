@@ -1,0 +1,2053 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "papel",
+  "paleta": "jade",
+  "fps": 30,
+  "duracion_s": 97.0,
+  "protagonista": "caliza",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "PETÉN · HUEHUETENANGO",
+        "texto": "Uno llano, el otro montaña",
+        "hasta": 5.1
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "97.5 %",
+        "rotulo": "de Petén, debajo de 500 metros",
+        "fuente": "Relieve Mapzen, medición propia",
+        "t": 5.1,
+        "hasta": 10.1
+      },
+      {
+        "valor": "83.4 %",
+        "rotulo": "de Huehuetenango, arriba de 1,000 metros",
+        "fuente": "Relieve Mapzen, medición propia",
+        "t": 10.1667,
+        "hasta": 14.8667
+      },
+      {
+        "valor": "3,837",
+        "rotulo": "metros: la cumbre de la sierra",
+        "t": 31.5333,
+        "hasta": 35.5333
+      },
+      {
+        "valor": "17 a 20",
+        "rotulo": "milímetros al año, de lado",
+        "t": 62.2,
+        "hasta": 65.3667
+      },
+      {
+        "valor": "7 millones",
+        "rotulo": "de años, a lo más",
+        "t": 65.3667,
+        "hasta": 73.9
+      },
+      {
+        "valor": "+1,000",
+        "rotulo": "metros respecto a la sierra de Chuacús",
+        "fuente": "Brocard et al., 2021",
+        "t": 75.4333,
+        "hasta": 79.9
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.126
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.169,
+        "end": 0.771
+      },
+      {
+        "text": "Petén",
+        "start": 0.802,
+        "end": 1.161
+      },
+      {
+        "text": "es",
+        "start": 1.225,
+        "end": 1.362
+      },
+      {
+        "text": "casi",
+        "start": 1.435,
+        "end": 1.71
+      },
+      {
+        "text": "todo",
+        "start": 1.795,
+        "end": 2.047
+      },
+      {
+        "text": "llano",
+        "start": 2.069,
+        "end": 2.47
+      },
+      {
+        "text": "y",
+        "start": 2.607,
+        "end": 2.692
+      },
+      {
+        "text": "Huehuetenango",
+        "start": 2.745,
+        "end": 3.546
+      },
+      {
+        "text": "casi",
+        "start": 3.61,
+        "end": 3.926
+      },
+      {
+        "text": "todo",
+        "start": 4.011,
+        "end": 4.254
+      },
+      {
+        "text": "montaña.",
+        "start": 4.306,
+        "end": 4.929
+      },
+      {
+        "text": "El",
+        "start": 5.247,
+        "end": 5.395
+      },
+      {
+        "text": "97.5 %",
+        "start": 5.458,
+        "end": 7.34
+      },
+      {
+        "text": "de",
+        "start": 7.393,
+        "end": 7.455
+      },
+      {
+        "text": "Petén",
+        "start": 7.498,
+        "end": 7.846
+      },
+      {
+        "text": "está",
+        "start": 8.036,
+        "end": 8.311
+      },
+      {
+        "text": "debajo",
+        "start": 8.375,
+        "end": 8.765
+      },
+      {
+        "text": "de",
+        "start": 8.817,
+        "end": 8.87
+      },
+      {
+        "text": "500",
+        "start": 8.934,
+        "end": 9.461
+      },
+      {
+        "text": "metros.",
+        "start": 9.525,
+        "end": 10.042
+      },
+      {
+        "text": "Y",
+        "start": 10.295,
+        "end": 10.369
+      },
+      {
+        "text": "el",
+        "start": 10.422,
+        "end": 10.464
+      },
+      {
+        "text": "83.4 %",
+        "start": 10.516,
+        "end": 12.501
+      },
+      {
+        "text": "de",
+        "start": 12.565,
+        "end": 12.638
+      },
+      {
+        "text": "Huehuetenango,",
+        "start": 12.68,
+        "end": 13.525
+      },
+      {
+        "text": "arriba",
+        "start": 13.63,
+        "end": 14.053
+      },
+      {
+        "text": "de",
+        "start": 14.105,
+        "end": 14.168
+      },
+      {
+        "text": "1,000.",
+        "start": 14.221,
+        "end": 14.707
+      },
+      {
+        "text": "Petén",
+        "start": 15.167,
+        "end": 15.515
+      },
+      {
+        "text": "es",
+        "start": 15.62,
+        "end": 15.758
+      },
+      {
+        "text": "una",
+        "start": 15.842,
+        "end": 15.969
+      },
+      {
+        "text": "meseta",
+        "start": 16.032,
+        "end": 16.549
+      },
+      {
+        "text": "baja",
+        "start": 16.623,
+        "end": 16.929
+      },
+      {
+        "text": "de",
+        "start": 16.971,
+        "end": 17.035
+      },
+      {
+        "text": "caliza,",
+        "start": 17.077,
+        "end": 17.679
+      },
+      {
+        "text": "con",
+        "start": 17.784,
+        "end": 17.911
+      },
+      {
+        "text": "la",
+        "start": 17.953,
+        "end": 18.017
+      },
+      {
+        "text": "selva",
+        "start": 18.069,
+        "end": 18.333
+      },
+      {
+        "text": "encima",
+        "start": 18.365,
+        "end": 18.819
+      },
+      {
+        "text": "y",
+        "start": 18.924,
+        "end": 18.967
+      },
+      {
+        "text": "un",
+        "start": 19.072,
+        "end": 19.146
+      },
+      {
+        "text": "suelo",
+        "start": 19.209,
+        "end": 19.494
+      },
+      {
+        "text": "delgado",
+        "start": 19.537,
+        "end": 20.0
+      },
+      {
+        "text": "y",
+        "start": 20.053,
+        "end": 20.085
+      },
+      {
+        "text": "pedregoso.",
+        "start": 20.159,
+        "end": 20.961
+      },
+      {
+        "text": "Cuando",
+        "start": 21.307,
+        "end": 21.561
+      },
+      {
+        "text": "llueve",
+        "start": 21.591,
+        "end": 21.835
+      },
+      {
+        "text": "fuerte,",
+        "start": 21.877,
+        "end": 22.321
+      },
+      {
+        "text": "pocos",
+        "start": 22.351,
+        "end": 22.669
+      },
+      {
+        "text": "ríos",
+        "start": 22.774,
+        "end": 23.049
+      },
+      {
+        "text": "corren",
+        "start": 23.122,
+        "end": 23.386
+      },
+      {
+        "text": "por",
+        "start": 23.429,
+        "end": 23.544
+      },
+      {
+        "text": "encima:",
+        "start": 23.587,
+        "end": 24.135
+      },
+      {
+        "text": "la",
+        "start": 24.357,
+        "end": 24.421
+      },
+      {
+        "text": "mayor",
+        "start": 24.462,
+        "end": 24.674
+      },
+      {
+        "text": "parte",
+        "start": 24.737,
+        "end": 24.98
+      },
+      {
+        "text": "del",
+        "start": 25.022,
+        "end": 25.128
+      },
+      {
+        "text": "agua",
+        "start": 25.181,
+        "end": 25.455
+      },
+      {
+        "text": "se",
+        "start": 25.508,
+        "end": 25.592
+      },
+      {
+        "text": "mete",
+        "start": 25.655,
+        "end": 25.888
+      },
+      {
+        "text": "bajo",
+        "start": 25.93,
+        "end": 26.141
+      },
+      {
+        "text": "tierra,",
+        "start": 26.193,
+        "end": 26.637
+      },
+      {
+        "text": "por",
+        "start": 26.669,
+        "end": 26.816
+      },
+      {
+        "text": "la",
+        "start": 26.869,
+        "end": 26.932
+      },
+      {
+        "text": "roca",
+        "start": 27.017,
+        "end": 27.291
+      },
+      {
+        "text": "porosa.",
+        "start": 27.333,
+        "end": 27.999
+      },
+      {
+        "text": "En",
+        "start": 28.467,
+        "end": 28.625
+      },
+      {
+        "text": "Huehuetenango,",
+        "start": 28.689,
+        "end": 29.543
+      },
+      {
+        "text": "la",
+        "start": 29.617,
+        "end": 29.712
+      },
+      {
+        "text": "sierra",
+        "start": 29.765,
+        "end": 30.06
+      },
+      {
+        "text": "de",
+        "start": 30.103,
+        "end": 30.156
+      },
+      {
+        "text": "los",
+        "start": 30.198,
+        "end": 30.303
+      },
+      {
+        "text": "Cuchumatanes",
+        "start": 30.356,
+        "end": 31.084
+      },
+      {
+        "text": "sube",
+        "start": 31.221,
+        "end": 31.507
+      },
+      {
+        "text": "hasta",
+        "start": 31.539,
+        "end": 31.759
+      },
+      {
+        "text": "3,837",
+        "start": 31.791,
+        "end": 33.543
+      },
+      {
+        "text": "metros.",
+        "start": 33.596,
+        "end": 34.188
+      },
+      {
+        "text": "Arriba",
+        "start": 34.651,
+        "end": 35.095
+      },
+      {
+        "text": "hay",
+        "start": 35.159,
+        "end": 35.317
+      },
+      {
+        "text": "otra",
+        "start": 35.359,
+        "end": 35.528
+      },
+      {
+        "text": "meseta,",
+        "start": 35.559,
+        "end": 36.056
+      },
+      {
+        "text": "alta",
+        "start": 36.193,
+        "end": 36.572
+      },
+      {
+        "text": "y",
+        "start": 36.626,
+        "end": 36.657
+      },
+      {
+        "text": "fría,",
+        "start": 36.762,
+        "end": 37.259
+      },
+      {
+        "text": "de",
+        "start": 37.417,
+        "end": 37.491
+      },
+      {
+        "text": "pasto,",
+        "start": 37.575,
+        "end": 38.177
+      },
+      {
+        "text": "pinos",
+        "start": 38.367,
+        "end": 38.842
+      },
+      {
+        "text": "y",
+        "start": 38.958,
+        "end": 39.021
+      },
+      {
+        "text": "ovejas.",
+        "start": 39.106,
+        "end": 39.802
+      },
+      {
+        "text": "Y",
+        "start": 40.234,
+        "end": 40.309
+      },
+      {
+        "text": "su",
+        "start": 40.382,
+        "end": 40.456
+      },
+      {
+        "text": "roca",
+        "start": 40.52,
+        "end": 40.741
+      },
+      {
+        "text": "también",
+        "start": 40.794,
+        "end": 41.227
+      },
+      {
+        "text": "es",
+        "start": 41.29,
+        "end": 41.353
+      },
+      {
+        "text": "caliza.",
+        "start": 41.395,
+        "end": 42.04
+      },
+      {
+        "text": "Las",
+        "start": 42.388,
+        "end": 42.567
+      },
+      {
+        "text": "dos",
+        "start": 42.61,
+        "end": 42.746
+      },
+      {
+        "text": "nacieron",
+        "start": 42.789,
+        "end": 43.232
+      },
+      {
+        "text": "en",
+        "start": 43.285,
+        "end": 43.338
+      },
+      {
+        "text": "el",
+        "start": 43.401,
+        "end": 43.464
+      },
+      {
+        "text": "fondo",
+        "start": 43.517,
+        "end": 43.801
+      },
+      {
+        "text": "del",
+        "start": 43.855,
+        "end": 43.971
+      },
+      {
+        "text": "mar.",
+        "start": 44.023,
+        "end": 44.424
+      },
+      {
+        "text": "¿Qué",
+        "start": 44.721,
+        "end": 44.973
+      },
+      {
+        "text": "levantó",
+        "start": 45.016,
+        "end": 45.449
+      },
+      {
+        "text": "a",
+        "start": 45.491,
+        "end": 45.522
+      },
+      {
+        "text": "una",
+        "start": 45.628,
+        "end": 45.902
+      },
+      {
+        "text": "y",
+        "start": 45.944,
+        "end": 45.976
+      },
+      {
+        "text": "dejó",
+        "start": 46.04,
+        "end": 46.292
+      },
+      {
+        "text": "abajo",
+        "start": 46.335,
+        "end": 46.662
+      },
+      {
+        "text": "a",
+        "start": 46.694,
+        "end": 46.715
+      },
+      {
+        "text": "la",
+        "start": 46.747,
+        "end": 46.81
+      },
+      {
+        "text": "otra?",
+        "start": 46.884,
+        "end": 47.454
+      },
+      {
+        "text": "Un",
+        "start": 47.9,
+        "end": 48.048
+      },
+      {
+        "text": "mar",
+        "start": 48.101,
+        "end": 48.259
+      },
+      {
+        "text": "poco",
+        "start": 48.344,
+        "end": 48.671
+      },
+      {
+        "text": "hondo",
+        "start": 48.692,
+        "end": 49.061
+      },
+      {
+        "text": "fue",
+        "start": 49.145,
+        "end": 49.272
+      },
+      {
+        "text": "dejando",
+        "start": 49.304,
+        "end": 49.736
+      },
+      {
+        "text": "capa",
+        "start": 49.821,
+        "end": 50.116
+      },
+      {
+        "text": "sobre",
+        "start": 50.159,
+        "end": 50.402
+      },
+      {
+        "text": "capa",
+        "start": 50.475,
+        "end": 50.782
+      },
+      {
+        "text": "en",
+        "start": 50.813,
+        "end": 50.865
+      },
+      {
+        "text": "su",
+        "start": 50.908,
+        "end": 51.003
+      },
+      {
+        "text": "fondo.",
+        "start": 51.066,
+        "end": 51.636
+      },
+      {
+        "text": "Después,",
+        "start": 51.985,
+        "end": 52.565
+      },
+      {
+        "text": "el",
+        "start": 52.703,
+        "end": 52.85
+      },
+      {
+        "text": "agua",
+        "start": 52.955,
+        "end": 53.166
+      },
+      {
+        "text": "se",
+        "start": 53.209,
+        "end": 53.272
+      },
+      {
+        "text": "retiró.",
+        "start": 53.346,
+        "end": 53.948
+      },
+      {
+        "text": "Junto",
+        "start": 54.368,
+        "end": 54.695
+      },
+      {
+        "text": "a",
+        "start": 54.737,
+        "end": 54.769
+      },
+      {
+        "text": "los",
+        "start": 54.789,
+        "end": 54.895
+      },
+      {
+        "text": "Cuchumatanes",
+        "start": 54.948,
+        "end": 55.623
+      },
+      {
+        "text": "pasa",
+        "start": 55.698,
+        "end": 55.95
+      },
+      {
+        "text": "la",
+        "start": 56.003,
+        "end": 56.067
+      },
+      {
+        "text": "falla",
+        "start": 56.14,
+        "end": 56.426
+      },
+      {
+        "text": "del",
+        "start": 56.479,
+        "end": 56.584
+      },
+      {
+        "text": "Polochic,",
+        "start": 56.626,
+        "end": 57.269
+      },
+      {
+        "text": "parte",
+        "start": 57.407,
+        "end": 57.702
+      },
+      {
+        "text": "del",
+        "start": 57.755,
+        "end": 57.861
+      },
+      {
+        "text": "límite",
+        "start": 57.892,
+        "end": 58.272
+      },
+      {
+        "text": "entre",
+        "start": 58.325,
+        "end": 58.547
+      },
+      {
+        "text": "la",
+        "start": 58.589,
+        "end": 58.652
+      },
+      {
+        "text": "placa",
+        "start": 58.705,
+        "end": 59.0
+      },
+      {
+        "text": "de",
+        "start": 59.043,
+        "end": 59.096
+      },
+      {
+        "text": "Norteamérica",
+        "start": 59.138,
+        "end": 59.782
+      },
+      {
+        "text": "y",
+        "start": 59.824,
+        "end": 59.856
+      },
+      {
+        "text": "la",
+        "start": 59.898,
+        "end": 59.961
+      },
+      {
+        "text": "del",
+        "start": 60.003,
+        "end": 60.109
+      },
+      {
+        "text": "Caribe.",
+        "start": 60.162,
+        "end": 60.731
+      },
+      {
+        "text": "Se",
+        "start": 61.133,
+        "end": 61.249
+      },
+      {
+        "text": "deslizan",
+        "start": 61.291,
+        "end": 61.756
+      },
+      {
+        "text": "de",
+        "start": 61.809,
+        "end": 61.871
+      },
+      {
+        "text": "lado,",
+        "start": 61.935,
+        "end": 62.379
+      },
+      {
+        "text": "entre",
+        "start": 62.463,
+        "end": 62.779
+      },
+      {
+        "text": "17",
+        "start": 62.853,
+        "end": 63.434
+      },
+      {
+        "text": "y",
+        "start": 63.476,
+        "end": 63.508
+      },
+      {
+        "text": "20",
+        "start": 63.56,
+        "end": 63.899
+      },
+      {
+        "text": "milímetros",
+        "start": 63.94,
+        "end": 64.499
+      },
+      {
+        "text": "al",
+        "start": 64.574,
+        "end": 64.648
+      },
+      {
+        "text": "año.",
+        "start": 64.679,
+        "end": 65.112
+      },
+      {
+        "text": "Hace",
+        "start": 65.599,
+        "end": 65.841
+      },
+      {
+        "text": "menos",
+        "start": 65.894,
+        "end": 66.221
+      },
+      {
+        "text": "de",
+        "start": 66.263,
+        "end": 66.327
+      },
+      {
+        "text": "7",
+        "start": 66.4,
+        "end": 66.696
+      },
+      {
+        "text": "millones",
+        "start": 66.738,
+        "end": 67.17
+      },
+      {
+        "text": "de",
+        "start": 67.202,
+        "end": 67.255
+      },
+      {
+        "text": "años,",
+        "start": 67.319,
+        "end": 67.815
+      },
+      {
+        "text": "ese",
+        "start": 67.952,
+        "end": 68.163
+      },
+      {
+        "text": "roce",
+        "start": 68.269,
+        "end": 68.596
+      },
+      {
+        "text": "y",
+        "start": 68.68,
+        "end": 68.701
+      },
+      {
+        "text": "una",
+        "start": 68.765,
+        "end": 68.88
+      },
+      {
+        "text": "contracción",
+        "start": 68.923,
+        "end": 69.503
+      },
+      {
+        "text": "dentro",
+        "start": 69.567,
+        "end": 69.82
+      },
+      {
+        "text": "de",
+        "start": 69.862,
+        "end": 69.915
+      },
+      {
+        "text": "la",
+        "start": 69.957,
+        "end": 70.02
+      },
+      {
+        "text": "placa",
+        "start": 70.063,
+        "end": 70.421
+      },
+      {
+        "text": "empezaron",
+        "start": 70.643,
+        "end": 71.119
+      },
+      {
+        "text": "a",
+        "start": 71.171,
+        "end": 71.192
+      },
+      {
+        "text": "levantar",
+        "start": 71.224,
+        "end": 71.657
+      },
+      {
+        "text": "el",
+        "start": 71.709,
+        "end": 71.762
+      },
+      {
+        "text": "bloque",
+        "start": 71.825,
+        "end": 72.152
+      },
+      {
+        "text": "al",
+        "start": 72.184,
+        "end": 72.258
+      },
+      {
+        "text": "norte",
+        "start": 72.332,
+        "end": 72.628
+      },
+      {
+        "text": "de",
+        "start": 72.669,
+        "end": 72.733
+      },
+      {
+        "text": "la",
+        "start": 72.775,
+        "end": 72.839
+      },
+      {
+        "text": "falla.",
+        "start": 72.902,
+        "end": 73.461
+      },
+      {
+        "text": "Los",
+        "start": 74.333,
+        "end": 74.502
+      },
+      {
+        "text": "Cuchumatanes",
+        "start": 74.544,
+        "end": 75.209
+      },
+      {
+        "text": "subieron",
+        "start": 75.23,
+        "end": 75.61
+      },
+      {
+        "text": "más",
+        "start": 75.673,
+        "end": 75.874
+      },
+      {
+        "text": "de",
+        "start": 75.915,
+        "end": 75.979
+      },
+      {
+        "text": "1,000",
+        "start": 76.043,
+        "end": 76.317
+      },
+      {
+        "text": "metros",
+        "start": 76.391,
+        "end": 76.739
+      },
+      {
+        "text": "respecto",
+        "start": 76.813,
+        "end": 77.214
+      },
+      {
+        "text": "a",
+        "start": 77.245,
+        "end": 77.266
+      },
+      {
+        "text": "la",
+        "start": 77.298,
+        "end": 77.373
+      },
+      {
+        "text": "sierra",
+        "start": 77.435,
+        "end": 77.763
+      },
+      {
+        "text": "de",
+        "start": 77.805,
+        "end": 77.868
+      },
+      {
+        "text": "Chuacús,",
+        "start": 77.921,
+        "end": 78.512
+      },
+      {
+        "text": "y",
+        "start": 78.555,
+        "end": 78.628
+      },
+      {
+        "text": "siguen",
+        "start": 78.692,
+        "end": 78.966
+      },
+      {
+        "text": "subiendo.",
+        "start": 79.008,
+        "end": 79.663
+      },
+      {
+        "text": "Petén",
+        "start": 80.132,
+        "end": 80.512
+      },
+      {
+        "text": "quedó",
+        "start": 80.596,
+        "end": 80.817
+      },
+      {
+        "text": "lejos",
+        "start": 80.881,
+        "end": 81.261
+      },
+      {
+        "text": "de",
+        "start": 81.314,
+        "end": 81.398
+      },
+      {
+        "text": "esa",
+        "start": 81.44,
+        "end": 81.609
+      },
+      {
+        "text": "falla:",
+        "start": 81.673,
+        "end": 82.211
+      },
+      {
+        "text": "su",
+        "start": 82.506,
+        "end": 82.633
+      },
+      {
+        "text": "caliza",
+        "start": 82.675,
+        "end": 82.992
+      },
+      {
+        "text": "sigue",
+        "start": 83.065,
+        "end": 83.33
+      },
+      {
+        "text": "casi",
+        "start": 83.393,
+        "end": 83.625
+      },
+      {
+        "text": "plana,",
+        "start": 83.667,
+        "end": 84.068
+      },
+      {
+        "text": "parte",
+        "start": 84.185,
+        "end": 84.491
+      },
+      {
+        "text": "de",
+        "start": 84.533,
+        "end": 84.585
+      },
+      {
+        "text": "la",
+        "start": 84.628,
+        "end": 84.681
+      },
+      {
+        "text": "plataforma",
+        "start": 84.713,
+        "end": 85.251
+      },
+      {
+        "text": "de",
+        "start": 85.293,
+        "end": 85.335
+      },
+      {
+        "text": "Yucatán.",
+        "start": 85.377,
+        "end": 86.158
+      },
+      {
+        "text": "Por",
+        "start": 86.633,
+        "end": 86.823
+      },
+      {
+        "text": "eso,",
+        "start": 86.865,
+        "end": 87.192
+      },
+      {
+        "text": "la",
+        "start": 87.245,
+        "end": 87.33
+      },
+      {
+        "text": "caliza",
+        "start": 87.372,
+        "end": 87.689
+      },
+      {
+        "text": "que",
+        "start": 87.741,
+        "end": 87.805
+      },
+      {
+        "text": "nació",
+        "start": 87.847,
+        "end": 88.121
+      },
+      {
+        "text": "bajo",
+        "start": 88.174,
+        "end": 88.396
+      },
+      {
+        "text": "el",
+        "start": 88.428,
+        "end": 88.481
+      },
+      {
+        "text": "mar",
+        "start": 88.533,
+        "end": 88.733
+      },
+      {
+        "text": "hoy",
+        "start": 88.786,
+        "end": 88.976
+      },
+      {
+        "text": "es",
+        "start": 89.051,
+        "end": 89.188
+      },
+      {
+        "text": "selva",
+        "start": 89.219,
+        "end": 89.546
+      },
+      {
+        "text": "baja",
+        "start": 89.599,
+        "end": 89.937
+      },
+      {
+        "text": "en",
+        "start": 89.969,
+        "end": 90.021
+      },
+      {
+        "text": "Petén",
+        "start": 90.084,
+        "end": 90.496
+      },
+      {
+        "text": "y",
+        "start": 90.961,
+        "end": 91.045
+      },
+      {
+        "text": "una",
+        "start": 91.13,
+        "end": 91.256
+      },
+      {
+        "text": "sierra",
+        "start": 91.299,
+        "end": 91.615
+      },
+      {
+        "text": "de",
+        "start": 91.657,
+        "end": 91.731
+      },
+      {
+        "text": "más",
+        "start": 91.784,
+        "end": 91.942
+      },
+      {
+        "text": "de",
+        "start": 91.984,
+        "end": 92.037
+      },
+      {
+        "text": "3,000",
+        "start": 92.08,
+        "end": 92.46
+      },
+      {
+        "text": "metros",
+        "start": 92.522,
+        "end": 92.924
+      },
+      {
+        "text": "en",
+        "start": 92.998,
+        "end": 93.092
+      },
+      {
+        "text": "Huehuetenango.",
+        "start": 93.156,
+        "end": 94.191
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        28.4667,
+        65.3667
+      ]
+    },
+    "seguir": {
+      "t": 48.5,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Límites: geoBoundaries · Lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 87.8333,
+      "frase": "La misma roca de mar: abajo en Petén, arriba en los Cuchumatanes.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 8,
+      "estilo": "papel",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": false
+        }
+      ],
+      "protagonista": "frontera",
+      "mapa_razon": "Lo que se cuenta es el relieve de dos departamentos enteros, uno que ocupa un tercio del país casi plano y otro apilado de sierra: solo desde arriba se ven los dos y su diferencia a la vez.",
+      "notas": "Abre (gancho) y cierra (C3D13: el cierre vuelve al mundo del gancho). Lugares del set: flores, todos-santos-cuchumatan, huehuetenango, poptun. Fuente del relieve en el pie. Cada frase en el mapa enciende algo: resaltar Flores, resaltar Huehuetenango, etiquetas con cifras respaldadas.",
+      "sonido": "ninguno"
+    },
+    "selva-llana": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "llano",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-selva",
+      "piezas": [
+        {
+          "id": "llanura",
+          "tipo": "llanuracaliza",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano_m": 400,
+          "densidad_dosel": 0.92,
+          "emergentes": 0.12,
+          "sumidero": true,
+          "corte": true,
+          "personas": 0,
+          "lluvia": 0,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "llanura",
+      "notas": "Pieza b2 (llanuracaliza, id «llanura»). Aviso «Esquema»; nombres genéricos.",
+      "escena": {
+        "que_pasa": "la selva crece sobre una meseta baja de caliza con lomas suaves; llueve y el agua no corre por encima: entra por la roca porosa y baja a cavidades; un pozo de caliza hundida guarda agua",
+        "quien": "nadie",
+        "con_que": "nada: la roca, el agua y la selva",
+        "se_mueve": "las copas se mecen, cae la lluvia, el agua baja por las grietas del corte y sube en el pozo",
+        "sostiene": [
+          {
+            "que": "meseta baja de caliza con lomas suaves",
+            "hecho": "peten-h01"
+          },
+          {
+            "que": "la lluvia se mete bajo tierra; pocos ríos en la superficie",
+            "hecho": "peten-h02"
+          },
+          {
+            "que": "caliza porosa con sumideros y cavernas",
+            "hecho": "peten-h07"
+          },
+          {
+            "que": "suelo delgado y pedregoso",
+            "hecho": "peten-h05"
+          },
+          {
+            "que": "selva de hoja ancha con algunas palmas sobre la llanura",
+            "hecho": "visual-selva-llana-h01"
+          },
+          {
+            "que": "el pozo de caliza hundida en corte, con agua en el fondo",
+            "hecho": "visual-selva-llana-h04"
+          },
+          {
+            "que": "capas de caliza casi horizontales en el canto del corte",
+            "hecho": "visual-selva-llana-h05"
+          },
+          {
+            "que": "altura del dosel, especies y densidad de la selva",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un pedazo cualquiera de la llanura de Petén: el mecanismo del agua que se mete en la caliza, no un sitio con nombre"
+      }
+    },
+    "meseta-alta": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "meseta",
+          "tipo": "mesetaalta",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "profundidad_barranco": 180,
+          "afloramientos": 28,
+          "arboles": 180,
+          "casas": 7,
+          "ovejas": 40,
+          "vehiculos": 2,
+          "nubes": 6,
+          "parcelas": 6,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "meseta",
+      "notas": "Pieza mesetaalta (id «meseta»). Nombres genéricos. Nubes altas, caída empinada sin cota ni pared vertical, río sin nombre, roca clara sin bandas.",
+      "escena": {
+        "que_pasa": "una meseta alta y casi plana de pasto y roca que cruza una carretera, con parcelas, casas chicas y un rebaño que pasta; el borde cae empinado a un barranco con un río abajo",
+        "quien": "nadie",
+        "con_que": "la carretera con carros que pasan, cercos de piedra, corral",
+        "se_mueve": "las ovejas pastan, los carros pasan por la carretera, el río corre abajo y las nubes altas pasan",
+        "sostiene": [
+          {
+            "que": "meseta alta y plana que recorre la carretera",
+            "hecho": "huehue-h03"
+          },
+          {
+            "que": "la roca de la meseta es caliza",
+            "hecho": "huehue-h23"
+          },
+          {
+            "que": "pasto bajo con manchones de pino y junípero",
+            "hecho": "visual-meseta-alta-h01"
+          },
+          {
+            "que": "suelo rocoso con roca clara entre el pasto",
+            "hecho": "visual-meseta-alta-h02"
+          },
+          {
+            "que": "ovejas en rebaño con su pastora",
+            "hecho": "visual-meseta-alta-h03"
+          },
+          {
+            "que": "cercos de piedra con agaves",
+            "hecho": "visual-meseta-alta-h04"
+          },
+          {
+            "que": "parcelas de papa, habas y trigo",
+            "hecho": "visual-meseta-alta-h05"
+          },
+          {
+            "que": "casas chicas con corral",
+            "hecho": "visual-meseta-alta-h06"
+          },
+          {
+            "que": "ambiente frío de planicie alta",
+            "hecho": "visual-meseta-alta-h07"
+          },
+          {
+            "que": "carretera con carros",
+            "hecho": "visual-meseta-alta-h08"
+          },
+          {
+            "que": "de día con sol",
+            "hecho": "visual-meseta-alta-h09"
+          },
+          {
+            "que": "el río que corre abajo, sin nombre",
+            "hecho": "huehue-h17"
+          },
+          {
+            "que": "la caída al barranco, sin cota",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "la meseta de los Cuchumatanes en genérico: se cuenta la altura y la roca, no un paraje con nombre"
+      }
+    },
+    "fondo-mar": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "mar",
+      "estilo": "contorno",
+      "piezas": [
+        {
+          "id": "caliza",
+          "tipo": "plataformacaliza",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "capas": 5,
+          "alto_bloque": 0.8,
+          "selva": 0.85,
+          "vegetacion_meseta": 0.6,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "caliza",
+      "notas": "Pieza b1 (plataformacaliza, id «caliza»). Aviso «Esquema · no a escala»; rótulos genéricos (falla, bloque, llanura). Sin cama (mecanismo).",
+      "escena": {
+        "que_pasa": "un mar poco hondo deja capas de caliza en su fondo; el agua se retira; dos placas se deslizan de lado por una falla y el bloque junto a la falla sube como meseta mientras la llanura del otro lado se queda abajo",
+        "quien": "nadie",
+        "con_que": "nada: el mar, las capas y la falla",
+        "se_mueve": "las capas se apilan una a una, el agua baja, los dos lados de la falla corren en sentidos opuestos y el bloque sube",
+        "sostiene": [
+          {
+            "que": "capas de caliza que se apilan en el fondo de un mar poco hondo",
+            "hecho": "visual-fondo-mar-h01"
+          },
+          {
+            "que": "la pila de capas es gruesa",
+            "hecho": "visual-fondo-mar-h02"
+          },
+          {
+            "que": "el agua baja poco a poco y la región emerge",
+            "hecho": "visual-fondo-mar-h03"
+          },
+          {
+            "que": "dos lados de la falla corren en sentidos opuestos, de lado",
+            "hecho": "visual-fondo-mar-h04"
+          },
+          {
+            "que": "el bloque del lado norte de la falla sube",
+            "hecho": "visual-fondo-mar-h05"
+          },
+          {
+            "que": "sierra alta junto al valle, sin cifras en el 3D",
+            "hecho": "visual-fondo-mar-h06"
+          },
+          {
+            "que": "la llanura que queda abajo con dolinas y sin ríos",
+            "hecho": "visual-fondo-mar-h07"
+          },
+          {
+            "que": "las calizas de Petén se formaron en el mar",
+            "hecho": "peten-h19"
+          },
+          {
+            "que": "la sierra estuvo cubierta por el mar",
+            "hecho": "huehue-h04"
+          },
+          {
+            "que": "la falla es límite entre Norteamérica y Caribe",
+            "hecho": "placas-h02"
+          },
+          {
+            "que": "número y grosor de capas, forma del bloque",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un mecanismo: cómo una misma roca de mar queda abajo en un lado y arriba en el otro"
+      }
+    }
+  },
+  "tramos": [
+    {
+      "id": "mapa-1",
+      "mundo": "mapa",
+      "desde": 0.0,
+      "hasta": 15.1667,
+      "camara": [
+        {
+          "mira": [
+            -90.682,
+            16.124
+          ],
+          "dist_km": 585,
+          "azimut": 200,
+          "elevacion": 24,
+          "t": 0.0
+        },
+        {
+          "mira": [
+            -90.7,
+            16.1
+          ],
+          "azimut": 205,
+          "elevacion": 32,
+          "dist_km": 560,
+          "t": 4.9333
+        },
+        {
+          "mira": "flores",
+          "azimut": 195,
+          "elevacion": 40,
+          "dist_km": 420,
+          "para": true,
+          "t": 7.4
+        },
+        {
+          "mira": "huehuetenango",
+          "azimut": 200,
+          "elevacion": 30,
+          "dist_km": 300,
+          "t": 13.5333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "flores",
+          "sfx": "grave"
+        },
+        {
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "huehuetenango",
+          "t": 2.7333
+        },
+        {
+          "dur": 2.6,
+          "tipo": "resaltar",
+          "lugar": "poptun",
+          "t": 5.2333
+        },
+        {
+          "dur": 2.6,
+          "tipo": "resaltar",
+          "lugar": "todos-santos-cuchumatan",
+          "t": 10.4333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "flores",
+          "texto": "Petén",
+          "t": 0.5667,
+          "hasta": 5.1
+        },
+        {
+          "lugar": "huehuetenango",
+          "texto": "Huehuetenango",
+          "t": 2.5,
+          "hasta": 5.1
+        }
+      ]
+    },
+    {
+      "id": "selva-llana-2",
+      "mundo": "selva-llana",
+      "desde": 15.1667,
+      "hasta": 28.4667,
+      "camara": [
+        {
+          "mira": "llanura.sumidero",
+          "azimut": 20,
+          "elevacion": 26,
+          "dist_m": 520,
+          "t": 15.1667
+        },
+        {
+          "mira": "llanura.corte",
+          "azimut": 10,
+          "elevacion": 12,
+          "dist_m": 300,
+          "t": 20.9667
+        },
+        {
+          "mira": "llanura.corte",
+          "azimut": 8,
+          "elevacion": 10,
+          "dist_m": 345,
+          "para": true,
+          "t": 25.5
+        },
+        {
+          "mira": "llanura.sumidero",
+          "azimut": 0,
+          "elevacion": 10,
+          "dist_m": 220,
+          "t": 28.0
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "pieza": "llanura",
+          "sfx": "hojas",
+          "t": 15.8333
+        },
+        {
+          "dur": 5.0,
+          "tipo": "fase",
+          "pieza": "llanura",
+          "nombre": "lluvia",
+          "de": 0,
+          "a": 1,
+          "sfx": "filtracion",
+          "t": 21.3
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "llanura.sumidero",
+          "texto": "Petén",
+          "sub": "Esquema",
+          "t": 15.5,
+          "hasta": 17.7667
+        },
+        {
+          "lugar": "llanura.corte",
+          "texto": "Suelo delgado sobre caliza",
+          "t": 18.9667,
+          "hasta": 21.1333
+        },
+        {
+          "lugar": "llanura.corte",
+          "texto": "El agua baja por la roca",
+          "t": 25.2667,
+          "hasta": 27.7667
+        },
+        {
+          "lugar": "llanura.sumidero",
+          "texto": "Pozo de caliza hundida",
+          "alto": 190,
+          "t": 26.4333,
+          "hasta": 28.4667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "meseta-alta-3",
+      "mundo": "meseta-alta",
+      "desde": 28.4667,
+      "hasta": 47.9,
+      "camara": [
+        {
+          "mira": "meseta.meseta",
+          "azimut": 270,
+          "elevacion": 20,
+          "dist_m": 365,
+          "t": 28.4667
+        },
+        {
+          "mira": "meseta.meseta",
+          "azimut": 250,
+          "elevacion": 24,
+          "dist_m": 700,
+          "para": true,
+          "t": 34.6667
+        },
+        {
+          "mira": "meseta.rebano",
+          "azimut": 240,
+          "elevacion": 16,
+          "dist_m": 150,
+          "t": 39.8
+        },
+        {
+          "mira": "meseta.roca",
+          "azimut": 215,
+          "elevacion": 18,
+          "dist_m": 290,
+          "para": true,
+          "t": 42.4
+        },
+        {
+          "mira": "meseta.borde",
+          "azimut": 270,
+          "elevacion": 16,
+          "dist_m": 700,
+          "t": 45.9
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "meseta.meseta",
+          "sfx": "whoosh",
+          "t": 34.6667
+        },
+        {
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "meseta.roca",
+          "sfx": "foco",
+          "t": 40.8
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "meseta.borde",
+          "texto": "Cuchumatanes",
+          "sub": "Esquema",
+          "t": 28.4667,
+          "hasta": 31.2667
+        },
+        {
+          "lugar": "meseta.rebano",
+          "texto": "Ovejas en la meseta",
+          "t": 38.1333,
+          "hasta": 40.3333
+        },
+        {
+          "lugar": "meseta.roca",
+          "texto": "Caliza",
+          "t": 40.0333,
+          "hasta": 47.5
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "id": "fondo-mar-4",
+      "mundo": "fondo-mar",
+      "desde": 47.9,
+      "hasta": 86.6333,
+      "camara": [
+        {
+          "mira": "caliza.centro",
+          "azimut": 40,
+          "elevacion": 55,
+          "dist_m": 1900,
+          "t": 47.9
+        },
+        {
+          "mira": "caliza.centro",
+          "azimut": 50,
+          "elevacion": 55,
+          "dist_m": 1900,
+          "t": 53.9333
+        },
+        {
+          "mira": "caliza.falla",
+          "azimut": 30,
+          "elevacion": 36,
+          "dist_m": 2000,
+          "t": 62.3667
+        },
+        {
+          "mira": "caliza.centro",
+          "azimut": 45,
+          "elevacion": 38,
+          "dist_m": 2600,
+          "t": 72.1667
+        },
+        {
+          "mira": "caliza.escalon",
+          "azimut": 60,
+          "elevacion": 26,
+          "dist_m": 1500,
+          "t": 79.6667
+        },
+        {
+          "mira": "caliza.llanura",
+          "azimut": 150,
+          "elevacion": 34,
+          "dist_m": 1500,
+          "t": 84.0667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 47.9,
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "caliza",
+          "nombre": "mar",
+          "curva": "lineal",
+          "sfx": "crecida"
+        },
+        {
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "caliza",
+          "nombre": "emerger",
+          "curva": "lineal",
+          "t": 52.7
+        },
+        {
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "sfx": "grave",
+          "pieza": "caliza",
+          "t": 55.7
+        },
+        {
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "caliza",
+          "nombre": "deslizar",
+          "sfx": "roce",
+          "t": 61.1333
+        },
+        {
+          "dur": 3.2,
+          "tipo": "fase",
+          "pieza": "caliza",
+          "nombre": "levantar",
+          "sfx": "retumbo",
+          "t": 70.6333
+        },
+        {
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "pieza": "caliza",
+          "t": 74.3333
+        },
+        {
+          "dur": 2.6,
+          "tipo": "resaltar",
+          "lugar": "caliza.llanura",
+          "sfx": "foco",
+          "t": 82.5
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "caliza.mar",
+          "texto": "Mar poco hondo",
+          "sub": "Esquema",
+          "t": 48.3,
+          "hasta": 50.5
+        },
+        {
+          "lugar": "caliza.centro",
+          "texto": "Capas de caliza",
+          "t": 50.5667,
+          "hasta": 53.5667
+        },
+        {
+          "lugar": "caliza.falla",
+          "texto": "Falla",
+          "sub": "parte del límite entre placas",
+          "t": 57.1667,
+          "hasta": 65.3667
+        },
+        {
+          "lugar": "caliza.bloque",
+          "texto": "Bloque que sube",
+          "alto": 60,
+          "t": 70.4,
+          "hasta": 73.9
+        },
+        {
+          "lugar": "caliza.llanura",
+          "texto": "Llanura que se quedó abajo",
+          "t": 82.2667,
+          "hasta": 86.2
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "mapa-5",
+      "mundo": "mapa",
+      "desde": 86.6333,
+      "hasta": 97.0,
+      "camara": [
+        {
+          "mira": [
+            -90.682,
+            16.124
+          ],
+          "dist_km": 560,
+          "azimut": 205,
+          "elevacion": 26,
+          "t": 86.6333
+        },
+        {
+          "mira": [
+            -90.682,
+            16.124
+          ],
+          "dist_km": 585,
+          "azimut": 200,
+          "elevacion": 24,
+          "t": 92.9333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "flores",
+          "sfx": "papel",
+          "t": 89.2333
+        },
+        {
+          "dur": 2.6,
+          "tipo": "resaltar",
+          "lugar": "huehuetenango",
+          "t": 91.1333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "flores",
+          "texto": "Petén",
+          "t": 87.0333,
+          "hasta": 97.0
+        },
+        {
+          "lugar": "huehuetenango",
+          "texto": "Huehuetenango",
+          "t": 87.0333,
+          "hasta": 97.0
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    }
+  ]
+}

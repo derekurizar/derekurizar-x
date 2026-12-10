@@ -1,0 +1,25 @@
+{
+  "id": "tasas-gt",
+  "nombre": "tasas.gt",
+  "frase": "¿Cuánto te está pagando tu banco? Compara antes de ahorrar.",
+  "donde": "tasas.gt",
+  "logo": "logo.png",
+  "plantilla": "pantalla",
+  "duracion_s": 9.0,
+  "voz": {
+    "nombre": "El Faraon 4",
+    "modelo": "eleven_multilingual_v2",
+    "texto": "¿Cuánto te está pagando tu banco? Compara antes de ahorrar, en tasas punto ge te.",
+    "archivo": "voz.mp3",
+    "grabada": {
+      "fecha": "2026-12-03",
+      "creditos": 81,
+      "duracion_s": 6.5,
+      "flow": "70TqtYA4hEMoxlxwwUyd"
+    }
+  },
+  "aprobada": {
+    "fecha": "2026-12-03",
+    "por": "usuario"
+  }
+}

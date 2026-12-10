@@ -1,0 +1,172 @@
+{
+ "tipo": "procesion",
+ "clase": "evento",
+ "cuando": "un cortejo con andas pisa una callealfombra y la deshace; cargadores que se mecen, cuadrilla que barre detrás, público en banquetas; luces de noche",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "callealfombra"
+   ],
+   "requerido": true,
+   "descripcion": "la callealfombra que pisa (su fase «deshacer» la mueve este evento: frente del cortejo / largo). Ponle a la pieza limpieza: false (aquí barre la cuadrilla de la procesión)"
+  },
+  "desde": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "de dónde arranca, proyectado sobre el eje de la alfombra (por defecto «<pieza>.inicio»); el cortejo aparece ≈ 0.6 m antes y entra a la alfombra. La pieza deshace desde su inicio: lo que quede antes de `desde` se ve deshecho"
+  },
+  "hacia": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "hasta dónde llega (por defecto «<pieza>.fin», y entonces sigue y sale de la calle); antes del fin, las andas se detienen ahí y la cuadrilla las alcanza. Siempre más allá de `desde` hacia el fin"
+  },
+  "cargadores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    8,
+    40
+   ],
+   "defecto": 20,
+   "descripcion": "cuántos cargan, en dos filas bajo las varas (el largo de las andas crece con ellos, 0.8 m por par). Ilustrativo: sin número en pantalla"
+  },
+  "acompanantes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    30
+   ],
+   "defecto": 10,
+   "descripcion": "figuras con túnica que van delante en dos filas por las orillas de la alfombra (con 6 o más, dos cierran detrás de las andas)"
+  },
+  "publico": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    80
+   ],
+   "defecto": 24,
+   "descripcion": "gente quieta en las dos banquetas, a lo largo del recorrido (de pie o hablando bajo, mirando la calle); entra con el evento"
+  },
+  "mujeres": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.4,
+   "descripcion": "qué parte del público es mujer (objeto mujer)"
+  },
+  "con_limpieza": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "una cuadrilla de cinco (cuatro con escoba a lo ancho, uno que recoge en cuclillas) barre ≈ 2.4 m detrás del cortejo, empuja dos montones de restos y deja la calle gris (el empedrado limpio). Solo escobas: ni camión ni máquina"
+  },
+  "velocidad": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.1,
+    1.5
+   ],
+   "descripcion": "a cuántos m/s avanza; sin ella, la que hace llegar el frente de las andas a `hacia` al 75 % de `dur` (el resto es el tramo de barrer)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: dónde se para cada quien del público, quién es mujer, su pose y su segundo de entrada"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "adelanto": {
+  "s": 0.3
+ },
+ "usa": [
+  "persona",
+  "mujer"
+ ],
+ "nivel": "evento",
+ "contiene": [
+  "las andas: dos varas largas con puntas doradas sobre el hombro de los cargadores, travesaños, la tarima con su galón y molduras talladas, el faldón con galón y flecos que cae entre las dos filas",
+  "la peana escalonada (tres cuerpos con cantos y esquinas doradas) y una imagen en silueta sin rostro (manto, hombros, cabeza, brazos al frente): genérica, ningún parecido",
+  "seis lámparas en sus postes torneados con farol de vidrio y remate (de noche, encendidas y con resplandor)",
+  "dos filas de cargadores con túnica larga y cordón (color genérico de la paleta), que caminan bajo las varas",
+  "figuras con túnica delante, por las orillas de la alfombra, y dos que cierran detrás",
+  "la cuadrilla: cuatro con escoba a lo ancho y uno en cuclillas, dos montones de aserrín revuelto que empujan",
+  "la calle barrida: el empedrado gris con sus juntas y briznas de color, que crece detrás de la cuadrilla",
+  "público quieto en las dos banquetas (hombres y mujeres)"
+ ],
+ "animado": "el cortejo avanza a lo largo de la alfombra (posición = función de t) y la deshace tramo a tramo bajo sus pies (fase «deshacer» de la pieza); las andas se mecen de lado a lado y suben y bajan con el paso, con los cargadores; la cuadrilla barre detrás, empuja los montones y la calle queda gris; al llegar a `hacia` (antes del fin) las andas se detienen; de noche las lámparas titilan apenas",
+ "gente": "cargadores y acompañantes con túnica (persona con túnica adjunta, caminar), cuadrilla (rastrillar, cuclillas) y público (persona y mujer, de_pie y hablar); muñecos sin rostro, sin vestimenta de un pueblo",
+ "distancia_m": [
+  6,
+  60
+ ],
+ "caja_m": [
+  40,
+  12,
+  4.5
+ ],
+ "poses": [
+  "caminar",
+  "de_pie",
+  "hablar",
+  "rastrillar",
+  "cuclillas"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "alfombra.centro",
+  "azimut": -60,
+  "elevacion": 34,
+  "dist": 17
+ },
+ "necesita": [
+  {
+   "tipo": "callealfombra",
+   "id": "alfombra",
+   "lugar": [
+    0,
+    0
+   ],
+   "rumbo": 0,
+   "fondo": "colonial",
+   "largo_m": 32,
+   "ancho_m": 4,
+   "personas": 0,
+   "fase_inicial": "terminada",
+   "avance": 1,
+   "limpieza": false,
+   "semilla": 1
+  }
+ ],
+ "ejemplo": {
+  "t": 0.5,
+  "dur": 14,
+  "tipo": "procesion",
+  "pieza": "alfombra",
+  "desde": "alfombra.inicio",
+  "hacia": "alfombra.fin",
+  "cargadores": 20,
+  "acompanantes": 10,
+  "publico": 24,
+  "mujeres": 0.4,
+  "con_limpieza": true,
+  "semilla": 1
+ }
+}

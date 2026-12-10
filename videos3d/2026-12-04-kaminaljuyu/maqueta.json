@@ -1,0 +1,1745 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "contorno",
+  "paleta": "jacaranda",
+  "fps": 30,
+  "duracion_s": 73.6333,
+  "protagonista": "monticulos",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "KAMINALJUYÚ · ESQUEMA",
+        "texto": "Tractores sobre una ciudad maya",
+        "hasta": 4.5333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "1960",
+        "rotulo": "hacia ese año, la primera gran destrucción",
+        "fuente": "B. Arroyo, MCD",
+        "t": 6.7333,
+        "hasta": 17.7
+      },
+      {
+        "valor": "+200",
+        "rotulo": "montículos",
+        "t": 23.5,
+        "hasta": 26.2667
+      },
+      {
+        "valor": "400 a. C.",
+        "rotulo": "inicio del Preclásico Tardío",
+        "fuente": "Ministerio de Cultura (AGN)",
+        "t": 34.8333,
+        "hasta": 37.8333
+      },
+      {
+        "valor": "90 %",
+        "rotulo": "del sitio desapareció",
+        "fuente": "Ministerio de Cultura (AGN)",
+        "t": 54.4,
+        "hasta": 57.2
+      },
+      {
+        "valor": "+30",
+        "rotulo": "montículos quedan",
+        "t": 57.7667,
+        "hasta": 60.0667
+      },
+      {
+        "valor": "10 ha",
+        "rotulo": "el parque",
+        "t": 60.2,
+        "hasta": 65.1333
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.232
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.275,
+        "end": 0.907
+      },
+      {
+        "text": "los",
+        "start": 0.95,
+        "end": 1.097
+      },
+      {
+        "text": "tractores",
+        "start": 1.14,
+        "end": 1.646
+      },
+      {
+        "text": "aplanaron",
+        "start": 1.71,
+        "end": 2.143
+      },
+      {
+        "text": "una",
+        "start": 2.195,
+        "end": 2.333
+      },
+      {
+        "text": "ciudad",
+        "start": 2.375,
+        "end": 2.713
+      },
+      {
+        "text": "maya",
+        "start": 2.797,
+        "end": 3.125
+      },
+      {
+        "text": "para",
+        "start": 3.177,
+        "end": 3.367
+      },
+      {
+        "text": "hacer",
+        "start": 3.388,
+        "end": 3.631
+      },
+      {
+        "text": "colonias.",
+        "start": 3.694,
+        "end": 4.359
+      },
+      {
+        "text": "Fue",
+        "start": 4.708,
+        "end": 4.919
+      },
+      {
+        "text": "entre",
+        "start": 4.971,
+        "end": 5.246
+      },
+      {
+        "text": "fines",
+        "start": 5.31,
+        "end": 5.647
+      },
+      {
+        "text": "de",
+        "start": 5.69,
+        "end": 5.731
+      },
+      {
+        "text": "los",
+        "start": 5.774,
+        "end": 5.89
+      },
+      {
+        "text": "años",
+        "start": 5.921,
+        "end": 6.164
+      },
+      {
+        "text": "cincuenta",
+        "start": 6.185,
+        "end": 6.777
+      },
+      {
+        "text": "e",
+        "start": 6.851,
+        "end": 6.924
+      },
+      {
+        "text": "inicios",
+        "start": 6.967,
+        "end": 7.441
+      },
+      {
+        "text": "de",
+        "start": 7.494,
+        "end": 7.547
+      },
+      {
+        "text": "los",
+        "start": 7.59,
+        "end": 7.705
+      },
+      {
+        "text": "sesenta,",
+        "start": 7.727,
+        "end": 8.433
+      },
+      {
+        "text": "con",
+        "start": 8.623,
+        "end": 8.751
+      },
+      {
+        "text": "colonias",
+        "start": 8.803,
+        "end": 9.204
+      },
+      {
+        "text": "nuevas",
+        "start": 9.257,
+        "end": 9.584
+      },
+      {
+        "text": "en",
+        "start": 9.648,
+        "end": 9.69
+      },
+      {
+        "text": "las",
+        "start": 9.742,
+        "end": 9.859
+      },
+      {
+        "text": "zonas",
+        "start": 9.891,
+        "end": 10.217
+      },
+      {
+        "text": "7",
+        "start": 10.249,
+        "end": 10.64
+      },
+      {
+        "text": "y",
+        "start": 10.724,
+        "end": 10.766
+      },
+      {
+        "text": "11:",
+        "start": 10.871,
+        "end": 11.389
+      },
+      {
+        "text": "la",
+        "start": 11.938,
+        "end": 12.022
+      },
+      {
+        "text": "tierra",
+        "start": 12.085,
+        "end": 12.391
+      },
+      {
+        "text": "de",
+        "start": 12.444,
+        "end": 12.487
+      },
+      {
+        "text": "los",
+        "start": 12.529,
+        "end": 12.634
+      },
+      {
+        "text": "montículos",
+        "start": 12.687,
+        "end": 13.278
+      },
+      {
+        "text": "se",
+        "start": 13.31,
+        "end": 13.383
+      },
+      {
+        "text": "usó",
+        "start": 13.436,
+        "end": 13.637
+      },
+      {
+        "text": "para",
+        "start": 13.711,
+        "end": 13.88
+      },
+      {
+        "text": "adobes",
+        "start": 13.901,
+        "end": 14.281
+      },
+      {
+        "text": "y",
+        "start": 14.344,
+        "end": 14.376
+      },
+      {
+        "text": "ladrillos,",
+        "start": 14.429,
+        "end": 15.061
+      },
+      {
+        "text": "y",
+        "start": 15.251,
+        "end": 15.315
+      },
+      {
+        "text": "en",
+        "start": 15.4,
+        "end": 15.441
+      },
+      {
+        "text": "su",
+        "start": 15.494,
+        "end": 15.579
+      },
+      {
+        "text": "lugar",
+        "start": 15.631,
+        "end": 15.959
+      },
+      {
+        "text": "subieron",
+        "start": 16.022,
+        "end": 16.423
+      },
+      {
+        "text": "casas.",
+        "start": 16.487,
+        "end": 17.69
+      },
+      {
+        "text": "Esa",
+        "start": 18.133,
+        "end": 18.387
+      },
+      {
+        "text": "ciudad",
+        "start": 18.418,
+        "end": 18.851
+      },
+      {
+        "text": "es",
+        "start": 18.925,
+        "end": 19.062
+      },
+      {
+        "text": "Kaminaljuyú,",
+        "start": 19.168,
+        "end": 20.171
+      },
+      {
+        "text": "y",
+        "start": 20.308,
+        "end": 20.381
+      },
+      {
+        "text": "quedó",
+        "start": 20.455,
+        "end": 20.666
+      },
+      {
+        "text": "bajo",
+        "start": 20.719,
+        "end": 20.941
+      },
+      {
+        "text": "las",
+        "start": 20.983,
+        "end": 21.089
+      },
+      {
+        "text": "casas",
+        "start": 21.151,
+        "end": 21.458
+      },
+      {
+        "text": "de",
+        "start": 21.49,
+        "end": 21.531
+      },
+      {
+        "text": "la",
+        "start": 21.574,
+        "end": 21.638
+      },
+      {
+        "text": "zona",
+        "start": 21.68,
+        "end": 21.933
+      },
+      {
+        "text": "7.",
+        "start": 21.986,
+        "end": 22.651
+      },
+      {
+        "text": "Tuvo",
+        "start": 23.1,
+        "end": 23.406
+      },
+      {
+        "text": "más",
+        "start": 23.512,
+        "end": 23.775
+      },
+      {
+        "text": "de",
+        "start": 23.807,
+        "end": 23.86
+      },
+      {
+        "text": "200",
+        "start": 23.913,
+        "end": 24.398
+      },
+      {
+        "text": "montículos",
+        "start": 24.451,
+        "end": 25.0
+      },
+      {
+        "text": "de",
+        "start": 25.042,
+        "end": 25.095
+      },
+      {
+        "text": "barro",
+        "start": 25.147,
+        "end": 25.506
+      },
+      {
+        "text": "y",
+        "start": 25.612,
+        "end": 25.685
+      },
+      {
+        "text": "talpetate,",
+        "start": 25.792,
+        "end": 26.573
+      },
+      {
+        "text": "casi",
+        "start": 26.763,
+        "end": 27.005
+      },
+      {
+        "text": "sin",
+        "start": 27.047,
+        "end": 27.174
+      },
+      {
+        "text": "piedra,",
+        "start": 27.216,
+        "end": 27.67
+      },
+      {
+        "text": "alrededor",
+        "start": 27.807,
+        "end": 28.345
+      },
+      {
+        "text": "de",
+        "start": 28.409,
+        "end": 28.462
+      },
+      {
+        "text": "un",
+        "start": 28.535,
+        "end": 28.62
+      },
+      {
+        "text": "lago:",
+        "start": 28.673,
+        "end": 29.126
+      },
+      {
+        "text": "el",
+        "start": 29.316,
+        "end": 29.433
+      },
+      {
+        "text": "de",
+        "start": 29.506,
+        "end": 29.549
+      },
+      {
+        "text": "Miraflores,",
+        "start": 29.591,
+        "end": 30.225
+      },
+      {
+        "text": "que",
+        "start": 30.309,
+        "end": 30.404
+      },
+      {
+        "text": "ya",
+        "start": 30.477,
+        "end": 30.552
+      },
+      {
+        "text": "no",
+        "start": 30.594,
+        "end": 30.667
+      },
+      {
+        "text": "existe.",
+        "start": 30.699,
+        "end": 31.29
+      },
+      {
+        "text": "Su",
+        "start": 31.841,
+        "end": 31.968
+      },
+      {
+        "text": "apogeo",
+        "start": 32.01,
+        "end": 32.485
+      },
+      {
+        "text": "fue",
+        "start": 32.549,
+        "end": 32.78
+      },
+      {
+        "text": "en",
+        "start": 32.802,
+        "end": 32.855
+      },
+      {
+        "text": "el",
+        "start": 32.918,
+        "end": 32.981
+      },
+      {
+        "text": "Preclásico",
+        "start": 33.034,
+        "end": 33.657
+      },
+      {
+        "text": "Tardío,",
+        "start": 33.709,
+        "end": 34.321
+      },
+      {
+        "text": "desde",
+        "start": 34.48,
+        "end": 34.712
+      },
+      {
+        "text": "el",
+        "start": 34.744,
+        "end": 34.807
+      },
+      {
+        "text": "año",
+        "start": 34.839,
+        "end": 35.029
+      },
+      {
+        "text": "400",
+        "start": 35.071,
+        "end": 35.757
+      },
+      {
+        "text": "antes",
+        "start": 35.82,
+        "end": 36.105
+      },
+      {
+        "text": "de",
+        "start": 36.137,
+        "end": 36.2
+      },
+      {
+        "text": "Cristo.",
+        "start": 36.253,
+        "end": 36.781
+      },
+      {
+        "text": "Sobre",
+        "start": 37.2,
+        "end": 37.453
+      },
+      {
+        "text": "los",
+        "start": 37.485,
+        "end": 37.59
+      },
+      {
+        "text": "montículos",
+        "start": 37.643,
+        "end": 38.192
+      },
+      {
+        "text": "había",
+        "start": 38.255,
+        "end": 38.466
+      },
+      {
+        "text": "estructuras",
+        "start": 38.508,
+        "end": 39.099
+      },
+      {
+        "text": "de",
+        "start": 39.142,
+        "end": 39.195
+      },
+      {
+        "text": "madera",
+        "start": 39.236,
+        "end": 39.638
+      },
+      {
+        "text": "y",
+        "start": 39.691,
+        "end": 39.722
+      },
+      {
+        "text": "paja,",
+        "start": 39.828,
+        "end": 40.314
+      },
+      {
+        "text": "y",
+        "start": 40.504,
+        "end": 40.577
+      },
+      {
+        "text": "entre",
+        "start": 40.641,
+        "end": 40.884
+      },
+      {
+        "text": "ellos,",
+        "start": 40.915,
+        "end": 41.422
+      },
+      {
+        "text": "juegos",
+        "start": 41.464,
+        "end": 41.833
+      },
+      {
+        "text": "de",
+        "start": 41.875,
+        "end": 41.928
+      },
+      {
+        "text": "pelota.",
+        "start": 41.97,
+        "end": 42.583
+      },
+      {
+        "text": "Del",
+        "start": 42.94,
+        "end": 43.099
+      },
+      {
+        "text": "lago",
+        "start": 43.151,
+        "end": 43.394
+      },
+      {
+        "text": "salían",
+        "start": 43.447,
+        "end": 43.806
+      },
+      {
+        "text": "canales,",
+        "start": 43.879,
+        "end": 44.523
+      },
+      {
+        "text": "y",
+        "start": 44.682,
+        "end": 44.724
+      },
+      {
+        "text": "uno",
+        "start": 44.809,
+        "end": 44.946
+      },
+      {
+        "text": "llegaba",
+        "start": 44.967,
+        "end": 45.368
+      },
+      {
+        "text": "hasta",
+        "start": 45.389,
+        "end": 45.631
+      },
+      {
+        "text": "una",
+        "start": 45.738,
+        "end": 45.906
+      },
+      {
+        "text": "barranca.",
+        "start": 45.949,
+        "end": 46.571
+      },
+      {
+        "text": "Cuando",
+        "start": 47.119,
+        "end": 47.394
+      },
+      {
+        "text": "el",
+        "start": 47.426,
+        "end": 47.479
+      },
+      {
+        "text": "lago",
+        "start": 47.531,
+        "end": 47.796
+      },
+      {
+        "text": "se",
+        "start": 47.838,
+        "end": 47.911
+      },
+      {
+        "text": "secó,",
+        "start": 47.954,
+        "end": 48.344
+      },
+      {
+        "text": "la",
+        "start": 48.376,
+        "end": 48.449
+      },
+      {
+        "text": "ciudad",
+        "start": 48.481,
+        "end": 48.829
+      },
+      {
+        "text": "entró",
+        "start": 48.893,
+        "end": 49.189
+      },
+      {
+        "text": "en",
+        "start": 49.241,
+        "end": 49.294
+      },
+      {
+        "text": "crisis.",
+        "start": 49.347,
+        "end": 50.065
+      },
+      {
+        "text": "Según",
+        "start": 50.533,
+        "end": 50.924
+      },
+      {
+        "text": "el",
+        "start": 50.966,
+        "end": 51.019
+      },
+      {
+        "text": "Ministerio",
+        "start": 51.061,
+        "end": 51.536
+      },
+      {
+        "text": "de",
+        "start": 51.568,
+        "end": 51.631
+      },
+      {
+        "text": "Cultura,",
+        "start": 51.673,
+        "end": 52.253
+      },
+      {
+        "text": "el",
+        "start": 52.275,
+        "end": 52.349
+      },
+      {
+        "text": "crecimiento",
+        "start": 52.401,
+        "end": 52.951
+      },
+      {
+        "text": "de",
+        "start": 52.992,
+        "end": 53.045
+      },
+      {
+        "text": "la",
+        "start": 53.088,
+        "end": 53.151
+      },
+      {
+        "text": "ciudad",
+        "start": 53.182,
+        "end": 53.594
+      },
+      {
+        "text": "hizo",
+        "start": 53.752,
+        "end": 54.006
+      },
+      {
+        "text": "desaparecer",
+        "start": 54.059,
+        "end": 54.607
+      },
+      {
+        "text": "cerca",
+        "start": 54.661,
+        "end": 55.009
+      },
+      {
+        "text": "del",
+        "start": 55.051,
+        "end": 55.156
+      },
+      {
+        "text": "90 %",
+        "start": 55.22,
+        "end": 56.211
+      },
+      {
+        "text": "del",
+        "start": 56.264,
+        "end": 56.37
+      },
+      {
+        "text": "sitio.",
+        "start": 56.422,
+        "end": 56.982
+      },
+      {
+        "text": "Hoy",
+        "start": 57.34,
+        "end": 57.625
+      },
+      {
+        "text": "quedan",
+        "start": 57.699,
+        "end": 57.942
+      },
+      {
+        "text": "más",
+        "start": 58.005,
+        "end": 58.163
+      },
+      {
+        "text": "de",
+        "start": 58.206,
+        "end": 58.279
+      },
+      {
+        "text": "30",
+        "start": 58.353,
+        "end": 58.744
+      },
+      {
+        "text": "montículos:",
+        "start": 58.786,
+        "end": 59.546
+      },
+      {
+        "text": "en",
+        "start": 59.736,
+        "end": 59.799
+      },
+      {
+        "text": "un",
+        "start": 59.873,
+        "end": 59.937
+      },
+      {
+        "text": "parque",
+        "start": 60.0,
+        "end": 60.296
+      },
+      {
+        "text": "de",
+        "start": 60.338,
+        "end": 60.411
+      },
+      {
+        "text": "10",
+        "start": 60.464,
+        "end": 60.739
+      },
+      {
+        "text": "hectáreas,",
+        "start": 60.781,
+        "end": 61.446
+      },
+      {
+        "text": "entre",
+        "start": 61.478,
+        "end": 61.72
+      },
+      {
+        "text": "las",
+        "start": 61.762,
+        "end": 61.868
+      },
+      {
+        "text": "casas,",
+        "start": 61.921,
+        "end": 62.449
+      },
+      {
+        "text": "y",
+        "start": 62.607,
+        "end": 62.659
+      },
+      {
+        "text": "algunos",
+        "start": 62.712,
+        "end": 63.092
+      },
+      {
+        "text": "dentro",
+        "start": 63.156,
+        "end": 63.472
+      },
+      {
+        "text": "de",
+        "start": 63.515,
+        "end": 63.568
+      },
+      {
+        "text": "casas",
+        "start": 63.609,
+        "end": 63.916
+      },
+      {
+        "text": "particulares.",
+        "start": 63.958,
+        "end": 64.845
+      },
+      {
+        "text": "Esas",
+        "start": 65.407,
+        "end": 65.65
+      },
+      {
+        "text": "colonias",
+        "start": 65.702,
+        "end": 66.082
+      },
+      {
+        "text": "caminan",
+        "start": 66.135,
+        "end": 66.431
+      },
+      {
+        "text": "sobre",
+        "start": 66.473,
+        "end": 66.663
+      },
+      {
+        "text": "una",
+        "start": 66.716,
+        "end": 66.842
+      },
+      {
+        "text": "ciudad",
+        "start": 66.874,
+        "end": 67.181
+      },
+      {
+        "text": "que",
+        "start": 67.233,
+        "end": 67.297
+      },
+      {
+        "text": "tuvo",
+        "start": 67.371,
+        "end": 67.592
+      },
+      {
+        "text": "su",
+        "start": 67.634,
+        "end": 67.73
+      },
+      {
+        "text": "lago,",
+        "start": 67.792,
+        "end": 68.236
+      },
+      {
+        "text": "sus",
+        "start": 68.373,
+        "end": 68.552
+      },
+      {
+        "text": "canales",
+        "start": 68.595,
+        "end": 69.081
+      },
+      {
+        "text": "y",
+        "start": 69.429,
+        "end": 69.513
+      },
+      {
+        "text": "sus",
+        "start": 69.566,
+        "end": 69.692
+      },
+      {
+        "text": "juegos",
+        "start": 69.734,
+        "end": 70.009
+      },
+      {
+        "text": "de",
+        "start": 70.051,
+        "end": 70.104
+      },
+      {
+        "text": "pelota.",
+        "start": 70.146,
+        "end": 70.821
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        23.1,
+        50.5333
+      ]
+    },
+    "seguir": {
+      "t": 36.8,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Calles, edificios y lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · reconstrucción ilustrativa",
+    "cierre": {
+      "t": 66.3333,
+      "frase": "La zona 7 camina sobre una ciudad maya.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "zona7": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-ciudad",
+      "lugares": {
+        "parque-kaminaljuyu": {
+          "lon": -90.5483244,
+          "lat": 14.6321934,
+          "nombre": "Parque Arqueológico Kaminaljuyú",
+          "hecho": "hoy-h13",
+          "nota": "coordenada aproximada (Nominatim, verificada en verificacion_hoy: hoy-lugar-parque)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial"
+          ]
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios"
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.6,
+          "radio_m": 1500,
+          "centro": "zona-7",
+          "semilla": 7
+        },
+        {
+          "id": "monticulos",
+          "tipo": "monticulosparque",
+          "lugar": "parque-kaminaljuyu",
+          "area_ha": 10,
+          "rumbo": 0,
+          "monticulos": 9,
+          "alto_max_m": 12,
+          "arboles": 0.3,
+          "senderos": true,
+          "cerca": true,
+          "visitantes": 0,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "monticulos",
+      "escena": {
+        "que_pasa": "Colonias residenciales de la zona 7 de la capital, con calles y casas, y entre ellas los montículos del parque arqueológico.",
+        "quien": "nadie",
+        "con_que": "carros en las calles",
+        "se_mueve": "tráfico ligero en las calles; los montículos se encienden en el acento",
+        "sostiene": [
+          {
+            "que": "colonias de la zona 7 con calles y casas y los montículos del parque entre ellas",
+            "hecho": "hoy-h13"
+          },
+          {
+            "que": "la ciudad maya bajo Ciudad de Plata, Quinta Samayoa, La Verbena y Castillo Lara (Prensa Libre 2016)",
+            "hecho": "ciudad-h27"
+          },
+          {
+            "que": "montículos que sobreviven en el parque y en colonias de la zona 7",
+            "hecho": "hoy-h06"
+          },
+          {
+            "que": "el parque con un conjunto de montículos y sus plazas, sin contarlos",
+            "hecho": "visual-zona7-h01"
+          },
+          {
+            "que": "calles y edificios (OpenStreetMap), carros y su cantidad",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Las marcas de colonia señalan dónde están hoy, no el contorno de la ciudad antigua."
+    },
+    "antigua": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "contorno",
+      "sonido": "amb-pueblo",
+      "piezas": [
+        {
+          "id": "monticulos",
+          "tipo": "ciudadbarro",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano_m": 1200,
+          "monticulos": 36,
+          "alto_max_m": 20,
+          "juegos_pelota": 3,
+          "canal": true,
+          "personas": 28,
+          "levantado": 0,
+          "canal_lleno": 0,
+          "seco": 0,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "monticulos",
+      "escena": {
+        "que_pasa": "Una ciudad de montículos de barro y talpetate con estructuras de madera y paja encima, juegos de pelota y canales, alrededor de un lago; luego el lago se seca.",
+        "quien": "gente de la ciudad que camina por las plazas y sube a los montículos (genérica)",
+        "con_que": "canales que salen del lago",
+        "se_mueve": "gente que camina y sube; agua del canal; el lago que baja",
+        "sostiene": [
+          {
+            "que": "montículos de barro y talpetate, casi sin piedra, lisos y de un tono de barro",
+            "hecho": "visual-antigua-h01"
+          },
+          {
+            "que": "más de 200 montículos alrededor de la laguna de Miraflores",
+            "hecho": "hoy-h04"
+          },
+          {
+            "que": "estructuras de madera y paja sobre la cima, genéricas",
+            "hecho": "visual-antigua-h02"
+          },
+          {
+            "que": "escalinata simple de barro en una cara",
+            "hecho": "visual-antigua-h04"
+          },
+          {
+            "que": "juegos de pelota como patio genérico entre montículos, sin cifra",
+            "hecho": "visual-antigua-h05"
+          },
+          {
+            "que": "canal excavado que sale de la orilla del lago hacia una barranca",
+            "hecho": "ciudad-h14"
+          },
+          {
+            "que": "el lago que se seca y la ciudad en crisis, sin causa",
+            "hecho": "ciudad-h03"
+          },
+          {
+            "que": "la gente, su ropa y su cantidad; la disposición de montículos y el trazo del canal",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "La disposición es una reconstrucción genérica: no hay un plano verificado de dónde estaba cada montículo; por eso es Esquema y sus marcas usan nombres genéricos (lago, canal, juego de pelota)."
+      },
+      "notas": "Reconstrucción genérica: ni la disposición ni el número de montículos o juegos de pelota dibujados es dato."
+    },
+    "tractores": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "contorno",
+      "sonido": "amb-fabrica",
+      "piezas": [
+        {
+          "id": "arrasado",
+          "tipo": "monticuloarrasado",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano_m": 220,
+          "alto_monticulo_m": 12,
+          "tractores": 3,
+          "volteos": 2,
+          "obreros": 6,
+          "lotes": 36,
+          "estado": "intacto",
+          "semilla": 1
+        },
+        {
+          "id": "obrero-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": "arrasado.calle",
+          "pose": "de_pie",
+          "tamano": 1.6
+        },
+        {
+          "id": "obrero-2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": "arrasado.pila",
+          "pose": "rastrillar",
+          "tamano": 1.6
+        }
+      ],
+      "protagonista": "arrasado",
+      "escena": {
+        "que_pasa": "Un área abierta para vivienda: tractores destruyen un montículo y en su lugar se trazan lotes y suben casas de colonia.",
+        "quien": "operadores de tractor y obreros (≥ 2, genéricos)",
+        "con_que": "tractores, volteos",
+        "se_mueve": "los tractores empujan la tierra, el montículo baja, los volteos salen, las casas suben",
+        "sostiene": [
+          {
+            "que": "tractores que empujan y arrasan un montículo en un área abierta para vivienda",
+            "hecho": "visual-tractores-h01"
+          },
+          {
+            "que": "lotes y casas de colonia que suben en el lugar del montículo, zonas 7 y 11",
+            "hecho": "visual-tractores-h02"
+          },
+          {
+            "que": "volteos que salen cargados con la tierra del montículo",
+            "hecho": "visual-tractores-h03"
+          },
+          {
+            "que": "inicios de los sesenta, desarrollos residenciales en las zonas 7 y 11",
+            "hecho": "hoy-h08"
+          },
+          {
+            "que": "los tractores destruyeron los montículos",
+            "hecho": "hoy-h11"
+          },
+          {
+            "que": "modelo, color y número de tractores y volteos; las casas y los obreros",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "El orden arrasar → poblar es ilustrativo (Esquema); ningún montículo concreto."
+    },
+    "parque": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-ciudad",
+      "lugares": {
+        "parque-kaminaljuyu": {
+          "lon": -90.5483244,
+          "lat": 14.6321934,
+          "nombre": "Parque Arqueológico Kaminaljuyú",
+          "hecho": "hoy-h13"
+        }
+      },
+      "piezas": [
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial"
+          ]
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios"
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.8,
+          "radio_m": 900,
+          "centro": "parque-kaminaljuyu",
+          "semilla": 11
+        },
+        {
+          "id": "monticulos",
+          "tipo": "monticulosparque",
+          "lugar": "parque-kaminaljuyu",
+          "area_ha": 10,
+          "rumbo": 0,
+          "monticulos": 9,
+          "alto_max_m": 12,
+          "arboles": 0,
+          "senderos": true,
+          "cerca": true,
+          "visitantes": 10,
+          "semilla": 1,
+          "encendido": 0
+        },
+        {
+          "id": "visita-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": "monticulos.entrada",
+          "pose": "caminar",
+          "tamano": 2.5
+        },
+        {
+          "id": "visita-2",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "monticulos.centro",
+          "pose": "caminar",
+          "tamano": 2
+        }
+      ],
+      "protagonista": "monticulos",
+      "escena": {
+        "que_pasa": "El parque arqueológico de hoy, abierto de día: lomas de tierra con sus plazas entre las casas de la zona 7, con visitantes que caminan.",
+        "quien": "visitantes que caminan entre los montículos (genéricos)",
+        "con_que": "senderos, cerca",
+        "se_mueve": "visitantes caminando; las lomas se encienden una por una",
+        "sostiene": [
+          {
+            "que": "parque abierto de día con visitantes caminando",
+            "hecho": "visual-parque-h01"
+          },
+          {
+            "que": "parque en la colonia Kaminaljuyú I, zona 7, rodeado de calles y casas",
+            "hecho": "visual-parque-h09"
+          },
+          {
+            "que": "parque de 10 hectáreas",
+            "hecho": "hoy-h13"
+          },
+          {
+            "que": "más de 30 montículos en el parque y en colonias de la zona 7",
+            "hecho": "hoy-h06"
+          },
+          {
+            "que": "montículos dentro de casas particulares en Kaminal Juyú y Quinta Samayoa",
+            "hecho": "hoy-h12"
+          },
+          {
+            "que": "montículos como lomas neutras sin pasto ni árboles; trazo de senderos y cerca; cantidad de visitantes",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Lomas neutras: ninguna fuente dice pasto ni árboles sobre los montículos sin excavar."
+    }
+  },
+  "tramos": [
+    {
+      "id": "tractores-1",
+      "mundo": "tractores",
+      "desde": 0.0,
+      "hasta": 18.1333,
+      "camara": [
+        {
+          "mira": "arrasado.monticulo",
+          "azimut": 30,
+          "elevacion": 28,
+          "dist_m": 220,
+          "t": 0.0
+        },
+        {
+          "mira": "arrasado.monticulo",
+          "azimut": 45,
+          "elevacion": 24,
+          "dist_m": 170,
+          "t": 4.3667
+        },
+        {
+          "mira": "arrasado.monticulo",
+          "azimut": 60,
+          "elevacion": 30,
+          "dist_m": 230,
+          "t": 5.9333
+        },
+        {
+          "mira": "arrasado.colonia",
+          "azimut": 80,
+          "elevacion": 34,
+          "dist_m": 260,
+          "t": 17.7
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 5.5,
+          "tipo": "fase",
+          "pieza": "arrasado",
+          "nombre": "arrasar",
+          "de": 0,
+          "a": 1,
+          "sfx": "derrumbe"
+        },
+        {
+          "t": 0.0,
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "arrasado"
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "arrasado",
+          "t": 12.1
+        },
+        {
+          "dur": 2.1,
+          "tipo": "fase",
+          "pieza": "arrasado",
+          "nombre": "poblar",
+          "de": 0,
+          "a": 1,
+          "t": 16.0333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "arrasado.pila",
+          "texto": "Tierra para adobes",
+          "t": 13.6667,
+          "hasta": 16.6667
+        }
+      ]
+    },
+    {
+      "id": "zona7-2",
+      "mundo": "zona7",
+      "desde": 18.1333,
+      "hasta": 23.1,
+      "camara": [
+        {
+          "mira": "monticulos.centro",
+          "azimut": 180,
+          "elevacion": 22,
+          "dist_m": 420,
+          "t": 18.1333
+        },
+        {
+          "mira": "monticulos.centro",
+          "azimut": 195,
+          "elevacion": 18,
+          "dist_m": 360,
+          "t": 22.6667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "monticulos",
+          "nombre": "encender",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh",
+          "t": 19.1667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "zona-7",
+          "texto": "Zona 7",
+          "sub": "Ciudad de Guatemala",
+          "t": 18.5333,
+          "hasta": 21.1333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "antigua-3",
+      "mundo": "antigua",
+      "desde": 23.1,
+      "hasta": 50.5333,
+      "camara": [
+        {
+          "mira": "monticulos.lago",
+          "azimut": 90,
+          "elevacion": 30,
+          "dist_m": 1500,
+          "t": 23.1
+        },
+        {
+          "mira": "monticulos.lago",
+          "azimut": 120,
+          "elevacion": 34,
+          "dist_m": 1440,
+          "t": 29.1333
+        },
+        {
+          "mira": "monticulos.monticulo-mayor",
+          "azimut": 90,
+          "elevacion": 24,
+          "dist_m": 700,
+          "t": 31.5667
+        },
+        {
+          "mira": "monticulos.monticulo-mayor",
+          "azimut": 70,
+          "elevacion": 20,
+          "dist_m": 420,
+          "t": 36.7667
+        },
+        {
+          "mira": "monticulos.monticulo-mayor",
+          "mira_lev_m": 18,
+          "azimut": 120,
+          "elevacion": 22,
+          "dist_m": 395,
+          "t": 39.2333
+        },
+        {
+          "para": true,
+          "mira": "monticulos.juego-pelota-1",
+          "azimut": 85,
+          "elevacion": 30,
+          "dist_m": 540,
+          "t": 41.4667
+        },
+        {
+          "mira": "monticulos.canal",
+          "azimut": 60,
+          "elevacion": 30,
+          "dist_m": 1260,
+          "t": 45.4
+        },
+        {
+          "mira": "monticulos.lago",
+          "azimut": 90,
+          "elevacion": 36,
+          "dist_m": 1200,
+          "t": 48.3333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 4.0,
+          "tipo": "fase",
+          "pieza": "monticulos",
+          "nombre": "levantar",
+          "de": 0,
+          "a": 1,
+          "sfx": "riser",
+          "t": 23.1
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "monticulos",
+          "elemento": "lago",
+          "t": 27.8
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "monticulos",
+          "elemento": "juego-pelota-1",
+          "sfx": "lampara",
+          "t": 41.4667
+        },
+        {
+          "dur": 3.5,
+          "tipo": "fase",
+          "pieza": "monticulos",
+          "nombre": "canal",
+          "de": 0,
+          "a": 1,
+          "sfx": "crecida",
+          "t": 43.4333
+        },
+        {
+          "dur": 3.1,
+          "tipo": "fase",
+          "pieza": "monticulos",
+          "nombre": "secar",
+          "de": 0,
+          "a": 1,
+          "sfx": "filtracion",
+          "t": 47.4333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "monticulos.monticulo-mayor",
+          "texto": "Kaminaljuyú",
+          "sub": "Reconstrucción",
+          "t": 23.5,
+          "hasta": 31.5667
+        },
+        {
+          "lugar": "monticulos.lago",
+          "texto": "El lago",
+          "sub": "Hoy ya no existe",
+          "t": 29.0667,
+          "hasta": 31.4667
+        },
+        {
+          "lugar": "monticulos.monticulo-mayor",
+          "texto": "Madera y paja",
+          "t": 39.0,
+          "hasta": 40.6
+        },
+        {
+          "lugar": "monticulos.juego-pelota-1",
+          "texto": "Juego de pelota",
+          "t": 41.2,
+          "hasta": 43.2
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "parque-4",
+      "mundo": "parque",
+      "desde": 50.5333,
+      "hasta": 73.6333,
+      "camara": [
+        {
+          "mira": {
+            "actor": "visita-2"
+          },
+          "azimut": 280,
+          "elevacion": 48,
+          "dist_m": 150,
+          "mira_lev_m": 0.8,
+          "t": 50.5333
+        },
+        {
+          "mira": "monticulos.centro",
+          "azimut": 310,
+          "elevacion": 30,
+          "dist_m": 480,
+          "t": 54.6667
+        },
+        {
+          "mira": "monticulos.centro",
+          "azimut": 300,
+          "elevacion": 30,
+          "dist_m": 420,
+          "t": 57.1667
+        },
+        {
+          "mira": [
+            -90.5487,
+            14.6285
+          ],
+          "azimut": 330,
+          "elevacion": 42,
+          "dist_m": 540,
+          "t": 63.6
+        },
+        {
+          "mira": "monticulos.centro",
+          "azimut": 320,
+          "elevacion": 34,
+          "dist_m": 470,
+          "t": 68.3667
+        },
+        {
+          "mira": "monticulos.centro",
+          "azimut": 300,
+          "elevacion": 40,
+          "dist_m": 580,
+          "t": 70.8333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.6,
+          "tipo": "fase",
+          "pieza": "monticulos",
+          "nombre": "encender",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh",
+          "t": 58.0
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "monticulos",
+          "t": 68.3667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "monticulos.centro",
+          "texto": "Parque Kaminaljuyú",
+          "sub": "Zona 7, hoy",
+          "t": 50.8,
+          "hasta": 53.0333
+        },
+        {
+          "lugar": "colonia-kaminal-juyu-1",
+          "texto": "Kaminal Juyú",
+          "sub": "Montículos en casas",
+          "t": 62.4667,
+          "hasta": 65.1333
+        }
+      ],
+      "transicion": "fundido"
+    }
+  ]
+}

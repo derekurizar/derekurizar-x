@@ -1,0 +1,1938 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "campo",
+      "secuencia": 1,
+      "protagonista": "barriletes",
+      "texto": "En Guatemala hay barriletes de veintidós metros que no están hechos para volar.",
+      "titular": {
+        "kicker": "BARRILETES GIGANTES · ESQUEMA",
+        "texto": "22 metros de papel que no vuelan"
+      },
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            10.0
+          ],
+          "mira_lev_m": 12.2,
+          "azimut": 0,
+          "elevacion": 10,
+          "dist_m": 88
+        },
+        {
+          "mira": [
+            0.0,
+            10.0
+          ],
+          "mira_lev_m": 12.2,
+          "azimut": -20,
+          "elevacion": 14,
+          "dist_m": 78,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "barriletes",
+          "nombre": "viento",
+          "de": 0.2,
+          "a": 0.8,
+          "sfx": "whoosh"
+        },
+        {
+          "t": 0,
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "barriletes.barrilete"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "veintidós metros",
+          "valor": "22",
+          "rotulo": "metros de diámetro, los más grandes",
+          "cifra": "barriletes-c01",
+          "dura": 2.6
+        }
+      ],
+      "hechos_voz": [
+        "barriletes-h02",
+        "barriletes-h28"
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "temario",
+      "mundo": "campo",
+      "acto": 1,
+      "secuencia": 2,
+      "temario_serie": true,
+      "texto": "Esto va en tres partes. Hoy, los barriletes de Sumpango; en la segunda, las alfombras de Semana Santa; en la tercera, el Palo Volador.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "barriletes.barrilete",
+          "azimut": -50,
+          "elevacion": 14,
+          "dist_m": 52
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "mundo": "campo",
+      "acto": 1,
+      "secuencia": 2,
+      "texto": "Los hay de dos a veintidós metros de diámetro. Y el reto de los más grandes no es subir: es seguir de pie frente al viento. ¿Cómo lo logran?",
+      "camara": [
+        {
+          "dice": "Y el reto de los más grandes",
+          "mira": "barriletes.publico",
+          "azimut": -30,
+          "elevacion": 12,
+          "dist_m": 45
+        },
+        {
+          "al": "fin",
+          "mira": "barriletes.parales",
+          "azimut": 20,
+          "elevacion": 10,
+          "dist_m": 40
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Y el reto de los más grandes",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "barriletes",
+          "nombre": "viento",
+          "de": 0.4,
+          "a": 1
+        },
+        {
+          "dice": "seguir de pie",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "barriletes.parales",
+          "sfx": "whoosh"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "de dos a veintidós metros",
+          "valor": "2 a 22",
+          "rotulo": "metros de diámetro",
+          "cifra": "barriletes-c01"
+        }
+      ],
+      "hechos": [
+        "barriletes-h02",
+        "barriletes-h28"
+      ]
+    },
+    {
+      "n": 4,
+      "mundo": "pais",
+      "acto": 1,
+      "secuencia": 2,
+      "transicion": "acercamiento",
+      "texto": "Es Sumpango, Sacatepéquez: cada primero de noviembre, su campo de fútbol, junto al cementerio, se llena de barriletes.",
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "dice": "Sacatepéquez",
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.8,
+            14.52
+          ],
+          "dist_km": 110,
+          "azimut": 0,
+          "elevacion": 62
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "campo",
+          "lugar": "sumpango",
+          "texto": "Sumpango",
+          "sub": "Sacatepéquez"
+        },
+        {
+          "lugar": "ubic.gt03",
+          "texto": "Sacatepéquez",
+          "dice": "Sumpango",
+          "hasta_dice": "cada"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "campo",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "sumpango"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "ubic",
+          "accion": "encender",
+          "unidades": [
+            "gt03"
+          ],
+          "dice": "Sumpango",
+          "dur": 0.8
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "se llena de barriletes",
+          "tipo": "pulso",
+          "sobre": [
+            "sumpango"
+          ],
+          "radio_m": 4000,
+          "dura": 3
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "primero de noviembre",
+          "valor": "1",
+          "rotulo": "de noviembre, cada año",
+          "cifra": "barriletes-c24"
+        }
+      ],
+      "hechos": [
+        "barriletes-h29"
+      ]
+    },
+    {
+      "n": 5,
+      "mundo": "taller",
+      "acto": 2,
+      "secuencia": 3,
+      "transicion": "oscuro",
+      "texto": "Todo empieza en julio: el grupo elige un diseño y lo pasa a tamaño real sobre el lienzo. El lienzo es solo papel de china, al menos dos mil pliegos, pegados con goma diluida en agua.",
+      "camara": [
+        {
+          "mira": "taller.lienzo",
+          "azimut": 0,
+          "elevacion": 14,
+          "dist_m": 20
+        },
+        {
+          "dice": "El lienzo es solo papel de china",
+          "mira": "taller.lienzo",
+          "azimut": -20,
+          "elevacion": 12,
+          "dist_m": 28
+        },
+        {
+          "al": "fin",
+          "mira": "taller.lienzo",
+          "azimut": -35,
+          "elevacion": 16,
+          "dist_m": 26
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "taller.lienzo",
+          "texto": "El taller",
+          "sub": "Por meses"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "lo pasa a tamaño real",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "taller",
+          "nombre": "colorear",
+          "de": 0.05,
+          "a": 0.25
+        },
+        {
+          "dice": "al menos dos mil pliegos",
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "taller",
+          "nombre": "colorear",
+          "de": 0.25,
+          "a": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "dos mil pliegos",
+          "valor": "2,000",
+          "rotulo": "pliegos de papel de china, al menos",
+          "cifra": "barriletes-c12",
+          "fuente": "Prensa Libre"
+        }
+      ],
+      "hechos": [
+        "barriletes-h01",
+        "barriletes-h03",
+        "barriletes-h14"
+      ]
+    },
+    {
+      "n": 6,
+      "mundo": "taller",
+      "acto": 2,
+      "secuencia": 3,
+      "texto": "Por dentro del borde lleva un forro con lazo o pita: de ahí se amarra a la estructura. La estructura es de caña de castilla o bambú, y tiene que estar bien seca: si está verde, pesa demasiado.",
+      "camara": [
+        {
+          "dice": "un forro con lazo o pita",
+          "mira": "taller.borde",
+          "azimut": 10,
+          "elevacion": 13,
+          "dist_m": 20
+        },
+        {
+          "dice": "La estructura es de caña",
+          "al": "fin",
+          "mira": "taller.canas",
+          "azimut": 30,
+          "elevacion": 12,
+          "dist_m": 20
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "un forro con lazo o pita",
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "taller",
+          "nombre": "forro",
+          "de": 0.15,
+          "a": 1
+        },
+        {
+          "dice": "La estructura es de caña",
+          "dur": 3,
+          "tipo": "resaltar",
+          "lugar": "taller.canas"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "caña de castilla o bambú",
+          "lugar": "taller.canas",
+          "texto": "Caña seca",
+          "sub": "verde, pesa demasiado"
+        }
+      ],
+      "hechos": [
+        "barriletes-h04",
+        "barriletes-h15"
+      ]
+    },
+    {
+      "n": 7,
+      "mundo": "taller",
+      "acto": 2,
+      "secuencia": 3,
+      "texto": "Muchos grupos viajan hasta Masagua, en Escuintla, a traer la caña y el bambú. Y trabajan de noche, por meses, hasta que llega la fecha.",
+      "camara": [
+        {
+          "mira": "taller.canas",
+          "azimut": -30,
+          "elevacion": 14,
+          "dist_m": 30
+        },
+        {
+          "dice": "Y trabajan de noche",
+          "al": "fin",
+          "mira": "taller.lienzo",
+          "azimut": 0,
+          "elevacion": 22,
+          "dist_m": 28
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Muchos grupos viajan",
+          "dur": 7,
+          "tipo": "fase",
+          "pieza": "taller",
+          "nombre": "canas",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "hechos": [
+        "barriletes-h16",
+        "barriletes-h19"
+      ]
+    },
+    {
+      "n": 8,
+      "mundo": "lunada",
+      "acto": 2,
+      "secuencia": 4,
+      "transicion": "fundido",
+      "texto": "La última noche de octubre, en la Lunada, el lienzo se ata a la estructura en la cancha. Los grupos colocan los parales, troncos y bambúes fuertes que van a sostener cada barrilete.",
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            10.3
+          ],
+          "mira_lev_m": 11.2,
+          "azimut": 20,
+          "elevacion": 18,
+          "dist_m": 75
+        },
+        {
+          "dice": "Los grupos colocan los parales",
+          "al": "fin",
+          "mira": [
+            0.0,
+            10.3
+          ],
+          "mira_lev_m": 11.2,
+          "azimut": 40,
+          "elevacion": 15,
+          "dist_m": 65
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "barriletes.barrilete",
+          "texto": "La Lunada",
+          "sub": "La cancha, la última noche de octubre"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "el lienzo se ata a la estructura",
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "barriletes",
+          "nombre": "armar",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dice": "Los grupos colocan los parales",
+          "dur": 3,
+          "tipo": "resaltar",
+          "lugar": "barriletes.parales",
+          "sfx": "impacto"
+        }
+      ],
+      "hechos": [
+        "barriletes-h06",
+        "barriletes-h18",
+        "barriletes-h13",
+        "barriletes-h26"
+      ]
+    },
+    {
+      "n": 9,
+      "mundo": "madrugada",
+      "acto": 2,
+      "secuencia": 4,
+      "transicion": "oscuro",
+      "texto": "De madrugada lo levantan, y amanece de pie frente al viento. Esa es la respuesta: el gigante no vuela, se apoya.",
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            10.3
+          ],
+          "mira_lev_m": 11.2,
+          "azimut": 45,
+          "elevacion": 10,
+          "dist_m": 55
+        },
+        {
+          "dice": "Esa es la respuesta",
+          "al": "fin",
+          "mira": [
+            0.0,
+            13.0
+          ],
+          "azimut": 130,
+          "elevacion": 8,
+          "dist_m": 50,
+          "mira_lev_m": 8
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "barriletes.parales",
+          "texto": "Los parales",
+          "sub": "de pie al amanecer"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "amanece de pie frente al viento",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "barriletes",
+          "nombre": "viento",
+          "de": 0.3,
+          "a": 0.8,
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "se apoya",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "barriletes.parales"
+        }
+      ],
+      "hechos": [
+        "barriletes-h26",
+        "barriletes-h28"
+      ]
+    },
+    {
+      "n": 10,
+      "mundo": "caida",
+      "acto": 2,
+      "secuencia": 5,
+      "transicion": "corte",
+      "texto": "Pero no siempre aguanta. Un año, el viento y el peso quebraron una caña de bambú, y el barrilete de diecinueve metros del grupo Descendencia Cakchiquel se vino abajo poco después de instalarlo.",
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            10.0
+          ],
+          "mira_lev_m": 10.7,
+          "azimut": 0,
+          "elevacion": 12,
+          "dist_m": 90
+        },
+        {
+          "dice": "quebraron una caña de bambú",
+          "mira": [
+            -1.4,
+            10.2
+          ],
+          "mira_lev_m": 12,
+          "azimut": -20,
+          "elevacion": 12,
+          "dist_m": 85
+        },
+        {
+          "dice": "se vino abajo",
+          "al": "fin",
+          "mira": [
+            0.0,
+            4.0
+          ],
+          "azimut": -40,
+          "elevacion": 20,
+          "dist_m": 85
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "barriletes.barrilete",
+          "texto": "Reconstrucción",
+          "sub": "Grupo Descendencia Cakchiquel",
+          "hasta_dice": "quebraron una caña de bambú"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "el viento y el peso",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "barriletes",
+          "nombre": "viento",
+          "de": 0.6,
+          "a": 1
+        },
+        {
+          "dice": "quebraron una caña de bambú",
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "barriletes",
+          "nombre": "quebrar",
+          "de": 0,
+          "a": 0.25,
+          "sfx": "crujido"
+        },
+        {
+          "dice": "se vino abajo",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "barriletes",
+          "nombre": "quebrar",
+          "de": 0.25,
+          "a": 1,
+          "sfx": "derrumbe"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "diecinueve metros",
+          "valor": "19",
+          "rotulo": "metros de diámetro",
+          "cifra": "barriletes-c08",
+          "fuente": "Prensa Libre"
+        }
+      ],
+      "hechos": [
+        "barriletes-h17"
+      ]
+    },
+    {
+      "n": 11,
+      "mundo": "vuelo",
+      "acto": 3,
+      "secuencia": 6,
+      "transicion": "fundido",
+      "texto": "Los que sí vuelan son los medianos, de hasta cuatro o cinco metros. Más de una docena de personas sostienen la armazón, y otros corren con un lazo fuerte.",
+      "camara": [
+        {
+          "mira": "vuelo.barrilete",
+          "azimut": 55,
+          "elevacion": 16,
+          "dist_m": 24
+        },
+        {
+          "dice": "otros corren con un lazo fuerte",
+          "al": "fin",
+          "mira": "vuelo.corredores",
+          "azimut": 70,
+          "elevacion": 10,
+          "dist_m": 36
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "vuelo.barrilete",
+          "texto": "Los que vuelan",
+          "sub": "Medianos"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Más de una docena de personas",
+          "dur": 2,
+          "tipo": "resaltar",
+          "lugar": "vuelo.grupo"
+        },
+        {
+          "dice": "otros corren con un lazo fuerte",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "vuelo",
+          "nombre": "correr",
+          "sfx": "whoosh"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "hasta cuatro o cinco metros",
+          "valor": "4 a 5",
+          "rotulo": "metros de diámetro, como máximo",
+          "cifra": "barriletes-c27",
+          "fuente": "Prensa Libre"
+        }
+      ],
+      "hechos": [
+        "barriletes-h28",
+        "barriletes-h27"
+      ]
+    },
+    {
+      "n": 12,
+      "mundo": "vuelo",
+      "acto": 3,
+      "secuencia": 6,
+      "texto": "Abajo cuelga la Patzunga, su cola de retazos de tela trenzados con pita. Con frenos de pita lo maniobran, porque si el viento falla, cae sobre la gente.",
+      "camara": [
+        {
+          "dice": "su cola de retazos",
+          "mira": "vuelo.vuelo",
+          "azimut": 55,
+          "elevacion": 9,
+          "dist_m": 40
+        },
+        {
+          "dice": "Con frenos de pita",
+          "al": "fin",
+          "mira": "vuelo.aire",
+          "azimut": 55,
+          "elevacion": 40,
+          "dist_m": 24
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Abajo cuelga la Patzunga",
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "vuelo",
+          "nombre": "elevar"
+        },
+        {
+          "dice": "su cola de retazos",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "vuelo.cola"
+        },
+        {
+          "dice": "Con frenos de pita",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "vuelo",
+          "nombre": "frenos"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "la Patzunga",
+          "lugar": "vuelo.cola",
+          "texto": "La Patzunga",
+          "sub": "cola de retazos trenzados"
+        }
+      ],
+      "hechos": [
+        "barriletes-h15",
+        "barriletes-h05",
+        "barriletes-h27"
+      ]
+    },
+    {
+      "n": 13,
+      "tipo": "cierre",
+      "mundo": "campo",
+      "acto": 3,
+      "secuencia": 7,
+      "transicion": "fundido",
+      "texto": "Para las comunidades kaqchikel, el barrilete es un enlace con sus difuntos. En dos mil veinticuatro, la Unesco reconoció su técnica como patrimonio.",
+      "velo_dice": "como patrimonio",
+      "final": "Lo que amanece de pie lleva meses de noches.",
+      "invitacion": "Sígueme: en la segunda parte, la alfombra que tarda una noche en hacerse y que la procesión pisa.",
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            10.0
+          ],
+          "mira_lev_m": 12.2,
+          "azimut": -35,
+          "elevacion": 11,
+          "dist_m": 75
+        },
+        {
+          "dice": "la Unesco reconoció",
+          "mira": [
+            0.0,
+            10.0
+          ],
+          "mira_lev_m": 12.2,
+          "azimut": -15,
+          "elevacion": 12,
+          "dist_m": 82
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0.0,
+            10.0
+          ],
+          "mira_lev_m": 12.2,
+          "azimut": 0,
+          "elevacion": 10,
+          "dist_m": 88
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "el barrilete es un enlace",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "barriletes",
+          "nombre": "viento",
+          "de": 0.3,
+          "a": 0.7
+        },
+        {
+          "dice": "la Unesco reconoció",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "barriletes.barrilete"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Para las comunidades kaqchikel",
+          "lugar": "barriletes.barrilete",
+          "texto": "Un enlace con los difuntos",
+          "sub": "Comunidades kaqchikel",
+          "hasta_dice": "En dos mil veinticuatro"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "dos mil veinticuatro",
+          "valor": "2024",
+          "rotulo": "la Unesco reconoce su técnica",
+          "cifra": "barriletes-c23",
+          "dura": 2.4
+        }
+      ],
+      "hechos": [
+        "barriletes-h07",
+        "barriletes-h10"
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "color",
+    "elegido_por_usuario": true,
+    "confianza": "alta",
+    "razon": "El estilo lo eligió el usuario: color en todos los mundos, para que el papel de china sea lo que se lee."
+  },
+  "idea_visual": "Una rueda de papel de china de veinte metros, de pie sobre sus parales en una cancha al amanecer, es lo único de color en la mañana y el viento la empuja: todo el video es cómo se hizo para que siga en pie.",
+  "protagonista": "barrilete",
+  "mundos": {
+    "campo": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "color",
+      "sonido": "amb-viento",
+      "protagonista": "barriletes",
+      "piezas": [
+        {
+          "id": "barriletes",
+          "tipo": "campobarriletes",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "diametro_m": 22,
+          "fondo": 3,
+          "publico": 0.7,
+          "levantado": 1,
+          "viento": 0.4,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 250,
+          "semilla": 11
+        },
+        {
+          "id": "gente1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "barriletes.publico",
+          "lado_m": -3,
+          "variante": 0
+        },
+        {
+          "id": "gente2",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "pose": "de_pie",
+          "lugar": "barriletes.publico",
+          "lado_m": 0,
+          "variante": 1
+        },
+        {
+          "id": "gente3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "barriletes.publico",
+          "lado_m": 3,
+          "variante": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un barrilete gigante circular de papel de china queda de pie sobre sus parales en el campo de fútbol del pueblo el 1 de noviembre, frente al viento, mientras la gente lo mira",
+        "quien": "vecinos y visitantes que miran; el grupo al pie",
+        "con_que": "el lienzo de papel de china con flecos, la estructura de caña o bambú, los parales (troncos o bambúes fuertes)",
+        "se_mueve": "el lienzo y los flecos ondean con el viento; la gente camina y señala",
+        "sostiene": [
+          {
+            "que": "barrilete de 2 a 22 m de diámetro",
+            "hecho": "barriletes-h02"
+          },
+          {
+            "que": "los más grandes no vuelan, el reto es mantenerlos de pie",
+            "hecho": "barriletes-h28"
+          },
+          {
+            "que": "se sostienen sobre parales o troncos fuertes y se levantan de madrugada",
+            "hecho": "barriletes-h26"
+          },
+          {
+            "que": "campo de fútbol cercano al cementerio, no dentro",
+            "hecho": "barriletes-h29"
+          },
+          {
+            "que": "flecos de papel de china",
+            "hecho": "barriletes-h19"
+          },
+          {
+            "que": "diseño del lienzo y vestimenta de la gente",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Mundo del gancho, del temario (escena 2: cámara lenta, sin titular, marcas, cifras ni eventos) y del cierre. Aviso «Esquema»: nombres genéricos (cancha, público), nunca «Sumpango» dentro del esquema. Momento: amanecer (Los grupos levantan el barrilete en la madrugada del 1 de noviembre y amanece de pie (barriletes-h26).); el estilo «color» no tiene horas."
+    },
+    "pais": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "ubic",
+          "tipo": "ubicacion",
+          "departamento": "GT03"
+        }
+      ],
+      "protagonista": "frontera",
+      "notas": "≤ 8 s, solo dice dónde: resaltar + pulso sobre `sumpango` del set. Sin mapa_razon. Estilo color: lo eligió el usuario para todo el video. Entra con transición «acercamiento» (la pone el guion)."
+    },
+    "taller": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "estilo": "color",
+      "sonido": "amb-pueblo",
+      "protagonista": "taller",
+      "piezas": [
+        {
+          "id": "taller",
+          "tipo": "tallerbarrilete",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "diametro_m": 16,
+          "gente": 8,
+          "mujeres": 3,
+          "colorear": 0.2,
+          "forro": 0.15,
+          "canas": 0,
+          "techo": 0.35,
+          "semilla": 1,
+          "noche": 1
+        },
+        {
+          "id": "gente1",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "pose": "cuclillas",
+          "lugar": "taller.lienzo",
+          "lado_m": -3,
+          "variante": 0
+        },
+        {
+          "id": "gente2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "cuclillas",
+          "lugar": "taller.lienzo",
+          "lado_m": 0,
+          "variante": 1
+        },
+        {
+          "id": "gente3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "cuclillas",
+          "lugar": "taller.lienzo",
+          "lado_m": 3,
+          "variante": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un grupo arma el lienzo de un barrilete en un patio techado de noche: lo dibuja a escala real, pega pliegos de papel de china con goma diluida, le pone el forro con pita al borde y junta la caña seca",
+        "quien": "jóvenes y adultos del grupo, hombres y mujeres",
+        "con_que": "pliegos de papel de china, cubetas de goma con agua, lazo o pita, cañas de castilla y bambú secas, focos colgados",
+        "se_mueve": "manos que pegan, el color que llena el diseño por secciones, alguien que llega con un haz de cañas",
+        "sostiene": [
+          {
+            "que": "diseño trasladado a escala real, lienzo que se colorea",
+            "hecho": "barriletes-h03"
+          },
+          {
+            "que": "papel de china nacional, goma diluida en agua",
+            "hecho": "barriletes-h14"
+          },
+          {
+            "que": "forro con lazo o pita por dentro del borde",
+            "hecho": "barriletes-h04"
+          },
+          {
+            "que": "caña bien seca; verde pesa demasiado",
+            "hecho": "barriletes-h15"
+          },
+          {
+            "que": "caña y bambú traídos de Masagua",
+            "hecho": "barriletes-h16"
+          },
+          {
+            "que": "trabajo de noche",
+            "hecho": "barriletes-h19"
+          },
+          {
+            "que": "el patio techado y los focos",
+            "generico": true
+          },
+          {
+            "que": "grupo mixto de varias edades, sin atribuirlo a un grupo real",
+            "generico": true
+          },
+          {
+            "que": "grupo mixto de varias edades, sin atribuirlo a un grupo real",
+            "generico": true
+          },
+          {
+            "que": "grupo mixto de varias edades, sin atribuirlo a un grupo real",
+            "generico": true
+          },
+          {
+            "que": "grupo mixto de varias edades, sin atribuirlo a un grupo real",
+            "generico": true
+          },
+          {
+            "que": "grupo mixto de varias edades, sin atribuirlo a un grupo real",
+            "generico": true
+          },
+          {
+            "que": "grupo mixto de varias edades, sin atribuirlo a un grupo real",
+            "generico": true
+          },
+          {
+            "que": "grupo mixto de varias edades, sin atribuirlo a un grupo real",
+            "generico": true
+          },
+          {
+            "que": "grupo mixto de varias edades, sin atribuirlo a un grupo real",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Entra con transición «oscuro» (la pone el guion). Momento: noche (Los grupos trabajan de noche, desde agosto hasta la Lunada (barriletes-h19); entra con transicion oscuro.); el estilo «color» no tiene horas."
+    },
+    "lunada": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "color",
+      "sonido": "amb-pueblo",
+      "protagonista": "barriletes",
+      "piezas": [
+        {
+          "id": "barriletes",
+          "tipo": "campobarriletes",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "diametro_m": 20,
+          "fondo": 2,
+          "publico": 0.4,
+          "levantado": 0,
+          "viento": 0.2,
+          "semilla": 2
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.4,
+          "radio_m": 250,
+          "semilla": 23
+        },
+        {
+          "id": "gente1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "cuclillas",
+          "lugar": "barriletes.borde",
+          "lado_m": -3,
+          "variante": 0
+        },
+        {
+          "id": "gente2",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "pose": "cuclillas",
+          "lugar": "barriletes.borde",
+          "lado_m": 0,
+          "variante": 1
+        },
+        {
+          "id": "gente3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "cuclillas",
+          "lugar": "barriletes.borde",
+          "lado_m": 3,
+          "variante": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "La Lunada: en la cancha de noche los grupos atan el lienzo a la estructura de caña, colocan los parales que lo sostendrán y de madrugada lo levantan",
+        "quien": "los integrantes de varios grupos",
+        "con_que": "el lienzo, la estructura de caña o bambú, lazo y pita, parales (troncos o bambúes fuertes), lámparas",
+        "se_mueve": "gente que ata el borde; el barrilete que pasa de tendido a de pie",
+        "sostiene": [
+          {
+            "que": "lienzo atado a la estructura la noche del 31",
+            "hecho": "barriletes-h06"
+          },
+          {
+            "que": "Lunada del Barrilete desde 1988, fiesta comunitaria",
+            "hecho": "barriletes-h18"
+          },
+          {
+            "que": "colocan los postes que sostendrán cada creación, estructuras de bambú",
+            "hecho": "barriletes-h13"
+          },
+          {
+            "que": "parales o troncos; levantado de madrugada",
+            "hecho": "barriletes-h26"
+          },
+          {
+            "que": "cómo se fijan los parales al suelo",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Entra con transición «fundido» (la pone el guion). Momento: noche (El lienzo se ata a la estructura la noche del 31 de octubre y se levanta en la madrugada (barriletes-h06, h18, h26); la última frase pasa a la madrugada.); el estilo «color» no tiene horas."
+    },
+    "madrugada": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "color",
+      "sonido": "amb-viento",
+      "protagonista": "barriletes",
+      "piezas": [
+        {
+          "id": "barriletes",
+          "tipo": "campobarriletes",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "diametro_m": 20,
+          "fondo": 2,
+          "publico": 0.6,
+          "levantado": 1,
+          "viento": 0.5,
+          "semilla": 2
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.4,
+          "radio_m": 250,
+          "semilla": 23
+        },
+        {
+          "id": "gente1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "barriletes.publico",
+          "lado_m": -3,
+          "variante": 0
+        },
+        {
+          "id": "gente2",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "pose": "de_pie",
+          "lugar": "barriletes.publico",
+          "lado_m": 0,
+          "variante": 1
+        },
+        {
+          "id": "gente3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "barriletes.publico",
+          "lado_m": 3,
+          "variante": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "De madrugada el barrilete de la Lunada ya está de pie sobre sus parales en la cancha y amanece frente al viento",
+        "quien": "los del grupo y los primeros que llegan a verlo, lejos del lienzo",
+        "con_que": "el lienzo con su estructura de caña o bambú y los parales detrás",
+        "se_mueve": "el lienzo y los flecos ondean; la gente se acerca a mirar",
+        "sostiene": [
+          {
+            "que": "se sostiene sobre parales o troncos fuertes; se levanta de madrugada y amanece de pie",
+            "hecho": "barriletes-h26"
+          },
+          {
+            "que": "los más grandes no vuelan: el reto es mantenerlos de pie frente al viento",
+            "hecho": "barriletes-h28"
+          },
+          {
+            "que": "cómo se izó (no se dibuja: solo el resultado, de pie)",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Mismo barrilete de la Lunada (semilla 2), ya de pie: se muestra el resultado y no el izado, que ninguna fuente describe. Entra con oscuro (salto de la noche a la madrugada). El estilo «color» no tiene horas."
+    },
+    "caida": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "color",
+      "sonido": "amb-viento",
+      "protagonista": "barriletes",
+      "piezas": [
+        {
+          "id": "barriletes",
+          "tipo": "campobarriletes",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "diametro_m": 19,
+          "fondo": 2,
+          "publico": 0.6,
+          "levantado": 1,
+          "viento": 0.7,
+          "semilla": 5
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.4,
+          "radio_m": 250,
+          "semilla": 5
+        },
+        {
+          "id": "gente1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "barriletes.publico",
+          "lado_m": -3,
+          "variante": 0
+        },
+        {
+          "id": "gente2",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "pose": "de_pie",
+          "lugar": "barriletes.publico",
+          "lado_m": 0,
+          "variante": 1
+        },
+        {
+          "id": "gente3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "barriletes.publico",
+          "lado_m": 3,
+          "variante": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "En 2014 el viento y el peso quebraron una caña de bambú y tumbaron un barrilete de 19 metros poco después de instalarlo",
+        "quien": "el público, lejos del barrilete",
+        "con_que": "el barrilete, su estructura de bambú",
+        "se_mueve": "el lienzo empujado por el viento, la caña que se quiebra, el barrilete que cae hacia adelante",
+        "sostiene": [
+          {
+            "que": "viento y peso quiebran una caña de bambú; cae el de 19 m",
+            "hecho": "barriletes-h17"
+          },
+          {
+            "que": "dirección de la caída, gente y diseño del lienzo",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Reconstrucción de 2014. Nadie se acerca al barrilete mientras cae: cae sobre la cancha vacía, lejos del público. Entra con transición «corte» (la pone el guion). Momento: dia; el estilo «color» no tiene horas."
+    },
+    "vuelo": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "color",
+      "sonido": "amb-viento",
+      "protagonista": "vuelo",
+      "piezas": [
+        {
+          "id": "vuelo",
+          "tipo": "vuelobarrilete",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "diametro_m": 4.5,
+          "sostienen": 13,
+          "corren": 4,
+          "largo_cola_m": 12,
+          "gigantes": 2,
+          "publico": 90,
+          "semilla": 1,
+          "suelo": "tierra",
+          "radio_suelo_m": 125
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 300,
+          "semilla": 31
+        },
+        {
+          "id": "gente1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "vuelo.publico",
+          "lado_m": -3,
+          "variante": 0
+        },
+        {
+          "id": "gente2",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "pose": "de_pie",
+          "lugar": "vuelo.publico",
+          "lado_m": 0,
+          "variante": 1
+        },
+        {
+          "id": "gente3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "vuelo.publico",
+          "lado_m": 3,
+          "variante": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un barrilete mediano se eleva: más de una docena de personas sostienen la armazón y otros corren con un lazo fuerte; sube con su cola Patzunga y se maniobra con los frenos de pita",
+        "quien": "el grupo (más de doce personas) y el público",
+        "con_que": "barrilete mediano, lazo fuerte, frenos de pita, cola de retazos trenzados con pita",
+        "se_mueve": "los que corren, el barrilete que sube, la cola que ondula, las pitas que se tensan",
+        "sostiene": [
+          {
+            "que": "más de una docena sostiene la armazón; otros corren con un lazo; si falla, cae sobre la multitud",
+            "hecho": "barriletes-h27"
+          },
+          {
+            "que": "los medianos son los que vuelan",
+            "hecho": "barriletes-h28"
+          },
+          {
+            "que": "cola Patzunga de retazos trenzados con pita",
+            "hecho": "barriletes-h15"
+          },
+          {
+            "que": "cola aerodinámica y frenos de pita para maniobrar",
+            "hecho": "barriletes-h05"
+          },
+          {
+            "que": "se elevan a las 14:00 los de cuatro metros",
+            "hecho": "barriletes-h12"
+          },
+          {
+            "que": "diseño del lienzo",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Entra con transición «fundido» (la pone el guion). Momento: dia; el estilo «color» no tiene horas."
+    }
+  },
+  "pie": "Fuentes: Ministerio de Cultura, Unesco, Prensa Libre, Publinews · Mapas: Mapzen, Natural Earth, geoBoundaries y © OpenStreetMap",
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g2",
+    "familia": "paradoja",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala hay barriletes de veintidós metros que no están hechos para volar. Esto va en tres partes. Hoy, los barriletes de Sumpango; en la segunda, las alfombras de Semana Santa; en la tercera, el Palo Volador. Los hay de dos a veintidós metros de diámetro. Y el reto de los más grandes no es subir: es seguir de pie frente al viento. ¿Cómo lo logran? Es Sumpango, Sacatepéquez: cada primero de noviembre, su campo de fútbol, junto al cementerio, se llena de barriletes. Todo empieza en julio: el grupo elige un diseño y lo pasa a tamaño real sobre el lienzo. El lienzo es solo papel de china, al menos dos mil pliegos, pegados con goma diluida en agua. Por dentro del borde lleva un forro con lazo o pita: de ahí se amarra a la estructura. La estructura es de caña de castilla o bambú, y tiene que estar bien seca: si está verde, pesa demasiado. Muchos grupos viajan hasta Masagua, en Escuintla, a traer la caña y el bambú. Y trabajan de noche, por meses, hasta que llega la fecha. La última noche de octubre, en la Lunada, el lienzo se ata a la estructura en la cancha. Los grupos colocan los parales, troncos y bambúes fuertes que van a sostener cada barrilete. De madrugada lo levantan, y amanece de pie frente al viento. Esa es la respuesta: el gigante no vuela, se apoya. Pero no siempre aguanta. Un año, el viento y el peso quebraron una caña de bambú, y el barrilete de diecinueve metros del grupo Descendencia Cakchiquel se vino abajo poco después de instalarlo. Los que sí vuelan son los medianos, de hasta cuatro o cinco metros. Más de una docena de personas sostienen la armazón, y otros corren con un lazo fuerte. Abajo cuelga la Patzunga, su cola de retazos de tela trenzados con pita. Con frenos de pita lo maniobran, porque si el viento falla, cae sobre la gente. Para las comunidades kaqchikel, el barrilete es un enlace con sus difuntos. En dos mil veinticuatro, la Unesco reconoció su técnica como patrimonio. Sígueme: en la segunda parte, la alfombra que tarda una noche en hacerse y que la procesión pisa.",
+  "serie": {
+    "slug": "tradiciones-por-dentro",
+    "parte": 1,
+    "de": 3,
+    "titulo": "Los barriletes gigantes de Sumpango"
+  },
+  "no_afirmar": [
+    "Cómo se fijan los parales al suelo (profundidad, entierro, amarres, tensores, cables o grúas): ninguna fuente lo describe; se dibujan los parales sin detalle del anclaje.",
+    "Cuántos parales lleva un gigante y cuántas personas levantan uno de exhibición (descartado: solo la docena de los que vuelan, h27).",
+    "Peso en kilos de un barrilete o la velocidad del viento que lo tumba.",
+    "Que el festival de Sumpango se haga dentro del cementerio: es en el campo de fútbol cercano (h29); entre tumbas es Santiago Sacatepéquez (h30).",
+    "Los seis meses de elaboración y los 20–22 m de los de exhibición (AGN, en disputa, h09): no se dicen.",
+    "Cifras de asistentes o turistas: no se dicen en esta parte.",
+    "Masagua en el mapa: sin coordenadas verificadas; solo se nombra en la voz, no se marca.",
+    "Cómo se iza el barrilete (de tendido a de pie): no se dibuja; la madrugada lo muestra ya de pie.",
+    "El año de la caída (2014) no se dice: sin su cifra de año en base/datos.json."
+  ],
+  "caption": {
+    "palabra_clave": "barriletes gigantes",
+    "tiktok": "Barriletes gigantes de Sumpango: los hay de hasta 22 metros de diámetro y los más grandes no están hechos para volar. Papel de china, caña seca y parales para seguir de pie frente al viento. Parte 1 de 3. Lo que amanece de pie lleva meses de noches. #Guatemala #Sumpango #barriletesgigantes #tradiciones",
+    "instagram": "Barriletes gigantes de Sumpango, Sacatepéquez.\n\nLos más grandes miden hasta 22 metros de diámetro y no vuelan: el reto es que sigan de pie frente al viento. Se hacen de noche, por meses, con papel de china pegado con goma, caña bien seca y parales que se colocan la última noche de octubre. En 2024, la Unesco reconoció su técnica como patrimonio.\n\nParte 1 de 3 · Tradiciones por dentro.\n\nLo que amanece de pie lleva meses de noches.\n\n#Guatemala #Sumpango #barriletesgigantes #tradiciones #DíaDeTodosLosSantos",
+    "facebook": "Parte 1 de 3 · Tradiciones por dentro: los barriletes gigantes de Sumpango.\n\nLos hay de hasta 22 metros de diámetro y los más grandes no están hechos para volar. Se arman de noche, por meses, con papel de china, goma y caña seca, y la madrugada del 1 de noviembre amanecen de pie sobre sus parales. Para las comunidades kaqchikel, el barrilete es un enlace con sus difuntos; en 2024, la Unesco reconoció su técnica como patrimonio.\n\nLo que amanece de pie lleva meses de noches."
+  },
+  "palabra_clave": "barriletes gigantes",
+  "ajustes": [
+    {
+      "fecha": "2026-12-09",
+      "escena": 9,
+      "quita": [],
+      "por": "3C2: el pago se ve de lado para que los parales salgan de detrás del lienzo",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          0.0,
+          10.3
+        ],
+        "dist_m": 44,
+        "azimut": -35,
+        "elevacion": 9
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          10.3
+        ],
+        "dist_m": 52,
+        "azimut": 70,
+        "elevacion": 9
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 9,
+      "quita": [],
+      "por": "crítico: 3C2 escena 9 y 3C12 escena 11 (probados)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          0.0,
+          10.3
+        ],
+        "mira_lev_m": null,
+        "azimut": 70,
+        "elevacion": 9,
+        "dist_m": 52
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          13.0
+        ],
+        "mira_lev_m": 8,
+        "azimut": 130,
+        "elevacion": 8,
+        "dist_m": 50
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 11,
+      "quita": [],
+      "por": "crítico: 3C2 escena 9 y 3C12 escena 11 (probados)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "son los medianos, de cuatro o cinco metros."
+      },
+      "cambios": {
+        "frase": "son los medianos, de hasta cuatro o cinco metros."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 11,
+      "quita": [],
+      "por": "crítico: 3C2 escena 9 y 3C12 escena 11 (probados)",
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "cuatro o cinco metros",
+        "rotulo": "metros de diámetro"
+      },
+      "cambios": {
+        "dice": "hasta cuatro o cinco metros",
+        "rotulo": "metros de diámetro, como máximo"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 3,
+      "quita": [],
+      "por": "corrección del crítico: 3C7 esc. 3, 3C5 esc. 7, 3C14 esc. 8",
+      "elemento": "voz",
+      "antes": {
+        "frase": "es seguir de pie frente al viento."
+      },
+      "cambios": {
+        "frase": "es seguir de pie frente al viento. ¿Cómo lo logran?"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 7,
+      "quita": [],
+      "por": "corrección del crítico: 3C7 esc. 3, 3C5 esc. 7, 3C14 esc. 8",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Y trabajan de noche, desde agosto, hasta que llega la fecha."
+      },
+      "cambios": {
+        "frase": "Y trabajan de noche, por meses, hasta que llega la fecha."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 8,
+      "quita": [],
+      "por": "corrección del crítico: 3C7 esc. 3, 3C5 esc. 7, 3C14 esc. 8",
+      "elemento": "eventos:1",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "impacto"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 13,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Para las comunidades kaqchikel, el barrilete es un enlace con sus difuntos. En dos mil veinticuatro, la Unesco reconoció su técnica como patrimonio.",
+        "final": "Lo que amanece de pie lleva meses de noches."
+      },
+      "cambios": {
+        "texto": "Para las comunidades kaqchikel, el barrilete es un enlace con sus difuntos. En dos mil veinticuatro, la Unesco reconoció su técnica como patrimonio.",
+        "final": "Lo que amanece de pie lleva meses de noches."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 5,
+      "quita": [],
+      "por": "mejoras aprobadas del crítico (E5 3C11, E11–E12 3C14) y captions del guion final",
+      "elemento": "marcas:0",
+      "antes": {
+        "sub": "De noche, por meses"
+      },
+      "cambios": {
+        "sub": "Por meses"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 5,
+      "quita": [],
+      "por": "mejoras aprobadas del crítico (E5 3C11, E11–E12 3C14) y captions del guion final",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 34
+      },
+      "cambios": {
+        "dist_m": 20
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 7,
+      "quita": [],
+      "por": "mejoras aprobadas del crítico (E5 3C11, E11–E12 3C14) y captions del guion final",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 40
+      },
+      "cambios": {
+        "dist_m": 28
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 11,
+      "quita": [],
+      "por": "mejoras aprobadas del crítico (E5 3C11, E11–E12 3C14) y captions del guion final",
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 10,
+        "dist_m": 30
+      },
+      "cambios": {
+        "elevacion": 16,
+        "dist_m": 24
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 12,
+      "quita": [],
+      "por": "mejoras aprobadas del crítico (E5 3C11, E11–E12 3C14) y captions del guion final",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 70,
+        "elevacion": 8
+      },
+      "cambios": {
+        "dist_m": 40,
+        "elevacion": 28
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "mejoras aprobadas del crítico (E5 3C11, E11–E12 3C14) y captions del guion final",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Barriletes gigantes de Sumpango: los hay de hasta 22 metros y no están hechos para volar. Papel de china, caña seca y parales para seguir de pie frente al viento. Parte 1 de 3. #Guatemala #Sumpango #barriletesgigantes #tradiciones",
+        "instagram": "Barriletes gigantes de Sumpango, Sacatepéquez.\n\nLos más grandes miden hasta 22 metros de diámetro y no vuelan: el reto es que sigan de pie frente al viento. Se hacen de noche, con papel de china pegado con goma, caña bien seca y parales que se colocan la última noche de octubre.\n\nParte 1 de 3 · Tradiciones por dentro.\n\n#Guatemala #Sumpango #barriletesgigantes #tradiciones #DíaDeTodosLosSantos",
+        "facebook": "Parte 1 de 3 · Tradiciones por dentro: los barriletes gigantes de Sumpango.\n\nLos hay de hasta 22 metros de diámetro y los más grandes no están hechos para volar. Se arman de noche, por meses, con papel de china, goma y caña seca, y la madrugada del 1 de noviembre amanecen de pie sobre sus parales. En 2024, la Unesco reconoció esta técnica como patrimonio cultural inmaterial."
+      },
+      "cambios": {
+        "tiktok": "Barriletes gigantes de Sumpango: los hay de hasta 22 metros de diámetro y los más grandes no están hechos para volar. Papel de china, caña seca y parales para seguir de pie frente al viento. Parte 1 de 3. Lo que amanece de pie lleva meses de noches. #Guatemala #Sumpango #barriletesgigantes #tradiciones",
+        "instagram": "Barriletes gigantes de Sumpango, Sacatepéquez.\n\nLos más grandes miden hasta 22 metros de diámetro y no vuelan: el reto es que sigan de pie frente al viento. Se hacen de noche, por meses, con papel de china pegado con goma, caña bien seca y parales que se colocan la última noche de octubre. En 2024, la Unesco reconoció su técnica como patrimonio.\n\nParte 1 de 3 · Tradiciones por dentro.\n\nLo que amanece de pie lleva meses de noches.\n\n#Guatemala #Sumpango #barriletesgigantes #tradiciones #DíaDeTodosLosSantos",
+        "facebook": "Parte 1 de 3 · Tradiciones por dentro: los barriletes gigantes de Sumpango.\n\nLos hay de hasta 22 metros de diámetro y los más grandes no están hechos para volar. Se arman de noche, por meses, con papel de china, goma y caña seca, y la madrugada del 1 de noviembre amanecen de pie sobre sus parales. Para las comunidades kaqchikel, el barrilete es un enlace con sus difuntos; en 2024, la Unesco reconoció su técnica como patrimonio.\n\nLo que amanece de pie lleva meses de noches."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 13,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Para las comunidades kaqchikel, el barrilete es un enlace con sus difuntos. En dos mil veinticuatro, la Unesco reconoció su técnica como patrimonio.",
+        "final": "Lo que amanece de pie lleva meses de noches."
+      },
+      "cambios": {
+        "texto": "Para las comunidades kaqchikel, el barrilete es un enlace con sus difuntos. En dos mil veinticuatro, la Unesco reconoció su técnica como patrimonio.",
+        "final": "Lo que amanece de pie lleva meses de noches."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 E5 taller de noche; 3C14 E11 suelo de tierra (b1, b2)",
+      "elemento": "mundos.taller.taller",
+      "antes": {
+        "noche": null
+      },
+      "cambios": {
+        "noche": 1
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 E5 taller de noche; 3C14 E11 suelo de tierra (b1, b2)",
+      "elemento": "mundos.vuelo.vuelo",
+      "antes": {
+        "suelo": null,
+        "radio_suelo_m": null
+      },
+      "cambios": {
+        "suelo": "tierra",
+        "radio_suelo_m": 125
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 12,
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "vuelo.aire",
+        "dist_m": 40,
+        "azimut": 40,
+        "elevacion": 28
+      },
+      "cambios": {
+        "mira": "vuelo.aire",
+        "dist_m": 24,
+        "azimut": 55,
+        "elevacion": 40
+      },
+      "quita": [],
+      "por": "3C14 E12: el barrilete en el aire hecho un punto; encuadre más cerca"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 13,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Para las comunidades kaqchikel, el barrilete es un enlace con sus difuntos. En dos mil veinticuatro, la Unesco reconoció su técnica como patrimonio.",
+        "final": "Lo que amanece de pie lleva meses de noches."
+      },
+      "cambios": {
+        "texto": "Para las comunidades kaqchikel, el barrilete es un enlace con sus difuntos. En dos mil veinticuatro, la Unesco reconoció su técnica como patrimonio.",
+        "final": "Lo que amanece de pie lleva meses de noches."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 13,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Para las comunidades kaqchikel, el barrilete es un enlace con sus difuntos. En dos mil veinticuatro, la Unesco reconoció su técnica como patrimonio.",
+        "final": "Lo que amanece de pie lleva meses de noches."
+      },
+      "cambios": {
+        "texto": "Para las comunidades kaqchikel, el barrilete es un enlace con sus difuntos. En dos mil veinticuatro, la Unesco reconoció su técnica como patrimonio.",
+        "final": "Lo que amanece de pie lleva meses de noches."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 13,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Para las comunidades kaqchikel, el barrilete es un enlace con sus difuntos. En dos mil veinticuatro, la Unesco reconoció su técnica como patrimonio.",
+        "final": "Lo que amanece de pie lleva meses de noches."
+      },
+      "cambios": {
+        "texto": "Para las comunidades kaqchikel, el barrilete es un enlace con sus difuntos. En dos mil veinticuatro, la Unesco reconoció su técnica como patrimonio.",
+        "final": "Lo que amanece de pie lleva meses de noches."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 13,
+      "quita": [],
+      "por": "corrección del usuario: «la procesión deshace en minutos» no está verificado",
+      "elemento": "invitacion",
+      "antes": {
+        "invitacion": "Sígueme: en la segunda parte, la alfombra que tarda una noche y la procesión deshace en minutos."
+      },
+      "cambios": {
+        "invitacion": "Sígueme: en la segunda parte, la alfombra que tarda una noche en hacerse y que la procesión pisa."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "elemento": "mundos.pais.ubic",
+      "antes": {
+        "tipo": null,
+        "departamento": null
+      },
+      "cambios": {
+        "tipo": "ubicacion",
+        "departamento": "GT03"
+      },
+      "quita": [],
+      "por": "usuario 2026-12-09: el dónde con los 22 departamentos (opción A)"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "sumpango",
+        "dist_km": 110,
+        "azimut": 0,
+        "elevacion": 55
+      },
+      "cambios": {
+        "mira": [
+          -90.25,
+          15.25
+        ],
+        "dist_km": 1000,
+        "azimut": 0,
+        "elevacion": 78
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": null,
+        "al": "fin",
+        "mira": "sumpango",
+        "dist_km": 60,
+        "azimut": 10,
+        "elevacion": 50,
+        "para": null
+      },
+      "cambios": {
+        "dice": "Sacatepéquez",
+        "al": "fin",
+        "mira": [
+          -90.25,
+          15.25
+        ],
+        "dist_km": 1000,
+        "azimut": 0,
+        "elevacion": 78,
+        "para": true
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "camara:2",
+      "antes": null,
+      "cambios": {
+        "al": "fin",
+        "mira": [
+          -90.8,
+          14.52
+        ],
+        "dist_km": 110,
+        "azimut": 0,
+        "elevacion": 62
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "eventos:1",
+      "antes": null,
+      "cambios": {
+        "tipo": "mapear",
+        "pieza": "ubic",
+        "accion": "encender",
+        "unidades": [
+          "gt03"
+        ],
+        "dice": "Sumpango",
+        "dur": 0.8
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "marcas:1",
+      "antes": null,
+      "cambios": {
+        "lugar": "ubic.gt03",
+        "texto": "Sacatepéquez",
+        "dice": "Sumpango",
+        "hasta_dice": "cada"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "marcas:0",
+      "antes": {
+        "dice": "Sumpango"
+      },
+      "cambios": {
+        "dice": "campo"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "Sumpango"
+      },
+      "cambios": {
+        "dice": "campo"
+      }
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-barriletes-sumpango",
+  "slug": "barriletes-sumpango",
+  "tema": "Los barriletes gigantes de Sumpango: cómo se arma y se levanta uno de más de diez metros sin que el viento lo tumbe (estructura de caña o bambú, papel de china, anclaje y levantamiento), el 1 de noviembre en el cementerio de Sumpango, Sacatepéquez",
+  "fecha": "2026-12-09",
+  "paleta": "jacaranda",
+  "musica": "jacaranda-1",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 137.3,
+  "creditos_voz": 2023.8
+}

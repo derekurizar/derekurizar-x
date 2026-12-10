@@ -1,12 +1,12 @@
 {
  "tipo": "casaconfinada",
  "clase": "pieza",
- "cuando": "lote del altiplano: casa de block confinado (mochetas y soleras, en obra con varillas a la vista) junto a una de adobe con techo pesado de teja",
+ "cuando": "casa de block confinado junto a una de adobe con teja de barro: en un lote del altiplano o en una cuadra de la capital (fila, banqueta, postes)",
  "parametros": {
   "lugar": {
    "tipo": "lugar",
    "requerido": true,
-   "descripcion": "el medio entre las dos casas, sobre la línea de sus frentes (un lugar del mundo o [x, y] en metros en un esquema). La pieza trae su suelo propio en 42 m × tamano a la redonda (lote, calle de tierra, pasto): sin `ambiente` alrededor. Publica los lugares confinada, adobe, mochetas (la esquina del frente), soleras (la intermedia del frente), solera-remate (sobre la ventana del frente) y calle, con su lev"
+   "descripcion": "el medio entre las dos casas, sobre la línea de sus frentes (un lugar del mundo o [x, y] en metros en un esquema). La pieza trae su suelo propio en 42 m × tamano a la redonda (lote, calle de tierra, pasto; o la cuadra): sin `ambiente` alrededor. Publica los lugares confinada, adobe, mochetas (la esquina del frente), soleras (la intermedia del frente), solera-remate (sobre la ventana del frente) y calle, con su lev; con banqueta, «banqueta»; en la cuadra, «enfrente» (la fila de enfrente); y un «adobe-N» por cada casa de adobe (las que rompe `sacudircasas`)"
   },
   "rumbo": {
    "tipo": "numero",
@@ -52,7 +52,7 @@
     20
    ],
    "defecto": 8,
-   "descripcion": "casas genéricas alrededor, primero a los lados y atrás, luego enfrente al otro lado de la calle (desde la 9; las de justo enfrente, desde la 13): unas de adobe con teja a dos aguas, otras de block con lámina a un agua (el reparto lo pone la semilla: no es un conteo ni dice cuántas hay de cada una en un pueblo)"
+   "descripcion": "lote: casas genéricas alrededor, primero a los lados y atrás, luego enfrente al otro lado de la calle (desde la 9; las de justo enfrente, desde la 13): unas de adobe con teja a dos aguas, otras de block con lámina a un agua (el reparto lo pone la semilla: no es un conteo ni dice cuántas hay de cada una en un pueblo). Cuadra: cuántas de las 19 de la fila y de la de enfrente se dibujan, de la más cercana al centro hacia afuera (8 = el centro de la cuadra; 19 o 20 = las dos filas completas): de adobe con teja de barro, alguna de block con lámina tras su pretil y dos tapias con portón; todas las de adobe se publican «adobe-N»"
   },
   "albaniles": {
    "tipo": "entero",
@@ -83,6 +83,31 @@
    ],
    "defecto": 1,
    "descripcion": "el azar fijo: el tono de cada block, adobe, teja y tabla, las casas de alrededor (adobe o block, ventanas encendidas), los árboles, las matas y las piedras de la calle"
+  },
+  "disposicion": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "lote",
+    "cuadra"
+   ],
+   "defecto": "lote",
+   "descripcion": "lote: el lote del altiplano de siempre (pasto, calle de tierra, casas sueltas alrededor). cuadra: una cuadra GENÉRICA de la capital (no una calle real): las dos casas en una fila de casas de una planta pegadas, con la fachada a la orilla de la banqueta (adobe enlucido con zócalo, pilastras, cornisa, puerta de dos hojas, ventanas con balcón de reja, algún desconchado que deja ver el adobe; techo de teja de barro a dos aguas con el alero sobre la banqueta), tapias con portón y alguna de block con lámina tras su pretil; enfrente, otra fila; banqueta con bordillo, calle, postes de luz con su cableado y una acometida a cada casa, pocos árboles; detrás, patios con tapias, crujías, pilas y tendederos (sin pasto ni tierra). La de adobe del lote se adelanta 0.5 m a la línea de las fachadas. Cámara: mira [0, 0] (lev 3 m) a 34–70 m, azimut 0–55°, elevación 22–50°"
+  },
+  "calle": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "tierra",
+    "asfalto",
+    "adoquin"
+   ],
+   "descripcion": "la calle: tierra (con rodadas y piedras), asfalto (con bacheos) o adoquín (con sus juntas). Sin ella: tierra en el lote (como siempre) y asfalto en la cuadra"
+  },
+  "banqueta": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "banquetas a los dos lados de la calle, a 15 cm, con bordillo, juntas y tragantes (la gente las pisa: van al relieve). Sin ella: true en la cuadra, false en el lote (como siempre). En el lote son dos franjas angostas a la orilla de la calle de enfrente del lote"
   }
  },
  "escalas": [
@@ -122,9 +147,14 @@
   "la calle de tierra con rodadas y piedras sueltas, el pasto alrededor, árboles y matas",
   "casas genéricas alrededor (adobe con teja a dos aguas o block con lámina a un agua) con puerta, ventanas y zócalo",
   "albañiles sin rostro que trabajan la formaleta, empujan la carretilla, cargan block, arman varilla y rastrillan; vecinos que caminan y conversan",
-  "de noche: ventanas y puertas encendidas en la de adobe y en las de alrededor (y en la confinada si está terminada); la obra queda quieta"
+  "de noche: ventanas y puertas encendidas en la de adobe y en las de alrededor (y en la confinada si está terminada); la obra queda quieta",
+  "la teja de barro terracota (el tono de trazanueva) en todas las casas de adobe: hiladas de canal y cobija que montan una sobre otra, cada teja con su tono, la boca de las tejas en el alero y la cumbrera de medias cañas; la lámina, solo en las de block",
+  "cuadra: la fila de casas de adobe de una planta pegadas con la fachada a la orilla de la banqueta (enlucido en tonos del estilo, zócalo, pilastras, cornisa, puerta de dos hojas con tableros, ventanas con marco, repisa y balcón de reja, desconchados que dejan ver el adobe, canecillos bajo el alero, el medidor), tapias con portón de tablones y tejadillo, casas de block con pretil y lámina detrás",
+  "cuadra: banquetas con bordillo, juntas y tragantes; la calle de asfalto con bacheos (o adoquín, o tierra) y tapas de registro; la fila de enfrente",
+  "cuadra: postes de luz con cruceta y aisladores, el bastidor de la red baja, la luminaria hacia la calle, un transformador, el cableado entre postes con su comba, las retenidas, la red que cruza la calle y una acometida del poste al medidor de cada casa",
+  "cuadra: detrás de la fila, los patios de ladrillo y cemento con tapias entre lotes, crujías con techo de teja a un agua, puertas y ventanas al patio, pilas, tendederos con ropa y árboles; al fondo, las casas del otro lado de la manzana y la otra calle; pocos árboles en la banqueta con su alcorque"
  ],
- "animado": "el albañil 2 empuja la carretilla con block de ida y vuelta por el frente, el 3 carga block hacia atrás, los demás trabajan en su sitio (formaleta, mesa de armado, arena); los vecinos caminan por la calle y conversan con gestos (todo puro de t); «resaltar» enciende en el acento todo el refuerzo (la pieza o «calle»), o con `elemento` las mochetas, las soleras, la solera de remate, la confinada entera o la de adobe con su techo; de noche, luces en ventanas y puertas y solo dos vecinos conversando",
+ "animado": "el albañil 2 empuja la carretilla con block de ida y vuelta por el frente, el 3 carga block hacia atrás, los demás trabajan en su sitio (formaleta, mesa de armado, arena); los vecinos caminan por la calle y conversan con gestos (todo puro de t); «resaltar» enciende en el acento todo el refuerzo (la pieza o «calle»), o con `elemento` las mochetas, las soleras, la solera de remate, la confinada entera o la de adobe con su techo; de noche, luces en ventanas y puertas y solo dos vecinos conversando. Cuadra: lo mismo (los vecinos caminan por la calle y conversan en la banqueta); de noche se encienden las luminarias y algunas ventanas. Fase «apagon» (evento `fase`, 0–1; la fase manda): de noche se apagan ventanas, puertas y luminarias (el apagón); los postes quedan en pie. Con `sacudircasas`, lo que no es de adobe (block, tapias, fondos, postes, árboles) va firme: solo caen las casas «adobe-N»",
  "gente": true,
  "poses": [
   "atender",

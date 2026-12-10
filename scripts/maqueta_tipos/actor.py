@@ -15,11 +15,36 @@ tamano, variante, usa}.
 izquierda en la marcha, − = a su derecha), con su mismo camino, sus mismas claves y su misma velocidad (la embarazada y
 quien la acompaña: un solo juego de claves). El otro actor va ANTES en mundo.piezas y no puede ir a su vez junto a otro;
 los `mover` van sobre el otro. Resuelta además: {junto_a, lado (unidades de la escena)}; el móvil lleva el desfase
-(_movimiento.Movil.lado): la cámara y las anotaciones lo siguen donde se dibuja."""
+(_movimiento.Movil.lado): la cámara y las anotaciones lo siguen donde se dibuja.
+
+A SU ALTURA (m-quetzal): un actor con `lev_m` (el quetzal posado en su rama a 19 m, un pin que flota) no está en el suelo de
+abajo. Resuelta además `lev_c`: su centro en altura, en unidades de la escena = lev_m + medio alto del objeto (medidas.alto_m
+de su ficha, o caja_m[1], por `tamano`). `centro` (y con él el `origen` de un resaltar sobre el actor) devuelve (x, y) con ese `.lev` (un `Punto`: se desempaca como
+siempre en dos; el núcleo que mida en altura lee `getattr(o, "lev", 0)`), y `altura(pz, G)` lo da suelto. Si además está
+QUIETO (`lugar`) y alto (lev_c > 0), publica el lugar «<id>.posado» con su `lev` (m298/m503): `mira: "<id>.posado"` en la
+cámara y `resaltar {lugar: "<id>.posado"}` van al ave, no a la hojarasca de abajo."""
 import math
 
 from maqueta_tipos import _movimiento as MV
 from maqueta_tipos.esquema import cadena
+
+
+class Punto(tuple):
+    """(x, y) con la altura sobre el suelo en `.lev` (unidades de la escena): se desempaca en dos como cualquier centro."""
+
+    def __new__(cls, x, y, lev=0.0):
+        t = tuple.__new__(cls, (x, y))
+        t.lev = float(lev or 0)
+        return t
+
+
+def medio_alto(ficha):
+    """El medio alto del objeto (metros, a tamaño 1): medidas.alto_m o caja_m[1]; 0 si la ficha no lo dice."""
+    med = (ficha or {}).get("medidas") or {}
+    if med.get("alto_m") is not None:
+        return float(med["alto_m"]) / 2
+    caja = (ficha or {}).get("caja_m") or []
+    return float(caja[1]) / 2 if len(caja) > 1 else 0.0
 
 
 def resolver(p, X, que):
@@ -79,6 +104,13 @@ def resolver(p, X, que):
         if not (X.m3.ficha(p["objeto"], "objeto") or {}).get("poses"):
             raise X.m3.Falla("M3D2", "%s: el objeto «%s» no tiene poses con nombre: `pose_param` no aplica" % (que, p["objeto"]))
         r["pose_param"] = {k: float(v) for k, v in sorted(p["pose_param"].items())}
+    # a su altura: el centro del objeto, no el suelo bajo él (solo si lleva lev_m: lo de siempre queda igual)
+    lev_m = float(p.get("lev_m", 0) or 0)
+    if lev_m > 0:
+        r["lev_c"] = round((lev_m + medio_alto(X.m3.ficha(p["objeto"], "objeto")) * float(p["tamano"])) / u, 4)
+        if p.get("lugar") is not None and not lider:
+            l = X.lugar(p["lugar"], que + " → lugar")
+            r["_lugares"] = {"posado": {"x": l["x"], "y": l["y"], "nombre": str(p.get("nombre") or p["id"]), "peso": 0.6, "lev": r["lev_c"]}}
     if publicar:
         r["_caminos"] = publicar
     return r
@@ -152,6 +184,14 @@ def con_eventos(lista, eventos, X):
         X.moviles[pz["id"]] = MV.movil_de([(0, pz["T"], pz["S"])], [info["cad"]], pz["h"], X, lado=pz.get("lado", 0.0))
 
 
+def altura(pz, G=None):
+    """Cuánto sobre el suelo está el centro del actor (unidades de la escena; 0 si va en el suelo)."""
+    return float(pz.get("lev_c", 0) or 0)
+
+
 def centro(pz, G):
     M = G["R"]["_moviles"].get(pz["id"])
-    return M.en(G["R"]["dur"] / 2, 0)[:2] if M else None
+    if not M:
+        return None
+    x, y = M.en(G["R"]["dur"] / 2, 0)[:2]
+    return Punto(x, y, altura(pz))

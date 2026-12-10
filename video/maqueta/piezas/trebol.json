@@ -2,7 +2,7 @@
  "tipo": "trebol",
  "clase": "pieza",
  "epocas": true,
- "cuando": "El Trébol sobre su traza real en cuatro épocas (callecitas, obra, 1959, hoy); sus ramales «<id>.a-roosevelt»… llevan un `flujo` a cada calzada",
+ "cuando": "El Trébol sobre su traza real en cuatro épocas; ramales «<id>.a-roosevelt»… para un `flujo`; hoy con `islas` y `trafico`: el nudo lleno",
  "parametros": {
   "lugar": {
    "tipo": "lugar",
@@ -47,6 +47,27 @@
    "defecto": 4,
    "descripcion": "en 1959 y hoy, carros genéricos que corren por las vías y suben a los tableros (ilustrativos: ni cuántos ni qué modelo)"
   },
+  "carros_tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    2.5
+   ],
+   "defecto": 1,
+   "descripcion": "1959 y hoy: el tamaño de los carros del nudo (los de `carros` y los de `trafico`): 1 = de tamaño real; con la cámara lejos (≥ 200 m) un carro real es un punto, y 1.4–1.8 lo deja leer (ilustrativo, sin cifra)"
+  },
+  "carros_color": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "estilo",
+    "claro",
+    "variado"
+   ],
+   "defecto": "estilo",
+   "descripcion": "1959 y hoy: la carrocería de los carros del nudo: estilo (la de siempre), claro (carrocerías claras que se leen sobre el asfalto) o variado (las claras y unas pocas de color)"
+  },
   "ceder_arterias": {
    "tipo": "lista",
    "requerido": false,
@@ -80,6 +101,32 @@
    "requerido": false,
    "defecto": false,
    "descripcion": "true: la pieza publica su huella (`_recorte`: el círculo del nudo) y `calles` no dibuja las vías de OSM dentro (sin el manto de pasto que las tapa)"
+  },
+  "recorte_vias": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "1959 y hoy: true = la pieza publica la huella EXACTA de cada vía (`_recorte`: una franja a lo ancho de su asfalto + 3 m): `calles` no dibuja bajo el nudo las calles de OSM que el trébol ya trae (ni asoman sus orillas entre los ramales) y `arboladotraficoosm` no pone ahí carros ni árboles; sin el manto de 24 m ni la berma (no queda nada que tapar; las islas, con `islas`, siguen con su pasto). Lo demás de OSM (las calles que no son del nudo, los edificios) sigue. Con `recortar_calles`, manda el círculo"
+  },
+  "islas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "1959 y hoy (3C11): 0 = como siempre. > 0: las islas que las vías encierran dentro del nudo se llenan de pasto con su veta (aunque `ocultar_areas_osm` sea false), las rampas bajan en talud de pasto en vez de muro, árboles en arboledas y matas (cuántos, en proporción: 1 = ≈ 40–100 árboles; genéricos e ilustrativos) y postes de luz también en los lazos. No quita los edificios de OSM: eso es `quitar` de la pieza `edificios` (p. ej. {\"lugar\": \"trebol.centro\", \"radio_m\": 125})"
+  },
+  "trafico": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    60
+   ],
+   "defecto": 0,
+   "descripcion": "1959 y hoy (3C11): carros genéricos MÁS (además de `carros`) que recorren el nudo de orilla a orilla por sus ramales y lazos, en el sentido de OSM (las primarias, en los dos), repartidos por largo; faros de noche; se desvanecen donde otra pieza dibuja la calzada (`ceder_arterias`). Ilustrativos: ni cuántos ni a qué hora"
   }
  },
  "escalas": [
@@ -94,7 +141,8 @@
  "usa": [
   "carro",
   "persona",
-  "casa"
+  "casa",
+  "arbol"
  ],
  "ejemplo": {
   "id": "trebol",
@@ -110,7 +158,9 @@
   "ceder_arterias": [],
   "semilla": 1,
   "detalle_ramales": true,
-  "ocultar_areas_osm": true
+  "ocultar_areas_osm": true,
+  "islas": 1,
+  "trafico": 36
  },
  "nivel": "escenario",
  "contiene": [
@@ -120,9 +170,11 @@
   "hoy: cada ramal y lazo separado de los demás (donde se incorpora, su asfalto nace en la orilla de la otra vía, sin dos asfaltos encimados), con bordillo, raya de orilla continua, raya de carril si es ancha y flechas de sentido pintadas en su salida y antes de su final; una berma de pasto bajo cada vía a ras y un manto de pasto opaco en la huella del nudo que tapa las calles de OSM (sin bandas de calle entre los ramales); pretiles con baranda y postes de luz; 1959: concreto nuevo, pretil bajo y la misma berma",
   "obra: tierra removida en franjas planas pegadas al suelo (cada vía su capa), rampas de tierra, pilas a medio hacer con varillas, cimbras de madera bajo los tramos sin tablero, montones de tierra chicos y bajos repartidos y tablones, focos de obra; con un «transformar» encima, las callecitas se meten bajo su tierra",
   "callecitas: calles angostas por donde convergen las calzadas, casas bajas y una nave industrial genérica con dientes de sierra, ventanas, chimenea y patio",
-  "carros, obreros y gente que camina"
+  "carros, obreros y gente que camina",
+  "con `islas` (3C11): las islas entre los ramales llenas de pasto con veta, taludes de pasto que bajan de cada rampa al suelo, arboledas y matas genéricas, postes de luz también en el lado de afuera de los lazos",
+  "con `trafico` (3C11): carros que entran por una orilla, toman su ramal o su lazo, suben a los tableros y salen por otra"
  ],
- "animado": "los carros corren por las vías en su sentido y suben a los tableros (posición = función de t); los obreros cargan, rastrillan o van y vienen; la gente camina por las callecitas; la chimenea de la nave humea; «resaltar» enciende el nudo entero, con `elemento` «<id>.puentes» los tableros (sin decir cuál es cuál) y con «<id>.fabrica» la nave; de noche, postes de luz con su charco, ventanas de la nave y focos de obra",
+ "animado": "los carros corren por las vías en su sentido y suben a los tableros (posición = función de t); con `trafico`, más carros recorren el nudo de orilla a orilla por sus ramales y lazos, con faros de noche; los obreros cargan, rastrillan o van y vienen; la gente camina por las callecitas; la chimenea de la nave humea; «resaltar» enciende el nudo entero, con `elemento` «<id>.puentes» los tableros (sin decir cuál es cuál) y con «<id>.fabrica» la nave; de noche, postes de luz con su charco, ventanas de la nave y focos de obra",
  "gente": true,
  "distancia_m": [
   150,
@@ -138,5 +190,11 @@
   "de_pie",
   "descargar",
   "rastrillar"
- ]
+ ],
+ "camara_prueba": {
+  "mira": "centro",
+  "azimut": 35,
+  "elevacion": 30,
+  "dist": 290
+ }
 }

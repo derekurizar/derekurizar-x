@@ -663,11 +663,24 @@ function anclaEn(A, t) {
 
 // ---------- ZONAS (m331, m365, m379): un círculo {x, y, r} o un polígono {poligono: [x0, y0, x1, y1, …]} en unidades de la
 // escena (o una lista de ellos). Las usan los recortes de calles, ctx.ocultar y quien las necesite (ctx.enZona).
+// Una FRANJA {franja: [x0, y0, x1, y1, …], r, caja?: [x0, y0, x1, y1]}: lo que queda a ≤ r de la polilínea (la huella de una
+// vía: trebol.py con `recorte_vias`); `caja` (opcional) descarta de un vistazo lo que cae lejos.
 function enZona(z, x, y) {
   if (!z) return false;
   if (Array.isArray(z)) return z.some((q) => enZona(q, x, y));
+  if (z.franja) return enFranja(z, x, y);
   if (z.poligono) return dentroPol(z.poligono, x, y);
   if (z.r !== undefined) return Math.hypot(x - z.x, y - z.y) <= z.r;
+  return false;
+}
+function enFranja(z, x, y) {
+  const c = z.caja, r = z.r, P = z.franja;
+  if (c && (x < c[0] - r || x > c[2] + r || y < c[1] - r || y > c[3] + r)) return false;
+  for (let i = 0; i + 3 < P.length; i += 2) {
+    const ax = P[i], ay = P[i + 1], dx = P[i + 2] - ax, dy = P[i + 3] - ay;
+    const h = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / ((dx * dx + dy * dy) || 1e-9)));
+    if (Math.hypot(x - ax - dx * h, y - ay - dy * h) <= r) return true;
+  }
   return false;
 }
 // LO QUE UN EVENTO RETIRA (m365): ctx.ocultar(pieza, zona, k) en su aplicar (k 0–1: cuánto se encoge); la flota de esa pieza

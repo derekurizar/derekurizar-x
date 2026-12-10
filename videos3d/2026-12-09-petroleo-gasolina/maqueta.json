@@ -1,0 +1,2627 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "contorno",
+  "paleta": "cacao",
+  "fps": 30,
+  "duracion_s": 125.6333,
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "",
+        "texto": "Hay petróleo, pero la gasolina viene de afuera",
+        "hasta": 4.5,
+        "sello": {
+          "texto": "Parte 3 de 3",
+          "nota": "Empieza por la Parte 1 · fijada en mi perfil",
+          "hasta": 3.0
+        }
+      },
+      {
+        "t": 14.4,
+        "kicker": "EL CRUDO",
+        "texto": "Un campo petrolero en la selva de Petén",
+        "hasta": 26.2333
+      },
+      {
+        "t": 26.2333,
+        "kicker": "EL ASFALTO",
+        "texto": "Una carretera en obra",
+        "hasta": 34.7667
+      },
+      {
+        "t": 34.7667,
+        "kicker": "1965 – 2002",
+        "texto": "Refinería · Escuintla",
+        "hasta": 50.6333
+      },
+      {
+        "t": 62.4667,
+        "kicker": "LA VUELTA",
+        "texto": "Una terminal en la costa",
+        "hasta": 69.0
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "99 %",
+        "rotulo": "de los derivados que consumió · 2023",
+        "fuente": "CEPAL",
+        "t": 7.2,
+        "hasta": 14.0
+      },
+      {
+        "valor": "16°",
+        "rotulo": "API · crudo pesado",
+        "fuente": "CEPAL",
+        "t": 20.3,
+        "hasta": 25.8
+      },
+      {
+        "valor": "40 %",
+        "rotulo": "del crudo de Perenco, a asfalto · 2022",
+        "fuente": "Prensa Libre",
+        "t": 27.5,
+        "hasta": 31.7
+      },
+      {
+        "valor": "60 %",
+        "rotulo": "se exportaba · 2022",
+        "fuente": "Prensa Libre",
+        "t": 31.8,
+        "hasta": 34.3667
+      },
+      {
+        "valor": "1965",
+        "rotulo": "abrió",
+        "fuente": "Prensa Libre",
+        "t": 39.8667,
+        "hasta": 42.9667
+      },
+      {
+        "valor": "17,000",
+        "rotulo": "barriles diarios · 2002",
+        "t": 43.3667,
+        "hasta": 50.6333
+      },
+      {
+        "valor": "2002",
+        "rotulo": "dejó de procesar",
+        "fuente": "CEPAL",
+        "t": 50.7,
+        "hasta": 62.0667
+      },
+      {
+        "valor": "86.6 %",
+        "rotulo": "de lo importado vino de EE.UU. · 2023",
+        "fuente": "CEPAL",
+        "t": 70.7333,
+        "hasta": 78.2333
+      },
+      {
+        "valor": "17.5 millones",
+        "rotulo": "de barriles de gasolinas · 2023",
+        "fuente": "CEPAL",
+        "t": 79.2,
+        "hasta": 82.2
+      },
+      {
+        "valor": "14 millones",
+        "rotulo": "de barriles de diésel · 2023",
+        "fuente": "CEPAL",
+        "t": 82.7333,
+        "hasta": 85.6333
+      },
+      {
+        "valor": "US$780.6M",
+        "rotulo": "de dólares · importar derivados · ene–feb 2025",
+        "fuente": "DGH · Prensa Libre",
+        "t": 86.0667,
+        "hasta": 92.7667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.126
+      },
+      {
+        "text": "Guatemala",
+        "start": 0.169,
+        "end": 0.623
+      },
+      {
+        "text": "se",
+        "start": 0.665,
+        "end": 0.728
+      },
+      {
+        "text": "saca",
+        "start": 0.781,
+        "end": 1.045
+      },
+      {
+        "text": "petróleo,",
+        "start": 1.087,
+        "end": 1.731
+      },
+      {
+        "text": "pero",
+        "start": 1.773,
+        "end": 1.974
+      },
+      {
+        "text": "casi",
+        "start": 2.026,
+        "end": 2.259
+      },
+      {
+        "text": "toda",
+        "start": 2.365,
+        "end": 2.628
+      },
+      {
+        "text": "la",
+        "start": 2.67,
+        "end": 2.734
+      },
+      {
+        "text": "gasolina",
+        "start": 2.775,
+        "end": 3.272
+      },
+      {
+        "text": "viene",
+        "start": 3.325,
+        "end": 3.599
+      },
+      {
+        "text": "de",
+        "start": 3.641,
+        "end": 3.715
+      },
+      {
+        "text": "afuera.",
+        "start": 3.747,
+        "end": 4.306
+      },
+      {
+        "text": "En",
+        "start": 4.675,
+        "end": 4.823
+      },
+      {
+        "text": "2023,",
+        "start": 4.854,
+        "end": 6.005
+      },
+      {
+        "text": "el",
+        "start": 6.121,
+        "end": 6.226
+      },
+      {
+        "text": "país",
+        "start": 6.289,
+        "end": 6.522
+      },
+      {
+        "text": "compró",
+        "start": 6.585,
+        "end": 6.934
+      },
+      {
+        "text": "afuera",
+        "start": 6.965,
+        "end": 7.303
+      },
+      {
+        "text": "el",
+        "start": 7.335,
+        "end": 7.387
+      },
+      {
+        "text": "99 %",
+        "start": 7.45,
+        "end": 8.738
+      },
+      {
+        "text": "de",
+        "start": 8.791,
+        "end": 8.844
+      },
+      {
+        "text": "los",
+        "start": 8.885,
+        "end": 8.991
+      },
+      {
+        "text": "derivados",
+        "start": 9.045,
+        "end": 9.508
+      },
+      {
+        "text": "del",
+        "start": 9.54,
+        "end": 9.656
+      },
+      {
+        "text": "petróleo",
+        "start": 9.709,
+        "end": 10.205
+      },
+      {
+        "text": "que",
+        "start": 10.247,
+        "end": 10.321
+      },
+      {
+        "text": "consumió.",
+        "start": 10.374,
+        "end": 11.06
+      },
+      {
+        "text": "¿Y",
+        "start": 11.408,
+        "end": 11.598
+      },
+      {
+        "text": "por",
+        "start": 11.756,
+        "end": 11.873
+      },
+      {
+        "text": "qué",
+        "start": 11.925,
+        "end": 12.01
+      },
+      {
+        "text": "no",
+        "start": 12.052,
+        "end": 12.126
+      },
+      {
+        "text": "se",
+        "start": 12.179,
+        "end": 12.242
+      },
+      {
+        "text": "hace",
+        "start": 12.285,
+        "end": 12.495
+      },
+      {
+        "text": "aquí,",
+        "start": 12.537,
+        "end": 12.855
+      },
+      {
+        "text": "si",
+        "start": 12.875,
+        "end": 12.97
+      },
+      {
+        "text": "hay",
+        "start": 13.034,
+        "end": 13.118
+      },
+      {
+        "text": "petróleo?",
+        "start": 13.171,
+        "end": 13.952
+      },
+      {
+        "text": "El",
+        "start": 14.4,
+        "end": 14.548
+      },
+      {
+        "text": "crudo",
+        "start": 14.622,
+        "end": 14.938
+      },
+      {
+        "text": "pesado",
+        "start": 15.012,
+        "end": 15.445
+      },
+      {
+        "text": "de",
+        "start": 15.497,
+        "end": 15.572
+      },
+      {
+        "text": "Guatemala",
+        "start": 15.614,
+        "end": 16.163
+      },
+      {
+        "text": "salía",
+        "start": 16.236,
+        "end": 16.532
+      },
+      {
+        "text": "de",
+        "start": 16.585,
+        "end": 16.648
+      },
+      {
+        "text": "Petén",
+        "start": 16.701,
+        "end": 16.985
+      },
+      {
+        "text": "por",
+        "start": 17.049,
+        "end": 17.175
+      },
+      {
+        "text": "un",
+        "start": 17.25,
+        "end": 17.303
+      },
+      {
+        "text": "tubo",
+        "start": 17.376,
+        "end": 17.693
+      },
+      {
+        "text": "hasta",
+        "start": 17.735,
+        "end": 17.935
+      },
+      {
+        "text": "el",
+        "start": 17.957,
+        "end": 18.01
+      },
+      {
+        "text": "Caribe.",
+        "start": 18.073,
+        "end": 18.622
+      },
+      {
+        "text": "Es",
+        "start": 19.023,
+        "end": 19.192
+      },
+      {
+        "text": "pesado",
+        "start": 19.255,
+        "end": 19.635
+      },
+      {
+        "text": "de",
+        "start": 19.688,
+        "end": 19.741
+      },
+      {
+        "text": "verdad:",
+        "start": 19.772,
+        "end": 20.321
+      },
+      {
+        "text": "16",
+        "start": 20.543,
+        "end": 21.028
+      },
+      {
+        "text": "grados",
+        "start": 21.081,
+        "end": 21.461
+      },
+      {
+        "text": "API",
+        "start": 21.566,
+        "end": 22.073
+      },
+      {
+        "text": "y",
+        "start": 22.115,
+        "end": 22.179
+      },
+      {
+        "text": "mucho",
+        "start": 22.263,
+        "end": 22.548
+      },
+      {
+        "text": "azufre,",
+        "start": 22.59,
+        "end": 23.181
+      },
+      {
+        "text": "y",
+        "start": 23.371,
+        "end": 23.445
+      },
+      {
+        "text": "de",
+        "start": 23.519,
+        "end": 23.561
+      },
+      {
+        "text": "un",
+        "start": 23.625,
+        "end": 23.688
+      },
+      {
+        "text": "crudo",
+        "start": 23.73,
+        "end": 24.005
+      },
+      {
+        "text": "así",
+        "start": 24.078,
+        "end": 24.343
+      },
+      {
+        "text": "sale",
+        "start": 24.416,
+        "end": 24.638
+      },
+      {
+        "text": "muy",
+        "start": 24.691,
+        "end": 24.923
+      },
+      {
+        "text": "poca",
+        "start": 24.975,
+        "end": 25.25
+      },
+      {
+        "text": "gasolina.",
+        "start": 25.292,
+        "end": 25.968
+      },
+      {
+        "text": "En",
+        "start": 26.465,
+        "end": 26.624
+      },
+      {
+        "text": "2022,",
+        "start": 26.655,
+        "end": 27.584
+      },
+      {
+        "text": "el",
+        "start": 27.616,
+        "end": 27.701
+      },
+      {
+        "text": "40 %",
+        "start": 27.753,
+        "end": 28.681
+      },
+      {
+        "text": "del",
+        "start": 28.735,
+        "end": 28.841
+      },
+      {
+        "text": "crudo",
+        "start": 28.893,
+        "end": 29.178
+      },
+      {
+        "text": "de",
+        "start": 29.231,
+        "end": 29.294
+      },
+      {
+        "text": "Perenco",
+        "start": 29.336,
+        "end": 29.79
+      },
+      {
+        "text": "se",
+        "start": 30.011,
+        "end": 30.128
+      },
+      {
+        "text": "volvía",
+        "start": 30.17,
+        "end": 30.508
+      },
+      {
+        "text": "asfalto",
+        "start": 30.529,
+        "end": 30.919
+      },
+      {
+        "text": "para",
+        "start": 30.972,
+        "end": 31.109
+      },
+      {
+        "text": "las",
+        "start": 31.151,
+        "end": 31.257
+      },
+      {
+        "text": "carreteras",
+        "start": 31.31,
+        "end": 31.859
+      },
+      {
+        "text": "y",
+        "start": 31.932,
+        "end": 31.985
+      },
+      {
+        "text": "el",
+        "start": 32.049,
+        "end": 32.111
+      },
+      {
+        "text": "60 %",
+        "start": 32.186,
+        "end": 33.231
+      },
+      {
+        "text": "se",
+        "start": 33.294,
+        "end": 33.379
+      },
+      {
+        "text": "exportaba.",
+        "start": 33.4,
+        "end": 34.318
+      },
+      {
+        "text": "Combustible",
+        "start": 34.767,
+        "end": 35.453
+      },
+      {
+        "text": "sí",
+        "start": 35.538,
+        "end": 35.728
+      },
+      {
+        "text": "se",
+        "start": 35.801,
+        "end": 35.917
+      },
+      {
+        "text": "hizo",
+        "start": 35.949,
+        "end": 36.16
+      },
+      {
+        "text": "aquí.",
+        "start": 36.191,
+        "end": 36.656
+      },
+      {
+        "text": "En",
+        "start": 37.12,
+        "end": 37.247
+      },
+      {
+        "text": "Escuintla,",
+        "start": 37.299,
+        "end": 37.912
+      },
+      {
+        "text": "Texaco",
+        "start": 37.944,
+        "end": 38.398
+      },
+      {
+        "text": "tuvo",
+        "start": 38.45,
+        "end": 38.672
+      },
+      {
+        "text": "una",
+        "start": 38.735,
+        "end": 38.872
+      },
+      {
+        "text": "refinería",
+        "start": 38.936,
+        "end": 39.485
+      },
+      {
+        "text": "que",
+        "start": 39.548,
+        "end": 39.632
+      },
+      {
+        "text": "abrió",
+        "start": 39.664,
+        "end": 39.918
+      },
+      {
+        "text": "en",
+        "start": 39.991,
+        "end": 40.055
+      },
+      {
+        "text": "1965",
+        "start": 40.118,
+        "end": 42.007
+      },
+      {
+        "text": "y",
+        "start": 42.303,
+        "end": 42.377
+      },
+      {
+        "text": "en",
+        "start": 42.45,
+        "end": 42.514
+      },
+      {
+        "text": "2002",
+        "start": 42.556,
+        "end": 43.327
+      },
+      {
+        "text": "refinaba",
+        "start": 43.622,
+        "end": 44.055
+      },
+      {
+        "text": "unos",
+        "start": 44.108,
+        "end": 44.298
+      },
+      {
+        "text": "17,000",
+        "start": 44.36,
+        "end": 45.237
+      },
+      {
+        "text": "barriles",
+        "start": 45.289,
+        "end": 45.754
+      },
+      {
+        "text": "diarios.",
+        "start": 45.796,
+        "end": 46.366
+      },
+      {
+        "text": "No",
+        "start": 46.768,
+        "end": 46.947
+      },
+      {
+        "text": "usaba",
+        "start": 46.989,
+        "end": 47.337
+      },
+      {
+        "text": "el",
+        "start": 47.369,
+        "end": 47.421
+      },
+      {
+        "text": "crudo",
+        "start": 47.485,
+        "end": 47.78
+      },
+      {
+        "text": "de",
+        "start": 47.823,
+        "end": 47.886
+      },
+      {
+        "text": "Petén:",
+        "start": 47.929,
+        "end": 48.456
+      },
+      {
+        "text": "el",
+        "start": 48.804,
+        "end": 48.941
+      },
+      {
+        "text": "suyo",
+        "start": 49.026,
+        "end": 49.353
+      },
+      {
+        "text": "llegaba",
+        "start": 49.385,
+        "end": 49.775
+      },
+      {
+        "text": "por",
+        "start": 49.828,
+        "end": 49.944
+      },
+      {
+        "text": "barco.",
+        "start": 49.997,
+        "end": 50.471
+      },
+      {
+        "text": "En",
+        "start": 50.781,
+        "end": 50.918
+      },
+      {
+        "text": "2002",
+        "start": 50.961,
+        "end": 51.562
+      },
+      {
+        "text": "dejó",
+        "start": 51.625,
+        "end": 51.836
+      },
+      {
+        "text": "de",
+        "start": 51.889,
+        "end": 51.942
+      },
+      {
+        "text": "procesar",
+        "start": 51.984,
+        "end": 52.481
+      },
+      {
+        "text": "y",
+        "start": 52.522,
+        "end": 52.575
+      },
+      {
+        "text": "cerró.",
+        "start": 52.639,
+        "end": 53.166
+      },
+      {
+        "text": "Texaco",
+        "start": 53.461,
+        "end": 53.937
+      },
+      {
+        "text": "dijo",
+        "start": 53.979,
+        "end": 54.19
+      },
+      {
+        "text": "que",
+        "start": 54.232,
+        "end": 54.296
+      },
+      {
+        "text": "la",
+        "start": 54.338,
+        "end": 54.401
+      },
+      {
+        "text": "planta",
+        "start": 54.443,
+        "end": 54.802
+      },
+      {
+        "text": "era",
+        "start": 54.844,
+        "end": 54.971
+      },
+      {
+        "text": "obsoleta",
+        "start": 54.992,
+        "end": 55.531
+      },
+      {
+        "text": "y",
+        "start": 55.572,
+        "end": 55.604
+      },
+      {
+        "text": "no",
+        "start": 55.657,
+        "end": 55.773
+      },
+      {
+        "text": "era",
+        "start": 55.826,
+        "end": 55.984
+      },
+      {
+        "text": "rentable.",
+        "start": 56.048,
+        "end": 56.755
+      },
+      {
+        "text": "El",
+        "start": 57.103,
+        "end": 57.241
+      },
+      {
+        "text": "viceministro",
+        "start": 57.282,
+        "end": 57.852
+      },
+      {
+        "text": "de",
+        "start": 57.895,
+        "end": 57.958
+      },
+      {
+        "text": "Energía",
+        "start": 57.99,
+        "end": 58.411
+      },
+      {
+        "text": "dijo",
+        "start": 58.475,
+        "end": 58.686
+      },
+      {
+        "text": "que",
+        "start": 58.729,
+        "end": 58.791
+      },
+      {
+        "text": "le",
+        "start": 58.823,
+        "end": 58.887
+      },
+      {
+        "text": "salía",
+        "start": 58.919,
+        "end": 59.246
+      },
+      {
+        "text": "más",
+        "start": 59.309,
+        "end": 59.467
+      },
+      {
+        "text": "barato",
+        "start": 59.52,
+        "end": 59.879
+      },
+      {
+        "text": "importar",
+        "start": 59.921,
+        "end": 60.322
+      },
+      {
+        "text": "el",
+        "start": 60.354,
+        "end": 60.407
+      },
+      {
+        "text": "producto",
+        "start": 60.46,
+        "end": 60.924
+      },
+      {
+        "text": "ya",
+        "start": 61.03,
+        "end": 61.156
+      },
+      {
+        "text": "refinado.",
+        "start": 61.23,
+        "end": 62.011
+      },
+      {
+        "text": "Desde",
+        "start": 62.467,
+        "end": 62.741
+      },
+      {
+        "text": "entonces",
+        "start": 62.773,
+        "end": 63.195
+      },
+      {
+        "text": "el",
+        "start": 63.3,
+        "end": 63.406
+      },
+      {
+        "text": "combustible",
+        "start": 63.469,
+        "end": 64.029
+      },
+      {
+        "text": "llega",
+        "start": 64.049,
+        "end": 64.419
+      },
+      {
+        "text": "ya",
+        "start": 64.504,
+        "end": 64.683
+      },
+      {
+        "text": "hecho.",
+        "start": 64.757,
+        "end": 65.264
+      },
+      {
+        "text": "Buques",
+        "start": 65.665,
+        "end": 66.013
+      },
+      {
+        "text": "tanque",
+        "start": 66.077,
+        "end": 66.372
+      },
+      {
+        "text": "lo",
+        "start": 66.414,
+        "end": 66.488
+      },
+      {
+        "text": "descargan",
+        "start": 66.54,
+        "end": 66.963
+      },
+      {
+        "text": "en",
+        "start": 67.016,
+        "end": 67.058
+      },
+      {
+        "text": "terminales",
+        "start": 67.1,
+        "end": 67.691
+      },
+      {
+        "text": "de",
+        "start": 67.723,
+        "end": 67.776
+      },
+      {
+        "text": "las",
+        "start": 67.818,
+        "end": 67.945
+      },
+      {
+        "text": "dos",
+        "start": 67.998,
+        "end": 68.135
+      },
+      {
+        "text": "costas.",
+        "start": 68.198,
+        "end": 68.799
+      },
+      {
+        "text": "En",
+        "start": 69.2,
+        "end": 69.369
+      },
+      {
+        "text": "2023,",
+        "start": 69.39,
+        "end": 70.731
+      },
+      {
+        "text": "el",
+        "start": 70.805,
+        "end": 70.921
+      },
+      {
+        "text": "86.6 %",
+        "start": 70.984,
+        "end": 73.085
+      },
+      {
+        "text": "de",
+        "start": 73.137,
+        "end": 73.19
+      },
+      {
+        "text": "los",
+        "start": 73.232,
+        "end": 73.337
+      },
+      {
+        "text": "hidrocarburos",
+        "start": 73.369,
+        "end": 74.024
+      },
+      {
+        "text": "que",
+        "start": 74.065,
+        "end": 74.14
+      },
+      {
+        "text": "Guatemala",
+        "start": 74.182,
+        "end": 74.667
+      },
+      {
+        "text": "importó",
+        "start": 74.71,
+        "end": 75.226
+      },
+      {
+        "text": "vino",
+        "start": 75.301,
+        "end": 75.585
+      },
+      {
+        "text": "de",
+        "start": 75.638,
+        "end": 75.713
+      },
+      {
+        "text": "Estados",
+        "start": 75.755,
+        "end": 76.155
+      },
+      {
+        "text": "Unidos.",
+        "start": 76.229,
+        "end": 76.821
+      },
+      {
+        "text": "Lo",
+        "start": 77.285,
+        "end": 77.401
+      },
+      {
+        "text": "más",
+        "start": 77.433,
+        "end": 77.549
+      },
+      {
+        "text": "grande",
+        "start": 77.581,
+        "end": 77.897
+      },
+      {
+        "text": "de",
+        "start": 77.95,
+        "end": 78.024
+      },
+      {
+        "text": "esa",
+        "start": 78.076,
+        "end": 78.245
+      },
+      {
+        "text": "cuenta:",
+        "start": 78.287,
+        "end": 78.868
+      },
+      {
+        "text": "unos",
+        "start": 79.164,
+        "end": 79.395
+      },
+      {
+        "text": "17.5 millones de",
+        "start": 79.438,
+        "end": 81.485
+      },
+      {
+        "text": "barriles",
+        "start": 81.549,
+        "end": 81.982
+      },
+      {
+        "text": "de",
+        "start": 82.024,
+        "end": 82.066
+      },
+      {
+        "text": "gasolinas",
+        "start": 82.108,
+        "end": 82.689
+      },
+      {
+        "text": "y",
+        "start": 82.847,
+        "end": 82.911
+      },
+      {
+        "text": "14",
+        "start": 82.985,
+        "end": 83.385
+      },
+      {
+        "text": "millones",
+        "start": 83.449,
+        "end": 83.882
+      },
+      {
+        "text": "de",
+        "start": 83.924,
+        "end": 83.976
+      },
+      {
+        "text": "diésel.",
+        "start": 84.029,
+        "end": 84.567
+      },
+      {
+        "text": "Solo",
+        "start": 85.033,
+        "end": 85.318
+      },
+      {
+        "text": "en",
+        "start": 85.35,
+        "end": 85.403
+      },
+      {
+        "text": "enero",
+        "start": 85.465,
+        "end": 85.761
+      },
+      {
+        "text": "y",
+        "start": 85.793,
+        "end": 85.814
+      },
+      {
+        "text": "febrero",
+        "start": 85.877,
+        "end": 86.278
+      },
+      {
+        "text": "de",
+        "start": 86.331,
+        "end": 86.395
+      },
+      {
+        "text": "2025,",
+        "start": 86.436,
+        "end": 87.704
+      },
+      {
+        "text": "importar",
+        "start": 87.862,
+        "end": 88.305
+      },
+      {
+        "text": "derivados",
+        "start": 88.357,
+        "end": 88.843
+      },
+      {
+        "text": "costó",
+        "start": 88.906,
+        "end": 89.181
+      },
+      {
+        "text": "780.6 millones de",
+        "start": 89.245,
+        "end": 91.852
+      },
+      {
+        "text": "dólares.",
+        "start": 91.915,
+        "end": 92.558
+      },
+      {
+        "text": "De",
+        "start": 92.968,
+        "end": 93.105
+      },
+      {
+        "text": "esos",
+        "start": 93.147,
+        "end": 93.369
+      },
+      {
+        "text": "tanques,",
+        "start": 93.442,
+        "end": 93.991
+      },
+      {
+        "text": "las",
+        "start": 94.129,
+        "end": 94.266
+      },
+      {
+        "text": "pipas",
+        "start": 94.319,
+        "end": 94.582
+      },
+      {
+        "text": "lo",
+        "start": 94.624,
+        "end": 94.709
+      },
+      {
+        "text": "llevan",
+        "start": 94.73,
+        "end": 94.973
+      },
+      {
+        "text": "por",
+        "start": 95.015,
+        "end": 95.12
+      },
+      {
+        "text": "carretera",
+        "start": 95.173,
+        "end": 95.659
+      },
+      {
+        "text": "hasta",
+        "start": 95.69,
+        "end": 95.88
+      },
+      {
+        "text": "las",
+        "start": 95.933,
+        "end": 96.029
+      },
+      {
+        "text": "gasolineras:",
+        "start": 96.081,
+        "end": 96.947
+      },
+      {
+        "text": "diésel,",
+        "start": 97.199,
+        "end": 97.875
+      },
+      {
+        "text": "súper",
+        "start": 98.033,
+        "end": 98.488
+      },
+      {
+        "text": "y",
+        "start": 98.54,
+        "end": 98.561
+      },
+      {
+        "text": "regular.",
+        "start": 98.646,
+        "end": 99.353
+      },
+      {
+        "text": "Así",
+        "start": 99.8,
+        "end": 100.106
+      },
+      {
+        "text": "queda",
+        "start": 100.159,
+        "end": 100.359
+      },
+      {
+        "text": "la",
+        "start": 100.412,
+        "end": 100.475
+      },
+      {
+        "text": "ruta",
+        "start": 100.549,
+        "end": 100.782
+      },
+      {
+        "text": "entera:",
+        "start": 100.803,
+        "end": 101.33
+      },
+      {
+        "text": "pozos",
+        "start": 101.489,
+        "end": 101.869
+      },
+      {
+        "text": "dentro",
+        "start": 101.922,
+        "end": 102.249
+      },
+      {
+        "text": "de",
+        "start": 102.291,
+        "end": 102.333
+      },
+      {
+        "text": "un",
+        "start": 102.396,
+        "end": 102.449
+      },
+      {
+        "text": "parque",
+        "start": 102.513,
+        "end": 102.787
+      },
+      {
+        "text": "nacional",
+        "start": 102.829,
+        "end": 103.294
+      },
+      {
+        "text": "en",
+        "start": 103.346,
+        "end": 103.399
+      },
+      {
+        "text": "Petén,",
+        "start": 103.452,
+        "end": 103.99
+      },
+      {
+        "text": "un",
+        "start": 104.285,
+        "end": 104.381
+      },
+      {
+        "text": "tubo",
+        "start": 104.444,
+        "end": 104.729
+      },
+      {
+        "text": "que",
+        "start": 104.771,
+        "end": 104.855
+      },
+      {
+        "text": "bajaba",
+        "start": 104.898,
+        "end": 105.215
+      },
+      {
+        "text": "el",
+        "start": 105.246,
+        "end": 105.299
+      },
+      {
+        "text": "crudo",
+        "start": 105.362,
+        "end": 105.636
+      },
+      {
+        "text": "hasta",
+        "start": 105.689,
+        "end": 105.858
+      },
+      {
+        "text": "el",
+        "start": 105.879,
+        "end": 105.922
+      },
+      {
+        "text": "Caribe",
+        "start": 105.975,
+        "end": 106.375
+      },
+      {
+        "text": "y",
+        "start": 106.513,
+        "end": 106.618
+      },
+      {
+        "text": "hoy",
+        "start": 106.66,
+        "end": 106.776
+      },
+      {
+        "text": "no",
+        "start": 106.893,
+        "end": 106.987
+      },
+      {
+        "text": "lo",
+        "start": 107.04,
+        "end": 107.115
+      },
+      {
+        "text": "lleva,",
+        "start": 107.146,
+        "end": 107.579
+      },
+      {
+        "text": "y",
+        "start": 107.875,
+        "end": 107.916
+      },
+      {
+        "text": "una",
+        "start": 107.98,
+        "end": 108.095
+      },
+      {
+        "text": "gasolina",
+        "start": 108.138,
+        "end": 108.624
+      },
+      {
+        "text": "que",
+        "start": 108.687,
+        "end": 108.793
+      },
+      {
+        "text": "hace",
+        "start": 108.835,
+        "end": 109.035
+      },
+      {
+        "text": "el",
+        "start": 109.056,
+        "end": 109.12
+      },
+      {
+        "text": "camino",
+        "start": 109.183,
+        "end": 109.563
+      },
+      {
+        "text": "al",
+        "start": 109.595,
+        "end": 109.636
+      },
+      {
+        "text": "revés.",
+        "start": 109.7,
+        "end": 110.228
+      },
+      {
+        "text": "Un",
+        "start": 110.861,
+        "end": 111.009
+      },
+      {
+        "text": "crudo",
+        "start": 111.072,
+        "end": 111.378
+      },
+      {
+        "text": "que",
+        "start": 111.431,
+        "end": 111.515
+      },
+      {
+        "text": "casi",
+        "start": 111.589,
+        "end": 111.854
+      },
+      {
+        "text": "no",
+        "start": 111.959,
+        "end": 112.085
+      },
+      {
+        "text": "da",
+        "start": 112.138,
+        "end": 112.223
+      },
+      {
+        "text": "gasolina",
+        "start": 112.275,
+        "end": 112.856
+      },
+      {
+        "text": "y",
+        "start": 113.077,
+        "end": 113.152
+      },
+      {
+        "text": "la",
+        "start": 113.235,
+        "end": 113.299
+      },
+      {
+        "text": "única",
+        "start": 113.363,
+        "end": 113.647
+      },
+      {
+        "text": "refinería,",
+        "start": 113.7,
+        "end": 114.418
+      },
+      {
+        "text": "apagada",
+        "start": 114.64,
+        "end": 115.188
+      },
+      {
+        "text": "en",
+        "start": 115.241,
+        "end": 115.294
+      },
+      {
+        "text": "2002.",
+        "start": 115.336,
+        "end": 116.898
+      },
+      {
+        "text": "Por",
+        "start": 117.367,
+        "end": 117.546
+      },
+      {
+        "text": "eso",
+        "start": 117.589,
+        "end": 117.747
+      },
+      {
+        "text": "la",
+        "start": 117.81,
+        "end": 117.873
+      },
+      {
+        "text": "ruta",
+        "start": 117.958,
+        "end": 118.169
+      },
+      {
+        "text": "termina",
+        "start": 118.211,
+        "end": 118.559
+      },
+      {
+        "text": "aquí:",
+        "start": 118.591,
+        "end": 119.045
+      },
+      {
+        "text": "casi",
+        "start": 119.393,
+        "end": 119.636
+      },
+      {
+        "text": "todo",
+        "start": 119.741,
+        "end": 119.984
+      },
+      {
+        "text": "lo",
+        "start": 120.037,
+        "end": 120.111
+      },
+      {
+        "text": "que",
+        "start": 120.164,
+        "end": 120.238
+      },
+      {
+        "text": "entra",
+        "start": 120.301,
+        "end": 120.522
+      },
+      {
+        "text": "al",
+        "start": 120.544,
+        "end": 120.607
+      },
+      {
+        "text": "tanque",
+        "start": 120.681,
+        "end": 121.029
+      },
+      {
+        "text": "ya",
+        "start": 121.103,
+        "end": 121.209
+      },
+      {
+        "text": "viene",
+        "start": 121.261,
+        "end": 121.515
+      },
+      {
+        "text": "refinado",
+        "start": 121.568,
+        "end": 122.063
+      },
+      {
+        "text": "de",
+        "start": 122.106,
+        "end": 122.159
+      },
+      {
+        "text": "afuera.",
+        "start": 122.19,
+        "end": 122.813
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        4.5,
+        26.2333,
+        69.0
+      ]
+    },
+    "seguir": {
+      "t": 59.0333,
+      "dur": 3.0
+    },
+    "pie": "Fuentes: CEPAL, MEM, DGH, Prensa Libre · Mapa: OpenStreetMap, Natural Earth, Mapzen · Esquema genérico",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 118.5667,
+      "frase": "Hay petróleo, pero casi todo lo del tanque se refinó afuera.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ],
+      "nota": "Empieza por la Parte 1 · fijada en mi perfil"
+    },
+    "etiqueta": {
+      "texto": "Parte 3/3",
+      "t": 3.0,
+      "hasta": 118.5667
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "gasolinera": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "estilo": "contorno",
+      "sonido": "amb-ciudad",
+      "protagonista": "estacion",
+      "piezas": [
+        {
+          "id": "estacion",
+          "tipo": "gasolinera",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "islas": 3,
+          "carros": 4,
+          "personas": 5,
+          "corte": true,
+          "pipa": true,
+          "ciclo": true,
+          "semilla": 1
+        },
+        {
+          "id": "barrio",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.5,
+          "radio_m": 260,
+          "semilla": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "carros cargan combustible en una gasolinera cualquiera de ciudad; una pipa descarga a los tanques bajo tierra",
+        "quien": "despachadores y conductores genéricos (≥ 2, sin rostro)",
+        "con_que": "islas de bombas con mangueras, techo, tanques enterrados, pipa",
+        "se_mueve": "carros que entran y salen, la manguera que despacha, la pipa que descarga",
+        "sostiene": [
+          {
+            "que": "estación con marquesina, islas de bombas y tanques",
+            "hecho": "visual-gasolinera-h01"
+          },
+          {
+            "que": "la manguera llena el tanque del carro",
+            "hecho": "visual-gasolinera-h02"
+          },
+          {
+            "que": "la pipa descarga en la estación",
+            "hecho": "visual-gasolinera-h03"
+          },
+          {
+            "que": "sin marca, color ni logo; tanques en corte como convención",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Abre el video (gancho en el cuadro 0: la manguera llena un tanque) y vuelve en el cierre (C3D13). Aviso «Esquema»."
+    },
+    "crudo": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-selva",
+      "protagonista": "campo",
+      "piezas": [
+        {
+          "id": "campo",
+          "tipo": "campopetrolero",
+          "lugar": [
+            0,
+            0
+          ],
+          "corte": true,
+          "pozos": 8,
+          "bombas": true,
+          "personas": 3,
+          "camion": true,
+          "faldon_m": 200,
+          "semilla": 3
+        }
+      ],
+      "escena": {
+        "que_pasa": "un campo petrolero en selva baja saca crudo pesado (16° API) que corre hacia la salida del tubo",
+        "quien": "operarios genéricos (≥ 2)",
+        "con_que": "balancines, tanques, camión",
+        "se_mueve": "los balancines cabecean y el crudo corre en pulsos hacia la salida",
+        "sostiene": [
+          {
+            "que": "campo en selva y humedal, pozos desperdigados, sin rótulo Xan",
+            "hecho": "visual-crudo-h01"
+          },
+          {
+            "que": "el crudo sale del campo por el tubo hacia el Caribe",
+            "hecho": "oleoducto-h27"
+          },
+          {
+            "que": "crudo pesado 16° API con mucho azufre",
+            "hecho": "combustibles-h21"
+          },
+          {
+            "que": "el crudo pesado rinde muy poca gasolina",
+            "hecho": "visual-crudo-h04"
+          },
+          {
+            "que": "balancines, operarios y el camión",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Recordatorio en UNA frase de lo que contaron las partes 1 y 2 (el crudo de Petén y su tubo al Caribe). Es un campo genérico: no se rotula «Xan» (pedido: «el crudo pesado de Guatemala»)."
+    },
+    "asfalto": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "estilo": "contorno",
+      "sonido": "amb-campo",
+      "protagonista": "obra",
+      "piezas": [
+        {
+          "id": "obra",
+          "tipo": "asfaltado",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "largo_m": 160,
+          "avance": 0.15,
+          "pipa": true,
+          "personas": 6,
+          "rastrillos": false,
+          "semilla": 3
+        }
+      ],
+      "escena": {
+        "que_pasa": "una cuadrilla tiende asfalto en una carretera: la pipa riega la liga, el volteo vacía la mezcla en la tolva, la pavimentadora tiende y la aplanadora compacta",
+        "quien": "cuadrilla genérica (≥ 2)",
+        "con_que": "pipa de liga, volteo, pavimentadora, aplanadora",
+        "se_mueve": "el tramo asfaltado avanza; la aplanadora va y viene",
+        "sostiene": [
+          {
+            "que": "el volteo descarga mezcla caliente en la tolva",
+            "hecho": "visual-asfalto-h01"
+          },
+          {
+            "que": "la pavimentadora tiende la capa",
+            "hecho": "visual-asfalto-h02"
+          },
+          {
+            "que": "la pipa riega la liga delante",
+            "hecho": "visual-asfalto-h03"
+          },
+          {
+            "que": "la aplanadora va y viene detrás",
+            "hecho": "visual-asfalto-h04"
+          },
+          {
+            "que": "en 2022, 40 % del crudo de Perenco iba a asfalto y 60 % se exportaba",
+            "hecho": "combustibles-h13"
+          },
+          {
+            "que": "la carretera y la cuadrilla",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "refineria": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-fabrica",
+      "protagonista": "planta",
+      "piezas": [
+        {
+          "id": "planta",
+          "tipo": "refineria",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "torres": 1,
+          "tanques": 6,
+          "personas": 6,
+          "operando": true,
+          "apagada": false,
+          "semilla": 1
+        },
+        {
+          "id": "entorno",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 700,
+          "semilla": 4
+        }
+      ],
+      "escena": {
+        "que_pasa": "la refinería de Texaco, km 64.5 de la antigua carretera a Puerto Quetzal, procesa crudo de 1965 a 2002 y se apaga",
+        "quien": "operarios genéricos (≥ 2), sin contarlos",
+        "con_que": "torres de destilación, hornos, tanques, tubería, antorcha",
+        "se_mueve": "humo y antorcha encendidos, pulsos por la tubería; en el cierre todo se apaga y queda quieto",
+        "sostiene": [
+          {
+            "que": "planta tierra adentro en Escuintla, sin mar",
+            "hecho": "visual-refineria-h01"
+          },
+          {
+            "que": "ducto de entrada del crudo traído por barco",
+            "hecho": "visual-refineria-h02"
+          },
+          {
+            "que": "una sola torre atmosférica, tanques y unidades menores",
+            "hecho": "visual-refineria-h03"
+          },
+          {
+            "que": "operarios genéricos",
+            "hecho": "visual-refineria-h07"
+          },
+          {
+            "que": "se apaga en 2002",
+            "hecho": "combustibles-h20"
+          },
+          {
+            "que": "humo y antorcha de una planta operando",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Rótulo genérico «Refinería · Escuintla» por la verificación de lugar combustibles-lugar-refineria-texaco; el aspecto es genérico hasta la referencia visual."
+    },
+    "terminal": {
+      "escala": "esquema",
+      "receta": "costa",
+      "estilo": "contorno",
+      "sonido": "amb-costa",
+      "protagonista": "descarga",
+      "piezas": [
+        {
+          "id": "descarga",
+          "tipo": "terminalpetrolera",
+          "lugar": [
+            0,
+            -200
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "tanques": 6,
+          "barco": true,
+          "cargando": false,
+          "personas": 4,
+          "semilla": 7,
+          "sentido": "descargar",
+          "llegar": 0,
+          "descargar": 0,
+          "nivel": 0.15,
+          "pipas": 0
+        },
+        {
+          "id": "pipa-1",
+          "tipo": "actor",
+          "objeto": "pipa",
+          "pose": "rodar",
+          "claves": [
+            {
+              "t": 94.1333,
+              "s": 0
+            },
+            {
+              "t": 98.0333,
+              "s": 50
+            }
+          ],
+          "puntos": [
+            [
+              -216,
+              -223
+            ],
+            [
+              -208,
+              -250
+            ],
+            [
+              -208,
+              -258
+            ],
+            [
+              -227,
+              -258
+            ]
+          ],
+          "lev_m": 5.12
+        },
+        {
+          "id": "pipa-2",
+          "tipo": "actor",
+          "objeto": "pipa",
+          "pose": "rodar",
+          "claves": [
+            {
+              "t": 95.0,
+              "s": 0
+            },
+            {
+              "t": 98.0333,
+              "s": 38
+            }
+          ],
+          "puntos": [
+            [
+              -202,
+              -223
+            ],
+            [
+              -202,
+              -258
+            ],
+            [
+              -227,
+              -258
+            ]
+          ],
+          "lev_m": 5.12
+        },
+        {
+          "id": "pipa-3",
+          "tipo": "actor",
+          "objeto": "pipa",
+          "pose": "rodar",
+          "claves": [
+            {
+              "t": 95.7,
+              "s": 0
+            },
+            {
+              "t": 98.0333,
+              "s": 26
+            }
+          ],
+          "puntos": [
+            [
+              -188,
+              -223
+            ],
+            [
+              -188,
+              -258
+            ],
+            [
+              -227,
+              -258
+            ]
+          ],
+          "lev_m": 5.12
+        }
+      ],
+      "escena": {
+        "que_pasa": "un buque tanque atraca y descarga combustible ya refinado a los tanques de una terminal en la costa",
+        "quien": "operarios genéricos del muelle (≥ 2)",
+        "con_que": "buque tanque, conducto de descarga, tanques y pipas",
+        "se_mueve": "el barco llega, los pulsos van del barco a los tanques, los tanques se llenan y las pipas salen de la terminal por la carretera",
+        "sostiene": [
+          {
+            "que": "buque tanque genérico que atraca y descarga",
+            "hecho": "visual-terminal-h01"
+          },
+          {
+            "que": "descarga, tanques y luego pipas",
+            "hecho": "visual-terminal-h04"
+          },
+          {
+            "que": "conducto genérico del barco a los tanques",
+            "hecho": "visual-terminal-h05"
+          },
+          {
+            "que": "tanques cilíndricos separados (número ilustrativo)",
+            "hecho": "visual-terminal-h06"
+          },
+          {
+            "que": "86.6 % de lo importado vino de EE.UU. en 2023",
+            "hecho": "combustibles-h03"
+          },
+          {
+            "que": "terminal sin nombre ni marca",
+            "generico": true
+          },
+          {
+            "que": "las pipas salen cargadas de la terminal hacia las gasolineras",
+            "hecho": "visual-pipas-h05"
+          }
+        ]
+      },
+      "notas": "Terminal genérica sin puerto ni marca; los pulsos van del barco a los tanques."
+    },
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 10,
+      "estilo": "contorno",
+      "protagonista": "oleo-trazo",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "hasta_orden": 3,
+          "grosor": 2.2
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos",
+          "orilla": true
+        },
+        {
+          "id": "oleo-trazo",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.7778,
+              17.5338
+            ],
+            [
+              -90.1685,
+              16.3328
+            ],
+            [
+              -90.04164,
+              15.86389
+            ],
+            [
+              -88.6118,
+              15.6866
+            ]
+          ],
+          "color": "acento",
+          "ancho_px": 12,
+          "brillo": true
+        }
+      ],
+      "lugares": {
+        "xan": {
+          "nombre": "Campo Xan",
+          "lon": -90.7778,
+          "lat": 17.5338
+        },
+        "piedras-negras": {
+          "nombre": "Terminal Piedras Negras",
+          "lon": -88.6118,
+          "lat": 15.6866
+        },
+        "refineria-texaco": {
+          "nombre": "Antigua refinería Texaco",
+          "lon": -90.7889,
+          "lat": 13.9334
+        }
+      },
+      "mapa_razon": "La serie entera es una ruta que cruza el país: el crudo bajaba de Petén por un tubo al Caribe y el combustible ya hecho entra por la costa; ese ida y vuelta de lado a lado solo se entiende desde arriba.",
+      "notas": "El mismo mundo de país de las partes 1 y 2 (set guatemala, relieve x10, frontera con vecinos, ríos de orden 3, lagunas con orilla; trazo del oleoducto de la parte 2, aviso «Traza esquemática»). La entrada del combustible se dibuja solo con un punto de entrada verificado (dudas_visuales); si no lo hay, el mapa muestra la ida y la vuelta se cuenta en la terminal. Pie: OpenStreetMap, Natural Earth."
+    }
+  },
+  "tramos": [
+    {
+      "id": "gasolinera-1",
+      "mundo": "gasolinera",
+      "desde": 0.0,
+      "hasta": 14.4,
+      "camara": [
+        {
+          "mira": "estacion.centro",
+          "azimut": 350,
+          "elevacion": 26,
+          "dist_m": 95,
+          "t": 0.0
+        },
+        {
+          "mira": "estacion.tanques",
+          "azimut": 340,
+          "elevacion": 30,
+          "dist_m": 115,
+          "t": 4.3
+        },
+        {
+          "mira": "estacion.centro",
+          "azimut": 335,
+          "elevacion": 24,
+          "dist_m": 85,
+          "t": 6.6
+        },
+        {
+          "mira": "estacion.centro",
+          "azimut": 325,
+          "elevacion": 30,
+          "dist_m": 105,
+          "t": 11.4
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "estacion.pipa"
+        },
+        {
+          "t": 0.0,
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "estacion",
+          "nombre": "descargar",
+          "de": 0,
+          "a": 1,
+          "sfx": "filtracion"
+        },
+        {
+          "t": 0.0,
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "estacion",
+          "nombre": "despachar",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "estacion",
+          "nombre": "despachar",
+          "de": 0,
+          "a": 1,
+          "t": 6.6
+        },
+        {
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "estacion",
+          "nombre": "descargar",
+          "de": 0,
+          "a": 1,
+          "t": 11.4
+        }
+      ]
+    },
+    {
+      "id": "crudo-2",
+      "mundo": "crudo",
+      "desde": 14.4,
+      "hasta": 26.2333,
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 30,
+          "elevacion": 34,
+          "dist_m": 420,
+          "t": 14.4
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 15,
+          "elevacion": 18,
+          "dist_m": 260,
+          "t": 19.0333
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 0,
+          "elevacion": 14,
+          "dist_m": 220,
+          "t": 25.9667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 14.4,
+          "dur": 6,
+          "tipo": "fase",
+          "pieza": "campo",
+          "nombre": "operar",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh"
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "asfalto-3",
+      "mundo": "asfalto",
+      "desde": 26.2333,
+      "hasta": 34.7667,
+      "camara": [
+        {
+          "mira": "obra.obra",
+          "azimut": 28,
+          "elevacion": 24,
+          "dist_m": 200,
+          "t": 26.2333
+        },
+        {
+          "mira": [
+            -26.5,
+            0.0
+          ],
+          "dist_m": 80.0,
+          "azimut": 40,
+          "elevacion": 18,
+          "mira_lev_m": 3.1,
+          "t": 30.0
+        },
+        {
+          "mira": "obra.obra",
+          "azimut": 10,
+          "elevacion": 22,
+          "dist_m": 180,
+          "t": 34.3333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 26.2333,
+          "tipo": "fase",
+          "pieza": "obra",
+          "nombre": "asfaltar",
+          "de": 0.15,
+          "a": 0.7,
+          "dur": 8.085
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "refineria-4",
+      "mundo": "refineria",
+      "desde": 34.7667,
+      "hasta": 62.4667,
+      "camara": [
+        {
+          "mira": "planta.planta",
+          "azimut": 270,
+          "elevacion": 32,
+          "dist_m": 460,
+          "t": 34.7667
+        },
+        {
+          "mira": "planta.planta",
+          "azimut": 255,
+          "elevacion": 22,
+          "dist_m": 300,
+          "t": 43.6333
+        },
+        {
+          "mira": "planta.entrada",
+          "azimut": 245,
+          "elevacion": 26,
+          "dist_m": 300,
+          "t": 46.7667
+        },
+        {
+          "mira": "planta.entrada",
+          "azimut": 238,
+          "elevacion": 26,
+          "dist_m": 320,
+          "t": 51.6333
+        },
+        {
+          "mira": "planta.planta",
+          "azimut": 225,
+          "elevacion": 30,
+          "dist_m": 420,
+          "t": 53.4667
+        },
+        {
+          "mira": "planta.planta",
+          "azimut": 215,
+          "elevacion": 36,
+          "dist_m": 520,
+          "t": 62.0
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "planta.entrada",
+          "t": 48.8
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "planta",
+          "nombre": "apagar",
+          "de": 0,
+          "a": 1,
+          "sfx": "apagon",
+          "t": 51.6333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "planta.planta",
+          "texto": "Texaco: obsoleta y no rentable",
+          "t": 53.2,
+          "hasta": 59.1
+        },
+        {
+          "lugar": "planta.planta",
+          "texto": "Viceministro: más barato importar refinado",
+          "alto": 190,
+          "t": 56.8667,
+          "hasta": 62.0667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "terminal-5",
+      "mundo": "terminal",
+      "desde": 62.4667,
+      "hasta": 99.8,
+      "camara": [
+        {
+          "mira": "descarga.orilla",
+          "azimut": 290,
+          "elevacion": 36,
+          "dist_m": 600,
+          "t": 62.4667
+        },
+        {
+          "mira": [
+            73.0,
+            -208.2
+          ],
+          "dist_m": 250.0,
+          "azimut": 300,
+          "elevacion": 24,
+          "mira_lev_m": 12.0,
+          "t": 68.8
+        },
+        {
+          "mira": "descarga.barco",
+          "azimut": 300,
+          "elevacion": 28,
+          "dist_m": 220,
+          "t": 75.3
+        },
+        {
+          "mira": "descarga.orilla",
+          "azimut": 280,
+          "elevacion": 34,
+          "dist_m": 450,
+          "t": 77.3
+        },
+        {
+          "mira": "descarga.salida",
+          "azimut": 270,
+          "elevacion": 26,
+          "dist_m": 140,
+          "t": 84.8
+        },
+        {
+          "mira": "descarga.salida",
+          "azimut": 230,
+          "elevacion": 24,
+          "dist_m": 130,
+          "t": 92.7667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 62.4667,
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "descarga",
+          "nombre": "llegar",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh"
+        },
+        {
+          "dur": 6,
+          "tipo": "fase",
+          "pieza": "descarga",
+          "nombre": "descargar",
+          "de": 0,
+          "a": 0.4,
+          "t": 65.6667
+        },
+        {
+          "t": 69.0,
+          "tipo": "fase",
+          "pieza": "descarga",
+          "nombre": "descargar",
+          "de": 0.4,
+          "a": 1,
+          "dur": 15.567
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "descarga.salida",
+          "t": 94.1333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "mapa-6",
+      "mundo": "mapa",
+      "desde": 99.8,
+      "hasta": 117.3667,
+      "camara": [
+        {
+          "mira": [
+            -90.2,
+            15.7
+          ],
+          "dist_km": 1320,
+          "azimut": 0,
+          "elevacion": 64,
+          "t": 99.8
+        },
+        {
+          "mira": [
+            -90.3,
+            15.4
+          ],
+          "dist_km": 1100,
+          "azimut": 0,
+          "elevacion": 52,
+          "t": 110.8667
+        },
+        {
+          "mira": [
+            -90.2,
+            15.7
+          ],
+          "dist_km": 1295,
+          "azimut": 0,
+          "elevacion": 60,
+          "t": 116.9
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "xan",
+          "t": 101.5
+        },
+        {
+          "dur": 3,
+          "tipo": "trazar",
+          "trazo": "oleo-trazo",
+          "sfx": "marcador",
+          "t": 104.3
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "refineria-texaco",
+          "t": 113.2333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "xan",
+          "texto": "Pozos de Petén",
+          "sub": "Parque Nacional Laguna del Tigre",
+          "t": 101.2333,
+          "hasta": 116.9667
+        },
+        {
+          "lugar": "piedras-negras",
+          "texto": "Terminal en el Caribe",
+          "sub": "el tubo, hoy sin crudo",
+          "t": 105.4333,
+          "hasta": 116.9667
+        },
+        {
+          "lugar": "refineria-texaco",
+          "texto": "Refinería · Escuintla",
+          "sub": "apagada",
+          "t": 113.0,
+          "hasta": 116.9667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "gasolinera-7",
+      "mundo": "gasolinera",
+      "desde": 117.3667,
+      "hasta": 125.6333,
+      "camara": [
+        {
+          "mira": "estacion.tanques",
+          "azimut": 340,
+          "elevacion": 30,
+          "dist_m": 110,
+          "t": 117.3667
+        },
+        {
+          "mira": "estacion.isla-1",
+          "azimut": 355,
+          "elevacion": 22,
+          "dist_m": 44,
+          "t": 119.4
+        },
+        {
+          "mira": "estacion.centro",
+          "azimut": 350,
+          "elevacion": 26,
+          "dist_m": 95,
+          "t": 122.8
+        }
+      ],
+      "eventos": [
+        {
+          "t": 117.3667,
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "estacion",
+          "nombre": "salir",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    }
+  ]
+}

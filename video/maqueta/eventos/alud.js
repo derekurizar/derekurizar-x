@@ -56,7 +56,21 @@
       const L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, tu = (B[0] - A[0]) / L, tv = (B[1] - A[1]) / L;
       return { P, tu, tv, nu: -tv, nv: tu };
     };
-    const esp = (s) => 4.0 + 1.5 * liso(SP - 20, SP + 30, s);           // espesor (m) en la ladera y en el llano
+    // 2026-12-05 (crítica de capital1541): en el pueblo el depósito es una capa más delgada (las casas y la torre asoman)
+    const esp = (s) => 4.0 + 1.5 * liso(SP - 20, SP + 30, s) - 2.6 * liso(SH - 30, SH + 0.35 * e.lr, s);
+    const ruido = (a, b, cel, k) => {
+      const fx = a / cel, fy = b / cel, ix = Math.floor(fx), iy = Math.floor(fy), tx = fx - ix, ty = fy - iy;
+      const v = (p, q) => hz((p & 4095) * 4099 + (q & 4095), k), sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty);
+      return (v(ix, iy) * (1 - sx) + v(ix + 1, iy) * sx) * (1 - sy) + (v(ix, iy + 1) * (1 - sx) + v(ix + 1, iy + 1) * sx) * sy;
+    };
+    // la orilla irregular (2026-12-05): en el llano cada lado entra y sale (lenguas y bahías), y la punta se parte en
+    // dedos; en la ladera el lodo va encajonado y la orilla apenas cambia. Nada de óvalo liso.
+    const irr = (s) => 0.25 + 0.75 * liso(SP - 30, SP + 40, s);
+    const borde = (s, w) => {
+      const l = w < 0 ? 0 : 1;
+      return 1 - irr(s) * (0.30 * ruido(s, 977 * l, 26, 81 + l) + 0.12 * ruido(s, 977 * l, 8, 83 + l));
+    };
+    const punta = (s, w, hws) => liso(-3, 5, SF - s - (8 + 34 * ruido(w * Math.max(hws, 10), 0, 18, 85)) * liso(SH, SF, s));
     // cuánto lodo hay a `d` m detrás del frente en s (0 = nada; > 1 = la cabeza abultada)
     const A = (d, s) => {
       if (d <= 0) return 0;
@@ -68,14 +82,20 @@
     const lateral = (w) => Math.pow(Math.max(0, 1 - w * w), 0.55);
     // el espesor (m locales) en (s, w) con el frente en sf
     const grueso = (s, w, hws, sf, tr, ola, k) => {
-      const d = sf - (s + CONVEXO * hws * w * w), a = A(d, s), f = lateral(w);
+      const we = w / borde(s, w), d = sf - (s + CONVEXO * hws * w * w), a = A(d, s) * punta(s, w, hws), f = lateral(we);
       return { th: (esp(s) * k * f * a + ola * a * f * Math.exp(-Math.max(0, d) / 70)) - 3.0 * (1 - Math.min(1, a)) - 0.25, a, d };
     };
 
     // ---- los tonos (del estilo; los de la falda donde aplica)
     const cTierra = lin(COL.tierra_media).lerp(tonos.arena, 0.35);
-    const cLodo = lin(COL.tierra_media).lerp(tonos.asfalto, 0.42).multiplyScalar(oscuro ? 1.25 : noche ? 1.1 : 0.9);
-    const cLodo2 = cLodo.clone().lerp(tonos.muro, 0.25).multiplyScalar(0.82);
+    // el depósito (2026-12-05): café de tierra con manchas de arena clara y grava (`deposito: "arena"` = más arena), no un
+    // gris liso; el tono es genérico (ninguna fuente dice el color del lodo)
+    const arenoso = e.deposito === "arena";
+    const cLodo = lin(COL.tierra_media).lerp(tonos.techo, 0.3).lerp(tonos.asfalto, arenoso ? 0.2 : 0.1)
+      .multiplyScalar(oscuro ? 1.3 : noche ? 1.2 : 0.86);
+    const cLodo2 = cLodo.clone().lerp(tonos.linea, 0.3).multiplyScalar(0.72);
+    const cArena = cLodo.clone().lerp(lin(COL.tierra_alta).lerp(tonos.arena, 0.5), arenoso ? 0.6 : 0.45)
+      .lerp(tonos.asfalto, arenoso ? 0.15 : 0.04).multiplyScalar(noche && !oscuro ? 1.05 : 1.08);
     const cEspuma = cTierra.clone().lerp(tonos.arena, 0.45).multiplyScalar(oscuro ? 1.25 : 1.05);
     if (noche) cEspuma.lerp(lin(COL.acento), 0.22);
     const cFresca = lin(COL.tierra_alta).lerp(cTierra, 0.45).multiplyScalar(oscuro ? 1.1 : 0.95);
@@ -90,11 +110,6 @@
     const NS = Math.max(2, Math.ceil(SF / PASO) + 1), NV = NS * NW;
     const XY = new Float32Array(NV * 2), G = new Float32Array(NV), S = new Float32Array(NS), HW = new Float32Array(NS);
     const GC = new Float32Array(NS), K = new Float32Array(NV), base = new Float32Array(NV * 3), FR = new Float32Array(NV);
-    const ruido = (a, b, cel, k) => {
-      const fx = a / cel, fy = b / cel, ix = Math.floor(fx), iy = Math.floor(fy), tx = fx - ix, ty = fy - iy;
-      const v = (p, q) => hz((p & 4095) * 4099 + (q & 4095), k), sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty);
-      return (v(ix, iy) * (1 - sx) + v(ix + 1, iy) * sx) * (1 - sy) + (v(ix, iy + 1) * (1 - sx) + v(ix + 1, iy + 1) * sx) * sy;
-    };
     for (let j = 0; j < NS; j++) {
       const s = Math.min(SF, j * PASO), F = marco(s), h = hw(s);
       S[j] = s; HW[j] = h; GC[j] = suelo(F.P[0], F.P[1]);
@@ -102,8 +117,11 @@
         const w = -1 + 2 * i / (NW - 1), u = F.P[0] + F.nu * w * h, v = F.P[1] + F.nv * w * h, q = j * NW + i;
         const [x, y] = W2(u, v); XY[q * 2] = x; XY[q * 2 + 1] = y; G[q] = suelo(u, v);
         const n1 = ruido(s, w * h, 11, 31), n2 = ruido(s, w * h, 4, 32);
-        K[q] = 0.82 + 0.3 * n1 + 0.12 * n2;
-        const c = cLodo.clone().lerp(cLodo2, Math.min(1, Math.max(0, 1.2 * n1 - 0.1))).multiplyScalar(0.92 + 0.16 * n2);
+        const llano = liso(SP - 10, SP + 40, s), n3 = ruido(s, w * h, 30, 33), n4 = ruido(s, w * h, 2.2, 34);
+        K[q] = 0.82 + 0.3 * n1 + 0.12 * n2 + llano * (0.35 * (n2 - 0.5) + 0.25 * (n4 - 0.5));   // montículos y grava
+        const c = cLodo.clone().lerp(cLodo2, Math.min(1, Math.max(0, 1.2 * n1 - 0.1)))
+          .lerp(cArena, llano * Math.min(0.75, Math.max(0, 2.2 * n3 - (arenoso ? 0.5 : 0.95))))
+          .multiplyScalar(0.84 + 0.16 * n2 + 0.14 * llano * (n4 - 0.5) * 2);
         const fr = 1 - liso(18, 40, s); FR[q] = fr;
         base[q * 3] = c.r; base[q * 3 + 1] = c.g; base[q * 3 + 2] = c.b;
       }
@@ -164,6 +182,24 @@
       cosas.push({ clase: "roca", r: (sx + sy + sz) / 5, w: (hz(k, 65) - 0.5) * 1.4, dl: 2 + 16 * hz(k, 66), sp, rest: Math.min(SF - 8, sp + 10 + 50 * hz(k, 67)),
         q0: qIni(k, 68), pueblo: true, partes: [parte("caja", [sx, sy, sz], [0, 0, 0], tono(cAdobe, 70, k))] });
     }
+    // los bloques de piedra y los troncos que quedan sobre el depósito (2026-12-05, `bloques`): llegan con la cabeza y se
+    // quedan medio enterrados por todo el lóbulo, hasta cerca de la orilla
+    const cBasalto = cRoca.clone().lerp(tonos.linea, 0.35).multiplyScalar(oscuro ? 1.1 : 0.8);
+    for (let i = 0; i < Math.max(0, e.bloques | 0); i++) {
+      const k = 700 + i, rest = SH - 0.15 * e.lr + (SF - 10 - SH + 0.15 * e.lr) * Math.pow(hz(k, 71), 0.8);
+      const w = (hz(k, 72) - 0.5) * 1.7, sp = Math.max(SP * 0.5, rest - 40 - 120 * hz(k, 73));
+      if (hz(k, 74) < 0.3) {                                                // un tronco tendido
+        const Lt = 5 + 7 * hz(k, 75), rt = 0.22 + 0.18 * hz(k, 76);
+        cosas.push({ clase: "suelto", w, dl: 1 + 10 * hz(k, 77), sp, rest, alto: rt * 2, deposito: true,
+          q0: new THREE.Quaternion().setFromEuler(new THREE.Euler(0.12 * (hz(k, 78) - 0.5), TAU * hz(k, 79), 0)), giro: (hz(k, 80) - 0.5) * 0.02,
+          partes: [parte("tronco", [rt, Lt, rt], [0, 0, 0], tono(cTronco, 81, k), [Math.PI / 2, 0, 0]),
+            parte("raiz", [rt * 3, rt * 2.2, rt * 3], [0, 0, Lt / 2], tono(cTronco, 82, k).lerp(cTierra, 0.4))] });
+      } else {                                                                // un bloque de piedra oscura
+        const rr = 1.2 + 2.6 * Math.pow(hz(k, 83), 1.5);
+        cosas.push({ clase: "roca", r: rr, w, dl: 2 + 14 * hz(k, 84), sp, rest, q0: qIni(k, 85), deposito: true,
+          partes: [parte("roca", [rr, rr * (0.55 + 0.3 * hz(k, 88)), rr * (0.7 + 0.35 * hz(k, 89))], [0, 0, 0], tono(cBasalto, 90, k))] });
+      }
+    }
     let NT = 0; for (const c of cosas) for (const p of c.partes) NT += p.v.length / 9;
     const gd = new THREE.BufferGeometry(), dpos = new Float32Array(NT * 9), dcol = new Float32Array(NT * 9);
     gd.setAttribute("position", new THREE.BufferAttribute(dpos, 3)); gd.setAttribute("color", new THREE.BufferAttribute(dcol, 3));
@@ -176,7 +212,7 @@
       for (let q = 0; q < NV; q++) { const d = Math.hypot(XY[q * 2] - c.x, XY[q * 2 + 1] - c.y); if (d < dm) { dm = d; mejor = q; } }
       if (mejor >= 0 && dm <= 8 * M) casasQ.push({ i, q: mejor, alto: c.alto_m / (e.tamano || 1) });
     });
-    return { e, lodo, restos, pos, col, dpos, dcol, NS, NV, XY, G, S, HW, GC, K, base, FR, cosas, M, W2, suelo, marco, hw, grueso, A, esp, ph, FD, casasQ,
+    return { e, lodo, restos, borde, irr, lateral, pos, col, dpos, dcol, NS, NV, XY, G, S, HW, GC, K, base, FR, cosas, M, W2, suelo, marco, hw, grueso, A, esp, ph, FD, casasQ,
       cEspuma, cFresca, tmp: { m: new THREE.Matrix4(), q: new THREE.Quaternion(), q2: new THREE.Quaternion(), v: new THREE.Vector3(), ax: new THREE.Vector3(), s: new THREE.Vector3() } };
   }
 
@@ -201,7 +237,7 @@
         const ola = 0.32 * flujo * Math.sin(0.33 * s - 5.5 * tr + 2.6 * w + 6 * K[q]);
         const R = P.grueso(s, w, h, sf, tr, ola, K[q]);
         let z = G[q] + R.th * M;
-        if (aC > 0) { const lw = 1 - w * w * w * w, fondo = G[q] - M; z = Math.max(z, fondo + (nivel - fondo) * lw); }
+        if (aC > 0 && R.a > 0.02) { const we = w / P.borde(s, w), lw = Math.max(0, 1 - we * we * we * we) * (1 - 0.7 * P.irr(s) * (1 - P.lateral(we))), fondo = G[q] - M; z = Math.max(z, fondo + (nivel - fondo) * lw); }
         pos[q * 3] = XY[q * 2]; pos[q * 3 + 1] = z; pos[q * 3 + 2] = -XY[q * 2 + 1];
         AA[q] = R.a; DD[q] = R.d;
       }
@@ -266,7 +302,8 @@
         continue;
       }
       if (lleva <= 0) continue;
-      const s = Math.min(c.sp + lleva, c.rest), parado = liso(0, 20, sf - c.dl - c.rest), Sp = superficie(P, s, c.w * 0.85, sf, tr, x);
+      const s = Math.min(c.sp + lleva, c.rest), parado = liso(0, 20, sf - c.dl - c.rest);
+      const wc = c.deposito ? c.w * 0.92 * P.borde(s, c.w) : c.w * 0.85, Sp = superficie(P, s, wc, sf, tr, x);
       if (Sp.a <= 0.05) continue;
       if (c.clase === "roca") {
         const ax = ejeMundo(Sp.F); tmp.q.setFromAxisAngle(ax, -(s - c.sp) / c.r).multiply(c.q0);

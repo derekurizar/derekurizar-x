@@ -1,0 +1,1225 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "mapa",
+      "secuencia": 1,
+      "protagonista": "frontera",
+      "texto": "En Guatemala, Petén es casi todo llano y Huehuetenango casi todo montaña.",
+      "titular": {
+        "kicker": "PETÉN · HUEHUETENANGO",
+        "texto": "Uno llano, el otro montaña"
+      },
+      "camara": [
+        {
+          "mira": [
+            -90.682,
+            16.124
+          ],
+          "dist_km": 585,
+          "azimut": 200,
+          "elevacion": 24
+        },
+        {
+          "mira": [
+            -90.7,
+            16.1
+          ],
+          "azimut": 205,
+          "elevacion": 32,
+          "dist_km": 560,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "flores",
+          "sfx": "grave"
+        },
+        {
+          "dice": "Huehuetenango",
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "huehuetenango"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Petén",
+          "lugar": "flores",
+          "texto": "Petén"
+        },
+        {
+          "dice": "Huehuetenango",
+          "lugar": "huehuetenango",
+          "texto": "Huehuetenango"
+        }
+      ],
+      "hechos_voz": [
+        "placas-h14",
+        "peten-h03"
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "El 97.5 % de Petén está debajo de 500 metros. Y el 83.4 % de Huehuetenango, arriba de 1,000.",
+      "camara": [
+        {
+          "dice": "de Petén",
+          "mira": "flores",
+          "azimut": 195,
+          "elevacion": 40,
+          "dist_km": 420,
+          "para": true
+        },
+        {
+          "dice": "el 83.4 % de Huehuetenango",
+          "al": "fin",
+          "mira": "huehuetenango",
+          "azimut": 200,
+          "elevacion": 30,
+          "dist_km": 300
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "El 97.5 % de Petén",
+          "dur": 2.6,
+          "tipo": "resaltar",
+          "lugar": "poptun"
+        },
+        {
+          "dice": "el 83.4 % de Huehuetenango",
+          "dur": 2.6,
+          "tipo": "resaltar",
+          "lugar": "todos-santos-cuchumatan"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "El 97.5 % de Petén",
+          "valor": "97.5 %",
+          "rotulo": "de Petén, debajo de 500 metros",
+          "cifra": "relieve-c01",
+          "fuente": "Relieve Mapzen, medición propia",
+          "dura": 5.0
+        },
+        {
+          "dice": "el 83.4 % de Huehuetenango",
+          "valor": "83.4 %",
+          "rotulo": "de Huehuetenango, arriba de 1,000 metros",
+          "cifra": "relieve-c03",
+          "fuente": "Relieve Mapzen, medición propia"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "selva-llana",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Petén es una meseta baja de caliza, con la selva encima y un suelo delgado y pedregoso.",
+      "hechos": [
+        "peten-h01",
+        "peten-h05"
+      ],
+      "camara": [
+        {
+          "mira": "llanura.sumidero",
+          "azimut": 20,
+          "elevacion": 26,
+          "dist_m": 520
+        },
+        {
+          "dice": "suelo delgado y pedregoso",
+          "al": "fin",
+          "mira": "llanura.corte",
+          "azimut": 10,
+          "elevacion": 12,
+          "dist_m": 300
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "llanura.sumidero",
+          "texto": "Petén",
+          "sub": "Esquema",
+          "dura": 2.6
+        },
+        {
+          "dice": "suelo delgado y pedregoso",
+          "lugar": "llanura.corte",
+          "texto": "Suelo delgado sobre caliza"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "una meseta baja de caliza",
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "pieza": "llanura",
+          "sfx": "hojas"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "selva-llana",
+      "texto": "Cuando llueve fuerte, pocos ríos corren por encima: la mayor parte del agua se mete bajo tierra, por la roca porosa.",
+      "hechos": [
+        "peten-h02",
+        "peten-h07"
+      ],
+      "camara": [
+        {
+          "dice": "se mete bajo tierra",
+          "mira": "llanura.corte",
+          "azimut": 8,
+          "elevacion": 10,
+          "dist_m": 345,
+          "para": true
+        },
+        {
+          "dice": "por la roca porosa",
+          "al": "fin",
+          "mira": "llanura.sumidero",
+          "azimut": 0,
+          "elevacion": 10,
+          "dist_m": 220
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Cuando llueve fuerte",
+          "dur": 5.0,
+          "tipo": "fase",
+          "pieza": "llanura",
+          "nombre": "lluvia",
+          "de": 0,
+          "a": 1,
+          "sfx": "filtracion"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "se mete bajo tierra",
+          "lugar": "llanura.corte",
+          "texto": "El agua baja por la roca",
+          "dura": 2.5
+        },
+        {
+          "dice": "por la roca porosa",
+          "lugar": "llanura.sumidero",
+          "texto": "Pozo de caliza hundida",
+          "alto": 190
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "meseta-alta",
+      "transicion": "corte",
+      "texto": "En Huehuetenango, la sierra de los Cuchumatanes sube hasta 3,837 metros. Arriba hay otra meseta, alta y fría, de pasto, pinos y ovejas.",
+      "hechos": [
+        "huehue-h24",
+        "huehue-h03",
+        "visual-meseta-alta-h01",
+        "visual-meseta-alta-h03",
+        "visual-meseta-alta-h07"
+      ],
+      "camara": [
+        {
+          "mira": "meseta.meseta",
+          "azimut": 270,
+          "elevacion": 20,
+          "dist_m": 365
+        },
+        {
+          "dice": "Arriba hay otra meseta",
+          "mira": "meseta.meseta",
+          "azimut": 250,
+          "elevacion": 24,
+          "dist_m": 700,
+          "para": true
+        },
+        {
+          "dice": "pinos y ovejas",
+          "al": "fin",
+          "mira": "meseta.rebano",
+          "azimut": 240,
+          "elevacion": 16,
+          "dist_m": 150
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "meseta.borde",
+          "texto": "Cuchumatanes",
+          "sub": "Esquema",
+          "dura": 2.8
+        },
+        {
+          "dice": "pinos y ovejas",
+          "lugar": "meseta.rebano",
+          "texto": "Ovejas en la meseta",
+          "dura": 2.2
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "3,837 metros",
+          "valor": "3,837",
+          "rotulo": "metros: la cumbre de la sierra",
+          "cifra": "huehue-c01",
+          "dura": 4.0
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Arriba hay otra meseta",
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "meseta.meseta",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "meseta-alta",
+      "texto": "Y su roca también es caliza. Las dos nacieron en el fondo del mar. ¿Qué levantó a una y dejó abajo a la otra?",
+      "hechos": [
+        "huehue-h23",
+        "huehue-h04",
+        "peten-h19"
+      ],
+      "camara": [
+        {
+          "dice": "Las dos nacieron en el fondo del mar",
+          "mira": "meseta.roca",
+          "azimut": 215,
+          "elevacion": 18,
+          "dist_m": 290,
+          "para": true
+        },
+        {
+          "dice": "¿Qué levantó a una",
+          "al": "fin",
+          "mira": "meseta.borde",
+          "azimut": 270,
+          "elevacion": 16,
+          "dist_m": 700
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "también es caliza",
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "meseta.roca",
+          "sfx": "foco"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Y su roca también es caliza",
+          "lugar": "meseta.roca",
+          "texto": "Caliza"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "fondo-mar",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Un mar poco hondo fue dejando capa sobre capa en su fondo. Después, el agua se retiró.",
+      "hechos": [
+        "peten-h19",
+        "huehue-h04"
+      ],
+      "camara": [
+        {
+          "mira": "caliza.centro",
+          "azimut": 40,
+          "elevacion": 55,
+          "dist_m": 1900
+        },
+        {
+          "dice": "el agua se retiró",
+          "al": "fin",
+          "mira": "caliza.centro",
+          "azimut": 50,
+          "elevacion": 55,
+          "dist_m": 1900
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "caliza",
+          "nombre": "mar",
+          "curva": "lineal",
+          "sfx": "crecida"
+        },
+        {
+          "dice": "el agua se retiró",
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "caliza",
+          "nombre": "emerger",
+          "curva": "lineal"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "caliza.mar",
+          "texto": "Mar poco hondo",
+          "sub": "Esquema",
+          "dura": 2.6
+        },
+        {
+          "dice": "en su fondo",
+          "lugar": "caliza.centro",
+          "texto": "Capas de caliza",
+          "dura": 3.0
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "fondo-mar",
+      "texto": "Junto a los Cuchumatanes pasa la falla del Polochic, parte del límite entre la placa de Norteamérica y la del Caribe. Se deslizan de lado, entre 17 y 20 milímetros al año.",
+      "hechos": [
+        "placas-h02",
+        "placas-h03",
+        "placas-h04"
+      ],
+      "camara": [
+        {
+          "dice": "Se deslizan de lado",
+          "al": "fin",
+          "mira": "caliza.falla",
+          "azimut": 30,
+          "elevacion": 36,
+          "dist_m": 2000
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "pasa la falla del Polochic",
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "sfx": "grave",
+          "pieza": "caliza"
+        },
+        {
+          "dice": "Se deslizan de lado",
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "caliza",
+          "nombre": "deslizar",
+          "sfx": "roce"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "parte del límite",
+          "lugar": "caliza.falla",
+          "texto": "Falla",
+          "sub": "parte del límite entre placas"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "entre 17 y 20 milímetros al año",
+          "valor": "17 a 20",
+          "rotulo": "milímetros al año, de lado",
+          "cifra": "placas-c01"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "fondo-mar",
+      "texto": "Hace menos de 7 millones de años, ese roce y una contracción dentro de la placa empezaron a levantar el bloque al norte de la falla.",
+      "hechos": [
+        "placas-h11",
+        "placas-h12",
+        "huehue-h11",
+        "placas-h10"
+      ],
+      "camara": [
+        {
+          "dice": "empezaron a levantar el bloque",
+          "al": "fin",
+          "mira": "caliza.centro",
+          "azimut": 45,
+          "elevacion": 38,
+          "dist_m": 2600
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "empezaron a levantar el bloque",
+          "dur": 3.2,
+          "tipo": "fase",
+          "pieza": "caliza",
+          "nombre": "levantar",
+          "sfx": "retumbo"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "empezaron a levantar el bloque",
+          "lugar": "caliza.bloque",
+          "texto": "Bloque que sube",
+          "alto": 60
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "Hace menos de 7 millones de años",
+          "valor": "7 millones",
+          "rotulo": "de años, a lo más",
+          "cifra": "placas-c17"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "fondo-mar",
+      "texto": "Los Cuchumatanes subieron más de 1,000 metros respecto a la sierra de Chuacús, y siguen subiendo.",
+      "hechos": [
+        "huehue-h10"
+      ],
+      "camara": [
+        {
+          "dice": "y siguen subiendo",
+          "al": "fin",
+          "mira": "caliza.escalon",
+          "azimut": 60,
+          "elevacion": 26,
+          "dist_m": 1500
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Los Cuchumatanes subieron",
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "pieza": "caliza"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "más de 1,000 metros",
+          "valor": "+1,000",
+          "rotulo": "metros respecto a la sierra de Chuacús",
+          "cifra": "huehue-c15",
+          "fuente": "Brocard et al., 2021"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "fondo-mar",
+      "texto": "Petén quedó lejos de esa falla: su caliza sigue casi plana, parte de la plataforma de Yucatán.",
+      "hechos": [
+        "peten-h04",
+        "placas-h15",
+        "placas-h16"
+      ],
+      "camara": [
+        {
+          "dice": "su caliza sigue casi plana",
+          "al": "fin",
+          "mira": "caliza.llanura",
+          "azimut": 150,
+          "elevacion": 34,
+          "dist_m": 1500
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "su caliza sigue casi plana",
+          "dur": 2.6,
+          "tipo": "resaltar",
+          "lugar": "caliza.llanura",
+          "sfx": "foco"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "su caliza sigue casi plana",
+          "lugar": "caliza.llanura",
+          "texto": "Llanura que se quedó abajo"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "mapa",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Por eso, la caliza que nació bajo el mar hoy es selva baja en Petén y una sierra de más de 3,000 metros en Huehuetenango.",
+      "final": "La misma roca de mar: abajo en Petén, arriba en los Cuchumatanes.",
+      "hechos": [
+        "placas-h14",
+        "peten-h19",
+        "huehue-h04"
+      ],
+      "camara": [
+        {
+          "mira": [
+            -90.682,
+            16.124
+          ],
+          "dist_km": 560,
+          "azimut": 205,
+          "elevacion": 26
+        },
+        {
+          "dice": "una sierra de más de 3,000 metros",
+          "al": "fin",
+          "mira": [
+            -90.682,
+            16.124
+          ],
+          "dist_km": 585,
+          "azimut": 200,
+          "elevacion": 24
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "selva baja en Petén",
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "flores",
+          "sfx": "papel"
+        },
+        {
+          "dice": "una sierra de más de 3,000 metros",
+          "dur": 2.6,
+          "tipo": "resaltar",
+          "lugar": "huehuetenango"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "flores",
+          "texto": "Petén"
+        },
+        {
+          "lugar": "huehuetenango",
+          "texto": "Huehuetenango"
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "papel",
+    "razon": "El global es el del mapa, que lleva la idea visual: papel dibuja el relieve en capas de cartulina, así que la altura se cuenta en hojas (Petén una o dos, los Cuchumatanes una pila) sin leyenda ni números en el 3D. El segundo mejor es color (tinta por altura y sol, en three.js y 12–16× más barato), pero pinta la altura con una rampa que hay que leer y no hace sentir el apilado; el mapa solo usa frontera, resaltar, etiqueta y medida, que Blender dibuja. Las escenas de cerca van en three.js: selva-llana y meseta-alta en dia (dos lugares reales vistos de cerca con su sol y su sombra; contorno, el segundo, las volvería una reconstrucción y no lo son), y fondo-mar en contorno porque es un tiempo que ya no existe (el mar que cubría las dos) y la línea de tinta dice que es lámina; plano, el segundo, lo contaría como corte técnico y es el estilo del video de ayer.",
+    "confianza": "alta",
+    "candidatos": [
+      "papel",
+      "color"
+    ],
+    "propuesta_por_mundo": {
+      "mapa": "papel",
+      "selva-llana": "dia",
+      "meseta-alta": "dia",
+      "fondo-mar": "contorno"
+    }
+  },
+  "idea_visual": "La misma caliza que nació bajo el mar: en Petén se quedó abajo como una llanura de selva y en Huehuetenango un bloque la subió junto a una falla hasta más de tres mil metros; el mapa en capas de papel lo cuenta sin leyenda (una hoja en Petén, una pila de hojas en los Cuchumatanes).",
+  "protagonista": "caliza",
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 8,
+      "estilo": "papel",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": false
+        }
+      ],
+      "protagonista": "frontera",
+      "mapa_razon": "Lo que se cuenta es el relieve de dos departamentos enteros, uno que ocupa un tercio del país casi plano y otro apilado de sierra: solo desde arriba se ven los dos y su diferencia a la vez.",
+      "notas": "Abre (gancho) y cierra (C3D13: el cierre vuelve al mundo del gancho). Lugares del set: flores, todos-santos-cuchumatan, huehuetenango, poptun. Fuente del relieve en el pie. Cada frase en el mapa enciende algo: resaltar Flores, resaltar Huehuetenango, etiquetas con cifras respaldadas.",
+      "sonido": "ninguno"
+    },
+    "selva-llana": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "llano",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-selva",
+      "piezas": [
+        {
+          "id": "llanura",
+          "tipo": "llanuracaliza",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano_m": 400,
+          "densidad_dosel": 0.92,
+          "emergentes": 0.12,
+          "sumidero": true,
+          "corte": true,
+          "personas": 0,
+          "lluvia": 0,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "llanura",
+      "notas": "Pieza b2 (llanuracaliza, id «llanura»). Aviso «Esquema»; nombres genéricos.",
+      "escena": {
+        "que_pasa": "la selva crece sobre una meseta baja de caliza con lomas suaves; llueve y el agua no corre por encima: entra por la roca porosa y baja a cavidades; un pozo de caliza hundida guarda agua",
+        "quien": "nadie",
+        "con_que": "nada: la roca, el agua y la selva",
+        "se_mueve": "las copas se mecen, cae la lluvia, el agua baja por las grietas del corte y sube en el pozo",
+        "sostiene": [
+          {
+            "que": "meseta baja de caliza con lomas suaves",
+            "hecho": "peten-h01"
+          },
+          {
+            "que": "la lluvia se mete bajo tierra; pocos ríos en la superficie",
+            "hecho": "peten-h02"
+          },
+          {
+            "que": "caliza porosa con sumideros y cavernas",
+            "hecho": "peten-h07"
+          },
+          {
+            "que": "suelo delgado y pedregoso",
+            "hecho": "peten-h05"
+          },
+          {
+            "que": "selva de hoja ancha con algunas palmas sobre la llanura",
+            "hecho": "visual-selva-llana-h01"
+          },
+          {
+            "que": "el pozo de caliza hundida en corte, con agua en el fondo",
+            "hecho": "visual-selva-llana-h04"
+          },
+          {
+            "que": "capas de caliza casi horizontales en el canto del corte",
+            "hecho": "visual-selva-llana-h05"
+          },
+          {
+            "que": "altura del dosel, especies y densidad de la selva",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un pedazo cualquiera de la llanura de Petén: el mecanismo del agua que se mete en la caliza, no un sitio con nombre"
+      }
+    },
+    "meseta-alta": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "meseta",
+          "tipo": "mesetaalta",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "profundidad_barranco": 180,
+          "afloramientos": 28,
+          "arboles": 180,
+          "casas": 7,
+          "ovejas": 40,
+          "vehiculos": 2,
+          "nubes": 6,
+          "parcelas": 6,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "meseta",
+      "notas": "Pieza mesetaalta (id «meseta»). Nombres genéricos. Nubes altas, caída empinada sin cota ni pared vertical, río sin nombre, roca clara sin bandas.",
+      "escena": {
+        "que_pasa": "una meseta alta y casi plana de pasto y roca que cruza una carretera, con parcelas, casas chicas y un rebaño que pasta; el borde cae empinado a un barranco con un río abajo",
+        "quien": "nadie",
+        "con_que": "la carretera con carros que pasan, cercos de piedra, corral",
+        "se_mueve": "las ovejas pastan, los carros pasan por la carretera, el río corre abajo y las nubes altas pasan",
+        "sostiene": [
+          {
+            "que": "meseta alta y plana que recorre la carretera",
+            "hecho": "huehue-h03"
+          },
+          {
+            "que": "la roca de la meseta es caliza",
+            "hecho": "huehue-h23"
+          },
+          {
+            "que": "pasto bajo con manchones de pino y junípero",
+            "hecho": "visual-meseta-alta-h01"
+          },
+          {
+            "que": "suelo rocoso con roca clara entre el pasto",
+            "hecho": "visual-meseta-alta-h02"
+          },
+          {
+            "que": "ovejas en rebaño con su pastora",
+            "hecho": "visual-meseta-alta-h03"
+          },
+          {
+            "que": "cercos de piedra con agaves",
+            "hecho": "visual-meseta-alta-h04"
+          },
+          {
+            "que": "parcelas de papa, habas y trigo",
+            "hecho": "visual-meseta-alta-h05"
+          },
+          {
+            "que": "casas chicas con corral",
+            "hecho": "visual-meseta-alta-h06"
+          },
+          {
+            "que": "ambiente frío de planicie alta",
+            "hecho": "visual-meseta-alta-h07"
+          },
+          {
+            "que": "carretera con carros",
+            "hecho": "visual-meseta-alta-h08"
+          },
+          {
+            "que": "de día con sol",
+            "hecho": "visual-meseta-alta-h09"
+          },
+          {
+            "que": "el río que corre abajo, sin nombre",
+            "hecho": "huehue-h17"
+          },
+          {
+            "que": "la caída al barranco, sin cota",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "la meseta de los Cuchumatanes en genérico: se cuenta la altura y la roca, no un paraje con nombre"
+      }
+    },
+    "fondo-mar": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "mar",
+      "estilo": "contorno",
+      "piezas": [
+        {
+          "id": "caliza",
+          "tipo": "plataformacaliza",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "capas": 5,
+          "alto_bloque": 0.8,
+          "selva": 0.85,
+          "vegetacion_meseta": 0.6,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "caliza",
+      "notas": "Pieza b1 (plataformacaliza, id «caliza»). Aviso «Esquema · no a escala»; rótulos genéricos (falla, bloque, llanura). Sin cama (mecanismo).",
+      "escena": {
+        "que_pasa": "un mar poco hondo deja capas de caliza en su fondo; el agua se retira; dos placas se deslizan de lado por una falla y el bloque junto a la falla sube como meseta mientras la llanura del otro lado se queda abajo",
+        "quien": "nadie",
+        "con_que": "nada: el mar, las capas y la falla",
+        "se_mueve": "las capas se apilan una a una, el agua baja, los dos lados de la falla corren en sentidos opuestos y el bloque sube",
+        "sostiene": [
+          {
+            "que": "capas de caliza que se apilan en el fondo de un mar poco hondo",
+            "hecho": "visual-fondo-mar-h01"
+          },
+          {
+            "que": "la pila de capas es gruesa",
+            "hecho": "visual-fondo-mar-h02"
+          },
+          {
+            "que": "el agua baja poco a poco y la región emerge",
+            "hecho": "visual-fondo-mar-h03"
+          },
+          {
+            "que": "dos lados de la falla corren en sentidos opuestos, de lado",
+            "hecho": "visual-fondo-mar-h04"
+          },
+          {
+            "que": "el bloque del lado norte de la falla sube",
+            "hecho": "visual-fondo-mar-h05"
+          },
+          {
+            "que": "sierra alta junto al valle, sin cifras en el 3D",
+            "hecho": "visual-fondo-mar-h06"
+          },
+          {
+            "que": "la llanura que queda abajo con dolinas y sin ríos",
+            "hecho": "visual-fondo-mar-h07"
+          },
+          {
+            "que": "las calizas de Petén se formaron en el mar",
+            "hecho": "peten-h19"
+          },
+          {
+            "que": "la sierra estuvo cubierta por el mar",
+            "hecho": "huehue-h04"
+          },
+          {
+            "que": "la falla es límite entre Norteamérica y Caribe",
+            "hecho": "placas-h02"
+          },
+          {
+            "que": "número y grosor de capas, forma del bloque",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un mecanismo: cómo una misma roca de mar queda abajo en un lado y arriba en el otro"
+      }
+    }
+  },
+  "pie": "Relieve: Mapzen Terrain Tiles · Límites: geoBoundaries · Lugares: © OpenStreetMap",
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g1",
+    "familia": "contraste",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, Petén es casi todo llano y Huehuetenango casi todo montaña. El 97.5 % de Petén está debajo de 500 metros. Y el 83.4 % de Huehuetenango, arriba de 1,000. Petén es una meseta baja de caliza, con la selva encima y un suelo delgado y pedregoso. Cuando llueve fuerte, pocos ríos corren por encima: la mayor parte del agua se mete bajo tierra, por la roca porosa. En Huehuetenango, la sierra de los Cuchumatanes sube hasta 3,837 metros. Arriba hay otra meseta, alta y fría, de pasto, pinos y ovejas. Y su roca también es caliza. Las dos nacieron en el fondo del mar. ¿Qué levantó a una y dejó abajo a la otra? Un mar poco hondo fue dejando capa sobre capa en su fondo. Después, el agua se retiró. Junto a los Cuchumatanes pasa la falla del Polochic, parte del límite entre la placa de Norteamérica y la del Caribe. Se deslizan de lado, entre 17 y 20 milímetros al año. Hace menos de 7 millones de años, ese roce y una contracción dentro de la placa empezaron a levantar el bloque al norte de la falla. Los Cuchumatanes subieron más de 1,000 metros respecto a la sierra de Chuacús, y siguen subiendo. Petén quedó lejos de esa falla: su caliza sigue casi plana, parte de la plataforma de Yucatán. Por eso, la caliza que nació bajo el mar hoy es selva baja en Petén y una sierra de más de 3,000 metros en Huehuetenango.",
+  "promesa": {
+    "texto": "¿Qué levantó a una y dejó abajo a la otra?",
+    "escena": 6,
+    "pago": 9
+  },
+  "no_afirmar": [
+    "Petén como «interior estable» de la placa, ni que Petén no subió por estar lejos de las placas (la voz solo dice que queda lejos de la falla)",
+    "la flexión o la curva de la Polochic, y que Petén y los Cuchumatanes estén uno a cada lado de una misma falla (el esquema es un mecanismo, no un corte del país)",
+    "el nombre «La Torre»: se dice «la cumbre de la sierra»",
+    "el desplazamiento y los muertos del terremoto de 1976",
+    "la extensión exacta de Huehuetenango (en disputa) y su altura mínima de 300 m",
+    "el glaciar de los Cuchumatanes y su área (en disputa)",
+    "una edad exacta de la superficie de Petén o del mar que cubrió las dos (se dice «durante millones de años»)",
+    "que la caliza de Petén y la de los Cuchumatanes sean la misma capa, del mismo mar o de la misma edad",
+    "la altura de Petén en 150–210 m o bajo 300 m: solo el 97.5 % debajo de 500 m",
+    "un choque de frente entre placas, o que el bloque suba solo por el deslizamiento lateral",
+    "la velocidad de subida del bloque en metros por año",
+    "Zona Reina y el norte bajo de Huehuetenango como si fueran montaña",
+    "altura del dosel, especies, roca blanca entre las raíces, ríos permanentes o ausencia total de agua en Petén; que el pozo sea un sitio con nombre o una aguada",
+    "pared vertical o profundidad del barranco, nombre del río, aspecto de la caliza que aflora, paraje con nombre, nieve o temperatura en la meseta"
+  ],
+  "palabra_clave": "Cuchumatanes",
+  "caption": {
+    "tiktok": "Cuchumatanes y Petén: por qué uno es montaña y el otro llano en Guatemala. El 97.5 % de Petén está debajo de 500 metros y el 83.4 % de Huehuetenango, arriba de 1,000 (medición propia sobre el relieve de Mapzen). Las dos mesetas son de caliza que nació en el fondo del mar. Junto a los Cuchumatanes pasa la falla del Polochic, parte del límite entre las placas de Norteamérica y del Caribe, que se deslizan 17 a 20 mm al año; en menos de 7 millones de años la sierra subió más de 1,000 metros respecto a la de Chuacús (Brocard et al.). La caliza que nació bajo el mar hoy es selva baja en Petén y una sierra de más de 3,000 metros en Huehuetenango.\n\n#Guatemala #Cuchumatanes #Petén #geografía",
+    "instagram": "Petén es casi todo llano y Huehuetenango casi todo montaña, y las dos mesetas son de la misma clase de roca: caliza que nació en el fondo del mar. El 97.5 % de Petén está debajo de 500 metros; el 83.4 % de Huehuetenango, arriba de 1,000 (medición propia sobre el relieve de Mapzen). Junto a los Cuchumatanes pasa la falla del Polochic, parte del límite entre las placas de Norteamérica y del Caribe. En los últimos 7 millones de años, ese roce y una contracción dentro de la placa subieron la sierra más de 1,000 metros respecto a la de Chuacús (Brocard et al.). Petén se quedó como parte de la plataforma de Yucatán. La caliza que nació bajo el mar hoy es selva baja en Petén y una sierra de más de 3,000 metros en Huehuetenango.\n\n#Guatemala #Cuchumatanes #Petén #geografía #geología",
+    "facebook": "¿Por qué Petén casi no tiene montañas y Huehuetenango casi no tiene llanos? Las dos mesetas son de caliza que nació en el fondo del mar. La diferencia la hizo la falla del Polochic, que pasa junto a los Cuchumatanes: es parte del límite entre las placas de Norteamérica y del Caribe, que se deslizan de lado 17 a 20 milímetros al año. Hace menos de 7 millones de años, el bloque al norte de la falla empezó a subir, y los Cuchumatanes ganaron más de 1,000 metros respecto a la sierra de Chuacús (Brocard et al.). Petén quedó lejos de esa falla y su caliza sigue casi plana: el 97.5 % del departamento está debajo de 500 metros (medición propia sobre el relieve de Mapzen). La caliza que nació bajo el mar hoy es selva baja en Petén y una sierra de más de 3,000 metros en Huehuetenango.",
+    "shorts": "Cuchumatanes y Petén: la misma roca de mar, uno montaña y el otro llano\nEl 97.5 % de Petén está debajo de 500 metros y el 83.4 % de Huehuetenango, arriba de 1,000 (medición propia, relieve Mapzen). La falla del Polochic y una contracción de la placa subieron los Cuchumatanes más de 1,000 metros respecto a la sierra de Chuacús (Brocard et al.). La caliza que nació bajo el mar hoy es selva baja en Petén y una sierra de más de 3,000 metros en Huehuetenango.\n#Shorts #Guatemala #Cuchumatanes"
+  },
+  "portada_t": "evento",
+  "portada_encuadre": {
+    "acercar": 0.5
+  },
+  "ajustes": [
+    {
+      "fecha": "2026-12-07",
+      "escena": 1,
+      "elemento": "portada_encuadre",
+      "antes": {
+        "portada_encuadre": null
+      },
+      "cambios": {
+        "acercar": 0.5
+      },
+      "quita": [],
+      "por": "m599 portada vacía"
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 5,
+      "quita": [],
+      "por": "3C11 crítico: meseta-alta vacía, M3D21 en 4:5",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "meseta.barranco",
+        "dist_m": 900,
+        "azimut": 270,
+        "elevacion": 20
+      },
+      "cambios": {
+        "mira": "meseta.meseta",
+        "dist_m": 365,
+        "azimut": 270,
+        "elevacion": 20
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 5,
+      "quita": [],
+      "por": "3C11 crítico: meseta-alta vacía, M3D21 en 4:5",
+      "elemento": "camara:2",
+      "antes": {
+        "dist_m": 300,
+        "elevacion": 20
+      },
+      "cambios": {
+        "dist_m": 150,
+        "elevacion": 16
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 crítico: meseta-alta vacía, M3D21 en 4:5",
+      "elemento": "mundos.meseta-alta.meseta",
+      "antes": {
+        "ovejas": 18,
+        "afloramientos": 14,
+        "arboles": 110
+      },
+      "cambios": {
+        "ovejas": 40,
+        "afloramientos": 28,
+        "arboles": 180
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 6,
+      "quita": [],
+      "por": "3C11 crítico: meseta-alta vacía, M3D21 en 4:5",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "Y su roca también es caliza"
+      },
+      "cambios": {
+        "dice": "también es caliza"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 5,
+      "quita": [],
+      "por": "corrección del crítico (3C14, 3C5, 3C11, 3C12)",
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": null
+      },
+      "cambios": {
+        "dura": 4.0
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 7,
+      "quita": [],
+      "por": "corrección del crítico (3C14, 3C5, 3C11, 3C12)",
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 42,
+        "dist_m": 1700
+      },
+      "cambios": {
+        "elevacion": 55,
+        "dist_m": 1900
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 7,
+      "quita": [],
+      "por": "corrección del crítico (3C14, 3C5, 3C11, 3C12)",
+      "elemento": "camara:1",
+      "antes": {
+        "elevacion": 38,
+        "dist_m": 1700
+      },
+      "cambios": {
+        "elevacion": 55,
+        "dist_m": 1900
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 8,
+      "quita": [],
+      "por": "corrección del crítico (3C14, 3C5, 3C11, 3C12)",
+      "elemento": "marcas:0",
+      "antes": {
+        "sub": "límite entre dos placas"
+      },
+      "cambios": {
+        "sub": "parte del límite entre placas"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 9,
+      "quita": [],
+      "por": "corrección del crítico (3C14, 3C5, 3C11, 3C12)",
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 30
+      },
+      "cambios": {
+        "elevacion": 38
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 10,
+      "quita": [],
+      "por": "corrección del crítico (3C14, 3C5, 3C11, 3C12)",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 1600,
+        "elevacion": 18
+      },
+      "cambios": {
+        "dist_m": 1500,
+        "elevacion": 26
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 11,
+      "quita": [],
+      "por": "corrección del crítico (3C14, 3C5, 3C11, 3C12)",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "foco"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": null,
+      "quita": [],
+      "por": "corrección del crítico (3C14, 3C5, 3C11, 3C12)",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Cuchumatanes y Petén: por qué uno es montaña y el otro llano en Guatemala. El 97.5 % de Petén está debajo de 500 metros y el 83.4 % de Huehuetenango, arriba de 1,000 (medición propia sobre el relieve de Mapzen). Las dos mesetas son de caliza que nació en el fondo del mar. Junto a los Cuchumatanes pasa la falla del Polochic, límite entre las placas de Norteamérica y del Caribe, que se deslizan 17 a 20 mm al año; en los últimos 7 millones de años la sierra subió más de 1,000 metros respecto a la de Chuacús (Brocard et al.). La caliza que nació bajo el mar hoy es selva baja en Petén y una sierra de más de 3,000 metros en Huehuetenango.\n\n#Guatemala #Cuchumatanes #Petén #geografía"
+      },
+      "cambios": {
+        "tiktok": "Cuchumatanes y Petén: por qué uno es montaña y el otro llano en Guatemala. El 97.5 % de Petén está debajo de 500 metros y el 83.4 % de Huehuetenango, arriba de 1,000 (medición propia sobre el relieve de Mapzen). Las dos mesetas son de caliza que nació en el fondo del mar. Junto a los Cuchumatanes pasa la falla del Polochic, parte del límite entre las placas de Norteamérica y del Caribe, que se deslizan 17 a 20 mm al año; en menos de 7 millones de años la sierra subió más de 1,000 metros respecto a la de Chuacús (Brocard et al.). La caliza que nació bajo el mar hoy es selva baja en Petén y una sierra de más de 3,000 metros en Huehuetenango.\n\n#Guatemala #Cuchumatanes #Petén #geografía"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 12,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Por eso, la caliza que nació bajo el mar hoy es selva baja en Petén y una sierra de más de 3,000 metros en Huehuetenango.",
+        "final": "La misma roca de mar: abajo en Petén, arriba en los Cuchumatanes."
+      },
+      "cambios": {
+        "texto": "Por eso, la caliza que nació bajo el mar hoy es selva baja en Petén y una sierra de más de 3,000 metros en Huehuetenango.",
+        "final": "La misma roca de mar: abajo en Petén, arriba en los Cuchumatanes."
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 2,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 5.3
+      },
+      "cambios": {
+        "dura": 5.0
+      },
+      "quita": [],
+      "por": "M3D5: 97.5 % y 83.4 % a la vez en pantalla"
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 4,
+      "elemento": "marcas:0",
+      "antes": {
+        "dura": 2.6
+      },
+      "cambios": {
+        "dura": 2.5
+      },
+      "quita": [],
+      "por": "M3D4: el ancla sale del cuadro cuando la cámara va al sumidero"
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-peten-plano-huehue-montanas",
+  "slug": "peten-plano-huehue-montanas",
+  "tema": "¿Por qué Petén casi no tiene montañas y Huehuetenango casi no tiene llanos?",
+  "fecha": "2026-12-07",
+  "paleta": "jade",
+  "musica": "jade-1",
+  "desde": null,
+  "modo": null,
+  "motor": "blender",
+  "duracion_s": 97.0,
+  "creditos_voz": 1437
+}

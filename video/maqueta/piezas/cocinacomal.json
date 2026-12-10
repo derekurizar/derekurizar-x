@@ -1,0 +1,141 @@
+{
+ "tipo": "cocinacomal",
+ "clase": "pieza",
+ "cuando": "cocina rural abierta donde se tortea: fogón, comal y humo; una palmea, otra voltea y junta en un canasto que cuenta tortillas; la aldea con humo",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la cocina (un lugar del mundo o [x, y] en metros en un esquema). La pieza trae su propio suelo en 70 m a la redonda (patio, milpa, aldea) y sus cerros más allá: sin `ambiente` alrededor"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde mira el frente abierto de la cocina (grados; 0 = este, 90 = norte). Corte de maqueta: el muro del frente a la cintura y la mitad del frente del techo solo armazón. De frente: azimut = rumbo + 90. El comal y el canasto de cerca: mira «<id>.comal» o «<id>.canasto», dist 3–6, elevación 20–35°; la cocina entera: mira «<id>.cocina», dist 8–12, elevación 18–28°; con la aldea detrás: dist 25–45, elevación 15–25°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = cocina de 5 × 6.6 m, techo de 2.15 a 2.75 m, comal de 0.84 m, personas de 1.7 m; una maqueta, no a escala)"
+  },
+  "canasto_n": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    30
+   ],
+   "defecto": 0,
+   "descripcion": "cuántas tortillas hay en el canasto (fraccionario: 9.5 = nueve y una partida a la mitad). Con la fase «canasto» (evento `fase` de 0 a 1) la fase manda: se ven canasto_n × fase y suben una por una; antes de que el evento empiece, su `de`. Un número que la voz dice pasa por el respaldo de las cifras"
+  },
+  "inflar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto se infla cada tortilla del comal después de voltearse («vientre de sapo»; 0 = no se infla). Con la fase «inflar» la fase manda"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    3
+   ],
+   "defecto": 2,
+   "descripcion": "mujeres genéricas sin rostro, en este orden: 1 palmea la masa en la mesa y echa la tortilla al comal; 2 voltea en el comal y junta en el canasto (genérica: la fuente describe a una sola que hace todo); 3 en cuclillas aviva el fuego en la boca del fogón. Ninguna es una persona real; su número no es un dato"
+  },
+  "aldea": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "las casas de la aldea alrededor (adobe y lámina, genéricas) con el humo que sale de sus techos, un vecino que hacha leña y otro de pie"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el tono de cada adobe y lámina, las tortillas, las matas, los árboles, los cerros y la gente"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "mujer",
+  "persona"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "cocina",
+  "azimut": 100,
+  "elevacion": 36,
+  "dist": 8.5
+ },
+ "ejemplo": {
+  "id": "cocina",
+  "tipo": "cocinacomal",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "canasto_n": 9.5,
+  "inflar": 0.7,
+  "personas": 3,
+  "aldea": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la cocina de muros de adobe (cada bloque con su junta y su tono, tiznados arriba del fogón) con el muro del frente a media pierna y la puerta con su umbral de piedra",
+  "el techo de una sola agua de lámina acanalada (hojas con óxido, tiznada sobre el fogón) sobre la mitad de atrás; al frente solo el armazón: vigas, costaneras, la solera y los horcones; un foco colgado",
+  "el fogón de barro alzado: el comal circular de barro, la olla en la otra hornilla, la boca con las brasas, los leños que entran y el humo que sale por el frente",
+  "la mesa con el guacal de masa, las bolitas listas, la jícara con agua",
+  "el canasto tejido sobre un banco, con la servilleta y las tortillas apiladas una por una (la fracción, una tortilla partida)",
+  "las tortillas que se mueven: la que se palmea en las manos, tres en el comal que se voltean y se inflan, la que va al canasto",
+  "el tablero con ollas y jarros, la tinaja, un banco, la leña apilada adentro y afuera, el tronco de rajar",
+  "tres mujeres genéricas sin rostro: una palmea en la mesa, otra atiende el comal, otra en cuclillas aviva el fuego",
+  "afuera: el patio apisonado, la milpa en cuatro parcelas, árboles, la aldea de casas de adobe y lámina con el humo de sus techos, un vecino que hacha leña, y los cerros alrededor",
+  "de noche: las brasas, la boca del fogón y el piso tibio, el foco de la cocina y las puertas y ventanas de la aldea"
+ ],
+ "animado": "cada 6 s una tortilla vuela de las manos al comal, se cuece, se voltea, se infla (inflar) y vuela al canasto; la que está en las manos se palmea y gira; el canasto cuenta con la fase «canasto» (canasto_n × fase, una por una; la fase manda) y el inflado con la fase «inflar»; las brasas tiemblan; el humo sale del comal, de la boca del fogón y de los techos de la aldea; la gente trabaja con su pose y un vecino hacha leña",
+ "gente": true,
+ "distancia_m": [
+  3,
+  45
+ ],
+ "caja_m": [
+  140,
+  140,
+  6
+ ],
+ "poses": [
+  "clasificar",
+  "atender",
+  "cuclillas",
+  "hachar",
+  "de_pie"
+ ]
+}

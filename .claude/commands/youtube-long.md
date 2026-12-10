@@ -2,6 +2,8 @@
 description: Una serie ya entregada convertida en UN video largo 16:9 para YouTube (lo único de la serie que va a YouTube: sus partes van a TikTok, Instagram y Facebook): un montaje que quita lo repetido, une los capítulos y reutiliza la voz grabada; entrega video, miniatura, capítulos, subtítulos y fuentes (uso — /youtube-long &lt;serie|ultima&gt; [sin-voz|fixture])
 ---
 
+**Las decisiones del usuario se preguntan con AskUserQuestion** (`referencias/fragmentos/preguntas.md`; usuario, 2026-12-07): el texto previo da las rutas, lo comprobado y la recomendación; la decisión va en la herramienta, nunca en una lista que termina en «dime cuál».
+
 Argumentos: `$ARGUMENTS`
 - La serie: su carpeta (`series/<fecha>-<slug>`), su slug o `ultima` (la serie completa más reciente de
   `memoria/series.json`).

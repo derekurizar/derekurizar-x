@@ -1,15 +1,17 @@
 ---
-description: Un tema contado en 2–3 partes de hasta 6 min (9:16 + 4:5, a TikTok, Instagram y Facebook; nunca a YouTube) con una investigación compartida y un plan versionado, sobre el motor /historia o /explica; cada parte se entiende sola y cierra con un puente; a YouTube va solo el video completo con /youtube-long (uso — /serie &lt;tema&gt; [2|3] [duracion:S] [explica|caso] [sin-voz|fixture]; caso = un caso complejo repartido por temas)
+description: Un tema contado en 2–3 partes de hasta 3 min (9:16 + 4:5, a TikTok, Instagram y Facebook; nunca a YouTube) con una investigación compartida y un plan versionado, sobre el motor /historia o /explica; cada parte se entiende sola y cierra con un puente; a YouTube va solo el video completo con /youtube-long (uso — /serie &lt;tema&gt; [2|3] [duracion:S] [explica|caso] [sin-voz|fixture]; caso = un caso complejo repartido por temas)
 ---
+
+**Las decisiones del usuario se preguntan con AskUserQuestion** (`referencias/fragmentos/preguntas.md`; usuario, 2026-12-07): el texto previo da las rutas, lo comprobado y la recomendación; la decisión va en la herramienta, nunca en una lista que termina en «dime cuál».
 
 Eres el coordinador de **/serie** de @DerekUrizar. Argumentos: "$ARGUMENTS".
 - `<tema>`: lo que la serie cuenta. Sin tema, pregúntalo.
-- `2` o `3`: cuántas partes (por defecto 3). **Desde el 2026-12-05 toda serie va en 2–3 partes de hasta 6 min** y las
+- `2` o `3`: cuántas partes (por defecto 3). **Desde el 2026-12-05 toda serie va en 2–3 partes; desde el 2026-12-08, de hasta 3 min** (el tope de Instagram) y las
   partes **no se suben a YouTube** (ni como Shorts): van a TikTok, Instagram y Facebook. A YouTube va solo el video
   completo, con `/youtube-long` cuando la serie esté entregada.
-- `duracion:S`: el objetivo de cada parte en segundos (`serie.py preparar … --duracion S`; por defecto 240, o 300 en caso
-  y con 2 partes; de ⌈600/M⌉ a 300: las partes juntan ≥ 600 s para que el video completo llegue a 8 min, y una parte no
-  pasa de 360 s reales).
+- `duracion:S`: el objetivo de cada parte en segundos (`serie.py preparar … --duracion S`; por defecto 150, de 90 a 150: una parte
+  no pasa de 180 s reales, con el resumen y un anuncio; la serie no junta un mínimo: lo que le falte al video de YouTube
+  para sus 8 min lo agrega `/youtube-long` con información nueva).
 - `explica`: el motor temario (/explica); sin él, /historia.
 - `caso`: modo caso (motor /historia): partes por TEMAS (`serie.py preparar … --caso`; el editor reparte los ids en `partes[].hechos`, SE10–SE12). En el Workflow, pasa `caso: true` dentro de `serie` (en la investigación y en cada parte).
 - `sin-voz`: cada parte con voz falsa (0 créditos), sin entrega ni registro.
@@ -103,6 +105,6 @@ Reglas:
   cada parte en su escena `temario_serie` (SE21; la lista de las partes la dibuja el script); cada parte abre con el sello
   «PARTE N DE M» grande 3 s (desde la 2, «Empieza por la Parte 1 · fijada en mi perfil») y luego la etiqueta chica (SE22).
   `flujo-serie.md` § «El temario y el sello».
-- Paleta y música de la serie en todas las partes (SE5); cada parte de 0.8× a 1.2× su objetivo y nunca más de 360 s
+- Paleta y música de la serie en todas las partes (SE5); cada parte de 0.8× a 1.2× su objetivo y nunca más de 180 s
   (la última suma 30 s de su resumen dentro del mismo tope; < 61 s falla, SE7). Una serie empezada antes del 2026-12-05
   sigue con sus reglas (3–5 partes de 75–110 s, caso 3–8 de 115–150 s, título de Shorts).

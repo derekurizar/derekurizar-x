@@ -77,6 +77,15 @@
           const a3 = tonos.agua.clone().lerp(L("luz"), 0.25);
           return { capas: [a1, a2, a1.clone().lerp(a3, 0.3), a2], manchas: [[a1, 3], [a3, 1], [a2, 2]], cosas: [], amp: 0.12, densidad: 0, brillos: true, sueltas: [] };
         },
+        // tortilla: discos de maíz de 10 cm, crema con manchas tostadas del comal, en capas de 2 mm (rama propia: tortilla())
+        tortilla: () => {
+          const crema = tonos.arena.clone().lerp(L("luz"), modoN ? 0.62 : 0.4).lerp(tonos.medio, 0.06);
+          const maiz = crema.clone().lerp(tonos.medio, 0.16).lerp(tonos.arena, 0.2);
+          const tost = sube(tonos.techo.clone().lerp(tonos.medio, 0.35).multiplyScalar(0.62), 1.35);
+          const osc = crema.clone().lerp(tost, 0.42).multiplyScalar(0.8);
+          return { tortilla: true, crema, maiz, tost, osc, capas: [crema], manchas: [[crema, 1]],
+            cosas: [["tortilla", crema, 3], ["tortilla", maiz, 2]], amp: 0, densidad: 0, brillos: false, sueltas: [] };
+        },
       };
 
       // ---- material de los lados: el de superficie, cortado en la altura de la pila (uTope, en y de escena)
@@ -90,6 +99,14 @@
         const P0 = PAL[p.material] ? PAL[p.material]() : PAL.basura();
         const M = metros(1), H = p.alto_m, r = p.rumbo * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r);
         const cr = Math.cos(r), sr = Math.sin(r);
+        // tortilla: la escala de lectura del disco (1 = 10 cm, el tamaño real; 2.5 = 25 cm, lo que se lee a 200 m y va con la
+        // gente a `gente_tamano` 2); el grueso de la capa (2 mm) y el alto de la pila NO cambian
+        const sD = p.material === "tortilla" ? Math.min(4, Math.max(1, +p.disco_x || 1)) : 1;
+        // disco_lejos: la escala de lectura más grande que la capa usa a lo lejos (a cada píxel, en saltos ×2 desde disco_x: el
+        // disco no baja de ≈ 11 px y no se vuelve arena ni grava); = disco_x, como siempre. Con él, lo que cae (lo dibuja crecer
+        // con `dibujar`) va al doble de disco_x como mucho, para leerse plano en el aire a 200 m
+        const sL = p.material === "tortilla" ? Math.max(sD, Math.min(16, +p.disco_lejos || sD)) : 1;
+        const sCae = sL > sD * 1.01 ? Math.min(sL, 2 * sD) : sD;
         const sem = p.semilla * 7919 + np * 104729, hz = (i, k) => hash(i + sem, k);
         const ruido = (x, y, cel, k) => {                 // ruido de valor fijo, 0–1
           const fx = x / cel, fy = y / cel, ix = Math.floor(fx), iy = Math.floor(fy), tx = fx - ix, ty = fy - iy;
@@ -221,11 +238,319 @@
               cajaR(acc, [P[0], P[1] + c3 * 0.8 * M, P[2]], a, b, c3, rot, col, inc * 0.7);
               cajaR(acc, [P[0], P[1] + (c3 * 1.8 + 0.01 * s) * M, P[2]], a * 0.98, b * 0.6, 0.012 * s, rot, col.clone().multiplyScalar(0.8), inc * 0.7 + 0.5);
             } else cajaR(acc, [P[0], P[1] + 0.05 * s * M, P[2]], (0.36 + 0.14 * hz(i, 309)) * s, (0.25 + 0.1 * hz(i, 310)) * s, 0.05 * s, rot, col, inc * 0.9);
+          } else if (forma === "tortilla") {
+            disco(acc, i, P, col, rot, inc * 0.12, s);
           } else {
             const rr = (0.16 + 0.14 * hz(i, 311)) * s;
             gema(acc, hz(i, 312) < 0.5 ? oct : ico, [P[0], P[1] + rr * 0.5 * M, P[2]], rr * 1.2, rr * 0.7, rr, rot, col, 0.3, inc);
           }
         };
+        // una tortilla en 3D (tamaño real, sin escala): disco de ≈ 10 cm y 2 mm, apenas abombado y no del todo redondo, con su
+        // canto más tostado y 2–4 manchas del comal; `inc` la ladea (una que se dobla sobre el borde); P en el acc
+        function disco(acc, i, P, col, rot, inc, sx) {
+          const sd = sx || sD, R = 0.05 * sd * (0.94 + 0.12 * hz(i, 320)), th = 0.0022 * Math.sqrt(sd), dome = 0.0028 * sd, NS = sd > 1.5 ? 18 : 14, ph = hz(i, 321) * TAU;
+          const c1 = Math.cos(rot), s1 = Math.sin(rot), ci = Math.cos(inc), si = Math.sin(inc);
+          const X = (x, y, z) => { const y2 = y * ci - x * si, x2 = x * ci + y * si;
+            return [P[0] + (x2 * c1 - z * s1) * M, P[1] + y2 * M, P[2] + (x2 * s1 + z * c1) * M]; };
+          const rad = (a) => R * (1 + 0.04 * Math.sin(2 * a + ph) + 0.025 * Math.sin(3 * a + 2 * ph));
+          const tri = (A, Bq, Cq, cc) => {
+            const e1 = [Bq[0] - A[0], Bq[1] - A[1], Bq[2] - A[2]], e2 = [Cq[0] - A[0], Cq[1] - A[1], Cq[2] - A[2]];
+            let nx = e1[1] * e2[2] - e1[2] * e2[1], ny = e1[2] * e2[0] - e1[0] * e2[2], nz = e1[0] * e2[1] - e1[1] * e2[0];
+            const n = Math.hypot(nx, ny, nz) || 1; if (ny < 0) { nx = -nx; ny = -ny; nz = -nz; }
+            const l = luz(acc, nx / n, ny / n, nz / n), q = acc.pos.length / 3;
+            for (const v of [A, Bq, Cq]) { acc.pos.push(v[0], v[1], v[2]); acc.col.push(cc.r * l, cc.g * l, cc.b * l); }
+            acc.idx.push(q, q + 1, q + 2);
+          };
+          const top = col.clone(), canto = col.clone().lerp(P0.tost || col, 0.35).multiplyScalar(0.86), Cn = X(0, th + dome, 0);
+          for (let k = 0; k < NS; k++) {
+            const a0 = TAU * k / NS, a1 = TAU * (k + 1) / NS, r0 = rad(a0), r1 = rad(a1);
+            const T0 = X(r0 * Math.cos(a0), th, r0 * Math.sin(a0)), T1 = X(r1 * Math.cos(a1), th, r1 * Math.sin(a1));
+            const B0 = X(r0 * 0.97 * Math.cos(a0), 0, r0 * 0.97 * Math.sin(a0)), B1 = X(r1 * 0.97 * Math.cos(a1), 0, r1 * 0.97 * Math.sin(a1));
+            tri(Cn, T0, T1, top.clone().multiplyScalar(0.96 + 0.08 * hz(i * 31 + k, 322)));
+            const am = (a0 + a1) / 2; cara(acc, [B0, B1, T1, T0], canto, [Math.cos(am) * c1 - Math.sin(am) * s1, 0, Math.cos(am) * s1 + Math.sin(am) * c1]);
+          }
+          const nM = 2 + Math.floor(hz(i, 323) * 3), tc = P0.tost || col;
+          for (let m = 0; m < nM; m++) {                                 // las manchas tostadas: polígonos chatos sobre la cara
+            const a = hz(i * 7 + m, 324) * TAU, d = R * 0.62 * Math.sqrt(hz(i * 7 + m, 325)), rm = R * (0.12 + 0.14 * hz(i * 7 + m, 326));
+            const mx = d * Math.cos(a), mz = d * Math.sin(a), y = th + dome * (1 - d / R) + 0.0004, cc = tc.clone().multiplyScalar(0.9 + 0.2 * hz(i * 7 + m, 327));
+            const Cm = X(mx, y + dome * 0.1, mz);
+            for (let k = 0; k < 6; k++) {
+              const b0 = TAU * k / 6, b1 = TAU * (k + 1) / 6, w0 = rm * (0.7 + 0.5 * hz(i * 97 + m * 7 + k, 328)), w1 = rm * (0.7 + 0.5 * hz(i * 97 + m * 7 + (k + 1) % 6, 328));
+              tri(Cm, X(mx + w0 * Math.cos(b0), y, mz + w0 * Math.sin(b0)), X(mx + w1 * Math.cos(b1), y, mz + w1 * Math.sin(b1)), cc);
+            }
+          }
+        }
+
+        // ================= TORTILLA (rama propia): capas de 2 mm de discos de maíz que cubren el piso
+        // El piso de arriba es UN plano (una rejilla que sigue al suelo) con un shader que dibuja los discos de la capa de
+        // arriba (dos rejillas tembladas por capa, cada disco con su tono, su canto y sus manchas tostadas) y, mientras se
+        // forma la siguiente, los de esa capa que ya cayeron (los demás dejan ver la de abajo, o el piso si es la primera).
+        // A lo lejos los discos se funden en el color medio de la capa (un piso que cambia de color). El canto es una banda
+        // de 0 a alto_m cortada en la altura de f, con una raya por capa y los bordes de los discos. Al borde, tortillas
+        // en 3D que asoman y se doblan; al pie, unas caídas. f se cuantiza en capas: x = f·alto/2 mm; n capas enteras y la
+        // fracción q de la que cae (cada capa, un golpe de crecer). Seek puro: todo sale de f en `poner`.
+        function tortilla() {
+          const NLt = Math.max(1, Math.round(H / 0.002)), dC = H / NLt, Ht = NLt * dC;
+          // el piso donde se posa: el que SE VE (la malla del mundo entre sus vértices queda por encima de ctx.altura en una
+          // pendiente: una capa de 2 mm se hundiría) y, con `piso_m`, la losa de una pieza que no la publica (la plaza)
+          const SV = ctx.superficieVista ? ctx.superficieVista(ctx.altura) : null, PISO = (+p.piso_m || 0) * M;
+          const suelo = (x, y) => (SV ? Math.max(ctx.altura(x, y), SV(x, y)) : ctx.altura(x, y)) + PISO;
+          const E = (u, v, h) => { const [x, y] = SX(u, v); return [x, suelo(x, y) + h * M, -y]; };
+          const B0 = (() => { const [x, y] = SX(uc, vc); return suelo(x, y); })();
+          const C3 = (c) => new THREE.Vector3(c.r, c.g, c.b), lTop = sombra(0, 1, 0);
+          const GL_T = "float h21(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }" +
+            "float vr(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }" +
+            "float tinte(float L){ return 1.0 - 0.13 * h21(vec2(L, 3.3)); }" +
+            // las tortillas de una capa caen en racimos: un disco está si su llave (azar propio + manchón de ≈ 7 m) < cob; a lo
+            // lejos, la fracción que cubre en ese manchón (la capa nueva entra a parches, no como un velo parejo)
+            "float manchon(vec2 w, float L){ return vr(w / 7.0 + vec2(L * 13.1, L * 7.7)); }" +
+            "float llave(vec2 s, vec2 w, float L){ return 0.55 * h21(s + 0.5) + 0.45 * manchon(w, L); }" +
+            "float cubre(vec2 w, float L, float cob){ return clamp((cob - 0.45 * manchon(w, L)) / 0.55, 0.0, 1.0); }";
+          const uT = { ...uComun(), uBrillo: { value: 1 }, uN: { value: 0 }, uQ: { value: 0 }, uAlto: { value: 0 }, uLuz: { value: lTop },
+            cCrema: { value: C3(P0.crema) }, cMaiz: { value: C3(P0.maiz) }, cTost: { value: C3(P0.tost) }, cOsc: { value: C3(P0.osc) }, uCalor: { value: noche ? 0.5 : 0 }, uS: { value: sD }, uSL: { value: sL } };
+          // ---- el plano de arriba: rejilla en (u, v) local, con la distancia al borde (negativa afuera) para recortar el polígono
+          const cs = Math.max(0.35, Math.max(Lb, Ab) / 150), mu = Math.max(2, Math.ceil(Lb / cs)), mv = Math.max(2, Math.ceil(Ab / cs));
+          const pos = [], uv = [], bd = [], idx = [], okV = [];
+          for (let i = 0; i <= mu; i++) for (let j = 0; j <= mv; j++) {
+            const u = u0 + Lb * i / mu, v = v0 + Ab * j / mv, dn = dentro(u, v) || !p.puntos, b = alBorde(u, v);
+            pos.push(...E(u, v, 0)); uv.push(u, v); bd.push(dn ? b : -b); okV.push(dn || b < 1.5 * cs);
+          }
+          for (let i = 0; i < mu; i++) for (let j = 0; j < mv; j++) {
+            const a = i * (mv + 1) + j, b = a + mv + 1;
+            if (!(okV[a] || okV[a + 1] || okV[b] || okV[b + 1])) continue;
+            idx.push(a, a + 1, b + 1, a, b + 1, b);
+          }
+          const gT = new THREE.BufferGeometry();
+          gT.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pos), 3));
+          gT.setAttribute("aUV", new THREE.BufferAttribute(new Float32Array(uv), 2));
+          gT.setAttribute("aB", new THREE.BufferAttribute(new Float32Array(bd), 1));
+          gT.setIndex(idx);
+          const matT = new THREE.ShaderMaterial({ uniforms: uT, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4,
+            vertexShader: "uniform float uAlto; attribute vec2 aUV; attribute float aB; varying vec2 vUV; varying float vB; varying vec3 vPos;" +
+              " void main(){ vUV = aUV; vB = aB; vec4 w = modelMatrix * vec4(position + vec3(0.0, uAlto, 0.0), 1.0); vPos = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }",
+            fragmentShader: GLSL_COMUN + GL_T + `uniform float uBrillo, uN, uQ, uLuz, uCalor, uS, uSL; uniform vec3 cCrema, cMaiz, cTost, cOsc; varying vec2 vUV; varying float vB; varying vec3 vPos;
+              // el tono propio de un disco (s = su semilla): crema o maíz, más o menos tostado y más o menos claro; el mismo de
+              // cerca y a media distancia, para que a lo lejos quede un mosaico de tonos y no un ruido
+              vec3 tono(vec2 s) {
+                vec3 c = mix(cCrema, cMaiz, h21(s + 8.8));
+                float tq = h21(s + 6.6); c = mix(c, cTost, 0.04 + 0.55 * tq * tq * tq);
+                return c * (0.86 + 0.22 * h21(s + 2.9));
+              }
+              // a media distancia (un disco mide de 1.5 a 9 px): un disco por celda de la rejilla de la capa, redondo, con su tono
+              // y el canto oscuro, suavizado al píxel (aa, en celdas); devuelve cuánto cubre
+              float mosa(vec2 p, float L, float cob, float aa, float sc, out vec3 col) {
+                const float C = 0.082;
+                vec2 o = vec2(h21(vec2(L, 1.7)), h21(vec2(L, 9.3))) * C * 5.0, q = (p + o) / C, id = floor(q), s = id + vec2(L * 17.0, L * 59.0);
+                col = tono(s);
+                if (cob < 1.0 && llave(s, ((id + 0.5) * C - o) * sc, L) >= cob) return 0.0;
+                vec2 f = fract(q) - 0.5 - (vec2(h21(s), h21(s + 3.7)) - 0.5) * 0.1;
+                float d = length(f), r = 0.47 * (0.95 + 0.08 * h21(s + 7.1));
+                col *= 1.0 - 0.3 * smoothstep(r - 0.14 - aa, r, d);
+                return 1.0 - smoothstep(r - aa, r + aa, d);
+              }
+              // una capa L: el disco de más arriba en p (de los que ya cayeron: su azar < cob); sh = la sombra del canto de uno vecino
+              bool capa(vec2 p, float L, float cob, float sc, out vec3 col, out float sh) {
+                const float C = 0.082; float best = -1.0, bR = 0.0, sP = -1.0, sR = 2.0; vec2 bD = vec2(0.0), bS = vec2(0.0);
+                vec2 o = vec2(h21(vec2(L, 1.7)), h21(vec2(L, 9.3))) * C * 5.0;
+                for (int g = 0; g < 2; g++) {
+                  vec2 off = o + (g == 0 ? vec2(0.0) : vec2(0.5 * C, 0.37 * C)), q = (p + off) / C, id0 = floor(q);
+                  for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) {
+                    vec2 id = id0 + vec2(float(i), float(j)), s = id + vec2(float(g) * 131.0 + L * 17.0, L * 59.0);
+                    vec2 cen = (id + 0.5 + (vec2(h21(s), h21(s + 3.7)) - 0.5) * 0.45) * C - off;
+                    if (cob < 1.0 && llave(s, cen * sc, L) >= cob) continue;
+                    float r = 0.05 * (0.93 + 0.14 * h21(s + 7.1)); vec2 d = p - cen;
+                    float rr = length(d) / (r * (1.0 + 0.04 * sin(atan(d.y, d.x) * 2.0 + 6.2832 * h21(s + 2.2))));
+                    float pr = h21(s + 5.3);
+                    if (rr < 1.0) { if (pr > best) { best = pr; bR = rr; bD = d / r; bS = s; } }
+                    else if (rr < 1.16 && pr > sP) { sP = pr; sR = rr; }
+                  }
+                }
+                sh = sP >= 0.0 ? 1.0 - smoothstep(1.0, 1.16, sR) : 0.0;
+                if (best < 0.0) { col = vec3(0.0); return false; }
+                vec2 so = vec2(h21(bS + 1.1), h21(bS + 4.4)) * 40.0;
+                vec3 c = tono(bS);
+                float n = vr(bD * 3.0 + so) * 0.65 + vr(bD * 7.0 + so * 1.3) * 0.35;
+                c = mix(c, cTost, smoothstep(0.69, 0.77, n) * (0.4 + 0.35 * h21(bS + 6.6)));
+                c *= 1.0 - 0.22 * smoothstep(0.9, 0.95, vr(bD * 16.0 + so));
+                c *= (1.0 - 0.26 * smoothstep(0.82, 1.0, bR)) * (1.0 + 0.06 * (1.0 - bR * bR));
+                if (sP > best) c *= 0.74 + 0.26 * smoothstep(1.0, 1.16, sR);
+                col = c * tinte(L); return true;
+              }
+              vec3 medio(float L) { return mix(mix(cCrema, cMaiz, 0.5), cTost, 0.15) * 0.93 * tinte(L); }
+              // lo que se ve con el disco a la escala sc (de lectura; 1 = 10 cm): jx, jy = las derivadas de vUV (metros);
+              // kk = cuánto cubre (solo cuenta en la primera capa, que deja ver el piso)
+              vec3 vista(float sc, vec2 jx0, vec2 jy0, float fq, vec3 m, out float kk) {
+                // p en celdas de un disco de 10 cm (la escala de lectura sc agranda el disco, no la capa); px = cuánto mide un píxel
+                vec2 p = vUV / sc, jx = jx0 / sc, jy = jy0 / sc;
+                float px = sqrt(abs(jx.x * jy.y - jx.y * jy.x)), pl = max(length(jx), length(jy));   // el píxel medio y su lado largo (en rasante)
+                float lD = smoothstep(0.0085, 0.013, px), lM = smoothstep(0.055, 0.085, px);   // detalle → mosaico → color medio
+                vec3 cD = m, cM = m; float kD = 1.0, kM = 1.0;
+                if (lD < 1.0) {
+                  vec3 a; float sa = 0.0, sb; bool hay = false;
+                  if (uQ > 0.0) hay = capa(p, uN + 1.0, uQ, sc, a, sa);
+                  if (hay) cD = a;
+                  else if (uN >= 1.0) { vec3 b; cD = capa(p, uN, 1.0, sc, b, sb) ? b : cOsc * tinte(uN); cD *= 1.0 - 0.3 * sa; }
+                  else kD = 0.0;
+                }
+                if (lD > 0.0 && lM < 1.0) {
+                  float aa = clamp(0.9 * pl / 0.082, 0.05, 0.5); vec3 a = vec3(0.0), b = vec3(0.0);
+                  float k1 = uQ > 0.0 ? mosa(p, uN + 1.0, uQ, aa, sc, a) : 0.0;
+                  if (uN >= 1.0) {
+                    float k0 = mosa(p, uN, 1.0, aa, sc, b);
+                    cM = mix(mix(cOsc * tinte(uN), b * tinte(uN), k0) * (1.0 - 0.22 * k1 * (1.0 - k1) * 4.0), a * tinte(uN + 1.0), k1);
+                  } else { cM = a; kM = k1; }
+                }
+                kk = mix(mix(kD, kM, lD), step(ruido(gl_FragCoord.xy * 1.37), fq), lM);
+                return mix(mix(cD, cM, lD), m, lM);
+              }
+              void main(){
+                if (vB < -0.0005) discard;
+                vec2 jx = dFdx(vUV), jy = dFdy(vUV);
+                float grano = 0.94 + 0.12 * vr(vUV / 2.6);
+                float fq = uQ > 0.0 ? cubre(vUV, uN + 1.0, uQ) : 0.0;
+                vec3 m = uN >= 1.0 ? mix(medio(uN), medio(uN + 1.0), fq) : medio(1.0);
+                // disco_lejos: a cada píxel, la escala de lectura sube en saltos ×2 desde disco_x hasta que un disco mide ≈ 11 px
+                // (tope uSL); cada escala es un dibujo fijo en el piso (no nada al mover la cámara) y la siguiente entra fundida
+                float w = sqrt(abs(jx.x * jy.y - jx.y * jy.x)), sc0 = uS, wq = 0.0;
+                if (uSL > uS * 1.01) {
+                  float lv = clamp(log2(max(110.0 * w / uS, 1e-4)), 0.0, log2(uSL / uS)), lf = floor(lv);
+                  sc0 = uS * exp2(lf); wq = sc0 * 2.0 <= uSL * 1.001 ? smoothstep(0.55, 1.0, lv - lf) : 0.0;
+                }
+                float k0, k1 = 0.0;
+                vec3 c = vista(sc0, jx, jy, fq, m, k0);
+                if (wq > 0.002) { vec3 c1 = vista(sc0 * 2.0, jx, jy, fq, m, k1); c = mix(c, c1, wq); k0 = mix(k0, k1, wq); }
+                if (uN < 1.0 && k0 < 0.5) discard;
+                // el borde de la capa a la escala de la gente: a menos de un disco del filo, la capa termina en los discos (festón)
+                if (vB < 0.06 * uS) {
+                  vec2 q = vUV / (0.082 * uS); float d = length(fract(q) - 0.5);
+                  if (d > 0.47 + 0.55 * vB / (0.06 * uS)) discard;
+                }
+                c *= grano;
+                c *= mix(vec3(1.0), vec3(1.0) / max(uHora, vec3(0.2)), uCalor) * (1.0 + 0.2 * uCalor);   // de noche, el maíz no se vuelve gris
+                gl_FragColor = vec4(salida(niebla(c * uLuz * uBrillo, vPos, gl_FragCoord.xy), gl_FragCoord.xy), 1.0);
+              }` });
+          const mTop = new THREE.Mesh(gT, matT); mTop.frustumCulled = false; mTop.renderOrder = 5; scene.add(mTop);
+
+          // ---- el canto: una banda del suelo al alto final (cortada en la altura de f), con la luz horneada por vértice
+          const segT = Math.min(1.0, Math.max(0.25, per / 1600)), VT = [];
+          for (let i = 0; i < pol.length; i++) {
+            const A = pol[i], Bq = pol[(i + 1) % pol.length], l = Math.hypot(Bq[0] - A[0], Bq[1] - A[1]), k = Math.max(1, Math.ceil(l / segT));
+            const nx = (Bq[1] - A[1]) / (l || 1), ny = -(Bq[0] - A[0]) / (l || 1);
+            for (let j = 0; j <= k; j++) VT.push({ u: A[0] + (Bq[0] - A[0]) * j / k, v: A[1] + (Bq[1] - A[1]) * j / k, nx, ny, s: 0 });
+          }
+          let sAc = 0; for (let i = 1; i < VT.length; i++) { sAc += Math.hypot(VT[i].u - VT[i - 1].u, VT[i].v - VT[i - 1].v); VT[i].s = sAc; }
+          const pC = [], aHc = [], aSc = [], aLc = [], iC = [], so = 0.006;
+          for (let i = 0; i < VT.length; i++) {
+            const q = VT[i], l = luzR(q.nx, 0, -q.ny);
+            for (const h of [-0.004, Ht + 0.0004]) { pC.push(...E(q.u + q.nx * so, q.v + q.ny * so, h)); aHc.push(h); aSc.push(q.s); aLc.push(l); }
+          }
+          for (let i = 0; i + 1 < VT.length; i++) { const a = 2 * i, b = a + 2; iC.push(a, b, b + 1, a, b + 1, a + 1); }
+          const gC = new THREE.BufferGeometry();
+          gC.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pC), 3));
+          gC.setAttribute("aH", new THREE.BufferAttribute(new Float32Array(aHc), 1));
+          gC.setAttribute("aS", new THREE.BufferAttribute(new Float32Array(aSc), 1));
+          gC.setAttribute("aL", new THREE.BufferAttribute(new Float32Array(aLc), 1));
+          gC.setIndex(iC);
+          const matC = new THREE.ShaderMaterial({ uniforms: { ...uComun(), uBrillo: uT.uBrillo, uTope: { value: -1 }, uD: { value: dC }, uS: uT.uS,
+              cCrema: uT.cCrema, cMaiz: uT.cMaiz, cTost: uT.cTost, cOsc: uT.cOsc, uCalor: uT.uCalor }, side: THREE.DoubleSide,
+            vertexShader: "attribute float aH, aS, aL; varying float vH, vS, vL; varying vec3 vPos; void main(){ vH = aH; vS = aS; vL = aL; vPos = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+            fragmentShader: GLSL_COMUN + GL_T + `uniform float uBrillo, uTope, uD, uCalor, uS; uniform vec3 cCrema, cMaiz, cTost, cOsc; varying float vH, vS, vL; varying vec3 vPos;
+              void main(){
+                if (vH > uTope) discard;
+                float L = floor(max(vH, 0.0) / uD), t = fract(max(vH, 0.0) / uD), k = vS / (0.086 * uS) + 7.0 * h21(vec2(L, 2.1)), id = floor(k);
+                vec3 c = mix(cCrema, cMaiz, h21(vec2(L, id))) * (0.8 + 0.2 * sin(3.1416 * fract(k)));
+                c = mix(c, cTost, 0.35 * step(0.7, h21(vec2(id, L + 0.5))));
+                c *= 1.0 - 0.3 * smoothstep(0.25, 0.0, t);
+                float lod = smoothstep(0.35, 1.0, fwidth(vH) / uD);
+                c = mix(c, mix(cCrema, cOsc, 0.45) * 0.92, lod) * tinte(L);
+                c *= mix(vec3(1.0), vec3(1.0) / max(uHora, vec3(0.2)), uCalor) * (1.0 + 0.2 * uCalor);
+                gl_FragColor = vec4(salida(niebla(c * vL * uBrillo, vPos, gl_FragCoord.xy), gl_FragCoord.xy), 1.0);
+              }` });
+          const mCanto = new THREE.Mesh(gC, matC); mCanto.frustumCulled = false; mCanto.renderOrder = 4; scene.add(mCanto);
+
+          // ---- al borde: tortillas en 3D que asoman de la capa de arriba (suben con ella); en orden de llegada para la 1.ª capa
+          const borde = nueva(false), cortesB = [0], NB = Math.min(900, Math.max(24, Math.floor(per / 0.5)));
+          const ordenB = Array.from({ length: NB }, (_, n) => n).sort((a, b) => hz(a, 401) - hz(b, 401));
+          for (const n of ordenB) {
+            const s = per * (n + hz(n, 402)) / NB;
+            let i = 1; while (i < VT.length - 1 && VT[i].s < s) i++;
+            const a = VT[i - 1], b = VT[i], w = clamp((s - a.s) / ((b.s - a.s) || 1), 0, 1), d = 0.045 * sD * (hz(n, 403) - 0.75);
+            const u = a.u + (b.u - a.u) * w + a.nx * d, v = a.v + (b.v - a.v) * w + a.ny * d, [x, y] = SX(u, v);
+            disco(borde, 12000 + n, [x, suelo(x, y) - 0.0016 * M, -y], (hz(n, 404) < 0.6 ? P0.crema : P0.maiz).clone().multiplyScalar(0.92 + 0.14 * hz(n, 405)),
+              hz(n, 406) * TAU, d > 0 ? -0.08 - 0.2 * hz(n, 407) : (hz(n, 407) - 0.5) * 0.06);
+            cortesB.push(borde.idx.length);
+          }
+          const matBd = malla.material({ desfase: 1 });
+          const mBorde = new THREE.Mesh(malla.geometria(borde), matBd); mBorde.frustumCulled = false; mBorde.renderOrder = 6; scene.add(mBorde);
+          // ---- al pie: unas tortillas caídas sobre el piso, planas o apoyadas en el canto (salen con la primera capa)
+          const pieT = nueva(false), cortesP = [0], NP = Math.min(260, Math.max(12, Math.floor(per / 1.8)));
+          for (let n = 0; n < NP; n++) {
+            const i = Math.floor(hz(n, 411) * (VT.length - 1)), q = VT[i], d = (0.03 + 0.5 * Math.pow(hz(n, 412), 2)) * sD;
+            const [x, y] = SX(q.u + q.nx * d, q.v + q.ny * d);
+            disco(pieT, 15000 + n, [x, suelo(x, y) + 0.0004 * M, -y], (hz(n, 413) < 0.5 ? P0.crema : P0.maiz).clone(), hz(n, 414) * TAU, d < 0.07 * sD ? 0.18 : 0);
+            cortesP.push(pieT.idx.length);
+          }
+          const mPie = new THREE.Mesh(malla.geometria(pieT), matBd); mPie.frustumCulled = false; mPie.renderOrder = 6; scene.add(mPie);
+          // ---- la sombra de contacto: un anillo corto (la pila mide centímetros)
+          const sb = { pos: [], a: [], idx: [] };
+          for (let i = 0; i < VT.length; i++) { const q = VT[i];
+            for (const [d, a] of [[-0.02, 1], [0.22, 0]]) { const [x, y] = SX(q.u + q.nx * d, q.v + q.ny * d); sb.pos.push(x, suelo(x, y) + 0.001 * M, -y); sb.a.push(a); } }
+          for (let i = 0; i + 1 < VT.length; i++) { const a = 2 * i, b = a + 2; sb.idx.push(a, a + 1, b + 1, a, b + 1, b); }
+          const gS = new THREE.BufferGeometry();
+          gS.setAttribute("position", new THREE.BufferAttribute(new Float32Array(sb.pos), 3));
+          gS.setAttribute("aA", new THREE.BufferAttribute(new Float32Array(sb.a), 1)); gS.setIndex(sb.idx);
+          const matS = new THREE.ShaderMaterial({ uniforms: { uK: { value: 0 } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+            polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8,
+            vertexShader: "attribute float aA; varying float vA; void main(){ vA = aA; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+            fragmentShader: "uniform float uK; varying float vA; void main(){ gl_FragColor = vec4(0.0, 0.0, 0.0, uK * vA * vA); }" });
+          const mS = new THREE.Mesh(gS, matS); mS.frustumCulled = false; mS.renderOrder = 3; scene.add(mS);
+          // ---- el filo en el acento: una cinta chata por dentro del borde, sobre la capa de arriba
+          let matFilo = null, mFilo = null;
+          if (p.acento) {
+            const filo = nueva(false), ac = tonos.acento.clone(), wf = clamp(0.002 * Math.sqrt(area), 0.06, 0.35);
+            for (let i = 0; i + 1 < VT.length; i++) {
+              const a = VT[i], b = VT[i + 1];
+              const P4 = [E(a.u, a.v, 0.0012), E(b.u, b.v, 0.0012), E(b.u - b.nx * wf, b.v - b.ny * wf, 0.0012), E(a.u - a.nx * wf, a.v - a.ny * wf, 0.0012)];
+              cara(filo, P4, ac, [0, 1, 0]);
+            }
+            matFilo = malla.material({ desfase: 2 });
+            mFilo = new THREE.Mesh(malla.geometria(filo), matFilo); mFilo.frustumCulled = false; mFilo.renderOrder = 6; scene.add(mFilo);
+          }
+
+          // ---- el registro que lee crecer (lo mismo que la pila de siempre; las cosas son tortillas de tamaño real)
+          const MU_ = [];
+          for (let n = 0; n < 64; n++) { const q = muestra(n, 111); if (q) MU_.push(q); }
+          function muestra(n, k0) {
+            for (let tr = 0; tr < 8; tr++) { const u = u0 + Lb * hz(n * 13 + tr, k0), v = v0 + Ab * hz(n * 13 + tr, k0 + 1);
+              if (dentro(u, v) && alBorde(u, v) > Math.min(0.3, 0.1 * Math.min(Lb, Ab))) return [u, v]; }
+            return null;
+          }
+          const rec = {
+            id: p.id, f0: p.inicio, f: p.inicio, alto_m: H, M, ko: 1, muestras: MU_.length, tonos: [P0.crema.clone(), P0.maiz.clone()], capa_m: dC, capas: NLt,
+            fijar(f) { rec.f = clamp(+f || 0, 0, 1); },
+            cima(f) { return B0 + clamp(f, 0, 1) * H * M; },
+            punto(i, f) { const q = MU_[((i % MU_.length) + MU_.length) % MU_.length] || [uc, vc]; return E(q[0], q[1], clamp(f, 0, 1) * Ht + 0.0006); },
+            dibujar(acc, i, P) { const r0 = acc.rot; acc.rot = false; cosa(acc, i, P, sCae, ["tortilla", i % 2 ? P0.crema : P0.maiz]); acc.rot = r0; },
+          };
+          PILA.pilas[p.id] = rec;
+          const mats = [matT, matC, matBd].concat(matFilo ? [matFilo] : []);
+          const poner = (t, f, brillo) => {
+            const x = clamp(f, 0, 1) * NLt, n = Math.min(NLt, Math.floor(x + 1e-6)), q = n >= NLt ? 0 : clamp(x - n, 0, 1);
+            const hv = (n + q) * dC, vis = n + q > 1e-4, k = brillo ? clamp((brillo - 1) / 0.9, 0, 1.2) : 0;
+            uT.uN.value = n; uT.uQ.value = q; uT.uAlto.value = (hv + 0.0003) * M;
+            mTop.visible = vis; mCanto.visible = vis && hv > 0.0004;
+            matC.uniforms.uTope.value = vis ? hv : -1;
+            const nb = n >= 1 ? NB : Math.floor(NB * q);
+            mBorde.visible = nb > 0; mBorde.geometry.setDrawRange(0, cortesB[nb]); mBorde.position.y = hv * M;
+            const np = Math.floor(NP * clamp(x, 0, 1)); mPie.visible = np > 0; mPie.geometry.setDrawRange(0, cortesP[np]);
+            if (mFilo) { mFilo.visible = vis; mFilo.position.y = hv * M; }
+            matS.uniforms.uK.value = KS * 0.55 * clamp(x, 0, 1);
+            for (const m of mats) m.uniforms.uBrillo.value = 1 + 0.35 * k;
+            if (matFilo) matFilo.uniforms.uBrillo.value = (noche ? 1.25 : 1.05) + 0.4 * k;
+          };
+          return { id: p.id, rec, poner };
+        }
+        if (P0.tortilla) return tortilla();
 
         // ================= los LADOS en capas (escena; se cortan en la altura de f)
         // el perímetro densificado: cada vértice con su normal hacia afuera (inglete acotado)

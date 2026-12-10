@@ -1,0 +1,1820 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "noche",
+  "paleta": "terracota",
+  "fps": 30,
+  "duracion_s": 93.1333,
+  "protagonista": "mapa",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "EL MAPA DE · HOMICIDIOS 2025",
+        "texto": "Escuintla: 39.3 por cada cien mil",
+        "hasta": 4.4
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "39.3",
+        "rotulo": "homicidios por cada cien mil",
+        "fuente": "Diálogos",
+        "t": 0.5333,
+        "hasta": 3.3333
+      },
+      {
+        "valor": "39.3",
+        "rotulo": "Escuintla · por cada cien mil",
+        "fuente": "Diálogos",
+        "t": 6.0333,
+        "hasta": 9.6333
+      },
+      {
+        "valor": "17.2",
+        "rotulo": "todo el país · por cada cien mil",
+        "fuente": "Diálogos",
+        "t": 9.8,
+        "hasta": 13.1
+      },
+      {
+        "valor": "38.9",
+        "rotulo": "Guatemala",
+        "fuente": "Diálogos",
+        "t": 19.9,
+        "hasta": 21.3
+      },
+      {
+        "valor": "31.7",
+        "rotulo": "Zacapa",
+        "fuente": "Diálogos",
+        "t": 23.1667,
+        "hasta": 24.5667
+      },
+      {
+        "valor": "0.9",
+        "rotulo": "Totonicapán",
+        "fuente": "Diálogos",
+        "t": 44.5,
+        "hasta": 45.9
+      },
+      {
+        "valor": "1.1",
+        "rotulo": "Baja Verapaz",
+        "fuente": "Diálogos",
+        "t": 47.2,
+        "hasta": 48.6
+      },
+      {
+        "valor": "1.8",
+        "rotulo": "Quiché",
+        "fuente": "Diálogos",
+        "t": 49.4,
+        "hasta": 50.8
+      },
+      {
+        "valor": "35.0",
+        "rotulo": "Guatemala · 2024",
+        "fuente": "Diálogos",
+        "t": 76.6667,
+        "hasta": 78.8667
+      },
+      {
+        "valor": "39.3",
+        "rotulo": "Escuintla · 2025",
+        "fuente": "Diálogos",
+        "t": 80.6,
+        "hasta": 83.7
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.116
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.158,
+        "end": 0.749
+      },
+      {
+        "text": "Escuintla",
+        "start": 0.781,
+        "end": 1.34
+      },
+      {
+        "text": "es",
+        "start": 1.394,
+        "end": 1.467
+      },
+      {
+        "text": "el",
+        "start": 1.52,
+        "end": 1.583
+      },
+      {
+        "text": "departamento",
+        "start": 1.636,
+        "end": 2.269
+      },
+      {
+        "text": "con",
+        "start": 2.322,
+        "end": 2.438
+      },
+      {
+        "text": "más",
+        "start": 2.491,
+        "end": 2.67
+      },
+      {
+        "text": "homicidios",
+        "start": 2.702,
+        "end": 3.283
+      },
+      {
+        "text": "por",
+        "start": 3.325,
+        "end": 3.441
+      },
+      {
+        "text": "habitante.",
+        "start": 3.473,
+        "end": 4.18
+      },
+      {
+        "text": "En",
+        "start": 4.6,
+        "end": 4.737
+      },
+      {
+        "text": "2025",
+        "start": 4.779,
+        "end": 5.761
+      },
+      {
+        "text": "marcó",
+        "start": 5.814,
+        "end": 6.173
+      },
+      {
+        "text": "39.3",
+        "start": 6.278,
+        "end": 7.661
+      },
+      {
+        "text": "por",
+        "start": 7.882,
+        "end": 8.051
+      },
+      {
+        "text": "cada",
+        "start": 8.115,
+        "end": 8.367
+      },
+      {
+        "text": "cien",
+        "start": 8.41,
+        "end": 8.611
+      },
+      {
+        "text": "mil",
+        "start": 8.685,
+        "end": 8.864
+      },
+      {
+        "text": "habitantes.",
+        "start": 8.906,
+        "end": 9.74
+      },
+      {
+        "text": "El",
+        "start": 10.035,
+        "end": 10.194
+      },
+      {
+        "text": "país",
+        "start": 10.246,
+        "end": 10.468
+      },
+      {
+        "text": "entero,",
+        "start": 10.521,
+        "end": 11.07
+      },
+      {
+        "text": "17.2.",
+        "start": 11.26,
+        "end": 12.833
+      },
+      {
+        "text": "Y",
+        "start": 13.181,
+        "end": 13.255
+      },
+      {
+        "text": "un",
+        "start": 13.36,
+        "end": 13.434
+      },
+      {
+        "text": "año",
+        "start": 13.465,
+        "end": 13.666
+      },
+      {
+        "text": "antes,",
+        "start": 13.708,
+        "end": 14.215
+      },
+      {
+        "text": "no",
+        "start": 14.468,
+        "end": 14.626
+      },
+      {
+        "text": "iba",
+        "start": 14.679,
+        "end": 14.869
+      },
+      {
+        "text": "primero.",
+        "start": 14.901,
+        "end": 15.555
+      },
+      {
+        "text": "Arriba",
+        "start": 16.0,
+        "end": 16.401
+      },
+      {
+        "text": "quedan",
+        "start": 16.465,
+        "end": 16.749
+      },
+      {
+        "text": "ocho.",
+        "start": 16.855,
+        "end": 17.362
+      },
+      {
+        "text": "Tras",
+        "start": 17.552,
+        "end": 17.805
+      },
+      {
+        "text": "Escuintla,",
+        "start": 17.868,
+        "end": 18.449
+      },
+      {
+        "text": "el",
+        "start": 18.47,
+        "end": 18.533
+      },
+      {
+        "text": "departamento",
+        "start": 18.585,
+        "end": 19.187
+      },
+      {
+        "text": "de",
+        "start": 19.23,
+        "end": 19.293
+      },
+      {
+        "text": "Guatemala,",
+        "start": 19.335,
+        "end": 19.926
+      },
+      {
+        "text": "con",
+        "start": 19.958,
+        "end": 20.105
+      },
+      {
+        "text": "38.9.",
+        "start": 20.158,
+        "end": 21.668
+      },
+      {
+        "text": "Después",
+        "start": 21.858,
+        "end": 22.227
+      },
+      {
+        "text": "viene",
+        "start": 22.28,
+        "end": 22.502
+      },
+      {
+        "text": "Zacapa,",
+        "start": 22.544,
+        "end": 23.135
+      },
+      {
+        "text": "con",
+        "start": 23.24,
+        "end": 23.377
+      },
+      {
+        "text": "31.7.",
+        "start": 23.409,
+        "end": 24.94
+      },
+      {
+        "text": "Luego",
+        "start": 25.235,
+        "end": 25.625
+      },
+      {
+        "text": "Chiquimula,",
+        "start": 25.7,
+        "end": 26.406
+      },
+      {
+        "text": "Izabal",
+        "start": 26.513,
+        "end": 27.019
+      },
+      {
+        "text": "y",
+        "start": 27.104,
+        "end": 27.177
+      },
+      {
+        "text": "Petén.",
+        "start": 27.251,
+        "end": 27.8
+      },
+      {
+        "text": "Jalapa",
+        "start": 28.022,
+        "end": 28.475
+      },
+      {
+        "text": "y",
+        "start": 28.507,
+        "end": 28.528
+      },
+      {
+        "text": "Santa",
+        "start": 28.581,
+        "end": 28.835
+      },
+      {
+        "text": "Rosa",
+        "start": 28.897,
+        "end": 29.162
+      },
+      {
+        "text": "cierran",
+        "start": 29.277,
+        "end": 29.668
+      },
+      {
+        "text": "el",
+        "start": 29.721,
+        "end": 29.785
+      },
+      {
+        "text": "grupo",
+        "start": 29.837,
+        "end": 30.101
+      },
+      {
+        "text": "de",
+        "start": 30.143,
+        "end": 30.206
+      },
+      {
+        "text": "arriba.",
+        "start": 30.227,
+        "end": 30.671
+      },
+      {
+        "text": "En",
+        "start": 30.981,
+        "end": 31.151
+      },
+      {
+        "text": "2023,",
+        "start": 31.192,
+        "end": 32.206
+      },
+      {
+        "text": "Gobernación",
+        "start": 32.311,
+        "end": 32.934
+      },
+      {
+        "text": "y",
+        "start": 33.018,
+        "end": 33.092
+      },
+      {
+        "text": "el",
+        "start": 33.145,
+        "end": 33.219
+      },
+      {
+        "text": "PNUD",
+        "start": 33.324,
+        "end": 34.18
+      },
+      {
+        "text": "ya",
+        "start": 34.581,
+        "end": 34.718
+      },
+      {
+        "text": "ubicaban",
+        "start": 34.771,
+        "end": 35.266
+      },
+      {
+        "text": "lo",
+        "start": 35.33,
+        "end": 35.414
+      },
+      {
+        "text": "peor",
+        "start": 35.467,
+        "end": 35.731
+      },
+      {
+        "text": "en",
+        "start": 35.773,
+        "end": 35.815
+      },
+      {
+        "text": "una",
+        "start": 35.868,
+        "end": 35.994
+      },
+      {
+        "text": "franja:",
+        "start": 36.037,
+        "end": 36.564
+      },
+      {
+        "text": "de",
+        "start": 36.861,
+        "end": 36.934
+      },
+      {
+        "text": "Izabal",
+        "start": 36.987,
+        "end": 37.42
+      },
+      {
+        "text": "a",
+        "start": 37.461,
+        "end": 37.482
+      },
+      {
+        "text": "la",
+        "start": 37.525,
+        "end": 37.578
+      },
+      {
+        "text": "costa",
+        "start": 37.631,
+        "end": 37.884
+      },
+      {
+        "text": "sur,",
+        "start": 37.926,
+        "end": 38.253
+      },
+      {
+        "text": "y",
+        "start": 38.475,
+        "end": 38.528
+      },
+      {
+        "text": "en",
+        "start": 38.591,
+        "end": 38.633
+      },
+      {
+        "text": "la",
+        "start": 38.675,
+        "end": 38.728
+      },
+      {
+        "text": "frontera",
+        "start": 38.781,
+        "end": 39.192
+      },
+      {
+        "text": "con",
+        "start": 39.245,
+        "end": 39.361
+      },
+      {
+        "text": "Honduras",
+        "start": 39.393,
+        "end": 39.837
+      },
+      {
+        "text": "y",
+        "start": 39.9,
+        "end": 39.921
+      },
+      {
+        "text": "El",
+        "start": 39.952,
+        "end": 40.005
+      },
+      {
+        "text": "Salvador.",
+        "start": 40.069,
+        "end": 40.755
+      },
+      {
+        "text": "Abajo",
+        "start": 41.2,
+        "end": 41.612
+      },
+      {
+        "text": "quedan",
+        "start": 41.675,
+        "end": 41.928
+      },
+      {
+        "text": "otros",
+        "start": 41.981,
+        "end": 42.235
+      },
+      {
+        "text": "ocho.",
+        "start": 42.308,
+        "end": 42.72
+      },
+      {
+        "text": "El",
+        "start": 43.015,
+        "end": 43.174
+      },
+      {
+        "text": "más",
+        "start": 43.226,
+        "end": 43.353
+      },
+      {
+        "text": "bajo,",
+        "start": 43.405,
+        "end": 43.796
+      },
+      {
+        "text": "Totonicapán:",
+        "start": 43.838,
+        "end": 44.715
+      },
+      {
+        "text": "0.9.",
+        "start": 44.746,
+        "end": 45.918
+      },
+      {
+        "text": "Baja",
+        "start": 46.214,
+        "end": 46.509
+      },
+      {
+        "text": "Verapaz,",
+        "start": 46.615,
+        "end": 47.269
+      },
+      {
+        "text": "1.1.",
+        "start": 47.459,
+        "end": 48.61
+      },
+      {
+        "text": "Quiché,",
+        "start": 48.905,
+        "end": 49.475
+      },
+      {
+        "text": "1.8.",
+        "start": 49.634,
+        "end": 50.847
+      },
+      {
+        "text": "Luego",
+        "start": 51.312,
+        "end": 51.703
+      },
+      {
+        "text": "Huehuetenango,",
+        "start": 51.755,
+        "end": 52.663
+      },
+      {
+        "text": "Alta",
+        "start": 52.726,
+        "end": 52.99
+      },
+      {
+        "text": "Verapaz",
+        "start": 53.032,
+        "end": 53.475
+      },
+      {
+        "text": "y",
+        "start": 53.56,
+        "end": 53.624
+      },
+      {
+        "text": "Sololá.",
+        "start": 53.697,
+        "end": 54.309
+      },
+      {
+        "text": "Les",
+        "start": 54.605,
+        "end": 54.774
+      },
+      {
+        "text": "siguen",
+        "start": 54.805,
+        "end": 55.09
+      },
+      {
+        "text": "Chimaltenango",
+        "start": 55.165,
+        "end": 55.966
+      },
+      {
+        "text": "y",
+        "start": 56.051,
+        "end": 56.083
+      },
+      {
+        "text": "San",
+        "start": 56.188,
+        "end": 56.325
+      },
+      {
+        "text": "Marcos.",
+        "start": 56.388,
+        "end": 57.001
+      },
+      {
+        "text": "En",
+        "start": 57.293,
+        "end": 57.452
+      },
+      {
+        "text": "2016,",
+        "start": 57.494,
+        "end": 58.444
+      },
+      {
+        "text": "autoridades",
+        "start": 58.549,
+        "end": 59.172
+      },
+      {
+        "text": "locales",
+        "start": 59.236,
+        "end": 59.689
+      },
+      {
+        "text": "y",
+        "start": 59.731,
+        "end": 59.753
+      },
+      {
+        "text": "la",
+        "start": 59.806,
+        "end": 59.869
+      },
+      {
+        "text": "policía",
+        "start": 59.921,
+        "end": 60.354
+      },
+      {
+        "text": "de",
+        "start": 60.407,
+        "end": 60.47
+      },
+      {
+        "text": "Sololá",
+        "start": 60.523,
+        "end": 60.935
+      },
+      {
+        "text": "atribuían",
+        "start": 61.019,
+        "end": 61.558
+      },
+      {
+        "text": "la",
+        "start": 61.621,
+        "end": 61.684
+      },
+      {
+        "text": "baja",
+        "start": 61.737,
+        "end": 61.979
+      },
+      {
+        "text": "violencia",
+        "start": 62.022,
+        "end": 62.539
+      },
+      {
+        "text": "de",
+        "start": 62.581,
+        "end": 62.645
+      },
+      {
+        "text": "Sololá,",
+        "start": 62.698,
+        "end": 63.33
+      },
+      {
+        "text": "Totonicapán",
+        "start": 63.437,
+        "end": 64.28
+      },
+      {
+        "text": "y",
+        "start": 64.47,
+        "end": 64.523
+      },
+      {
+        "text": "Quiché",
+        "start": 64.629,
+        "end": 65.093
+      },
+      {
+        "text": "a",
+        "start": 65.315,
+        "end": 65.399
+      },
+      {
+        "text": "comunidades",
+        "start": 65.463,
+        "end": 66.011
+      },
+      {
+        "text": "organizadas",
+        "start": 66.075,
+        "end": 66.75
+      },
+      {
+        "text": "y",
+        "start": 66.824,
+        "end": 66.877
+      },
+      {
+        "text": "a",
+        "start": 66.929,
+        "end": 66.951
+      },
+      {
+        "text": "alcaldías",
+        "start": 66.982,
+        "end": 67.574
+      },
+      {
+        "text": "indígenas",
+        "start": 67.659,
+        "end": 68.218
+      },
+      {
+        "text": "que",
+        "start": 68.439,
+        "end": 68.524
+      },
+      {
+        "text": "dificultaban",
+        "start": 68.577,
+        "end": 69.199
+      },
+      {
+        "text": "que",
+        "start": 69.262,
+        "end": 69.326
+      },
+      {
+        "text": "el",
+        "start": 69.358,
+        "end": 69.42
+      },
+      {
+        "text": "crimen",
+        "start": 69.484,
+        "end": 69.822
+      },
+      {
+        "text": "se",
+        "start": 69.885,
+        "end": 69.949
+      },
+      {
+        "text": "infiltrara.",
+        "start": 69.99,
+        "end": 70.856
+      },
+      {
+        "text": "¿Y",
+        "start": 71.3,
+        "end": 71.405
+      },
+      {
+        "text": "de",
+        "start": 71.479,
+        "end": 71.522
+      },
+      {
+        "text": "quién",
+        "start": 71.585,
+        "end": 71.775
+      },
+      {
+        "text": "era",
+        "start": 71.827,
+        "end": 71.965
+      },
+      {
+        "text": "ese",
+        "start": 72.017,
+        "end": 72.186
+      },
+      {
+        "text": "primer",
+        "start": 72.229,
+        "end": 72.556
+      },
+      {
+        "text": "lugar?",
+        "start": 72.619,
+        "end": 73.168
+      },
+      {
+        "text": "En",
+        "start": 73.632,
+        "end": 73.801
+      },
+      {
+        "text": "2024",
+        "start": 73.832,
+        "end": 74.761
+      },
+      {
+        "text": "lo",
+        "start": 74.793,
+        "end": 74.866
+      },
+      {
+        "text": "tenía",
+        "start": 74.909,
+        "end": 75.162
+      },
+      {
+        "text": "el",
+        "start": 75.183,
+        "end": 75.225
+      },
+      {
+        "text": "departamento",
+        "start": 75.278,
+        "end": 75.901
+      },
+      {
+        "text": "de",
+        "start": 75.954,
+        "end": 76.006
+      },
+      {
+        "text": "Guatemala,",
+        "start": 76.048,
+        "end": 76.703
+      },
+      {
+        "text": "con",
+        "start": 76.745,
+        "end": 76.883
+      },
+      {
+        "text": "35.",
+        "start": 76.925,
+        "end": 77.822
+      },
+      {
+        "text": "Escuintla",
+        "start": 78.286,
+        "end": 78.814
+      },
+      {
+        "text": "subió",
+        "start": 78.888,
+        "end": 79.194
+      },
+      {
+        "text": "de",
+        "start": 79.236,
+        "end": 79.299
+      },
+      {
+        "text": "32.7",
+        "start": 79.342,
+        "end": 80.668
+      },
+      {
+        "text": "a",
+        "start": 80.742,
+        "end": 80.784
+      },
+      {
+        "text": "39.3,",
+        "start": 80.836,
+        "end": 82.304
+      },
+      {
+        "text": "y",
+        "start": 82.462,
+        "end": 82.515
+      },
+      {
+        "text": "lo",
+        "start": 82.578,
+        "end": 82.642
+      },
+      {
+        "text": "pasó.",
+        "start": 82.684,
+        "end": 83.233
+      },
+      {
+        "text": "Mismo",
+        "start": 83.7,
+        "end": 84.027
+      },
+      {
+        "text": "país,",
+        "start": 84.069,
+        "end": 84.534
+      },
+      {
+        "text": "dos",
+        "start": 84.639,
+        "end": 84.872
+      },
+      {
+        "text": "extremos.",
+        "start": 84.935,
+        "end": 85.621
+      },
+      {
+        "text": "Los",
+        "start": 85.969,
+        "end": 86.106
+      },
+      {
+        "text": "vecinos",
+        "start": 86.149,
+        "end": 86.486
+      },
+      {
+        "text": "de",
+        "start": 86.528,
+        "end": 86.582
+      },
+      {
+        "text": "Escuintla",
+        "start": 86.624,
+        "end": 87.12
+      },
+      {
+        "text": "corren",
+        "start": 87.205,
+        "end": 87.51
+      },
+      {
+        "text": "el",
+        "start": 87.563,
+        "end": 87.626
+      },
+      {
+        "text": "mayor",
+        "start": 87.69,
+        "end": 88.07
+      },
+      {
+        "text": "riesgo",
+        "start": 88.154,
+        "end": 88.471
+      },
+      {
+        "text": "del",
+        "start": 88.513,
+        "end": 88.618
+      },
+      {
+        "text": "país",
+        "start": 88.671,
+        "end": 88.977
+      },
+      {
+        "text": "de",
+        "start": 89.03,
+        "end": 89.094
+      },
+      {
+        "text": "morir",
+        "start": 89.146,
+        "end": 89.431
+      },
+      {
+        "text": "asesinados.",
+        "start": 89.463,
+        "end": 90.328
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        16.0,
+        71.3
+      ]
+    },
+    "seguir": {
+      "t": 46.5667,
+      "dur": 3.0
+    },
+    "pie": "Fuente: Diálogos · Límites: geoBoundaries · Relieve: Mapzen · Lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "cierre": {
+      "t": 84.9,
+      "frase": "Los vecinos de Escuintla corren el mayor riesgo del país de morir asesinados.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 2.5,
+      "estilo": "noche",
+      "sonido": "ninguno",
+      "mapa_razon": "Lo contado es un dato por departamento que cubre los 22: solo desde arriba se ve cuáles pasan la tasa del país, que Escuintla relevó a Guatemala y que el occidente queda casi en cero.",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "mapa",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "mas_es_peor",
+          "inicio": "neutro",
+          "valores": {
+            "gt01": 38.9,
+            "gt02": 16.0,
+            "gt03": 9.6,
+            "gt04": 5.0,
+            "gt05": 39.3,
+            "gt06": 25.2,
+            "gt07": 4.5,
+            "gt08": 0.9,
+            "gt09": 7.7,
+            "gt10": 10.5,
+            "gt11": 16.2,
+            "gt12": 5.9,
+            "gt13": 2.0,
+            "gt14": 1.8,
+            "gt15": 1.1,
+            "gt16": 3.4,
+            "gt17": 25.7,
+            "gt18": 27.2,
+            "gt19": 31.7,
+            "gt20": 27.7,
+            "gt21": 21.5,
+            "gt22": 13.6
+          },
+          "antes": {
+            "gt01": 35.0,
+            "gt02": 17.6,
+            "gt03": 10.1,
+            "gt04": 8.5,
+            "gt05": 32.7,
+            "gt06": 28.4,
+            "gt07": 1.8,
+            "gt08": 0.6,
+            "gt09": 6.2,
+            "gt10": 8.8,
+            "gt11": 9.6,
+            "gt12": 6.3,
+            "gt13": 2.0,
+            "gt14": 2.4,
+            "gt15": 2.6,
+            "gt16": 4.1,
+            "gt17": 21.4,
+            "gt18": 29.2,
+            "gt19": 30.0,
+            "gt20": 23.5,
+            "gt21": 17.9,
+            "gt22": 17.8
+          }
+        }
+      ],
+      "protagonista": "mapa",
+      "notas": "Pie: «Fuente: Diálogos · límites: geoBoundaries». Serie 2025 = dialogos2025-12-tasa-interanual-homicidios (interanual a diciembre); antes = dialogos2024-tasa-homicidios. Cámara cenital 70–89° a 900–1100 km para leer el país; se inclina 45–60° y baja a 250–450 km cuando Escuintla se levanta. Etiquetas con sigue mapa.gt05, mapa.gt01, mapa.gt08… para cada departamento que la voz nombra (RL4)."
+    }
+  },
+  "tramos": [
+    {
+      "id": "mapa-1",
+      "mundo": "mapa",
+      "desde": 0.0,
+      "hasta": 93.1333,
+      "camara": [
+        {
+          "mira": [
+            -90.55,
+            14.75
+          ],
+          "azimut": 0,
+          "elevacion": 80,
+          "dist_km": 900,
+          "t": 0.0
+        },
+        {
+          "mira": "escuintla",
+          "azimut": 10,
+          "elevacion": 52,
+          "dist_km": 360,
+          "t": 4.1667
+        },
+        {
+          "mira": [
+            -90.35,
+            15.5
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 84,
+          "para": true,
+          "t": 10.0333
+        },
+        {
+          "mira": [
+            -90.2,
+            15.4
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 82,
+          "t": 16.0
+        },
+        {
+          "mira": [
+            -89.5,
+            15.6
+          ],
+          "dist_km": 1050,
+          "azimut": 0,
+          "elevacion": 80,
+          "t": 21.8667
+        },
+        {
+          "mira": [
+            -90.0,
+            15.2
+          ],
+          "dist_km": 880,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 32.3
+        },
+        {
+          "mira": [
+            -89.4,
+            15.2
+          ],
+          "dist_km": 950,
+          "azimut": 6,
+          "elevacion": 74,
+          "para": true,
+          "t": 36.8667
+        },
+        {
+          "mira": [
+            -89.4,
+            15.2
+          ],
+          "dist_km": 950,
+          "azimut": 6,
+          "elevacion": 74,
+          "t": 39.9
+        },
+        {
+          "mira": [
+            -90.9,
+            15.3
+          ],
+          "dist_km": 760,
+          "azimut": 0,
+          "elevacion": 82,
+          "t": 41.2
+        },
+        {
+          "mira": [
+            -90.95,
+            15.25
+          ],
+          "dist_km": 700,
+          "azimut": -4,
+          "elevacion": 78,
+          "t": 57.0
+        },
+        {
+          "mira": [
+            -91.0,
+            15.1
+          ],
+          "dist_km": 700,
+          "azimut": -4,
+          "elevacion": 72,
+          "t": 58.5333
+        },
+        {
+          "mira": "mapa.gt07",
+          "dist_km": 420,
+          "azimut": -8,
+          "elevacion": 62,
+          "para": true,
+          "t": 59.8
+        },
+        {
+          "mira": "mapa.gt07",
+          "dist_km": 320,
+          "azimut": -14,
+          "elevacion": 56,
+          "para": true,
+          "t": 68.4333
+        },
+        {
+          "mira": "mapa.gt05",
+          "dist_km": 600,
+          "azimut": 6,
+          "elevacion": 66,
+          "t": 72.2333
+        },
+        {
+          "mira": [
+            -90.65,
+            14.45
+          ],
+          "dist_km": 480,
+          "azimut": 0,
+          "elevacion": 64,
+          "t": 73.4
+        },
+        {
+          "mira": "mapa.gt05",
+          "dist_km": 340,
+          "azimut": 14,
+          "elevacion": 50,
+          "t": 82.4667
+        },
+        {
+          "mira": [
+            -90.55,
+            14.75
+          ],
+          "azimut": 0,
+          "elevacion": 80,
+          "dist_km": 900,
+          "t": 90.3333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "peores": 1,
+          "km": 12,
+          "sfx": "crujido"
+        },
+        {
+          "t": 0.0,
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt05"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "unidades": [
+            "gt05"
+          ],
+          "t": 0.0,
+          "dur": 1.2
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "dur": 1.0,
+          "t": 10.0333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "dur": 2.2,
+          "orden": "peor-al-final",
+          "sfx": "riser",
+          "t": 10.0333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "apagar",
+          "dur": 0.8,
+          "sfx": "whoosh",
+          "t": 16.0
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt05",
+            "gt01"
+          ],
+          "orden": "juntos",
+          "sfx": "tic",
+          "t": 18.4667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt05",
+            "gt01",
+            "gt19"
+          ],
+          "orden": "juntos",
+          "sfx": "tic",
+          "t": 21.8667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt05",
+            "gt01",
+            "gt19",
+            "gt20",
+            "gt18",
+            "gt17"
+          ],
+          "orden": "juntos",
+          "sfx": "tic",
+          "t": 25.7
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt05",
+            "gt01",
+            "gt19",
+            "gt20",
+            "gt18",
+            "gt17",
+            "gt06",
+            "gt21"
+          ],
+          "orden": "juntos",
+          "sfx": "tic",
+          "t": 28.0333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt18",
+            "gt19",
+            "gt20",
+            "gt21",
+            "gt06",
+            "gt05"
+          ],
+          "orden": "juntos",
+          "sfx": "tic",
+          "t": 36.8667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "apagar",
+          "dur": 0.8,
+          "sfx": "whoosh",
+          "t": 41.2
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt08"
+          ],
+          "orden": "juntos",
+          "sfx": "tic",
+          "t": 43.8333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt08",
+            "gt15"
+          ],
+          "orden": "juntos",
+          "sfx": "tic",
+          "t": 46.2
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt08",
+            "gt15",
+            "gt14"
+          ],
+          "orden": "juntos",
+          "sfx": "tic",
+          "t": 48.9
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt08",
+            "gt15",
+            "gt14",
+            "gt13",
+            "gt16",
+            "gt07"
+          ],
+          "orden": "juntos",
+          "sfx": "tic",
+          "t": 51.7667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt08",
+            "gt15",
+            "gt14",
+            "gt13",
+            "gt16",
+            "gt07",
+            "gt04",
+            "gt12"
+          ],
+          "orden": "juntos",
+          "sfx": "ninguno",
+          "t": 55.1667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt07",
+            "gt08",
+            "gt15",
+            "gt14"
+          ],
+          "orden": "juntos",
+          "sfx": "tic",
+          "t": 58.5333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt07"
+          ],
+          "orden": "juntos",
+          "sfx": "tic",
+          "t": 66.9667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "restaurar",
+          "t": 71.3,
+          "dur": 1.0,
+          "sfx": "whoosh"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.0,
+          "unidades": [
+            "gt05"
+          ],
+          "t": 72.2333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.0,
+          "unidades": [
+            "gt01"
+          ],
+          "sfx": "tic",
+          "t": 73.6333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "cambio",
+          "dur": 1.6,
+          "sfx": "riser",
+          "t": 78.3
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dur": 1.6,
+          "peores": 1,
+          "km": 12,
+          "sfx": "crujido",
+          "t": 82.4667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "restaurar",
+          "t": 83.7,
+          "dur": 1.2
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.0,
+          "unidades": [
+            "gt08",
+            "gt05"
+          ],
+          "t": 84.6333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dur": 1.4,
+          "peores": 1,
+          "km": 12,
+          "sfx": "crujido",
+          "t": 85.9667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "t": 16.0,
+          "hasta": 18.0
+        },
+        {
+          "lugar": "mapa.gt19",
+          "texto": "Zacapa",
+          "t": 21.6,
+          "hasta": 23.0
+        },
+        {
+          "lugar": "mapa.gt20",
+          "texto": "Chiquimula",
+          "sub": "27.7",
+          "t": 25.4667,
+          "hasta": 27.2667
+        },
+        {
+          "lugar": "mapa.gt18",
+          "texto": "Izabal",
+          "sub": "27.2",
+          "t": 25.4667,
+          "hasta": 27.2667
+        },
+        {
+          "lugar": "mapa.gt17",
+          "texto": "Petén",
+          "sub": "25.7",
+          "t": 25.4667,
+          "hasta": 27.2667
+        },
+        {
+          "lugar": "mapa.gt06",
+          "texto": "Santa Rosa",
+          "sub": "25.2",
+          "t": 29.0333,
+          "hasta": 30.8333
+        },
+        {
+          "lugar": "mapa.gt21",
+          "texto": "Jalapa",
+          "sub": "21.5",
+          "t": 27.7667,
+          "hasta": 28.9667
+        },
+        {
+          "lugar": "mapa.gt18",
+          "texto": "Izabal",
+          "sub": "Caribe",
+          "t": 36.6,
+          "hasta": 41.2
+        },
+        {
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "sub": "costa sur",
+          "t": 37.2,
+          "hasta": 41.2
+        },
+        {
+          "lugar": "mapa.gt20",
+          "texto": "Chiquimula",
+          "sub": "frontera",
+          "t": 38.3333,
+          "hasta": 41.2
+        },
+        {
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán",
+          "t": 42.7667,
+          "hasta": 43.9667
+        },
+        {
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "sub": "2.0",
+          "t": 51.5,
+          "hasta": 53.7
+        },
+        {
+          "lugar": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "sub": "3.4",
+          "t": 51.5,
+          "hasta": 53.7
+        },
+        {
+          "lugar": "mapa.gt07",
+          "texto": "Sololá",
+          "sub": "4.5",
+          "t": 51.5,
+          "hasta": 53.7
+        },
+        {
+          "lugar": "mapa.gt04",
+          "texto": "Chimaltenango",
+          "sub": "5.0",
+          "alto": 40,
+          "t": 54.9,
+          "hasta": 57.1667
+        },
+        {
+          "lugar": "mapa.gt12",
+          "texto": "San Marcos",
+          "sub": "5.9",
+          "t": 54.9,
+          "hasta": 57.1667
+        },
+        {
+          "lugar": "mapa.gt07",
+          "texto": "Sololá",
+          "sub": "alcaldías indígenas",
+          "t": 59.5667,
+          "hasta": 71.3
+        },
+        {
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán",
+          "t": 63.2,
+          "hasta": 71.3
+        },
+        {
+          "lugar": "mapa.gt14",
+          "texto": "Quiché",
+          "alto": 40,
+          "t": 64.2333,
+          "hasta": 71.3
+        },
+        {
+          "lugar": "mapa.gt01",
+          "texto": "Guatemala",
+          "sub": "departamento",
+          "t": 74.9333,
+          "hasta": 83.7
+        },
+        {
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "t": 78.0333,
+          "hasta": 83.7
+        },
+        {
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán",
+          "t": 84.4,
+          "hasta": 93.1333
+        },
+        {
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "t": 85.7333,
+          "hasta": 93.1333
+        }
+      ],
+      "anotaciones": [
+        {
+          "t": 0.0,
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt05",
+          "texto": "Escuintla",
+          "hasta": 4.4
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt05",
+          "texto": "Escuintla",
+          "t": 4.4,
+          "hasta": 11.4667
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1028 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "noche",
+  "paleta": "jacaranda",
+  "fps": 30,
+  "duracion_s": 54.7,
+  "protagonista": "mapa",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "EL MAPA DE · ENCOVI 2023",
+        "texto": "País 56.0 % · Depto. de Guatemala 21.6 %",
+        "hasta": 13.1
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "56.0 %",
+        "rotulo": "el país",
+        "fuente": "INE, ENCOVI 2023",
+        "t": 0.5333,
+        "hasta": 2.4333
+      },
+      {
+        "valor": "21.6 %",
+        "rotulo": "departamento de Guatemala",
+        "fuente": "INE, ENCOVI 2023",
+        "t": 2.5667,
+        "hasta": 4.7667
+      },
+      {
+        "valor": "21.6 %",
+        "rotulo": "departamento de Guatemala",
+        "fuente": "INE, ENCOVI 2023",
+        "t": 6.1333,
+        "hasta": 10.3333
+      },
+      {
+        "valor": "56.0 %",
+        "rotulo": "todo el país",
+        "fuente": "INE, ENCOVI 2023",
+        "t": 10.6,
+        "hasta": 13.1
+      },
+      {
+        "valor": "79.9 %",
+        "rotulo": "Jalapa",
+        "fuente": "INE, ENCOVI 2023",
+        "t": 16.8667,
+        "hasta": 20.4667
+      },
+      {
+        "valor": "80.1 %",
+        "rotulo": "Baja Verapaz",
+        "fuente": "INE, ENCOVI 2023",
+        "t": 21.1333,
+        "hasta": 24.1333
+      },
+      {
+        "valor": "81.3 %",
+        "rotulo": "Huehuetenango",
+        "fuente": "INE, ENCOVI 2023",
+        "t": 24.5,
+        "hasta": 27.5
+      },
+      {
+        "valor": "86.4 %",
+        "rotulo": "Quiché",
+        "fuente": "INE, ENCOVI 2023",
+        "t": 28.1667,
+        "hasta": 31.2333
+      },
+      {
+        "valor": "90.3 %",
+        "rotulo": "Alta Verapaz",
+        "fuente": "INE, ENCOVI 2023",
+        "t": 35.2667,
+        "hasta": 38.1667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.116
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.169,
+        "end": 0.76
+      },
+      {
+        "text": "la",
+        "start": 0.781,
+        "end": 0.855
+      },
+      {
+        "text": "mayoría",
+        "start": 0.897,
+        "end": 1.298
+      },
+      {
+        "text": "es",
+        "start": 1.319,
+        "end": 1.383
+      },
+      {
+        "text": "pobre,",
+        "start": 1.446,
+        "end": 1.889
+      },
+      {
+        "text": "pero",
+        "start": 2.026,
+        "end": 2.216
+      },
+      {
+        "text": "no",
+        "start": 2.322,
+        "end": 2.512
+      },
+      {
+        "text": "en",
+        "start": 2.575,
+        "end": 2.638
+      },
+      {
+        "text": "el",
+        "start": 2.702,
+        "end": 2.765
+      },
+      {
+        "text": "departamento",
+        "start": 2.818,
+        "end": 3.494
+      },
+      {
+        "text": "de",
+        "start": 3.546,
+        "end": 3.588
+      },
+      {
+        "text": "la",
+        "start": 3.631,
+        "end": 3.684
+      },
+      {
+        "text": "capital.",
+        "start": 3.725,
+        "end": 4.348
+      },
+      {
+        "text": "Ahí,",
+        "start": 4.767,
+        "end": 5.179
+      },
+      {
+        "text": "la",
+        "start": 5.242,
+        "end": 5.337
+      },
+      {
+        "text": "pobreza",
+        "start": 5.389,
+        "end": 5.769
+      },
+      {
+        "text": "alcanza",
+        "start": 5.791,
+        "end": 6.234
+      },
+      {
+        "text": "al",
+        "start": 6.255,
+        "end": 6.329
+      },
+      {
+        "text": "21.6 %",
+        "start": 6.382,
+        "end": 8.345
+      },
+      {
+        "text": "de",
+        "start": 8.398,
+        "end": 8.45
+      },
+      {
+        "text": "la",
+        "start": 8.493,
+        "end": 8.556
+      },
+      {
+        "text": "gente.",
+        "start": 8.599,
+        "end": 9.148
+      },
+      {
+        "text": "En",
+        "start": 9.4,
+        "end": 9.528
+      },
+      {
+        "text": "el",
+        "start": 9.569,
+        "end": 9.633
+      },
+      {
+        "text": "país",
+        "start": 9.696,
+        "end": 9.981
+      },
+      {
+        "text": "entero,",
+        "start": 10.034,
+        "end": 10.636
+      },
+      {
+        "text": "al",
+        "start": 10.678,
+        "end": 10.804
+      },
+      {
+        "text": "56 %.",
+        "start": 10.857,
+        "end": 12.641
+      },
+      {
+        "text": "Se",
+        "start": 13.1,
+        "end": 13.248
+      },
+      {
+        "text": "encienden",
+        "start": 13.29,
+        "end": 13.712
+      },
+      {
+        "text": "los",
+        "start": 13.765,
+        "end": 13.892
+      },
+      {
+        "text": "diez",
+        "start": 13.934,
+        "end": 14.166
+      },
+      {
+        "text": "que",
+        "start": 14.229,
+        "end": 14.304
+      },
+      {
+        "text": "están",
+        "start": 14.335,
+        "end": 14.577
+      },
+      {
+        "text": "peor",
+        "start": 14.63,
+        "end": 14.926
+      },
+      {
+        "text": "que",
+        "start": 14.979,
+        "end": 15.042
+      },
+      {
+        "text": "el",
+        "start": 15.063,
+        "end": 15.116
+      },
+      {
+        "text": "país.",
+        "start": 15.179,
+        "end": 15.77
+      },
+      {
+        "text": "Jalapa",
+        "start": 16.233,
+        "end": 16.645
+      },
+      {
+        "text": "llega",
+        "start": 16.665,
+        "end": 16.993
+      },
+      {
+        "text": "al",
+        "start": 17.014,
+        "end": 17.077
+      },
+      {
+        "text": "79.9 %.",
+        "start": 17.13,
+        "end": 19.515
+      },
+      {
+        "text": "Baja",
+        "start": 19.864,
+        "end": 20.191
+      },
+      {
+        "text": "Verapaz,",
+        "start": 20.265,
+        "end": 21.025
+      },
+      {
+        "text": "al",
+        "start": 21.215,
+        "end": 21.32
+      },
+      {
+        "text": "80.1 %.",
+        "start": 21.384,
+        "end": 23.287
+      },
+      {
+        "text": "Huehuetenango,",
+        "start": 23.583,
+        "end": 24.49
+      },
+      {
+        "text": "al",
+        "start": 24.596,
+        "end": 24.712
+      },
+      {
+        "text": "81.3 %.",
+        "start": 24.765,
+        "end": 27.235
+      },
+      {
+        "text": "Quiché,",
+        "start": 27.636,
+        "end": 28.196
+      },
+      {
+        "text": "al",
+        "start": 28.27,
+        "end": 28.365
+      },
+      {
+        "text": "86.4 %.",
+        "start": 28.418,
+        "end": 30.772
+      },
+      {
+        "text": "Y",
+        "start": 31.233,
+        "end": 31.307
+      },
+      {
+        "text": "por",
+        "start": 31.381,
+        "end": 31.497
+      },
+      {
+        "text": "encima",
+        "start": 31.54,
+        "end": 31.888
+      },
+      {
+        "text": "de",
+        "start": 31.93,
+        "end": 32.004
+      },
+      {
+        "text": "todos",
+        "start": 32.078,
+        "end": 32.415
+      },
+      {
+        "text": "se",
+        "start": 32.479,
+        "end": 32.573
+      },
+      {
+        "text": "levanta",
+        "start": 32.616,
+        "end": 33.112
+      },
+      {
+        "text": "Alta",
+        "start": 33.218,
+        "end": 33.576
+      },
+      {
+        "text": "Verapaz:",
+        "start": 33.629,
+        "end": 34.305
+      },
+      {
+        "text": "ahí",
+        "start": 34.601,
+        "end": 34.821
+      },
+      {
+        "text": "es",
+        "start": 34.906,
+        "end": 34.991
+      },
+      {
+        "text": "pobre",
+        "start": 35.064,
+        "end": 35.371
+      },
+      {
+        "text": "el",
+        "start": 35.402,
+        "end": 35.466
+      },
+      {
+        "text": "90.3 %",
+        "start": 35.519,
+        "end": 37.122
+      },
+      {
+        "text": "de",
+        "start": 37.175,
+        "end": 37.228
+      },
+      {
+        "text": "la",
+        "start": 37.271,
+        "end": 37.334
+      },
+      {
+        "text": "gente.",
+        "start": 37.387,
+        "end": 37.957
+      },
+      {
+        "text": "Del",
+        "start": 38.367,
+        "end": 38.514
+      },
+      {
+        "text": "departamento",
+        "start": 38.567,
+        "end": 39.2
+      },
+      {
+        "text": "más",
+        "start": 39.264,
+        "end": 39.422
+      },
+      {
+        "text": "pobre",
+        "start": 39.496,
+        "end": 39.802
+      },
+      {
+        "text": "al",
+        "start": 39.844,
+        "end": 39.918
+      },
+      {
+        "text": "menos",
+        "start": 39.981,
+        "end": 40.235
+      },
+      {
+        "text": "pobre,",
+        "start": 40.298,
+        "end": 40.752
+      },
+      {
+        "text": "el",
+        "start": 41.005,
+        "end": 41.142
+      },
+      {
+        "text": "mapa",
+        "start": 41.206,
+        "end": 41.428
+      },
+      {
+        "text": "va",
+        "start": 41.469,
+        "end": 41.618
+      },
+      {
+        "text": "de",
+        "start": 41.67,
+        "end": 41.744
+      },
+      {
+        "text": "Alta",
+        "start": 41.849,
+        "end": 42.156
+      },
+      {
+        "text": "Verapaz",
+        "start": 42.198,
+        "end": 42.694
+      },
+      {
+        "text": "al",
+        "start": 42.768,
+        "end": 42.863
+      },
+      {
+        "text": "departamento",
+        "start": 42.916,
+        "end": 43.549
+      },
+      {
+        "text": "de",
+        "start": 43.601,
+        "end": 43.654
+      },
+      {
+        "text": "Guatemala.",
+        "start": 43.707,
+        "end": 44.457
+      },
+      {
+        "text": "Es",
+        "start": 44.9,
+        "end": 45.048
+      },
+      {
+        "text": "el",
+        "start": 45.101,
+        "end": 45.154
+      },
+      {
+        "text": "mismo",
+        "start": 45.206,
+        "end": 45.459
+      },
+      {
+        "text": "país.",
+        "start": 45.502,
+        "end": 46.029
+      },
+      {
+        "text": "En",
+        "start": 46.578,
+        "end": 46.736
+      },
+      {
+        "text": "Alta",
+        "start": 46.789,
+        "end": 47.032
+      },
+      {
+        "text": "Verapaz,",
+        "start": 47.085,
+        "end": 47.655
+      },
+      {
+        "text": "ser",
+        "start": 47.728,
+        "end": 47.897
+      },
+      {
+        "text": "pobre",
+        "start": 47.982,
+        "end": 48.309
+      },
+      {
+        "text": "es",
+        "start": 48.351,
+        "end": 48.435
+      },
+      {
+        "text": "la",
+        "start": 48.51,
+        "end": 48.573
+      },
+      {
+        "text": "regla;",
+        "start": 48.678,
+        "end": 49.154
+      },
+      {
+        "text": "en",
+        "start": 49.449,
+        "end": 49.544
+      },
+      {
+        "text": "el",
+        "start": 49.596,
+        "end": 49.649
+      },
+      {
+        "text": "departamento",
+        "start": 49.692,
+        "end": 50.294
+      },
+      {
+        "text": "capitalino,",
+        "start": 50.346,
+        "end": 51.212
+      },
+      {
+        "text": "no.",
+        "start": 51.402,
+        "end": 51.866
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        13.1,
+        31.2333
+      ]
+    },
+    "seguir": {
+      "t": 27.3333,
+      "dur": 3.0
+    },
+    "pie": "Fuente: INE, ENCOVI 2023 · Límites: geoBoundaries · Relieve: Mapzen · Lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "cierre": {
+      "t": 46.1,
+      "frase": "En Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 2.5,
+      "estilo": "noche",
+      "mapa_razon": "Lo contado es un dato por departamento que cubre todo el país: solo desde arriba se ve cuál de los 22 tiene más pobreza y dónde quedan frente a la capital.",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "mapa",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "mas_es_peor",
+          "inicio": "neutro",
+          "valores": {
+            "gt01": 21.6,
+            "gt02": 46.4,
+            "gt03": 38.7,
+            "gt04": 47.8,
+            "gt05": 39.2,
+            "gt06": 74.0,
+            "gt07": 61.9,
+            "gt08": 62.1,
+            "gt09": 44.1,
+            "gt10": 53.7,
+            "gt11": 50.9,
+            "gt12": 53.7,
+            "gt13": 81.3,
+            "gt14": 86.4,
+            "gt15": 80.1,
+            "gt16": 90.3,
+            "gt17": 50.6,
+            "gt18": 50.5,
+            "gt19": 52.6,
+            "gt20": 59.6,
+            "gt21": 79.9,
+            "gt22": 74.0
+          }
+        }
+      ],
+      "protagonista": "mapa",
+      "sonido": "ninguno",
+      "notas": "Pie: «Fuente: INE, ENCOVI 2023 · Límites: geoBoundaries». Sin serie de otra ENCOVI verificada: no hay R5 (cambio)."
+    }
+  },
+  "tramos": [
+    {
+      "id": "mapa-1",
+      "mundo": "mapa",
+      "desde": 0.0,
+      "hasta": 54.7,
+      "camara": [
+        {
+          "mira": "mapa.gt01",
+          "azimut": 0,
+          "elevacion": 85,
+          "dist_km": 950,
+          "t": 0.0
+        },
+        {
+          "mira": "mapa.gt01",
+          "azimut": 12,
+          "elevacion": 60,
+          "dist_km": 420,
+          "t": 4.3333
+        },
+        {
+          "mira": [
+            -90.35,
+            15.6
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 84,
+          "t": 9.4
+        },
+        {
+          "mira": [
+            -90.35,
+            15.4
+          ],
+          "dist_km": 980,
+          "azimut": 0,
+          "elevacion": 82,
+          "t": 13.1
+        },
+        {
+          "mira": [
+            -90.4,
+            15.2
+          ],
+          "dist_km": 820,
+          "azimut": -8,
+          "elevacion": 72,
+          "t": 14.6333
+        },
+        {
+          "mira": [
+            -90.85,
+            15.15
+          ],
+          "dist_km": 820,
+          "azimut": 0,
+          "elevacion": 70,
+          "t": 16.0
+        },
+        {
+          "mira": "mapa.gt14",
+          "dist_km": 905,
+          "azimut": -6,
+          "elevacion": 68,
+          "t": 27.6333
+        },
+        {
+          "mira": "mapa.gt16",
+          "dist_km": 400,
+          "azimut": -15,
+          "elevacion": 58,
+          "t": 31.2333
+        },
+        {
+          "mira": "mapa.gt16",
+          "dist_km": 300,
+          "azimut": 15,
+          "elevacion": 48,
+          "t": 33.1
+        },
+        {
+          "mira": "mapa.gt16",
+          "dist_km": 600,
+          "azimut": 0,
+          "elevacion": 70,
+          "t": 38.1667
+        },
+        {
+          "mira": [
+            -90.4,
+            15.2
+          ],
+          "dist_km": 900,
+          "azimut": 0,
+          "elevacion": 80,
+          "t": 41.0
+        },
+        {
+          "mira": "mapa.gt16",
+          "dist_km": 500,
+          "azimut": 0,
+          "elevacion": 72,
+          "t": 44.9
+        },
+        {
+          "mira": "mapa.gt16",
+          "dist_km": 330,
+          "azimut": 10,
+          "elevacion": 50,
+          "t": 51.8667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.4,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "orden": "peor-primero",
+          "sfx": "riser"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "t": 4.5667,
+          "dur": 1.2,
+          "unidades": [
+            "gt01"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "restaurar",
+          "dur": 1.6,
+          "t": 9.4
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 2.0,
+          "unidades": [
+            "gt07",
+            "gt08",
+            "gt13",
+            "gt14",
+            "gt15",
+            "gt16",
+            "gt21",
+            "gt20",
+            "gt06",
+            "gt22"
+          ],
+          "orden": "juntos",
+          "sfx": "pulso",
+          "t": 13.1
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.2,
+          "unidades": [
+            "gt21"
+          ],
+          "sfx": "tic",
+          "t": 16.2333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.2,
+          "unidades": [
+            "gt21",
+            "gt15"
+          ],
+          "sfx": "tic",
+          "t": 19.8667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.2,
+          "unidades": [
+            "gt21",
+            "gt15",
+            "gt13"
+          ],
+          "sfx": "tic",
+          "t": 23.5667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.2,
+          "unidades": [
+            "gt21",
+            "gt15",
+            "gt13",
+            "gt14"
+          ],
+          "sfx": "tic",
+          "t": 27.6333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt16"
+          ],
+          "dur": 1.0,
+          "t": 31.2333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dur": 2.0,
+          "peores": 1,
+          "km": 12,
+          "sfx": "grave",
+          "t": 32.4667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "restaurar",
+          "dur": 1.6,
+          "t": 41.0
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt16",
+            "gt01"
+          ],
+          "dur": 1.2,
+          "t": 44.9
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "peores": 1,
+          "km": 12,
+          "dur": 1.6,
+          "t": 46.5667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "mapa.gt21",
+          "texto": "Jalapa",
+          "sub": "departamento",
+          "t": 16.0,
+          "hasta": 19.4
+        },
+        {
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "sub": "departamento",
+          "t": 23.3333,
+          "hasta": 31.2333
+        }
+      ],
+      "anotaciones": [
+        {
+          "t": 0.0,
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt01",
+          "texto": "Guatemala",
+          "sub": "departamento",
+          "hasta": 4.5667
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt01",
+          "texto": "Guatemala",
+          "sub": "departamento",
+          "t": 4.5667,
+          "hasta": 11.0333
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt15",
+          "texto": "Baja Verapaz",
+          "t": 19.6,
+          "hasta": 31.2333
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt14",
+          "texto": "Quiché",
+          "t": 27.4,
+          "hasta": 31.2333
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "t": 32.9667,
+          "hasta": 38.1667
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt01",
+          "texto": "Guatemala",
+          "sub": "departamento",
+          "t": 39.6,
+          "hasta": 44.9
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "t": 38.1667,
+          "hasta": 44.9
+        }
+      ]
+    }
+  ]
+}

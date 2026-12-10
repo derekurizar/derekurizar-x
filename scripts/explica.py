@@ -76,7 +76,7 @@ RESUMEN_EXTRA_S = 30   # SE14: la última parte de una serie suma su resumen (�
 
 
 def parte_larga(st):
-    """¿Una parte de /serie con las reglas del 2026-12-05 (2–3 partes de hasta 6 min, sin Shorts)?"""
+    """¿Una parte de /serie con las reglas del 2026-12-05 (2–3 partes de hasta 3 min, sin Shorts)?"""
     return (CLAVE_DE.get((st or {}).get("duracion")) == "serie" and bool((st or {}).get("objetivo_s"))
             and VD.serie_larga((st or {}).get("fecha")))
 
@@ -102,7 +102,7 @@ def formato_de(st):
 
 
 def aplicar_formato_parte(trabajo):
-    """Una parte de serie nueva: V4 con su objetivo (tarjetas y golpes escalados desde «largo»), el tope de 360 s y las
+    """Una parte de serie nueva: V4 con su objetivo (tarjetas y golpes escalados desde «largo»), el tope de 180 s y las
     escenas que caben en su duración (E5). Cualquier otro TRABAJO vuelve a los valores de su formato."""
     global DURACION_MAX_S, ESCENAS_MAX
     ruta = os.path.join(trabajo or "", "video.json")
@@ -708,7 +708,7 @@ def aplicar_extension(trabajo):
     TRABAJO_ACTUAL = trabajo
     E_ACTUAL = leer(os.path.join(trabajo, "explicacion.json")) if os.path.exists(os.path.join(trabajo, "explicacion.json")) else {}
     fijar_modo(trabajo)
-    aplicar_formato_parte(trabajo)   # 2026-12-05: una parte de serie nueva, con su objetivo y el tope de 360 s
+    aplicar_formato_parte(trabajo)   # 2026-12-05: una parte de serie nueva, con su objetivo y el tope de 180 s
     if ORIGINALES:
         return
     orig = VD.registrar_flujo(

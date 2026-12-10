@@ -1,7 +1,7 @@
 # Anuncios en los videos
 
 La pausa de anuncio y el mensaje fijo del cierre. Decisiones del usuario (2026-11-30); el código es `scripts/anuncio.py`,
-las plantillas y las marcas viven en `design/anuncios/`.
+las plantillas viven en `design/anuncios/plantillas/` y los anunciantes en **`ads/`** (un folder por compañía).
 
 ## Reglas
 
@@ -15,9 +15,9 @@ las plantillas y las marcas viven en `design/anuncios/`.
 - **Rótulo y pagador a la vista**: «Anuncio» arriba y «Espacio pagado por …» abajo durante toda la pausa (AD4).
 - **Se guarda la versión sin anuncio**: `salida/sin_anuncio/` y `escenas.sin_anuncio.json`.
 - **Los techos de duración de cada flujo miden la historia sin el anuncio**; el de Shorts (180 s) sí lo cuenta (AD2). Una
-  parte de serie desde el 2026-12-05 no va a YouTube: su techo con el anuncio es el de la parte (360 s).
+  parte de serie desde el 2026-12-05 no va a YouTube: su techo con el anuncio es el de la parte (180 s desde el 2026-12-08).
 - **La voz**: por ahora El Faraon 4 lee la frase (`voz` en la ficha de la marca, cambiable); se graba UNA vez por marca
-  (`design/anuncios/marcas/<id>/voz.mp3`) y se reutiliza en cada video. Sin audio grabado, la pausa va con música.
+  (`ads/<id>/voz.mp3`) y se reutiliza en cada video. Sin audio grabado, la pausa va con música.
 - **El mensaje del cierre** — «Si quieres anunciarte con nosotros, mándanos mensaje.» (`anuncio.MENSAJE`) — sale bajo
   «Sígueme en» en todos los videos, con o sin anuncio. Entra con «Sígueme en» para que alcance a leerse en la cola de 2.8 s.
 
@@ -42,7 +42,8 @@ aparta al menos 6 s).
 - `design/anuncios/plantillas/`: `catalogo.json`, `anuncio.css` y un HTML por plantilla — `mesa` (por defecto), `pantalla`,
   `clasificado`, `patrocinio` y `libre`. Campos `{{rotulo}} {{cuenta}} {{avance}} {{logo}} {{marca}} {{frase}} {{donde}}
   {{pie}} {{mensaje}} {{handle}}`; `data-an` marca lo que entra, en orden; colores solo por variables (`--an…`).
-- `design/anuncios/marcas/<id>/marca.json`: `nombre`, `frase` (≤ 12 palabras), `donde`, `logo` (archivo local), `plantilla`,
+- **`ads/<id>/`** es todo lo de un anunciante: `empresa.md` (qué es, a quién le habla, qué quiere decir, qué no se dice,
+  contacto y trato), `logo.*`, `voz.mp3` y `marca.json`: `nombre`, `frase` (≤ 12 palabras), `donde`, `logo` (archivo local), `plantilla`,
   `duracion_s`, `voz {nombre, modelo, texto, archivo}` y `aprobada {fecha, por}`.
 - `anuncio.py marca nueva <id> …` → `marca check <id>` → `previa <id>` (hojas PNG 9:16 y 4:5 en `sesiones/_anuncios/`) →
   con el visto bueno del usuario, `marca aprobar <id> --por usuario`. Una marca sin aprobar no entra a ningún video.
@@ -52,7 +53,7 @@ aparta al menos 6 s).
 | | |
 |---|---|
 | AD1 | Un solo anuncio por video; si `video.json` lo pide, `escenas.json` lo trae |
-| AD2 | 6–10 s; con él, el video no pasa de 180 s (una parte de serie desde el 2026-12-05, de 360 s) |
+| AD2 | 6–10 s; con él, el video no pasa de 180 s (una parte de serie: también 180 s desde el 2026-12-08) |
 | AD3 | Entre el 40 y el 60 %, lejos del gancho, del pago y del cierre |
 | AD4 | Rótulo y «Espacio pagado por …» a la vista |
 | AD5 | Ficha de marca completa, plantilla válida y marca aprobada |

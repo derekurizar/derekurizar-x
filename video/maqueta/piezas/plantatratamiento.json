@@ -1,0 +1,148 @@
+{
+ "tipo": "plantatratamiento",
+ "clase": "pieza",
+ "cuando": "planta municipal de aguas negras (lodos activados) junto a un río, etapa por etapa; o la orilla sin planta: lote vacío y tubo que descarga crudo",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "la línea del agua de la orilla frente a la planta (un lugar del mundo, o [x, y] en metros en un esquema). La planta cercada queda tierra adentro (u −66…−10, v −62…50), el río hacia u+ (0…34, con la otra orilla), la calle y el pueblo detrás (u −74…−110). Publica los lugares entrada, rejas, desarenador, grasas, primario, aireacion-1, aireacion-2, compresores, secundario, cloro, lodos, digestor, secado, salida, lote, tubo, planta, rio y pueblo, y los caminos «<id>.calle» y «<id>.agua»"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda el río (grados; 0 = este, 90 = norte); el río corre hacia la izquierda de ese rumbo. Para verla desde el río con el pueblo detrás: azimut ≈ rumbo + 90, elevación 20–40°, dist_m 90–150 (toda) o 18–35 sobre una etapa"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas en metros; la gente va ×1.25 para leerse)"
+  },
+  "estado": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "lista",
+    "terreno"
+   ],
+   "defecto": "lista",
+   "descripcion": "lista = la planta en marcha; terreno = la misma orilla sin la planta: el lote ilustrativo de 20 × 30 m y el tubo municipal que descarga crudo al río con su mancha"
+  },
+  "fase_lote": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "cuánto de la planta hay (0 = terreno, 1 = lista; manda sobre `estado`). Entre 0 y 1 las unidades suben una tras otra en el orden del agua y el tubo crudo deja de correr al final. Un evento `fase` con nombre «lote» manda sobre los dos: la planta que se construye en pantalla"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "operarios genéricos sin rostro, en este orden: en las rejas, en la pasarela de la aireación, junto al secundario y en el patio de secado (solo con la planta en marcha)"
+  },
+  "efluente": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "qué tan clara sale el agua del secundario, del cloro y de la salida (0 = parda como en la aireación, 1 = lo más clara; nunca limpia del todo: una planta puede no cumplir)"
+  },
+  "estacas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "en el terreno, las estacas y la cinta alrededor del lote (adorno genérico; false = solo el lote de tierra)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "azar fijo (casas, árboles, piedras, burbujas, fase de los puentes)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "planta",
+  "azimut": 90,
+  "elevacion": 32,
+  "dist": 120
+ },
+ "ejemplo": {
+  "id": "ptar",
+  "tipo": "plantatratamiento",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "estado": "lista",
+  "personas": 4,
+  "efluente": 0.6,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "río con sus dos orillas en rampa, piedras, matas, bosque de galería y corriente",
+  "pueblo genérico detrás: calle con cunetas, faroles, tapas de pozo del colector y dos filas de casas",
+  "patio de concreto cercado con portón, lámparas y edificio de control con ventanas",
+  "llegada del colector con su caja y canal de rejas con reja fina, plataforma y contenedor",
+  "desarenador de dos canales con compuertas de volante y trampa de grasas con mampara",
+  "sedimentador primario circular con puente giratorio, rastra, canaleta y columna",
+  "dos tanques de aireación lado a lado con canal de reparto, pasarelas, bajantes y burbuja fina; caseta de compresores con dos sopladores",
+  "sedimentador secundario con puente y tubo de recirculación de lodo de vuelta a la aireación, con su bomba",
+  "tanque de contacto de cloro con mamparas en zigzag y clorador de tabletas",
+  "digestor con domo, escalera y tubo de gas; caseta de bombas de lodo; patio de secado de cuatro celdas, carretilla y pala",
+  "salida al río con su caja, cabezal, chorro y una mancha pálida",
+  "estado terreno: lote ilustrativo con estacas y cinta, y el tubo municipal que descarga crudo con chorro y mancha café río abajo",
+  "operarios sin rostro"
+ ],
+ "animado": "el agua corre en pulsos por canales y tubos (café, parda, más clara), hierve la burbuja fina y la espuma deriva en la aireación, giran los puentes de los sedimentadores, el lodo vuelve despacio por la recirculación, caen los chorros, la mancha respira, la corriente baja por el río; con la fase «lote» la planta sube unidad por unidad",
+ "gente": true,
+ "poses": [
+  "atender",
+  "de_pie"
+ ],
+ "distancia_m": [
+  18,
+  160
+ ],
+ "caja_m": [
+  180,
+  160,
+  9
+ ]
+}

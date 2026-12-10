@@ -1,0 +1,2759 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "color",
+  "paleta": "jacaranda",
+  "fps": 30,
+  "duracion_s": 128.1667,
+  "protagonista": "palo",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "",
+        "texto": "Lo que hay en la punta del palo",
+        "hasta": 4.6667,
+        "sello": {
+          "texto": "Parte 3 de 3",
+          "nota": "Empieza por la Parte 1 · fijada en mi perfil",
+          "hasta": 3.0
+        }
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "14 y 15",
+        "rotulo": "de agosto · la fiesta de la Asunción",
+        "fuente": "Prensa Libre",
+        "t": 12.3333,
+        "hasta": 18.2
+      },
+      {
+        "valor": "8",
+        "rotulo": "días de feria",
+        "fuente": "EFE",
+        "t": 46.3,
+        "hasta": 53.6
+      },
+      {
+        "valor": "4",
+        "rotulo": "maderas en el marco",
+        "fuente": "UVG",
+        "t": 58.1667,
+        "hasta": 60.5667
+      },
+      {
+        "valor": "1",
+        "rotulo": "metro cada madera",
+        "fuente": "UVG",
+        "t": 63.0,
+        "hasta": 66.2333
+      },
+      {
+        "valor": "2024",
+        "rotulo": "la UVG mide con drones",
+        "fuente": "UVG",
+        "t": 81.6333,
+        "hasta": 86.1333
+      },
+      {
+        "valor": "27",
+        "rotulo": "vueltas en un descenso",
+        "fuente": "UVG",
+        "t": 86.9,
+        "hasta": 97.1333
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.116
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.158,
+        "end": 0.696
+      },
+      {
+        "text": "el",
+        "start": 0.739,
+        "end": 0.824
+      },
+      {
+        "text": "Palo",
+        "start": 0.897,
+        "end": 1.108
+      },
+      {
+        "text": "Volador",
+        "start": 1.15,
+        "end": 1.52
+      },
+      {
+        "text": "esconde",
+        "start": 1.562,
+        "end": 1.985
+      },
+      {
+        "text": "en",
+        "start": 2.026,
+        "end": 2.069
+      },
+      {
+        "text": "su",
+        "start": 2.111,
+        "end": 2.216
+      },
+      {
+        "text": "punta",
+        "start": 2.269,
+        "end": 2.617
+      },
+      {
+        "text": "el",
+        "start": 2.67,
+        "end": 2.734
+      },
+      {
+        "text": "lazo",
+        "start": 2.797,
+        "end": 3.114
+      },
+      {
+        "text": "que",
+        "start": 3.166,
+        "end": 3.24
+      },
+      {
+        "text": "los",
+        "start": 3.283,
+        "end": 3.409
+      },
+      {
+        "text": "baja",
+        "start": 3.473,
+        "end": 3.736
+      },
+      {
+        "text": "girando.",
+        "start": 3.778,
+        "end": 4.412
+      },
+      {
+        "text": "Ese",
+        "start": 4.899,
+        "end": 5.163
+      },
+      {
+        "text": "lazo",
+        "start": 5.227,
+        "end": 5.532
+      },
+      {
+        "text": "espera",
+        "start": 5.596,
+        "end": 5.891
+      },
+      {
+        "text": "enrollado",
+        "start": 5.923,
+        "end": 6.525
+      },
+      {
+        "text": "allá",
+        "start": 6.599,
+        "end": 6.82
+      },
+      {
+        "text": "arriba.",
+        "start": 6.852,
+        "end": 7.4
+      },
+      {
+        "text": "¿Cómo",
+        "start": 7.559,
+        "end": 7.865
+      },
+      {
+        "text": "puede",
+        "start": 7.908,
+        "end": 8.139
+      },
+      {
+        "text": "una",
+        "start": 8.224,
+        "end": 8.371
+      },
+      {
+        "text": "cuerda",
+        "start": 8.425,
+        "end": 8.72
+      },
+      {
+        "text": "enrollada",
+        "start": 8.751,
+        "end": 9.269
+      },
+      {
+        "text": "hacer",
+        "start": 9.29,
+        "end": 9.522
+      },
+      {
+        "text": "girar",
+        "start": 9.575,
+        "end": 9.839
+      },
+      {
+        "text": "en",
+        "start": 9.881,
+        "end": 9.934
+      },
+      {
+        "text": "el",
+        "start": 9.997,
+        "end": 10.071
+      },
+      {
+        "text": "aire",
+        "start": 10.124,
+        "end": 10.324
+      },
+      {
+        "text": "a",
+        "start": 10.377,
+        "end": 10.399
+      },
+      {
+        "text": "quien",
+        "start": 10.451,
+        "end": 10.589
+      },
+      {
+        "text": "se",
+        "start": 10.651,
+        "end": 10.726
+      },
+      {
+        "text": "lanza?",
+        "start": 10.768,
+        "end": 11.422
+      },
+      {
+        "text": "Pasa",
+        "start": 11.867,
+        "end": 12.205
+      },
+      {
+        "text": "cada",
+        "start": 12.258,
+        "end": 12.521
+      },
+      {
+        "text": "catorce",
+        "start": 12.574,
+        "end": 13.112
+      },
+      {
+        "text": "y",
+        "start": 13.133,
+        "end": 13.154
+      },
+      {
+        "text": "quince",
+        "start": 13.26,
+        "end": 13.619
+      },
+      {
+        "text": "de",
+        "start": 13.671,
+        "end": 13.735
+      },
+      {
+        "text": "agosto",
+        "start": 13.767,
+        "end": 14.157
+      },
+      {
+        "text": "en",
+        "start": 14.199,
+        "end": 14.252
+      },
+      {
+        "text": "Joyabaj,",
+        "start": 14.305,
+        "end": 14.969
+      },
+      {
+        "text": "Quiché,",
+        "start": 15.075,
+        "end": 15.614
+      },
+      {
+        "text": "en",
+        "start": 15.772,
+        "end": 15.867
+      },
+      {
+        "text": "la",
+        "start": 15.919,
+        "end": 15.972
+      },
+      {
+        "text": "fiesta",
+        "start": 16.036,
+        "end": 16.363
+      },
+      {
+        "text": "de",
+        "start": 16.405,
+        "end": 16.458
+      },
+      {
+        "text": "la",
+        "start": 16.5,
+        "end": 16.553
+      },
+      {
+        "text": "Virgen",
+        "start": 16.606,
+        "end": 16.912
+      },
+      {
+        "text": "de",
+        "start": 16.954,
+        "end": 17.007
+      },
+      {
+        "text": "la",
+        "start": 17.049,
+        "end": 17.123
+      },
+      {
+        "text": "Asunción.",
+        "start": 17.176,
+        "end": 18.03
+      },
+      {
+        "text": "Todo",
+        "start": 18.467,
+        "end": 18.741
+      },
+      {
+        "text": "empieza",
+        "start": 18.794,
+        "end": 19.238
+      },
+      {
+        "text": "con",
+        "start": 19.279,
+        "end": 19.406
+      },
+      {
+        "text": "un",
+        "start": 19.48,
+        "end": 19.533
+      },
+      {
+        "text": "fuego.",
+        "start": 19.586,
+        "end": 20.092
+      },
+      {
+        "text": "Los",
+        "start": 20.44,
+        "end": 20.589
+      },
+      {
+        "text": "bailadores",
+        "start": 20.63,
+        "end": 21.127
+      },
+      {
+        "text": "hacen",
+        "start": 21.169,
+        "end": 21.359
+      },
+      {
+        "text": "el",
+        "start": 21.411,
+        "end": 21.464
+      },
+      {
+        "text": "ritual",
+        "start": 21.528,
+        "end": 21.929
+      },
+      {
+        "text": "del",
+        "start": 21.992,
+        "end": 22.098
+      },
+      {
+        "text": "Fuego",
+        "start": 22.15,
+        "end": 22.446
+      },
+      {
+        "text": "Sagrado:",
+        "start": 22.488,
+        "end": 23.1
+      },
+      {
+        "text": "le",
+        "start": 23.259,
+        "end": 23.332
+      },
+      {
+        "text": "piden",
+        "start": 23.375,
+        "end": 23.596
+      },
+      {
+        "text": "a",
+        "start": 23.639,
+        "end": 23.659
+      },
+      {
+        "text": "la",
+        "start": 23.691,
+        "end": 23.744
+      },
+      {
+        "text": "naturaleza",
+        "start": 23.786,
+        "end": 24.388
+      },
+      {
+        "text": "el",
+        "start": 24.44,
+        "end": 24.504
+      },
+      {
+        "text": "árbol",
+        "start": 24.578,
+        "end": 24.799
+      },
+      {
+        "text": "adecuado.",
+        "start": 24.841,
+        "end": 25.475
+      },
+      {
+        "text": "Después,",
+        "start": 25.932,
+        "end": 26.596
+      },
+      {
+        "text": "entre",
+        "start": 26.628,
+        "end": 26.903
+      },
+      {
+        "text": "decenas",
+        "start": 26.945,
+        "end": 27.367
+      },
+      {
+        "text": "de",
+        "start": 27.42,
+        "end": 27.494
+      },
+      {
+        "text": "hombres,",
+        "start": 27.546,
+        "end": 28.011
+      },
+      {
+        "text": "lo",
+        "start": 28.116,
+        "end": 28.222
+      },
+      {
+        "text": "trasladan",
+        "start": 28.265,
+        "end": 28.75
+      },
+      {
+        "text": "hasta",
+        "start": 28.782,
+        "end": 28.95
+      },
+      {
+        "text": "el",
+        "start": 28.982,
+        "end": 29.035
+      },
+      {
+        "text": "parque.",
+        "start": 29.098,
+        "end": 29.595
+      },
+      {
+        "text": "Un",
+        "start": 30.065,
+        "end": 30.192
+      },
+      {
+        "text": "viejo",
+        "start": 30.224,
+        "end": 30.509
+      },
+      {
+        "text": "relato",
+        "start": 30.572,
+        "end": 30.962
+      },
+      {
+        "text": "recogido",
+        "start": 31.015,
+        "end": 31.511
+      },
+      {
+        "text": "por",
+        "start": 31.585,
+        "end": 31.733
+      },
+      {
+        "text": "la",
+        "start": 31.796,
+        "end": 31.86
+      },
+      {
+        "text": "Usac",
+        "start": 31.944,
+        "end": 32.366
+      },
+      {
+        "text": "cuenta",
+        "start": 32.661,
+        "end": 32.957
+      },
+      {
+        "text": "que",
+        "start": 33.0,
+        "end": 33.211
+      },
+      {
+        "text": "llegaba",
+        "start": 33.231,
+        "end": 33.643
+      },
+      {
+        "text": "de",
+        "start": 33.686,
+        "end": 33.749
+      },
+      {
+        "text": "lejos,",
+        "start": 33.791,
+        "end": 34.298
+      },
+      {
+        "text": "de",
+        "start": 34.456,
+        "end": 34.541
+      },
+      {
+        "text": "noche",
+        "start": 34.593,
+        "end": 34.962
+      },
+      {
+        "text": "y",
+        "start": 35.216,
+        "end": 35.29
+      },
+      {
+        "text": "sin",
+        "start": 35.353,
+        "end": 35.47
+      },
+      {
+        "text": "que",
+        "start": 35.511,
+        "end": 35.585
+      },
+      {
+        "text": "lo",
+        "start": 35.628,
+        "end": 35.701
+      },
+      {
+        "text": "viera",
+        "start": 35.744,
+        "end": 36.008
+      },
+      {
+        "text": "ninguna",
+        "start": 36.05,
+        "end": 36.482
+      },
+      {
+        "text": "mujer.",
+        "start": 36.525,
+        "end": 37.169
+      },
+      {
+        "text": "Allí,",
+        "start": 37.633,
+        "end": 38.077
+      },
+      {
+        "text": "el",
+        "start": 38.108,
+        "end": 38.224
+      },
+      {
+        "text": "tronco",
+        "start": 38.298,
+        "end": 38.647
+      },
+      {
+        "text": "queda",
+        "start": 38.71,
+        "end": 38.942
+      },
+      {
+        "text": "de",
+        "start": 38.984,
+        "end": 39.048
+      },
+      {
+        "text": "pie,",
+        "start": 39.101,
+        "end": 39.438
+      },
+      {
+        "text": "en",
+        "start": 39.47,
+        "end": 39.575
+      },
+      {
+        "text": "el",
+        "start": 39.628,
+        "end": 39.702
+      },
+      {
+        "text": "centro",
+        "start": 39.776,
+        "end": 40.156
+      },
+      {
+        "text": "de",
+        "start": 40.198,
+        "end": 40.251
+      },
+      {
+        "text": "la",
+        "start": 40.282,
+        "end": 40.335
+      },
+      {
+        "text": "plaza.",
+        "start": 40.378,
+        "end": 41.001
+      },
+      {
+        "text": "Para",
+        "start": 41.549,
+        "end": 41.771
+      },
+      {
+        "text": "la",
+        "start": 41.813,
+        "end": 41.919
+      },
+      {
+        "text": "UVG,",
+        "start": 41.988,
+        "end": 43.233
+      },
+      {
+        "text": "ese",
+        "start": 43.391,
+        "end": 43.613
+      },
+      {
+        "text": "palo",
+        "start": 43.676,
+        "end": 43.94
+      },
+      {
+        "text": "es",
+        "start": 44.024,
+        "end": 44.141
+      },
+      {
+        "text": "el",
+        "start": 44.204,
+        "end": 44.267
+      },
+      {
+        "text": "centro",
+        "start": 44.331,
+        "end": 44.731
+      },
+      {
+        "text": "del",
+        "start": 44.774,
+        "end": 44.869
+      },
+      {
+        "text": "mundo.",
+        "start": 44.921,
+        "end": 45.45
+      },
+      {
+        "text": "La",
+        "start": 45.868,
+        "end": 45.962
+      },
+      {
+        "text": "feria",
+        "start": 46.015,
+        "end": 46.248
+      },
+      {
+        "text": "dura",
+        "start": 46.289,
+        "end": 46.479
+      },
+      {
+        "text": "ocho",
+        "start": 46.543,
+        "end": 46.743
+      },
+      {
+        "text": "días,",
+        "start": 46.786,
+        "end": 47.26
+      },
+      {
+        "text": "y",
+        "start": 47.398,
+        "end": 47.45
+      },
+      {
+        "text": "el",
+        "start": 47.493,
+        "end": 47.556
+      },
+      {
+        "text": "parque",
+        "start": 47.63,
+        "end": 47.905
+      },
+      {
+        "text": "se",
+        "start": 47.968,
+        "end": 48.063
+      },
+      {
+        "text": "llena",
+        "start": 48.084,
+        "end": 48.285
+      },
+      {
+        "text": "de",
+        "start": 48.327,
+        "end": 48.379
+      },
+      {
+        "text": "gente",
+        "start": 48.421,
+        "end": 48.749
+      },
+      {
+        "text": "que",
+        "start": 48.791,
+        "end": 48.876
+      },
+      {
+        "text": "mira",
+        "start": 48.939,
+        "end": 49.224
+      },
+      {
+        "text": "hacia",
+        "start": 49.256,
+        "end": 49.519
+      },
+      {
+        "text": "arriba.",
+        "start": 49.54,
+        "end": 50.142
+      },
+      {
+        "text": "A",
+        "start": 50.438,
+        "end": 50.49
+      },
+      {
+        "text": "los",
+        "start": 50.554,
+        "end": 50.659
+      },
+      {
+        "text": "que",
+        "start": 50.701,
+        "end": 50.775
+      },
+      {
+        "text": "bajan",
+        "start": 50.818,
+        "end": 51.134
+      },
+      {
+        "text": "les",
+        "start": 51.187,
+        "end": 51.314
+      },
+      {
+        "text": "dicen",
+        "start": 51.356,
+        "end": 51.609
+      },
+      {
+        "text": "voladores,",
+        "start": 51.662,
+        "end": 52.379
+      },
+      {
+        "text": "o",
+        "start": 52.538,
+        "end": 52.59
+      },
+      {
+        "text": "mashines.",
+        "start": 52.696,
+        "end": 53.424
+      },
+      {
+        "text": "Luego,",
+        "start": 53.775,
+        "end": 54.165
+      },
+      {
+        "text": "los",
+        "start": 54.197,
+        "end": 54.303
+      },
+      {
+        "text": "voladores",
+        "start": 54.345,
+        "end": 54.767
+      },
+      {
+        "text": "suben",
+        "start": 54.788,
+        "end": 55.095
+      },
+      {
+        "text": "por",
+        "start": 55.147,
+        "end": 55.263
+      },
+      {
+        "text": "el",
+        "start": 55.305,
+        "end": 55.347
+      },
+      {
+        "text": "palo",
+        "start": 55.411,
+        "end": 55.654
+      },
+      {
+        "text": "hasta",
+        "start": 55.695,
+        "end": 55.865
+      },
+      {
+        "text": "la",
+        "start": 55.907,
+        "end": 55.96
+      },
+      {
+        "text": "punta.",
+        "start": 56.002,
+        "end": 56.54
+      },
+      {
+        "text": "Allá",
+        "start": 57.108,
+        "end": 57.34
+      },
+      {
+        "text": "los",
+        "start": 57.424,
+        "end": 57.551
+      },
+      {
+        "text": "espera",
+        "start": 57.604,
+        "end": 57.9
+      },
+      {
+        "text": "un",
+        "start": 57.941,
+        "end": 57.984
+      },
+      {
+        "text": "marco",
+        "start": 58.026,
+        "end": 58.28
+      },
+      {
+        "text": "de",
+        "start": 58.321,
+        "end": 58.374
+      },
+      {
+        "text": "cuatro",
+        "start": 58.417,
+        "end": 58.681
+      },
+      {
+        "text": "maderas,",
+        "start": 58.722,
+        "end": 59.303
+      },
+      {
+        "text": "según",
+        "start": 59.366,
+        "end": 59.704
+      },
+      {
+        "text": "el",
+        "start": 59.768,
+        "end": 59.862
+      },
+      {
+        "text": "esquema",
+        "start": 59.926,
+        "end": 60.274
+      },
+      {
+        "text": "de",
+        "start": 60.327,
+        "end": 60.391
+      },
+      {
+        "text": "la",
+        "start": 60.443,
+        "end": 60.622
+      },
+      {
+        "text": "UVG.",
+        "start": 60.728,
+        "end": 61.636
+      },
+      {
+        "text": "Cada",
+        "start": 62.184,
+        "end": 62.449
+      },
+      {
+        "text": "una",
+        "start": 62.532,
+        "end": 62.818
+      },
+      {
+        "text": "mide",
+        "start": 62.902,
+        "end": 63.155
+      },
+      {
+        "text": "un",
+        "start": 63.24,
+        "end": 63.314
+      },
+      {
+        "text": "metro,",
+        "start": 63.356,
+        "end": 63.821
+      },
+      {
+        "text": "y",
+        "start": 63.958,
+        "end": 64.021
+      },
+      {
+        "text": "encima",
+        "start": 64.084,
+        "end": 64.464
+      },
+      {
+        "text": "gira",
+        "start": 64.517,
+        "end": 64.771
+      },
+      {
+        "text": "un",
+        "start": 64.812,
+        "end": 64.855
+      },
+      {
+        "text": "carrete",
+        "start": 64.908,
+        "end": 65.277
+      },
+      {
+        "text": "de",
+        "start": 65.309,
+        "end": 65.361
+      },
+      {
+        "text": "madera.",
+        "start": 65.414,
+        "end": 65.994
+      },
+      {
+        "text": "En",
+        "start": 66.465,
+        "end": 66.613
+      },
+      {
+        "text": "el",
+        "start": 66.666,
+        "end": 66.719
+      },
+      {
+        "text": "carrete",
+        "start": 66.771,
+        "end": 67.183
+      },
+      {
+        "text": "va",
+        "start": 67.246,
+        "end": 67.352
+      },
+      {
+        "text": "enrollado",
+        "start": 67.405,
+        "end": 67.922
+      },
+      {
+        "text": "el",
+        "start": 67.964,
+        "end": 68.017
+      },
+      {
+        "text": "lazo:",
+        "start": 68.07,
+        "end": 68.651
+      },
+      {
+        "text": "un",
+        "start": 69.114,
+        "end": 69.273
+      },
+      {
+        "text": "mecate",
+        "start": 69.357,
+        "end": 69.843
+      },
+      {
+        "text": "de",
+        "start": 69.896,
+        "end": 69.97
+      },
+      {
+        "text": "ixte.",
+        "start": 70.043,
+        "end": 70.666
+      },
+      {
+        "text": "Los",
+        "start": 71.067,
+        "end": 71.215
+      },
+      {
+        "text": "voladores",
+        "start": 71.257,
+        "end": 71.764
+      },
+      {
+        "text": "se",
+        "start": 71.817,
+        "end": 71.911
+      },
+      {
+        "text": "atan",
+        "start": 71.985,
+        "end": 72.26
+      },
+      {
+        "text": "a",
+        "start": 72.312,
+        "end": 72.333
+      },
+      {
+        "text": "él.",
+        "start": 72.397,
+        "end": 73.283
+      },
+      {
+        "text": "Y",
+        "start": 73.733,
+        "end": 73.786
+      },
+      {
+        "text": "se",
+        "start": 73.891,
+        "end": 73.987
+      },
+      {
+        "text": "lanzan.",
+        "start": 74.05,
+        "end": 74.725
+      },
+      {
+        "text": "El",
+        "start": 74.979,
+        "end": 75.127
+      },
+      {
+        "text": "lazo",
+        "start": 75.19,
+        "end": 75.443
+      },
+      {
+        "text": "se",
+        "start": 75.496,
+        "end": 75.57
+      },
+      {
+        "text": "desenrolla",
+        "start": 75.622,
+        "end": 76.203
+      },
+      {
+        "text": "vuelta",
+        "start": 76.266,
+        "end": 76.773
+      },
+      {
+        "text": "a",
+        "start": 76.805,
+        "end": 76.826
+      },
+      {
+        "text": "vuelta,",
+        "start": 76.868,
+        "end": 77.501
+      },
+      {
+        "text": "el",
+        "start": 77.66,
+        "end": 77.797
+      },
+      {
+        "text": "marco",
+        "start": 77.861,
+        "end": 78.124
+      },
+      {
+        "text": "gira",
+        "start": 78.177,
+        "end": 78.482
+      },
+      {
+        "text": "y",
+        "start": 78.589,
+        "end": 78.641
+      },
+      {
+        "text": "ellos",
+        "start": 78.704,
+        "end": 78.915
+      },
+      {
+        "text": "bajan",
+        "start": 78.969,
+        "end": 79.327
+      },
+      {
+        "text": "en",
+        "start": 79.38,
+        "end": 79.432
+      },
+      {
+        "text": "círculos",
+        "start": 79.475,
+        "end": 79.929
+      },
+      {
+        "text": "alrededor",
+        "start": 79.992,
+        "end": 80.488
+      },
+      {
+        "text": "del",
+        "start": 80.541,
+        "end": 80.657
+      },
+      {
+        "text": "palo.",
+        "start": 80.721,
+        "end": 81.174
+      },
+      {
+        "text": "En",
+        "start": 81.708,
+        "end": 81.855
+      },
+      {
+        "text": "dos",
+        "start": 81.887,
+        "end": 82.013
+      },
+      {
+        "text": "mil",
+        "start": 82.066,
+        "end": 82.172
+      },
+      {
+        "text": "veinticuatro,",
+        "start": 82.214,
+        "end": 82.89
+      },
+      {
+        "text": "un",
+        "start": 82.953,
+        "end": 83.038
+      },
+      {
+        "text": "equipo",
+        "start": 83.08,
+        "end": 83.428
+      },
+      {
+        "text": "de",
+        "start": 83.481,
+        "end": 83.554
+      },
+      {
+        "text": "la",
+        "start": 83.608,
+        "end": 83.691
+      },
+      {
+        "text": "UVG",
+        "start": 83.829,
+        "end": 84.462
+      },
+      {
+        "text": "midió",
+        "start": 84.927,
+        "end": 85.254
+      },
+      {
+        "text": "un",
+        "start": 85.307,
+        "end": 85.391
+      },
+      {
+        "text": "descenso",
+        "start": 85.454,
+        "end": 85.971
+      },
+      {
+        "text": "con",
+        "start": 86.024,
+        "end": 86.151
+      },
+      {
+        "text": "drones:",
+        "start": 86.182,
+        "end": 86.805
+      },
+      {
+        "text": "unas",
+        "start": 87.153,
+        "end": 87.386
+      },
+      {
+        "text": "veintisiete",
+        "start": 87.46,
+        "end": 88.167
+      },
+      {
+        "text": "vueltas.",
+        "start": 88.199,
+        "end": 88.853
+      },
+      {
+        "text": "Bajan",
+        "start": 89.267,
+        "end": 89.594
+      },
+      {
+        "text": "bailando,",
+        "start": 89.647,
+        "end": 90.29
+      },
+      {
+        "text": "al",
+        "start": 90.343,
+        "end": 90.449
+      },
+      {
+        "text": "ritmo",
+        "start": 90.512,
+        "end": 90.766
+      },
+      {
+        "text": "de",
+        "start": 90.808,
+        "end": 90.86
+      },
+      {
+        "text": "la",
+        "start": 90.902,
+        "end": 90.956
+      },
+      {
+        "text": "música",
+        "start": 91.019,
+        "end": 91.419
+      },
+      {
+        "text": "tradicional",
+        "start": 91.451,
+        "end": 92.074
+      },
+      {
+        "text": "de",
+        "start": 92.159,
+        "end": 92.211
+      },
+      {
+        "text": "Joyabaj,",
+        "start": 92.264,
+        "end": 92.992
+      },
+      {
+        "text": "y",
+        "start": 93.246,
+        "end": 93.319
+      },
+      {
+        "text": "abajo",
+        "start": 93.372,
+        "end": 93.636
+      },
+      {
+        "text": "todos",
+        "start": 93.742,
+        "end": 93.995
+      },
+      {
+        "text": "los",
+        "start": 94.059,
+        "end": 94.175
+      },
+      {
+        "text": "siguen",
+        "start": 94.196,
+        "end": 94.512
+      },
+      {
+        "text": "con",
+        "start": 94.565,
+        "end": 94.681
+      },
+      {
+        "text": "la",
+        "start": 94.744,
+        "end": 94.798
+      },
+      {
+        "text": "mirada",
+        "start": 94.839,
+        "end": 95.188
+      },
+      {
+        "text": "mientras",
+        "start": 95.24,
+        "end": 95.579
+      },
+      {
+        "text": "se",
+        "start": 95.599,
+        "end": 95.663
+      },
+      {
+        "text": "acercan",
+        "start": 95.705,
+        "end": 96.138
+      },
+      {
+        "text": "al",
+        "start": 96.19,
+        "end": 96.254
+      },
+      {
+        "text": "suelo.",
+        "start": 96.317,
+        "end": 96.845
+      },
+      {
+        "text": "Su",
+        "start": 97.408,
+        "end": 97.545
+      },
+      {
+        "text": "raíz",
+        "start": 97.619,
+        "end": 97.914
+      },
+      {
+        "text": "se",
+        "start": 97.978,
+        "end": 98.083
+      },
+      {
+        "text": "busca",
+        "start": 98.125,
+        "end": 98.411
+      },
+      {
+        "text": "en",
+        "start": 98.431,
+        "end": 98.473
+      },
+      {
+        "text": "el",
+        "start": 98.526,
+        "end": 98.579
+      },
+      {
+        "text": "Popol",
+        "start": 98.631,
+        "end": 98.938
+      },
+      {
+        "text": "Vuh:",
+        "start": 99.001,
+        "end": 99.466
+      },
+      {
+        "text": "Jun",
+        "start": 99.814,
+        "end": 100.046
+      },
+      {
+        "text": "Batz",
+        "start": 100.11,
+        "end": 100.405
+      },
+      {
+        "text": "y",
+        "start": 100.563,
+        "end": 100.648
+      },
+      {
+        "text": "Jun",
+        "start": 100.732,
+        "end": 100.954
+      },
+      {
+        "text": "Ch'owen,",
+        "start": 101.007,
+        "end": 101.703
+      },
+      {
+        "text": "dos",
+        "start": 101.956,
+        "end": 102.136
+      },
+      {
+        "text": "hermanos",
+        "start": 102.189,
+        "end": 102.674
+      },
+      {
+        "text": "que",
+        "start": 102.727,
+        "end": 102.801
+      },
+      {
+        "text": "los",
+        "start": 102.843,
+        "end": 102.97
+      },
+      {
+        "text": "dioses",
+        "start": 103.011,
+        "end": 103.35
+      },
+      {
+        "text": "convirtieron",
+        "start": 103.402,
+        "end": 104.078
+      },
+      {
+        "text": "en",
+        "start": 104.141,
+        "end": 104.194
+      },
+      {
+        "text": "monos.",
+        "start": 104.257,
+        "end": 104.87
+      },
+      {
+        "text": "Desde",
+        "start": 105.441,
+        "end": 105.673
+      },
+      {
+        "text": "la",
+        "start": 105.715,
+        "end": 105.768
+      },
+      {
+        "text": "conquista",
+        "start": 105.821,
+        "end": 106.275
+      },
+      {
+        "text": "española",
+        "start": 106.296,
+        "end": 106.802
+      },
+      {
+        "text": "se",
+        "start": 106.845,
+        "end": 106.95
+      },
+      {
+        "text": "baila",
+        "start": 106.992,
+        "end": 107.299
+      },
+      {
+        "text": "en",
+        "start": 107.319,
+        "end": 107.362
+      },
+      {
+        "text": "las",
+        "start": 107.415,
+        "end": 107.552
+      },
+      {
+        "text": "fiestas",
+        "start": 107.605,
+        "end": 107.995
+      },
+      {
+        "text": "patronales.",
+        "start": 108.038,
+        "end": 108.85
+      },
+      {
+        "text": "El",
+        "start": 109.399,
+        "end": 109.536
+      },
+      {
+        "text": "Centro",
+        "start": 109.579,
+        "end": 109.853
+      },
+      {
+        "text": "de",
+        "start": 109.906,
+        "end": 109.959
+      },
+      {
+        "text": "Estudios",
+        "start": 109.989,
+        "end": 110.401
+      },
+      {
+        "text": "Folclóricos",
+        "start": 110.444,
+        "end": 111.119
+      },
+      {
+        "text": "lo",
+        "start": 111.193,
+        "end": 111.257
+      },
+      {
+        "text": "resume",
+        "start": 111.319,
+        "end": 111.699
+      },
+      {
+        "text": "así:",
+        "start": 111.731,
+        "end": 112.228
+      },
+      {
+        "text": "la",
+        "start": 112.86,
+        "end": 112.977
+      },
+      {
+        "text": "esencia",
+        "start": 113.009,
+        "end": 113.579
+      },
+      {
+        "text": "es",
+        "start": 113.663,
+        "end": 113.821
+      },
+      {
+        "text": "prehispánica;",
+        "start": 113.885,
+        "end": 114.909
+      },
+      {
+        "text": "los",
+        "start": 115.204,
+        "end": 115.341
+      },
+      {
+        "text": "trajes",
+        "start": 115.394,
+        "end": 115.837
+      },
+      {
+        "text": "y",
+        "start": 115.911,
+        "end": 115.953
+      },
+      {
+        "text": "parte",
+        "start": 116.059,
+        "end": 116.354
+      },
+      {
+        "text": "del",
+        "start": 116.397,
+        "end": 116.502
+      },
+      {
+        "text": "ritual,",
+        "start": 116.555,
+        "end": 117.104
+      },
+      {
+        "text": "hispánicos.",
+        "start": 117.125,
+        "end": 118.307
+      },
+      {
+        "text": "El",
+        "start": 118.733,
+        "end": 118.86
+      },
+      {
+        "text": "lazo",
+        "start": 118.934,
+        "end": 119.23
+      },
+      {
+        "text": "se",
+        "start": 119.314,
+        "end": 119.409
+      },
+      {
+        "text": "desenrolla",
+        "start": 119.461,
+        "end": 120.052
+      },
+      {
+        "text": "vuelta",
+        "start": 120.127,
+        "end": 120.57
+      },
+      {
+        "text": "a",
+        "start": 120.612,
+        "end": 120.633
+      },
+      {
+        "text": "vuelta.",
+        "start": 120.675,
+        "end": 121.266
+      },
+      {
+        "text": "Y",
+        "start": 121.731,
+        "end": 121.794
+      },
+      {
+        "text": "la",
+        "start": 121.868,
+        "end": 121.931
+      },
+      {
+        "text": "gente",
+        "start": 121.973,
+        "end": 122.259
+      },
+      {
+        "text": "de",
+        "start": 122.301,
+        "end": 122.353
+      },
+      {
+        "text": "Joyabaj",
+        "start": 122.406,
+        "end": 122.881
+      },
+      {
+        "text": "mira",
+        "start": 122.944,
+        "end": 123.219
+      },
+      {
+        "text": "hacia",
+        "start": 123.24,
+        "end": 123.461
+      },
+      {
+        "text": "arriba",
+        "start": 123.482,
+        "end": 123.894
+      },
+      {
+        "text": "hasta",
+        "start": 123.915,
+        "end": 124.127
+      },
+      {
+        "text": "que",
+        "start": 124.169,
+        "end": 124.242
+      },
+      {
+        "text": "tocan",
+        "start": 124.295,
+        "end": 124.601
+      },
+      {
+        "text": "el",
+        "start": 124.654,
+        "end": 124.707
+      },
+      {
+        "text": "suelo.",
+        "start": 124.76,
+        "end": 125.361
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        18.4667,
+        73.7333
+      ]
+    },
+    "seguir": {
+      "t": 64.1,
+      "dur": 3.0
+    },
+    "pie": "Fuentes: UVG, Prensa Libre, EFE, Cefol · Relieve: Mapzen · Fronteras: Natural Earth y geoBoundaries · Lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 119.9333,
+      "frase": "Y la gente de Joyabaj mira hacia arriba hasta que tocan el suelo.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ],
+      "nota": "Empieza por la Parte 1 · fijada en mi perfil"
+    },
+    "etiqueta": {
+      "texto": "Parte 3/3",
+      "t": 3.0,
+      "hasta": 119.9333
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "pais": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "ubic",
+          "tipo": "ubicacion",
+          "departamento": "GT14"
+        }
+      ],
+      "protagonista": "frontera",
+      "notas": "El mismo mundo `pais` de la parte 1 (set guatemala, frontera, estilo color). ≤ 8 s, solo dice dónde: resaltar + pulso sobre el lugar `joyabaj` del set (-90.80422, 14.99379; coincide con palo-lugar-joyabaj). Sin mapa_razon: no es el territorio. Entra y sale con transición «acercamiento»."
+    },
+    "monte": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "color",
+      "sonido": "amb-noche",
+      "horizonte": "montanas",
+      "protagonista": "tronco",
+      "piezas": [
+        {
+          "id": "tronco",
+          "tipo": "trasladopalo",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "cargadores": 40,
+          "largo_tronco_m": 24,
+          "bailadores": 10,
+          "fuego": true,
+          "pueblo_lejos": true,
+          "cargar": 0,
+          "cargar_dur": 40,
+          "semilla": 1,
+          "escala_gente": 2.2,
+          "borde": "bosque"
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.7,
+          "radio_m": 300,
+          "semilla": 19
+        },
+        {
+          "id": "mira1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "hablar",
+          "lugar": "tronco.fuego",
+          "lado_m": 3,
+          "rumbo": 180,
+          "variante": 1,
+          "tamano": 2
+        },
+        {
+          "id": "mira2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "gesticular",
+          "lugar": "tronco.fuego",
+          "lado_m": -3,
+          "rumbo": 0,
+          "variante": 2,
+          "tamano": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "Los bailadores hacen el ritual del Fuego Sagrado para pedir a la naturaleza el árbol adecuado; después, entre decenas de hombres, el tronco se carga hacia el pueblo, de noche",
+        "quien": "los bailadores y decenas de hombres que cargan",
+        "con_que": "el fuego de la ceremonia, el árbol, el tronco largo en hombros, la vereda",
+        "se_mueve": "las llamas del fuego, la fila de hombres que avanza con el tronco",
+        "sostiene": [
+          {
+            "que": "hoguera ceremonial del Fuego Sagrado y la fila de hombres con el tronco",
+            "hecho": "visual-monte-h01"
+          },
+          {
+            "que": "el traslado de noche, de lejos, atribuido al relato",
+            "hecho": "visual-monte-h02"
+          },
+          {
+            "que": "fila solo de hombres",
+            "hecho": "visual-monte-h03"
+          },
+          {
+            "que": "un tronco largo sin medida ni rótulo",
+            "generico": true
+          },
+          {
+            "que": "la especie del árbol y cómo se carga",
+            "generico": true
+          },
+          {
+            "que": "la cantidad exacta de cargadores",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Solo hombres en la escena (palo-h26): ninguna figura `mujer`. Sin hacha ni motosierra en pantalla: no está verificado cómo se corta. Al pasar a `plaza` (de día) entra con transición «oscuro» o la voz dice el salto. Hora: Según el relato de 1971 (palo-h26), el palo llegaba de lejos y de noche: el traslado se cuenta a oscuras, con el fuego como luz. (el estilo color no tiene horas: M3D1; la escena se dibuja con la luz del estilo)."
+    },
+    "plaza": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "estilo": "color",
+      "sonido": "amb-pueblo",
+      "horizonte": "montanas",
+      "protagonista": "palo",
+      "piezas": [
+        {
+          "id": "palo",
+          "tipo": "palovolador",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "vista": "plaza",
+          "voladores": 2,
+          "vueltas": 27,
+          "publico": 90,
+          "marimba": true,
+          "templo": true,
+          "descenso": 0,
+          "semilla": 2,
+          "escalera": false
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "plaza",
+          "densidad": 0.6,
+          "radio_m": 220,
+          "semilla": 11
+        },
+        {
+          "id": "mira1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "palo.publico",
+          "lado_m": 1.2,
+          "rumbo": 0,
+          "variante": 1
+        },
+        {
+          "id": "mira2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "gesticular",
+          "lugar": "palo.publico",
+          "lado_m": -1.2,
+          "rumbo": 0,
+          "variante": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "En el centro de la plaza el palo queda de pie en su excavación; en la feria, con la gente mirando hacia arriba, los voladores suben por la escalera de madera, se atan al lazo enrollado en el carrete y bajan girando mientras el lazo se desenrolla",
+        "quien": "los voladores, los marimbistas y el público de la feria",
+        "con_que": "el palo en su excavación, la escalera de madera, el marco y el carrete de la punta, el mecate de ixte, la marimba",
+        "se_mueve": "el palo que se endereza, los voladores que suben y luego bajan girando, el marco y el carrete que giran, el lazo que se alarga, la gente que mira",
+        "sostiene": [
+          {
+            "que": "el palo erguido en el centro de la plaza, en su excavación",
+            "hecho": "visual-plaza-h01"
+          },
+          {
+            "que": "la excavación al pie y el marco de cuatro maderas en la punta",
+            "hecho": "visual-plaza-h08"
+          },
+          {
+            "que": "un templo al borde de la plaza como fondo genérico",
+            "hecho": "visual-plaza-h02"
+          },
+          {
+            "que": "escaleras de madera junto al palo, sin contarlas",
+            "hecho": "visual-plaza-h04"
+          },
+          {
+            "que": "los voladores suben sin cuerda ni arnés",
+            "hecho": "visual-plaza-h10"
+          },
+          {
+            "que": "luz de día",
+            "hecho": "visual-plaza-h06"
+          },
+          {
+            "que": "gente mirando hacia arriba en la plaza",
+            "hecho": "visual-vuelo-h01"
+          },
+          {
+            "que": "bajan girando alrededor del palo desenrollando el lazo",
+            "hecho": "visual-vuelo-h02"
+          },
+          {
+            "que": "marimba en el parque, sin posición fija",
+            "hecho": "visual-vuelo-h11"
+          },
+          {
+            "que": "trajes de color de los voladores (paleta genérica)",
+            "hecho": "visual-plaza-h05"
+          },
+          {
+            "que": "pose y amarre del volador",
+            "generico": true
+          },
+          {
+            "que": "fachada del templo y casas de la plaza",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Un solo tramo para el palo plantado, la subida, el amarre y el descenso (fases plantar → subir → atar → descenso de la pieza). Sin medida de altura ni número de voladores en pantalla (en disputa). La plaza es la escena del oficio, no la plaza real de Joyabaj. Hora: La plaza en feria y el descenso son de día (visual-plaza-h06); solo el traslado del palo es de noche. (el estilo color no tiene horas: M3D1; la escena se dibuja con la luz del estilo)."
+    },
+    "cuadro": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "estilo": "color",
+      "sonido": "amb-viento",
+      "horizonte": "montanas",
+      "protagonista": "palo",
+      "piezas": [
+        {
+          "id": "palo",
+          "tipo": "palovolador",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "vista": "plaza",
+          "voladores": 2,
+          "vueltas": 27,
+          "publico": 90,
+          "marimba": true,
+          "templo": true,
+          "descenso": 0,
+          "semilla": 3,
+          "escalera": false
+        },
+        {
+          "id": "mira1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "palo.publico",
+          "lado_m": 1.2,
+          "rumbo": 0,
+          "variante": 1
+        },
+        {
+          "id": "mira2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "gesticular",
+          "lugar": "palo.publico",
+          "lado_m": -1.2,
+          "rumbo": 0,
+          "variante": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "En la punta, el marco giratorio de cuatro maderas de un metro rodea el carrete de madera; el mecate de ixte está enrollado alrededor; los voladores se atan, se lanzan y, al desenrollarse el lazo, el marco gira y ellos bajan en círculos",
+        "quien": "los voladores",
+        "con_que": "el marco de cuatro maderas, el carrete (tecomate) giratorio, el mecate de ixte enrollado",
+        "se_mueve": "el lazo que se desenrolla vuelta a vuelta, el marco que gira, los voladores que se alejan hacia abajo",
+        "sostiene": [
+          {
+            "que": "el marco de cuatro maderas y el carrete giratorio en la punta",
+            "hecho": "visual-cuadro-h03"
+          },
+          {
+            "que": "el mecate enrollado que se suelta al bajar",
+            "hecho": "visual-cuadro-h01"
+          },
+          {
+            "que": "mecate de ixte y dispositivo de madera",
+            "hecho": "visual-cuadro-h05"
+          },
+          {
+            "que": "dos voladores colgando del lazo, sin número ni amarre",
+            "generico": true
+          },
+          {
+            "que": "luz de día",
+            "hecho": "visual-cuadro-h09"
+          },
+          {
+            "que": "cuántas vueltas de mecate se ven enrolladas",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "El gancho y el cierre: el palo entero desde la plaza, con los voladores en la punta (vista plaza: la vista punta sale brumosa en el storyboard)."
+    }
+  },
+  "tramos": [
+    {
+      "id": "cuadro-1",
+      "mundo": "cuadro",
+      "desde": 0.0,
+      "hasta": 11.8667,
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 11,
+          "azimut": 40,
+          "elevacion": 14,
+          "dist_m": 48,
+          "t": 0.0
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 11,
+          "azimut": 60,
+          "elevacion": 14,
+          "dist_m": 48,
+          "t": 4.4
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 11,
+          "azimut": 120,
+          "elevacion": 14,
+          "dist_m": 48,
+          "t": 9.2667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 6,
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "descenso",
+          "de": 0,
+          "a": 0.12,
+          "sfx": "lampara"
+        },
+        {
+          "t": 0.0,
+          "dur": 4,
+          "tipo": "resaltar",
+          "lugar": "palo.lazo"
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "palo.lazo",
+          "dur": 2.5,
+          "t": 4.9
+        }
+      ]
+    },
+    {
+      "id": "pais-2",
+      "mundo": "pais",
+      "desde": 11.8667,
+      "hasta": 18.4667,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 11.8667
+        },
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "para": true,
+          "t": 14.3
+        },
+        {
+          "mira": [
+            -90.95,
+            14.72
+          ],
+          "dist_km": 230,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 18.0333
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "ubic",
+          "accion": "encender",
+          "unidades": [
+            "gt14"
+          ],
+          "dur": 0.8,
+          "t": 14.3
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "joyabaj",
+          "dur": 2.433,
+          "sfx": "whoosh",
+          "t": 16.0333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "joyabaj",
+          "texto": "Joyabaj",
+          "t": 15.8,
+          "hasta": 18.2
+        },
+        {
+          "lugar": "ubic.gt14",
+          "texto": "Quiché",
+          "t": 14.0667,
+          "hasta": 16.7667
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "monte-3",
+      "mundo": "monte",
+      "desde": 18.4667,
+      "hasta": 37.6333,
+      "camara": [
+        {
+          "mira": [
+            1.0,
+            -2.8
+          ],
+          "azimut": 60,
+          "elevacion": 46,
+          "dist_m": 74,
+          "t": 18.4667
+        },
+        {
+          "mira": [
+            1.0,
+            -2.8
+          ],
+          "azimut": 78,
+          "elevacion": 46,
+          "dist_m": 165,
+          "t": 20.4333
+        },
+        {
+          "mira": "tronco.fuego",
+          "azimut": 80,
+          "elevacion": 44,
+          "dist_m": 150,
+          "t": 25.4667
+        },
+        {
+          "mira": "tronco.fila",
+          "azimut": 80,
+          "elevacion": 40,
+          "dist_m": 100,
+          "t": 26.6333
+        },
+        {
+          "mira": "tronco.fila",
+          "azimut": 84,
+          "elevacion": 40,
+          "dist_m": 110,
+          "t": 29.6
+        },
+        {
+          "mira": [
+            1.0,
+            -1.4
+          ],
+          "mira_lev_m": 14,
+          "azimut": 86,
+          "elevacion": 42,
+          "dist_m": 170,
+          "t": 33.2333
+        },
+        {
+          "mira": [
+            35.4,
+            0.1
+          ],
+          "mira_lev_m": 14,
+          "azimut": 88,
+          "elevacion": 40,
+          "dist_m": 220,
+          "t": 37.1667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "tronco",
+          "nombre": "fuego",
+          "de": 0,
+          "a": 1,
+          "sfx": "roce",
+          "t": 18.4667
+        },
+        {
+          "tipo": "fase",
+          "pieza": "tronco",
+          "nombre": "cargar",
+          "de": 0,
+          "a": 0.6,
+          "dur": 11.0,
+          "t": 26.6333
+        },
+        {
+          "tipo": "fase",
+          "pieza": "tronco",
+          "nombre": "cargar",
+          "de": 0.6,
+          "a": 1,
+          "dur": 4.399,
+          "t": 33.2333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "tronco.fuego",
+          "texto": "El Fuego Sagrado",
+          "sub": "Se pide el árbol",
+          "t": 18.7333,
+          "hasta": 24.8
+        },
+        {
+          "lugar": "tronco.fila",
+          "texto": "Un relato recogido por la Usac",
+          "sub": "Celso A. Lara · CECEG",
+          "alto": 230,
+          "t": 29.8333,
+          "hasta": 37.6333
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "plaza-4",
+      "mundo": "plaza",
+      "desde": 37.6333,
+      "hasta": 118.7333,
+      "camara": [
+        {
+          "mira": "palo.plaza",
+          "azimut": 90,
+          "elevacion": 18,
+          "dist_m": 65,
+          "t": 37.6333
+        },
+        {
+          "mira": "palo.base",
+          "azimut": 100,
+          "elevacion": 24,
+          "dist_m": 52,
+          "t": 41.5333
+        },
+        {
+          "mira": "palo.base",
+          "azimut": 110,
+          "elevacion": 30,
+          "dist_m": 45,
+          "t": 45.4333
+        },
+        {
+          "mira": "palo.publico",
+          "azimut": 140,
+          "elevacion": 22,
+          "dist_m": 32,
+          "t": 47.5
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 6,
+          "azimut": 160,
+          "elevacion": 14,
+          "dist_m": 50,
+          "t": 52.3667
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 7,
+          "azimut": 180,
+          "elevacion": 12,
+          "dist_m": 46,
+          "t": 56.5333
+        },
+        {
+          "mira": "palo.marco",
+          "azimut": 200,
+          "elevacion": 14,
+          "dist_m": 12,
+          "t": 59.3667
+        },
+        {
+          "mira": "palo.carrete",
+          "azimut": 225,
+          "elevacion": 16,
+          "dist_m": 9,
+          "t": 66.0
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 11,
+          "azimut": 235,
+          "elevacion": 14,
+          "dist_m": 48,
+          "t": 71.0667
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 11,
+          "azimut": 242,
+          "elevacion": 14,
+          "dist_m": 48,
+          "t": 73.2667
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 11,
+          "azimut": 252,
+          "elevacion": 14,
+          "dist_m": 48,
+          "t": 77.6667
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 7,
+          "azimut": 262,
+          "elevacion": 14,
+          "dist_m": 30,
+          "t": 78.7
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 12,
+          "azimut": 290,
+          "elevacion": 18,
+          "dist_m": 50,
+          "t": 84.9333
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 12,
+          "azimut": 285,
+          "elevacion": 18,
+          "dist_m": 52,
+          "t": 88.8667
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 4,
+          "azimut": 280,
+          "elevacion": 30,
+          "dist_m": 44,
+          "t": 90.3333
+        },
+        {
+          "mira": "palo.publico",
+          "azimut": 250,
+          "elevacion": 26,
+          "dist_m": 48,
+          "t": 93.3667
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 8,
+          "azimut": 255,
+          "elevacion": 20,
+          "dist_m": 48,
+          "t": 96.8333
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 8,
+          "azimut": 262,
+          "elevacion": 14,
+          "dist_m": 52,
+          "t": 98.5333
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 8,
+          "azimut": 256,
+          "elevacion": 14,
+          "dist_m": 50,
+          "t": 104.8667
+        },
+        {
+          "mira": "palo.publico",
+          "azimut": 250,
+          "elevacion": 18,
+          "dist_m": 45,
+          "t": 106.8333
+        },
+        {
+          "mira": "centro",
+          "azimut": 246,
+          "elevacion": 20,
+          "dist_m": 58,
+          "t": 109.4
+        },
+        {
+          "mira": "centro",
+          "azimut": 242,
+          "elevacion": 20,
+          "dist_m": 60,
+          "t": 112.8667
+        },
+        {
+          "mira": "palo.plaza",
+          "azimut": 238,
+          "elevacion": 22,
+          "dist_m": 66,
+          "t": 118.3
+        }
+      ],
+      "eventos": [
+        {
+          "t": 37.6333,
+          "dur": 6,
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "plantar",
+          "de": 0,
+          "a": 1,
+          "sfx": "impacto"
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "palo.base",
+          "dur": 2,
+          "t": 44.2
+        },
+        {
+          "t": 53.6,
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "subir",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "atar",
+          "de": 0,
+          "a": 1,
+          "dur": 3,
+          "t": 71.8333
+        },
+        {
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "descenso",
+          "de": 0,
+          "a": 0.3,
+          "dur": 7,
+          "sfx": "cuerda",
+          "t": 73.7333
+        },
+        {
+          "t": 81.4333,
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "descenso",
+          "de": 0.3,
+          "a": 0.5,
+          "dur": 6,
+          "sfx": "ninguno"
+        },
+        {
+          "t": 89.0667,
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "descenso",
+          "de": 0.5,
+          "a": 0.7,
+          "dur": 5
+        },
+        {
+          "t": 97.1333,
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "descenso",
+          "de": 0.7,
+          "a": 0.85,
+          "dur": 6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "palo.lazo",
+          "dur": 2.5,
+          "t": 101.9667
+        },
+        {
+          "t": 105.1667,
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "descenso",
+          "de": 0.85,
+          "a": 0.97,
+          "dur": 8
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "palo.base",
+          "texto": "El centro de la plaza",
+          "t": 37.6333,
+          "hasta": 43.6333
+        },
+        {
+          "lugar": "palo.base",
+          "texto": "Jun Batz y Jun Ch'owen",
+          "sub": "Popol Vuh",
+          "alto": 12,
+          "t": 98.2667,
+          "hasta": 105.1667
+        },
+        {
+          "lugar": "palo.base",
+          "texto": "«Su esencia es prehispánica»",
+          "sub": "Cefol",
+          "t": 109.3333,
+          "hasta": 118.4667
+        }
+      ],
+      "transicion": "oscuro"
+    },
+    {
+      "id": "cuadro-5",
+      "mundo": "cuadro",
+      "desde": 118.7333,
+      "hasta": 128.1667,
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 11,
+          "azimut": 100,
+          "elevacion": 14,
+          "dist_m": 48,
+          "t": 118.7333
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 11,
+          "azimut": 65,
+          "elevacion": 14,
+          "dist_m": 48,
+          "t": 122.9333
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 11,
+          "azimut": 40,
+          "elevacion": 14,
+          "dist_m": 48,
+          "t": 125.3667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 118.7333,
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "descenso",
+          "de": 0.12,
+          "a": 1,
+          "dur": 7,
+          "sfx": "resolucion"
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "palo.lazo",
+          "dur": 2,
+          "t": 118.7333
+        }
+      ],
+      "transicion": "fundido"
+    }
+  ]
+}

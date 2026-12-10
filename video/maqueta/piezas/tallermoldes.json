@@ -1,0 +1,182 @@
+{
+ "tipo": "tallermoldes",
+ "clase": "pieza",
+ "cuando": "el taller de moldes de una alfombra de aserrín: boceto en cartón, calado con sierra caladora, moldes, y el patio donde se cierne y se tiñe el aserrín",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del taller (entre el cuarto y el patio; un lugar del mundo o [x, y] en metros en un esquema). Ocupa ≈ 14 × 7 m: sobre una base lisa y sin `ambiente` a 10 m a la redonda"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 270,
+   "descripcion": "hacia dónde se abre el frente cortado (grados; 0 = este, 90 = norte); el cuarto queda a la izquierda de quien mira hacia el frente (v+) y el patio a la derecha. De frente: azimut = rumbo + 90 (± 35), elevación 18–30°, dist 15–19 (todo el taller); el boceto de cerca: mira «mesa», dist 3–4, elevación 35–50°; el calado: mira «sierra», dist 3–4; el tinte: mira «toneles», dist 5–7; los moldes: mira «pared», azimut = rumbo + 90, elevación 12–18°, dist 5"
+  },
+  "boceto": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "cuánto del boceto ya está trazado a lápiz sobre el cartón de la mesa de dibujo (0–1: el marco, el centro, los pétalos y las esquinas, línea por línea). La fase «boceto» (evento `fase`) manda sobre este valor"
+  },
+  "calado": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.4,
+   "descripcion": "cuánto de la lámina del banco ya está calado (0–1): la sierra caladora recorre el contorno de cada figura y la figura se vuelve hueco, con su recorte en la caja del piso; con 0 o 1 la sierra queda quieta a un lado. La fase «calado» manda"
+  },
+  "tenido": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.5,
+   "descripcion": "cuánto del aserrín ya está teñido (0–1): los recipientes pasan del agua al color uno tras otro (0.1–0.6) y los montones de colores crecen sobre su plástico (0.35–1). La fase «tenido» manda"
+  },
+  "colores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    3,
+    6
+   ],
+   "defecto": 5,
+   "descripcion": "cuántos colores de aserrín (azul, morado, rojo, naranja, verde y el acento, en ese orden): un montón por color y un recipiente por color hasta 4"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    6
+   ],
+   "defecto": 5,
+   "descripcion": "cuánta gente trabaja (sin número en pantalla): 2 = quien dibuja sentado el boceto y quien cala con la sierra; 3 = y quien menea el tinte; 4 = y quien cierne el aserrín; 5 = y quien extiende un montón en cuclillas; 6 = y quien lleva una palangana del cernidor a los montones"
+  },
+  "mujeres": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 2,
+   "descripcion": "cuántas de `personas` son mujeres (objeto mujer): grupo mixto genérico, no atribuido a una familia real; 0 = solo `persona`"
+  },
+  "material": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "carton",
+    "plywood"
+   ],
+   "defecto": "carton",
+   "descripcion": "de qué son la lámina que se cala y los moldes: cartón (pardo, liso) o plywood (madera clara con el canto en capas)"
+  },
+  "moldes": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "recostados",
+    "colgados"
+   ],
+   "defecto": "recostados",
+   "descripcion": "cómo están los moldes hechos: recostados contra el muro (lo genérico) o colgados de clavos en el muro (solo si una fuente lo dice)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: tonos de las losas, los moldes, los costales, las macetas y los vecinos"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "mujer"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": [
+   0.5,
+   0
+  ],
+  "azimut": 40,
+  "elevacion": 27,
+  "dist": 13
+ },
+ "ejemplo": {
+  "id": "taller",
+  "tipo": "tallermoldes",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 270,
+  "boceto": 0.6,
+  "calado": 0.45,
+  "tenido": 0.6,
+  "colores": 5,
+  "personas": 5,
+  "mujeres": 2,
+  "material": "carton",
+  "moldes": "recostados",
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el cuarto pequeño de una casa visto en corte: piso de baldosa, muro del fondo y muro izquierdo con ventana enrejada, frente y tabique cortados a media rodilla, foco de pared y repisa con rollos de cartón y botes",
+  "la mesa de dibujo con su lámpara, el pliego de cartón y el boceto (un diseño genérico de centro, pétalos y esquinas) que se traza línea por línea",
+  "el banco de calado con la lámina (cartón o plywood), la sierra caladora eléctrica con su cable al tomacorriente que recorre cada figura y la deja hueca, el polvo del corte y la caja con los recortes",
+  "los moldes de distintos tamaños (el grande de centro, guardas largas, esquineras chicas) recostados contra el muro y una pila en el piso, cada uno con sus figuras caladas",
+  "el patio de torta con muro de block y puerta de la casa: costales de aserrín, el montón crudo, el cernidor que se menea y el aserrín fino que cae",
+  "los recipientes del tinte con agua caliente que humea y pasa al color, la estufa con su olla y su llama",
+  "los montones de aserrín de colores sobre su plástico, escobas recostadas y macetas",
+  "gente (hombres y mujeres, genéricos): quien dibuja sentado, quien cala, quien menea el tinte, quien cierne, quien extiende un montón, quien lleva una palangana",
+  "afuera: tierra del frente, techos de los vecinos y árboles detrás del muro; de noche, la ventana, la lámpara y los focos encendidos"
+ ],
+ "animado": "las fases «boceto» (las líneas del lápiz aparecen una a una), «calado» (la sierra vibra y recorre el contorno, la figura se vuelve hueco y su recorte cae a la caja) y «tenido» (los recipientes pasan del agua al color y los montones crecen); el cernidor se menea y deja caer aserrín fino; el vapor sube de los recipientes y de la olla y la llama tiembla; quien menea da vueltas al palo; quien lleva va y viene con su palangana; quien dibuja escribe y quien cala barre la mesa con las manos",
+ "gente": true,
+ "distancia_m": [
+  3,
+  22
+ ],
+ "caja_m": [
+  15,
+  8,
+  3
+ ],
+ "poses": [
+  "sentado_escribir",
+  "clasificar",
+  "atender",
+  "empujar",
+  "cuclillas",
+  "caminar",
+  "de_pie"
+ ]
+}

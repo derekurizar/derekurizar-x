@@ -1,0 +1,1847 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "color",
+  "paleta": "jade",
+  "fps": 30,
+  "duracion_s": 86.2667,
+  "protagonista": "quetzal",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "BIOTOPO DEL QUETZAL · BAJA VERAPAZ",
+        "texto": "Lo siguieron por radio",
+        "hasta": 4.5
+      },
+      {
+        "t": 62.7333,
+        "kicker": "FUERA DE LA RESERVA",
+        "texto": "Parches sin protección",
+        "hasta": 68.7333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "2010",
+        "rotulo": "con radiotransmisor",
+        "fuente": "USAC",
+        "t": 7.9667,
+        "hasta": 10.1667
+      },
+      {
+        "valor": "1,959",
+        "rotulo": "metros: la percha",
+        "fuente": "USAC",
+        "t": 10.7,
+        "hasta": 13.3
+      },
+      {
+        "valor": "1,600",
+        "rotulo": "metros: donde come",
+        "fuente": "USAC",
+        "t": 15.0,
+        "hasta": 18.8667
+      },
+      {
+        "valor": "600",
+        "rotulo": "metros en línea recta, fuera de la reserva",
+        "fuente": "USAC",
+        "t": 48.7,
+        "hasta": 54.0333
+      },
+      {
+        "valor": "5.5",
+        "rotulo": "km de su sitio previo",
+        "fuente": "USAC",
+        "t": 54.9,
+        "hasta": 57.9
+      },
+      {
+        "valor": "1,350–1,479",
+        "rotulo": "metros de altura",
+        "fuente": "USAC",
+        "t": 59.1667,
+        "hasta": 62.4667
+      },
+      {
+        "valor": "3",
+        "rotulo": "meses fuera de la reserva",
+        "fuente": "USAC",
+        "t": 69.5333,
+        "hasta": 75.9333
+      },
+      {
+        "valor": "2011",
+        "rotulo": "finales de enero",
+        "fuente": "USAC",
+        "t": 77.3,
+        "hasta": 79.3
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.126
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.169,
+        "end": 0.781
+      },
+      {
+        "text": "un",
+        "start": 0.834,
+        "end": 0.918
+      },
+      {
+        "text": "quetzal",
+        "start": 0.971,
+        "end": 1.435
+      },
+      {
+        "text": "con",
+        "start": 1.509,
+        "end": 1.625
+      },
+      {
+        "text": "radiotransmisor",
+        "start": 1.71,
+        "end": 2.585
+      },
+      {
+        "text": "reveló",
+        "start": 2.775,
+        "end": 3.145
+      },
+      {
+        "text": "adónde",
+        "start": 3.208,
+        "end": 3.641
+      },
+      {
+        "text": "se",
+        "start": 3.705,
+        "end": 3.81
+      },
+      {
+        "text": "iba.",
+        "start": 3.853,
+        "end": 4.285
+      },
+      {
+        "text": "Un",
+        "start": 4.701,
+        "end": 4.817
+      },
+      {
+        "text": "equipo",
+        "start": 4.848,
+        "end": 5.134
+      },
+      {
+        "text": "de",
+        "start": 5.186,
+        "end": 5.25
+      },
+      {
+        "text": "la",
+        "start": 5.303,
+        "end": 5.365
+      },
+      {
+        "text": "USAC",
+        "start": 5.471,
+        "end": 5.904
+      },
+      {
+        "text": "se",
+        "start": 6.305,
+        "end": 6.4
+      },
+      {
+        "text": "lo",
+        "start": 6.442,
+        "end": 6.516
+      },
+      {
+        "text": "puso",
+        "start": 6.548,
+        "end": 6.822
+      },
+      {
+        "text": "a",
+        "start": 6.885,
+        "end": 6.906
+      },
+      {
+        "text": "un",
+        "start": 7.012,
+        "end": 7.075
+      },
+      {
+        "text": "macho",
+        "start": 7.139,
+        "end": 7.487
+      },
+      {
+        "text": "en",
+        "start": 7.54,
+        "end": 7.614
+      },
+      {
+        "text": "julio",
+        "start": 7.677,
+        "end": 8.057
+      },
+      {
+        "text": "de",
+        "start": 8.11,
+        "end": 8.174
+      },
+      {
+        "text": "2010.",
+        "start": 8.226,
+        "end": 9.313
+      },
+      {
+        "text": "Dormía",
+        "start": 9.734,
+        "end": 10.124
+      },
+      {
+        "text": "en",
+        "start": 10.145,
+        "end": 10.188
+      },
+      {
+        "text": "una",
+        "start": 10.261,
+        "end": 10.388
+      },
+      {
+        "text": "percha",
+        "start": 10.441,
+        "end": 10.821
+      },
+      {
+        "text": "a",
+        "start": 10.852,
+        "end": 10.884
+      },
+      {
+        "text": "1,959",
+        "start": 10.948,
+        "end": 12.763
+      },
+      {
+        "text": "metros.",
+        "start": 12.816,
+        "end": 13.333
+      },
+      {
+        "text": "Cada",
+        "start": 13.681,
+        "end": 13.924
+      },
+      {
+        "text": "día",
+        "start": 13.966,
+        "end": 14.209
+      },
+      {
+        "text": "bajaba",
+        "start": 14.272,
+        "end": 14.684
+      },
+      {
+        "text": "a",
+        "start": 14.715,
+        "end": 14.737
+      },
+      {
+        "text": "comer",
+        "start": 14.79,
+        "end": 15.117
+      },
+      {
+        "text": "a",
+        "start": 15.17,
+        "end": 15.191
+      },
+      {
+        "text": "1,600",
+        "start": 15.264,
+        "end": 16.109
+      },
+      {
+        "text": "metros",
+        "start": 16.182,
+        "end": 16.594
+      },
+      {
+        "text": "y",
+        "start": 16.784,
+        "end": 16.858
+      },
+      {
+        "text": "al",
+        "start": 16.901,
+        "end": 16.953
+      },
+      {
+        "text": "atardecer",
+        "start": 17.006,
+        "end": 17.512
+      },
+      {
+        "text": "volvía",
+        "start": 17.565,
+        "end": 18.009
+      },
+      {
+        "text": "a",
+        "start": 18.051,
+        "end": 18.072
+      },
+      {
+        "text": "subir.",
+        "start": 18.125,
+        "end": 18.663
+      },
+      {
+        "text": "Su",
+        "start": 19.068,
+        "end": 19.173
+      },
+      {
+        "text": "alimento",
+        "start": 19.205,
+        "end": 19.521
+      },
+      {
+        "text": "principal",
+        "start": 19.564,
+        "end": 20.039
+      },
+      {
+        "text": "son",
+        "start": 20.091,
+        "end": 20.197
+      },
+      {
+        "text": "los",
+        "start": 20.239,
+        "end": 20.355
+      },
+      {
+        "text": "frutos",
+        "start": 20.398,
+        "end": 20.735
+      },
+      {
+        "text": "de",
+        "start": 20.778,
+        "end": 20.819
+      },
+      {
+        "text": "los",
+        "start": 20.862,
+        "end": 20.968
+      },
+      {
+        "text": "aguacatillos,",
+        "start": 21.03,
+        "end": 21.875
+      },
+      {
+        "text": "y",
+        "start": 21.959,
+        "end": 22.023
+      },
+      {
+        "text": "los",
+        "start": 22.097,
+        "end": 22.223
+      },
+      {
+        "text": "toma",
+        "start": 22.287,
+        "end": 22.561
+      },
+      {
+        "text": "al",
+        "start": 22.582,
+        "end": 22.656
+      },
+      {
+        "text": "vuelo.",
+        "start": 22.719,
+        "end": 23.258
+      },
+      {
+        "text": "Es",
+        "start": 23.7,
+        "end": 23.869
+      },
+      {
+        "text": "el",
+        "start": 23.922,
+        "end": 23.985
+      },
+      {
+        "text": "Biotopo",
+        "start": 24.038,
+        "end": 24.545
+      },
+      {
+        "text": "del",
+        "start": 24.576,
+        "end": 24.682
+      },
+      {
+        "text": "Quetzal,",
+        "start": 24.745,
+        "end": 25.336
+      },
+      {
+        "text": "en",
+        "start": 25.367,
+        "end": 25.495
+      },
+      {
+        "text": "Purulhá,",
+        "start": 25.579,
+        "end": 26.244
+      },
+      {
+        "text": "Baja",
+        "start": 26.539,
+        "end": 26.855
+      },
+      {
+        "text": "Verapaz:",
+        "start": 26.898,
+        "end": 27.584
+      },
+      {
+        "text": "poco",
+        "start": 27.69,
+        "end": 27.964
+      },
+      {
+        "text": "más",
+        "start": 28.016,
+        "end": 28.206
+      },
+      {
+        "text": "de",
+        "start": 28.26,
+        "end": 28.334
+      },
+      {
+        "text": "mil",
+        "start": 28.418,
+        "end": 28.629
+      },
+      {
+        "text": "hectáreas.",
+        "start": 28.65,
+        "end": 29.526
+      },
+      {
+        "text": "Por",
+        "start": 29.967,
+        "end": 30.146
+      },
+      {
+        "text": "pequeño,",
+        "start": 30.199,
+        "end": 30.642
+      },
+      {
+        "text": "probablemente",
+        "start": 30.663,
+        "end": 31.297
+      },
+      {
+        "text": "no",
+        "start": 31.349,
+        "end": 31.423
+      },
+      {
+        "text": "alcanza",
+        "start": 31.466,
+        "end": 31.888
+      },
+      {
+        "text": "todo",
+        "start": 31.972,
+        "end": 32.194
+      },
+      {
+        "text": "el",
+        "start": 32.236,
+        "end": 32.299
+      },
+      {
+        "text": "año",
+        "start": 32.352,
+        "end": 32.574
+      },
+      {
+        "text": "para",
+        "start": 32.605,
+        "end": 32.742
+      },
+      {
+        "text": "los",
+        "start": 32.774,
+        "end": 32.879
+      },
+      {
+        "text": "quetzales",
+        "start": 32.922,
+        "end": 33.397
+      },
+      {
+        "text": "que",
+        "start": 33.439,
+        "end": 33.502
+      },
+      {
+        "text": "anidan",
+        "start": 33.534,
+        "end": 33.84
+      },
+      {
+        "text": "ahí.",
+        "start": 33.904,
+        "end": 34.315
+      },
+      {
+        "text": "A",
+        "start": 34.799,
+        "end": 34.863
+      },
+      {
+        "text": "fin",
+        "start": 34.937,
+        "end": 35.116
+      },
+      {
+        "text": "de",
+        "start": 35.159,
+        "end": 35.232
+      },
+      {
+        "text": "año",
+        "start": 35.275,
+        "end": 35.496
+      },
+      {
+        "text": "tienden",
+        "start": 35.539,
+        "end": 35.834
+      },
+      {
+        "text": "a",
+        "start": 35.887,
+        "end": 35.908
+      },
+      {
+        "text": "salir",
+        "start": 35.95,
+        "end": 36.256
+      },
+      {
+        "text": "de",
+        "start": 36.299,
+        "end": 36.351
+      },
+      {
+        "text": "la",
+        "start": 36.393,
+        "end": 36.446
+      },
+      {
+        "text": "reserva,",
+        "start": 36.509,
+        "end": 37.059
+      },
+      {
+        "text": "cuando",
+        "start": 37.079,
+        "end": 37.322
+      },
+      {
+        "text": "dentro",
+        "start": 37.364,
+        "end": 37.67
+      },
+      {
+        "text": "bajan",
+        "start": 37.712,
+        "end": 38.009
+      },
+      {
+        "text": "los",
+        "start": 38.039,
+        "end": 38.156
+      },
+      {
+        "text": "frutos.",
+        "start": 38.209,
+        "end": 38.799
+      },
+      {
+        "text": "Se",
+        "start": 39.349,
+        "end": 39.475
+      },
+      {
+        "text": "cree",
+        "start": 39.507,
+        "end": 39.718
+      },
+      {
+        "text": "que",
+        "start": 39.749,
+        "end": 39.834
+      },
+      {
+        "text": "van",
+        "start": 39.887,
+        "end": 40.077
+      },
+      {
+        "text": "tras",
+        "start": 40.119,
+        "end": 40.278
+      },
+      {
+        "text": "la",
+        "start": 40.33,
+        "end": 40.372
+      },
+      {
+        "text": "comida,",
+        "start": 40.415,
+        "end": 40.9
+      },
+      {
+        "text": "pero",
+        "start": 40.942,
+        "end": 41.132
+      },
+      {
+        "text": "no",
+        "start": 41.206,
+        "end": 41.301
+      },
+      {
+        "text": "todos:",
+        "start": 41.365,
+        "end": 41.924
+      },
+      {
+        "text": "una",
+        "start": 42.219,
+        "end": 42.378
+      },
+      {
+        "text": "parte",
+        "start": 42.43,
+        "end": 42.747
+      },
+      {
+        "text": "se",
+        "start": 42.789,
+        "end": 42.874
+      },
+      {
+        "text": "queda",
+        "start": 42.937,
+        "end": 43.169
+      },
+      {
+        "text": "arriba",
+        "start": 43.211,
+        "end": 43.601
+      },
+      {
+        "text": "todo",
+        "start": 43.708,
+        "end": 43.971
+      },
+      {
+        "text": "el",
+        "start": 44.034,
+        "end": 44.109
+      },
+      {
+        "text": "año.",
+        "start": 44.15,
+        "end": 44.583
+      },
+      {
+        "text": "El",
+        "start": 44.881,
+        "end": 45.009
+      },
+      {
+        "text": "macho",
+        "start": 45.071,
+        "end": 45.314
+      },
+      {
+        "text": "marcado",
+        "start": 45.367,
+        "end": 45.863
+      },
+      {
+        "text": "sí",
+        "start": 45.969,
+        "end": 46.085
+      },
+      {
+        "text": "bajó.",
+        "start": 46.138,
+        "end": 46.655
+      },
+      {
+        "text": "En",
+        "start": 46.877,
+        "end": 47.003
+      },
+      {
+        "text": "noviembre",
+        "start": 47.045,
+        "end": 47.489
+      },
+      {
+        "text": "ya",
+        "start": 47.562,
+        "end": 47.679
+      },
+      {
+        "text": "dormía",
+        "start": 47.721,
+        "end": 48.091
+      },
+      {
+        "text": "fuera,",
+        "start": 48.143,
+        "end": 48.618
+      },
+      {
+        "text": "a",
+        "start": 48.808,
+        "end": 48.861
+      },
+      {
+        "text": "600",
+        "start": 48.966,
+        "end": 49.536
+      },
+      {
+        "text": "metros",
+        "start": 49.6,
+        "end": 49.98
+      },
+      {
+        "text": "en",
+        "start": 50.053,
+        "end": 50.106
+      },
+      {
+        "text": "línea",
+        "start": 50.159,
+        "end": 50.401
+      },
+      {
+        "text": "recta,",
+        "start": 50.476,
+        "end": 50.919
+      },
+      {
+        "text": "en",
+        "start": 51.056,
+        "end": 51.151
+      },
+      {
+        "text": "una",
+        "start": 51.225,
+        "end": 51.341
+      },
+      {
+        "text": "finca",
+        "start": 51.404,
+        "end": 51.763
+      },
+      {
+        "text": "de",
+        "start": 51.816,
+        "end": 51.901
+      },
+      {
+        "text": "helecho",
+        "start": 51.932,
+        "end": 52.354
+      },
+      {
+        "text": "con",
+        "start": 52.407,
+        "end": 52.544
+      },
+      {
+        "text": "el",
+        "start": 52.597,
+        "end": 52.661
+      },
+      {
+        "text": "bosque",
+        "start": 52.713,
+        "end": 53.051
+      },
+      {
+        "text": "degradado.",
+        "start": 53.093,
+        "end": 53.758
+      },
+      {
+        "text": "En",
+        "start": 54.033,
+        "end": 54.16
+      },
+      {
+        "text": "diciembre",
+        "start": 54.202,
+        "end": 54.688
+      },
+      {
+        "text": "llegó",
+        "start": 54.709,
+        "end": 54.962
+      },
+      {
+        "text": "a",
+        "start": 55.036,
+        "end": 55.089
+      },
+      {
+        "text": "5.5",
+        "start": 55.141,
+        "end": 56.328
+      },
+      {
+        "text": "kilómetros,",
+        "start": 56.381,
+        "end": 57.099
+      },
+      {
+        "text": "de",
+        "start": 57.394,
+        "end": 57.468
+      },
+      {
+        "text": "1,350",
+        "start": 57.573,
+        "end": 59.199
+      },
+      {
+        "text": "a",
+        "start": 59.273,
+        "end": 59.347
+      },
+      {
+        "text": "1,479",
+        "start": 59.421,
+        "end": 61.099
+      },
+      {
+        "text": "metros",
+        "start": 61.151,
+        "end": 61.49
+      },
+      {
+        "text": "de",
+        "start": 61.521,
+        "end": 61.563
+      },
+      {
+        "text": "altura.",
+        "start": 61.595,
+        "end": 62.26
+      },
+      {
+        "text": "Ahí",
+        "start": 62.733,
+        "end": 62.955
+      },
+      {
+        "text": "abajo",
+        "start": 63.008,
+        "end": 63.335
+      },
+      {
+        "text": "hay",
+        "start": 63.388,
+        "end": 63.482
+      },
+      {
+        "text": "cultivos,",
+        "start": 63.525,
+        "end": 64.18
+      },
+      {
+        "text": "carreteras",
+        "start": 64.211,
+        "end": 64.865
+      },
+      {
+        "text": "y",
+        "start": 64.95,
+        "end": 64.981
+      },
+      {
+        "text": "casas,",
+        "start": 65.055,
+        "end": 65.551
+      },
+      {
+        "text": "y",
+        "start": 65.71,
+        "end": 65.762
+      },
+      {
+        "text": "esos",
+        "start": 65.836,
+        "end": 66.016
+      },
+      {
+        "text": "parches",
+        "start": 66.101,
+        "end": 66.511
+      },
+      {
+        "text": "de",
+        "start": 66.564,
+        "end": 66.628
+      },
+      {
+        "text": "bosque",
+        "start": 66.671,
+        "end": 67.008
+      },
+      {
+        "text": "no",
+        "start": 67.113,
+        "end": 67.261
+      },
+      {
+        "text": "tienen",
+        "start": 67.367,
+        "end": 67.651
+      },
+      {
+        "text": "protección.",
+        "start": 67.694,
+        "end": 68.454
+      },
+      {
+        "text": "El",
+        "start": 69.007,
+        "end": 69.155
+      },
+      {
+        "text": "macho",
+        "start": 69.208,
+        "end": 69.451
+      },
+      {
+        "text": "pasó",
+        "start": 69.503,
+        "end": 69.735
+      },
+      {
+        "text": "3",
+        "start": 69.799,
+        "end": 69.989
+      },
+      {
+        "text": "meses",
+        "start": 70.052,
+        "end": 70.305
+      },
+      {
+        "text": "fuera",
+        "start": 70.369,
+        "end": 70.58
+      },
+      {
+        "text": "de",
+        "start": 70.622,
+        "end": 70.675
+      },
+      {
+        "text": "la",
+        "start": 70.717,
+        "end": 70.77
+      },
+      {
+        "text": "reserva,",
+        "start": 70.833,
+        "end": 71.477
+      },
+      {
+        "text": "en",
+        "start": 71.635,
+        "end": 71.741
+      },
+      {
+        "text": "valles",
+        "start": 71.793,
+        "end": 72.089
+      },
+      {
+        "text": "más",
+        "start": 72.152,
+        "end": 72.301
+      },
+      {
+        "text": "fáciles",
+        "start": 72.363,
+        "end": 72.764
+      },
+      {
+        "text": "de",
+        "start": 72.807,
+        "end": 72.849
+      },
+      {
+        "text": "ocupar",
+        "start": 72.891,
+        "end": 73.271
+      },
+      {
+        "text": "con",
+        "start": 73.334,
+        "end": 73.461
+      },
+      {
+        "text": "siembras,",
+        "start": 73.524,
+        "end": 74.2
+      },
+      {
+        "text": "casas",
+        "start": 74.359,
+        "end": 74.812
+      },
+      {
+        "text": "y",
+        "start": 74.886,
+        "end": 74.929
+      },
+      {
+        "text": "caminos.",
+        "start": 75.002,
+        "end": 75.741
+      },
+      {
+        "text": "A",
+        "start": 76.2,
+        "end": 76.285
+      },
+      {
+        "text": "finales",
+        "start": 76.337,
+        "end": 76.749
+      },
+      {
+        "text": "de",
+        "start": 76.802,
+        "end": 76.949
+      },
+      {
+        "text": "enero",
+        "start": 77.002,
+        "end": 77.35
+      },
+      {
+        "text": "de",
+        "start": 77.414,
+        "end": 77.509
+      },
+      {
+        "text": "2011",
+        "start": 77.562,
+        "end": 78.353
+      },
+      {
+        "text": "volvió",
+        "start": 78.405,
+        "end": 78.775
+      },
+      {
+        "text": "a",
+        "start": 78.828,
+        "end": 78.849
+      },
+      {
+        "text": "su",
+        "start": 78.892,
+        "end": 78.997
+      },
+      {
+        "text": "bosque.",
+        "start": 79.039,
+        "end": 79.525
+      },
+      {
+        "text": "Arriba",
+        "start": 79.989,
+        "end": 80.337
+      },
+      {
+        "text": "lo",
+        "start": 80.38,
+        "end": 80.454
+      },
+      {
+        "text": "cuida",
+        "start": 80.495,
+        "end": 80.781
+      },
+      {
+        "text": "una",
+        "start": 80.844,
+        "end": 81.013
+      },
+      {
+        "text": "reserva;",
+        "start": 81.076,
+        "end": 81.646
+      },
+      {
+        "text": "abajo,",
+        "start": 81.942,
+        "end": 82.575
+      },
+      {
+        "text": "ninguna.",
+        "start": 82.659,
+        "end": 83.462
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        4.5,
+        29.9667,
+        68.7333
+      ]
+    },
+    "seguir": {
+      "t": 43.1333,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 82.6667,
+      "frase": "Arriba lo cuida una reserva. Abajo, adonde bajó, ninguna.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "dosel": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "color",
+      "sonido": "amb-selva",
+      "piezas": [
+        {
+          "id": "bosque",
+          "tipo": "bosquenuboso",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 80,
+          "desnivel_m": 30,
+          "niebla": 0.55,
+          "frutos": 0.8,
+          "semilla": 1
+        },
+        {
+          "id": "quetzal",
+          "tipo": "actor",
+          "objeto": "quetzal",
+          "lugar": "percha",
+          "rumbo": 0,
+          "tamano": 3,
+          "pose": "posado",
+          "pose_param": {
+            "periodo": 8,
+            "tronco": 0
+          },
+          "lev_m": 20.35
+        },
+        {
+          "id": "quetzal-come",
+          "tipo": "actor",
+          "objeto": "quetzal",
+          "lugar": "comedero",
+          "rumbo": 0,
+          "tamano": 3,
+          "pose": "come",
+          "pose_desde": 0,
+          "pose_param": {
+            "periodo": 6,
+            "tronco": 0
+          },
+          "lev_m": 7.13
+        }
+      ],
+      "protagonista": "bosque",
+      "escena": {
+        "que_pasa": "un quetzal macho duerme en una percha alta del bosque nuboso, baja a comer frutos a un árbol más abajo y vuelve a subir; el quetzal toma el fruto al vuelo; en enero el macho vuelve a su percha",
+        "quien": "nadie",
+        "con_que": "árboles de bosque nuboso con musgo y epífitas, helechos arborescentes, aguacatillos con fruto chico y oscuro, niebla",
+        "se_mueve": "el quetzal posado en la percha mira a los lados y mece la cola; en el comedero un quetzal sale, toma un fruto al vuelo y vuelve a su rama; la niebla cruza entre las copas; las frondas y el musgo se mecen",
+        "sostiene": [
+          {
+            "que": "bosque nuboso con orquídeas, bromelias y helecho arborescente",
+            "hecho": "visual-dosel-h03"
+          },
+          {
+            "que": "musgo epífito en troncos y ramas",
+            "hecho": "visual-dosel-h04"
+          },
+          {
+            "que": "fruto de aguacatillo chico, oscuro y suelto",
+            "hecho": "visual-dosel-h01"
+          },
+          {
+            "que": "toma la fruta al vuelo y se posa en ramas",
+            "hecho": "visual-dosel-h02"
+          },
+          {
+            "que": "ambiente húmedo con nubes persistentes",
+            "hecho": "visual-dosel-h05"
+          },
+          {
+            "que": "percha a 1,959 m y comedero a 1,600 m",
+            "hecho": "migracion-h02"
+          },
+          {
+            "que": "el macho vuelve al biotopo a finales de enero",
+            "hecho": "migracion-h05"
+          },
+          {
+            "que": "el plumaje del macho y el largo de la cola (sin rotular)",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "ladera": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "color",
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "sierra",
+          "tipo": "laderaaltitud",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 0.55,
+          "frutos_arriba": 1,
+          "nubes": true,
+          "casas_abajo": 8,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "sierra",
+      "escena": {
+        "que_pasa": "a fin de año los quetzales tienden a salir del biotopo, cuando bajan los frutos dentro, y una parte se queda arriba; el macho marcado duerme en noviembre fuera, en una finca de helecho, y en diciembre está en la zona baja, a 5.5 km",
+        "quien": "nadie",
+        "con_que": "la ladera en corte: bosque nuboso con nubes arriba, el lindero de la reserva, la carretera por su borde, la finca de helecho cultivado y la zona baja con parcelas, casas y un parche de bosque",
+        "se_mueve": "las nubes pasan pegadas al dosel; los frutos de arriba se apagan; el sitio del macho late con la señal en cada mes; los vehículos recorren la carretera",
+        "sostiene": [
+          {
+            "que": "bosque nuboso con neblina arriba",
+            "hecho": "visual-ladera-h02"
+          },
+          {
+            "que": "ladera empinada con cumbres; el largo y el desnivel son de esquema",
+            "hecho": "visual-ladera-h03"
+          },
+          {
+            "que": "percha y comedero cerca del límite de la reserva",
+            "hecho": "visual-ladera-h01"
+          },
+          {
+            "que": "la carretera por el borde del biotopo",
+            "hecho": "visual-ladera-h08"
+          },
+          {
+            "que": "noviembre: finca de helecho cultivado a 600 m",
+            "hecho": "visual-ladera-h04"
+          },
+          {
+            "que": "diciembre: punto a 5.5 km, a 1,350–1,479 m",
+            "hecho": "visual-ladera-h05"
+          },
+          {
+            "que": "zona baja con parche de bosque bien conservado y rocoso",
+            "hecho": "visual-ladera-h06"
+          },
+          {
+            "que": "campos, carreteras y casas abajo",
+            "hecho": "visual-ladera-h07"
+          },
+          {
+            "que": "frutos genéricos que se apagan arriba",
+            "hecho": "visual-ladera-h09"
+          },
+          {
+            "que": "salen a fin de año cuando bajan los frutos",
+            "hecho": "migracion-h16"
+          },
+          {
+            "que": "el lindero (línea genérica, sin cerco)",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Sin quetzal dibujado en la ladera: a 4 km sería un punto; cada sitio donde lo ubicó la señal late con un pulso (puntos, no trayecto: no se afirma la dirección).",
+      "tamano_m": 6000
+    },
+    "bajo": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "color",
+      "sonido": "amb-campo",
+      "piezas": [
+        {
+          "id": "bajo",
+          "tipo": "zonabaja",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 200,
+          "desnivel_m": 55,
+          "parcelas": 0.7,
+          "casas": 6,
+          "vehiculos": 2,
+          "helecho": true,
+          "semilla": 1
+        },
+        {
+          "id": "quetzal-b",
+          "tipo": "actor",
+          "objeto": "quetzal",
+          "lugar": "bajo.rama",
+          "lev_m": 7.2,
+          "rumbo": 0,
+          "tamano": 2,
+          "pose": "posado",
+          "pose_param": {
+            "periodo": 8,
+            "tronco": 0
+          }
+        }
+      ],
+      "protagonista": "bajo",
+      "escena": {
+        "que_pasa": "fuera de la reserva, en la época no reproductiva, el macho pasa meses en un paisaje bajo con cultivos, carreteras y casas, en parches de bosque sin protección",
+        "quien": "nadie",
+        "con_que": "un parche de bosque denso en ladera rocosa con barranco, parcelas con setos, una finca de helecho cultivado, un camino genérico con pocos vehículos y casas genéricas",
+        "se_mueve": "el quetzal posado mira a los lados y mece la cola; pasan vehículos por el camino; las copas, los setos y el helecho se mecen",
+        "sostiene": [
+          {
+            "que": "paisaje modificado con campos, carretera y asentamientos",
+            "hecho": "visual-bajo-h01"
+          },
+          {
+            "que": "parche de bosque sin lindero ni rótulo",
+            "hecho": "visual-bajo-h02"
+          },
+          {
+            "que": "finca de helecho cultivado",
+            "hecho": "visual-bajo-h03"
+          },
+          {
+            "que": "parche denso y bien conservado en ladera rocosa con barranco",
+            "hecho": "visual-bajo-h04"
+          },
+          {
+            "que": "el quetzal posado en un árbol cerca de un camino (licencia visual)",
+            "hecho": "visual-bajo-h05"
+          },
+          {
+            "que": "luz de día",
+            "hecho": "visual-bajo-h06"
+          },
+          {
+            "que": "pasó tres meses en un paisaje con cultivos y carreteras",
+            "hecho": "migracion-h06"
+          },
+          {
+            "que": "el tipo de camino, de vehículo, de casa y de cultivo",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5.0,
+      "estilo": "color",
+      "piezas": [],
+      "notas": "Un momento para decir dónde: solo la cabecera de Purulhá (habitat-h04). Sin corredor ni ruta: su trazado no está verificado."
+    }
+  },
+  "tramos": [
+    {
+      "id": "dosel-1",
+      "mundo": "dosel",
+      "desde": 0.0,
+      "hasta": 23.7,
+      "camara": [
+        {
+          "mira": {
+            "actor": "quetzal"
+          },
+          "mira_lev_m": 21.25,
+          "azimut": 40,
+          "elevacion": 70,
+          "dist_m": 19,
+          "t": 0.0
+        },
+        {
+          "mira": {
+            "actor": "quetzal"
+          },
+          "azimut": 50,
+          "elevacion": 45,
+          "dist_m": 10,
+          "mira_lev_m": 20.75,
+          "t": 1.7
+        },
+        {
+          "mira": {
+            "actor": "quetzal"
+          },
+          "mira_lev_m": 20.75,
+          "azimut": 45,
+          "elevacion": 10,
+          "dist_m": 6.5,
+          "t": 4.3
+        },
+        {
+          "mira": {
+            "actor": "quetzal"
+          },
+          "mira_lev_m": 20.75,
+          "azimut": 10,
+          "elevacion": 10,
+          "dist_m": 6.5,
+          "t": 9.3
+        },
+        {
+          "mira": {
+            "actor": "quetzal"
+          },
+          "mira_lev_m": 20.75,
+          "azimut": 0,
+          "elevacion": 14,
+          "dist_m": 10,
+          "t": 10.8667
+        },
+        {
+          "mira": {
+            "actor": "quetzal-come"
+          },
+          "mira_lev_m": 7.53,
+          "azimut": 25,
+          "elevacion": 20,
+          "dist_m": 40,
+          "t": 15.1333
+        },
+        {
+          "mira": {
+            "actor": "quetzal-come"
+          },
+          "mira_lev_m": 7.53,
+          "azimut": 15,
+          "elevacion": 22,
+          "dist_m": 9,
+          "t": 18.8667
+        },
+        {
+          "mira": {
+            "actor": "quetzal-come"
+          },
+          "mira_lev_m": 7.53,
+          "azimut": 35,
+          "elevacion": 14,
+          "dist_m": 7.5,
+          "t": 23.2667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 0.6,
+          "tipo": "resaltar",
+          "pieza": "quetzal",
+          "sfx": "pulso"
+        }
+      ]
+    },
+    {
+      "id": "mapa-2",
+      "mundo": "mapa",
+      "desde": 23.7,
+      "hasta": 29.9667,
+      "camara": [
+        {
+          "mira": "purulha",
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 55,
+          "t": 23.7
+        },
+        {
+          "mira": "purulha",
+          "dist_km": 70,
+          "azimut": 10,
+          "elevacion": 48,
+          "t": 29.5333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 23.7,
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "purulha",
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "purulha",
+          "texto": "Purulhá, Baja Verapaz",
+          "sub": "Biotopo del Quetzal",
+          "t": 25.3333,
+          "hasta": 29.7
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "ladera-3",
+      "mundo": "ladera",
+      "desde": 29.9667,
+      "hasta": 62.7333,
+      "camara": [
+        {
+          "mira": "sierra.percha",
+          "azimut": 72,
+          "elevacion": 26,
+          "dist_m": 3300,
+          "t": 29.9667
+        },
+        {
+          "mira": "sierra.lindero",
+          "azimut": 60,
+          "elevacion": 28,
+          "dist_m": 4600,
+          "t": 34.3
+        },
+        {
+          "mira": "sierra.lindero",
+          "azimut": 58,
+          "elevacion": 28,
+          "dist_m": 4600,
+          "t": 44.5667
+        },
+        {
+          "mira": [
+            522.5,
+            121.0
+          ],
+          "dist_m": 4400,
+          "azimut": 60,
+          "elevacion": 28,
+          "t": 53.7667
+        },
+        {
+          "mira": "sierra.zona-baja",
+          "azimut": 62,
+          "elevacion": 28,
+          "dist_m": 4400,
+          "t": 62.2667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "sierra.lindero",
+          "sfx": "whoosh",
+          "t": 29.9667
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "sierra",
+          "nombre": "apagar",
+          "de": 0,
+          "a": 1,
+          "t": 37.0667
+        },
+        {
+          "dur": 1.2,
+          "tipo": "resaltar",
+          "lugar": "sierra.finca-helecho",
+          "sfx": "pulso",
+          "t": 47.5667
+        },
+        {
+          "t": 54.0333,
+          "dur": 1.2,
+          "tipo": "resaltar",
+          "lugar": "sierra.zona-baja",
+          "sfx": "pulso"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "sierra.percha",
+          "texto": "Reserva",
+          "sub": "bosque nuboso",
+          "t": 30.2333,
+          "hasta": 44.7333
+        },
+        {
+          "lugar": "sierra.finca-helecho",
+          "texto": "Finca de helecho",
+          "sub": "noviembre",
+          "t": 50.9667,
+          "hasta": 54.0333
+        },
+        {
+          "lugar": "sierra.zona-baja",
+          "texto": "Zona baja",
+          "sub": "diciembre",
+          "t": 54.0333,
+          "hasta": 62.4667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "sierra.percha"
+          ],
+          "radio_m": 90,
+          "periodo_s": 1.2,
+          "anillos": 2,
+          "t": 41.9667,
+          "hasta": 44.4667
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "sierra.finca-helecho"
+          ],
+          "radio_m": 90,
+          "periodo_s": 1.2,
+          "anillos": 2,
+          "t": 47.3,
+          "hasta": 50.3
+        },
+        {
+          "t": 54.0333,
+          "tipo": "pulso",
+          "sobre": [
+            "sierra.zona-baja"
+          ],
+          "radio_m": 120,
+          "periodo_s": 1.2,
+          "anillos": 2,
+          "hasta": 57.0333
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "bajo-4",
+      "mundo": "bajo",
+      "desde": 62.7333,
+      "hasta": 76.2,
+      "camara": [
+        {
+          "mira": {
+            "actor": "quetzal-b"
+          },
+          "mira_lev_m": 7.8,
+          "dist_m": 9,
+          "azimut": 415,
+          "elevacion": 22,
+          "t": 62.7333
+        },
+        {
+          "mira": "bajo.rama",
+          "dist_m": 110,
+          "azimut": 300,
+          "elevacion": 24,
+          "t": 67.0
+        },
+        {
+          "mira": "bajo.rama",
+          "dist_m": 140,
+          "azimut": 275,
+          "elevacion": 26,
+          "t": 68.7333
+        },
+        {
+          "mira": "bajo.rama",
+          "dist_m": 155,
+          "azimut": 280,
+          "elevacion": 20,
+          "t": 73.2667
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "lugar": "bajo.finca-helecho",
+          "texto": "Finca de helecho",
+          "t": 73.1,
+          "hasta": 75.9333
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "ladera-5",
+      "mundo": "ladera",
+      "desde": 76.2,
+      "hasta": 86.2667,
+      "camara": [
+        {
+          "mira": "sierra.percha",
+          "azimut": 72,
+          "elevacion": 16,
+          "dist_m": 2600,
+          "t": 76.2
+        },
+        {
+          "mira": "sierra.lindero",
+          "azimut": 64,
+          "elevacion": 16,
+          "dist_m": 3000,
+          "t": 80.0
+        },
+        {
+          "mira": [
+            -11.0,
+            49.5
+          ],
+          "azimut": 120,
+          "elevacion": 16,
+          "dist_m": 4600,
+          "mira_lev_m": 9.9,
+          "t": 82.5667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "sierra.lindero",
+          "sfx": "whoosh",
+          "t": 80.0
+        },
+        {
+          "dur": 1.6,
+          "tipo": "resaltar",
+          "lugar": "sierra.zona-baja",
+          "t": 81.9333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "sierra.percha",
+          "texto": "Reserva",
+          "sub": "Biotopo del Quetzal",
+          "t": 79.7333,
+          "hasta": 81.7333
+        },
+        {
+          "lugar": "sierra.zona-baja",
+          "texto": "Sin protección",
+          "sub": "zona baja",
+          "t": 81.7,
+          "hasta": 86.2667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "sierra.percha"
+          ],
+          "radio_m": 90,
+          "periodo_s": 1.2,
+          "anillos": 2,
+          "t": 78.1667,
+          "hasta": 80.6667
+        }
+      ],
+      "transicion": "fundido"
+    }
+  ]
+}

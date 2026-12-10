@@ -2,7 +2,7 @@
  "tipo": "sacudircasas",
  "clase": "evento",
  "sfx": "retumbo",
- "cuando": "sacudida sobre una casaconfinada: el adobe se agrieta, se abre y su techo de teja cae entre polvo; la confinada se mece y queda en pie",
+ "cuando": "sismo sobre una casaconfinada (lote o cuadra): el adobe se abre y su teja cae entre polvo, lo firme queda y la gente espera en la calle",
  "parametros": {
   "pieza": {
    "tipo": "pieza",
@@ -10,7 +10,7 @@
     "casaconfinada"
    ],
    "requerido": true,
-   "descripcion": "la casaconfinada que se sacude: sus casas se encuentran por los lugares que publica («adobe…» caen, «confinada…» quedan) y la gente sale a su «calle». Cámara: de frente a las dos casas, elevación 12–25°, dist_m 30–60"
+   "descripcion": "la casaconfinada que se sacude: sus casas se encuentran por los lugares que publica («adobe…» caen, «confinada…» quedan) y la gente sale a su «calle». Desde `t` el evento lleva también a los `vecinos` y `albaniles` de la pieza (los retira y los aparta él). Con `disposicion: \"cuadra\"` rompe todas las casas de adobe de las dos filas que la pieza publica («adobe-N»); lo que no publica como adobe (block, tapias, postes, fondos) queda en pie. Cámara: lote, de frente a las dos casas, elevación 12–25°, dist_m 30–60; cuadra, mira [0, −5] a 45–60 m, azimut 15–30°, elevación 24–32°"
   },
   "intensidad": {
    "tipo": "numero",
@@ -30,7 +30,7 @@
     1
    ],
    "defecto": 0.7,
-   "descripcion": "cuánto se abre el adobe: con ≥ 0.25 la de adobe principal pierde el techo y vuelca sus muros largos (más con más daño); las otras «adobe-N» caen con probabilidad 0.6·danos y si no, solo se agrietan. Las de block nunca caen"
+   "descripcion": "cuánto se abre el adobe: con ≥ 0.25 la de adobe principal pierde el techo y vuelca sus muros largos (más con más daño); las otras «adobe-N» caen con probabilidad 0.6·danos y si no, solo se agrietan; en la cuadra caen round(0.6·danos) de ellas, por la semilla y antes las cercanas a la principal (un derrumbe parcial: nunca la cuadra entera). En la cuadra la fachada se abre poco hacia la calle (lo que cae queda en la banqueta), las medianeras caen hacia adentro y la de atrás al patio. Las de block nunca caen"
   },
   "polvo": {
    "tipo": "bool",
@@ -46,7 +46,7 @@
     20
    ],
    "defecto": 6,
-   "descripcion": "vecinos que salen de las casas a la calle y se quedan mirando (los albañiles de la pieza se apartan aparte, tantos como `albaniles` de la pieza)"
+   "descripcion": "vecinos que salen por la cara a la calle de las casas donde vive gente (la de adobe primero, la confinada solo terminada; hasta 4 puertas en el lote y 6 en la cuadra, de las dos filas) y en ≤ 2 s, antes de que caiga el techo, se apartan a la calle; esperan de pie o conversando en grupos de 2–3, mirando la casa que cae (mitad mujeres). Lote: a ≥ 6 m (× tamano) de cualquier muro y de lo que cae. Cuadra: en el medio de la calle, a ≥ 6 m de cualquier muro (también block, tapias y postes) y a ≥ 4 m de lo que cae. Los `vecinos` de la pieza hacen lo mismo desde donde estaban y los albañiles (en obra y de día) también: nadie camina hacia el derrumbe"
   },
   "acento": {
    "tipo": "bool",
@@ -73,7 +73,8 @@
  ],
  "usa": [
   "casaconfinada",
-  "persona"
+  "persona",
+  "mujer"
  ],
  "nivel": "evento",
  "contiene": [
@@ -81,35 +82,70 @@
   "muros de adobe que se separan en las esquinas y se abren hacia afuera girando sobre su pie (los largos, que cargan el techo, vuelcan más)",
   "el techo de teja que se parte por trozos y cae adentro, con tejas y trozos de adobe que saltan y quedan en el suelo",
   "montones de escombro que crecen donde estaba la casa",
-  "polvo que sube de las esquinas y del techo y queda como bruma",
+  "las tejas, los trozos y el escombro con el tono de cada casa (su teja de barro terracota y su adobe, sacados de lo que la pieza dibujó), no el gris del estilo",
+  "polvo de la tierra de esas casas que sube de las esquinas y del techo y queda como bruma",
   "la confinada que se mece y queda en pie, con mochetas y soleras en el acento",
-  "albañiles que se apartan de la obra hacia la calle y vecinos que salen de las casas y se quedan mirando"
+  "cuadra: todas las casas de adobe de las dos filas que la pieza publica se agrietan y unas caen (derrumbe parcial); la fachada se abre poco y lo que cae queda en la banqueta, las medianeras caen hacia adentro y la de atrás al patio; block, tapias y postes en pie",
+  "las ventanas y los halos de luz de una casa que cae se apagan cuando sus muros se abren (de noche)",
+  "la gente: los vecinos de la pieza, los albañiles y los que salen de las casas se apartan de los muros antes de que caiga el techo (≤ 2 s) y esperan en la calle (en la cuadra, en el medio, a ≥ 6 m de cualquier muro y ≥ 4 m de lo que cae), de pie o conversando, mirando la casa"
  ],
- "animado": "el suelo tiembla a 2–6 Hz y lo alto se mece; las grietas crecen; los muros se abren y el techo cae con gravedad; tejas que saltan; el polvo sube y se abre con el viento; la gente camina a la calle y se queda mirando",
+ "animado": "el suelo tiembla a 2–6 Hz y lo alto se mece; las grietas crecen; los muros se abren y el techo cae con gravedad; tejas que saltan (en la cuadra resbalan del alero a la banqueta); el polvo sube y se abre con el viento; las luces de la casa que cae se apagan; la gente sale de prisa por las puertas a la banqueta y corre al medio de la calle, se detiene lejos de los muros, voltea hacia la casa y conversa",
  "gente": true,
  "distancia_m": [
   25,
   70
  ],
  "caja_m": [
+  84,
   40,
-  30,
   8
  ],
  "adelanto": {
   "s": 0.5
  },
- "publica": "ctx.cuadro.sismo[pieza] = {k, dx, dz, avance, danos} (como terremoto)",
- "ilustrativo": "esquema genérico: no es una casa real ni de 1976; sin víctimas a la vista; las casas del alrededor que la pieza no publica como adobe quedan en pie",
+ "publica": "ctx.cuadro.sismo[pieza] = {k, dx, dz, avance, danos} (como terremoto); desde `t`, ctx.ocultar(pieza) retira la gente de la pieza, que dibuja el evento",
+ "ilustrativo": "esquema genérico: no es una casa ni una calle real ni de 1976; sin víctimas a la vista; un derrumbe parcial (caen algunas casas de adobe, otras quedan agrietadas); las casas que la pieza no publica como adobe y los postes quedan en pie; cuánta gente sale es ilustrativo",
+ "necesita": [
+  {
+   "tipo": "casaconfinada",
+   "id": "cuadra",
+   "lugar": [
+    0,
+    0
+   ],
+   "rumbo": 0,
+   "tamano": 1,
+   "obra": "terminada",
+   "refuerzo_visible": false,
+   "casas_alrededor": 19,
+   "albaniles": 0,
+   "vecinos": 6,
+   "semilla": 1,
+   "disposicion": "cuadra",
+   "calle": "asfalto",
+   "banqueta": true
+  }
+ ],
+ "camara_prueba": {
+  "mira": [
+   3,
+   -7
+  ],
+  "azimut": 22,
+  "elevacion": 38,
+  "dist": 52
+ },
  "ejemplo": {
   "t": 0.6,
   "dur": 8.0,
   "tipo": "sacudircasas",
-  "pieza": "casas",
+  "pieza": "cuadra",
   "intensidad": 0.8,
   "danos": 0.7,
   "polvo": true,
   "personas": 6,
+  "acento": false,
   "semilla": 1
- }
+ },
+ "base_prueba": "esquema_liso"
 }

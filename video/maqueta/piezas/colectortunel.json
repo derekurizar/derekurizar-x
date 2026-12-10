@@ -1,12 +1,12 @@
 {
  "tipo": "colectortunel",
  "clase": "pieza",
- "cuando": "colector de concreto por dentro (en corte o a la altura del agua): chorro de tragante y de casa, basura atorada y robot de inspección",
+ "cuando": "colector de concreto por dentro (en corte o a ras del agua): acometidas que descargan una por una, corriente café, pozo de visita con luz, basura y robot",
  "parametros": {
   "lugar": {
    "tipo": "lugar",
    "requerido": true,
-   "descripcion": "el centro del colector (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en un esquema con suelo liso, sin ambiente, en 60 m × tamano a la redonda. Publica los lugares colector, tragante, chorro, descarga-1…n, basura, robot (donde termina), robot-inicio, grietas, calle y casas (con su lev), y los caminos <id>.fondo (el del robot, en el sentido del agua, con su altura) y <id>.acera"
+   "descripcion": "el centro del colector (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en un esquema con suelo liso, sin ambiente, en 60 m × tamano a la redonda. Publica los lugares colector, tragante, pozo (el pozo de visita: el mismo pozo, para mirar su luz), chorro, descarga-1…n, basura, robot (donde termina), robot-inicio, grietas, calle y casas (con su lev), y los caminos <id>.fondo (el del robot, en el sentido del agua, con su altura) y <id>.acera"
   },
   "vista": {
    "tipo": "texto",
@@ -16,7 +16,7 @@
     "dentro"
    ],
    "defecto": "corte",
-   "descripcion": "«corte»: el bloque de tierra cortado de frente con la calle y las casas arriba; «dentro»: el colector cerrado (perfil entero, sin calle, casas, gente ni carros) para una cámara DENTRO, a la altura del agua: mira = el lugar, mira_lev_m ≈ 2.2 × tamano, azimut = rumbo + 270 (el ojo aguas arriba), elevación 3–8°, dist_m 6–16; arriba solo se ve el cielo por la reja del tragante"
+   "descripcion": "«corte»: el bloque de tierra cortado de frente con la calle y las casas arriba; «dentro»: el colector cerrado (perfil entero, sin calle, casas, gente ni carros) para una cámara DENTRO, a la altura del agua: mira = el lugar, mira_lev_m ≈ 2.2 × tamano, azimut = rumbo + 270 (el ojo aguas arriba), elevación 3–8°, dist_m 6–16; arriba solo se ve el cielo por la reja del tragante. Para que la corriente venga HACIA la cámara, el ojo aguas abajo: azimut = rumbo + 90, mira = <id>.pozo (en vista dentro, su charco de luz sobre el agua), mira_lev_m ≈ 0.6 × tamano, elevación 3–8°, dist_m 8–14, con basura 0 (si no, la pila queda junto al ojo) y robot false"
   },
   "rumbo": {
    "tipo": "numero",
@@ -57,6 +57,47 @@
    ],
    "defecto": 3,
    "descripcion": "bocas de tubo en la pared del fondo que traen las aguas negras de las casas (chorro pardo); en vista dentro van altas, más gruesas y con el chorro más denso; 0 = solo lluvia"
+  },
+  "descargas_t": {
+   "tipo": "lista_objetos",
+   "requerido": false,
+   "min": 1,
+   "descripcion": "cuándo empieza a descargar cada boca, en orden (la 1 es la de más aguas arriba): [{t, dice}]; antes de su segundo la boca está seca, en él el chorro nace en la boca y baja con un golpe y su pluma parda se va con la corriente. Una boca sin entrada (o si no se da la lista) descarga desde el principio. Con `dice` (una frase de la voz) el segundo lo pone la voz real",
+   "campos": {
+    "t": {
+     "tipo": "numero",
+     "requerido": true,
+     "rango": [
+      0,
+      600
+     ],
+     "descripcion": "el segundo del video en que esa boca empieza a descargar"
+    },
+    "dice": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "la frase de la voz en que empieza (video3d.py la convierte en su segundo)"
+    },
+    "escena": {
+     "tipo": "entero",
+     "requerido": false,
+     "descripcion": "la escena cuya voz dice esa frase"
+    },
+    "vez": {
+     "tipo": "entero",
+     "requerido": false,
+     "descripcion": "qué vez de la frase (1 por defecto)"
+    },
+    "al": {
+     "tipo": "texto",
+     "requerido": false,
+     "valores": [
+      "inicio",
+      "fin"
+     ],
+     "descripcion": "al empezar o al terminar la frase"
+    }
+   }
   },
   "lluvia": {
    "tipo": "numero",
@@ -168,6 +209,22 @@
    ],
    "defecto": 1,
    "descripcion": "el azar fijo: casas, basura, grietas, gente"
+  },
+  "corriente": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la corriente que se ve (recurso gráfico, sin caudal ni velocidad reales): 0 = la lámina lisa de siempre; > 0 una capa café con rayas y espuma que avanzan aguas abajo (en el sentido de `rumbo`), más rápida y espesa cuanto más alta, y la espuma de las orillas. Para que venga hacia la cámara, el ojo aguas abajo (ver `vista`)"
+  },
+  "pozo_luz": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "true: el pozo de visita (el del tragante) es el único foco: su haz cenital baja más fuerte, alumbra el agua y las paredes a su alrededor y lo demás del túnel cae a lo oscuro; el brillo del agua solo se ve bajo el pozo. De noche el haz trae la luz de la calle. Ponlo con lluvia 0 y robot false (el robot de inspección trae sus faros)"
   }
  },
  "escalas": [
@@ -191,16 +248,25 @@
   "tamano": 1,
   "vista": "dentro",
   "largo_m": 40,
-  "descargas": 1,
-  "lluvia": 0.8,
-  "basura": 0.8,
+  "descargas": 3,
+  "descargas_t": [
+   {
+    "t": 0.6
+   },
+   {
+    "t": 1.6
+   },
+   {
+    "t": 2.6
+   }
+  ],
+  "corriente": 0.8,
+  "pozo_luz": true,
+  "lluvia": 0,
+  "basura": 0,
   "represa": false,
-  "robot": true,
-  "robot_aspecto": "generico",
-  "robot_desde": 0.5,
-  "robot_hasta": 1,
-  "robot_vel": 4,
-  "grietas": 0.7,
+  "robot": false,
+  "grietas": 0.6,
   "personas": 0,
   "carros": 0,
   "semilla": 1
@@ -210,13 +276,14 @@
   "en vista corte, un bloque de tierra cortado de frente: capas de asfalto, base y relleno, el aro de concreto del colector en el corte y en los cabos, donde el colector sigue a oscuras",
   "dentro: fondo, paredes y bóveda de concreto genérico con juntas en anillo (en vista dentro, por todo el arco), musgo y mancha de humedad sobre el nivel del agua, chorreras bajo las descargas y grietas en zigzag con el borde descascarado",
   "el agua turbia que corre, con espuma y (vista dentro) chispas de brillo que avanzan con la corriente; el tubo se pierde en lo oscuro hacia los cabos",
+  "con `corriente`, una lámina café viva sobre el agua: rayas y manchas de espuma que avanzan aguas abajo y espuma contra las paredes; con `pozo_luz`, el pozo de visita como único foco (haz cenital, su charco de luz y las paredes que se alumbran a su alrededor)",
   "el pozo del tragante con sus peldaños y su brocal en la bóveda, la reja contra el cielo, la luz que baja en cono y, con lluvia, el chorro azul que cae al cauce",
-  "las descargas de las casas: bocas de tubo con collarín en la pared del fondo y su chorro pardo al mismo cauce",
+  "las descargas de las casas: bocas de tubo con collarín en la pared del fondo, su chorro pardo y la pluma que se abre sobre el agua y se va con la corriente; cada una puede empezar en su segundo (`descargas_t`)",
   "la basura: cruzada y represando, o arrimada contra el recodo de una boca lateral: dos zapatos con suela y talón, bolsas anudadas, ropa, cartón, una llanta y una prenda que cuelga de una varilla",
   "el robot: de inspección (orugas, mástil, cabeza con cámara, faros, haz y cable) o genérico (cuerpo con faldón, franja de acento y cámara al frente)",
   "en vista corte, arriba: la calle con raya, bordillo, acera, un poste de luz y casas genéricas de block con zócalo, puertas, ventanas con marco, pretil y tinaco; peatones, carros y lluvia"
  ],
- "animado": "el robot avanza desde robot_desde y su cámara mira a un lado y otro (el de inspección, además, con su luz que recorre el agua y su cable); el agua, la espuma y el brillo corren, los bultos se mecen, la prenda colgada se balancea, cae el chorro del tragante y el de las descargas, gotea una grieta; en vista corte, lluvia, peatones y carros arriba (todo función de t); de noche, la reja deja ver la luz de la calle y, en corte, ventanas y luminaria con su charco",
+ "animado": "cada descarga empieza en su segundo (descargas_t): el chorro nace en la boca con un golpe y su pluma parda se va con el agua; la corriente (rayas y espuma) avanza aguas abajo a la velocidad de `corriente`; el robot avanza desde robot_desde y su cámara mira a un lado y otro (el de inspección, además, con su luz que recorre el agua y su cable); el agua, la espuma y el brillo corren, los bultos se mecen, la prenda colgada se balancea, cae el chorro del tragante y el de las descargas, gotea una grieta; en vista corte, lluvia, peatones y carros arriba (todo función de t); de noche, la reja deja ver la luz de la calle y, en corte, ventanas y luminaria con su charco",
  "gente": true,
  "poses": [
   "caminar"

@@ -924,7 +924,7 @@ def validar_explicaciones(paletas):
             warn("M12 explicaciones[%d] %s/video.mp4 no está (fuera de git: se regenera con /explica)" % (i, r))
 
 
-FLUJOS_MEJORA = ("video", "noticias", "historia", "explica", "sabias", "carrusel", "analisis", "serie", "congreso", "youtube", "video3d", "express_historia")   # «noticias»: mejoras históricas (flujo retirado el 2026-11-14)
+FLUJOS_MEJORA = ("video", "noticias", "historia", "explica", "sabias", "carrusel", "analisis", "serie", "congreso", "youtube", "video3d", "anuncio", "express_historia")   # «noticias»: mejoras históricas (flujo retirado el 2026-11-14) · «anuncio»: /inyectar-anuncio (2026-12-07)
 
 
 def validar_agendas():

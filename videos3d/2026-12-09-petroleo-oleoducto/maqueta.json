@@ -1,0 +1,2997 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "contorno",
+  "paleta": "cacao",
+  "fps": 30,
+  "duracion_s": 145.2333,
+  "protagonista": "oleo",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "",
+        "texto": "El tubo del petróleo de Petén ya no lleva petróleo",
+        "hasta": 4.7333,
+        "sello": {
+          "texto": "Parte 2 de 3",
+          "nota": "Empieza por la Parte 1 · fijada en mi perfil",
+          "hasta": 3.0
+        }
+      },
+      {
+        "t": 46.9667,
+        "kicker": "SAYAXCHÉ, PETÉN",
+        "texto": "Estación Las Pozas",
+        "hasta": 53.3667
+      },
+      {
+        "t": 72.7333,
+        "kicker": "SANTO TOMÁS DE CASTILLA, IZABAL",
+        "texto": "Terminal Piedras Negras",
+        "hasta": 86.1333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "8,000",
+        "rotulo": "barriles diarios salían de Xan en 2019",
+        "fuente": "Prensa Libre",
+        "t": 28.1667,
+        "hasta": 32.4667
+      },
+      {
+        "valor": "2.4 km",
+        "rotulo": "de tubería de la terminal al muelle",
+        "fuente": "Prensa Comunitaria",
+        "t": 80.9333,
+        "hasta": 86.1333
+      },
+      {
+        "valor": "4",
+        "rotulo": "meses con envíos en 2024",
+        "fuente": "MEM",
+        "t": 88.4667,
+        "hasta": 93.1667
+      },
+      {
+        "valor": "US$66.7M",
+        "rotulo": "en ventas de crudo en 2024",
+        "fuente": "Banguat",
+        "t": 94.3667,
+        "hasta": 98.3
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.211
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.254,
+        "end": 0.865
+      },
+      {
+        "text": "el",
+        "start": 0.897,
+        "end": 1.003
+      },
+      {
+        "text": "tubo",
+        "start": 1.055,
+        "end": 1.319
+      },
+      {
+        "text": "que",
+        "start": 1.362,
+        "end": 1.446
+      },
+      {
+        "text": "sacaba",
+        "start": 1.499,
+        "end": 1.879
+      },
+      {
+        "text": "el",
+        "start": 1.91,
+        "end": 1.953
+      },
+      {
+        "text": "petróleo",
+        "start": 2.016,
+        "end": 2.459
+      },
+      {
+        "text": "de",
+        "start": 2.491,
+        "end": 2.555
+      },
+      {
+        "text": "Petén",
+        "start": 2.607,
+        "end": 2.976
+      },
+      {
+        "text": "ya",
+        "start": 3.23,
+        "end": 3.377
+      },
+      {
+        "text": "no",
+        "start": 3.42,
+        "end": 3.505
+      },
+      {
+        "text": "lleva",
+        "start": 3.525,
+        "end": 3.768
+      },
+      {
+        "text": "petróleo.",
+        "start": 3.81,
+        "end": 4.496
+      },
+      {
+        "text": "Es",
+        "start": 4.966,
+        "end": 5.145
+      },
+      {
+        "text": "el",
+        "start": 5.198,
+        "end": 5.303
+      },
+      {
+        "text": "oleoducto",
+        "start": 5.409,
+        "end": 6.116
+      },
+      {
+        "text": "del",
+        "start": 6.169,
+        "end": 6.285
+      },
+      {
+        "text": "país:",
+        "start": 6.338,
+        "end": 6.812
+      },
+      {
+        "text": "un",
+        "start": 7.034,
+        "end": 7.119
+      },
+      {
+        "text": "tubo",
+        "start": 7.192,
+        "end": 7.404
+      },
+      {
+        "text": "de",
+        "start": 7.446,
+        "end": 7.51
+      },
+      {
+        "text": "acero",
+        "start": 7.551,
+        "end": 7.911
+      },
+      {
+        "text": "que",
+        "start": 7.952,
+        "end": 8.027
+      },
+      {
+        "text": "corre",
+        "start": 8.09,
+        "end": 8.332
+      },
+      {
+        "text": "por",
+        "start": 8.375,
+        "end": 8.481
+      },
+      {
+        "text": "un",
+        "start": 8.533,
+        "end": 8.575
+      },
+      {
+        "text": "camino",
+        "start": 8.628,
+        "end": 8.945
+      },
+      {
+        "text": "abierto",
+        "start": 8.987,
+        "end": 9.346
+      },
+      {
+        "text": "en",
+        "start": 9.378,
+        "end": 9.42
+      },
+      {
+        "text": "la",
+        "start": 9.472,
+        "end": 9.536
+      },
+      {
+        "text": "selva,",
+        "start": 9.589,
+        "end": 10.053
+      },
+      {
+        "text": "con",
+        "start": 10.169,
+        "end": 10.317
+      },
+      {
+        "text": "válvulas",
+        "start": 10.37,
+        "end": 10.802
+      },
+      {
+        "text": "a",
+        "start": 10.866,
+        "end": 10.887
+      },
+      {
+        "text": "lo",
+        "start": 10.919,
+        "end": 10.981
+      },
+      {
+        "text": "largo",
+        "start": 11.034,
+        "end": 11.277
+      },
+      {
+        "text": "del",
+        "start": 11.32,
+        "end": 11.425
+      },
+      {
+        "text": "trazo.",
+        "start": 11.478,
+        "end": 12.027
+      },
+      {
+        "text": "Si",
+        "start": 12.892,
+        "end": 13.04
+      },
+      {
+        "text": "ya",
+        "start": 13.082,
+        "end": 13.177
+      },
+      {
+        "text": "no",
+        "start": 13.22,
+        "end": 13.335
+      },
+      {
+        "text": "lleva",
+        "start": 13.357,
+        "end": 13.673
+      },
+      {
+        "text": "crudo,",
+        "start": 13.737,
+        "end": 14.191
+      },
+      {
+        "text": "¿qué",
+        "start": 14.211,
+        "end": 14.443
+      },
+      {
+        "text": "guarda",
+        "start": 14.518,
+        "end": 14.834
+      },
+      {
+        "text": "por",
+        "start": 14.876,
+        "end": 15.003
+      },
+      {
+        "text": "dentro,",
+        "start": 15.066,
+        "end": 15.531
+      },
+      {
+        "text": "y",
+        "start": 15.721,
+        "end": 15.784
+      },
+      {
+        "text": "quién",
+        "start": 15.901,
+        "end": 16.153
+      },
+      {
+        "text": "hace",
+        "start": 16.238,
+        "end": 16.471
+      },
+      {
+        "text": "ahora",
+        "start": 16.512,
+        "end": 16.787
+      },
+      {
+        "text": "su",
+        "start": 16.84,
+        "end": 16.934
+      },
+      {
+        "text": "viaje?",
+        "start": 16.987,
+        "end": 18.074
+      },
+      {
+        "text": "Arrancaba",
+        "start": 18.533,
+        "end": 19.03
+      },
+      {
+        "text": "en",
+        "start": 19.061,
+        "end": 19.103
+      },
+      {
+        "text": "el",
+        "start": 19.156,
+        "end": 19.22
+      },
+      {
+        "text": "campo",
+        "start": 19.272,
+        "end": 19.589
+      },
+      {
+        "text": "Xan,",
+        "start": 19.662,
+        "end": 20.085
+      },
+      {
+        "text": "los",
+        "start": 20.191,
+        "end": 20.338
+      },
+      {
+        "text": "pozos",
+        "start": 20.412,
+        "end": 20.75
+      },
+      {
+        "text": "dentro",
+        "start": 20.813,
+        "end": 21.109
+      },
+      {
+        "text": "de",
+        "start": 21.151,
+        "end": 21.203
+      },
+      {
+        "text": "un",
+        "start": 21.256,
+        "end": 21.32
+      },
+      {
+        "text": "parque",
+        "start": 21.383,
+        "end": 21.658
+      },
+      {
+        "text": "nacional",
+        "start": 21.7,
+        "end": 22.121
+      },
+      {
+        "text": "de",
+        "start": 22.196,
+        "end": 22.249
+      },
+      {
+        "text": "Petén",
+        "start": 22.301,
+        "end": 22.713
+      },
+      {
+        "text": "cuyo",
+        "start": 22.934,
+        "end": 23.188
+      },
+      {
+        "text": "contrato",
+        "start": 23.23,
+        "end": 23.61
+      },
+      {
+        "text": "venció",
+        "start": 23.652,
+        "end": 24.053
+      },
+      {
+        "text": "en",
+        "start": 24.117,
+        "end": 24.191
+      },
+      {
+        "text": "agosto",
+        "start": 24.243,
+        "end": 24.612
+      },
+      {
+        "text": "de",
+        "start": 24.665,
+        "end": 24.718
+      },
+      {
+        "text": "2025.",
+        "start": 24.761,
+        "end": 26.038
+      },
+      {
+        "text": "En",
+        "start": 26.333,
+        "end": 26.491
+      },
+      {
+        "text": "2019,",
+        "start": 26.523,
+        "end": 27.473
+      },
+      {
+        "text": "de",
+        "start": 27.558,
+        "end": 27.631
+      },
+      {
+        "text": "ahí",
+        "start": 27.684,
+        "end": 27.831
+      },
+      {
+        "text": "salían",
+        "start": 27.895,
+        "end": 28.339
+      },
+      {
+        "text": "unos",
+        "start": 28.423,
+        "end": 28.581
+      },
+      {
+        "text": "8",
+        "start": 28.655,
+        "end": 28.866
+      },
+      {
+        "text": "mil",
+        "start": 28.93,
+        "end": 29.088
+      },
+      {
+        "text": "barriles",
+        "start": 29.141,
+        "end": 29.562
+      },
+      {
+        "text": "diarios,",
+        "start": 29.615,
+        "end": 30.238
+      },
+      {
+        "text": "casi",
+        "start": 30.375,
+        "end": 30.661
+      },
+      {
+        "text": "todo",
+        "start": 30.745,
+        "end": 31.02
+      },
+      {
+        "text": "el",
+        "start": 31.061,
+        "end": 31.125
+      },
+      {
+        "text": "crudo",
+        "start": 31.21,
+        "end": 31.515
+      },
+      {
+        "text": "del",
+        "start": 31.568,
+        "end": 31.673
+      },
+      {
+        "text": "país.",
+        "start": 31.726,
+        "end": 32.254
+      },
+      {
+        "text": "El",
+        "start": 32.667,
+        "end": 32.783
+      },
+      {
+        "text": "tubo",
+        "start": 32.836,
+        "end": 33.089
+      },
+      {
+        "text": "baja",
+        "start": 33.152,
+        "end": 33.416
+      },
+      {
+        "text": "por",
+        "start": 33.469,
+        "end": 33.596
+      },
+      {
+        "text": "Petén,",
+        "start": 33.649,
+        "end": 34.155
+      },
+      {
+        "text": "Alta",
+        "start": 34.313,
+        "end": 34.599
+      },
+      {
+        "text": "Verapaz",
+        "start": 34.64,
+        "end": 35.137
+      },
+      {
+        "text": "e",
+        "start": 35.242,
+        "end": 35.327
+      },
+      {
+        "text": "Izabal.",
+        "start": 35.39,
+        "end": 35.97
+      },
+      {
+        "text": "En",
+        "start": 36.319,
+        "end": 36.467
+      },
+      {
+        "text": "Raxruhá",
+        "start": 36.551,
+        "end": 37.026
+      },
+      {
+        "text": "se",
+        "start": 37.089,
+        "end": 37.184
+      },
+      {
+        "text": "junta",
+        "start": 37.227,
+        "end": 37.49
+      },
+      {
+        "text": "con",
+        "start": 37.532,
+        "end": 37.638
+      },
+      {
+        "text": "la",
+        "start": 37.669,
+        "end": 37.722
+      },
+      {
+        "text": "línea",
+        "start": 37.765,
+        "end": 37.997
+      },
+      {
+        "text": "de",
+        "start": 38.049,
+        "end": 38.113
+      },
+      {
+        "text": "Rubelsanto,",
+        "start": 38.177,
+        "end": 38.809
+      },
+      {
+        "text": "la",
+        "start": 38.841,
+        "end": 38.905
+      },
+      {
+        "text": "primera,",
+        "start": 38.947,
+        "end": 39.464
+      },
+      {
+        "text": "que",
+        "start": 39.601,
+        "end": 39.675
+      },
+      {
+        "text": "empezó",
+        "start": 39.707,
+        "end": 40.139
+      },
+      {
+        "text": "a",
+        "start": 40.171,
+        "end": 40.192
+      },
+      {
+        "text": "operar",
+        "start": 40.235,
+        "end": 40.593
+      },
+      {
+        "text": "en",
+        "start": 40.646,
+        "end": 40.699
+      },
+      {
+        "text": "enero",
+        "start": 40.751,
+        "end": 41.005
+      },
+      {
+        "text": "de",
+        "start": 41.058,
+        "end": 41.131
+      },
+      {
+        "text": "1980.",
+        "start": 41.206,
+        "end": 42.799
+      },
+      {
+        "text": "De",
+        "start": 43.148,
+        "end": 43.253
+      },
+      {
+        "text": "ahí",
+        "start": 43.295,
+        "end": 43.454
+      },
+      {
+        "text": "sigue",
+        "start": 43.559,
+        "end": 43.834
+      },
+      {
+        "text": "por",
+        "start": 43.887,
+        "end": 44.024
+      },
+      {
+        "text": "una",
+        "start": 44.087,
+        "end": 44.213
+      },
+      {
+        "text": "sola",
+        "start": 44.288,
+        "end": 44.551
+      },
+      {
+        "text": "línea",
+        "start": 44.593,
+        "end": 44.984
+      },
+      {
+        "text": "hasta",
+        "start": 45.005,
+        "end": 45.206
+      },
+      {
+        "text": "la",
+        "start": 45.248,
+        "end": 45.311
+      },
+      {
+        "text": "costa",
+        "start": 45.364,
+        "end": 45.67
+      },
+      {
+        "text": "del",
+        "start": 45.712,
+        "end": 45.829
+      },
+      {
+        "text": "Caribe.",
+        "start": 45.881,
+        "end": 46.493
+      },
+      {
+        "text": "En",
+        "start": 46.967,
+        "end": 47.093
+      },
+      {
+        "text": "el",
+        "start": 47.136,
+        "end": 47.199
+      },
+      {
+        "text": "camino",
+        "start": 47.251,
+        "end": 47.621
+      },
+      {
+        "text": "hay",
+        "start": 47.674,
+        "end": 47.821
+      },
+      {
+        "text": "estaciones",
+        "start": 47.864,
+        "end": 48.391
+      },
+      {
+        "text": "que",
+        "start": 48.444,
+        "end": 48.508
+      },
+      {
+        "text": "bombean",
+        "start": 48.549,
+        "end": 49.004
+      },
+      {
+        "text": "el",
+        "start": 49.057,
+        "end": 49.119
+      },
+      {
+        "text": "crudo.",
+        "start": 49.183,
+        "end": 49.7
+      },
+      {
+        "text": "Una",
+        "start": 49.996,
+        "end": 50.239
+      },
+      {
+        "text": "está",
+        "start": 50.302,
+        "end": 50.513
+      },
+      {
+        "text": "en",
+        "start": 50.555,
+        "end": 50.598
+      },
+      {
+        "text": "la",
+        "start": 50.66,
+        "end": 50.724
+      },
+      {
+        "text": "aldea",
+        "start": 50.767,
+        "end": 51.104
+      },
+      {
+        "text": "Las",
+        "start": 51.168,
+        "end": 51.294
+      },
+      {
+        "text": "Pozas,",
+        "start": 51.368,
+        "end": 51.969
+      },
+      {
+        "text": "en",
+        "start": 52.159,
+        "end": 52.276
+      },
+      {
+        "text": "Sayaxché.",
+        "start": 52.349,
+        "end": 53.162
+      },
+      {
+        "text": "En",
+        "start": 53.567,
+        "end": 53.694
+      },
+      {
+        "text": "octubre",
+        "start": 53.747,
+        "end": 54.127
+      },
+      {
+        "text": "de",
+        "start": 54.169,
+        "end": 54.232
+      },
+      {
+        "text": "2024,",
+        "start": 54.274,
+        "end": 55.499
+      },
+      {
+        "text": "ahí",
+        "start": 55.604,
+        "end": 55.899
+      },
+      {
+        "text": "se",
+        "start": 56.005,
+        "end": 56.079
+      },
+      {
+        "text": "rompió",
+        "start": 56.142,
+        "end": 56.48
+      },
+      {
+        "text": "una",
+        "start": 56.533,
+        "end": 56.659
+      },
+      {
+        "text": "válvula",
+        "start": 56.701,
+        "end": 57.124
+      },
+      {
+        "text": "y",
+        "start": 57.229,
+        "end": 57.261
+      },
+      {
+        "text": "hubo",
+        "start": 57.282,
+        "end": 57.483
+      },
+      {
+        "text": "un",
+        "start": 57.536,
+        "end": 57.619
+      },
+      {
+        "text": "derrame.",
+        "start": 57.673,
+        "end": 58.317
+      },
+      {
+        "text": "Llegaron",
+        "start": 58.665,
+        "end": 59.098
+      },
+      {
+        "text": "inspectores",
+        "start": 59.203,
+        "end": 59.829
+      },
+      {
+        "text": "del",
+        "start": 59.87,
+        "end": 59.976
+      },
+      {
+        "text": "Ministerio",
+        "start": 60.019,
+        "end": 60.514
+      },
+      {
+        "text": "de",
+        "start": 60.589,
+        "end": 60.651
+      },
+      {
+        "text": "Ambiente",
+        "start": 60.694,
+        "end": 61.232
+      },
+      {
+        "text": "y",
+        "start": 61.317,
+        "end": 61.369
+      },
+      {
+        "text": "del",
+        "start": 61.443,
+        "end": 61.591
+      },
+      {
+        "text": "de",
+        "start": 61.654,
+        "end": 61.749
+      },
+      {
+        "text": "Energía.",
+        "start": 61.802,
+        "end": 62.541
+      },
+      {
+        "text": "Perenco",
+        "start": 63.183,
+        "end": 63.659
+      },
+      {
+        "text": "habló",
+        "start": 63.721,
+        "end": 63.943
+      },
+      {
+        "text": "de",
+        "start": 63.996,
+        "end": 64.059
+      },
+      {
+        "text": "sabotaje:",
+        "start": 64.101,
+        "end": 64.851
+      },
+      {
+        "text": "dijo",
+        "start": 65.252,
+        "end": 65.537
+      },
+      {
+        "text": "que",
+        "start": 65.589,
+        "end": 65.685
+      },
+      {
+        "text": "alguien",
+        "start": 65.79,
+        "end": 66.054
+      },
+      {
+        "text": "quitó",
+        "start": 66.118,
+        "end": 66.434
+      },
+      {
+        "text": "el",
+        "start": 66.498,
+        "end": 66.539
+      },
+      {
+        "text": "tornillo",
+        "start": 66.614,
+        "end": 67.015
+      },
+      {
+        "text": "de",
+        "start": 67.068,
+        "end": 67.12
+      },
+      {
+        "text": "pruebas",
+        "start": 67.173,
+        "end": 67.542
+      },
+      {
+        "text": "de",
+        "start": 67.585,
+        "end": 67.638
+      },
+      {
+        "text": "la",
+        "start": 67.679,
+        "end": 67.732
+      },
+      {
+        "text": "válvula.",
+        "start": 67.775,
+        "end": 68.419
+      },
+      {
+        "text": "El",
+        "start": 68.767,
+        "end": 68.883
+      },
+      {
+        "text": "alcalde",
+        "start": 68.936,
+        "end": 69.284
+      },
+      {
+        "text": "de",
+        "start": 69.326,
+        "end": 69.4
+      },
+      {
+        "text": "Sayaxché",
+        "start": 69.463,
+        "end": 70.107
+      },
+      {
+        "text": "lo",
+        "start": 70.159,
+        "end": 70.244
+      },
+      {
+        "text": "atribuyó",
+        "start": 70.276,
+        "end": 70.814
+      },
+      {
+        "text": "a",
+        "start": 70.878,
+        "end": 70.899
+      },
+      {
+        "text": "un",
+        "start": 70.951,
+        "end": 71.036
+      },
+      {
+        "text": "error",
+        "start": 71.089,
+        "end": 71.342
+      },
+      {
+        "text": "de",
+        "start": 71.395,
+        "end": 71.448
+      },
+      {
+        "text": "la",
+        "start": 71.489,
+        "end": 71.542
+      },
+      {
+        "text": "empresa.",
+        "start": 71.564,
+        "end": 72.27
+      },
+      {
+        "text": "Al",
+        "start": 72.733,
+        "end": 72.85
+      },
+      {
+        "text": "final",
+        "start": 72.891,
+        "end": 73.134
+      },
+      {
+        "text": "del",
+        "start": 73.177,
+        "end": 73.282
+      },
+      {
+        "text": "tubo",
+        "start": 73.356,
+        "end": 73.599
+      },
+      {
+        "text": "está",
+        "start": 73.672,
+        "end": 73.873
+      },
+      {
+        "text": "la",
+        "start": 73.926,
+        "end": 73.979
+      },
+      {
+        "text": "terminal",
+        "start": 74.021,
+        "end": 74.485
+      },
+      {
+        "text": "Piedras",
+        "start": 74.56,
+        "end": 74.981
+      },
+      {
+        "text": "Negras,",
+        "start": 75.087,
+        "end": 75.593
+      },
+      {
+        "text": "en",
+        "start": 75.731,
+        "end": 75.836
+      },
+      {
+        "text": "Santo",
+        "start": 75.9,
+        "end": 76.184
+      },
+      {
+        "text": "Tomás",
+        "start": 76.248,
+        "end": 76.543
+      },
+      {
+        "text": "de",
+        "start": 76.586,
+        "end": 76.639
+      },
+      {
+        "text": "Castilla,",
+        "start": 76.691,
+        "end": 77.356
+      },
+      {
+        "text": "Izabal.",
+        "start": 77.472,
+        "end": 78.148
+      },
+      {
+        "text": "Ahí",
+        "start": 78.781,
+        "end": 79.013
+      },
+      {
+        "text": "el",
+        "start": 79.077,
+        "end": 79.182
+      },
+      {
+        "text": "crudo",
+        "start": 79.256,
+        "end": 79.51
+      },
+      {
+        "text": "esperaba",
+        "start": 79.551,
+        "end": 79.911
+      },
+      {
+        "text": "en",
+        "start": 79.952,
+        "end": 80.005
+      },
+      {
+        "text": "tanques",
+        "start": 80.069,
+        "end": 80.491
+      },
+      {
+        "text": "y",
+        "start": 80.543,
+        "end": 80.565
+      },
+      {
+        "text": "bajaba",
+        "start": 80.607,
+        "end": 80.945
+      },
+      {
+        "text": "por",
+        "start": 80.987,
+        "end": 81.113
+      },
+      {
+        "text": "una",
+        "start": 81.177,
+        "end": 81.282
+      },
+      {
+        "text": "tubería",
+        "start": 81.325,
+        "end": 81.736
+      },
+      {
+        "text": "de",
+        "start": 81.789,
+        "end": 81.852
+      },
+      {
+        "text": "2.4",
+        "start": 81.905,
+        "end": 82.883
+      },
+      {
+        "text": "kilómetros",
+        "start": 82.926,
+        "end": 83.485
+      },
+      {
+        "text": "hasta",
+        "start": 83.538,
+        "end": 83.707
+      },
+      {
+        "text": "el",
+        "start": 83.739,
+        "end": 83.791
+      },
+      {
+        "text": "muelle,",
+        "start": 83.844,
+        "end": 84.298
+      },
+      {
+        "text": "donde",
+        "start": 84.488,
+        "end": 84.699
+      },
+      {
+        "text": "lo",
+        "start": 84.741,
+        "end": 84.804
+      },
+      {
+        "text": "cargaba",
+        "start": 84.847,
+        "end": 85.227
+      },
+      {
+        "text": "un",
+        "start": 85.29,
+        "end": 85.332
+      },
+      {
+        "text": "barco.",
+        "start": 85.374,
+        "end": 85.944
+      },
+      {
+        "text": "En",
+        "start": 86.333,
+        "end": 86.491
+      },
+      {
+        "text": "2024",
+        "start": 86.523,
+        "end": 87.526
+      },
+      {
+        "text": "solo",
+        "start": 87.59,
+        "end": 87.864
+      },
+      {
+        "text": "hubo",
+        "start": 87.895,
+        "end": 88.085
+      },
+      {
+        "text": "envíos",
+        "start": 88.128,
+        "end": 88.55
+      },
+      {
+        "text": "en",
+        "start": 88.613,
+        "end": 88.677
+      },
+      {
+        "text": "4",
+        "start": 88.73,
+        "end": 89.025
+      },
+      {
+        "text": "meses:",
+        "start": 89.078,
+        "end": 89.584
+      },
+      {
+        "text": "enero,",
+        "start": 89.932,
+        "end": 90.45
+      },
+      {
+        "text": "mayo,",
+        "start": 90.608,
+        "end": 91.178
+      },
+      {
+        "text": "agosto",
+        "start": 91.315,
+        "end": 91.843
+      },
+      {
+        "text": "y",
+        "start": 91.949,
+        "end": 91.991
+      },
+      {
+        "text": "diciembre.",
+        "start": 92.054,
+        "end": 92.677
+      },
+      {
+        "text": "Todo",
+        "start": 93.141,
+        "end": 93.405
+      },
+      {
+        "text": "ese",
+        "start": 93.479,
+        "end": 93.637
+      },
+      {
+        "text": "crudo",
+        "start": 93.69,
+        "end": 93.996
+      },
+      {
+        "text": "se",
+        "start": 94.038,
+        "end": 94.112
+      },
+      {
+        "text": "vendió",
+        "start": 94.154,
+        "end": 94.471
+      },
+      {
+        "text": "en",
+        "start": 94.513,
+        "end": 94.555
+      },
+      {
+        "text": "66.7 millones de",
+        "start": 94.608,
+        "end": 96.899
+      },
+      {
+        "text": "dólares.",
+        "start": 96.951,
+        "end": 97.838
+      },
+      {
+        "text": "En",
+        "start": 98.3,
+        "end": 98.426
+      },
+      {
+        "text": "agosto",
+        "start": 98.469,
+        "end": 98.806
+      },
+      {
+        "text": "de",
+        "start": 98.859,
+        "end": 98.912
+      },
+      {
+        "text": "2025,",
+        "start": 98.965,
+        "end": 100.242
+      },
+      {
+        "text": "Perenco",
+        "start": 100.347,
+        "end": 100.706
+      },
+      {
+        "text": "decidió",
+        "start": 100.749,
+        "end": 101.128
+      },
+      {
+        "text": "devolverle",
+        "start": 101.182,
+        "end": 101.805
+      },
+      {
+        "text": "el",
+        "start": 101.857,
+        "end": 101.931
+      },
+      {
+        "text": "oleoducto",
+        "start": 102.005,
+        "end": 102.533
+      },
+      {
+        "text": "al",
+        "start": 102.585,
+        "end": 102.648
+      },
+      {
+        "text": "Estado,",
+        "start": 102.712,
+        "end": 103.303
+      },
+      {
+        "text": "aunque",
+        "start": 103.493,
+        "end": 103.704
+      },
+      {
+        "text": "su",
+        "start": 103.735,
+        "end": 103.809
+      },
+      {
+        "text": "contrato",
+        "start": 103.862,
+        "end": 104.274
+      },
+      {
+        "text": "todavía",
+        "start": 104.326,
+        "end": 104.781
+      },
+      {
+        "text": "no",
+        "start": 104.855,
+        "end": 104.96
+      },
+      {
+        "text": "vencía.",
+        "start": 105.002,
+        "end": 105.699
+      },
+      {
+        "text": "En",
+        "start": 106.1,
+        "end": 106.215
+      },
+      {
+        "text": "diciembre,",
+        "start": 106.247,
+        "end": 106.828
+      },
+      {
+        "text": "el",
+        "start": 106.849,
+        "end": 106.934
+      },
+      {
+        "text": "Ministerio",
+        "start": 106.986,
+        "end": 107.398
+      },
+      {
+        "text": "de",
+        "start": 107.44,
+        "end": 107.504
+      },
+      {
+        "text": "Energía",
+        "start": 107.535,
+        "end": 107.968
+      },
+      {
+        "text": "y",
+        "start": 108.021,
+        "end": 108.042
+      },
+      {
+        "text": "Minas",
+        "start": 108.095,
+        "end": 108.454
+      },
+      {
+        "text": "firmó",
+        "start": 108.675,
+        "end": 108.96
+      },
+      {
+        "text": "un",
+        "start": 109.003,
+        "end": 109.045
+      },
+      {
+        "text": "contrato",
+        "start": 109.108,
+        "end": 109.519
+      },
+      {
+        "text": "de",
+        "start": 109.572,
+        "end": 109.635
+      },
+      {
+        "text": "emergencia",
+        "start": 109.656,
+        "end": 110.216
+      },
+      {
+        "text": "de",
+        "start": 110.279,
+        "end": 110.343
+      },
+      {
+        "text": "un",
+        "start": 110.416,
+        "end": 110.512
+      },
+      {
+        "text": "año",
+        "start": 110.544,
+        "end": 110.817
+      },
+      {
+        "text": "con",
+        "start": 110.881,
+        "end": 111.039
+      },
+      {
+        "text": "City",
+        "start": 111.103,
+        "end": 111.398
+      },
+      {
+        "text": "Petén",
+        "start": 111.462,
+        "end": 111.905
+      },
+      {
+        "text": "para",
+        "start": 112.2,
+        "end": 112.379
+      },
+      {
+        "text": "operarlo",
+        "start": 112.422,
+        "end": 112.981
+      },
+      {
+        "text": "y",
+        "start": 113.055,
+        "end": 113.118
+      },
+      {
+        "text": "mantenerlo.",
+        "start": 113.182,
+        "end": 113.963
+      },
+      {
+        "text": "Hoy",
+        "start": 114.616,
+        "end": 114.965
+      },
+      {
+        "text": "el",
+        "start": 115.049,
+        "end": 115.176
+      },
+      {
+        "text": "tubo",
+        "start": 115.261,
+        "end": 115.514
+      },
+      {
+        "text": "está",
+        "start": 115.556,
+        "end": 115.756
+      },
+      {
+        "text": "sin",
+        "start": 115.82,
+        "end": 115.957
+      },
+      {
+        "text": "uso:",
+        "start": 116.021,
+        "end": 116.475
+      },
+      {
+        "text": "lo",
+        "start": 116.665,
+        "end": 116.77
+      },
+      {
+        "text": "tratan",
+        "start": 116.812,
+        "end": 117.086
+      },
+      {
+        "text": "con",
+        "start": 117.139,
+        "end": 117.276
+      },
+      {
+        "text": "agua",
+        "start": 117.35,
+        "end": 117.635
+      },
+      {
+        "text": "y",
+        "start": 117.709,
+        "end": 117.741
+      },
+      {
+        "text": "un",
+        "start": 117.846,
+        "end": 117.91
+      },
+      {
+        "text": "inhibidor",
+        "start": 117.963,
+        "end": 118.375
+      },
+      {
+        "text": "de",
+        "start": 118.437,
+        "end": 118.49
+      },
+      {
+        "text": "corrosión.",
+        "start": 118.543,
+        "end": 119.218
+      },
+      {
+        "text": "Y",
+        "start": 119.567,
+        "end": 119.62
+      },
+      {
+        "text": "el",
+        "start": 119.662,
+        "end": 119.725
+      },
+      {
+        "text": "condensado",
+        "start": 119.767,
+        "end": 120.305
+      },
+      {
+        "text": "de",
+        "start": 120.358,
+        "end": 120.506
+      },
+      {
+        "text": "City",
+        "start": 120.569,
+        "end": 120.896
+      },
+      {
+        "text": "Petén",
+        "start": 120.96,
+        "end": 121.425
+      },
+      {
+        "text": "viaja",
+        "start": 121.72,
+        "end": 122.047
+      },
+      {
+        "text": "en",
+        "start": 122.068,
+        "end": 122.111
+      },
+      {
+        "text": "camiones",
+        "start": 122.164,
+        "end": 122.585
+      },
+      {
+        "text": "hasta",
+        "start": 122.638,
+        "end": 122.828
+      },
+      {
+        "text": "Piedras",
+        "start": 122.892,
+        "end": 123.261
+      },
+      {
+        "text": "Negras,",
+        "start": 123.335,
+        "end": 123.715
+      },
+      {
+        "text": "para",
+        "start": 123.735,
+        "end": 123.873
+      },
+      {
+        "text": "exportarlo.",
+        "start": 123.895,
+        "end": 124.675
+      },
+      {
+        "text": "Al",
+        "start": 125.224,
+        "end": 125.361
+      },
+      {
+        "text": "tubo",
+        "start": 125.425,
+        "end": 125.646
+      },
+      {
+        "text": "lo",
+        "start": 125.688,
+        "end": 125.763
+      },
+      {
+        "text": "resguarda",
+        "start": 125.815,
+        "end": 126.226
+      },
+      {
+        "text": "el",
+        "start": 126.248,
+        "end": 126.301
+      },
+      {
+        "text": "Ejército",
+        "start": 126.354,
+        "end": 126.828
+      },
+      {
+        "text": "desde",
+        "start": 126.881,
+        "end": 127.092
+      },
+      {
+        "text": "agosto",
+        "start": 127.145,
+        "end": 127.567
+      },
+      {
+        "text": "de",
+        "start": 127.62,
+        "end": 127.684
+      },
+      {
+        "text": "2025.",
+        "start": 127.736,
+        "end": 129.477
+      },
+      {
+        "text": "El",
+        "start": 129.933,
+        "end": 130.071
+      },
+      {
+        "text": "Ministerio",
+        "start": 130.102,
+        "end": 130.545
+      },
+      {
+        "text": "lo",
+        "start": 130.577,
+        "end": 130.641
+      },
+      {
+        "text": "llama",
+        "start": 130.661,
+        "end": 130.894
+      },
+      {
+        "text": "uno",
+        "start": 130.968,
+        "end": 131.094
+      },
+      {
+        "text": "de",
+        "start": 131.137,
+        "end": 131.179
+      },
+      {
+        "text": "los",
+        "start": 131.211,
+        "end": 131.305
+      },
+      {
+        "text": "activos",
+        "start": 131.358,
+        "end": 131.717
+      },
+      {
+        "text": "más",
+        "start": 131.791,
+        "end": 131.95
+      },
+      {
+        "text": "valiosos",
+        "start": 132.012,
+        "end": 132.477
+      },
+      {
+        "text": "del",
+        "start": 132.509,
+        "end": 132.603
+      },
+      {
+        "text": "Estado",
+        "start": 132.656,
+        "end": 133.015
+      },
+      {
+        "text": "en",
+        "start": 133.068,
+        "end": 133.121
+      },
+      {
+        "text": "hidrocarburos.",
+        "start": 133.152,
+        "end": 134.007
+      },
+      {
+        "text": "Hoy",
+        "start": 134.356,
+        "end": 134.651
+      },
+      {
+        "text": "no",
+        "start": 134.736,
+        "end": 134.841
+      },
+      {
+        "text": "mueve",
+        "start": 134.904,
+        "end": 135.147
+      },
+      {
+        "text": "nada.",
+        "start": 135.2,
+        "end": 135.591
+      },
+      {
+        "text": "Sígueme:",
+        "start": 136.055,
+        "end": 136.625
+      },
+      {
+        "text": "en",
+        "start": 136.847,
+        "end": 136.952
+      },
+      {
+        "text": "la",
+        "start": 137.005,
+        "end": 137.047
+      },
+      {
+        "text": "tercera",
+        "start": 137.1,
+        "end": 137.416
+      },
+      {
+        "text": "parte,",
+        "start": 137.47,
+        "end": 137.881
+      },
+      {
+        "text": "por",
+        "start": 137.912,
+        "end": 138.061
+      },
+      {
+        "text": "qué",
+        "start": 138.123,
+        "end": 138.303
+      },
+      {
+        "text": "Guatemala,",
+        "start": 138.377,
+        "end": 139.084
+      },
+      {
+        "text": "con",
+        "start": 139.126,
+        "end": 139.263
+      },
+      {
+        "text": "petróleo,",
+        "start": 139.316,
+        "end": 139.981
+      },
+      {
+        "text": "importa",
+        "start": 140.119,
+        "end": 140.604
+      },
+      {
+        "text": "toda",
+        "start": 140.71,
+        "end": 140.984
+      },
+      {
+        "text": "la",
+        "start": 141.037,
+        "end": 141.09
+      },
+      {
+        "text": "gasolina",
+        "start": 141.142,
+        "end": 141.67
+      },
+      {
+        "text": "que",
+        "start": 141.722,
+        "end": 141.818
+      },
+      {
+        "text": "usa.",
+        "start": 141.881,
+        "end": 142.43
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        32.4667,
+        98.3
+      ]
+    },
+    "seguir": {
+      "t": 69.7,
+      "dur": 3.0
+    },
+    "pie": "Fuentes: MEM, Banguat, Prensa Libre, Prensa Comunitaria · Mapa: OpenStreetMap, Nominatim, relieve Mapzen · Esquema genérico",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 131.1333,
+      "frase": "Uno de los activos más valiosos del Estado hoy no mueve nada.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ],
+      "nota": "Empieza por la Parte 1 · fijada en mi perfil"
+    },
+    "etiqueta": {
+      "texto": "Parte 2/3",
+      "t": 3.0,
+      "hasta": 131.1333
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "tubo": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-selva",
+      "horizonte": "colinas",
+      "protagonista": "oleo",
+      "piezas": [
+        {
+          "id": "oleo",
+          "tipo": "oleoducto",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "largo_m": 600,
+          "estacion": false,
+          "carretera": false,
+          "personas": 0,
+          "relieve": 0.5,
+          "semilla": 1,
+          "grosor": 4,
+          "derecho_m": 44,
+          "realce": 1
+        }
+      ],
+      "escena": {
+        "que_pasa": "el oleoducto que sacaba el crudo de Petén cruza la selva por su derecho de vía; hoy está sin uso, tratado con agua y un inhibidor de corrosión",
+        "quien": "nadie",
+        "con_que": "el tubo de acero, su derecho de vía desmontado, válvulas de línea",
+        "se_mueve": "en el gancho, un pulso tenue de agua que recorre el tubo y se detiene; la cámara que baja a ras del tubo; las copas que se mecen",
+        "sostiene": [
+          {
+            "que": "el oleoducto lleva el crudo de Petén a Izabal por tres departamentos",
+            "hecho": "oleoducto-h27"
+          },
+          {
+            "que": "hoy está sin uso, tratado con agua e inhibidor (el tono de agua es la lectura del tratamiento)",
+            "hecho": "visual-tubo-h05"
+          },
+          {
+            "que": "tubo de acero sobre el suelo en apoyos, con válvula de compuerta de volante, junto a un camino de tierra con maleza",
+            "hecho": "visual-tubo-h01"
+          },
+          {
+            "que": "tubo delgado a escala de una persona, sin rotular el diámetro",
+            "hecho": "visual-tubo-h02"
+          },
+          {
+            "que": "derecho de vía chapeado que la maleza va cerrando",
+            "hecho": "visual-tubo-h03"
+          },
+          {
+            "que": "que vaya sobre el suelo en todo el trazo, el ancho del derecho de vía",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un tramo cualquiera del tubo: no afirma un lugar del trazo"
+      },
+      "notas": "Mundo del gancho (evento 3D en el cuadro 0: los pulsos se apagan y el tubo queda en el tono del agua) y del cierre (solo el cierre vuelve aquí, C3D13). Un tramo cualquiera: no afirma un lugar del trazo."
+    },
+    "ruta": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 10,
+      "estilo": "contorno",
+      "protagonista": "oleo-trazo",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "hasta_orden": 3,
+          "grosor": 2.2
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos",
+          "orilla": true
+        },
+        {
+          "id": "oleoducto",
+          "tipo": "ruta",
+          "lugares": [
+            "xan",
+            "las-pozas",
+            "raxruha",
+            "piedras-negras"
+          ]
+        },
+        {
+          "id": "rubelsanto-linea",
+          "tipo": "ruta",
+          "lugares": [
+            "rubelsanto",
+            "raxruha"
+          ]
+        },
+        {
+          "id": "oleo-trazo",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.7778,
+              17.5338
+            ],
+            [
+              -90.1685,
+              16.3328
+            ],
+            [
+              -90.04164,
+              15.86389
+            ],
+            [
+              -88.6118,
+              15.6866
+            ]
+          ],
+          "color": "acento",
+          "ancho_px": 12,
+          "brillo": true
+        },
+        {
+          "id": "rubel-trazo",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.4464,
+              15.9871
+            ],
+            [
+              -90.04164,
+              15.86389
+            ]
+          ],
+          "color": "ruta",
+          "ancho_px": 9,
+          "brillo": true
+        }
+      ],
+      "lugares": {
+        "xan": {
+          "nombre": "Campo Xan",
+          "lon": -90.7778,
+          "lat": 17.5338
+        },
+        "las-pozas": {
+          "nombre": "Estación Las Pozas",
+          "lon": -90.1685,
+          "lat": 16.3328
+        },
+        "rubelsanto": {
+          "nombre": "Rubelsanto",
+          "lon": -90.4464,
+          "lat": 15.9871
+        },
+        "piedras-negras": {
+          "nombre": "Terminal Piedras Negras",
+          "lon": -88.6118,
+          "lat": 15.6866
+        }
+      },
+      "mapa_razon": "Lo contado es el territorio: un tubo que baja de la esquina noroeste de Petén, cruza Alta Verapaz y llega a la costa de Izabal, con dos líneas que se juntan en Raxruhá; ese recorrido de lado a lado del país solo se entiende desde arriba.",
+      "notas": "El mismo mundo de país de la parte 1 (set guatemala, relieve x10, frontera con vecinos, ríos de orden 3 y lagunas con orilla). Coordenadas: xan-lugar-campo (OSM, aproximada), oleoducto-lugar-las-pozas, oleoducto-lugar-rubelsanto, oleoducto-lugar-piedras-negras (Nominatim, aproximadas); raxruha del set (confluencia: oleoducto-h26, MEM 2007). El trazo entre lugares es recto: aviso «Traza esquemática»; pie con OpenStreetMap y Nominatim. Sin el largo total (en disputa: oleoducto-h01)."
+    },
+    "laspozas": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-campo",
+      "protagonista": "estacion",
+      "piezas": [
+        {
+          "id": "estacion",
+          "tipo": "oleoducto",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "largo_m": 240,
+          "estacion": true,
+          "carretera": false,
+          "personas": 4,
+          "relieve": 0.4,
+          "semilla": 2,
+          "tanques": false
+        },
+        {
+          "id": "camioneta-inspeccion",
+          "tipo": "actor",
+          "objeto": "carro",
+          "lugar": "estacion.camino",
+          "rumbo": 0
+        }
+      ],
+      "escena": {
+        "que_pasa": "en octubre de 2024 hubo un derrame de petróleo en la estación Las Pozas, en Sayaxché; MARN y MEM constataron la rotura de una válvula; Perenco habló de sabotaje y el alcalde, de un error de la empresa",
+        "quien": "técnicos genéricos que revisan la válvula (≥ 2, sin rótulo)",
+        "con_que": "la estación de bombeo: tanques, bombas, válvulas, el tubo que entra y sale",
+        "se_mueve": "el crudo en pulsos por la estación; en la frase del derrame, la válvula pasa al acento y aparece una mancha oscura chica a su pie, sin afirmar adónde llegó; los técnicos llegan y revisan",
+        "sostiene": [
+          {
+            "que": "derrame a mediados de octubre de 2024 en la aldea Las Pozas, Sayaxché",
+            "hecho": "oleoducto-h28"
+          },
+          {
+            "que": "estación de bombeo genérica, con bombas y válvulas",
+            "hecho": "visual-laspozas-h01"
+          },
+          {
+            "que": "técnicos genéricos que revisan la válvula, con material absorbente",
+            "hecho": "visual-laspozas-h04"
+          },
+          {
+            "que": "la válvula rota (la causa se atribuye, no se dibuja)",
+            "hecho": "visual-tubo-h07"
+          },
+          {
+            "que": "la mancha oscura chica al pie de la válvula: su alcance no se afirma",
+            "generico": true
+          },
+          {
+            "que": "tanques, número de bombas, caseta y cerco de la estación",
+            "generico": true
+          },
+          {
+            "que": "el carro parado en el camino de tierra de la estación",
+            "generico": true
+          },
+          {
+            "que": "cuatro técnicos genéricos (número ilustrativo)",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "El alcance del derrame está en disputa (Perenco: dentro de la estación; alcalde: llegó a la carretera): la mancha es chica, al pie de la válvula, y no se rotula su alcance. La causa se atribuye en la voz y en las marcas (cada versión con su dueño). Sin hora: «madrugada» no se dibuja. Estación sin tanques (tanques: false): ninguna fuente los describe (visual-laspozas no_afirmar); patio con múltiple, bombas bajo techo, caseta y generador."
+    },
+    "terminal": {
+      "escala": "esquema",
+      "receta": "costa",
+      "estilo": "contorno",
+      "sonido": "amb-costa",
+      "protagonista": "piedras",
+      "piezas": [
+        {
+          "id": "piedras",
+          "tipo": "terminalpetrolera",
+          "lugar": [
+            0,
+            -200
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "tanques": 6,
+          "barco": true,
+          "cargando": true,
+          "personas": 3,
+          "semilla": 1
+        },
+        {
+          "id": "costa",
+          "tipo": "ambiente",
+          "ambiente": "costa",
+          "densidad": 0.5,
+          "radio_m": 700,
+          "semilla": 4
+        }
+      ],
+      "escena": {
+        "que_pasa": "el oleoducto termina en la terminal de almacenamiento Piedras Negras, conectada con el muelle de Santo Tomás de Castilla; de ahí sale el petróleo de exportación",
+        "quien": "operarios genéricos del muelle (≥ 2, sin rótulo)",
+        "con_que": "tanques de almacenamiento, tubería al muelle, buque tanque y brazos de carga genéricos",
+        "se_mueve": "los pulsos de crudo de los tanques al barco; el barco que se carga y, en 2024, solo cuatro veces: el muelle vacío entre envíos",
+        "sostiene": [
+          {
+            "que": "la terminal en la costa de Santo Tomás de Castilla, Izabal",
+            "hecho": "visual-terminal-h01"
+          },
+          {
+            "que": "tanques en tierra con una tubería hasta el muelle (2.4 km, sin decir si va en superficie)",
+            "hecho": "visual-terminal-h02"
+          },
+          {
+            "que": "el crudo sale en un buque tanque genérico",
+            "hecho": "visual-terminal-h04"
+          },
+          {
+            "que": "envíos de 2024 solo en cuatro meses; el muelle vacío entre envíos es licencia visual",
+            "hecho": "oleoducto-h13"
+          },
+          {
+            "que": "terminal terminada en 1980 y conectada con el muelle de Santo Tomás",
+            "hecho": "oleoducto-h02"
+          },
+          {
+            "que": "número, forma y color de los tanques; tipo de buque; brazos de carga",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Ninguna cifra dentro del 3D: 4 de 12 meses, 1,127.8 miles de barriles y US$66.7 millones van en la capa (MEM, Banguat)."
+    },
+    "pipas": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-campo",
+      "protagonista": "quieto",
+      "piezas": [
+        {
+          "id": "quieto",
+          "tipo": "oleoducto",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "largo_m": 800,
+          "estacion": false,
+          "carretera": true,
+          "personas": 2,
+          "relieve": 0.5,
+          "semilla": 3
+        },
+        {
+          "id": "pipa-1",
+          "tipo": "actor",
+          "objeto": "pipa",
+          "camino": "quieto.carril-1",
+          "claves": [
+            {
+              "t": 0,
+              "s": "2%",
+              "vel_kmh": 12
+            }
+          ]
+        },
+        {
+          "id": "pipa-2",
+          "tipo": "actor",
+          "objeto": "pipa",
+          "camino": "quieto.carril-1",
+          "claves": [
+            {
+              "t": 0,
+              "s": "0%",
+              "vel_kmh": 12
+            }
+          ]
+        },
+        {
+          "id": "guardia-1",
+          "tipo": "actor",
+          "objeto": "guardia",
+          "lugar": "quieto.valvula",
+          "rumbo": 270,
+          "pose": "de_pie"
+        },
+        {
+          "id": "guardia-2",
+          "tipo": "actor",
+          "objeto": "guardia",
+          "junto_a": "guardia-1",
+          "lado_m": 3,
+          "rumbo": 90,
+          "pose": "vigilar"
+        }
+      ],
+      "escena": {
+        "que_pasa": "el oleoducto que Perenco devolvió está sin uso, tratado con agua e inhibidor, bajo el resguardo del Ejército; City Petén lleva su condensado en camiones hasta Piedras Negras para exportarlo",
+        "quien": "dos técnicos genéricos junto al tubo quieto (sin rótulo); los conductores van dentro de la cabina; dos guardias genéricos sin insignias ni armas junto a la válvula (el resguardo del Ejército)",
+        "con_que": "el tubo quieto, una carretera, camiones cisterna",
+        "se_mueve": "los últimos pulsos se apagan y el tubo queda en el tono del agua; dos pipas avanzan por la carretera junto al tubo quieto y la cámara sigue a la primera; dos técnicos caminan junto al tubo",
+        "sostiene": [
+          {
+            "que": "Perenco devolvió el oleoducto al Estado antes de que venciera su contrato",
+            "hecho": "oleoducto-h09"
+          },
+          {
+            "que": "contrato de emergencia de un año con City Petén (10-dic-2025)",
+            "hecho": "oleoducto-h10"
+          },
+          {
+            "que": "sin uso, con agua e inhibidor, mientras el condensado va por carretera",
+            "hecho": "visual-pipas-h02"
+          },
+          {
+            "que": "camiones que llevan el condensado a Piedras Negras (pipa genérica, sin marca ni cantidad)",
+            "hecho": "visual-pipas-h01"
+          },
+          {
+            "que": "el tubo bajo control del Estado y resguardado por el Ejército desde agosto de 2025",
+            "hecho": "visual-pipas-h03"
+          },
+          {
+            "que": "que la carretera corra junto al tubo, el modelo, color y número de las pipas",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "El contraste es la idea visual: lo que se mueve es la pipa, no el tubo. La carretera junto al tubo es ilustrativa (no afirma que corran juntos). La protagonista del tramo es el tubo (`quieto`); la pipa entra con la voz que la nombra."
+    }
+  },
+  "tramos": [
+    {
+      "id": "tubo-1",
+      "mundo": "tubo",
+      "desde": 0.0,
+      "hasta": 18.5333,
+      "camara": [
+        {
+          "mira": [
+            -35.0,
+            0.0
+          ],
+          "dist_m": 195.0,
+          "azimut": 175,
+          "elevacion": 22,
+          "mira_lev_m": 1.4,
+          "t": 0.0
+        },
+        {
+          "mira": "oleo.tubo",
+          "azimut": 160,
+          "elevacion": 30,
+          "dist_m": 300,
+          "t": 4.5
+        },
+        {
+          "mira": "oleo.tubo",
+          "azimut": 200,
+          "elevacion": 14,
+          "dist_m": 120,
+          "t": 7.0333
+        },
+        {
+          "para": true,
+          "mira": [
+            -35.0,
+            0.0
+          ],
+          "dist_m": 200.0,
+          "azimut": 185,
+          "elevacion": 20,
+          "mira_lev_m": 1.4,
+          "t": 10.1667
+        },
+        {
+          "mira": "oleo.tubo",
+          "azimut": 150,
+          "elevacion": 34,
+          "dist_m": 380,
+          "t": 18.0667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "pieza": "oleo",
+          "lugar": "oleo.valvula"
+        },
+        {
+          "t": 0.0,
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "oleo",
+          "nombre": "fluir",
+          "de": 1,
+          "a": 0,
+          "sfx": "apagon"
+        },
+        {
+          "t": 0.0,
+          "dur": 2,
+          "tipo": "fase",
+          "pieza": "oleo",
+          "nombre": "agua",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dur": 2.2,
+          "tipo": "resaltar",
+          "lugar": "oleo.valvula",
+          "sfx": "foco",
+          "t": 10.1667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "oleo.tubo",
+          "texto": "Oleoducto",
+          "sub": "De Petén a la costa del Caribe",
+          "t": 4.7333,
+          "hasta": 12.4333
+        },
+        {
+          "lugar": "oleo.valvula",
+          "texto": "Válvula de línea",
+          "t": 9.9333,
+          "hasta": 18.1
+        }
+      ]
+    },
+    {
+      "id": "ruta-2",
+      "mundo": "ruta",
+      "desde": 18.5333,
+      "hasta": 46.9667,
+      "camara": [
+        {
+          "mira": "xan",
+          "dist_km": 260,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 18.5333
+        },
+        {
+          "para": true,
+          "mira": "xan",
+          "dist_km": 240,
+          "azimut": -10,
+          "elevacion": 52,
+          "t": 26.3333
+        },
+        {
+          "mira": [
+            -90.41,
+            16.699
+          ],
+          "dist_km": 485.0,
+          "azimut": 0,
+          "elevacion": 55,
+          "t": 32.2667
+        },
+        {
+          "para": true,
+          "mira": "raxruha",
+          "dist_km": 265.0,
+          "azimut": -10,
+          "elevacion": 50,
+          "t": 36.3333
+        },
+        {
+          "mira": [
+            -89.4,
+            15.9
+          ],
+          "dist_km": 620.0,
+          "azimut": 5,
+          "elevacion": 52,
+          "t": 43.1333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.8,
+          "tipo": "resaltar",
+          "lugar": "xan",
+          "sfx": "pulso",
+          "t": 18.5333
+        },
+        {
+          "dur": 4,
+          "tipo": "energizar",
+          "pieza": "oleoducto",
+          "desde": "xan",
+          "hasta": "raxruha",
+          "pulsos": 3,
+          "t": 28.4333
+        },
+        {
+          "dur": 3.0,
+          "tipo": "trazar",
+          "trazo": "oleo-trazo",
+          "t": 32.6667
+        },
+        {
+          "dur": 3,
+          "tipo": "energizar",
+          "pieza": "rubelsanto-linea",
+          "desde": "rubelsanto",
+          "hasta": "raxruha",
+          "pulsos": 2,
+          "t": 36.3333
+        },
+        {
+          "dur": 1.6,
+          "tipo": "resaltar",
+          "lugar": "raxruha",
+          "t": 36.3333
+        },
+        {
+          "dur": 2.4,
+          "tipo": "trazar",
+          "trazo": "rubel-trazo",
+          "t": 36.3333
+        },
+        {
+          "dur": 3.833,
+          "tipo": "energizar",
+          "pieza": "oleoducto",
+          "desde": "raxruha",
+          "hasta": "piedras-negras",
+          "pulsos": 3,
+          "t": 43.1333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "xan",
+          "texto": "Campo Xan",
+          "sub": "Petén · contrato vencido en agosto de 2025",
+          "t": 18.9333,
+          "hasta": 32.4667
+        },
+        {
+          "lugar": "rubelsanto",
+          "texto": "Rubelsanto",
+          "sub": "Desde enero de 1980",
+          "alto": 2,
+          "t": 38.6,
+          "hasta": 46.5667
+        },
+        {
+          "lugar": "piedras-negras",
+          "texto": "Terminal Piedras Negras",
+          "sub": "Izabal",
+          "t": 44.7667,
+          "hasta": 46.5667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "laspozas-3",
+      "mundo": "laspozas",
+      "desde": 46.9667,
+      "hasta": 72.7333,
+      "camara": [
+        {
+          "mira": "estacion.estacion",
+          "dist_m": 215.0,
+          "azimut": 210,
+          "elevacion": 34,
+          "t": 46.9667
+        },
+        {
+          "mira": [
+            20,
+            -15
+          ],
+          "dist_m": 120,
+          "azimut": 100,
+          "elevacion": 30,
+          "t": 53.1667
+        },
+        {
+          "mira": [
+            -14.4,
+            0.0
+          ],
+          "dist_m": 32,
+          "azimut": 90,
+          "elevacion": 28,
+          "mira_lev_m": 1.4,
+          "t": 62.5333
+        },
+        {
+          "mira": "estacion.valvula",
+          "dist_m": 45,
+          "azimut": 80,
+          "elevacion": 32,
+          "t": 72.2667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 46.9667,
+          "dur": 0.1,
+          "tipo": "fase",
+          "pieza": "estacion",
+          "nombre": "personas",
+          "de": 0,
+          "a": 0,
+          "sfx": "ninguno"
+        },
+        {
+          "t": 46.9667,
+          "dur": 1.6,
+          "tipo": "fase",
+          "pieza": "estacion",
+          "nombre": "fluir",
+          "de": 0.2,
+          "a": 1,
+          "sfx": "turbina"
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "estacion",
+          "nombre": "fuga",
+          "de": 0,
+          "a": 1,
+          "sfx": "filtracion",
+          "t": 55.6
+        },
+        {
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "estacion",
+          "nombre": "personas",
+          "de": 0,
+          "a": 1,
+          "t": 58.6667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "estacion.estacion",
+          "texto": "Estación de bombeo",
+          "sub": "Las Pozas",
+          "t": 47.6,
+          "hasta": 51.1
+        },
+        {
+          "lugar": "estacion.valvula",
+          "texto": "Válvula rota",
+          "sub": "Octubre de 2024",
+          "alto": 40,
+          "t": 55.3667,
+          "hasta": 62.8667
+        },
+        {
+          "lugar": "estacion.valvula",
+          "texto": "Perenco: sabotaje",
+          "sub": "Versión de la empresa",
+          "t": 62.9333,
+          "hasta": 68.8333
+        },
+        {
+          "lugar": "estacion.valvula",
+          "texto": "Alcalde: error de la empresa",
+          "sub": "Versión del alcalde",
+          "alto": 8,
+          "t": 68.5333,
+          "hasta": 72.3
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "terminal-4",
+      "mundo": "terminal",
+      "desde": 72.7333,
+      "hasta": 98.3,
+      "camara": [
+        {
+          "mira": "piedras.orilla",
+          "azimut": -70,
+          "elevacion": 38,
+          "dist_m": 600,
+          "t": 72.7333
+        },
+        {
+          "mira": "piedras.tuberia",
+          "azimut": -55,
+          "elevacion": 32,
+          "dist_m": 380,
+          "t": 81.1667
+        },
+        {
+          "para": true,
+          "mira": "piedras.barco",
+          "dist_m": 650.0,
+          "azimut": -35,
+          "elevacion": 24,
+          "t": 84.5
+        },
+        {
+          "mira": "piedras.orilla",
+          "azimut": -75,
+          "elevacion": 40,
+          "dist_m": 620,
+          "t": 97.8333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 72.7333,
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "piedras",
+          "nombre": "cargar",
+          "de": 0,
+          "a": 0.3,
+          "sfx": "corriente"
+        },
+        {
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "piedras",
+          "nombre": "cargar",
+          "de": 0.3,
+          "a": 1,
+          "t": 84.5
+        },
+        {
+          "dur": 6,
+          "tipo": "fase",
+          "pieza": "piedras",
+          "nombre": "zarpar",
+          "de": 0,
+          "a": 1,
+          "t": 86.3333
+        },
+        {
+          "dur": 0.1,
+          "tipo": "fase",
+          "pieza": "piedras",
+          "nombre": "vacio",
+          "de": 1,
+          "a": 1,
+          "t": 93.1333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "piedras.tanques",
+          "texto": "Terminal petrolera",
+          "sub": "Tanques, tubería y muelle · esquema",
+          "t": 73.1333,
+          "hasta": 83.9
+        },
+        {
+          "lugar": "piedras.muelle",
+          "texto": "Muelle",
+          "t": 83.3,
+          "hasta": 86.1333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "pipas-5",
+      "mundo": "pipas",
+      "desde": 98.3,
+      "hasta": 129.9333,
+      "camara": [
+        {
+          "mira": "quieto.tubo",
+          "azimut": 160,
+          "elevacion": 32,
+          "dist_m": 420,
+          "t": 98.3
+        },
+        {
+          "mira": "quieto.valvula",
+          "azimut": 175,
+          "elevacion": 24,
+          "dist_m": 60,
+          "t": 105.7
+        },
+        {
+          "mira": "quieto.valvula",
+          "azimut": 190,
+          "elevacion": 20,
+          "dist_m": 28,
+          "t": 108.6667
+        },
+        {
+          "mira": "quieto.valvula",
+          "azimut": 150,
+          "elevacion": 26,
+          "dist_m": 45,
+          "t": 113.9667
+        },
+        {
+          "para": true,
+          "mira": [
+            -35,
+            0
+          ],
+          "dist_m": 150.0,
+          "azimut": 160,
+          "elevacion": 30,
+          "t": 116.6667
+        },
+        {
+          "mira": {
+            "actor": "pipa-1"
+          },
+          "azimut": 60,
+          "elevacion": 28,
+          "dist_m": 160,
+          "t": 121.7333
+        },
+        {
+          "mira": {
+            "actor": "guardia-1"
+          },
+          "azimut": 160,
+          "elevacion": 24,
+          "dist_m": 32,
+          "mira_lev_m": 0.9,
+          "t": 125.2333
+        },
+        {
+          "mira": {
+            "actor": "guardia-1"
+          },
+          "azimut": 168,
+          "elevacion": 20,
+          "dist_m": 15,
+          "mira_lev_m": 0.9,
+          "t": 129.4667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 98.3,
+          "dur": 0.1,
+          "tipo": "fase",
+          "pieza": "quieto",
+          "nombre": "agua",
+          "de": 0,
+          "a": 0,
+          "sfx": "ninguno"
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "quieto",
+          "nombre": "fluir",
+          "de": 1,
+          "a": 0,
+          "sfx": "apagon",
+          "t": 100.7333
+        },
+        {
+          "dur": 2,
+          "tipo": "resaltar",
+          "lugar": "quieto.valvula",
+          "sfx": "sello",
+          "t": 108.6667
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "quieto",
+          "nombre": "agua",
+          "de": 0,
+          "a": 1,
+          "t": 116.6667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "quieto.tubo",
+          "texto": "El oleoducto",
+          "sub": "Tramo junto a una carretera · esquema",
+          "t": 98.3,
+          "hasta": 102.3
+        },
+        {
+          "lugar": "quieto.valvula",
+          "texto": "City Petén",
+          "sub": "Contrato de emergencia del MEM",
+          "t": 108.4333,
+          "hasta": 114.3
+        },
+        {
+          "lugar": "quieto.valvula",
+          "texto": "Sin uso",
+          "sub": "Con agua e inhibidor de corrosión",
+          "t": 116.4,
+          "hasta": 119.6333
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "tubo-6",
+      "mundo": "tubo",
+      "desde": 129.9333,
+      "hasta": 145.2333,
+      "camara": [
+        {
+          "mira": "oleo.tubo",
+          "azimut": 160,
+          "elevacion": 30,
+          "dist_m": 300,
+          "t": 129.9333
+        },
+        {
+          "mira": "oleo.tubo",
+          "azimut": 168,
+          "elevacion": 26,
+          "dist_m": 120,
+          "t": 134.3667
+        },
+        {
+          "mira": [
+            -35.0,
+            0.0
+          ],
+          "azimut": 175,
+          "elevacion": 22,
+          "dist_m": 195.0,
+          "mira_lev_m": 1.4,
+          "t": 142.4333
+        }
+      ],
+      "eventos": [],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    }
+  ]
+}

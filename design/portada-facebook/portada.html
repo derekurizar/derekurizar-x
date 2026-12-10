@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Portada de Facebook · maqueta de Guatemala</title>
+<style>
+@font-face { font-family: "Archivo"; src: url("../fonts/archivo-var.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono-var.woff2") format("woff2"); font-weight: 100 800; }
+@font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif-400i.woff2") format("woff2"); font-style: italic; }
+html, body { margin: 0; width: 1640px; height: 624px; overflow: hidden; background: var(--fondo); }
+#lienzo { position: absolute; inset: 0; width: 1640px; height: 624px; display: block; }
+#velo { position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 0 52%, color-mix(in srgb, var(--fondo2) 70%, transparent) 66%, color-mix(in srgb, var(--fondo2) 88%, transparent) 100%),
+    radial-gradient(120% 90% at 40% 45%, transparent 55%, color-mix(in srgb, var(--fondo2) 80%, transparent) 100%); }
+.color #velo { background:
+    linear-gradient(90deg, transparent 0 55%, color-mix(in srgb, var(--fondo2) 55%, transparent) 68%, color-mix(in srgb, var(--fondo2) 80%, transparent) 100%),
+    radial-gradient(120% 95% at 40% 45%, transparent 60%, color-mix(in srgb, var(--fondo2) 70%, transparent) 100%); }
+#redes { position: absolute; left: 1000px; top: 0; height: 624px; width: 360px; display: flex; flex-direction: column;
+  justify-content: center; gap: 14px; perspective: 900px; color: var(--texto); font-family: Archivo, sans-serif; }
+.kicker { font: 600 15px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--texto) 80%, transparent); }
+.titulo { font: 800 44px/1 Archivo, sans-serif; font-stretch: 75%; letter-spacing: -.01em; margin: 2px 0 10px; }
+.titulo em { font-family: "Instrument Serif", serif; font-weight: 400; font-style: italic; font-stretch: 100%; color: var(--acento); letter-spacing: 0; }
+.placa { display: flex; align-items: center; gap: 16px; height: 66px; padding: 0 22px 0 14px; border-radius: 10px;
+  transform: rotateY(-16deg) rotateX(4deg); transform-origin: left center;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--texto) 13%, var(--fondo)) 0%, color-mix(in srgb, var(--texto) 6%, var(--fondo)) 100%);
+  border: 1px solid color-mix(in srgb, var(--texto) 18%, transparent);
+  border-left: 5px solid var(--acento);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--texto) 10%, transparent) inset, 10px 14px 0 -2px var(--fondo2), 18px 26px 30px color-mix(in srgb, var(--fondo2) 90%, transparent); }
+.color .placa { background: linear-gradient(180deg, var(--texto) 0%, color-mix(in srgb, var(--texto) 88%, var(--gris)) 100%); color: var(--tinta);
+  border-color: color-mix(in srgb, var(--texto) 60%, transparent); border-left: 5px solid var(--acento); }
+.color .placa .red { color: color-mix(in srgb, var(--tinta) 65%, transparent); }
+.placa svg { width: 38px; height: 38px; flex: none; }
+.placa .red { font: 600 13px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--texto) 70%, transparent); margin-bottom: 6px; }
+.placa .handle { font: 800 28px/1 Archivo, sans-serif; font-stretch: 85%; }
+#perfil { display: none; position: absolute; left: 32px; top: 470px; width: 220px; height: 220px; border-radius: 50%;
+  border: 3px dashed var(--acento); background: color-mix(in srgb, var(--fondo2) 55%, transparent); }
+#perfil span { position: absolute; top: 60px; width: 100%; text-align: center; font: 600 13px/1.3 "JetBrains Mono", monospace; color: var(--texto); }
+.escritorio #perfil { display: block; }
+</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<div id="velo"></div>
+<div id="redes">
+  <div class="kicker">Datos de Guatemala, contados</div>
+  <div class="titulo">Sígueme <em>en</em></div>
+</div>
+<div id="perfil"><span>foto de perfil<br>(escritorio, aprox.)</span></div>
+<script type="module">
+import * as THREE from "../vendor/three-0.187.0/three.module.js";
+import { DATOS } from "./datos.js";
+
+const Q = new URLSearchParams(location.search);
+const VIVO = Q.get("estilo") === "color";
+const C = VIVO ? DATOS.vivos : DATOS.colores;
+for (const [k, v] of Object.entries(C)) document.documentElement.style.setProperty("--" + k, v);
+if (VIVO) document.body.classList.add("color");
+if (Q.get("vista") === "escritorio") document.body.classList.add("escritorio");
+
+// ---------- las redes (glifos simples en un color, sin logos descargados) ----------
+const GLIFOS = {
+  tiktok: `<svg viewBox="0 0 40 40"><path d="M22 6h5c.4 3.6 2.6 6 6 6.4v5c-2.3 0-4.3-.7-6-1.9V26a9 9 0 1 1-9-9h1v5.2a4 4 0 1 0 3 3.8Z" fill="var(--acento)"/></svg>`,
+  instagram: `<svg viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="9" fill="none" stroke="var(--acento)" stroke-width="3.6"/><circle cx="20" cy="20" r="7" fill="none" stroke="var(--acento)" stroke-width="3.6"/><circle cx="28.6" cy="11.4" r="2.2" fill="var(--acento)"/></svg>`,
+  facebook: `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="var(--acento)"/><path d="M22 35V24h3.6l.6-4.4H22v-2.6c0-1.3.4-2.2 2.2-2.2h2.2v-3.9a28 28 0 0 0-3.3-.2c-3.2 0-5.4 2-5.4 5.6v3.3H14V24h3.7v11Z" fill="var(--fondo2)"/></svg>`,
+};
+const caja = document.getElementById("redes");
+for (const r of DATOS.redes) {
+  const p = document.createElement("div");
+  p.className = "placa";
+  p.innerHTML = `${GLIFOS[r.red]}<div><div class="red">${r.nombre}</div><div class="handle">${r.handle}</div></div>`;
+  caja.appendChild(p);
+}
+
+// ---------- geografía ----------
+const R = DATOS.relieve, P = R.proyeccion;
+const EXT = { lon0: -94.6, lon1: -85.45, lat0: 11.8, lat1: 19.6 };
+const EXAG = 5.5;                                   // exageración vertical
+const X = lon => (lon - P.lon0) * P.km_lon;
+const Z = lat => -(lat - P.lat0) * P.km_lat;
+
+const img = await new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = "../sets3d/guatemala/relieve.png"; });
+const cv0 = Object.assign(document.createElement("canvas"), { width: R.ancho, height: R.alto });
+const cx0 = cv0.getContext("2d", { willReadFrequently: true });
+cx0.drawImage(img, 0, 0);
+const px = cx0.getImageData(0, 0, R.ancho, R.alto).data;
+function altura(lon, lat) {                          // metros, bilineal
+  const fx = (lon - R.caja.lon_min) / (R.caja.lon_max - R.caja.lon_min) * R.ancho - .5;
+  const fy = (R.caja.lat_max - lat) / (R.caja.lat_max - R.caja.lat_min) * R.alto - .5;
+  const x0 = Math.max(0, Math.min(R.ancho - 2, Math.floor(fx))), y0 = Math.max(0, Math.min(R.alto - 2, Math.floor(fy)));
+  const tx = fx - x0, ty = fy - y0;
+  const h = (x, y) => { const i = (y * R.ancho + x) * 4; return px[i] * 256 + px[i + 1] - R.desfase_m; };
+  return (h(x0, y0) * (1 - tx) + h(x0 + 1, y0) * tx) * (1 - ty) + (h(x0, y0 + 1) * (1 - tx) + h(x0 + 1, y0 + 1) * tx) * ty;
+}
+const borde = (lon, lat) => {                      // 0 en el filo del terreno, 1 a ≥ 1.3° de él
+  const d = Math.min(lon - EXT.lon0, EXT.lon1 - lon, lat - EXT.lat0, EXT.lat1 - lat) / 1.3;
+  const t = Math.max(0, Math.min(1, d)); return t * t * (3 - 2 * t);
+};
+const Y = (lon, lat) => Math.max(0, altura(lon, lat)) / 1000 * EXAG * borde(lon, lat);
+
+const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const mezcla = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+const cF = hex(C.fondo), cF2 = hex(C.fondo2), cT = hex(C.texto), cG = hex(C.gris), cA = hex(C.acento);
+
+function dentroDe(lon, lat, anillo) {                // par-impar
+  let d = false;
+  for (let i = 0, j = anillo.length - 1; i < anillo.length; j = i++) {
+    const [xi, yi] = anillo[i], [xj, yj] = anillo[j];
+    if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) d = !d;
+  }
+  return d;
+}
+const enGuate = (lon, lat) => DATOS.frontera.some(a => dentroDe(lon, lat, a));
+
+// el color de cada punto del terreno
+let tono;
+if (VIVO) {
+  const mar = hex(C.mar), hondo = hex(C.mar_hondo), baja = hex(C.baja), media = hex(C.media), alta = hex(C.alta), fuera = hex(C.fuera), selva = hex(C.selva);
+  tono = (a, dentro, lat) => {
+    if (a <= 0) return mezcla(mar, hondo, Math.min(1, -a / 1800));
+    const c = a < 1300 ? mezcla(lat > 16 ? mezcla(baja, selva, .35) : baja, media, (a / 1300) ** 1.4)
+            : a < 2800 ? mezcla(media, alta, (a - 1300) / 1500) : mezcla(alta, cT, Math.min(1, (a - 2800) / 1800) * .5);
+    return dentro ? c : mezcla(c, fuera, .62);
+  };
+} else {
+  tono = (a, dentro) => {
+    if (a <= 0) return mezcla(cF2, cF, Math.max(0, 1 + a / 1500) * .6);
+    if (dentro) return mezcla(mezcla(cF, cG, .42), mezcla(cT, cG, .35), Math.min(1, a / 3600) ** 1.3);
+    return mezcla(cF, cG, .12 + Math.min(1, a / 3600) * .12);
+  };
+}
+
+// ---------- la textura del mapa ----------
+const TW = 4096, TH = Math.round(TW * (EXT.lat1 - EXT.lat0) * P.km_lat / ((EXT.lon1 - EXT.lon0) * P.km_lon));
+const tex = Object.assign(document.createElement("canvas"), { width: TW, height: TH });
+const tc = tex.getContext("2d");
+const U = lon => (lon - EXT.lon0) / (EXT.lon1 - EXT.lon0) * TW;
+const V = lat => (EXT.lat1 - lat) / (EXT.lat1 - EXT.lat0) * TH;
+
+function capaBase(dentro) {                          // tierra y mar a la resolución del relieve
+  const w = Math.round((EXT.lon1 - EXT.lon0) / (R.caja.lon_max - R.caja.lon_min) * R.ancho);
+  const h = Math.round((EXT.lat1 - EXT.lat0) / (R.caja.lat_max - R.caja.lat_min) * R.alto);
+  const c = Object.assign(document.createElement("canvas"), { width: w, height: h });
+  const g = c.getContext("2d"), d = g.createImageData(w, h);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const lon = EXT.lon0 + (i + .5) / w * (EXT.lon1 - EXT.lon0), lat = EXT.lat1 - (j + .5) / h * (EXT.lat1 - EXT.lat0);
+    const col = mezcla(cF2, tono(altura(lon, lat), dentro, lat), borde(lon, lat));
+    const k = (j * w + i) * 4; d.data[k] = col[0]; d.data[k + 1] = col[1]; d.data[k + 2] = col[2]; d.data[k + 3] = 255;
+  }
+  g.putImageData(d, 0, 0);
+  return c;
+}
+function trazar(anillo, cerrar = true) {
+  tc.beginPath();
+  anillo.forEach(([lo, la], i) => i ? tc.lineTo(U(lo), V(la)) : tc.moveTo(U(lo), V(la)));
+  if (cerrar) tc.closePath();
+}
+tc.imageSmoothingEnabled = true;
+tc.drawImage(capaBase(false), 0, 0, TW, TH);
+tc.save();
+tc.beginPath();
+for (const a of DATOS.frontera) a.forEach(([lo, la], i) => i ? tc.lineTo(U(lo), V(la)) : tc.moveTo(U(lo), V(la)));
+tc.clip();
+tc.drawImage(capaBase(true), 0, 0, TW, TH);
+tc.restore();
+tc.lineJoin = "round"; tc.lineCap = "round";
+const linea = VIVO ? hex(C.blanco) : cT, rutaC = VIVO ? hex(C.ruta) : cT;
+// departamentos
+tc.strokeStyle = `rgba(${linea},${VIVO ? .55 : .30})`; tc.lineWidth = 2.4;
+for (const d of DATOS.departamentos) for (const a of d.anillos) { trazar(a); tc.stroke(); }
+// carreteras troncales
+tc.strokeStyle = `rgba(${rutaC},${VIVO ? .55 : .42})`; tc.lineWidth = 3.4;
+for (const l of DATOS.rutas) { trazar(l, false); tc.stroke(); }
+// lagos
+for (const a of DATOS.lagos) {
+  trazar(a); tc.fillStyle = VIVO ? C.mar : rgb(mezcla(cF2, cF, .5)); tc.fill();
+  tc.strokeStyle = `rgba(${linea},${VIVO ? .9 : .55})`; tc.lineWidth = 2.4; tc.stroke();
+}
+// la falla del Motagua (1976), en el acento
+for (const l of DATOS.motagua) {
+  trazar(l, false);
+  tc.strokeStyle = `rgba(${cA},0.35)`; tc.lineWidth = 16; tc.stroke();
+  tc.strokeStyle = rgb(cA); tc.lineWidth = 5; tc.stroke();
+}
+// frontera
+tc.strokeStyle = rgb(linea); tc.lineWidth = VIVO ? 7 : 5;
+for (const a of DATOS.frontera) { trazar(a); tc.stroke(); }
+
+// ---------- el terreno ----------
+const NX = 560, NZ = Math.round(NX * TH / TW);
+const geo = new THREE.BufferGeometry();
+const pos = new Float32Array((NX + 1) * (NZ + 1) * 3), uv = new Float32Array((NX + 1) * (NZ + 1) * 2), idx = [];
+for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) {
+  const lon = EXT.lon0 + i / NX * (EXT.lon1 - EXT.lon0), lat = EXT.lat1 - j / NZ * (EXT.lat1 - EXT.lat0);
+  const k = j * (NX + 1) + i;
+  pos.set([X(lon), Y(lon, lat), Z(lat)], k * 3);
+  uv.set([i / NX, 1 - j / NZ], k * 2);
+  if (i < NX && j < NZ) idx.push(k, k + NX + 1, k + 1, k + 1, k + NX + 1, k + NX + 2);
+}
+geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+geo.setIndex(idx);
+geo.computeVertexNormals();
+const mapa = new THREE.CanvasTexture(tex);
+mapa.colorSpace = THREE.SRGBColorSpace; mapa.anisotropy = 8;
+
+const lienzo = document.getElementById("lienzo");
+const rnd = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, preserveDrawingBuffer: true });
+rnd.setPixelRatio(window.devicePixelRatio);
+rnd.setSize(1640, 624, false);
+rnd.toneMapping = VIVO ? THREE.NeutralToneMapping : THREE.ACESFilmicToneMapping;
+rnd.toneMappingExposure = VIVO ? 1.0 : 1.05;
+rnd.shadowMap.enabled = true; rnd.shadowMap.type = THREE.PCFSoftShadowMap;
+const escena = new THREE.Scene();
+escena.background = new THREE.Color(C.fondo2);
+escena.fog = VIVO ? new THREE.Fog(C.fondo2, 760, 1180) : new THREE.Fog(C.fondo2, 800, 1400);
+const tierra = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: mapa, roughness: .95, metalness: 0 }));
+tierra.receiveShadow = true;
+escena.add(tierra);
+
+escena.add(new THREE.HemisphereLight(VIVO ? C.ambiente : C.texto, C.fondo2, VIVO ? 1.25 : .85));
+const sol = new THREE.DirectionalLight(VIVO ? C.luz : C.texto, VIVO ? 2.3 : 2.6);
+sol.position.set(X(-92.4), 520, Z(17.2));            // luz del noroeste
+sol.target.position.set(X(-90.3), 0, Z(15.2));
+sol.castShadow = true;
+Object.assign(sol.shadow.camera, { left: -480, right: 480, top: 480, bottom: -480, near: 10, far: 1400 });
+sol.shadow.mapSize.set(4096, 4096); sol.shadow.bias = -0.0006;
+escena.add(sol, sol.target);
+const contra = new THREE.DirectionalLight(C.acento, VIVO ? .2 : .35);
+contra.position.set(X(-88), 120, Z(13)); escena.add(contra);
+
+// ---------- materiales ----------
+const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: .7, ...extra });
+const M = {
+  crema: mat(VIVO ? C.blanco : C.texto),
+  gris: mat(VIVO ? C.alta : C.gris, { roughness: .85 }),
+  oscuro: mat(VIVO ? C.oscuro : rgb(mezcla(cF, cG, .35)), { roughness: .9 }),
+  acento: mat(C.acento, { roughness: .55, emissive: C.acento, emissiveIntensity: VIVO ? .05 : .25 }),
+  brasa: mat(C.acento, { emissive: C.acento, emissiveIntensity: 1.4 }),
+  azul: mat(VIVO ? C.mar_hondo : C.acento),
+  verde: mat(VIVO ? C.verde : C.acento2), amarillo: mat(VIVO ? C.amarillo : C.texto), rojo: mat(VIVO ? C.rojo : C.acento),
+  selva: mat(VIVO ? C.selva : rgb(mezcla(cF, cG, .5)), { roughness: .9, flatShading: true }),
+  selva2: mat(VIVO ? C.verde : rgb(mezcla(cF, cG, .62)), { roughness: .9, flatShading: true }),
+  piedra: mat(VIVO ? C.piedra : C.gris, { roughness: .95, flatShading: true }),
+  nube: mat(VIVO ? C.blanco : rgb(mezcla(cG, cT, .5)), { roughness: 1, flatShading: true, transparent: !VIVO, opacity: VIVO ? 1 : .55 }),
+};
+const sombra = o => { o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return o; };
+function en(lon, lat, obj, alzar = 0, esc = 1.6) { obj.scale.multiplyScalar(esc); obj.position.set(X(lon), Y(lon, lat) + alzar, Z(lat)); escena.add(sombra(obj)); return obj; }
+const L = DATOS.lugares;
+let semilla = 7;
+const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+
+// ---------- miniaturas: una por cosa contada ----------
+// 1 · el complejo Fuego–Acatenango: estratovolcán con barrancos, vegetación abajo, ceniza arriba, lava y erupción
+{
+  const cV = VIVO ? { pie: mezcla(hex(C.baja), hex(C.selva), .25), selva: hex(C.selva), media: hex(C.alta), alta: mezcla(hex(C.alta), hex(C.oscuro), .4), ceniza: mezcla(hex(C.oscuro), hex(C.gris), .3) }
+                  : { pie: mezcla(cF, cG, .55), selva: mezcla(cF, cG, .45), media: mezcla(cG, cT, .2), alta: cG, ceniza: mezcla(cF, cG, .25) };
+  // un cono de perfil cóncavo con barrancos radiales; t = 0 en el pie, 1 en el borde del cráter
+  function estrato({ R, H, crater, barrancos, semillaV, verdeHasta, cenizaDesde }) {
+    const NA = 72, NT = 30, posV = [], col = [], ind = [];
+    const ruido = (a, t) => Math.sin(a * barrancos + semillaV) * .55 + Math.sin(a * (barrancos * 2 + 3) + semillaV * 2) * .3 + Math.sin(a * 5 + t * 7 + semillaV) * .15;
+    for (let j = 0; j <= NT + 4; j++) {
+      const borde = j > NT, t = Math.min(1, j / NT);
+      for (let i = 0; i <= NA; i++) {
+        const a = i / NA * Math.PI * 2;
+        let r, y;
+        if (!borde) {
+          r = crater + (R - crater) * (1 - t) ** 1.8;
+          y = H * t;
+          r *= 1 + ruido(a, t) * .12 * Math.sin(Math.PI * Math.min(1, t * 1.2));   // barrancos: hondos a media ladera
+          y += ruido(a + 1.3, t) * .5 * (1 - t);
+        } else {                                       // el labio del cráter, que baja hacia adentro
+          const k = (j - NT) / 4;
+          r = crater * (1 - k * .55) * (1 + Math.sin(a * 3 + semillaV) * .08);
+          y = H + Math.sin(k * Math.PI) * .6 - k * 2.4 + Math.sin(a * 2 + semillaV) * .5 * (1 - k);
+        }
+        posV.push(Math.cos(a) * r, y, Math.sin(a) * r);
+        const rugo = (ruido(a, t) + 1) / 2;
+        let c;
+        if (borde) c = mezcla(cV.ceniza, [0, 0, 0], .25);
+        else if (t < verdeHasta) c = mezcla(cV.pie, cV.selva, rugo * .6 + t / verdeHasta * .3);
+        else if (t < cenizaDesde) c = mezcla(mezcla(cV.media, cV.alta, (t - verdeHasta) / (cenizaDesde - verdeHasta)), cV.selva, (1 - rugo) * .25);
+        else c = mezcla(cV.alta, cV.ceniza, Math.min(1, (t - cenizaDesde) / (1 - cenizaDesde) * 1.4 + rugo * .2));
+        col.push(c[0] / 255, c[1] / 255, c[2] / 255);
+      }
+    }
+    for (let j = 0; j < NT + 4; j++) for (let i = 0; i < NA; i++) {
+      const k = j * (NA + 1) + i; ind.push(k, k + NA + 1, k + 1, k + 1, k + NA + 1, k + NA + 2);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(posV, 3));
+    g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    g.setIndex(ind); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .92, flatShading: true }));
+    m.userData = { R, H, crater, ruido };
+    return m;
+  }
+  // un punto sobre la ladera (para la lava y los árboles)
+  const ladera = (v, a, t, fuera = .25) => {
+    const { R, H, crater, ruido } = v.userData;
+    const r = (crater + (R - crater) * (1 - t) ** 1.8) * (1 + ruido(a, t) * .12 * Math.sin(Math.PI * Math.min(1, t * 1.2))) + fuera;
+    return new THREE.Vector3(Math.cos(a) * r, H * t + ruido(a + 1.3, t) * .5 * (1 - t) + fuera * .6, Math.sin(a) * r);
+  };
+  const g = new THREE.Group();
+  const fuego = estrato({ R: 15, H: 26, crater: 2.4, barrancos: 11, semillaV: 1.7, verdeHasta: .32, cenizaDesde: .55 });
+  g.add(fuego);
+  const acate = estrato({ R: 14, H: 23, crater: 2.8, barrancos: 9, semillaV: 4.1, verdeHasta: .45, cenizaDesde: .82 });
+  acate.position.set(-6, 0, -13); g.add(acate);         // al norte de Fuego, con su silla entre los dos
+  // brasa en el cráter
+  const brasa = new THREE.Mesh(new THREE.CircleGeometry(1.5, 12), M.brasa); brasa.rotation.x = -Math.PI / 2; brasa.position.y = 24.2; g.add(brasa);
+  // lava por tres barrancos de la cara que mira a la cámara, con su resplandor
+  const halo = new THREE.MeshBasicMaterial({ color: C.acento, transparent: true, opacity: .28, depthWrite: false, blending: THREE.AdditiveBlending });
+  [[Math.PI / 2 - .35, .3], [Math.PI / 2 + .12, .42], [Math.PI / 2 + .55, .52]].forEach(([a0, hasta], n) => {
+    const pts = [];
+    for (let k = 0; k <= 14; k++) { const t = 1 - k / 14 * (1 - hasta); pts.push(ladera(fuego, a0 + Math.sin(k * .9 + n) * .05, t)); }
+    const cur = new THREE.CatmullRomCurve3(pts);
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(cur, 60, .42 - n * .06, 6), M.brasa));
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(cur, 60, 1.3, 6), halo));
+    const pie = new THREE.Mesh(new THREE.SphereGeometry(.9, 8, 6), M.brasa); pie.position.copy(pts[pts.length - 1]); g.add(pie);
+  });
+  // la columna de ceniza: racimos de bocanadas que se abren y se van con el viento hacia el este
+  const cenizaM = [0, 1, 2, 3].map(k => mat(rgb(mezcla(cV.ceniza, VIVO ? hex(C.blanco) : mezcla(cG, cT, .5), k / 3 * .85)), { roughness: 1, flatShading: true }));
+  for (let nivel = 0; nivel < 11; nivel++) {
+    const t = nivel / 10, cx = t * t * 18, cy = 26 + t * 25, cz = -t * 6, ancho = 1.2 + t * 6.5;
+    const n = 2 + Math.round(t * 5);
+    for (let k = 0; k < n; k++) {
+      const a = azar() * Math.PI * 2, d = azar() * ancho * .7;
+      const b = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1 + t * 3 + azar() * 1.6, 1), cenizaM[Math.min(3, Math.floor(t * 3 + azar() * 1.2))]);
+      b.position.set(cx + Math.cos(a) * d, cy + (azar() - .5) * 2.5, cz + Math.sin(a) * d); b.rotation.set(azar() * 6, azar() * 6, 0);
+      b.scale.y = .8; g.add(b);
+    }
+  }
+  // bombas incandescentes en parábola
+  for (let k = 0; k < 9; k++) {
+    const a = k / 9 * Math.PI * 2 + .3, d = 2 + (k % 3) * 1.6, y = 27 + (k % 4) * 1.6;
+    const b = new THREE.Mesh(new THREE.IcosahedronGeometry(.42, 0), M.brasa); b.position.set(Math.cos(a) * d, y, Math.sin(a) * d); g.add(b);
+  }
+  // pinos en el pie de los dos volcanes
+  const pino = new THREE.ConeGeometry(.75, 2.4, 5);
+  for (let k = 0; k < 90; k++) {
+    const v = k % 3 === 0 ? acate : fuego, a = azar() * Math.PI * 2, t = .03 + azar() * (v === acate ? .38 : .26);
+    if (v === fuego && Math.abs(a - Math.PI / 2) < .85 && t > .1) continue;   // donde baja la lava no hay árboles
+    const p = ladera(v, a, t, 0); p.add(v.position);
+    const m = new THREE.Mesh(pino, M.selva); m.position.copy(p); m.position.y += 1; g.add(m);
+  }
+  // una aldea al pie (la gente que vive junto al volcán)
+  for (let k = 0; k < 7; k++) {
+    const h = new THREE.Group();
+    const cu = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1, 1.4), M.crema); cu.position.y = .5; h.add(cu);
+    const te = new THREE.Mesh(new THREE.ConeGeometry(1.25, .9, 4), VIVO ? M.rojo : M.gris); te.position.y = 1.4; te.rotation.y = Math.PI / 4; h.add(te);
+    h.position.set(14 + (k % 4) * 2.2, .2, 8 + Math.floor(k / 4) * 2.6 + (k % 2)); g.add(h);
+  }
+  en(-90.90, 14.45, g, -1.5);
+}
+// 2 · barrilete gigante de Sumpango, en el aire
+{
+  const c = Object.assign(document.createElement("canvas"), { width: 512, height: 512 }), g2 = c.getContext("2d");
+  const tonos = VIVO ? [C.rojo, C.amarillo, C.verde, C.mar_hondo, C.acento, C.blanco, C.rojo, C.verde]
+                     : [C.acento, C.texto, C.acento2, C.gris, C.acento, C.texto, C.acento2, C.gris];
+  for (let anillo = 4; anillo >= 1; anillo--) for (let s = 0; s < 16; s++) {
+    g2.beginPath(); g2.moveTo(256, 256);
+    g2.arc(256, 256, anillo * 62, (s / 16) * Math.PI * 2 - Math.PI / 8, ((s + 1) / 16) * Math.PI * 2 - Math.PI / 8);
+    g2.closePath(); g2.fillStyle = tonos[(s + anillo * 3) % 8]; g2.fill();
+  }
+  for (let s = 0; s < 8; s++) {                        // estrella del centro
+    g2.beginPath(); g2.moveTo(256, 256); const a = s / 8 * Math.PI * 2;
+    g2.lineTo(256 + Math.cos(a) * 120, 256 + Math.sin(a) * 120); g2.lineTo(256 + Math.cos(a + .39) * 60, 256 + Math.sin(a + .39) * 60);
+    g2.closePath(); g2.fillStyle = VIVO ? C.blanco : C.texto; g2.fill();
+  }
+  g2.beginPath(); g2.arc(256, 256, 30, 0, Math.PI * 2); g2.fillStyle = C.acento; g2.fill();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const g = new THREE.Group();
+  const lona = new THREE.Mesh(new THREE.CircleGeometry(15, 8), new THREE.MeshStandardMaterial({ map: t, side: THREE.DoubleSide, roughness: .8 }));
+  lona.rotation.z = Math.PI / 8; g.add(lona);
+  const marco = new THREE.Mesh(new THREE.TorusGeometry(15, .55, 4, 8), M.oscuro); marco.rotation.z = Math.PI / 8; g.add(marco);
+  for (let k = 0; k < 8; k++) {                        // flecos de papel
+    const a = k / 8 * Math.PI * 2 + Math.PI / 8, f = new THREE.Mesh(new THREE.BoxGeometry(2.4, 3.6, .2), [M.rojo, M.amarillo, M.verde, M.acento][k % 4]);
+    f.position.set(Math.cos(a) * 16.8, Math.sin(a) * 16.8, 0); f.rotation.z = a - Math.PI / 2; g.add(f);
+  }
+  const curva = new THREE.CatmullRomCurve3([new THREE.Vector3(0, -15, 0), new THREE.Vector3(4, -26, 4), new THREE.Vector3(-3, -36, 8), new THREE.Vector3(5, -46, 10)]);
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(curva, 40, .45, 5), M.acento));
+  g.rotation.set(-.25, .35, .12);
+  escena.add(g); g.scale.multiplyScalar(1.5); g.position.set(X(-89.35), 55, Z(15.95));
+}
+// 3 · el Palo Volador de Joyabaj
+{
+  const g = new THREE.Group();
+  const palo = new THREE.Mesh(new THREE.CylinderGeometry(.7, 1.2, 50, 8), M.crema); palo.position.y = 25; g.add(palo);
+  const marco = new THREE.Mesh(new THREE.BoxGeometry(7, .9, 7), M.oscuro); marco.position.y = 50; g.add(marco);
+  const plaza = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, .8, 16), M.piedra); plaza.position.y = .4; g.add(plaza);
+  for (let k = 0; k < 4; k++) {
+    const a = k * Math.PI / 2 + .4, r = 13, y = 31 - k * 2;
+    const p0 = new THREE.Vector3(Math.cos(a) * 3.4, 50, Math.sin(a) * 3.4), p1 = new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r);
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(p0, p1), 1, .22, 4), M.gris));
+    const v = new THREE.Mesh(new THREE.CapsuleGeometry(1, 2.2, 3, 6), [M.rojo, M.amarillo, M.verde, M.acento][k]);
+    v.position.copy(p1); v.position.y -= 2; v.rotation.z = Math.PI / 2.4; v.rotation.y = -a; g.add(v);
+  }
+  en(-90.95, 15.12, g, -1);
+}
+// 4 · el hemiciclo del Congreso y las casas de la capital
+{
+  const g = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(17, 18, 2.4, 40, 1, false, 0, Math.PI), VIVO ? M.piedra : M.oscuro); base.position.y = 1.2; g.add(base);
+  const asiento = new THREE.BoxGeometry(1.5, 1.5, 1.5);
+  const sillas = [];
+  for (let fila = 0; fila < 4; fila++) {
+    const r = 6.5 + fila * 2.7, n = 10 + fila * 6;
+    for (let s = 0; s < n; s++) { const a = (s + .5) / n * Math.PI; sillas.push([Math.cos(a) * r, 3.2 + fila * 1.1, Math.sin(a) * r, a]); }
+  }
+  sillas.sort((p, q) => p[3] - q[3]);                 // bancadas por cuña, como el pleno
+  const bancadas = VIVO ? [M.acento, M.verde, M.amarillo, M.azul, M.rojo, M.crema] : [M.acento, M.crema, M.crema];
+  sillas.forEach(([x, y, z], i) => { const m = new THREE.Mesh(asiento, bancadas[Math.floor(i / sillas.length * bancadas.length)]); m.position.set(x, y, z); g.add(m); });
+  const mesa = new THREE.Mesh(new THREE.BoxGeometry(8, 2.4, 2.4), M.crema); mesa.position.set(0, 3.6, -1); g.add(mesa);
+  g.rotation.y = Math.PI;                             // las curules miran al sur, a la cámara
+  en(L.guatemala[0] + .02, L.guatemala[1] + .02, g, 0, 1.4);
+  const casa = new THREE.BoxGeometry(2.6, 2, 2.6), techo = new THREE.ConeGeometry(2.3, 1.6, 4);
+  const techos = VIVO ? [M.rojo, M.rojo, M.amarillo, M.acento] : [M.gris, M.crema];
+  for (let k = 0; k < 70; k++) {
+    const a = -1.9 + azar() * 2.6, d = .21 + azar() * .16;
+    const lon = L.guatemala[0] + Math.cos(a) * d, lat = L.guatemala[1] + Math.sin(a) * d * .8;
+    const h = new THREE.Group();
+    const cu = new THREE.Mesh(casa, M.crema); cu.position.y = 1; h.add(cu);
+    const te = new THREE.Mesh(techo, techos[k % techos.length]); te.position.y = 2.8; te.rotation.y = Math.PI / 4; h.add(te);
+    h.rotation.y = azar() * Math.PI;
+    en(lon, lat, h, 0, 1);
+  }
+}
+// 5 · el tráfico: una camioneta de colores y carros sobre la CA-9
+{
+  const ruta = [[-90.33, 14.79], [-90.12, 14.86], [-89.92, 14.92], [-89.72, 14.96]];
+  const bus = new THREE.Group();
+  const cuerpo = new THREE.Mesh(new THREE.BoxGeometry(14, 4.6, 4.6), M.azul); cuerpo.position.y = 3.3; bus.add(cuerpo);
+  const franja1 = new THREE.Mesh(new THREE.BoxGeometry(14.1, .8, 4.7), VIVO ? M.amarillo : M.crema); franja1.position.y = 2.2; bus.add(franja1);
+  const franja2 = new THREE.Mesh(new THREE.BoxGeometry(14.1, .6, 4.7), VIVO ? M.rojo : M.oscuro); franja2.position.y = 1.4; bus.add(franja2);
+  const ventanas = new THREE.Mesh(new THREE.BoxGeometry(12.4, 1.4, 4.7), M.oscuro); ventanas.position.y = 4.1; bus.add(ventanas);
+  const parrilla = new THREE.Mesh(new THREE.BoxGeometry(10, .5, 3.6), M.crema); parrilla.position.y = 5.9; bus.add(parrilla);
+  [[-3, M.rojo], [0, M.amarillo], [3, M.verde]].forEach(([x, m]) => { const b = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.6, 2.4), m); b.position.set(x, 7, 0); bus.add(b); });
+  for (const x of [-4.4, 4.4]) for (const z of [-2.3, 2.3]) { const r = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, .7, 10), M.oscuro); r.rotation.x = Math.PI / 2; r.position.set(x, 1.1, z); bus.add(r); }
+  const [a, b] = [ruta[1], ruta[2]];
+  bus.rotation.y = -Math.atan2(Z(b[1]) - Z(a[1]), X(b[0]) - X(a[0]));
+  en((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, bus, .5);
+  [[ruta[0], ruta[1], .45, M.crema], [ruta[2], ruta[3], .3, M.rojo], [ruta[2], ruta[3], .75, M.amarillo]].forEach(([p, q, t, m]) => {
+    const c = new THREE.Group();
+    const cu = new THREE.Mesh(new THREE.BoxGeometry(6.4, 2.2, 3.2), VIVO ? m : M.crema); cu.position.y = 1.9; c.add(cu);
+    const ca = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.6, 3), M.oscuro); ca.position.set(-.3, 3.6, 0); c.add(ca);
+    c.rotation.y = -Math.atan2(Z(q[1]) - Z(p[1]), X(q[0]) - X(p[0]));
+    en(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, c, .5);
+  });
+}
+// 6 · «si Guatemala fuera un pueblo de 100», en Petén
+{
+  const g = new THREE.Group();
+  const cuerpo = new THREE.CapsuleGeometry(.95, 2.4, 3, 6), cabeza = new THREE.SphereGeometry(.9, 8, 6);
+  const marcadas = new Set([3, 14, 15, 27, 38, 41, 52, 56, 63, 67, 74, 79, 88, 90, 96]);
+  for (let i = 0; i < 100; i++) {
+    const x = (i % 10 - 4.5) * 4.6, z = (Math.floor(i / 10) - 4.5) * 4.6, m = marcadas.has(i) ? M.acento : M.crema;
+    const c = new THREE.Mesh(cuerpo, m); c.position.set(x, 2.2, z); g.add(c);
+    const h = new THREE.Mesh(cabeza, m); h.position.set(x, 5, z); g.add(h);
+  }
+  const plaza = new THREE.Mesh(new THREE.BoxGeometry(50, 1.2, 50), VIVO ? M.piedra : M.oscuro); plaza.position.y = .2; g.add(plaza);
+  g.rotation.y = .12;
+  en(-89.95, 16.55, g, .4, 1.25);
+}
+// 7 · Tikal: el Gran Jaguar sobre la selva
+{
+  const g = new THREE.Group();
+  [[12, 2.6], [10, 2.6], [8, 2.6], [6.2, 2.6], [4.6, 2.6]].reduce((y, [w, h]) => {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), M.piedra); b.position.y = y + h / 2; g.add(b); return y + h;
+  }, 0);
+  const templo = new THREE.Mesh(new THREE.BoxGeometry(3.4, 3, 2.6), M.piedra); templo.position.y = 14.5; g.add(templo);
+  const cresta = new THREE.Mesh(new THREE.BoxGeometry(2.6, 3.4, 1), M.piedra); cresta.position.set(0, 17.6, -.6); g.add(cresta);
+  const escal = new THREE.Mesh(new THREE.BoxGeometry(2.4, 14, .6), M.oscuro); escal.position.set(0, 6.6, 5.4); escal.rotation.x = -.42; g.add(escal);
+  en(-89.62, 17.22, g, 0, 1.5);
+}
+// 8 · la selva de Petén, las Verapaces e Izabal (árboles de maqueta)
+{
+  const copa = new THREE.ConeGeometry(1.7, 4.6, 6), copa2 = new THREE.IcosahedronGeometry(1.8, 0);
+  const n = 1500, a1 = new THREE.InstancedMesh(copa, M.selva, n), a2 = new THREE.InstancedMesh(copa2, M.selva2, n);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), eje = new THREE.Vector3(0, 1, 0);
+  let i1 = 0, i2 = 0, intentos = 0;
+  const libre = (lon, lat) => Math.hypot(lon + 89.95, lat - 16.55) > .42 && Math.hypot(lon + 89.62, lat - 17.22) > .14;
+  while ((i1 < n || i2 < n) && intentos++ < 60000) {
+    const lon = -91.45 + azar() * 3.3, lat = 15.25 + azar() * 2.6;
+    const h = altura(lon, lat);
+    if (h <= 5 || h > 900 || !enGuate(lon, lat) || !libre(lon, lat)) continue;
+    if (DATOS.lagos.some(a => dentroDe(lon, lat, a))) continue;
+    const k = .7 + azar() * .7;
+    s.set(k, k, k); p.set(X(lon), Y(lon, lat) + 2 * k, Z(lat)); q.setFromAxisAngle(eje, azar() * 6);
+    m4.compose(p, q, s);
+    if (azar() < .5 && i1 < n) a1.setMatrixAt(i1++, m4); else if (i2 < n) a2.setMatrixAt(i2++, m4);
+  }
+  a1.count = i1; a2.count = i2;
+  for (const a of [a1, a2]) { a.castShadow = true; a.receiveShadow = true; escena.add(a); }
+}
+// 9 · Atitlán: la orilla de antes, más arriba que el agua de hoy, con sus tres volcanes y una lancha
+{
+  const lago = DATOS.lagos.find(a => a.some(([lo, la]) => Math.abs(lo + 91.2) < .2 && Math.abs(la - 14.7) < .1));
+  if (lago) {
+    const agua = Y(-91.19, 14.69);
+    const pts = lago.filter((_, i) => i % 3 === 0).map(([lo, la]) => new THREE.Vector3(X(lo), agua + 9, Z(la)));
+    escena.add(sombra(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 300, .9, 5, true), M.acento)));
+    const marcas = new THREE.Group();
+    for (let k = 0; k < pts.length; k += 6) {
+      const v = new THREE.Mesh(new THREE.CylinderGeometry(.35, .35, 9, 4), M.crema); v.position.set(pts[k].x, agua + 4.5, pts[k].z); marcas.add(v);
+    }
+    escena.add(sombra(marcas));
+    const lancha = new THREE.Group();
+    const casco = new THREE.Mesh(new THREE.BoxGeometry(5, 1, 1.8), VIVO ? M.rojo : M.crema); lancha.add(casco);
+    const toldo = new THREE.Mesh(new THREE.BoxGeometry(2.4, .3, 1.9), M.crema); toldo.position.y = 1.4; lancha.add(toldo);
+    lancha.position.set(X(-91.20), agua + .8, Z(14.70)); lancha.rotation.y = .6; escena.add(sombra(lancha));
+  }
+  for (const [lo, la] of [[-91.19, 14.61], [-91.27, 14.63], [-91.10, 14.62]]) {
+    const v = new THREE.Mesh(new THREE.ConeGeometry(5.5, 11, 8), M.gris); en(lo, la, v, 3.5, 1);
+  }
+}
+// 10 · el cable submarino que trae internet, del mar a la costa del Pacífico
+{
+  const [lo, la] = L["puerto-san-jose"];
+  const pts = [[lo, la + .03, 1.5], [lo - .05, la - .25, .6], [lo + .15, la - .6, .6], [lo + .05, la - 1.0, .6], [lo + .35, la - 1.4, .6]]
+    .map(([a, b, y]) => new THREE.Vector3(X(a), y, Z(b)));
+  escena.add(sombra(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, 1.1, 8), M.brasa)));
+  const caseta = new THREE.Group();
+  const cuerpo = new THREE.Mesh(new THREE.BoxGeometry(8, 6, 8), M.crema); cuerpo.position.y = 3; caseta.add(cuerpo);
+  const antena = new THREE.Mesh(new THREE.CylinderGeometry(.3, .5, 14, 6), M.gris); antena.position.set(2, 13, 2); caseta.add(antena);
+  const punta = new THREE.Mesh(new THREE.SphereGeometry(1.1, 8, 6), M.brasa); punta.position.set(2, 20.5, 2); caseta.add(punta);
+  en(lo, la + .05, caseta, 0);
+}
+// 11 · el barco de contenedores, saliendo de Santo Tomás de Castilla (el banano, las exportaciones)
+{
+  const g = new THREE.Group();
+  const casco = new THREE.Mesh(new THREE.BoxGeometry(22, 2.6, 6), VIVO ? M.rojo : M.oscuro); casco.position.y = 1.3; g.add(casco);
+  const proa = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 2.6, 3), VIVO ? M.rojo : M.oscuro); proa.position.set(11.6, 1.3, 0); proa.rotation.y = Math.PI / 6; g.add(proa);
+  const cont = new THREE.BoxGeometry(3.4, 1.5, 2.4), col = VIVO ? [M.amarillo, M.verde, M.acento, M.crema, M.azul] : [M.acento, M.crema, M.gris];
+  let k = 0;
+  for (let x = -7; x <= 6; x += 3.6) for (const z of [-1.3, 1.3]) for (let y = 0; y < 2 + (k % 2); y++) {
+    const c = new THREE.Mesh(cont, col[(k + y * 2) % col.length]); c.position.set(x, 3.4 + y * 1.6, z); g.add(c); k++;
+  }
+  const puente = new THREE.Mesh(new THREE.BoxGeometry(3, 5, 5.4), M.crema); puente.position.set(-9.4, 5, 0); g.add(puente);
+  g.rotation.y = .55;
+  en(-88.42, 15.92, g, .3, 1.5);
+}
+// 12 · nubes de maqueta (proyectan su sombra)
+for (const [lo, la, y, n] of [[-92.15, 15.95, 70, 6], [-88.55, 16.75, 85, 5], [-91.75, 14.05, 60, 5], [-89.15, 14.15, 75, 4]]) {
+  const g = new THREE.Group();
+  for (let k = 0; k < n; k++) {
+    const b = new THREE.Mesh(new THREE.IcosahedronGeometry(4 + azar() * 4, 0), M.nube);
+    b.position.set((k - n / 2) * 5.5 + azar() * 2, azar() * 3, azar() * 5); g.add(b);
+  }
+  g.position.set(X(lo), y, Z(la)); escena.add(sombra(g));
+}
+
+// 13 · el Arco de Santa Catalina, en Antigua
+{
+  const g = new THREE.Group();
+  const amarillo = VIVO ? M.amarillo : M.crema;
+  const muro = new THREE.Shape(); muro.moveTo(-5, 0); muro.lineTo(5, 0); muro.lineTo(5, 6); muro.lineTo(-5, 6); muro.closePath();
+  const hueco = new THREE.Path(); hueco.moveTo(-1.6, 0); hueco.lineTo(-1.6, 2.6); hueco.absarc(0, 2.6, 1.6, Math.PI, 0, true); hueco.lineTo(1.6, 0); hueco.closePath();
+  muro.holes.push(hueco);
+  const arco = new THREE.Mesh(new THREE.ExtrudeGeometry(muro, { depth: 2, bevelEnabled: false }), amarillo); arco.position.z = -1; g.add(arco);
+  const torre = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.4, 2.4), amarillo); torre.position.y = 7.2; g.add(torre);
+  const cupula = new THREE.Mesh(new THREE.SphereGeometry(1.2, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), M.crema); cupula.position.y = 8.4; g.add(cupula);
+  const reloj = new THREE.Mesh(new THREE.CircleGeometry(.6, 12), M.crema); reloj.position.set(0, 7.3, 1.22); g.add(reloj);
+  const calle = new THREE.Mesh(new THREE.BoxGeometry(3, .3, 14), M.piedra); calle.position.y = .15; g.add(calle);
+  g.rotation.y = -.15;
+  en(-90.70, 14.56, g, 0, 2.2);
+}
+// 14 · más carros por la CA-1 y la CA-9, y lanchas de pesca en el Pacífico
+{
+  const tonos = VIVO ? [M.rojo, M.amarillo, M.crema, M.azul, M.verde] : [M.crema, M.gris];
+  [[-90.98, 14.80, .3], [-91.25, 14.86, .1], [-91.48, 14.90, -.2], [-89.55, 15.02, .35], [-89.25, 15.18, .5], [-89.0, 15.35, .6]].forEach(([lo, la, rot], k) => {
+    const c = new THREE.Group();
+    const cu = new THREE.Mesh(new THREE.BoxGeometry(6, 2.1, 3), tonos[k % tonos.length]); cu.position.y = 1.8; c.add(cu);
+    const ca = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.5, 2.8), M.oscuro); ca.position.set(-.3, 3.4, 0); c.add(ca);
+    c.rotation.y = rot; en(lo, la, c, .5, 1.3);
+  });
+  [[-91.2, 13.75, .4], [-90.55, 13.62, -.3], [-91.75, 14.05, .9], [-90.1, 13.68, .2]].forEach(([lo, la, rot], k) => {
+    const b = new THREE.Group();
+    const casco = new THREE.Mesh(new THREE.BoxGeometry(5, 1, 1.8), tonos[(k + 1) % tonos.length]); b.add(casco);
+    const proa = new THREE.Mesh(new THREE.ConeGeometry(.9, 1.6, 4), tonos[(k + 1) % tonos.length]); proa.rotation.z = -Math.PI / 2; proa.position.x = 3.2; b.add(proa);
+    const motor = new THREE.Mesh(new THREE.BoxGeometry(.7, 1.2, .7), M.oscuro); motor.position.set(-2.6, .6, 0); b.add(motor);
+    b.rotation.y = rot; b.position.set(X(lo), .8, Z(la)); b.scale.multiplyScalar(1.6); escena.add(sombra(b));
+  });
+}
+
+// 15 · la migración: personas con mochila que caminan de San Marcos hacia México (Malacatán → Tecún Umán)
+{
+  const ruta = [[-91.794, 14.964], [-91.90, 14.955], [-91.99, 14.93], [-92.058, 14.91], [-92.09, 14.83], [-92.115, 14.75], [-92.14, 14.678]];
+  const cur = new THREE.CatmullRomCurve3(ruta.map(([lo, la]) => new THREE.Vector3(X(lo), Y(lo, la) + .9, Z(la))));
+  // el sendero, en pasos punteados
+  const paso = new THREE.BoxGeometry(2.4, .7, 1.4);
+  for (let k = 0; k <= 40; k++) {
+    const p = cur.getPointAt(k / 40), d = cur.getTangentAt(k / 40);
+    const m = new THREE.Mesh(paso, M.acento); m.position.copy(p); m.rotation.y = -Math.atan2(d.z, d.x); escena.add(m);
+  }
+  // una persona caminando: piernas abiertas, mochila grande con su cobija enrollada, gorra
+  const tonosRopa = VIVO ? [M.azul, M.rojo, M.verde, M.amarillo, M.azul, M.crema] : [M.crema, M.gris, M.crema, M.gris, M.crema, M.gris];
+  const mochilas = VIVO ? [M.amarillo, M.verde, M.rojo, M.azul, M.acento, M.verde] : [M.acento, M.gris, M.acento, M.crema, M.acento, M.gris];
+  function caminante(k) {
+    const g = new THREE.Group(), ropa = tonosRopa[k % 6], mochi = mochilas[k % 6];
+    const piel = mat(VIVO ? C.alta : C.gris);
+    for (const s of [-1, 1]) {                       // piernas en zancada
+      const pierna = new THREE.Mesh(new THREE.CapsuleGeometry(.32, 1.6, 2, 6), M.oscuro);
+      pierna.position.set(s * .45, 1.1, s * .18); pierna.rotation.z = s * .38; g.add(pierna);
+    }
+    const torso = new THREE.Mesh(new THREE.CapsuleGeometry(.62, 1.4, 3, 8), ropa); torso.position.y = 3; torso.rotation.z = -.12; g.add(torso);
+    const cabeza = new THREE.Mesh(new THREE.SphereGeometry(.55, 10, 8), piel); cabeza.position.set(.2, 4.45, 0); g.add(cabeza);
+    const gorra = new THREE.Mesh(new THREE.CylinderGeometry(.58, .6, .3, 10), M.oscuro); gorra.position.set(.2, 4.85, 0); g.add(gorra);
+    const visera = new THREE.Mesh(new THREE.BoxGeometry(.6, .08, .7), M.oscuro); visera.position.set(.75, 4.72, 0); g.add(visera);
+    const brazo = new THREE.Mesh(new THREE.CapsuleGeometry(.22, 1.2, 2, 6), ropa); brazo.position.set(.45, 2.9, .62); brazo.rotation.z = .5; g.add(brazo);
+    const mochila = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2.2, 1.3), mochi); mochila.position.set(-.95, 3.2, 0); g.add(mochila);
+    const bolsillo = new THREE.Mesh(new THREE.BoxGeometry(.3, .9, 1), M.oscuro); bolsillo.position.set(-1.62, 2.8, 0); g.add(bolsillo);
+    const cobija = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, 1.6, 10), M.crema); cobija.rotation.x = Math.PI / 2; cobija.position.set(-.95, 4.55, 0); g.add(cobija);
+    if (k === 2) {                                   // uno lleva a un niño de la mano
+      const nino = new THREE.Group();
+      const tn = new THREE.Mesh(new THREE.CapsuleGeometry(.4, .8, 2, 6), M.rojo); tn.position.y = 1.4; nino.add(tn);
+      const cn = new THREE.Mesh(new THREE.SphereGeometry(.38, 8, 6), piel); cn.position.y = 2.35; nino.add(cn);
+      const mn = new THREE.Mesh(new THREE.BoxGeometry(.6, .9, .7), M.amarillo); mn.position.set(-.55, 1.5, 0); nino.add(mn);
+      nino.position.set(.3, 0, 1.6); g.add(nino);
+    }
+    return g;
+  }
+  [.08, .22, .36, .5, .64, .78].forEach((u, k) => {
+    const p = cur.getPointAt(u), d = cur.getTangentAt(u);
+    const c = caminante(k);
+    c.rotation.y = -Math.atan2(d.z, d.x);              // miran hacia donde van
+    c.position.copy(p); c.position.y -= .6; c.position.z += (k % 2 ? 2.4 : -2.4);
+    c.scale.multiplyScalar(3.1); escena.add(sombra(c));
+  });
+  // la frontera en el Suchiate: un poste y la flecha hacia México
+  const fin = cur.getPointAt(1);
+  const poste = new THREE.Group();
+  const palo = new THREE.Mesh(new THREE.CylinderGeometry(.35, .35, 9, 6), M.crema); palo.position.y = 4.5; poste.add(palo);
+  const rotulo = new THREE.Mesh(new THREE.BoxGeometry(.3, 2.4, 5), M.crema); rotulo.position.y = 8.2; poste.add(rotulo);
+  const banda = new THREE.Mesh(new THREE.BoxGeometry(.32, .8, 5.02), M.azul); banda.position.y = 8.2; poste.add(banda);
+  const flecha = new THREE.Shape(); flecha.moveTo(0, -1); flecha.lineTo(4, -1); flecha.lineTo(4, -2.4); flecha.lineTo(7.4, 0); flecha.lineTo(4, 2.4); flecha.lineTo(4, 1); flecha.lineTo(0, 1); flecha.closePath();
+  const fl = new THREE.Mesh(new THREE.ExtrudeGeometry(flecha, { depth: .8, bevelEnabled: false }), M.acento);
+  fl.rotation.x = -Math.PI / 2; fl.rotation.z = Math.PI * .92; fl.position.set(-1.5, 1, 1); poste.add(fl);
+  poste.position.copy(fin); poste.scale.multiplyScalar(2.2); escena.add(sombra(poste));
+}
+
+// ---------- la cámara ----------
+const camara = new THREE.PerspectiveCamera(26, 1640 / 624, 5, 3000);
+const mira = new THREE.Vector3(X(-90.2), 0, Z(15.55));
+const dist = 830, elev = THREE.MathUtils.degToRad(47), azim = THREE.MathUtils.degToRad(-10);
+camara.position.set(mira.x + dist * Math.cos(elev) * Math.sin(azim), dist * Math.sin(elev), mira.z + dist * Math.cos(elev) * Math.cos(azim));
+camara.lookAt(mira);
+camara.setViewOffset(1640, 624, 165, 0, 1640, 624);  // el país a la izquierda del centro: la derecha es para las redes
+rnd.render(escena, camara);
+document.title = "lista";
+</script>
+</body>
+</html>

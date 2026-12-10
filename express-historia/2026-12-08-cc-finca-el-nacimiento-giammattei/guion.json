@@ -1,0 +1,211 @@
+{
+  "id": "express-cc-finca-el-nacimiento-giammattei",
+  "slug": "cc-finca-el-nacimiento-giammattei",
+  "hilo": "sesiones/express-cc-finca-el-nacimiento-giammattei/base",
+  "paleta": "cielo",
+  "duracion": "express_historia",
+  "duracion_s": 51.3,
+  "n_escenas": 5,
+  "musica": "corrupcion-judicial",
+  "voz": {
+    "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+    "nombre": "El Faraon 4",
+    "modelo": "eleven_multilingual_v2",
+    "idioma": "es"
+  },
+  "velocidad": 1.1,
+  "creditos_voz": 782,
+  "contexto_superior": "Finca El Nacimiento · 8 dic 2026",
+  "gancho": {
+    "familia": "resultado",
+    "visual": "foto",
+    "pantalla": "Giammattei la pierde",
+    "linea": "Finca El Nacimiento"
+  },
+  "ganchos": {
+    "elegido": null,
+    "segundo": null,
+    "candidatos": [
+      {
+        "id": "g1",
+        "familia": "resultado",
+        "visual": "foto",
+        "pantalla": "Pierde la devolución"
+      },
+      {
+        "id": "g2",
+        "familia": "paradoja",
+        "visual": "foto",
+        "pantalla": "Liberada y embargada"
+      },
+      {
+        "id": "g3",
+        "familia": "tu",
+        "visual": "foto",
+        "pantalla": "Finca sigue embargada"
+      },
+      {
+        "id": "g4",
+        "familia": "lugar",
+        "visual": "foto",
+        "pantalla": "Finca El Nacimiento"
+      },
+      {
+        "id": "g5",
+        "familia": "pregunta",
+        "visual": "foto",
+        "pantalla": "¿Cuánto vale esta finca?"
+      }
+    ],
+    "puntajes": null,
+    "version_b": false
+  },
+  "promesa": null,
+  "bisagra": null,
+  "critica": {
+    "veredicto": "corregir",
+    "vuelta": 1,
+    "puntajes": {
+      "gancho": 3,
+      "bucle": null,
+      "ritmo": null,
+      "flujo": 4,
+      "escala_humana": null,
+      "pago": null,
+      "cierre": 2
+    }
+  },
+  "escenas": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "tuit": null,
+      "plantilla": "gancho",
+      "enlace": null,
+      "golpe": null,
+      "cinetico": {
+        "pantalla": "Giammattei la pierde",
+        "linea": "Finca El Nacimiento"
+      },
+      "adivina": null,
+      "icono": null,
+      "pantalla": "Giammattei pierde la devolución de la finca El Nacimiento en Guatemala, este diciembre.",
+      "voz": "Giammattei pierde la devolución de la finca El Nacimiento en Guatemala, este diciembre.",
+      "dur": 5.477
+    },
+    {
+      "n": 2,
+      "tipo": "golpe",
+      "tuit": null,
+      "plantilla": "golpe",
+      "enlace": null,
+      "golpe": null,
+      "cinetico": {
+        "pantalla": "CC: el embargo sigue",
+        "linea": "Fallo unánime"
+      },
+      "adivina": null,
+      "icono": null,
+      "pantalla": "En un fallo unánime, la Corte de Constitucionalidad confirmó la protección que pidió el Ministerio Público y el embargo sigue, con datos hasta las once y doce de la mañana.",
+      "voz": "En un fallo unánime, la Corte de Constitucionalidad confirmó la protección que pidió el Ministerio Público y el embargo sigue, con datos hasta las once y doce de la mañana.",
+      "dur": 10.749
+    },
+    {
+      "n": 3,
+      "tipo": "golpe",
+      "tuit": null,
+      "plantilla": "golpe",
+      "enlace": "pero",
+      "golpe": null,
+      "cinetico": {
+        "pantalla": "Devolución en suspenso",
+        "linea": "Juez y Sala, en mayo"
+      },
+      "adivina": null,
+      "icono": null,
+      "pantalla": "En mayo, el juez Delmar González levantó el embargo y permitió devolverla. Pero una sala de Mayor Riesgo dejó en suspenso esa devolución.",
+      "voz": "En mayo, el juez Delmar González levantó el embargo y permitió devolverla. Pero una sala de Mayor Riesgo dejó en suspenso esa devolución.",
+      "dur": 9.657
+    },
+    {
+      "n": 4,
+      "tipo": "golpe",
+      "tuit": null,
+      "plantilla": "golpe",
+      "enlace": null,
+      "golpe": null,
+      "cinetico": {
+        "pantalla": "US$5 millones",
+        "linea": "Lo que vale la propiedad"
+      },
+      "adivina": null,
+      "icono": null,
+      "pantalla": "El Ministerio Público calcula que la propiedad vale 5 millones de dólares, y pidió antejuicio contra Giammattei por enriquecimiento ilícito y lavado de dinero.",
+      "voz": "El Ministerio Público calcula que la propiedad vale cinco millones de dólares, y pidió antejuicio contra Giammattei por enriquecimiento ilícito y lavado de dinero.",
+      "dur": 9.697
+    },
+    {
+      "n": 5,
+      "tipo": "cita",
+      "tuit": null,
+      "plantilla": "cita",
+      "enlace": "por eso",
+      "golpe": null,
+      "cinetico": null,
+      "adivina": null,
+      "icono": null,
+      "pantalla": "Según el Ministerio Público, no han variado las circunstancias que justificaron las medidas cautelares, y la investigación continúa.",
+      "voz": "Según el Ministerio Público, no han variado las circunstancias que justificaron las medidas cautelares, y la investigación continúa.",
+      "dur": 8.27
+    },
+    {
+      "n": 6,
+      "tipo": "cierre",
+      "tuit": null,
+      "plantilla": "cierre",
+      "enlace": null,
+      "golpe": null,
+      "cinetico": null,
+      "adivina": null,
+      "icono": null,
+      "pantalla": "Para los guatemaltecos, la finca sigue embargada mientras el MP investiga a Giammattei.",
+      "voz": "Para los guatemaltecos, la finca sigue embargada mientras el eme pe investiga a Giammattei.",
+      "dur": 8.38
+    }
+  ],
+  "cierre": {
+    "texto": "Para los guatemaltecos, la finca sigue embargada mientras el MP investiga a Giammattei.",
+    "final": "Para los guatemaltecos, la finca sigue embargada mientras el MP investiga a Giammattei.",
+    "resumen": [],
+    "tipo": "remate",
+    "forma": "consecuencia",
+    "consecuencia": {
+      "mecanismo": "quien",
+      "quien": "guatemaltecos",
+      "verbo": "sigue"
+    }
+  },
+  "caption": {
+    "tiktok": "La CC mantiene el embargo de la finca El Nacimiento, vinculada a Giammattei. Datos a las 11:12. #Guatemala #Giammattei #CC",
+    "instagram": "La Corte de Constitucionalidad confirmó el amparo del MP: la finca El Nacimiento, vinculada a Alejandro Giammattei, sigue embargada. Datos a las 11:12.\n#Guatemala #Giammattei #CorteDeConstitucionalidad",
+    "facebook": "La Corte de Constitucionalidad confirmó el amparo del Ministerio Público y la finca El Nacimiento, vinculada al expresidente Alejandro Giammattei, sigue embargada. Datos a las 11:12. #Guatemala #Giammattei",
+    "shorts": "Giammattei pierde la devolución de su finca\nLa CC mantiene el embargo de El Nacimiento. Datos a las 11:12. #Guatemala #Giammattei #Shorts"
+  },
+  "tipo": "express_historia",
+  "modo": "express",
+  "fecha": "2026-12-08",
+  "tema": "Giammattei pierde beneficio sobre finca El Nacimiento mientras la CC mantiene el embargo",
+  "aviso": "Preliminar · datos a las 11:12",
+  "fixture": false,
+  "evento": {
+    "tipo": "justicia",
+    "que": "La Corte de Constitucionalidad revocó la resolución que levantaba el embargo de la finca El Nacimiento, vinculada al expresidente Alejandro Giammattei, y el embargo sigue",
+    "cuando": "2026-12-08T10:39",
+    "donde": {
+      "nombre": "Santa María de Jesús, Sacatepéquez",
+      "depto": "Sacatepéquez"
+    },
+    "corte": "2026-12-08T11:12",
+    "minutos": 23
+  }
+}

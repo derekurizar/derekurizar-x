@@ -1,0 +1,44 @@
+{
+ "tipo": "ubicacion",
+ "clase": "pieza",
+ "cuando": "dónde queda un lugar: el país con sus 22 departamentos, el del lugar se enciende y la cámara baja al punto (todo momento pais sin mapa_razon)",
+ "parametros": {
+  "departamento": {
+   "tipo": "texto",
+   "requerido": true,
+   "capa": "divisiones",
+   "descripcion": "el departamento del lugar (GT01–GT22: `video3d.py mapa ids`); se enciende con un evento `mapear` accion encender, unidades [gt14]"
+  },
+  "tambien": {
+   "tipo": "lista",
+   "requerido": false,
+   "min": 1,
+   "descripcion": "hasta 2 departamentos más (GT01–GT22) cuando la voz nombra lugares de departamentos distintos (Antigua y la capital): también van al acento cuando su `mapear` los enciende"
+  }
+ },
+ "escalas": [
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "capas": [
+  "divisiones"
+ ],
+ "usa": [
+  "mapadato"
+ ],
+ "nivel": "fondo",
+ "contiene": [
+  "los 22 departamentos sobre el relieve, en gris, cada uno con su borde en el color del fondo",
+  "el departamento del lugar, que al encenderse pasa al acento con su contorno claro y emite luz",
+  "los demás se atenúan cuando el suyo se enciende"
+ ],
+ "animado": "nada por sí sola: un evento mapear (accion encender, unidades [su id]) enciende el departamento cuando la voz lo nombra",
+ "gente": false,
+ "ejemplo": {
+  "id": "ubicacion",
+  "tipo": "ubicacion",
+  "departamento": "GT14"
+ }
+}

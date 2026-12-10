@@ -1093,6 +1093,165 @@
           "creditos_voz": 2588
         }
       ]
+    },
+    {
+      "id": "2026-12-08-presupuesto-2027-codedes-salud-educacion",
+      "slug": "presupuesto-2027-codedes-salud-educacion",
+      "tema": "Presupuesto 2027: los Codedes suben y Salud y Educación bajan",
+      "motor": "historia",
+      "fecha": "2026-12-08",
+      "carpeta": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion",
+      "n_partes": 3,
+      "paleta": "obsidiana",
+      "musica": "obsidiana-1",
+      "version_plan": 7,
+      "estado": "completa",
+      "partes": [
+        {
+          "n": 1,
+          "titulo": "La madrugada de las tijeras",
+          "estado": "entregada",
+          "ruta": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion/parte-1",
+          "duracion_s": 169.0,
+          "musica": "obsidiana-1",
+          "frases": {
+            "promesa": "Si había que gastar menos, ¿quién se quedó con más?",
+            "promesa_forma": "pregunta",
+            "bisagra": "Pero no todo se recortó: una partida del mismo decreto quedó a salvo de las tijeras.",
+            "bisagra_forma": "presagio",
+            "gancho": "Achicaron el presupuesto de Guatemala.",
+            "aperturas": [
+              "La cuenta va en",
+              "Todo empezó el veinticuatro",
+              "Entonces, con una moción",
+              "Ese decreto recortó diecinueve",
+              "Pero las tijeras no",
+              "Peor le fue a",
+              "Al día siguiente, el",
+              "Pero no todo se",
+              "El Congreso le reservó",
+              "Otros, en cambio, recibieron",
+              "Ese mismo veinticinco de",
+              "Salud, Educación y Desarrollo"
+            ],
+            "segun": 0,
+            "aperturas_atribuidas": 0,
+            "pregunta": "¿Quién decide en qué obra termina ese dinero?",
+            "cierre": "¿Quién decide en qué obra termina ese dinero?",
+            "cierre_tipo": "pregunta",
+            "cierre_forma": "puente",
+            "cierre_mecanismo": null,
+            "familia": "paradoja",
+            "visual": "foto",
+            "animaciones": [
+              "recorte-columnas"
+            ],
+            "gancho_elegido_por": "usuario",
+            "gancho_recomendado": "g3",
+            "gancho_id": "g3",
+            "cierre_elegido_por": "usuario",
+            "cierre_recomendado": "c1",
+            "cierre_id": "c1"
+          },
+          "creditos_voz": 2693.73
+        },
+        {
+          "n": 2,
+          "titulo": "Los Codedes, los que ganaron",
+          "estado": "entregada",
+          "ruta": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion/parte-2",
+          "duracion_s": 159.2,
+          "musica": "obsidiana-1",
+          "frases": {
+            "promesa": "Es dinero para obras en todo el país, pero no a todos les toca igual.",
+            "promesa_forma": "contradiccion",
+            "bisagra": "Pero los diputados no solo cambiaron la cifra.",
+            "bisagra_forma": "presagio",
+            "gancho": "Hubo quienes ganaron con el presupuesto de Guatemala.",
+            "aperturas": [
+              "Los consejos Codedes trabajan",
+              "En noviembre de dos",
+              "Entre dos mil veinticuatro",
+              "Pero tener el dinero",
+              "Al veinticuatro de noviembre",
+              "Pero los diputados no",
+              "Y en el mismo",
+              "Dos días después del",
+              "Según el Icefi, Sanarate,",
+              "El dos de diciembre,",
+              "Mientras tanto, el Cacif,",
+              "Los Codedes salieron ganando"
+            ],
+            "segun": 1,
+            "aperturas_atribuidas": 1,
+            "pregunta": "¿Podía él frenar ese presupuesto?",
+            "cierre": "¿Podía él frenar ese presupuesto?",
+            "cierre_tipo": "pregunta",
+            "cierre_forma": "puente",
+            "cierre_mecanismo": null,
+            "familia": "misterio",
+            "visual": "foto",
+            "animaciones": [
+              "recorte-columnas"
+            ],
+            "gancho_elegido_por": "usuario",
+            "gancho_recomendado": "g3",
+            "gancho_id": "g3",
+            "cierre_elegido_por": "usuario",
+            "cierre_recomendado": "c1",
+            "cierre_id": "c1"
+          },
+          "creditos_voz": 2513.74
+        },
+        {
+          "n": 3,
+          "titulo": "El veto y enero",
+          "estado": "entregada",
+          "ruta": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion/parte-3",
+          "duracion_s": 163.5,
+          "musica": "obsidiana-1",
+          "frases": {
+            "promesa": "En 2027, el país arranca con el presupuesto nuevo o con el de 2026.",
+            "promesa_forma": "reloj",
+            "bisagra": "Pero un veto se puede vencer con votos",
+            "bisagra_forma": "apuesta",
+            "gancho": "Giracca habla de más de trescientos institutos.",
+            "aperturas": [
+              "Pero los diputados no",
+              "El veinticinco de noviembre,",
+              "Al día siguiente, Arévalo",
+              "Entonces los ministros sacaron",
+              "Y el ministro Menkos",
+              "Y Arévalo dijo que",
+              "Pero un veto se",
+              "El tres de diciembre,",
+              "Pero el veto no",
+              "Mientras tanto, según constitucionalistas,",
+              "La serie, desde el",
+              "Las objeciones ya se"
+            ],
+            "segun": 1,
+            "aperturas_atribuidas": 0,
+            "pregunta": "Lo que tendrán los hospitales y las escuelas en 2027 lo decide el Congreso.",
+            "cierre": "Lo que tendrán los hospitales y las escuelas en 2027 lo decide el Congreso.",
+            "cierre_tipo": "remate",
+            "cierre_forma": "quien_decide",
+            "cierre_mecanismo": null,
+            "familia": "personaje",
+            "visual": "foto",
+            "animaciones": [
+              "cronologia"
+            ],
+            "gancho_elegido_por": "usuario",
+            "gancho_recomendado": "g3",
+            "gancho_id": "g3",
+            "cierre_elegido_por": "usuario",
+            "cierre_recomendado": "c1",
+            "cierre_id": "c1"
+          },
+          "creditos_voz": 2752.73
+        }
+      ]
     }
   ]
 }

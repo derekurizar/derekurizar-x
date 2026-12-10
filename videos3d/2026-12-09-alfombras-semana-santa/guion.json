@@ -1,0 +1,1899 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "paso",
+      "secuencia": 1,
+      "protagonista": "alfombra-paso",
+      "texto": "En Guatemala, una procesión deshace a su paso una alfombra de doce horas.",
+      "titular": {
+        "kicker": "ALFOMBRAS DE SEMANA SANTA · ESQUEMA",
+        "texto": "12 horas de trabajo, deshechas al paso"
+      },
+      "camara": [
+        {
+          "mira": [
+            8.0,
+            0.0
+          ],
+          "dist_m": 25,
+          "azimut": -60,
+          "elevacion": 38
+        },
+        {
+          "al": "fin",
+          "mira": [
+            12.0,
+            0.0
+          ],
+          "dist_m": 24,
+          "azimut": -52,
+          "elevacion": 42
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 24,
+          "tipo": "procesion",
+          "pieza": "alfombra-paso",
+          "desde": "alfombra-paso.inicio",
+          "hacia": "alfombra-paso.fin",
+          "cargadores": 20,
+          "acompanantes": 10,
+          "publico": 24,
+          "mujeres": 0.4,
+          "con_limpieza": true,
+          "semilla": 1,
+          "sfx": "impacto"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "doce horas",
+          "valor": "12",
+          "rotulo": "horas de trabajo",
+          "cifra": "alfombras-c03",
+          "fuente": "Prensa Libre",
+          "dura": 2.6
+        }
+      ],
+      "hechos_voz": [
+        "alfombras-h22",
+        "alfombras-h07"
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "promesa",
+      "acto": 1,
+      "mundo": "paso",
+      "secuencia": 1,
+      "texto": "Esa alfombra de aserrín se tiende para que la pisen. ¿Para qué tanto trabajo, entonces?",
+      "camara": [
+        {
+          "dice": "se tiende para que la pisen",
+          "mira": [
+            16.0,
+            0.0
+          ],
+          "dist_m": 20,
+          "azimut": -72,
+          "elevacion": 30
+        },
+        {
+          "al": "fin",
+          "mira": [
+            20.0,
+            0.0
+          ],
+          "dist_m": 22,
+          "azimut": -90,
+          "elevacion": 32
+        }
+      ],
+      "hechos": [
+        "visual-paso-h03",
+        "alfombras-h22"
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "contexto",
+      "acto": 1,
+      "mundo": "paso",
+      "secuencia": 1,
+      "texto": "Desde dos mil veintidós, la Semana Santa de Guatemala es patrimonio cultural inmaterial de la humanidad, y la Unesco nombra entre sus prácticas los tapices de flores.",
+      "camara": [
+        {
+          "dice": "la Semana Santa de Guatemala",
+          "mira": [
+            22.0,
+            0.0
+          ],
+          "dist_m": 28,
+          "azimut": -90,
+          "elevacion": 58
+        },
+        {
+          "dice": "los tapices de flores",
+          "mira": "alfombra-paso.fin",
+          "dist_m": 30,
+          "azimut": -85,
+          "elevacion": 84
+        },
+        {
+          "al": "fin",
+          "mira": [
+            24.0,
+            0.0
+          ],
+          "dist_m": 34,
+          "azimut": -80,
+          "elevacion": 70
+        }
+      ],
+      "eventos": [],
+      "cifras": [
+        {
+          "dice": "dos mil veintidós",
+          "valor": "2022",
+          "rotulo": "patrimonio inmaterial de la humanidad",
+          "cifra": "anio-2022",
+          "fuente": "Unesco"
+        }
+      ],
+      "hechos": [
+        "alfombras-h01"
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "lugar",
+      "acto": 1,
+      "mundo": "pais",
+      "transicion": "fundido",
+      "secuencia": 2,
+      "texto": "Esta tradición se ve en las calles de Antigua Guatemala y de la capital.",
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78
+        },
+        {
+          "dice": "las",
+          "al": "inicio",
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.62,
+            14.4
+          ],
+          "dist_km": 260,
+          "azimut": 0,
+          "elevacion": 62
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Antigua Guatemala",
+          "tipo": "resaltar",
+          "lugar": "antigua-guatemala",
+          "dur": 2,
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "la capital",
+          "tipo": "resaltar",
+          "lugar": "guatemala",
+          "dur": 2
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "ubic",
+          "accion": "encender",
+          "unidades": [
+            "gt03"
+          ],
+          "dice": "Antigua",
+          "dur": 0.6
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "ubic",
+          "accion": "encender",
+          "unidades": [
+            "gt03",
+            "gt01"
+          ],
+          "dice": "capital",
+          "dur": 0.4
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "antigua-guatemala",
+          "texto": "Antigua Guatemala",
+          "dice": "Antigua Guatemala",
+          "sub": "Sacatepéquez",
+          "alto": 60
+        },
+        {
+          "lugar": "guatemala",
+          "texto": "Ciudad de Guatemala",
+          "dice": "Antigua Guatemala",
+          "alto": 200
+        }
+      ],
+      "hechos": [
+        "alfombras-h07",
+        "alfombras-h14"
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "mecanismo",
+      "acto": 2,
+      "mundo": "taller",
+      "transicion": "fundido",
+      "secuencia": 2,
+      "texto": "Todo empieza en un taller. Un moldero cuenta que dibuja el boceto en cartón en unas cuatro horas. Después, tarda dos más en calarlo.",
+      "camara": [
+        {
+          "mira": "taller.mesa",
+          "dist_m": 17,
+          "azimut": -15,
+          "elevacion": 36
+        },
+        {
+          "dice": "dibuja el boceto",
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 13,
+          "azimut": -5,
+          "elevacion": 36,
+          "para": true
+        },
+        {
+          "dice": "Después, tarda",
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 12,
+          "azimut": 10,
+          "elevacion": 34
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "dibuja el boceto",
+          "tipo": "fase",
+          "pieza": "taller",
+          "nombre": "boceto",
+          "de": 0,
+          "a": 1,
+          "dur": 3,
+          "sfx": "papel"
+        },
+        {
+          "dice": "Después, tarda",
+          "tipo": "fase",
+          "pieza": "taller",
+          "nombre": "calado",
+          "de": 0,
+          "a": 1,
+          "dur": 3
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "taller.mesa",
+          "texto": "Un taller de moldes",
+          "dura": 2.0
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "cuatro horas",
+          "valor": "4",
+          "rotulo": "horas de boceto",
+          "cifra": "alfombras-c06",
+          "fuente": "AGN",
+          "dura": 1.8
+        },
+        {
+          "dice": "dos más",
+          "valor": "2",
+          "rotulo": "horas más de calado",
+          "cifra": "alfombras-c07",
+          "fuente": "AGN",
+          "dura": 3.2
+        }
+      ],
+      "hechos": [
+        "alfombras-h05"
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "mecanismo",
+      "acto": 2,
+      "mundo": "taller",
+      "secuencia": 2,
+      "texto": "Un molde de centro puede costar sesenta quetzales, y uno complicado puede llevar siete horas. Quienes los hacen dicen que trabajan en ellos unos diez meses al año.",
+      "camara": [
+        {
+          "mira": "taller.molde-centro",
+          "dist_m": 9,
+          "azimut": 15,
+          "elevacion": 30
+        },
+        {
+          "dice": "Quienes los hacen",
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 14,
+          "azimut": 25,
+          "elevacion": 26
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Un molde de centro",
+          "tipo": "resaltar",
+          "lugar": "taller.molde-centro",
+          "dur": 2.5
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "sesenta quetzales",
+          "valor": "Q60",
+          "rotulo": "un molde de centro",
+          "cifra": "alfombras-c10",
+          "fuente": "Prensa Libre",
+          "dura": 2.6
+        },
+        {
+          "dice": "siete horas",
+          "valor": "7",
+          "rotulo": "horas, un molde complicado",
+          "cifra": "alfombras-c08",
+          "fuente": "Prensa Libre",
+          "dura": 3.1
+        },
+        {
+          "dice": "diez meses",
+          "valor": "10",
+          "rotulo": "meses al año, dicen dos molderos",
+          "cifra": "alfombras-c21",
+          "dura": 3,
+          "fuente": "AGN · Prensa Libre"
+        }
+      ],
+      "hechos": [
+        "alfombras-h06",
+        "alfombras-h25"
+      ],
+      "marcas": [
+        {
+          "dice": "Un molde de centro",
+          "lugar": "taller.molde-centro",
+          "texto": "Molde de centro",
+          "hasta_dice": "Quienes los hacen"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "mecanismo",
+      "acto": 2,
+      "mundo": "taller",
+      "secuencia": 2,
+      "texto": "El aserrín se cierne y se tiñe con anilina, agua caliente y sal, que fija el color.",
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 12,
+          "azimut": 30,
+          "elevacion": 32
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 11,
+          "azimut": 35,
+          "elevacion": 40
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "se tiñe",
+          "tipo": "fase",
+          "pieza": "taller",
+          "nombre": "tenido",
+          "de": 0,
+          "a": 1,
+          "dur": 4
+        }
+      ],
+      "hechos": [
+        "alfombras-h03",
+        "alfombras-h19"
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "mecanismo",
+      "acto": 2,
+      "mundo": "calle",
+      "transicion": "fundido",
+      "secuencia": 3,
+      "texto": "La familia Montiel tiende la suya en la Calle Ancha de los Herreros, en Antigua: treinta y dos metros de largo por cuatro de ancho. Usa unos veinticinco sacos de aserrín de pino y unos diez de arena blanca, cernida y pintada.",
+      "camara": [
+        {
+          "mira": "alfombra.centro",
+          "dist_m": 24,
+          "azimut": -70,
+          "elevacion": 40
+        },
+        {
+          "mira": "alfombra.sacos",
+          "dist_m": 8,
+          "azimut": -40,
+          "elevacion": 28,
+          "dice": "veinticinco sacos"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "alfombra.centro",
+          "texto": "Una calle empedrada",
+          "dura": 2.4
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "treinta y dos metros",
+          "valor": "32",
+          "rotulo": "metros de largo por cuatro de ancho",
+          "cifra": "alfombras-c01",
+          "fuente": "Prensa Libre",
+          "dura": 3.0
+        },
+        {
+          "dice": "veinticinco sacos",
+          "valor": "25",
+          "rotulo": "sacos de aserrín, y diez de arena",
+          "cifra": "alfombras-c04",
+          "fuente": "Prensa Libre",
+          "dura": 3.0
+        }
+      ],
+      "hechos": [
+        "alfombras-h07",
+        "alfombras-h08"
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "mecanismo",
+      "acto": 2,
+      "mundo": "calle",
+      "secuencia": 3,
+      "texto": "El método se repite en muchas calles: se marca el área con tiza y se cierra con tablones e hilo. Luego se extiende una capa pareja de aserrín, se alisa y se rocía con agua para que se compacte y el viento no se la lleve.",
+      "camara": [
+        {
+          "mira": "alfombra.inicio",
+          "dist_m": 12,
+          "azimut": -60,
+          "elevacion": 34
+        },
+        {
+          "mira": "alfombra.centro",
+          "dist_m": 10,
+          "azimut": -80,
+          "elevacion": 30,
+          "dice": "Luego se extiende"
+        },
+        {
+          "mira": "alfombra.centro",
+          "dist_m": 9,
+          "azimut": -100,
+          "elevacion": 28,
+          "dice": "se rocía con agua"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "se marca el área",
+          "tipo": "fase",
+          "pieza": "alfombra",
+          "nombre": "marcar",
+          "de": 0,
+          "a": 1,
+          "dur": 4
+        },
+        {
+          "dice": "Luego se extiende",
+          "tipo": "fase",
+          "pieza": "alfombra",
+          "nombre": "base",
+          "de": 0,
+          "a": 1,
+          "dur": 4
+        },
+        {
+          "dice": "se rocía con agua",
+          "tipo": "fase",
+          "pieza": "alfombra",
+          "nombre": "rociar",
+          "de": 0,
+          "a": 1,
+          "dur": 3
+        }
+      ],
+      "hechos": [
+        "alfombras-h02",
+        "alfombras-h04",
+        "alfombras-h21"
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "mecanismo",
+      "acto": 2,
+      "mundo": "calle",
+      "secuencia": 3,
+      "texto": "Encima va el molde: se rellena de aserrín de colores y, al levantarlo, aparece la figura. Al centro van los moldes grandes; a los lados, las guardas y las esquineras.",
+      "camara": [
+        {
+          "mira": "alfombra.centro",
+          "dist_m": 7,
+          "azimut": -70,
+          "elevacion": 40
+        },
+        {
+          "mira": "alfombra.centro",
+          "dist_m": 18,
+          "azimut": -90,
+          "elevacion": 80,
+          "dice": "Al centro van"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Encima va el molde",
+          "tipo": "fase",
+          "pieza": "alfombra",
+          "nombre": "moldes",
+          "de": 0,
+          "a": 1,
+          "dur": 6,
+          "sfx": "roce"
+        },
+        {
+          "dice": "Al centro van",
+          "tipo": "resaltar",
+          "lugar": "alfombra.centro",
+          "dur": 2
+        },
+        {
+          "dice": "las guardas",
+          "tipo": "resaltar",
+          "lugar": "alfombra.guarda",
+          "dur": 1.5
+        },
+        {
+          "dice": "las esquineras",
+          "tipo": "resaltar",
+          "lugar": "alfombra.esquinera",
+          "dur": 1.5
+        }
+      ],
+      "hechos": [
+        "alfombras-h20",
+        "alfombras-h08"
+      ],
+      "marcas": [
+        {
+          "dice": "Al centro van",
+          "lugar": "alfombra.centro",
+          "texto": "Centro",
+          "dura": 1.8
+        },
+        {
+          "dice": "las guardas",
+          "lugar": "alfombra.guarda",
+          "texto": "Guardas y esquineras"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "mecanismo",
+      "acto": 2,
+      "mundo": "calle",
+      "secuencia": 3,
+      "texto": "Los Montiel lo pagan todo y rechazan patrocinios con logotipo. «Lo nuestro es un acto de fe, no un espectáculo», dice Luis Alberto Montiel.",
+      "camara": [
+        {
+          "mira": "alfombra.esquinera",
+          "dist_m": 22,
+          "azimut": -130,
+          "elevacion": 30
+        },
+        {
+          "dice": "rechazan patrocinios",
+          "mira": "alfombra.centro",
+          "dist_m": 12,
+          "azimut": -150,
+          "elevacion": 34
+        },
+        {
+          "dice": "dice Luis Alberto Montiel",
+          "al": "fin",
+          "mira": "alfombra.centro",
+          "dist_m": 22,
+          "azimut": -160,
+          "elevacion": 44
+        }
+      ],
+      "hechos": [
+        "alfombras-h10"
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "escala",
+      "acto": 2,
+      "mundo": "capital",
+      "transicion": "fundido",
+      "secuencia": 4,
+      "texto": "En la capital, la escala es otra. Para un Viernes Santo, la Municipalidad, la Arquidiócesis y la iglesia El Calvario anunciaron una de tres punto cinco kilómetros por dos metros.",
+      "camara": [
+        {
+          "mira": "alfombra-larga.inicio",
+          "dist_m": 30,
+          "azimut": -60,
+          "elevacion": 30
+        },
+        {
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "dist_m": 120,
+          "azimut": -80,
+          "elevacion": 26,
+          "dice": "tres punto cinco kilómetros",
+          "mira_lev_m": 3
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "alfombra-larga.inicio",
+          "texto": "Una avenida del centro",
+          "hasta_dice": "anunciaron"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "tres punto cinco kilómetros",
+          "valor": "3.5 km",
+          "rotulo": "por dos metros de ancho",
+          "cifra": "alfombras-c11",
+          "dura": 2.8
+        }
+      ],
+      "hechos": [
+        "alfombras-h14"
+      ]
+    },
+    {
+      "n": 13,
+      "tipo": "escala",
+      "acto": 2,
+      "mundo": "capital",
+      "secuencia": 4,
+      "texto": "El trabajo empezó a las diez de la mañana, para la procesión de esa tarde.",
+      "camara": [
+        {
+          "mira": "alfombra-larga.centro",
+          "dist_m": 40,
+          "azimut": -80,
+          "elevacion": 34
+        },
+        {
+          "mira": "alfombra-larga.centro",
+          "dist_m": 25,
+          "azimut": -110,
+          "elevacion": 30,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "El trabajo empezó",
+          "tipo": "fase",
+          "pieza": "alfombra-larga",
+          "nombre": "moldes",
+          "de": 0.3,
+          "a": 0.8,
+          "dur": 4
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "las diez de la mañana",
+          "valor": "10:00",
+          "rotulo": "empieza el trabajo",
+          "cifra": "alfombras-c18"
+        }
+      ],
+      "hechos": [
+        "alfombras-h23"
+      ]
+    },
+    {
+      "n": 14,
+      "tipo": "giro",
+      "acto": 3,
+      "mundo": "merced",
+      "transicion": "fundido",
+      "secuencia": 5,
+      "texto": "La de los Montiel es para el paso de Jesús Nazareno de La Merced. Los cargadores caminan encima, y lo que tomó horas queda deshecho bajo sus pasos. Detrás viene una cuadrilla que barre los restos enseguida.",
+      "camara": [
+        {
+          "mira": "alfombra-merced.centro",
+          "dist_m": 22,
+          "azimut": -60,
+          "elevacion": 30
+        },
+        {
+          "dice": "Los cargadores caminan encima",
+          "mira": "alfombra-merced.centro",
+          "dist_m": 16,
+          "azimut": -65,
+          "elevacion": 26
+        },
+        {
+          "dice": "Detrás viene una cuadrilla",
+          "mira": "alfombra-merced.fin",
+          "dist_m": 16,
+          "azimut": -110,
+          "elevacion": 30
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.1,
+          "tipo": "procesion",
+          "pieza": "alfombra-merced",
+          "desde": "alfombra-merced.inicio",
+          "hacia": "alfombra-merced.fin",
+          "cargadores": 20,
+          "acompanantes": 10,
+          "publico": 24,
+          "mujeres": 0.4,
+          "con_limpieza": true,
+          "semilla": 2,
+          "hasta_dice": "barre los restos enseguida",
+          "sfx": "grave"
+        }
+      ],
+      "hechos": [
+        "alfombras-h07",
+        "alfombras-h22",
+        "visual-paso-h02"
+      ],
+      "marcas": [
+        {
+          "lugar": "alfombra-merced.centro",
+          "texto": "El paso de la procesión",
+          "dura": 2.6
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "tipo": "cierre",
+      "acto": 3,
+      "mundo": "paso",
+      "secuencia": 5,
+      "texto": "Un alfombrero lo explica: se hace para agradecer a la imagen que pasa frente a la casa.",
+      "invitacion": "Sígueme: en la tercera parte, los hombres que bajan girando desde lo alto de un palo en Joyabaj.",
+      "final": "Doce horas de aserrín para dar las gracias al paso.",
+      "camara": [
+        {
+          "mira": [
+            16.0,
+            0.0
+          ],
+          "dist_m": 16,
+          "azimut": -80,
+          "elevacion": 30
+        },
+        {
+          "dice": "se hace para agradecer",
+          "mira": [
+            12.0,
+            0.0
+          ],
+          "dist_m": 20,
+          "azimut": -66,
+          "elevacion": 36
+        },
+        {
+          "al": "fin",
+          "mira": [
+            8.0,
+            0.0
+          ],
+          "dist_m": 25,
+          "azimut": -60,
+          "elevacion": 38
+        }
+      ],
+      "hechos": [
+        "alfombras-h11"
+      ],
+      "eventos": [
+        {
+          "dice": "agradecer a la imagen",
+          "tipo": "resaltar",
+          "lugar": "alfombra-paso.centro",
+          "dur": 2
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "color",
+    "elegido_por_usuario": true,
+    "confianza": "alta",
+    "razon": "El estilo lo eligió el usuario: color en todos los mundos, el mismo de la parte 1 de la serie, para que el aserrín teñido sea lo que se lee."
+  },
+  "idea_visual": "Una alfombra de aserrín de colores sobre el empedrado es lo único en acento: la vemos nacer capa por capa y molde por molde, y la procesión la borra a su paso.",
+  "protagonista": "alfombra",
+  "mundos": {
+    "paso": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "semilla": 12,
+      "tamano_m": 600,
+      "manzana_m": 60,
+      "altura_max_m": 8,
+      "horizonte": "montanas",
+      "estilo": "color",
+      "sonido": "amb-noche",
+      "piezas": [
+        {
+          "id": "alfombra-paso",
+          "tipo": "callealfombra",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "fondo": "colonial",
+          "largo_m": 32,
+          "ancho_m": 4,
+          "personas": 0,
+          "mujeres": 0.4,
+          "agentes": 0,
+          "limpieza": false,
+          "faroles": false,
+          "colores": 6,
+          "fase_inicial": "terminada",
+          "avance": 1,
+          "semilla": 3
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.5,
+          "radio_m": 200,
+          "semilla": 4
+        },
+        {
+          "id": "fiel1",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "pose": "de_pie",
+          "lugar": "alfombra-paso.fin",
+          "lado_m": 3.4,
+          "rumbo": 180,
+          "variante": 1
+        },
+        {
+          "id": "fiel2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "alfombra-paso.fin",
+          "lado_m": -3.4,
+          "rumbo": 180,
+          "variante": 2
+        }
+      ],
+      "protagonista": "alfombra-paso",
+      "escena": {
+        "que_pasa": "una procesión avanza por una calle empedrada sobre una alfombra de aserrín terminada; a su paso la alfombra queda deshecha y una cuadrilla barre los restos enseguida",
+        "quien": "cargadores con túnica que llevan las andas, fieles que miran a los lados, la cuadrilla de limpieza",
+        "con_que": "andas con una imagen en silueta, escobas y palas, la alfombra de aserrín de colores",
+        "se_mueve": "el cortejo avanza sobre la alfombra, el aserrín queda revuelto bajo los pies, la cuadrilla barre detrás",
+        "sostiene": [
+          {
+            "que": "la procesión pasa sobre la alfombra terminada; la alfombra se hizo para que pasen las andas",
+            "hecho": "visual-paso-h03"
+          },
+          {
+            "que": "cargadores con túnica que llevan una gran anda con una imagen sin rostro",
+            "hecho": "visual-paso-h01"
+          },
+          {
+            "que": "cuadrilla pegada al cortejo que barre los restos con escobas y palas",
+            "hecho": "visual-paso-h02"
+          },
+          {
+            "que": "calle empedrada de paredes de colores, volcanes y cerros al fondo",
+            "hecho": "visual-paso-h04"
+          },
+          {
+            "que": "calle sin tráfico, solo gente a pie",
+            "hecho": "visual-paso-h05"
+          },
+          {
+            "que": "al pasar la procesión la alfombra queda destruida y la barren enseguida",
+            "hecho": "alfombras-h22"
+          },
+          {
+            "que": "la alfombra de los Montiel es para el paso de Jesús Nazareno de La Merced",
+            "hecho": "alfombras-h07"
+          },
+          {
+            "que": "la forma de las andas, el color de las túnicas, el número de cargadores y la luz de la calle",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Mundo del gancho y del cierre. Sin hora: la del paso por la Calle Ancha no está respaldada (visual-calle-h11) y el estilo color no la dibuja. Nadie con rostro; la imagen de las andas es una silueta."
+    },
+    "pais": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "ubic",
+          "tipo": "ubicacion",
+          "departamento": "GT03",
+          "tambien": [
+            "GT01"
+          ]
+        }
+      ],
+      "protagonista": "frontera",
+      "notas": "El mismo mundo pais de la parte 1 (set guatemala, frontera, estilo color). Un momento: dice dónde (Antigua Guatemala y la capital)."
+    },
+    "taller": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "semilla": 31,
+      "tamano_m": 300,
+      "horizonte": "montanas",
+      "estilo": "color",
+      "sonido": "amb-pueblo",
+      "piezas": [
+        {
+          "id": "taller",
+          "tipo": "tallermoldes",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "boceto": 0,
+          "calado": 0,
+          "tenido": 0,
+          "colores": 5,
+          "personas": 4,
+          "mujeres": 2,
+          "material": "carton",
+          "moldes": "recostados",
+          "semilla": 1
+        }
+      ],
+      "protagonista": "taller",
+      "escena": {
+        "que_pasa": "en el cuarto de un taller se dibuja el boceto de un molde en cartón y se cala; al lado se cierne el aserrín y se tiñe en varios colores antes de llevarlo a la calle",
+        "quien": "el moldero que dibuja y cala, otra persona que cierne y tiñe",
+        "con_que": "pliegos de cartón, lápiz, sierra, cernidor, recipientes genéricos de tinte, montones de aserrín de colores, moldes de varios tamaños recostados",
+        "se_mueve": "el lápiz traza el boceto, la sierra recorre la línea, el cernidor va y viene, el aserrín toma color",
+        "sostiene": [
+          {
+            "que": "cuarto pequeño donde el moldero corta diseños en pliegos de cartón",
+            "hecho": "visual-taller-h01"
+          },
+          {
+            "que": "moldes hechos meses antes",
+            "hecho": "visual-taller-h03"
+          },
+          {
+            "que": "primero se cierne el aserrín y luego se tiñe en varios colores",
+            "hecho": "visual-taller-h04"
+          },
+          {
+            "que": "moldes de distintos tamaños, grande de centro y chicos de orilla",
+            "hecho": "visual-taller-h05"
+          },
+          {
+            "que": "boceto 4 horas y calado 2 horas",
+            "hecho": "alfombras-h05"
+          },
+          {
+            "que": "sierra caladora eléctrica",
+            "hecho": "alfombras-h09"
+          },
+          {
+            "que": "tinte con agua caliente y sal",
+            "hecho": "alfombras-h03"
+          },
+          {
+            "que": "anilina",
+            "hecho": "alfombras-h19"
+          },
+          {
+            "que": "los recipientes del tinte, la forma del cuarto y cuántos trabajan",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Esquema: taller genérico, sin nombre. Sin hora (estilo color). Los recipientes no se afirman como toneles; los moldes van recostados."
+    },
+    "calle": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "semilla": 7,
+      "tamano_m": 600,
+      "manzana_m": 60,
+      "altura_max_m": 8,
+      "horizonte": "montanas",
+      "estilo": "color",
+      "sonido": "amb-pueblo",
+      "piezas": [
+        {
+          "id": "alfombra",
+          "tipo": "callealfombra",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "fondo": "colonial",
+          "largo_m": 32,
+          "ancho_m": 4,
+          "personas": 7,
+          "mujeres": 0.4,
+          "agentes": 0,
+          "limpieza": false,
+          "faroles": false,
+          "colores": 6,
+          "fase_inicial": "marcar",
+          "avance": 0,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.4,
+          "radio_m": 200,
+          "semilla": 9
+        }
+      ],
+      "protagonista": "alfombra",
+      "escena": {
+        "que_pasa": "una familia tiende su alfombra en una calle empedrada: marca el área y la cierra con tablones e hilo, extiende y alisa la capa de aserrín, la rocía, pone los moldes, los rellena y al levantarlos aparece la figura",
+        "quien": "familiares y vecinos de varias edades, en cuclillas y de pie",
+        "con_que": "tiza, tablones, hilo, sacos de aserrín y de arena, rociador, moldes de cartón",
+        "se_mueve": "el área se marca, la capa de aserrín cae y se alisa, el rocío la oscurece, los moldes bajan, se rellenan y suben dejando la figura",
+        "sostiene": [
+          {
+            "que": "calle colonial empedrada genérica",
+            "hecho": "visual-calle-h01"
+          },
+          {
+            "que": "marcar con tiza y delimitar con tablones e hilo",
+            "hecho": "alfombras-h02"
+          },
+          {
+            "que": "capa uniforme alisada y rociada, luego plantillas",
+            "hecho": "visual-calle-h04"
+          },
+          {
+            "que": "se rocía para que no se lo lleve el viento",
+            "hecho": "alfombras-h21"
+          },
+          {
+            "que": "aserrín teñido en azules, morados, rojos, naranjas y verdes",
+            "hecho": "visual-calle-h07"
+          },
+          {
+            "que": "grupo de familiares y vecinos de varias edades",
+            "hecho": "visual-calle-h09"
+          },
+          {
+            "que": "molde puesto, relleno y levantado deja la figura",
+            "hecho": "alfombras-h20"
+          },
+          {
+            "que": "32 por 4 m, centro, guardas y esquineras",
+            "hecho": "visual-calle-h05"
+          },
+          {
+            "que": "25 sacos de aserrín y 10 de arena",
+            "hecho": "alfombras-h08"
+          },
+          {
+            "que": "el diseño de la figura, sus colores, las fachadas y cuántas personas trabajan",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Esquema de calle colonial genérica; la voz nombra la Calle Ancha de los Herreros, la pantalla no (M3D12). Sin hora: ninguna fuente da cuándo la tienden los Montiel."
+    },
+    "capital": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "semilla": 21,
+      "tamano_m": 4000,
+      "manzana_m": 110,
+      "altura_max_m": 40,
+      "horizonte": "montanas",
+      "estilo": "color",
+      "sonido": "amb-ciudad",
+      "piezas": [
+        {
+          "id": "alfombra-larga",
+          "tipo": "callealfombra",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "fondo": "avenida",
+          "largo_m": 3500,
+          "ancho_m": 2,
+          "personas": 160,
+          "mujeres": 0.4,
+          "agentes": 4,
+          "limpieza": false,
+          "faroles": false,
+          "colores": 6,
+          "fase_inicial": "moldes",
+          "avance": 0.3,
+          "semilla": 5
+        }
+      ],
+      "protagonista": "alfombra-larga",
+      "escena": {
+        "que_pasa": "en una avenida del Centro Histórico, muchos grupos tienden a la vez una franja de aserrín y flores angosta y muy larga, cada uno en su tramo, para la procesión de la tarde",
+        "quien": "familias, amigos, instituciones y empresas, cada grupo en su tramo; agentes de tránsito",
+        "con_que": "cernidores, moldes, palanganas, flores y aserrín de colores",
+        "se_mueve": "cada tramo se llena de figuras; la cámara recorre la franja hasta que se pierde",
+        "sostiene": [
+          {
+            "que": "franja de aserrín y flores de 2 m de ancho en el Centro Histórico, avenida genérica",
+            "hecho": "visual-capital-h01"
+          },
+          {
+            "que": "muchos grupos a la vez, cada uno en su tramo con figuras distintas",
+            "hecho": "visual-capital-h02"
+          },
+          {
+            "que": "gente con cernidores, moldes, palanganas y flores",
+            "hecho": "visual-capital-h04"
+          },
+          {
+            "que": "cruces, palomas y flores de colores",
+            "hecho": "visual-capital-h05"
+          },
+          {
+            "que": "agentes de tránsito, calles cerradas a los carros",
+            "hecho": "visual-capital-h06"
+          },
+          {
+            "que": "de día: empezó a las 10:00 para el cortejo de la tarde",
+            "hecho": "visual-capital-h07"
+          },
+          {
+            "que": "3.5 km por 2 m anunciados por la Municipalidad, la Arquidiócesis y El Calvario",
+            "hecho": "alfombras-h14"
+          },
+          {
+            "que": "la avenida, sus edificios y cuánta gente trabaja",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Esquema: no se afirma qué avenida. La multitud ilustra; no se lee un número de voluntarios ni se dice que midió 3.5 km (anunciado)."
+    },
+    "merced": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "semilla": 15,
+      "tamano_m": 600,
+      "manzana_m": 60,
+      "altura_max_m": 8,
+      "horizonte": "montanas",
+      "estilo": "color",
+      "sonido": "amb-noche",
+      "piezas": [
+        {
+          "id": "alfombra-merced",
+          "tipo": "callealfombra",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "fondo": "colonial",
+          "largo_m": 32,
+          "ancho_m": 4,
+          "personas": 0,
+          "mujeres": 0.4,
+          "agentes": 0,
+          "limpieza": false,
+          "faroles": false,
+          "colores": 6,
+          "fase_inicial": "terminada",
+          "avance": 1,
+          "semilla": 4
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.6,
+          "radio_m": 200,
+          "semilla": 11
+        },
+        {
+          "id": "fiel3",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "pose": "hablar",
+          "lugar": "alfombra-merced.fin",
+          "lado_m": 3.6,
+          "rumbo": 180,
+          "variante": 3
+        },
+        {
+          "id": "fiel4",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "alfombra-merced.fin",
+          "lado_m": -3.6,
+          "rumbo": 180,
+          "variante": 4
+        }
+      ],
+      "protagonista": "alfombra-merced",
+      "escena": {
+        "que_pasa": "una procesión avanza por una calle empedrada sobre una alfombra de aserrín terminada; a su paso la alfombra queda deshecha y una cuadrilla barre los restos enseguida",
+        "quien": "cargadores con túnica que llevan las andas, fieles que miran a los lados, la cuadrilla de limpieza",
+        "con_que": "andas con una imagen en silueta, escobas y palas, la alfombra de aserrín de colores",
+        "se_mueve": "el cortejo avanza sobre la alfombra, el aserrín queda revuelto bajo los pies, la cuadrilla barre detrás",
+        "sostiene": [
+          {
+            "que": "la procesión pasa sobre la alfombra terminada; la alfombra se hizo para que pasen las andas",
+            "hecho": "visual-paso-h03"
+          },
+          {
+            "que": "cargadores con túnica que llevan una gran anda con una imagen sin rostro",
+            "hecho": "visual-paso-h01"
+          },
+          {
+            "que": "cuadrilla pegada al cortejo que barre los restos con escobas y palas",
+            "hecho": "visual-paso-h02"
+          },
+          {
+            "que": "calle empedrada de paredes de colores, volcanes y cerros al fondo",
+            "hecho": "visual-paso-h04"
+          },
+          {
+            "que": "calle sin tráfico, solo gente a pie",
+            "hecho": "visual-paso-h05"
+          },
+          {
+            "que": "al pasar la procesión la alfombra queda destruida y la barren enseguida",
+            "hecho": "alfombras-h22"
+          },
+          {
+            "que": "la alfombra de los Montiel es para el paso de Jesús Nazareno de La Merced",
+            "hecho": "alfombras-h07"
+          },
+          {
+            "que": "la forma de las andas, el color de las túnicas, el número de cargadores y la luz de la calle",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "El paso de la procesión sobre la alfombra de los Montiel (genérica): otra calle, otro ángulo. Sin hora (visual-calle-h11)."
+    }
+  },
+  "pie": "Fuentes: Prensa Libre, AGN, Unesco, Emisoras Unidas, The World · Mapas: Mapzen, Natural Earth, geoBoundaries y © OpenStreetMap",
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g2",
+    "familia": "ruptura",
+    "elegido_por": "usuario"
+  },
+  "no_afirmar": [
+    "cuánto tarda el cortejo en deshacer la alfombra (ni minutos ni segundos)",
+    "que la alfombra se haga en una sola noche, o la hora del paso por la Calle Ancha (02:45 es la salida de La Merced)",
+    "el número de voluntarios de la capital (4 mil, en disputa), que la alfombra midiera 3.5 km y la avenida exacta",
+    "el año de la alfombra de los Montiel (nota de Prensa Libre sin fecha segura)",
+    "el origen de las alfombras (Berdúo, Lara: versiones)",
+    "la palabra «alfombras» en boca de la Unesco: dice «tapices de flores»",
+    "faroles o alumbrado de la calle; camión de limpieza; incienso",
+    "que los recipientes de tinte sean toneles o que los moldes cuelguen de una pared",
+    "el récord Guinness y las cifras de Huamantla",
+    "el parecido de la imagen de Jesús Nazareno o de cualquier persona real"
+  ],
+  "serie": {
+    "slug": "tradiciones-por-dentro",
+    "parte": 2,
+    "de": 3,
+    "titulo": "Las alfombras de Semana Santa"
+  },
+  "narracion": "En Guatemala, una procesión deshace a su paso una alfombra de doce horas. Esa alfombra de aserrín se tiende para que la pisen. ¿Para qué tanto trabajo, entonces? Desde dos mil veintidós, la Semana Santa de Guatemala es patrimonio cultural inmaterial de la humanidad, y la Unesco nombra entre sus prácticas los tapices de flores. Esta tradición se ve en las calles de Antigua Guatemala y de la capital. Todo empieza en un taller. Un moldero cuenta que dibuja el boceto en cartón en unas cuatro horas. Después, tarda dos más en calarlo. Un molde de centro puede costar sesenta quetzales, y uno complicado puede llevar siete horas. Quienes los hacen dicen que trabajan en ellos unos diez meses al año. El aserrín se cierne y se tiñe con anilina, agua caliente y sal, que fija el color. La familia Montiel tiende la suya en la Calle Ancha de los Herreros, en Antigua: treinta y dos metros de largo por cuatro de ancho. Usa unos veinticinco sacos de aserrín de pino y unos diez de arena blanca, cernida y pintada. El método se repite en muchas calles: se marca el área con tiza y se cierra con tablones e hilo. Luego se extiende una capa pareja de aserrín, se alisa y se rocía con agua para que se compacte y el viento no se la lleve. Encima va el molde: se rellena de aserrín de colores y, al levantarlo, aparece la figura. Al centro van los moldes grandes; a los lados, las guardas y las esquineras. Los Montiel lo pagan todo y rechazan patrocinios con logotipo. «Lo nuestro es un acto de fe, no un espectáculo», dice Luis Alberto Montiel. En la capital, la escala es otra. Para un Viernes Santo, la Municipalidad, la Arquidiócesis y la iglesia El Calvario anunciaron una de tres punto cinco kilómetros por dos metros. El trabajo empezó a las diez de la mañana, para la procesión de esa tarde. La de los Montiel es para el paso de Jesús Nazareno de La Merced. Los cargadores caminan encima, y lo que tomó horas queda deshecho bajo sus pasos. Detrás viene una cuadrilla que barre los restos enseguida. Un alfombrero lo explica: se hace para agradecer a la imagen que pasa frente a la casa.",
+  "promesa": {
+    "pregunta": "¿Para qué tanto trabajo, si la alfombra se tiende para que la pisen?",
+    "escena": 2,
+    "pago": 15
+  },
+  "caption": {
+    "tiktok": "Alfombras de Semana Santa en Guatemala · Parte 2 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nEn Antigua, una familia tiende 32 x 4 m de aserrín de colores en 12 horas o más, y la procesión la deshace al pasar. Un alfombrero lo explica: se hace para agradecer a la imagen que pasa frente a la casa. 12 horas de aserrín para dar las gracias al paso.\n\n#Guatemala #SemanaSanta #alfombras #Antigua",
+    "instagram": "Alfombras de Semana Santa en Guatemala · Parte 2 de 3\nEmpieza por la Parte 1, fijada en mi perfil.\n\nEl boceto en cartón, el molde calado, el aserrín cernido y teñido con anilina, agua caliente y sal. En Antigua, la familia Montiel tiende 32 x 4 m de alfombra con unos 25 sacos de aserrín; en la capital, para un Viernes Santo, se anunció una de 3.5 km por 2 m. Y la procesión pasa encima.\n\nUn alfombrero lo explica: se hace para agradecer a la imagen que pasa frente a la casa. 12 horas de aserrín para dar las gracias al paso.\n\n#Guatemala #SemanaSanta #alfombras #AntiguaGuatemala #tradiciones",
+    "facebook": "Alfombras de Semana Santa en Guatemala · Parte 2 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nDe un taller de moldes a la calle: así se tiende una alfombra de aserrín de 32 x 4 m que lleva 12 horas o más, y que la procesión deshace al pasar. Un alfombrero lo explica: se hace para agradecer a la imagen que pasa frente a la casa. 12 horas de aserrín para dar las gracias al paso."
+  },
+  "palabra_clave": "alfombras de Semana Santa",
+  "portada_t": 3,
+  "ajustes": [
+    {
+      "fecha": "2026-12-09",
+      "escena": 14,
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "alfombra-merced.inicio",
+        "dist_m": 16,
+        "azimut": -60,
+        "elevacion": 30
+      },
+      "cambios": {
+        "mira": "alfombra-merced.centro",
+        "dist_m": 22,
+        "azimut": -60,
+        "elevacion": 30
+      },
+      "quita": [],
+      "por": "encuadre: marca del paso"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 6,
+      "quita": [],
+      "por": "3C12: la frase dice más que su fuente (crítico)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Quien los hace trabaja en ellos unos diez meses al año."
+      },
+      "cambios": {
+        "frase": "Quienes los hacen dicen que trabajan en ellos unos diez meses al año."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 6,
+      "quita": [],
+      "por": "3C12: la frase dice más que su fuente (crítico)",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": "Quien los hace"
+      },
+      "cambios": {
+        "dice": "Quienes los hacen"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 6,
+      "quita": [],
+      "por": "3C12: la frase dice más que su fuente (crítico)",
+      "elemento": "marcas:0",
+      "antes": {
+        "hasta_dice": "Quien los hace"
+      },
+      "cambios": {
+        "hasta_dice": "Quienes los hacen"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 3,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C11, 3C12, 3C2, 3C14)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          23.0,
+          0.0
+        ],
+        "dist_m": 30,
+        "azimut": -85,
+        "elevacion": 64
+      },
+      "cambios": {
+        "mira": "alfombra-paso.fin",
+        "dist_m": 30,
+        "azimut": -85,
+        "elevacion": 84
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 6,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C11, 3C12, 3C2, 3C14)",
+      "elemento": "cifras:2",
+      "antes": {
+        "rotulo": "meses al año en moldes",
+        "fuente": null
+      },
+      "cambios": {
+        "rotulo": "meses al año, dicen dos molderos",
+        "fuente": "AGN · Prensa Libre"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 11,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C11, 3C12, 3C2, 3C14)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "alfombra.esquinera",
+        "dist_m": 10,
+        "azimut": -130,
+        "elevacion": 30
+      },
+      "cambios": {
+        "mira": "alfombra.esquinera",
+        "dist_m": 22,
+        "azimut": -130,
+        "elevacion": 30
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 12,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C11, 3C12, 3C2, 3C14)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "alfombra-larga.inicio",
+        "dist_m": 220,
+        "azimut": -20,
+        "elevacion": 38,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          0.0
+        ],
+        "dist_m": 120,
+        "azimut": -80,
+        "elevacion": 26,
+        "mira_lev_m": 3
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 14,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C11, 3C12, 3C2, 3C14)",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "grave"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 10,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C11, 3C12, 3C2, 3C14)",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "roce"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 15,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C11, 3C12, 3C2, 3C14)",
+      "elemento": "eventos:0",
+      "antes": null,
+      "cambios": {
+        "dice": "agradecer a la imagen",
+        "tipo": "resaltar",
+        "lugar": "alfombra-paso.centro",
+        "dur": 2
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 15,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Un alfombrero lo explica: se hace para agradecer a la imagen que pasa frente a la casa.",
+        "final": "Doce horas de aserrín para dar las gracias al paso."
+      },
+      "cambios": {
+        "texto": "Un alfombrero lo explica: se hace para agradecer a la imagen que pasa frente a la casa.",
+        "final": "Doce horas de aserrín para dar las gracias al paso."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "m495: captions desde el guion final, terminan con el cierre c1",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Alfombras de Semana Santa en Guatemala · Parte 2 de 3. Una familia de Antigua tarda 12 horas o más en tender 32 x 4 m de aserrín de colores, y la procesión la pisa. Empieza por la Parte 1, fijada en mi perfil. #Guatemala #SemanaSanta #alfombras #Antigua",
+        "instagram": "Alfombras de Semana Santa en Guatemala · Parte 2 de 3\n\nEl boceto en cartón, el molde calado, el aserrín cernido y teñido con anilina, agua caliente y sal. En Antigua, una familia tiende 32 x 4 m de alfombra en 12 horas o más; en la capital se anunció una de 3.5 km por 2 m. Y la procesión pasa encima.\n\nEmpieza por la Parte 1, fijada en mi perfil.\n\n#Guatemala #SemanaSanta #alfombras #AntiguaGuatemala #tradiciones",
+        "facebook": "Alfombras de Semana Santa en Guatemala · Parte 2 de 3. De un taller de moldes a la calle: así se tiende una alfombra de aserrín de 32 x 4 m que lleva 12 horas o más, y que la procesión pisa al pasar. Empieza por la Parte 1, fijada en mi perfil."
+      },
+      "cambios": {
+        "tiktok": "Alfombras de Semana Santa en Guatemala · Parte 2 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nEn Antigua, una familia tiende 32 x 4 m de aserrín de colores en 12 horas o más, y la procesión la deshace al pasar. Un alfombrero lo explica: se hace para agradecer a la imagen que pasa frente a la casa. 12 horas de aserrín para dar las gracias al paso.\n\n#Guatemala #SemanaSanta #alfombras #Antigua",
+        "instagram": "Alfombras de Semana Santa en Guatemala · Parte 2 de 3\nEmpieza por la Parte 1, fijada en mi perfil.\n\nEl boceto en cartón, el molde calado, el aserrín cernido y teñido con anilina, agua caliente y sal. En Antigua, la familia Montiel tiende 32 x 4 m de alfombra con unos 25 sacos de aserrín; en la capital, para un Viernes Santo, se anunció una de 3.5 km por 2 m. Y la procesión pasa encima.\n\nUn alfombrero lo explica: se hace para agradecer a la imagen que pasa frente a la casa. 12 horas de aserrín para dar las gracias al paso.\n\n#Guatemala #SemanaSanta #alfombras #AntiguaGuatemala #tradiciones",
+        "facebook": "Alfombras de Semana Santa en Guatemala · Parte 2 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nDe un taller de moldes a la calle: así se tiende una alfombra de aserrín de 32 x 4 m que lleva 12 horas o más, y que la procesión deshace al pasar. Un alfombrero lo explica: se hace para agradecer a la imagen que pasa frente a la casa. 12 horas de aserrín para dar las gracias al paso."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 6,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 3.1
+      },
+      "cambios": {
+        "dura": 2.6
+      },
+      "quita": [],
+      "por": "M3D5: dos cifras de una misma frase a la vez en pantalla"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 8,
+      "elemento": "cifras:3",
+      "antes": {
+        "dice": "unos diez",
+        "valor": "10",
+        "rotulo": "sacos de arena blanca",
+        "cifra": "alfombras-c05",
+        "fuente": "Prensa Libre",
+        "dura": 2.4
+      },
+      "cambios": {},
+      "quita": [],
+      "borrado": true,
+      "por": "M3D5: dos cifras de una misma frase a la vez en pantalla (va en el rótulo de la 25)"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 8,
+      "elemento": "cifras:1",
+      "antes": {
+        "dice": "cuatro de ancho",
+        "valor": "4",
+        "rotulo": "de ancho",
+        "cifra": "alfombras-c02",
+        "fuente": "Prensa Libre",
+        "dura": 1.6
+      },
+      "cambios": {},
+      "quita": [],
+      "borrado": true,
+      "por": "M3D5: dos cifras de una misma frase a la vez en pantalla (va en el rótulo de la 32)"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 12,
+      "elemento": "cifras:1",
+      "antes": {
+        "dice": "dos metros",
+        "valor": "2",
+        "rotulo": "metros de ancho",
+        "cifra": "alfombras-c22",
+        "dura": 1.9
+      },
+      "cambios": {},
+      "quita": [],
+      "borrado": true,
+      "por": "M3D5: dos cifras de una misma frase a la vez en pantalla (va en el rótulo de la 3.5 km)"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 8,
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "metros de largo",
+        "dura": 2.1
+      },
+      "cambios": {
+        "rotulo": "metros de largo por cuatro de ancho",
+        "dura": 3.0
+      },
+      "quita": [],
+      "por": "M3D5: la segunda cifra de la frase pasa al rótulo"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 8,
+      "elemento": "cifras:1",
+      "antes": {
+        "rotulo": "sacos de aserrín de pino",
+        "dura": 2.4
+      },
+      "cambios": {
+        "rotulo": "sacos de aserrín, y diez de arena",
+        "dura": 3.0
+      },
+      "quita": [],
+      "por": "M3D5: la segunda cifra de la frase pasa al rótulo"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 12,
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "anunciados",
+        "dura": 2.0
+      },
+      "cambios": {
+        "rotulo": "por dos metros de ancho",
+        "dura": 2.8
+      },
+      "quita": [],
+      "por": "M3D5: la segunda cifra de la frase pasa al rótulo"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "elemento": "mundos.pais.ubic",
+      "antes": {
+        "tipo": null,
+        "departamento": null
+      },
+      "cambios": {
+        "tipo": "ubicacion",
+        "departamento": "GT03"
+      },
+      "quita": [],
+      "por": "usuario 2026-12-09: el dónde con los 22 departamentos (opción A)"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "mundos.pais.ubic",
+      "antes": {
+        "tambien": null
+      },
+      "cambios": {
+        "tambien": [
+          "GT01"
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -90.624,
+          14.599
+        ],
+        "dist_km": 80,
+        "azimut": 0,
+        "elevacion": 55
+      },
+      "cambios": {
+        "mira": [
+          -90.25,
+          15.25
+        ],
+        "dist_km": 1000,
+        "azimut": 0,
+        "elevacion": 78
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "camara:1",
+      "antes": null,
+      "cambios": {
+        "dice": "las",
+        "al": "inicio",
+        "mira": [
+          -90.25,
+          15.25
+        ],
+        "dist_km": 1000,
+        "azimut": 0,
+        "elevacion": 78,
+        "para": true
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "camara:2",
+      "antes": null,
+      "cambios": {
+        "al": "fin",
+        "mira": [
+          -90.62,
+          14.4
+        ],
+        "dist_km": 260,
+        "azimut": 0,
+        "elevacion": 62
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "eventos:2",
+      "antes": null,
+      "cambios": {
+        "tipo": "mapear",
+        "pieza": "ubic",
+        "accion": "encender",
+        "unidades": [
+          "gt03"
+        ],
+        "dice": "Antigua",
+        "dur": 0.6
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "eventos:3",
+      "antes": null,
+      "cambios": {
+        "tipo": "mapear",
+        "pieza": "ubic",
+        "accion": "encender",
+        "unidades": [
+          "gt03",
+          "gt01"
+        ],
+        "dice": "capital",
+        "dur": 0.4
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "marcas:0",
+      "antes": {
+        "dice": null,
+        "sub": null,
+        "alto": null
+      },
+      "cambios": {
+        "dice": "Antigua Guatemala",
+        "sub": "Sacatepéquez",
+        "alto": 60
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "marcas:1",
+      "antes": {
+        "dice": null,
+        "alto": null
+      },
+      "cambios": {
+        "dice": "Antigua Guatemala",
+        "alto": 200
+      }
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-alfombras-semana-santa",
+  "slug": "alfombras-semana-santa",
+  "tema": "Las alfombras de Semana Santa en Guatemala: el aserrín teñido, los moldes y el trazo, la noche de trabajo y la procesión que las pisa en minutos (Antigua Guatemala y la capital)",
+  "fecha": "2026-12-09",
+  "paleta": "jacaranda",
+  "musica": "jacaranda-1",
+  "desde": "sesiones/video3d-barriletes-sumpango",
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 141.6,
+  "creditos_voz": 2175.77
+}

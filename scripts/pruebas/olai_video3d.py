@@ -118,7 +118,7 @@ if con_voz:
     rc, sal = aplicar(T1, voz=2, cambia="aquí", por_texto="acá")
     g1 = leer(os.path.join(T1, "guion.json"))
     ok(rc == 0 and "empezó acá" in g1["escenas"][1]["texto"] and g1["escenas"][1]["marcas"][0]["dice"] == "acá" and "empezó acá" in g1["narracion"]
-       and g1["ajustes"][-1]["elemento"] == "voz" and leer(os.path.join(T1, "tiempos.json"))["real"] is False and "--sueltas 2" in sal,
+       and g1["ajustes"][-1]["elemento"] == "voz" and leer(os.path.join(T1, "tiempos.json"))["real"] is False and "--sueltas --solo 2" in sal,
        "m531: aplicar --voz cambia texto, narración y anclas, y pide regrabar: %s" % sal[-400:])
     rc, sal = aplicar(T1, voz=2, cambia="una frase que no está", por_texto="otra")
     ok(rc == 1, "m531: una frase que la escena no dice se rechaza")

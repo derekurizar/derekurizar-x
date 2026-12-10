@@ -1,0 +1,694 @@
+{
+ "nombre": "alerta",
+ "tipos": [
+  "crimen"
+ ],
+ "para": "una alerta de seguridad oficial (una embajada, Gobernación, la PNC) sobre una amenaza contra lugares concurridos de la capital: qué se advirtió, dónde (zonas), qué respondió la autoridad y qué pide hacer; no pasó nada violento",
+ "admitida": true,
+ "admision": {
+  "fecha": "2026-12-05",
+  "desde": "sesiones/video3d-alerta-ms13-bares-capital",
+  "puntajes": {
+   "noche": {
+    "detalle": 4,
+    "vida": 4,
+    "realismo": 4,
+    "claridad": 4
+   },
+   "ciudad": {
+    "detalle": 4,
+    "vida": 4,
+    "realismo": 4,
+    "claridad": 4
+   },
+   "esquina": {
+    "detalle": 4,
+    "vida": 4,
+    "realismo": 4,
+    "claridad": 4
+   }
+  },
+  "aprobada_por": "usuario"
+ },
+ "vocabulario": [
+  "actor",
+  "ambiente",
+  "callenocturna",
+  "fase",
+  "resaltar",
+  "zonasespiral"
+ ],
+ "referencia": {},
+ "no_afirmar": [
+  "Que hubo un ataque, heridos o víctimas: es una advertencia; nada violento se dibuja ni se dice (NX10).",
+  "Bares, discotecas, fechas u horas concretos si la alerta no los nombró: las calles del mundo de cerca son un esquema (aviso «Esquema»), sin nombres reales.",
+  "Que la amenaza es cierta o falsa: se dice quién la emitió y qué la llama («información específica y creíble», atribuido) y qué respondió la autoridad.",
+  "Que una persona o un grupo concreto ya cometió algo por esta alerta: la organización señalada se nombra solo atribuida a quien la señala (NX6).",
+  "Una relación entre esta alerta y otros hechos violentos recientes si ninguna autoridad la estableció.",
+  "Recomendaciones que la autoridad no dio: lo que pide hacer va tal cual y atribuido."
+ ],
+ "rellenar": [
+  "la voz de cada escena (sin cambiar de mundo ni de toma) y sus `dice`",
+  "titular, marcas y cifras con sus ids verificados (quién alertó, cuándo, qué zonas)",
+  "las zonas señaladas en `encendidas`/`resaltar` del mundo `ciudad`",
+  "si la patrulla pasa: solo si la autoridad informó operativos (hecho anclado)",
+  "`aviso` («Esquema · datos a las HH:MM»), `corte_dice` y los captions con la hora de corte"
+ ],
+ "guion": {
+  "tipo": "video3d",
+  "version": 2,
+  "plantilla": "alerta",
+  "mundos": {
+   "noche": {
+    "escala": "esquema",
+    "receta": "ciudad",
+    "tamano_m": 300,
+    "horizonte": "colinas",
+    "semilla": 11,
+    "estilo": "dia",
+    "hora": "noche",
+    "lugares": {},
+    "piezas": [
+     {
+      "id": "cuadra",
+      "tipo": "callenocturna",
+      "lugar": [
+       0,
+       0
+      ],
+      "rumbo": 0,
+      "tamano": 1,
+      "locales": 5,
+      "gente": 2,
+      "fila": 4,
+      "guardias": 1,
+      "patrulla": true,
+      "patrulla_modo": "pasa",
+      "patrulla_t": 32.2,
+      "balizas": true,
+      "semilla": 5
+     },
+     {
+      "id": "ambiente",
+      "tipo": "ambiente",
+      "ambiente": "ciudad",
+      "densidad": 0.5,
+      "radio_m": 180,
+      "semilla": 4
+     },
+     {
+      "id": "peaton-1",
+      "tipo": "actor",
+      "objeto": "mujer",
+      "lugar": [
+       3.2,
+       8
+      ],
+      "rumbo": 200,
+      "pose": "hablar"
+     },
+     {
+      "id": "peaton-2",
+      "tipo": "actor",
+      "objeto": "persona",
+      "lugar": [
+       3.6,
+       9.2
+      ],
+      "rumbo": 20,
+      "pose": "gesticular"
+     }
+    ],
+    "protagonista": "cuadra",
+    "escena": {
+     "que_pasa": "Una noche cualquiera en una cuadra de bares: gente que conversa en la terraza, una fila con su guardia en la puerta del club, carros que pasan; cuando la voz dice los operativos, una patrulla pasa despacio con su baliza suave.",
+     "quien": "clientes, quien atiende, peatones, un guardia de seguridad privada sin arma y una patrulla genérica sin rótulo",
+     "con_que": "bares y un club con neones sin texto ni marcas, terraza, faroles, la calle con carros parados",
+     "se_mueve": "la gente que conversa y bebe, la fila que avanza, los carros y la patrulla que pasa",
+     "sostiene": [
+      {
+       "que": "la alerta habla de bares y clubes nocturnos de la capital",
+       "hecho": "nx-h01"
+      },
+      {
+       "que": "la patrulla que pasa: Gobernación desplegó a la PNC en operativos preventivos",
+       "hecho": "nx-h03"
+      },
+      {
+       "que": "los locales, la gente, los carros y el guardia (ilustran, no son ningún bar real)",
+       "generico": true
+      }
+     ],
+     "ilustrativa": "Esquema genérico de una calle de bares: no es ningún lugar ni bar real; nada violento se dibuja, la noche sigue en calma."
+    },
+    "notas": "esquema de cerca, de noche (estilo dia con hora noche): la pieza callenocturna. Abre en el cuadro cero con la vida nocturna en calma, vuelve con la patrulla pasando cuando la voz dice los operativos preventivos, y cierra con la cuadra abierta (C3D13).",
+    "hora_razon": "La alerta es sobre bares y clubes nocturnos: lo que se cuenta pasa de noche."
+   },
+   "ciudad": {
+    "escala": "ciudad",
+    "set": "capital-oriente",
+    "exageracion": 1.5,
+    "estilo": "dia",
+    "hora": "noche",
+    "lugares": {
+     "zona-16": {
+      "lon": -90.483,
+      "lat": 14.614,
+      "nombre": "Zona 16"
+     }
+    },
+    "piezas": [
+     {
+      "id": "ciudad",
+      "tipo": "zonasespiral",
+      "vestido": "hoy",
+      "zonas": [
+       "4",
+       "9",
+       "10",
+       "16"
+      ],
+      "encendidas": [],
+      "espiral": 0,
+      "limites": "sesiones/video3d-capital-zonas-en-espiral/osm_zonas_limites.json",
+      "carros": 0.9,
+      "techos": 0.7,
+      "vecinos": [
+       "mixco",
+       "villa-nueva",
+       "santa-catarina-pinula",
+       "chinautla"
+      ],
+      "vecinos_encendidos": [
+       "mixco",
+       "villa-nueva",
+       "santa-catarina-pinula",
+       "chinautla"
+      ]
+     }
+    ],
+    "protagonista": "ciudad",
+    "mapa_razon": "Lo contado es qué zonas: la alerta nombra la 4, la 9, la 10 y la 16, y solo desde arriba se ve dónde quedan en la ciudad.",
+    "escena": {
+     "que_pasa": "La Ciudad de Guatemala de noche, desde arriba; las zonas 4, 9, 10 y 16 se encienden una a una mientras la voz las nombra.",
+     "quien": "nadie",
+     "con_que": "las vías de OpenStreetMap, techos genéricos y los límites aproximados de las zonas",
+     "se_mueve": "las cuatro zonas que se encienden; carros por las vías primarias",
+     "sostiene": [
+      {
+       "que": "las zonas 4, 9, 10 y 16 que nombra la alerta",
+       "hecho": "nx-h01"
+      },
+      {
+       "que": "los límites de las zonas (aproximados), las vías y los techos",
+       "generico": true
+      }
+     ],
+     "ilustrativa": "Las zonas encendidas son las que nombra la alerta; ningún bar ni punto concreto se marca."
+    },
+    "notas": "el mapa es un momento (≤ 8 s): solo para decir qué zonas nombra la alerta. La zona 16 no es un lugar del set: su punto (-90.483, 14.614) cae dentro del límite OSM de la Zona 16 (relación 13733411, el mismo archivo de límites).",
+    "hora_razon": "Es la misma noche de la alerta: la ciudad de noche, con las zonas de la vida nocturna que nombra."
+   },
+   "esquina": {
+    "escala": "esquema",
+    "receta": "ciudad",
+    "tamano_m": 300,
+    "horizonte": "ciudad",
+    "semilla": 23,
+    "estilo": "dia",
+    "hora": "noche",
+    "lugares": {},
+    "piezas": [
+     {
+      "id": "esquina",
+      "tipo": "callenocturna",
+      "lugar": [
+       0,
+       0
+      ],
+      "rumbo": 90,
+      "tamano": 1,
+      "locales": 4,
+      "gente": 2,
+      "fila": 2,
+      "guardias": 2,
+      "patrulla": true,
+      "patrulla_modo": "estacionada",
+      "patrulla_t": 0,
+      "balizas": true,
+      "semilla": 9
+     },
+     {
+      "id": "ambiente",
+      "tipo": "ambiente",
+      "ambiente": "ciudad",
+      "densidad": 0.4,
+      "radio_m": 180,
+      "semilla": 12
+     },
+     {
+      "id": "vecina",
+      "tipo": "actor",
+      "objeto": "mujer",
+      "lugar": [
+       8.2,
+       -3.4
+      ],
+      "rumbo": 290,
+      "pose": "hablar"
+     },
+     {
+      "id": "vecino",
+      "tipo": "actor",
+      "objeto": "persona",
+      "lugar": [
+       9.3,
+       -3.0
+      ],
+      "rumbo": 110,
+      "pose": "de_pie"
+     }
+    ],
+    "protagonista": "esquina",
+    "escena": {
+     "que_pasa": "Otra cuadra de bares de la misma noche, más quieta: una patrulla estacionada con la baliza suave frente al club y dos guardias en la puerta, mientras la voz dice lo que pide Gobernación.",
+     "quien": "clientes en la terraza, dos vecinos que conversan, dos guardias de seguridad privada sin arma y una patrulla genérica sin rótulo",
+     "con_que": "bares y un club con neones sin texto ni marcas, terraza, faroles, la patrulla estacionada",
+     "se_mueve": "la gente de la terraza, la fila corta y la baliza",
+     "sostiene": [
+      {
+       "que": "Gobernación pide calma, reportar al 110 y atiende la información con seriedad",
+       "hecho": "nx-h05"
+      },
+      {
+       "que": "la patrulla estacionada: Gobernación desplegó a la PNC en operativos preventivos",
+       "hecho": "nx-h03"
+      },
+      {
+       "que": "los locales, la gente y los guardias (ilustran, no son ningún bar real)",
+       "generico": true
+      }
+     ],
+     "ilustrativa": "Esquema genérico de otra calle de bares: no es ningún lugar ni bar real; nada violento se dibuja."
+    },
+    "notas": "esquema de cerca, de noche: otra cuadra (callenocturna con otra semilla y la patrulla estacionada) para la respuesta de Gobernación, que va después del mapa; el gancho y el cierre siguen en «noche» (C3D13: no se vuelve a un mundo a mitad del video).",
+    "hora_razon": "La misma noche de la alerta."
+   }
+  },
+  "escenas": [
+   {
+    "n": 1,
+    "tipo": "gancho",
+    "acto": 1,
+    "secuencia": 1,
+    "mundo": "noche",
+    "texto": "En Guatemala, Estados Unidos dice tener información creíble de un plan contra bares.",
+    "hechos": [
+     "nx-h01"
+    ],
+    "titular": {
+     "kicker": "SÁBADO 5 DE DICIEMBRE",
+     "texto": "Un aviso «creíble» sobre bares"
+    },
+    "camara": [
+     {
+      "mira": [
+       0,
+       0
+      ],
+      "azimut": 100,
+      "elevacion": 11,
+      "dist_m": 18,
+      "mira_lev_m": 2
+     },
+     {
+      "al": "fin",
+      "mira": "cuadra.club",
+      "azimut": 108,
+      "elevacion": 12,
+      "dist_m": 17,
+      "mira_lev_m": 2
+     }
+    ],
+    "eventos": [
+     {
+      "t": 0,
+      "dur": 2.4,
+      "tipo": "resaltar",
+      "pieza": "cuadra",
+      "sfx": "foco"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "tipo": "toma",
+    "acto": 1,
+    "secuencia": 1,
+    "mundo": "noche",
+    "texto": "Según la Embajada, es información específica: la Mara Salvatrucha planea atacar bares y clubes nocturnos.",
+    "hechos": [
+     "nx-h01"
+    ],
+    "camara": [
+     {
+      "mira": "cuadra.club",
+      "azimut": 96,
+      "elevacion": 10,
+      "dist_m": 20,
+      "mira_lev_m": 2,
+      "dice": "información específica"
+     },
+     {
+      "dice": "la Mara Salvatrucha",
+      "mira": [
+       1.1,
+       -3.5
+      ],
+      "azimut": 122,
+      "elevacion": 9,
+      "dist_m": 29,
+      "mira_lev_m": 1.2
+     },
+     {
+      "al": "fin",
+      "mira": [
+       1.1,
+       -3.5
+      ],
+      "azimut": 126,
+      "elevacion": 10,
+      "dist_m": 31,
+      "mira_lev_m": 1.2
+     }
+    ],
+    "marcas": [
+     {
+      "dice": "información específica",
+      "lugar": "cuadra.club",
+      "texto": "«Información específica y creíble»",
+      "sub": "Embajada de EE. UU.",
+      "alto": 90
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "tipo": "toma",
+    "acto": 2,
+    "secuencia": 2,
+    "mundo": "ciudad",
+    "transicion": "fundido",
+    "fundido_s": 0.6,
+    "texto": "La alerta señala las zonas 4, 9, 10 y 16, y recomienda extremar la precaución.",
+    "hechos": [
+     "nx-h01",
+     "nx-h02"
+    ],
+    "titular": {
+     "kicker": "LA ALERTA",
+     "texto": "Zonas 4, 9, 10 y 16",
+     "dura": 3.4
+    },
+    "camara": [
+     {
+      "mira": [
+       -90.504,
+       14.61
+      ],
+      "azimut": 148,
+      "elevacion": 80,
+      "dist_m": 9000
+     },
+     {
+      "dice": "10 y",
+      "mira": [
+       -90.503,
+       14.61
+      ],
+      "azimut": 148,
+      "elevacion": 80,
+      "dist_m": 9000
+     },
+     {
+      "dice": "y recomienda",
+      "mira": [
+       -90.502,
+       14.61
+      ],
+      "azimut": 148,
+      "elevacion": 80,
+      "dist_m": 9000
+     },
+     {
+      "al": "fin",
+      "mira": [
+       -90.502,
+       14.61
+      ],
+      "azimut": 150,
+      "elevacion": 80,
+      "dist_m": 9000
+     }
+    ],
+    "eventos": [
+     {
+      "t": 0,
+      "dur": 1.8,
+      "tipo": "resaltar",
+      "pieza": "ciudad"
+     },
+     {
+      "dice": "zonas 4",
+      "dur": 2.4,
+      "tipo": "fase",
+      "pieza": "ciudad",
+      "nombre": "encender",
+      "de": 0,
+      "a": 1,
+      "curva": "lineal"
+     },
+     {
+      "dice": "zonas 4",
+      "dur": 2.4,
+      "tipo": "resaltar",
+      "lugar": "zona-4",
+      "sfx": "lampara"
+     },
+     {
+      "dice": "9,",
+      "dur": 2.4,
+      "tipo": "resaltar",
+      "lugar": "zona-9"
+     },
+     {
+      "dice": "10 y",
+      "dur": 2.4,
+      "tipo": "resaltar",
+      "lugar": "zona-10"
+     },
+     {
+      "dice": "16,",
+      "dur": 2.4,
+      "tipo": "resaltar",
+      "lugar": "zona-16"
+     },
+     {
+      "dice": "y recomienda",
+      "dur": 2.0,
+      "tipo": "resaltar",
+      "pieza": "ciudad"
+     }
+    ],
+    "marcas": [
+     {
+      "dice": "zonas 4",
+      "lugar": "zona-4",
+      "texto": "Zona 4",
+      "alto": 30,
+      "dura": 1.8
+     },
+     {
+      "dice": "9,",
+      "lugar": "zona-9",
+      "texto": "Zona 9",
+      "alto": 30,
+      "dura": 1.8
+     },
+     {
+      "dice": "10 y",
+      "lugar": "zona-10",
+      "texto": "Zona 10",
+      "alto": 30,
+      "dura": 1.8
+     },
+     {
+      "dice": "16,",
+      "lugar": "zona-16",
+      "texto": "Zona 16",
+      "alto": 30,
+      "dura": 1.8
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "tipo": "toma",
+    "acto": 2,
+    "secuencia": 2,
+    "mundo": "esquina",
+    "transicion": "fundido",
+    "fundido_s": 0.6,
+    "texto": "Gobernación pide calma y reportar lo sospechoso al 110, y dice que atiende la información con seriedad, con inteligencia nacional e internacional.",
+    "hechos": [
+     "nx-h04",
+     "nx-h05"
+    ],
+    "titular": {
+     "kicker": "GOBERNACIÓN",
+     "texto": "Calma y reportar al 110",
+     "dura": 3.0
+    },
+    "camara": [
+     {
+      "dice": "Gobernación pide",
+      "mira": "esquina.club",
+      "azimut": 124,
+      "elevacion": 11,
+      "dist_m": 17,
+      "mira_lev_m": 2
+     },
+     {
+      "dice": "inteligencia nacional",
+      "mira": "esquina.terraza",
+      "azimut": 112,
+      "elevacion": 13,
+      "dist_m": 24,
+      "mira_lev_m": 2
+     },
+     {
+      "al": "fin",
+      "mira": [
+       2.5,
+       5.6
+      ],
+      "azimut": 122,
+      "elevacion": 15,
+      "dist_m": 27,
+      "mira_lev_m": 1.5
+     }
+    ],
+    "cifras": [
+     {
+      "dice": "110",
+      "valor": "110",
+      "rotulo": "para reportar a la PNC",
+      "cifra": "nx-c02",
+      "fuente": "Ministerio de Gobernación",
+      "hasta_dice": "inteligencia nacional"
+     }
+    ],
+    "marcas": [
+     {
+      "dice": "inteligencia nacional",
+      "lugar": "esquina.terraza",
+      "texto": "Coordina con inteligencia",
+      "sub": "nacional e internacional",
+      "alto": 90
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "tipo": "cierre",
+    "acto": 3,
+    "secuencia": 3,
+    "mundo": "noche",
+    "texto": "Hasta las diez con nueve minutos de la noche, la Policía hacía operativos preventivos allí. La Embajada pide precaución; Gobernación, reportar al 110.",
+    "final": "La Embajada pide precaución; Gobernación, reportar al 110.",
+    "velo_dice": "La Embajada pide",
+    "hechos": [
+     "nx-h03",
+     "nx-h05",
+     "nx-h02"
+    ],
+    "consecuencia": {
+     "mecanismo": "quien",
+     "quien": "quien sale de noche",
+     "verbo": "llama"
+    },
+    "camara": [
+     {
+      "mira": "cuadra.calle",
+      "azimut": 135,
+      "elevacion": 15,
+      "dist_m": 20,
+      "mira_lev_m": 1.5
+     },
+     {
+      "dice": "operativos preventivos",
+      "mira": "cuadra.calle",
+      "azimut": 142,
+      "elevacion": 16,
+      "dist_m": 22,
+      "mira_lev_m": 1.5
+     },
+     {
+      "dice": "La Embajada pide",
+      "mira": "cuadra.calle",
+      "azimut": 110,
+      "elevacion": 15,
+      "dist_m": 22,
+      "mira_lev_m": 1.5
+     },
+     {
+      "al": "fin",
+      "mira": [
+       0,
+       0
+      ],
+      "azimut": 100,
+      "elevacion": 11,
+      "dist_m": 18,
+      "mira_lev_m": 2
+     }
+    ],
+    "marcas": [
+     {
+      "dice": "operativos preventivos",
+      "lugar": "cuadra.calle",
+      "texto": "Operativos preventivos",
+      "sub": "Gobernación · PNC",
+      "alto": 80,
+      "hasta_dice": "La Embajada pide"
+     }
+    ]
+   }
+  ],
+  "idea_visual": "Una cuadra de bares de noche, en calma; la cámara sube a la ciudad, donde se encienden las zonas 4, 9, 10 y 16 mientras la voz las nombra; vuelve a la cuadra cuando pasa una patrulla despacio y cierra con la calle abierta.",
+  "estilo": {
+   "id": "dia",
+   "confianza": "alta",
+   "candidatos": [
+    "dia"
+   ],
+   "razon": "Pedido del usuario: con estilo noche la maqueta no resuelve hora (M3D1); dia con hora noche se lee de noche en los dos mundos."
+  },
+  "protagonista": "cuadra",
+  "aviso": "Esquema · datos preliminares 22:09",
+  "portada_t": 1.6,
+  "pie": "Relieve: Mapzen Terrain Tiles · Calles y zonas: © OpenStreetMap (ODbL) · Municipios: geoBoundaries",
+  "no_afirmar": [
+   "Que hubo un ataque, heridos o víctimas: es una advertencia; nada violento se dibuja ni se dice (NX10).",
+   "Bares, discotecas, fechas u horas concretos si la alerta no los nombró: las calles del mundo de cerca son un esquema (aviso «Esquema»), sin nombres reales.",
+   "Que la amenaza es cierta o falsa: se dice quién la emitió y qué la llama («información específica y creíble», atribuido) y qué respondió la autoridad.",
+   "Que una persona o un grupo concreto ya cometió algo por esta alerta: la organización señalada se nombra solo atribuida a quien la señala (NX6).",
+   "Una relación entre esta alerta y otros hechos violentos recientes si ninguna autoridad la estableció.",
+   "Recomendaciones que la autoridad no dio: lo que pide hacer va tal cual y atribuido."
+  ],
+  "cierre_elegido": {
+   "id": "c2",
+   "por": "usuario"
+  }
+ }
+}

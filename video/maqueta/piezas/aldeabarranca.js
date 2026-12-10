@@ -15,6 +15,11 @@
 //   la CISTERNA de concreto.
 // - CON VIDA (seek puro): vecinos que caminan por las calles y otros que platican de pie, vehículos que van y vienen por
 //   la carretera (por el puente), humo de fogón; de noche (ES.noche) ventanas, postes y faros encendidos.
+// - LA HUIDA (m520): si corre un evento `lahar` sobre esta aldea (o una `fase` «huyen» de esta pieza), desde poco después
+//   de que empiece (6 % de su dur; la fase, desde su t) los vecinos dejan lo que hacían: van de prisa por su calle hasta la
+//   más cercana de las tres que bajan a la barranca, la suben en sentido contrario (lejos del cauce y del puente) hacia la
+//   loma del sur y se quedan de pie mirando hacia la barranca. Nadie se acerca al lodo. Su flota va sin `pieza` para que
+//   el `ocultar` del lahar (los vehículos cerca del puente) no los borre: se ven irse. Seek puro (todo sale de t).
 // La pieza PUBLICA su relieve, sus lugares y los caminos «<id>.cauce» y «<id>.carretera» (aldeabarranca.py). Sin colores
 // escritos (ctx.tonos, ctx.COL); sin texto ni marcas.
 (function (MAQ) {
@@ -650,6 +655,16 @@
 
         // ================= los vecinos: caminan por las calles, otros platican de pie (en pareja)
         const NP = clamp(p.personas | 0, 0, 12), npv = noche ? Math.ceil(NP / 2) : NP;
+        // dónde va un vecino en t (u, v, la dirección y la velocidad): parado en su charla o de ida y vuelta por su calle
+        const andar = (g, t) => {
+          if (g.quieto) return { u: g.qu, v: g.qv, tu: g.du, tv: g.dv, vel: 0 };
+          const ru = g.ru, L = ru.L || 1;
+          const q0 = g.s0 * L + g.v * t * g.sg, m = ((q0 % (2 * L)) + 2 * L) % (2 * L), q = m > L ? 2 * L - m : m, sg = g.sg * (m > L ? -1 : 1);
+          let k = 1; while (k < ru.S.length - 1 && ru.S[k] < q) k++;
+          const a = ru.pts[k - 1], bb = ru.pts[k], f = (q - ru.S[k - 1]) / Math.max(1e-6, ru.S[k] - ru.S[k - 1]);
+          const Lk = Math.hypot(bb[0] - a[0], bb[1] - a[1]) || 1, tu = (bb[0] - a[0]) / Lk, tv = (bb[1] - a[1]) / Lk;
+          return { u: a[0] + (bb[0] - a[0]) * f - tv * g.lado * sg, v: a[1] + (bb[1] - a[1]) * f + tu * g.lado * sg, tu: tu * sg, tv: tv * sg, vel: g.v };
+        };
         const rutas = calles.map((c) => { const S = [0]; for (let i = 1; i < c.pts.length; i++) S.push(S[i - 1] + Math.hypot(c.pts[i][0] - c.pts[i - 1][0], c.pts[i][1] - c.pts[i - 1][1])); return { pts: c.pts, S, L: S[S.length - 1] }; });
         const charlas = [[-60, -11], [40, -12], [-30, -97], [-62, 23.5]];
         const gente = [];
@@ -662,8 +677,29 @@
             gente.push({ ru, s0: hz(i, 181), v: 1.0 + 0.35 * hz(i, 182), sg: hz(i, 183) < 0.5 ? 1 : -1, lado: (hz(i, 184) - 0.5) * 2.4 });
           }
         }
-        const flP = gente.length ? ctx.flota("persona", gente.length, { tamano: K, orden: 6, semilla: (p.semilla * 13 + np * 7) % 991, pieza: p.id,
-          pose: (i) => (gente[i] && gente[i].quieto ? "de_pie" : "caminar") }) : null;
+        // m520: la huida. Un lahar sobre esta aldea (o la fase «huyen») fija desde cuándo; todo sale de t y de ese segundo
+        const evs = (ctx.M && ctx.M.eventos) || [];
+        const inicios = evs.filter((e) => e && e.pieza === p.id && (e.tipo === "lahar" || (e.tipo === "fase" && e.nombre === "huyen")))
+          .map((e) => (e.tipo === "lahar" ? e.t + 0.06 * Math.max(0.5, e.dur || 10) : e.t));
+        const T0 = inicios.length ? Math.min.apply(null, inicios) : null;
+        if (T0 !== null) {
+          const SAL = [72, -38, -142];                                      // las tres calles que bajan a la barranca
+          gente.forEach((g, i) => {
+            const ts = T0 + 0.25 + 1.1 * hz(i, 185), q = andar(g, ts);
+            const us = SAL.reduce((m, c) => (Math.abs(c - q.u) < Math.abs(m - q.u) ? c : m), SAL[0]);
+            const la = (hz(i, 186) - 0.5) * 2.2, A = [us + la, q.v];
+            const B = [us + (hz(i, 187) - 0.5) * 14, -205 - 34 * hz(i, 188)];  // en la loma del sur, lejos del cauce
+            const L1 = Math.hypot(A[0] - q.u, A[1] - q.v), L2 = Math.hypot(B[0] - A[0], B[1] - A[1]);
+            g.h = { ts, P: [q.u, q.v], A, B, L1, L2, vh: 2.3 + 0.6 * hz(i, 189), mira: (hz(i, 190) - 0.5) * 0.5 };
+            g.h.tfin = ts + (L1 + L2) / g.h.vh;
+          });
+        }
+        const op = { tamano: K, orden: 6, semilla: (p.semilla * 13 + np * 7) % 991,
+          pose: (i, t) => { const g = gente[i]; if (!g) return "caminar";
+            if (g.h && t >= g.h.ts) return t >= g.h.tfin ? "de_pie" : "caminar";
+            return g.quieto ? "de_pie" : "caminar"; } };
+        if (T0 === null) op.pieza = p.id;                                   // sin huida, como siempre
+        const flP = gente.length ? ctx.flota("persona", gente.length, op) : null;
 
         // ================= los vehículos de la carretera (van y vienen; por el puente)
         const NV = clamp(p.vehiculos | 0, 0, 4), RL = [], RV = RP.filter((v) => v >= -320 && v <= G.v1 + 160);
@@ -678,7 +714,7 @@
         // m365: lo que la aldea publica para un evento del mismo tema (un alud que baja por la barranca): su terreno y dónde
         // está; sus vecinos y vehículos van con `pieza: p.id` (un evento los retira con ctx.ocultar(p.id, zona, k))
         MAQ.ALDEA.piezas[p.id] = { G, W2, ux, uy, M, tamano: K, flotas: [flP].concat(veh.map((v) => v.fl)).filter(Boolean) };
-        return { id: p.id, M, ux, uy, W2, mats, uPx, uT, gente, flP, veh, RV, RL, LT, LC, G };
+        return { id: p.id, M, ux, uy, W2, mats, uPx, uT, gente, andar, flP, veh, RV, RL, LT, LC, G };
       });
     },
     en(t, lista, ctx) {
@@ -691,15 +727,20 @@
         const dW = (du, dv) => [du * s.ux - dv * s.uy, du * s.uy + dv * s.ux];
         if (s.flP) {
           s.gente.forEach((g, i) => {
-            if (g.quieto) { const [x, y] = s.W2(g.qu, g.qv), [dx, dy] = dW(g.du, g.dv); s.flP.poner(i, x, y, dx, dy, 1, 0, 0); return; }
-            const ru = g.ru, L = ru.L || 1;
-            const q0 = g.s0 * L + g.v * t * g.sg, m = ((q0 % (2 * L)) + 2 * L) % (2 * L), q = m > L ? 2 * L - m : m, sg = g.sg * (m > L ? -1 : 1);
-            let k = 1; while (k < ru.S.length - 1 && ru.S[k] < q) k++;
-            const a = ru.pts[k - 1], bb = ru.pts[k], f = (q - ru.S[k - 1]) / Math.max(1e-6, ru.S[k] - ru.S[k - 1]);
-            const Lk = Math.hypot(bb[0] - a[0], bb[1] - a[1]) || 1, tu = (bb[0] - a[0]) / Lk, tv = (bb[1] - a[1]) / Lk;
-            const u = a[0] + (bb[0] - a[0]) * f - tv * g.lado * sg, v = a[1] + (bb[1] - a[1]) * f + tu * g.lado * sg;
-            const [x, y] = s.W2(u, v), [dx, dy] = dW(tu * sg, tv * sg);
-            s.flP.poner(i, x, y, dx, dy, 1, 0, g.v * s.M / ctx.metros(1));
+            const h = g.h;
+            if (h && t >= h.ts) {                                            // m520: la huida, lejos del cauce y del puente
+              const d = Math.min(h.L1 + h.L2, (t - h.ts) * h.vh);
+              let u, v, tu, tv;
+              if (d < h.L1) { const f = d / h.L1; tu = (h.A[0] - h.P[0]) / h.L1; tv = (h.A[1] - h.P[1]) / h.L1; u = h.P[0] + (h.A[0] - h.P[0]) * f; v = h.P[1] + (h.A[1] - h.P[1]) * f; }
+              else { const f = h.L2 ? (d - h.L1) / h.L2 : 1; tu = (h.B[0] - h.A[0]) / (h.L2 || 1); tv = (h.B[1] - h.A[1]) / (h.L2 || 1); u = h.A[0] + (h.B[0] - h.A[0]) * f; v = h.A[1] + (h.B[1] - h.A[1]) * f; }
+              const llego = t >= h.tfin;
+              if (llego) { tu = h.mira; tv = 1; }                            // de pie, mirando hacia la barranca
+              const [x, y] = s.W2(u, v), [dx, dy] = dW(tu, tv);
+              s.flP.poner(i, x, y, dx, dy, 1, 0, llego ? 0 : h.vh * s.M / ctx.metros(1));
+              return;
+            }
+            const q = s.andar(g, t), [x, y] = s.W2(q.u, q.v), [dx, dy] = dW(q.tu, q.tv);
+            s.flP.poner(i, x, y, dx, dy, 1, 0, q.vel * s.M / ctx.metros(1));
           });
           s.flP.listo();
         }

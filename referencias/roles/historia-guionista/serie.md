@@ -2,7 +2,7 @@
 
 > Parte de `referencias/roles/historia-guionista.md` (léelo primero); aquí está solo lo de este modo.
 
-La parte dura su objetivo (`video.json → objetivo_s`, 240 s por defecto: 505–655 palabras, hasta 360 s; el digesto y la
+La parte dura su objetivo (`video.json → objetivo_s`, 150 s por defecto: 315–410 palabras, hasta 180 s; el digesto y la
 directiva dan su rango; H15 con el formato `historia-serie` o `historia-caso`; en una serie anterior al 2026-12-05,
 ≈ 90 s y 190–250 palabras) y solo ve los hechos hasta el fin de su periodo. Una parte larga es casi una historia entera:
 su propio arco de tres actos, con tensión que se abre y se paga en cada tercio (H25). Se entiende sola (SE4): quien llega por la parte 3 no vio las otras, así que lo que hace falta lo cuentas en una

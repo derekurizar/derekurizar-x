@@ -409,6 +409,35 @@ def resolver(p, X, que):
     cede = [[1 if z[w][i] < 1.0 and any(MU.dist_linea(q[0], q[1], arts[k]["puntos"]) < CEDE_M for k in ceder) else 0
              for i, q in enumerate(c)] for w, c in enumerate(vias)]
 
+    # ---- 3C11 (2026-12-06) · las ISLAS del nudo y su TRÁFICO (1959 y hoy; con los defectos, 0, nada de esto: la pieza de antes)
+    islas = max(0.0, min(1.0, float(p.get("islas") or 0)))
+    trafico = max(0, min(60, int(p.get("trafico") or 0)))
+    extra = {}
+    if epoca in ("1959", "hoy") and (islas > 0 or trafico > 0):
+        usar_b = [not (epoca == "1959" and lazo[w]) for w in range(len(vias))]
+        anchos = [ancho_via(c, lazo[w], clases[w]) for w, c in enumerate(vias)]
+        cxr, cyr = round(cx, 1), round(cy, 1)
+        R2 = random.Random(int(p["semilla"]) * 104729 + 17)   # su propio azar: el de las casas y la nave no cambia
+        if islas > 0:
+            enc = _encerradas(vias, usar_b, anchos, cxr, cyr)
+            tal = _taludes(vias, usar_b, anchos, z, cede, cxr, cyr)
+            arb, matas = _arboleda(enc, vias, usar_b, anchos, z, tal, cxr, cyr, islas, R2)
+            runs = []
+            for j in sorted({q[1] for q in enc}):
+                fila = sorted(i for i, jj in enc if jj == j)
+                i0 = prev = fila[0]
+                for i in fila[1:] + [None]:
+                    if i is None or i != prev + 1:
+                        runs += [j, i0, prev]
+                        if i is not None:
+                            i0 = i
+                    if i is not None:
+                        prev = i
+            extra.update({"islas": round(islas, 2), "isla_runs": runs, "isla_cel": CEL,
+                          "talud": [0 if not any(a or b for a, b in t) else t for t in tal], "arboles": arb, "matas": matas})
+        if trafico > 0:
+            extra["rutas"] = _rutas(vias, usar_b, anchos, clases, z, cede, cxr, cyr, trafico, R2)
+
     # ---- los caminos que publica
     usar = [w for w in range(len(vias)) if not (epoca == "1959" and lazo[w])]
     caminos = {}
@@ -444,26 +473,78 @@ def resolver(p, X, que):
 
     r = {"epoca": epoca, "fabrica": bool(p["fabrica"]), "obreros": int(p["obreros"]), "carros": int(p["carros"]),
          "semilla": int(p["semilla"]),
+         "carros_tamano": round(float(p.get("carros_tamano") or 1), 2), "carros_color": p.get("carros_color") or "estilo",
          "detalle_ramales": p.get("detalle_ramales", True) is not False, "ocultar_areas_osm": p.get("ocultar_areas_osm", True) is not False,
          "centro": [round(cx, 1), round(cy, 1)], "radio": RADIO,
          "vias": [[[round(q[0], 1), round(q[1], 1)] for q in c] for c in vias], "z": z, "clases": clases,
          "lazo": lazo, "puentes": puentes, "cruces": [[c["arriba"], c["abajo"], round(c["x"], 1), round(c["y"], 1)] for c in cruces],
          "callecitas": [[[round(q[0], 1), round(q[1], 1)] for q in c] for c in callecitas], "casas": casas,
          "nave": [round(fx, 1), round(fy, 1), round(rumbo_f, 3)], "elementos": elementos, "cede": cede, "ramales": ramales}
+    r.update(extra)
     usa = []
     if epoca == "callecitas" and casas:
         usa.append("casa")
     if int(p["obreros"]) and epoca == "obra":
         usa.append("persona")
-    if int(p["carros"]) and epoca in ("1959", "hoy"):
+    if (int(p["carros"]) or extra.get("rutas")) and epoca in ("1959", "hoy"):
         usa.append("carro")
+    if extra.get("arboles"):
+        usa.append("arbol")
     r["usa"] = usa
     r["_caminos"] = caminos
     r["_lugares"] = {k: {"nombre": v[0], "x": round(v[1] / um, 2), "y": round(v[2] / um, 2), "peso": v[3]} for k, v in lug.items()}
     r["_cosas"] = _cosas(r, um)
     if p.get("recortar_calles") is True:   # m379: su huella: `calles` no dibuja dentro (el nudo trae sus vías)
         r["_recorte"] = {"x": round(cx / um, 2), "y": round(cy / um, 2), "r": round((RADIO - 6) / um, 2)}
+    elif p.get("recorte_vias") is True and epoca in ("1959", "hoy"):
+        # la huella EXACTA de cada vía (una franja a lo ancho de su asfalto + RECORTE_M): `calles` no dibuja bajo el nudo
+        # las calles de OSM que el trébol ya trae (ni sus orillas asoman entre los ramales) y `arboladotraficoosm` no pone
+        # ahí carros ni árboles. Lo demás de OSM (las calles que no son del nudo, los edificios) sigue. Sin manto ni berma:
+        # no queda nada que tapar (trebol.js)
+        r["recorte_vias"] = True
+        r["_recorte"] = _franjas(vias, usar, clases, lazo, cx, cy, um)
     return r
+
+
+RECORTE_M = 3.0           # m: lo que la huella de una vía (recorte_vias) pasa de la orilla de su asfalto
+RECORTE_ORILLA = 3.0      # m: lo que la huella se queda corta en la salida del radio (la calle de OSM entra bajo el asfalto)
+
+
+def _franjas(vias, usar, clases, lazo, cx, cy, um):
+    """Una zona `franja` por vía (motor.js enZona): la polilínea de la vía, su medio ancho + RECORTE_M y su caja. En la
+    salida del radio la franja se queda RECORTE_ORILLA m corta, para que la calle de OSM que sigue nazca bajo el asfalto del
+    trébol (sin hueco entre los dos)."""
+    out = []
+    for w in usar:
+        c = [tuple(q) for q in vias[w]]
+        if len(c) < 2:
+            continue
+        for fin in (0, -1):
+            q = c[fin]
+            if math.hypot(q[0] - cx, q[1] - cy) > RADIO - 10:
+                c = _acortar(c if fin == -1 else c[::-1], RECORTE_ORILLA)
+                c = c if fin == -1 else c[::-1]
+        if len(c) < 2:
+            continue
+        r = ancho_via(vias[w], lazo[w], clases[w]) / 2 + RECORTE_M
+        xs, ys = [q[0] for q in c], [q[1] for q in c]
+        out.append({"franja": [round(v / um, 2) for q in c for v in q], "r": round(r / um, 2),
+                    "caja": [round(min(xs) / um, 2), round(min(ys) / um, 2), round(max(xs) / um, 2), round(max(ys) / um, 2)]})
+    return out
+
+
+def _acortar(c, d):
+    """La polilínea sin sus últimos d m."""
+    out = list(c)
+    while len(out) >= 2 and d > 0:
+        a, b = out[-2], out[-1]
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        if L > d:
+            out[-1] = (b[0] + (a[0] - b[0]) * d / L, b[1] + (a[1] - b[1]) * d / L)
+            return out
+        d -= L
+        out.pop()
+    return out
 
 
 LEV_VIA = 0.57            # m: el asfalto del trébol sobre la altura de su vía (LEV0 + capa de trebol.js)
@@ -516,6 +597,258 @@ def ancho_via(c, lazo, clase):
     """El ancho (m) de una vía, como trebol.js."""
     L = _largo(c)
     return 6.0 if lazo else 8.5 if clase == "primaria" else 10.5 if L > 300 else 8.0 if L > 160 else 6.8
+
+
+# ---------------------------------------------------------------- 3C11 · las islas, los taludes y el tráfico del nudo
+CEL = 4.0                 # m: la malla del manto de pasto (la misma de trebol.js)
+TALUD_K = 1.6             # m de talud por metro de rampa (≈ 1:1.6) y su pie mínimo
+ISLA_MARGEN = 5.5         # m: de la orilla de una vía (o del pie de su talud) al tronco de un árbol
+CIERRE = 10.0             # m: la boca de cuña (entre dos ramales) que se cierra al buscar las islas
+
+
+def _indice(vias, usar, paso=3.0):
+    """Las muestras de las vías (densificadas a ≤ paso m) en celdas de 12 m: {(gx, gy): [(w, x, y)]} (para buscar cerca)."""
+    idx = {}
+    for w, c in enumerate(vias):
+        if not usar[w]:
+            continue
+        for x, y in _remuestrear(c, paso):
+            idx.setdefault((int(x // 12), int(y // 12)), []).append((w, x, y))
+    return idx
+
+
+def _cerca(idx, x, y, r):
+    gx, gy, k = int(x // 12), int(y // 12), int(r // 12) + 1
+    for a in range(gx - k, gx + k + 1):
+        for b in range(gy - k, gy + k + 1):
+            for q in idx.get((a, b), ()):
+                yield q
+
+
+def _encerradas(vias, usar, anchos, cx, cy, R=RADIO):
+    """Los vértices (i, j) de la malla del manto (x = cx − R + i·CEL, y = cy − R + j·CEL) que quedan DENTRO del nudo: ni bajo
+    una vía (su ancho + 1.5 m) ni alcanzables desde la orilla del radio sin cruzar una. Es un CIERRE: la inundación desde la
+    orilla corre con las vías engordadas CIERRE m (así no se cuela por la boca angosta de una cuña entre dos ramales que se
+    juntan en la orilla, donde el radio las corta) y lo que alcanza se vuelve a engordar CIERRE m. Son las islas."""
+    NG = int(math.ceil(2 * R / CEL))
+    pared, pared2 = set(), set()
+    for w, c in enumerate(vias):
+        if not usar[w]:
+            continue
+        rr = anchos[w] / 2 + 1.5
+        for x, y in _remuestrear(c, 2.5):
+            i0, j0 = (x - cx + R) / CEL, (y - cy + R) / CEL
+            k = int((rr + CIERRE) / CEL) + 1
+            for i in range(int(i0) - k, int(i0) + k + 2):
+                for j in range(int(j0) - k, int(j0) + k + 2):
+                    d = math.hypot(cx - R + i * CEL - x, cy - R + j * CEL - y)
+                    if d <= rr:
+                        pared.add((i, j))
+                    if d <= rr + CIERRE:
+                        pared2.add((i, j))
+    dentro = lambda i, j: math.hypot(i * CEL - R, j * CEL - R) <= R - 6
+    vistos = set()
+    cola = [(i, j) for i in range(NG + 1) for j in range(NG + 1)
+            if dentro(i, j) and math.hypot(i * CEL - R, j * CEL - R) > R - 6 - 1.5 * CEL and (i, j) not in pared2]
+    vistos.update(cola)
+    while cola:
+        i, j = cola.pop()
+        for a, b in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
+            if (a, b) not in vistos and (a, b) not in pared2 and dentro(a, b):
+                vistos.add((a, b))
+                cola.append((a, b))
+    fuera = set(vistos)
+    k = int(CIERRE / CEL) + 1
+    for i, j in vistos:
+        if all(q in vistos for q in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1))):
+            continue
+        for a in range(i - k, i + k + 1):
+            for b in range(j - k, j + k + 1):
+                if math.hypot(a - i, b - j) * CEL <= CIERRE + 0.5 * CEL:
+                    fuera.add((a, b))
+    return {(i, j) for i in range(NG + 1) for j in range(NG + 1) if dentro(i, j) and (i, j) not in pared and (i, j) not in fuera}
+
+
+def _normal(c, i):
+    a, b = c[max(0, i - 1)], c[min(len(c) - 1, i + 1)]
+    L = math.hypot(b[0] - a[0], b[1] - a[1]) or 1.0
+    return -(b[1] - a[1]) / L, (b[0] - a[0]) / L
+
+
+def _taludes(vias, usar, anchos, z, cede, cx, cy):
+    """El TALUD de cada muestra de rampa (0.3 m < altura < H_TABLERO): [lado +, lado −] = cuántos metros baja hacia afuera
+    desde la orilla (TALUD_K por metro de altura), sin llegar a otra vía ni salir del radio; 0 en tableros y a ras."""
+    idx = _indice(vias, usar)
+    out = []
+    for w, c in enumerate(vias):
+        fila = []
+        for i, q in enumerate(c):
+            h = z[w][i]
+            if not usar[w] or h <= 0.3 or h >= H_TABLERO or cede[w][i]:
+                fila.append([0, 0])
+                continue
+            nx, ny = _normal(c, i)
+            e0, par = TALUD_K * h + 0.6, []
+            for s in (1, -1):
+                e, d = e0, 0.0
+                while d <= e0:
+                    x, y = q[0] + nx * s * (anchos[w] / 2 + d), q[1] + ny * s * (anchos[w] / 2 + d)
+                    if math.hypot(x - cx, y - cy) > RADIO - 4 or any(
+                            w2 != w and math.hypot(x2 - x, y2 - y) < anchos[w2] / 2 + 0.8 for w2, x2, y2 in _cerca(idx, x, y, 12)):
+                        e = max(0.0, d - 0.6)
+                        break
+                    d += 0.75
+                par.append(e)
+            fila.append(par)
+        # sin dientes: cada muestra a lo más 1.2 m más que sus vecinas
+        for _ in range(2):
+            for k in range(2):
+                for i in range(len(fila)):
+                    v = [fila[j][k] for j in (i - 1, i + 1) if 0 <= j < len(fila)]
+                    fila[i][k] = min(fila[i][k], min(v) + 1.2) if v else fila[i][k]
+        out.append([[round(a, 2), round(b, 2)] for a, b in fila])
+    return out
+
+
+def _arboleda(enc, vias, usar, anchos, z, tal, cx, cy, islas, R2):
+    """Árboles y matas en las islas del nudo (genéricos, ilustrativos): una rejilla de 11 m con su sacudida, en los vértices
+    encerrados, a ISLA_MARGEN m de la orilla de cada vía y a 2.5 m del pie de su talud; en arboledas (un ruido grueso de 45 m
+    decide dónde se juntan). → ([[x, y, escala]], [[x, y, radio]])."""
+    idx = {}
+    for w, c in enumerate(vias):
+        if not usar[w]:
+            continue
+        for i in range(len(c) - 1):
+            a, b = c[i], c[i + 1]
+            t = max(max(tal[w][i]), max(tal[w][i + 1]))
+            k = max(1, int(math.ceil(math.hypot(b[0] - a[0], b[1] - a[1]) / 2.5)))
+            for j in range(k + 1):
+                x, y = a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k
+                idx.setdefault((int(x // 12), int(y // 12)), []).append((w, x, y, t))
+
+    def libre(x, y, m, mt):
+        for w2, x2, y2, t in _cerca(idx, x, y, 24):
+            if math.hypot(x2 - x, y2 - y) < anchos[w2] / 2 + max(m, t + mt):
+                return False
+        return True
+    grueso = {}
+    arb, matas = [], []
+    G = 11.0
+    n = int(2 * RADIO / G)
+    for a in range(n):
+        for b in range(n):
+            x = cx - RADIO + (a + 0.5 + 0.7 * (R2.random() - 0.5)) * G
+            y = cy - RADIO + (b + 0.5 + 0.7 * (R2.random() - 0.5)) * G
+            u, kk = R2.random(), R2.random()
+            i, j = int(round((x - cx + RADIO) / CEL)), int(round((y - cy + RADIO) / CEL))
+            if (i, j) not in enc or math.hypot(x - cx, y - cy) > RADIO - 14:
+                continue
+            g = grueso.setdefault((int(x // 45), int(y // 45)), R2.random())
+            if u < islas * (0.36 + 0.6 * g) and libre(x, y, ISLA_MARGEN, 2.5) and all(math.hypot(x - o[0], y - o[1]) > 8.5 for o in arb):
+                arb.append([round(x, 1), round(y, 1), round(1.0 + 0.45 * kk, 2)])
+            elif u > 1 - islas * 0.4 and libre(x, y, 3.0, 1.2):
+                matas.append([round(x, 1), round(y, 1), round(0.9 + 0.8 * kk, 2)])
+    return arb[:110], matas[:90]
+
+
+def _rutas(vias, usar, anchos, clases, z, cede, cx, cy, trafico, R2):
+    """Los RECORRIDOS del tráfico del nudo: cada vía en su sentido de OSM, alargada hacia atrás por la vía de la que se abre y
+    hacia adelante por la vía en que se incorpora (la mejor alineada) hasta salir del radio; las primarias, también al revés.
+    → [{"p": [[x, y, z, vis]], "n": carros, "v": m/s}] con z = la altura del asfalto (m) y vis 0–1 (0 donde otra pieza
+    dibuja la calzada: `ceder_arterias`). Los carros se reparten por largo; ilustrativos."""
+    U = [w for w in range(len(vias)) if usar[w]]
+
+    def tan(c, i):
+        a, b = c[max(0, i - 1)], c[min(len(c) - 1, i + 1)]
+        L = math.hypot(b[0] - a[0], b[1] - a[1]) or 1.0
+        return (b[0] - a[0]) / L, (b[1] - a[1]) / L
+
+    def busca(px, py, t, vistos, adelante):
+        mejor = None
+        for w2 in U:
+            if w2 in vistos:
+                continue
+            c2 = vias[w2]
+            d, j = min((math.hypot(q[0] - px, q[1] - py), j) for j, q in enumerate(c2))
+            if d >= 10 or (adelante and j >= len(c2) - 2) or (not adelante and j < 2):
+                continue
+            t2 = tan(c2, j)
+            al = t[0] * t2[0] + t[1] * t2[1]
+            if al > 0.3 and (mejor is None or al > mejor[0]):
+                mejor = (al, w2, j)
+        return mejor
+    fuera = lambda q: math.hypot(q[0] - cx, q[1] - cy) > RADIO - 25
+    vistas, rutas = set(), []
+    for w in U:
+        seg = [(w, 0, len(vias[w]) - 1)]
+        vistos = {w}
+        for _ in range(6):                                   # hacia adelante
+            w0, _, i1 = seg[-1]
+            q = vias[w0][i1]
+            if fuera(q):
+                break
+            m = busca(q[0], q[1], tan(vias[w0], i1), vistos, True)
+            if not m:
+                break
+            vistos.add(m[1])
+            seg.append((m[1], m[2] + 1, len(vias[m[1]]) - 1))
+        for _ in range(6):                                   # hacia atrás
+            w0, i0, _ = seg[0]
+            q = vias[w0][i0]
+            if fuera(q):
+                break
+            m = busca(q[0], q[1], tan(vias[w0], i0), vistos, False)
+            if not m:
+                break
+            vistos.add(m[1])
+            seg.insert(0, (m[1], 0, m[2] - 1))
+        clave = tuple(seg)
+        if clave in vistas:
+            continue
+        vistas.add(clave)
+        rutas.append(seg)
+        if clases[w] == "primaria":                         # de doble sentido: también al revés (sola)
+            rutas.append([(w, len(vias[w]) - 1, 0)])
+    out = []
+    for k, seg in enumerate(rutas):
+        pts = []
+        for w, i0, i1 in seg:
+            rng = range(i0, i1 + 1) if i1 >= i0 else range(i0, i1 - 1, -1)
+            for i in rng:
+                q = vias[w][i]
+                if pts and math.hypot(q[0] - pts[-1][0], q[1] - pts[-1][1]) < 0.5:
+                    continue
+                pts.append([q[0], q[1], z[w][i] + LEV_VIA, 0.0 if cede[w][i] else 1.0, anchos[w], 1 if clases[w] == "primaria" else 0])
+        L = _largo([(q[0], q[1]) for q in pts]) if len(pts) > 1 else 0
+        if L < 40:
+            continue
+        # el carril: en una vía ancha (≥ 8 m), a la derecha de la marcha si es de doble sentido (primaria) y, si es de un solo
+        # sentido, del lado de la ruta (alternado); suave al pasar de una vía a otra
+        lado = 1 if (k + int(R2.random() * 2)) % 2 else -1
+        off = [(0.22 * q[4] if q[4] >= 8 else 0.0) * (lado if not q[5] else 1) for q in pts]
+        off = [sum(off[max(0, i - 3):i + 4]) / len(off[max(0, i - 3):i + 4]) for i in range(len(off))]
+        vis = [q[3] for q in pts]
+        s = [0.0]
+        for a, b in zip(pts, pts[1:]):
+            s.append(s[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+        cer = [s[i] for i, v in enumerate(vis) if v == 0]
+        vis = [min(1.0, max(0.0, (min(abs(si - c) for c in cer) - 2.0) / 10.0)) if cer else 1.0 for si in s]
+        P = []
+        for i, q in enumerate(pts):
+            a, b = pts[max(0, i - 1)], pts[min(len(pts) - 1, i + 1)]
+            ll = math.hypot(b[0] - a[0], b[1] - a[1]) or 1.0
+            nx, ny = -(b[1] - a[1]) / ll, (b[0] - a[0]) / ll
+            # del lado derecho del sentido de marcha (en Guatemala se maneja por la derecha): la normal izquierda, negada
+            P.append([round(q[0] - nx * off[i], 2), round(q[1] - ny * off[i], 2), round(q[2], 2), round(vis[i], 2)])
+        out.append({"p": P, "L": round(L, 1), "v": round(8.0 + 5.0 * R2.random(), 2)})
+    tot = sum(o["L"] for o in out) or 1.0
+    cuota = [trafico * o["L"] / tot for o in out]
+    n = [int(c) for c in cuota]
+    for k in sorted(range(len(out)), key=lambda k: -(cuota[k] - n[k]))[:max(0, trafico - sum(n))]:
+        n[k] += 1
+    for o, nk in zip(out, n):
+        o["n"] = nk
+    return [o for o in out if o["n"] > 0]
 
 
 def _cosas(r, um):
@@ -625,8 +958,9 @@ def _cosas(r, um):
         return co
     # los postes de luz (no en los lazos) y los carros (las vías largas, primero las que tienen puente)
     ejes = []
+    ISL = bool(r.get("islas"))
     for w, c in enumerate(vias):
-        if not usar[w] or lazo[w]:
+        if not usar[w] or (lazo[w] and not ISL):     # 3C11: con `islas`, los lazos también llevan postes (cada 48 m)
             continue
         L = _largo(c)
         s, sl = 0.0, 15.0
@@ -634,9 +968,9 @@ def _cosas(r, um):
             if i:
                 s += math.hypot(q[0] - c[i - 1][0], q[1] - c[i - 1][1])
             if s >= sl:
-                sl = s + 62
+                sl = s + (48 if lazo[w] else 62)
                 co.append(ME.cosas_pieza("poste de luz", *P(q[0], q[1]), 0.6, 3.6, z[w][i] + LEV + (8 if N59 else 10)))
-        if L > 70:
+        if L > 70 and not lazo[w]:
             ejes.append(w)
     ejes.sort(key=lambda w: (-(w in pu), -_largo(vias[w])))
     NC = max(0, min(12, int(r["carros"]))) if ejes else 0
@@ -648,6 +982,34 @@ def _cosas(r, um):
         a, b = c[max(0, j - 1)], c[min(len(c) - 1, j + 1)]
         L = math.hypot(b[0] - a[0], b[1] - a[1]) or 1.0
         co.append(ME.cosas_pieza("carro", *P(c[j][0], c[j][1]), 4.5, 1.8, z[w][j] + LEV + 1.5, (b[0] - a[0]) / L, (b[1] - a[1]) / L, animado=True))
+    # 3C11 · las islas: arboledas (por celda de 30 m), matas y los taludes de las rampas; el tráfico de los recorridos
+    if r.get("arboles"):
+        co += ME.agrupar([(x / um, y / um) for x, y, _ in r["arboles"]], 30.0 / um, lambda q: "árbol", 9.0, 5.6, um)
+    if r.get("matas"):
+        co += ME.agrupar([(x / um, y / um) for x, y, _ in r["matas"]], 30.0 / um, lambda q: "mata", 1.2, 2.4, um)
+    for w, t in enumerate(r.get("talud") or []):
+        if not t or not usar[w]:
+            continue
+        for i0, i1 in trozos(w, lambda i: max(t[i]) > 0.3):
+            c = vias[w]
+            a, b = c[i0], c[i1]
+            L = math.hypot(b[0] - a[0], b[1] - a[1]) or 1.0
+            e = max(max(q) for q in t[i0:i1 + 1])
+            co.append(ME.cosas_pieza("talud", *P((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), L + 2, ancho[w] + 2 * e, max(z[w][i0:i1 + 1]) + LEV,
+                                     (b[0] - a[0]) / L, (b[1] - a[1]) / L, contiene=["pasto"]))
+    for ru in r.get("rutas") or []:
+        pts, n = ru["p"], ru["n"]
+        s = [0.0]
+        for a, b in zip(pts, pts[1:]):
+            s.append(s[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+        for k in range(n):
+            sk = (k + 0.5) / n * s[-1]
+            j = min(len(pts) - 2, max(0, next((m for m in range(len(s) - 1) if s[m + 1] >= sk), len(s) - 2)))
+            a, b = pts[j], pts[j + 1]
+            if min(a[3], b[3]) <= 0:
+                continue
+            L = math.hypot(b[0] - a[0], b[1] - a[1]) or 1.0
+            co.append(ME.cosas_pieza("carro", *P(a[0], a[1]), 4.5, 1.8, a[2] + 1.5, (b[0] - a[0]) / L, (b[1] - a[1]) / L, animado=True))
     return co
 
 

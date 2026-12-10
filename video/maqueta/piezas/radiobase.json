@@ -1,0 +1,198 @@
+{
+ "tipo": "radiobase",
+ "clase": "pieza",
+ "cuando": "un pueblo bajo una radiobase genérica: torre con antenas sectoriales, señal en abanicos que cubre las casas, gente con el celular encendido o apagado",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la plaza (un lugar del mundo, o [x, y] en metros en un esquema): huella ≈ 128 × 128 m por `tamano` (la torre ≈ 32 m al oeste local de la plaza); va mejor con `suelo: \"liso\"` y sin otras piezas encima"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda la plaza desde la torre (grados; 0 = este, 90 = norte). El pueblo con la torre al fondo: mira «<id>.plaza», azimut ≈ rumbo + 60, elevación 15–25°, dist_m 80–130; la torre y sus antenas: mira «<id>.antenas», dist_m 25–45; el cierre: mira «<id>.mano», dist_m 0.4–5, elevación 10–35°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: torre de 30 m, casas de 7–9 m; la gente va ×1.12 para leerse)"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    6,
+    16
+   ],
+   "defecto": 14,
+   "descripcion": "cuánta gente en la plaza y la calle (en este orden: quien tiene el celular a la mano para el cierre, dos con el celular, dos que conversan, una sentada con el celular, otra con el celular, una que camina, …); figuras genéricas"
+  },
+  "torres_lejos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    8
+   ],
+   "defecto": 4,
+   "descripcion": "otras torres en el horizonte (190–370 m), con su baliza: ilustra que hay radiobases en todo el país, no las cuenta"
+  },
+  "senal": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "fase `senal`: cuánto ha salido el abanico de cada antena (0 = nada, 1 = hasta `alcance`). La mueve el evento `fase` ({pieza, nombre: \"senal\", de, a, dur}); si nadie la mueve, vale este número"
+  },
+  "cubrir": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "fase `cubrir`: la huella de la señal en el suelo crece de la torre a `alcance` y cubre la plaza y las casas (ilustrativo; la forma real de la cobertura no se afirma)"
+  },
+  "pantallas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "fase `pantallas`: los celulares se encienden uno tras otro (la persona del cierre primero) hasta 1 = todas las que se encienden"
+  },
+  "apagadas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.5,
+   "descripcion": "qué fracción de los celulares se queda con la pantalla apagada (ilustrativa, redondeada a personas: la cifra va en la capa 2D con su respaldo); nunca la del cierre salvo `mano_pantalla: apagada`"
+  },
+  "alcance": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    20,
+    200
+   ],
+   "defecto": 75,
+   "descripcion": "hasta dónde llega el abanico dibujado, en metros de la maqueta (ilustrativo: no es el alcance real de una radiobase)"
+  },
+  "mano_pantalla": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "encendida",
+    "apagada"
+   ],
+   "defecto": "encendida",
+   "descripcion": "el celular de la persona del cierre: se enciende con `pantallas` o se queda apagado (la frase «tiene señal y no usa internet»)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: tonos de muros y techos, cuáles casas tienen dos plantas o teja, las copas, la ropa, el orden de las pantallas y dónde quedan las torres lejos"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": [
+   -20,
+   0
+  ],
+  "azimut": 64,
+  "elevacion": 18,
+  "dist": 82
+ },
+ "ejemplo": {
+  "id": "radiobase",
+  "tipo": "radiobase",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "personas": 14,
+  "torres_lejos": 4,
+  "senal": 1,
+  "cubrir": 1,
+  "pantallas": 1,
+  "apagadas": 0.5,
+  "alcance": 75,
+  "mano_pantalla": "encendida",
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "torre de celosía de tres patas sobre dados de concreto: crucetas, diagonales en X, escalerilla de cables, plataforma con barandal, pararrayos y baliza",
+  "tres antenas sectoriales, una por sector, en sus tubos de montaje con su radio detrás",
+  "caseta de equipos metálica con costillas, puerta, aire acondicionado y foco; bandeja de cables de la caseta a la torre",
+  "lote de grava con cerco de malla: postes, alambres, púas y portón de dos hojas",
+  "plaza de losas con bordillo, quiosco de ocho columnas con baranda y techo en punta, bancas, cuatro árboles en arriates y faroles",
+  "calle alrededor de la plaza y casas de una y dos plantas: zócalo, puerta, ventanas con marco, techo de lámina o teja con costillas, terraza con pretil y tinaco; una tienda con toldo",
+  "gente: con el celular en la mano (de pie y sentada), conversando y caminando por la calle",
+  "abanicos de señal tenues por sector con pulsos que corren hacia afuera y su huella en el suelo",
+  "otras torres con baliza en el horizonte y árboles sueltos detrás de las casas"
+ ],
+ "animado": "la gente camina por la calle alrededor de la plaza, conversa, respira y mira el celular; las copas de la plaza se mecen; los pulsos corren por los abanicos; con las fases, el abanico sale de cada antena (senal), su huella cubre el pueblo (cubrir) y las pantallas se encienden una tras otra, una parte se queda apagada (pantallas); las balizas parpadean; de noche, ventanas, faroles, el quiosco, el foco de la caseta y las pantallas encendidas",
+ "gente": true,
+ "poses": [
+  "atender",
+  "sentado",
+  "hablar",
+  "gesticular",
+  "caminar"
+ ],
+ "distancia_m": [
+  0.4,
+  140
+ ],
+ "caja_m": [
+  128,
+  128,
+  34
+ ],
+ "publica": [
+  "plaza",
+  "torre",
+  "antenas",
+  "caseta",
+  "mano",
+  "barrio"
+ ]
+}

@@ -8,8 +8,19 @@
 //   Las otras casas de adobe del alrededor (si la pieza las publica) se agrietan y, según `danos`, también caen.
 // - LA CONFINADA: se mece (más arriba que abajo) y queda en pie; su refuerzo (mochetas en las esquinas, soleras al pie, a
 //   media altura y en el remate) se enciende en el acento y se mece con ella.
-// - LA GENTE: los albañiles de la obra se apartan de la casa hacia la calle (los de la pieza se retiran con ctx.ocultar) y
-//   los vecinos salen de las casas a la calle y se quedan mirando. Nadie queda bajo nada.
+// - LA GENTE (brief b1, 2026-12-06): nadie se queda junto a un muro. Desde `t` el evento lleva a la gente de la pieza (la
+//   retira con ctx.ocultar y la dibuja desde donde la pieza la tenía: el espejo de sus vecinos está en sacudircasas.py),
+//   los albañiles (en obra y de día) y sus `personas`, que salen por la cara a la calle de las casas. Todos se apartan
+//   antes de que caiga el techo (≤ 2 s) y esperan en la calle a ≥ 6 m (× tamano) de cualquier muro y de lo que cae, de
+//   pie o conversando, mirando la casa; nadie camina hacia el derrumbe.
+// - LA CUADRA (brief b2, 2026-12-06; `disposicion: "cuadra"` de la pieza): todas las casas de adobe de las dos filas que la
+//   pieza publica se agrietan y, según `danos`, caen; la fachada se abre poco hacia la calle (lo que cae queda en la
+//   banqueta), las medianeras caen hacia adentro y la de atrás al patio. Lo firme (block, tapias, postes) queda en pie y
+//   cuenta como muro para la gente, que sale por las puertas a la banqueta y en ≤ 2 s llega al medio de la calle: ≥ 6 m de
+//   cualquier muro y ≥ 4 m de lo que cae; espera mirando la casa que cae más cerca.
+// - EL TONO de lo que cae sale de lo que la pieza dibujó en cada casa: las tejas y el escombro llevan su teja de barro
+//   (terracota) y su adobe, no el gris del estilo; el polvo, la tierra de esas casas. Las ventanas y los halos de luz de
+//   una casa que cae se apagan cuando sus muros se abren.
 // - PUBLICA ctx.cuadro.sismo[pieza] = {k, dx, dz, avance, danos} (lo mismo que terremoto) para la pieza que quiera leerlo.
 // Seek puro: cada cuadro reescribe los vértices desde la copia del armado; el azar es ctx.hash. Sin colores escritos.
 (function (MAQ) {
@@ -31,6 +42,26 @@
     });
     return out;
   }
+  // lo firme de las piezas (ctx.firme: block, tapias, postes de la cuadra): no se deforma, pero es un muro del que la gente se aparta
+  function firmesDe(ctx) {
+    const out = [];
+    ctx.scene.traverse((o) => {
+      if (!o.isMesh || o.isInstancedMesh || !o.userData.firme || o.userData.sacudircasas) return;
+      const g = o.geometry;
+      if (g && g.attributes && g.attributes.position && !g.attributes.position.isInterleavedBufferAttribute) out.push(o);
+    });
+    return out;
+  }
+  // los halos de luz de las piezas (Points: ventanas encendidas de noche): los de una casa que cae se apagan con ella
+  function halosDe(ctx) {
+    const out = [];
+    ctx.scene.traverse((o) => {
+      if (!o.isPoints || o.userData.sacudircasas || o.userData.cielo) return;
+      const P = o.geometry && o.geometry.attributes && o.geometry.attributes.position;
+      if (P && !P.isInterleavedBufferAttribute) out.push(o);
+    });
+    return out;
+  }
   const pct = (arr, p) => { if (!arr.length) return 0; const a = Float64Array.from(arr).sort(); return a[Math.min(a.length - 1, Math.max(0, Math.round(p * (a.length - 1))))]; };
 
   MAQ.EVENTOS.sacudircasas = {
@@ -39,13 +70,28 @@
       const { THREE, scene, hash, tonos, lin, COL, ES, CFG, clamp, malla, sombra } = ctx;
       const U = ctx.metros ? ctx.metros(1) : 1 / (ctx.unidad_m || 1), noche = !!ES.noche;
       const suelo = (x, y) => ctx.altura(x, y);           // con el piso del lote (relieve de la pieza)
+      const V3 = new THREE.Vector3();
       const mallas = candidatas(ctx);
+      const hayCuadra = lista.some((e) => e.cuadra), firmes = hayCuadra ? firmesDe(ctx) : [], halos = halosDe(ctx);
+      // cada malla en coordenadas del mundo, una sola vez (las casas y la rejilla de muros de la gente la leen)
+      const mundoDe = new Map();
+      const enMundo = (o) => {
+        let w = mundoDe.get(o); if (w) return w;
+        const A = o.geometry.attributes.position.array, n = o.geometry.attributes.position.count, Mw = o.matrixWorld, ident = Mw.equals(new THREE.Matrix4());
+        w = { wx: new Float32Array(n), wy: new Float32Array(n), wz: new Float32Array(n), wh: new Float32Array(n) };
+        for (let j = 0; j < n; j++) {
+          if (ident) V3.set(A[j * 3], A[j * 3 + 1], A[j * 3 + 2]); else V3.set(A[j * 3], A[j * 3 + 1], A[j * 3 + 2]).applyMatrix4(Mw);
+          w.wx[j] = V3.x; w.wy[j] = -V3.z; w.wz[j] = V3.y; w.wh[j] = V3.y - suelo(V3.x, -V3.z);
+        }
+        mundoDe.set(o, w); return w;
+      };
       const base = scene.position.clone();
       const cAc = lin(COL.acento), cAcL = cAc.clone().lerp(tonos.muro, 0.2);
-      const cMuro = tonos.muro.clone(), cTecho = tonos.techo.clone(), cSuelo = (tonos.suelo || tonos.muro).clone();
+      const cMuro = tonos.muro.clone(), cSuelo = (tonos.suelo || tonos.muro).clone();
       const cPolvo = cMuro.clone().lerp(cSuelo, 0.4);
       const cGrieta = cMuro.clone().lerp(cSuelo, 0.3).multiplyScalar(noche ? 0.12 : 0.2);
-      const V3 = new THREE.Vector3();
+      // si una casa no trae color propio: la teja hacia el tono malo del estilo (terracota), nunca el gris de tonos.techo
+      const cTejaD = tonos.mal.clone().lerp(cMuro, 0.35), cApagada = (tonos.asfalto || cMuro).clone().multiplyScalar(noche ? 0.3 : 0.45);
 
       const evs = lista.map((e, ne) => {
         const D = Math.max(3, e.dur || 8), sem = (e.semilla | 0) * 31 + ne * 7;
@@ -58,24 +104,25 @@
         for (const c of casas) { c.px = []; c.py = []; c.ph = []; }
         for (const o of mallas) {
           const P = o.geometry.attributes.position, A = P.array, n = P.count, Mw = o.matrixWorld;
-          const ident = Mw.equals(new THREE.Matrix4());
-          const idx = [], ca = [], wx = [], wy = [], wz = [];
+          const ident = Mw.equals(new THREE.Matrix4()), W = enMundo(o);
+          const idx = [], ca = [], wx = [], wy = [], wz = [], wh = [];
           for (let j = 0; j < n; j++) {
-            if (ident) V3.set(A[j * 3], A[j * 3 + 1], A[j * 3 + 2]); else V3.set(A[j * 3], A[j * 3 + 1], A[j * 3 + 2]).applyMatrix4(Mw);
-            const x = V3.x, y = -V3.z;
+            const x = W.wx[j], y = W.wy[j];
             let best = -1, bd = Infinity;
             for (let q = 0; q < casas.length; q++) { const d = Math.hypot(x - casas[q].x, y - casas[q].y); if (d < bd) { bd = d; best = q; } }
             if (best < 0 || bd > casas[best].r) continue;
-            const h = V3.y - suelo(x, y);
+            const h = W.wh[j];
             if (!(h > SOBRE * U) || h > 25 * U) continue;
-            idx.push(j); ca.push(best); wx.push(x); wy.push(y); wz.push(V3.y);
+            idx.push(j); ca.push(best); wx.push(x); wy.push(y); wz.push(W.wz[j]); wh.push(h);
             const c = casas[best]; c.px.push(x); c.py.push(y); c.ph.push(h);
           }
           if (!idx.length) continue;
           const C = o.geometry.attributes.color;
           const oc = C && C.itemSize === 3 ? Float32Array.from(idx.flatMap((j) => [C.array[j * 3], C.array[j * 3 + 1], C.array[j * 3 + 2]])) : null;
-          grupos.push({ o, P, C: oc ? C : null, ident, inv: ident ? null : Mw.clone().invert(), idx: Int32Array.from(idx), ca: Int16Array.from(ca),
-            wx: Float32Array.from(wx), wy: Float32Array.from(wy), wz: Float32Array.from(wz),
+          // una malla de luces (las ventanas encendidas: brillo alto) se apaga en la casa que cae
+          const ub = o.material && o.material.uniforms && o.material.uniforms.uBrillo, luz = !!(ub && ub.value > 1.3);
+          grupos.push({ o, P, C: oc ? C : null, ident, luz, inv: ident ? null : Mw.clone().invert(), idx: Int32Array.from(idx), ca: Int16Array.from(ca),
+            wx: Float32Array.from(wx), wy: Float32Array.from(wy), wz: Float32Array.from(wz), wh: Float32Array.from(wh),
             ox: Float32Array.from(idx.map((j) => A[j * 3])), oy: Float32Array.from(idx.map((j) => A[j * 3 + 1])), oz: Float32Array.from(idx.map((j) => A[j * 3 + 2])), oc });
         }
         // ---------- la planta de cada casa: eje (PCA de los muros), caja (percentiles) y alto ----------
@@ -116,6 +163,14 @@
           }
           c.L = (u, v) => [c.cx + u * c.co - v * c.si, c.cy + u * c.si + v * c.co];
           c.uv = (x, y) => { const dx = x - c.cx, dy = y - c.cy; return [dx * c.co + dy * c.si, -dx * c.si + dy * c.co]; };
+          // la cara que da a la calle (0: v = −hv · 1: v = +hv · 2: u = −hu · 3: u = +hu)
+          { const [pu, pv] = c.uv(e.calle.x, e.calle.y); c.fc = Math.abs(pv) / (c.hv || 1) >= Math.abs(pu) / (c.hu || 1) ? (pv < 0 ? 0 : 1) : (pu < 0 ? 2 : 3); }
+          if (c.tipo === "a" && e.cuadra) {
+            // en la cuadra (casas pegadas, banqueta de 1.8 m): la fachada se abre poco hacia la calle (lo que cae queda en la
+            // banqueta, lejos de la gente), las medianeras caen hacia adentro (no atraviesan a la vecina) y la de atrás vuelca al patio
+            c.ang[c.fc] = Math.min(c.ang[c.fc], (c.cae ? 0.42 : 0.12) * Math.max(0.3, e.danos));
+            for (const f of c.fc < 2 ? [2, 3] : [0, 1]) c.ang[f] = -0.8 * Math.abs(c.ang[f]);
+          }
         }
         // solo la casa y su alero (1.2 m alrededor de su caja): un árbol o una carretilla vecinos no se deforman con ella
         for (let gi = grupos.length - 1; gi >= 0; gi--) {
@@ -128,12 +183,44 @@
           if (keep.length === g.idx.length) continue;
           const F = (a, C) => C.from(keep.map((q) => a[q]));
           g.oc = g.oc ? Float32Array.from(keep.flatMap((q) => [g.oc[q * 3], g.oc[q * 3 + 1], g.oc[q * 3 + 2]])) : null;
-          for (const [k, C] of [["idx", Int32Array], ["ca", Int16Array], ["wx", Float32Array], ["wy", Float32Array], ["wz", Float32Array], ["ox", Float32Array], ["oy", Float32Array], ["oz", Float32Array]]) g[k] = F(g[k], C);
+          for (const [k, C] of [["idx", Int32Array], ["ca", Int16Array], ["wx", Float32Array], ["wy", Float32Array], ["wz", Float32Array], ["wh", Float32Array], ["ox", Float32Array], ["oy", Float32Array], ["oz", Float32Array]]) g[k] = F(g[k], C);
+        }
+        // ---------- el tono de cada casa, del que la pieza dibujó: la teja (lo de arriba) y el muro (lo de abajo) ----------
+        // las tejas que saltan, los trozos, el montón y el polvo que la cubre llevan ese tono (la teja de barro, no el gris del estilo)
+        {
+          const acT = casas.map(() => [[], [], []]), acM = casas.map(() => [[], [], []]);
+          for (const g of grupos) {
+            if (!g.oc || g.luz) continue;
+            for (let q = 0; q < g.idx.length; q += 2) {
+              const i = g.ca[q], c = casas[i], h = g.wh[q];
+              const A = h > c.hw + 0.2 * U ? acT[i] : (h > 0.4 * U && h < 0.8 * c.hw ? acM[i] : null);
+              if (A) { A[0].push(g.oc[q * 3]); A[1].push(g.oc[q * 3 + 1]); A[2].push(g.oc[q * 3 + 2]); }
+            }
+          }
+          const med = (A, d) => A[0].length > 12 ? new THREE.Color(pct(A[0], 0.6), pct(A[1], 0.6), pct(A[2], 0.6)).multiplyScalar(1.08) : d.clone();
+          casas.forEach((c, i) => {
+            c.cM = med(acM[i], cMuro); c.cT = c.tipo === "a" ? med(acT[i], cTejaD) : c.cM.clone();
+            c.cPol = c.cM.clone().lerp(c.cT, 0.3).lerp(cPolvo, 0.4);
+          });
+        }
+        // ---------- los halos de luz de las casas que caen (se apagan cuando sus muros se abren) ----------
+        const luces = [];
+        for (const o of halos) {
+          const P = o.geometry.attributes.position, A = P.array;
+          for (let j = 0; j < P.count; j++) {
+            V3.set(A[j * 3], A[j * 3 + 1], A[j * 3 + 2]).applyMatrix4(o.matrixWorld);
+            const c = casas.find((q) => q.tipo === "a" && q.cae && (([u, v]) => Math.abs(u) <= q.hu + 1.4 * U && Math.abs(v) <= q.hv + 1.4 * U)(q.uv(V3.x, -V3.z)));
+            if (c) luces.push({ o, P, j, oy: A[j * 3 + 1], c });
+          }
         }
         // el temblor: tres senos por eje, fase por semilla (como terremoto)
         const ondas = [0, 1, 2].map((k) => ({ f: [2.4, 3.8, 6.4][k] * (0.9 + 0.2 * hash(k, 50 + sem)), px: TAU * hash(k, 51 + sem), pz: TAU * hash(k, 52 + sem), w: [0.55, 0.32, 0.18][k] }));
-        return { e, D, casas, grupos, ondas, sem };
+        return { e, D, casas, grupos, ondas, sem, luces };
       });
+      // el polvo de la nube: el del estilo, entibiado con la tierra de las casas de adobe que caen
+      const cPolvoN = cPolvo.clone();
+      { const qs = evs.flatMap((V) => V.casas.filter((c) => c.tipo === "a" && c.cae));
+        if (qs.length) { const m = new THREE.Color(0, 0, 0); qs.forEach((c) => m.add(c.cPol)); cPolvoN.lerp(m.multiplyScalar(1 / qs.length), 0.6); } }
 
       // ---------- deformar un punto de una casa de adobe (mundo: x, y, h sobre el suelo) en el instante tr ----------
       // devuelve [x, y, h, polvo 0–1]
@@ -270,7 +357,9 @@
           const [x0, y0] = c.L(u, v), z0 = suelo(x0, y0) + c.hw + (c.hmax - c.hw) * (1 - Math.max(Math.abs(u) / (c.hu + 0.5 * U), Math.abs(v) / (c.hv + 0.5 * U))) * 0.9;
           const borde = Math.max(Math.abs(u) / c.hu, Math.abs(v) / c.hv) > 0.8;
           const an = Math.atan2(c.L(u, v)[1] - c.cy, c.L(u, v)[0] - c.cx) + (h(3) - 0.5) * 1.4;
-          const vo = (borde ? 1.2 + 2.2 * h(4) : 0.2 + 0.6 * h(4)) * U, vz0 = (0.3 + 1.2 * h(5)) * U, gr = 9.8 * U;
+          // en la cuadra las tejas resbalan del alero y quedan en la banqueta (la gente espera en el medio de la calle)
+          const vo = (V.e.cuadra ? (borde ? 0.35 + 0.6 * h(4) : 0.1 + 0.3 * h(4)) : (borde ? 1.2 + 2.2 * h(4) : 0.2 + 0.6 * h(4))) * U;
+          const vz0 = (V.e.cuadra ? 0.2 + 0.6 * h(5) : 0.3 + 1.2 * h(5)) * U, gr = 9.8 * U;
           const ts = V.e.t + c.tR + 0.6 * c.dR * h(6);
           let tl = (vz0 + Math.sqrt(vz0 * vz0 + 2 * gr * Math.max(0.2 * U, z0 - suelo(x0, y0)))) / gr;
           const xl = x0 + Math.cos(an) * vo * tl, yl = y0 + Math.sin(an) * vo * tl;
@@ -278,8 +367,9 @@
           const sx = (teja ? 0.48 : 0.3 + 0.25 * h(7)) * U, sy = (teja ? 0.07 : 0.18 + 0.12 * h(8)) * U, sz = (teja ? 0.24 : 0.2 + 0.15 * h(9)) * U;
           const zl = suelo(xl, yl) + (dentro ? (0.35 + 0.3 * h(10)) * U : 0) + sy * 0.5;
           tl = (vz0 + Math.sqrt(vz0 * vz0 + 2 * gr * Math.max(0.05 * U, z0 - zl))) / gr;
-          const col = (teja ? cTecho.clone() : cMuro.clone()).multiplyScalar(0.75 + 0.35 * h(11)).lerp(cPolvo, 0.12 + 0.2 * h(12));
-          trozos.push({ x0, y0, z0, vx: Math.cos(an) * vo, vy: Math.sin(an) * vo, vz0, gr, ts, tl, zl, sx, sy, sz, col,
+          // la teja de barro de la casa y el adobe de sus muros (con algo de la teja: el barro), con el polvo encima
+          const col = (teja ? c.cT.clone() : c.cM.clone().lerp(c.cT, 0.45)).multiplyScalar(0.8 + 0.3 * h(11)).lerp(c.cPol, 0.06 + 0.14 * h(12));
+          trozos.push({ V, x0, y0, z0, vx: Math.cos(an) * vo, vy: Math.sin(an) * vo, vz0, gr, ts, tl, zl, sx, sy, sz, col,
             ax: new THREE.Vector3(h(13) - 0.5, h(14) - 0.5, h(15) - 0.5).normalize(), w: (3 + 6 * h(16)) * (h(17) < 0.5 ? 1 : -1), yaw: TAU * h(18) });
         }
         const g0 = suelo(c.cx, c.cy);
@@ -287,7 +377,7 @@
           const h = (q) => hash(c.i * 41 + j * 3 + V.sem, 260 + q);
           const [mx, my] = c.L((h(0) - 0.5) * c.hu * 1.1, (h(1) - 0.5) * c.hv * 1.1);
           montones.push({ V, c, x: mx, y: my, g: g0, R: (0.55 + 0.25 * h(2)) * Math.min(c.hu, c.hv) * 1.1, H: (0.5 + 0.35 * h(3)) * U, yaw: TAU * h(4), d: 0.3 * h(5),
-            col: (j % 2 ? cTecho.clone().lerp(cMuro, 0.5) : cMuro.clone()).multiplyScalar(0.7 + 0.15 * h(6)).lerp(cPolvo, 0.3) });
+            col: (j % 2 ? c.cT.clone().lerp(c.cM, 0.3) : c.cM.clone().lerp(c.cT, 0.5)).multiplyScalar(0.82 + 0.15 * h(6)).lerp(c.cPol, 0.18) });
         }
       }
       const cero = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -325,7 +415,7 @@
         puf.forEach((q, i) => { P.set([q[0], q[1], -q[2]], i * 3); A.set([q[3], q[4], q[5], q[6]], i * 4); Dd.set([q[7], -q[8]], i * 2); });
         g.setAttribute("position", new THREE.BufferAttribute(P, 3)); g.setAttribute("aP", new THREE.BufferAttribute(A, 4)); g.setAttribute("aD", new THREE.BufferAttribute(Dd, 2));
         const vi = TAU * hash(lista.length, 370);
-        const cP = cPolvo.clone().lerp(cSuelo, 0.2).multiplyScalar(noche ? 0.45 : 1.1), cP2 = cP.clone().multiplyScalar(noche ? 0.75 : 0.8);
+        const cP = cPolvoN.clone().lerp(cSuelo, 0.15).multiplyScalar(noche ? 0.45 : 1.1), cP2 = cP.clone().multiplyScalar(noche ? 0.75 : 0.8);
         polvo = new THREE.ShaderMaterial({ uniforms: { uTs, uPx, uU: { value: U }, uV: { value: new THREE.Vector2(Math.cos(vi), -Math.sin(vi)) }, cA: { value: cP }, cB: { value: cP2 }, uK: { value: noche ? 0.7 : 0.92 } },
           transparent: true, depthWrite: false, depthTest: true,
           vertexShader: `uniform float uTs, uPx, uU; uniform vec2 uV; attribute vec4 aP; attribute vec2 aD; varying float vA, vS;
@@ -346,41 +436,213 @@
         const m = new THREE.Points(g, polvo); m.frustumCulled = false; m.renderOrder = 9; m.userData.sacudircasas = true; scene.add(m);
       }
 
-      // ---------- la gente: albañiles que se apartan de la obra y vecinos que salen a la calle ----------
-      const gente = [];
+      // ---------- la gente (brief b1, 2026-12-06): durante la sacudida nadie se queda junto a un muro ----------
+      // Tres grupos: los VECINOS DE LA PIEZA (el evento los retira con ctx.ocultar y los dibuja él desde donde la pieza los
+      // tenía en `t`: su espejo en sacudircasas.py), los ALBAÑILES de la obra (en obra y de día) y los VECINOS DEL EVENTO, que
+      // salen por la cara de las casas que da a la calle. Todos se apartan antes de que caiga el techo (≤ 2 s) y esperan en la
+      // calle a ≥ 6 m (× tamano) de cualquier muro y de lo que cae, de pie o conversando, mirando la casa. Nadie camina hacia el
+      // derrumbe: el destino nunca queda más cerca de una casa que cae que el punto de salida. Los muros salen de las aristas
+      // de lo que está en pie (0.35–5 m sobre el suelo) en una rejilla; lo que cae, de las tejas, los montones y los muros que
+      // vuelcan. Todo se decide en el armado; cada cuadro se calcula de t.
+      const camisas = [tonos.secundario.clone(), tonos.bien.clone(), tonos.mal.clone().lerp(tonos.muro, 0.3), lin(COL.costa || COL.secundario).multiplyScalar(0.85), tonos.medio.clone().lerp(tonos.muro, 0.3), tonos.muro.clone().multiplyScalar(0.8)];
+      const hayMujer = !!MAQ.OBJETOS.mujer;
+      const flotas = [];                                   // {tipo, lista, op}
+      const evP = [], evM = [];                            // los del evento y los albañiles (persona, mujer)
+      const conPieza = new Set();
+      const andar = (q, t) => {                            // el andar de la pieza (espejo): ida y vuelta con pausa en cada punta
+        const f = (((t / q.per + q.f0) % 1) + 1) % 1, pausa = 2.5 / q.per, ida = f < 0.5;
+        const qq = clamp(((ida ? f : f - 0.5) - pausa / 2) / (0.5 - pausa), 0, 1);
+        const [x0, y0, x1, y1] = ida ? [q.ax, q.ay, q.bx, q.by] : [q.bx, q.by, q.ax, q.ay], L = Math.hypot(x1 - x0, y1 - y0) || 1;
+        return [x0 + (x1 - x0) * qq, y0 + (y1 - y0) * qq, (x1 - x0) / L, (y1 - y0) / L];
+      };
       for (const V of evs) {
-        const e = V.e, cl = e.calle, prin = V.casas.find((c) => c.tipo === "a") || V.casas[0];
-        const salida = (c) => {      // la cara de la casa que da a la calle
-          const [u, v] = c.uv(cl.x, cl.y), f = Math.abs(u) / (c.hu || 1) > Math.abs(v) / (c.hv || 1);
-          return f ? c.L(Math.sign(u) * (c.hu + 0.9 * U), 0) : c.L(0, Math.sign(v) * (c.hv + 0.9 * U));
-        };
-        // la calle corre de lado a lado frente al lote: a lo largo del eje de la casa principal más paralelo a la cara
+        const e = V.e, kk = e.k || U, cl = e.calle, prin = V.casas.find((c) => c.tipo === "a") || V.casas[0];
+        const SEG = 6 * kk, MARG = 0.3 * kk, cx0 = e.x, cy0 = e.y;
+        // la calle: a lo largo del eje de la casa principal más paralelo a la cara que la mira; n = del lote hacia la calle
         const [pu, pv] = prin.uv(cl.x, cl.y), calleU = Math.abs(pv) / (prin.hv || 1) >= Math.abs(pu) / (prin.hu || 1);
         const dcx = calleU ? prin.co : -prin.si, dcy = calleU ? prin.si : prin.co;
+        let nx = -dcy, ny = dcx; if ((cl.x - prin.cx) * nx + (cl.y - prin.cy) * ny < 0) { nx = -nx; ny = -ny; }
+        const caen = V.casas.filter((c) => c.tipo === "a" && c.cayendo);
+        const dCasa = (c, x, y) => { const [u, v] = c.uv(x, y); return Math.hypot(Math.max(0, Math.abs(u) - c.hu), Math.max(0, Math.abs(v) - c.hv)); };
+        const tRmin = caen.length ? Math.min(...caen.map((c) => c.tR)) : 0.4 * V.D;
+        // ---- las rejillas de lo que no se puede tener cerca (celda de 0.5 m × tamano, 92 m de lado alrededor de la calle): los
+        // MUROS (lo que está en pie) y LO QUE CAE (tejas, montones, muros que vuelcan). En el lote, 6 m de los dos (como siempre);
+        // en la cuadra (una calle de 15 m entre fachadas) 6 m de cualquier muro, también lo firme (block, tapias, postes), medido
+        // en lo bajo de los muros (0.35–2.4 m: sin el alero ni el cableado), y 4 m de lo que cae, que queda en la banqueta
+        const cel = 0.5 * kk, HS = 46 * kk, NG = Math.ceil(2 * HS / cel), gx0 = cl.x - HS, gy0 = cl.y - HS, NN = NG * NG;
+        const ocuM = new Uint8Array(NN), ocuC = e.cuadra ? new Uint8Array(NN) : ocuM, BON = e.cuadra ? 2 * kk : 0;
+        const marca = (x, y, O) => { const i = Math.floor((x - gx0) / cel), j = Math.floor((y - gy0) / cel); if (i >= 0 && j >= 0 && i < NG && j < NG) O[j * NG + i] = 1; };
+        const rellena = (x0, y0, x1, y1, dentro, O) => {
+          const i0 = Math.max(0, Math.floor((x0 - gx0) / cel)), i1 = Math.min(NG - 1, Math.floor((x1 - gx0) / cel));
+          const j0 = Math.max(0, Math.floor((y0 - gy0) / cel)), j1 = Math.min(NG - 1, Math.floor((y1 - gy0) / cel));
+          for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) if (dentro(gx0 + (i + 0.5) * cel, gy0 + (j + 0.5) * cel)) O[j * NG + i] = 1;
+        };
+        const hb0 = 0.35 * kk, hb1 = (e.cuadra ? 2.4 : 5) * kk;
+        for (const o of e.cuadra ? mallas.concat(firmes) : mallas) {
+          const g = o.geometry;
+          if (!g.boundingBox) g.computeBoundingBox();
+          const bb = g.boundingBox.clone().applyMatrix4(o.matrixWorld);
+          if (bb.max.x < gx0 || bb.min.x > gx0 + 2 * HS || -bb.min.z < gy0 || -bb.max.z > gy0 + 2 * HS) continue;
+          const W = enMundo(o), I = g.index, ix = I ? I.array : null, nt = Math.floor((I ? I.count : g.attributes.position.count) / 3);
+          const arista = (a, b) => {
+            const ha = W.wh[a], hb = W.wh[b];
+            if (Math.max(ha, hb) < hb0 || Math.min(ha, hb) > hb1) return;
+            const ax = W.wx[a], ay = W.wy[a], L = Math.hypot(W.wx[b] - ax, W.wy[b] - ay), N = Math.max(1, Math.ceil(L / (0.5 * cel)));
+            for (let q = 0; q <= N; q++) { const f = q / N, h = ha + (hb - ha) * f; if (h >= hb0 && h <= hb1) marca(ax + (W.wx[b] - ax) * f, ay + (W.wy[b] - ay) * f, ocuM); }
+          };
+          for (let q = 0; q < nt; q++) { const a = ix ? ix[q * 3] : q * 3, b = ix ? ix[q * 3 + 1] : q * 3 + 1, c = ix ? ix[q * 3 + 2] : q * 3 + 2; arista(a, b); arista(b, c); arista(c, a); }
+        }
+        for (const q of trozos) if (q.V === V) marca(q.x0 + q.vx * q.tl, q.y0 + q.vy * q.tl, ocuC);           // donde cae cada teja
+        for (const m of montones) if (m.V === V) rellena(m.x - m.R, m.y - m.R, m.x + m.R, m.y + m.R, (x, y) => Math.hypot(x - m.x, y - m.y) <= m.R, ocuC);
+        for (const c of caen) {                                                                            // los muros que vuelcan
+          // hasta dónde llega cada muro que vuelca (su alto por el seno de su giro, 2.2 m en el lote); hacia adentro, nada
+          const ext = [0, 1, 2, 3].map((f) => (e.cuadra ? Math.max(0.3 * kk, 1.15 * c.hw * Math.sin(Math.max(0, c.ang[f]))) : 2.2 * kk));
+          const r = Math.hypot(c.hu, c.hv) + 2.4 * kk;
+          rellena(c.cx - r, c.cy - r, c.cx + r, c.cy + r, (x, y) => { const [u, v] = c.uv(x, y); return u >= -c.hu - ext[2] && u <= c.hu + ext[3] && v >= -c.hv - ext[0] && v <= c.hv + ext[1]; }, ocuC);
+        }
+        // ---- la distancia a lo más cercano (transformada de distancia con el punto más cercano: dos pasadas de 8 vecinos)
+        const INF = 1e30;
+        const distancias = (ocu) => {
+          const ox = new Float32Array(NN), oy = new Float32Array(NN), d2 = new Float32Array(NN).fill(INF);
+          for (let q = 0; q < NN; q++) if (ocu[q]) { ox[q] = gx0 + (q % NG + 0.5) * cel; oy[q] = gy0 + (Math.floor(q / NG) + 0.5) * cel; d2[q] = 0; }
+          const mira = (q, r, x, y) => { if (d2[r] > 1e29) return; const dx = x - ox[r], dy = y - oy[r], d = dx * dx + dy * dy; if (d < d2[q]) { d2[q] = d; ox[q] = ox[r]; oy[q] = oy[r]; } };
+          for (let j = 0; j < NG; j++) {
+            const y = gy0 + (j + 0.5) * cel;
+            for (let i = 0; i < NG; i++) { const q = j * NG + i, x = gx0 + (i + 0.5) * cel;
+              if (i > 0) mira(q, q - 1, x, y); if (j > 0) { mira(q, q - NG, x, y); if (i > 0) mira(q, q - NG - 1, x, y); if (i < NG - 1) mira(q, q - NG + 1, x, y); } }
+            for (let i = NG - 2; i >= 0; i--) mira(j * NG + i, j * NG + i + 1, gx0 + (i + 0.5) * cel, y);
+          }
+          for (let j = NG - 1; j >= 0; j--) {
+            const y = gy0 + (j + 0.5) * cel;
+            for (let i = NG - 1; i >= 0; i--) { const q = j * NG + i, x = gx0 + (i + 0.5) * cel;
+              if (i < NG - 1) mira(q, q + 1, x, y); if (j < NG - 1) { mira(q, q + NG, x, y); if (i < NG - 1) mira(q, q + NG + 1, x, y); if (i > 0) mira(q, q + NG - 1, x, y); } }
+            for (let i = 1; i < NG; i++) mira(j * NG + i, j * NG + i - 1, gx0 + (i + 0.5) * cel, y);
+          }
+          // cuánto le sobra a un punto hasta lo más cercano (conservador: medio lado de celda menos)
+          return (x, y) => {
+            const i = Math.floor((x - gx0) / cel), j = Math.floor((y - gy0) / cel);
+            if (i < 0 || j < 0 || i >= NG || j >= NG) return 0;
+            const q = j * NG + i; return d2[q] > 1e29 ? 2 * HS : Math.hypot(x - ox[q], y - oy[q]) - 0.36 * cel;
+          };
+        };
+        const hM = distancias(ocuM), hC = ocuC === ocuM ? hM : distancias(ocuC);
+        // la holgura que cuenta: la del muro y la de lo que cae (con su bono en la cuadra: 4 m de lo que cae valen como 6 de un muro)
+        const holgura = ocuC === ocuM ? hM : (x, y) => Math.min(hM(x, y), hC(x, y) + BON);
+        // ---- los sitios donde se puede esperar: en la calle (±4.5 m de su eje), sobre el piso del lote, lejos de todo
+        const enCalle = (x, y) => Math.abs((x - cl.x) * nx + (y - cl.y) * ny) <= 4.5 * kk && Math.abs((x - cl.x) * dcx + (y - cl.y) * dcy) <= 34 * kk && Math.hypot(x - cx0, y - cy0) <= 36 * kk;
+        let sitios = [];
+        for (let j = 0; j < NG; j++) for (let i = 0; i < NG; i++) {
+          const x = gx0 + (i + 0.5) * cel, y = gy0 + (j + 0.5) * cel;
+          if (enCalle(x, y)) sitios.push({ x, y, c: holgura(x, y) });
+        }
+        const mejor = sitios.reduce((m, s) => Math.max(m, s.c), 0);
+        const pide = Math.min(SEG + MARG, mejor - 0.25 * kk);      // si en ningún sitio caben 6 m, lo más lejos que se pueda
+        sitios = sitios.filter((s) => s.c >= pide);
+        V.holgura = holgura; V.SEG = SEG; V.pide = pide;
+
+        // ---- quiénes: los de la pieza (una vez por pieza), los albañiles y los del evento
+        const gente = [];
+        const dueno = !conPieza.has(e.pieza); conPieza.add(e.pieza);
+        if (dueno && (e.vecinos_pieza || []).length) {
+          const gp = e.gpieza || {};
+          for (const m of [0, 1]) {
+            const g = gp[m ? "m" : "p"]; if (!g) continue;
+            const L = [], tipo = m && hayMujer ? "mujer" : "persona";
+            e.vecinos_pieza.filter((q) => (q.m ? 1 : 0) === m).forEach((q, i) => {
+              let x, y, dx, dy;
+              if (q.per) [x, y, dx, dy] = andar(q, e.t);
+              else { x = q.x; y = q.y; const l = Math.hypot(q.mx - x, q.my - y) || 1; dx = (q.mx - x) / l; dy = (q.my - y) / l; }
+              const p = { V, x0: x, y0: y, dx0: dx, dy0: dy, tVis: e.t, kIn: 0, oculto: noche && !q.queda, pose0: q.per ? (q.pose === "cargar" ? "cargar" : "de_pie") : q.pose, t0: e.t + 0.1 + 0.25 * hash(i + 7 * m, 470 + V.sem) };
+              L.push(p); if (!p.oculto) gente.push(p);
+            });
+            flotas.push({ tipo, lista: L, op: { semilla: g[1], color: (i) => camisas[(i + g[0] * 2) % camisas.length] } });
+          }
+        }
+        const salida = (c, lat) => {      // la cara de la casa que da a la calle, `lat` a lo largo de ella
+          const [u, v] = c.uv(cl.x, cl.y), f = Math.abs(u) / (c.hu || 1) > Math.abs(v) / (c.hv || 1);
+          return f ? c.L(Math.sign(u) * (c.hu + 0.9 * kk), clamp(lat, -0.8 * c.hv, 0.8 * c.hv)) : c.L(clamp(lat, -0.8 * c.hu, 0.8 * c.hu), Math.sign(v) * (c.hv + 0.9 * kk));
+        };
         const conf = V.casas.filter((c) => c.tipo === "c");
-        const nA = Math.min(6, e.albaniles | 0);
+        const nA = dueno && !noche && e.obra !== "terminada" ? Math.min(6, e.albaniles | 0) : 0;
         for (let i = 0; i < nA && conf.length; i++) {
           const c = conf[i % conf.length], h = (q) => hash(i * 37 + V.sem, 400 + q);
-          const [sx, sy] = salida(c), lado = (i % 2 ? 1 : -1) * (0.6 + 0.9 * h(0)) * Math.max(c.hu, c.hv);
-          const x0 = sx + dcx * lado * 0.6, y0 = sy + dcy * lado * 0.6;
-          const x1 = cl.x + dcx * (lado * 1.4 + (h(1) - 0.5) * 3 * U) + (h(2) - 0.5) * 1.5 * U, y1 = cl.y + dcy * (lado * 1.4 + (h(1) - 0.5) * 3 * U) + (h(3) - 0.5) * 1.5 * U;
-          gente.push({ V, x0, y0, x1, y1, tc: e.t + 0.12 * V.D + 0.12 * V.D * h(4), vc: (2.4 + 1.2 * h(5)) * U, aparece: e.t - 999, mira: prin, zona: c });
+          const [x, y] = salida(c, (i % 2 ? 1 : -1) * (0.3 + 0.5 * h(0)) * Math.max(c.hu, c.hv));
+          const p = { V, x0: x, y0: y, dx0: nx, dy0: ny, tVis: e.t, kIn: 0, pose0: "de_pie", t0: e.t + 0.08 + 0.2 * h(1), color: camisas[i % camisas.length] };
+          evP.push(p); gente.push(p);
         }
-        // los vecinos salen de las casas del otro lado de la calle y de las de los lados (nunca de la de adobe que cae)
-        const nl = Math.hypot(cl.x - prin.cx, cl.y - prin.cy) || 1, nx = (cl.x - prin.cx) / nl, ny = (cl.y - prin.cy) / nl;
-        for (let i = 0; i < Math.min(20, e.personas | 0); i++) {
-          const h = (q) => hash(i * 53 + V.sem, 450 + q);
-          const reparto = ((i + 0.5) / Math.max(1, e.personas) - 0.5) * 22 * U;
-          const fondo = (5 + 3 * h(0)) * U, along0 = reparto * 1.35 + (h(5) - 0.5) * 3 * U;
-          const x0 = cl.x + dcx * along0 + nx * fondo, y0 = cl.y + dcy * along0 + ny * fondo;
-          const x1 = cl.x + dcx * reparto + nx * (h(1) - 0.3) * 2.4 * U, y1 = cl.y + dcy * reparto + ny * (h(2) - 0.3) * 2.4 * U;
-          const tc = e.t + (0.22 + 0.4 * h(3)) * V.D;
-          gente.push({ V, x0, y0, x1, y1, tc, vc: (2.2 + 1.4 * h(4)) * U, aparece: tc - 0.25, mira: prin });
+        // los del evento salen por la cara a la calle de las casas donde vive gente (la de adobe primero; la confinada solo
+        // terminada; nunca de las de atrás del lote), hasta 4 puertas (6 en la cuadra: las dos filas)
+        const puertas = V.casas.filter((c) => (c.tipo === "a" || e.obra === "terminada") && (c.cx - cl.x) * nx + (c.cy - cl.y) * ny > -14 * kk && Math.hypot(c.cx - cl.x, c.cy - cl.y) < 34 * kk)
+          .sort((a, b) => (b === prin) - (a === prin) || Math.hypot(a.cx - cl.x, a.cy - cl.y) - Math.hypot(b.cx - cl.x, b.cy - cl.y)).slice(0, e.cuadra ? 6 : 4);
+        const NP = Math.min(20, e.personas | 0), nd = Math.max(1, puertas.length);
+        for (let i = 0; i < NP && puertas.length; i++) {
+          const c = puertas[i % nd], j = Math.floor(i / nd), mj = Math.ceil((NP - (i % nd)) / nd), h = (q) => hash(i * 53 + V.sem, 450 + q);
+          const [x, y] = salida(c, (j - (mj - 1) / 2) * 0.8 * kk + (h(0) - 0.5) * 0.3 * kk);
+          const tVis = e.t + 0.06 + Math.min(0.9, 0.22 * j) + 0.12 * h(1);
+          const p = { V, x0: x, y0: y, dx0: nx, dy0: ny, tVis, kIn: 0.2, pose0: "de_pie", t0: tVis + 0.08, color: camisas[Math.floor(h(2) * camisas.length) % camisas.length] };
+          (i % 2 && hayMujer ? evM : evP).push(p); gente.push(p);
+        }
+        // ---- a dónde: el más apurado primero; cada quien al sitio más cercano que no lo acerque a una casa que cae
+        for (const p of gente) p.c0 = holgura(p.x0, p.y0);
+        const orden = gente.slice().sort((a, b) => a.c0 - b.c0 || a.t0 - b.t0);
+        const puestos = [];                                // {x, y, grupo}
+        const libreDe = (x, y) => puestos.every((o) => Math.hypot(o.x - x, o.y - y) >= 0.85 * kk);
+        for (const p of orden) {
+          const d0 = caen.map((c) => dCasa(c, p.x0, p.y0));
+          // en la cuadra, adonde llega corriendo antes de que caiga el techo (≤ 2 s a 3.4 m/s): de la banqueta al medio de la calle
+          const alcance = 3.4 * kk * Math.max(0.6, Math.min(2.0, tRmin - (p.t0 - e.t) - 0.2));
+          const hondo = pide + (0.4 + 2.4 * hash(Math.round(p.x0 * 17.3 + p.y0 * 5.9), 495 + V.sem)) * kk;   // cada quien, su distancia: grupos, no una fila
+          if (p.c0 >= pide && Math.hypot(p.x0 - cx0, p.y0 - cy0) <= 36 * kk && libreDe(p.x0, p.y0)) {   // ya está lejos de todo: se queda
+            p.x1 = p.x0; p.y1 = p.y0; p.grupo = { n: 1, m: [p] }; puestos.push({ x: p.x1, y: p.y1, grupo: p.grupo }); continue;
+          }
+          let ok = null, cOk = Infinity, mal = null, cMal = Infinity;
+          for (const s of sitios) {
+            if (!libreDe(s.x, s.y)) continue;
+            const d = Math.hypot(s.x - p.x0, s.y - p.y0);
+            let acerca = 0;
+            // acercarse a una casa que cae cuenta si el sitio queda cerca de ella (en la cuadra: a menos de 7 m; en el lote, siempre)
+            caen.forEach((c, q) => { const dc = dCasa(c, s.x, s.y); if (d0[q] < 20 * kk && (!e.cuadra || dc < SEG + kk)) acerca = Math.max(acerca, d0[q] - 0.3 * kk - dc); });
+            if (e.cuadra && d > alcance) acerca = Math.max(acerca, d - alcance);
+            let junto = null, dmin = Infinity;
+            for (const o of puestos) { const r = Math.hypot(o.x - s.x, o.y - s.y); dmin = Math.min(dmin, r); if (!junto && r <= 1.6 * kk && o.grupo.n < 3) junto = o.grupo; }
+            // en la cuadra los grupos se reparten a lo largo de la calle (un grupo nuevo, a ≥ 2.6 m de los otros): no una fila
+            const apretado = e.cuadra && !junto && dmin < 2.6 * kk ? 3 * (2.6 * kk - dmin) : 0;
+            const costo = d + 0.7 * Math.abs(s.c - hondo) - (junto ? 1.2 * kk : 0) + apretado;
+            if (acerca <= 0) { if (costo < cOk) { cOk = costo; ok = [s, junto]; } }
+            else if (4 * acerca + d < cMal) { cMal = 4 * acerca + d; mal = [s, junto]; }
+          }
+          const [s, junto] = ok || mal || [{ x: p.x0, y: p.y0 }, null];
+          p.x1 = s.x; p.y1 = s.y;
+          if (junto) { junto.n++; junto.m.push(p); p.grupo = junto; } else p.grupo = { n: 1, m: [p] };
+          puestos.push({ x: p.x1, y: p.y1, grupo: p.grupo });
+        }
+        // ---- cuándo y cómo: se van rápido (llegan antes de que caiga el techo, en ≤ 2 s) y luego miran la casa
+        for (const p of gente) {
+          const L = Math.hypot(p.x1 - p.x0, p.y1 - p.y0), tope = Math.max(0.6, Math.min(2.0, tRmin - (p.t0 - e.t) - 0.2));
+          p.L = L; p.T = L > 0.05 * kk ? clamp(L / (3.2 * kk), 0.5, tope) : 0;
+          p.ux = L > 1e-6 ? (p.x1 - p.x0) / L : p.dx0; p.uy = L > 1e-6 ? (p.y1 - p.y0) / L : p.dy0;
+          // mira la casa: en el lote, la de adobe; en la cuadra, la que cae más cerca (o la de adobe más cerca)
+          let ver = prin;
+          if (e.cuadra) { const qs = caen.length ? caen : V.casas.filter((c) => c.tipo === "a"); let bd = Infinity; for (const c of qs) { const d = dCasa(c, p.x1, p.y1); if (d < bd) { bd = d; ver = c; } } }
+          const h = hash(Math.round(p.x1 * 13.7 + p.y1 * 7.1), 490 + V.sem), mx = ver.cx - p.x1, my = ver.cy - p.y1, ml = Math.hypot(mx, my) || 1;
+          const a = (h - 0.5) * 0.5, ca = Math.cos(a), sa = Math.sin(a);
+          p.lx = (mx * ca - my * sa) / ml; p.ly = (mx * sa + my * ca) / ml;
+          const k = p.grupo.m.indexOf(p);
+          p.poseF = p.grupo.n > 1 ? ["hablar", "de_pie", "gesticular"][k % 3] : "de_pie";
         }
       }
-      const flP = gente.length ? ctx.flota("persona", gente.length, { tamano: 1, orden: 6, semilla: 23 }) : null;
+      if (evP.length) flotas.push({ tipo: "persona", lista: evP, op: { semilla: 23, color: (i) => evP[i].color } });
+      if (evM.length) flotas.push({ tipo: "mujer", lista: evM, op: { semilla: 41, color: (i) => evM[i].color } });
+      const pasos = (u) => { const a = 0.18, vp = 1 / (1 - a); return u < a ? 0.5 * vp * u * u / a : u < 1 - a ? vp * (u - a / 2) : 1 - 0.5 * vp * (1 - u) * (1 - u) / a; };
+      const ritmo = (u) => { const a = 0.18, vp = 1 / (1 - a); return u < a ? vp * u / a : u < 1 - a ? vp : vp * (1 - u) / a; };
+      const poseDe = (p, t) => t < p.t0 ? p.pose0 : (p.T > 0 && t < p.t0 + p.T ? "caminar" : p.poseF);
+      for (const F of flotas) {
+        const kp = (F.lista[0] && F.lista[0].V.e.k) || U;
+        F.fl = MAQ.OBJETOS[F.tipo] ? ctx.flota(F.tipo, F.lista.length, { tamano: 1.15 * kp / U, lev: 0.03 * kp / U, orden: 6, semilla: F.op.semilla, color: F.op.color,
+          pose: (i, t) => poseDe(F.lista[i], t) }) : null;
+      }
       const uPxV = () => ctx.H / (2 * Math.tan(ctx.camera.fov * Math.PI / 360));
-      return { scene, base, evs, deforma, grietas, mG, gG, refuerzos, trozos, imT, montones, imM, polvo, uTs, uPx, uPxV, gente, flP, cero, activos: [], sucio: new Set(), cPolvo, suelo, U };
+      return { scene, base, evs, deforma, grietas, mG, gG, refuerzos, trozos, imT, montones, imM, polvo, uTs, uPx, uPxV, flotas, pasos, ritmo, cero, activos: [], sucio: new Set(), cApagada, suelo, U };
     },
 
     inicio(t, st) {
@@ -402,8 +664,8 @@
       const dx = amp * sx, dz = amp * sz;
       ctx.scene.position.x += dx; ctx.scene.position.z += dz; ctx.scene.position.y += 0.2 * amp * sy;
       st.activos.push({ V, tr, env, dx, dz });
-      // los albañiles de la pieza se retiran de la obra (los de este evento salen de ahí mismo)
-      for (const p of st.gente) if (p.V === V && p.zona) ctx.ocultar(e.pieza, { x: p.zona.cx, y: p.zona.cy, r: Math.max(p.zona.hu, p.zona.hv) + 3 * U }, 1);
+      // la gente de la pieza (vecinos y albañiles) la lleva el evento desde aquí: la pieza deja de dibujarla
+      ctx.ocultar(e.pieza, null, 1);
       ctx.cuadro.sismo = ctx.cuadro.sismo || {};
       ctx.cuadro.sismo[e.pieza] = { k: env, dx, dz: -dz, avance: clamp(tr / D, 0, 1), danos: e.danos };
     },
@@ -435,7 +697,12 @@
             let X = x2, Y = st.suelo(x2, y2) + h2, Z = zw;
             if (!g.ident) { P.set(X, Y, Z).applyMatrix4(g.inv); X = P.x; Y = P.y; Z = P.z; }
             PA[j * 3] = X; PA[j * 3 + 1] = Y; PA[j * 3 + 2] = Z;
-            if (CA) { const cp = st.cPolvo, kk = 0.45 * k; CA[j * 3] = g.oc[q * 3] + (cp.r - g.oc[q * 3]) * kk; CA[j * 3 + 1] = g.oc[q * 3 + 1] + (cp.g - g.oc[q * 3 + 1]) * kk; CA[j * 3 + 2] = g.oc[q * 3 + 2] + (cp.b - g.oc[q * 3 + 2]) * kk; }
+            if (CA) {
+              // el polvo de su casa la cubre (la teja menos: sigue terracota); las ventanas de la que cae se apagan al abrirse sus muros
+              let cp = c.cPol, kk = (h > c.hw ? 0.3 : 0.45) * k;
+              if (g.luz && c.cayendo) { const ko = s3((tr - c.tW) / (0.3 * c.dW)); if (ko > kk) { cp = st.cApagada; kk = ko; } }
+              CA[j * 3] = g.oc[q * 3] + (cp.r - g.oc[q * 3]) * kk; CA[j * 3 + 1] = g.oc[q * 3 + 1] + (cp.g - g.oc[q * 3 + 1]) * kk; CA[j * 3 + 2] = g.oc[q * 3 + 2] + (cp.b - g.oc[q * 3 + 2]) * kk;
+            }
           }
           g.P.needsUpdate = true; if (g.C) g.C.needsUpdate = true;
           if (A) st.sucio.add(g); else st.sucio.delete(g);
@@ -454,6 +721,13 @@
           });
           R.mesh.geometry.attributes.position.needsUpdate = true;
         }
+        // ---------- los halos de las ventanas de una casa que cae: se apagan (bajo el suelo) cuando sus muros se abren ----------
+        const tocados = new Set();
+        for (const L of V.luces) {
+          const off = A && tr > L.c.tW + 0.2 * L.c.dW, y = off ? L.oy - 80 * U : L.oy, PA = L.P.array;
+          if (PA[L.j * 3 + 1] !== y) { PA[L.j * 3 + 1] = y; tocados.add(L.P); }
+        }
+        for (const P of tocados) P.needsUpdate = true;
       }
       // ---------- las grietas: crecen desde lo alto de la esquina y siguen a su muro ----------
       if (st.mG) {
@@ -500,26 +774,29 @@
       });
       st.imM.instanceMatrix.needsUpdate = true;
       if (st.polvo) { st.uTs.value = t; st.uPx.value = st.uPxV(); }
-      // ---------- la gente ----------
-      if (st.flP) {
-        st.gente.forEach((p, i) => {
-          let x = p.x0, y = p.y0, dx, dy, vel = 0, k = 1;
-          const L = Math.hypot(p.x1 - p.x0, p.y1 - p.y0) || 1e-6, T = L / p.vc;
-          if (t < p.aparece) k = 0;
-          else if (t < p.tc) { k = s3((t - p.aparece) / 0.25); dx = (p.x1 - p.x0) / L; dy = (p.y1 - p.y0) / L; }
-          else {
-            const u = Math.min(1, (t - p.tc) / T);
-            x = p.x0 + (p.x1 - p.x0) * u; y = p.y0 + (p.y1 - p.y0) * u;
-            if (u < 1) { dx = (p.x1 - p.x0) / L; dy = (p.y1 - p.y0) / L; vel = p.vc / U; }
-            else { const mx = p.mira.cx - x, my = p.mira.cy - y, ml = Math.hypot(mx, my) || 1; dx = mx / ml; dy = my / ml; }
+      // ---------- la gente: se aparta a la calle y mira la casa (todo de t) ----------
+      for (const F of st.flotas) {
+        if (!F.fl) continue;
+        F.lista.forEach((p, i) => {
+          let k = 0, x = p.x0, y = p.y0, dx = p.dx0, dy = p.dy0, vel = 0;
+          if (!p.oculto && t >= p.tVis) {
+            k = p.kIn > 0 ? s3((t - p.tVis) / p.kIn) : 1;
+            const a = t - p.t0;
+            if (a > 0 && p.T > 0) {
+              const u = Math.min(1, a / p.T), f = st.pasos(u);
+              x = p.x0 + (p.x1 - p.x0) * f; y = p.y0 + (p.y1 - p.y0) * f;
+              if (u < 1) { dx = p.ux; dy = p.uy; vel = p.L / p.T * st.ritmo(u) / U; }
+            }
+            const ta = p.t0 + p.T;
+            if (t > ta) {   // llegó (o se quedó): voltea hacia la casa
+              const w = s3((t - ta) / 0.6), bx = p.T > 0 ? p.ux : p.dx0, by = p.T > 0 ? p.uy : p.dy0;
+              const qx = bx + (p.lx - bx) * w, qy = by + (p.ly - by) * w, ql = Math.hypot(qx, qy);
+              if (ql > 1e-3) { dx = qx / ql; dy = qy / ql; } else { dx = p.lx; dy = p.ly; }
+            }
           }
-          if (dx === undefined) { dx = 1; dy = 0; }
-          if (p.zona && t < p.tc) {   // el albañil sigue en su sitio hasta que el temblor arranca (antes del evento: no se ve; la pieza tiene los suyos)
-            k = t >= p.V.e.t ? 1 : 0;
-          }
-          st.flP.poner(i, x, y, dx, dy, k, 0, vel);
+          F.fl.poner(i, x, y, dx, dy, k, 0, vel);
         });
-        st.flP.listo();
+        F.fl.listo();
       }
     },
   };

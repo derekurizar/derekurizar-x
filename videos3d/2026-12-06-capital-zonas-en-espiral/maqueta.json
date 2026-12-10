@@ -1,0 +1,4783 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "contorno",
+  "paleta": "jacaranda",
+  "fps": 30,
+  "duracion_s": 177.6667,
+  "protagonista": "ciudad",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "",
+        "texto": "Zonas hasta la 25, pero solo 22",
+        "hasta": 4.6,
+        "sello": {
+          "texto": "Parte 2 de 3",
+          "nota": "Empieza por la Parte 1 · fijada en mi perfil",
+          "hasta": 3.0
+        }
+      },
+      {
+        "t": 10.9,
+        "kicker": "Ciudad de Guatemala",
+        "texto": "El viejo damero del centro",
+        "hasta": 16.8333
+      },
+      {
+        "t": 32.5,
+        "kicker": "Ciudad de Guatemala",
+        "texto": "La ciudad sale hacia el sur",
+        "hasta": 40.1
+      },
+      {
+        "t": 61.4,
+        "kicker": "1949",
+        "texto": "La oficina de planificación",
+        "hasta": 69.2667
+      },
+      {
+        "t": 88.6333,
+        "kicker": "El plano de 1954",
+        "texto": "Las zonas en espiral",
+        "hasta": 98.0667
+      },
+      {
+        "t": 135.9,
+        "kicker": "La pregunta",
+        "texto": "¿Quién se saltó esos tres números?",
+        "hasta": 144.4
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "22",
+        "rotulo": "zonas, numeradas hasta la 25",
+        "t": 3.1333,
+        "hasta": 5.9333
+      },
+      {
+        "valor": "12",
+        "rotulo": "avenidas y 18 calles",
+        "fuente": "Gellert",
+        "t": 22.8,
+        "hasta": 26.2
+      },
+      {
+        "valor": "1892",
+        "rotulo": "se abre el bulevar",
+        "fuente": "Prensa Libre",
+        "t": 40.1333,
+        "hasta": 42.7333
+      },
+      {
+        "valor": "1917",
+        "rotulo": "los terremotos",
+        "fuente": "Peláez Almengor (USAC-CEUR)",
+        "t": 51.0667,
+        "hasta": 53.8667
+      },
+      {
+        "valor": "27 %",
+        "rotulo": "de la ciudad vivía en el centro en 1950",
+        "fuente": "Gellert",
+        "t": 72.8667,
+        "hasta": 76.8667
+      },
+      {
+        "valor": "1879",
+        "rotulo": "la ciudad se anexa Jocotenango",
+        "t": 93.7667,
+        "hasta": 96.3667
+      },
+      {
+        "valor": "14",
+        "rotulo": "zonas en 1954",
+        "fuente": "Prensa Libre",
+        "t": 106.1333,
+        "hasta": 110.6333
+      },
+      {
+        "valor": "7",
+        "rotulo": "zonas más tras los censos de 1964",
+        "fuente": "Prensa Libre",
+        "t": 121.1333,
+        "hasta": 130.5667
+      },
+      {
+        "valor": "11",
+        "rotulo": "zonas de Mixco",
+        "t": 156.2,
+        "hasta": 159.3667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "Las",
+        "start": 0.0,
+        "end": 0.179
+      },
+      {
+        "text": "zonas",
+        "start": 0.211,
+        "end": 0.496
+      },
+      {
+        "text": "de",
+        "start": 0.538,
+        "end": 0.581
+      },
+      {
+        "text": "la",
+        "start": 0.623,
+        "end": 0.686
+      },
+      {
+        "text": "Ciudad",
+        "start": 0.717,
+        "end": 1.035
+      },
+      {
+        "text": "de",
+        "start": 1.066,
+        "end": 1.119
+      },
+      {
+        "text": "Guatemala",
+        "start": 1.161,
+        "end": 1.742
+      },
+      {
+        "text": "llegan",
+        "start": 1.763,
+        "end": 2.037
+      },
+      {
+        "text": "a",
+        "start": 2.079,
+        "end": 2.1
+      },
+      {
+        "text": "la",
+        "start": 2.132,
+        "end": 2.185
+      },
+      {
+        "text": "veinticinco,",
+        "start": 2.227,
+        "end": 2.987
+      },
+      {
+        "text": "pero",
+        "start": 3.145,
+        "end": 3.356
+      },
+      {
+        "text": "son",
+        "start": 3.398,
+        "end": 3.599
+      },
+      {
+        "text": "veintidós.",
+        "start": 3.652,
+        "end": 4.444
+      },
+      {
+        "text": "Faltan",
+        "start": 4.748,
+        "end": 5.055
+      },
+      {
+        "text": "las",
+        "start": 5.096,
+        "end": 5.202
+      },
+      {
+        "text": "zonas",
+        "start": 5.223,
+        "end": 5.508
+      },
+      {
+        "text": "20,",
+        "start": 5.593,
+        "end": 6.099
+      },
+      {
+        "text": "22",
+        "start": 6.321,
+        "end": 7.006
+      },
+      {
+        "text": "y",
+        "start": 7.165,
+        "end": 7.249
+      },
+      {
+        "text": "23.",
+        "start": 7.313,
+        "end": 8.073
+      },
+      {
+        "text": "¿Quién",
+        "start": 8.295,
+        "end": 8.695
+      },
+      {
+        "text": "se",
+        "start": 8.748,
+        "end": 8.833
+      },
+      {
+        "text": "saltó",
+        "start": 8.885,
+        "end": 9.286
+      },
+      {
+        "text": "esos",
+        "start": 9.35,
+        "end": 9.54
+      },
+      {
+        "text": "tres",
+        "start": 9.593,
+        "end": 9.762
+      },
+      {
+        "text": "números?",
+        "start": 9.815,
+        "end": 10.437
+      },
+      {
+        "text": "La",
+        "start": 10.9,
+        "end": 11.058
+      },
+      {
+        "text": "ciudad",
+        "start": 11.079,
+        "end": 11.449
+      },
+      {
+        "text": "se",
+        "start": 11.502,
+        "end": 11.596
+      },
+      {
+        "text": "trazó",
+        "start": 11.649,
+        "end": 12.072
+      },
+      {
+        "text": "en",
+        "start": 12.177,
+        "end": 12.315
+      },
+      {
+        "text": "1776",
+        "start": 12.388,
+        "end": 14.245
+      },
+      {
+        "text": "como",
+        "start": 14.499,
+        "end": 14.731
+      },
+      {
+        "text": "un",
+        "start": 14.774,
+        "end": 14.837
+      },
+      {
+        "text": "damero",
+        "start": 14.89,
+        "end": 15.238
+      },
+      {
+        "text": "alrededor",
+        "start": 15.28,
+        "end": 15.713
+      },
+      {
+        "text": "de",
+        "start": 15.776,
+        "end": 15.839
+      },
+      {
+        "text": "una",
+        "start": 15.914,
+        "end": 16.04
+      },
+      {
+        "text": "plaza.",
+        "start": 16.082,
+        "end": 16.589
+      },
+      {
+        "text": "En",
+        "start": 17.065,
+        "end": 17.202
+      },
+      {
+        "text": "1877,",
+        "start": 17.244,
+        "end": 19.218
+      },
+      {
+        "text": "sus",
+        "start": 19.376,
+        "end": 19.577
+      },
+      {
+        "text": "calles",
+        "start": 19.619,
+        "end": 19.904
+      },
+      {
+        "text": "cambiaron",
+        "start": 19.946,
+        "end": 20.337
+      },
+      {
+        "text": "el",
+        "start": 20.39,
+        "end": 20.442
+      },
+      {
+        "text": "nombre",
+        "start": 20.516,
+        "end": 20.811
+      },
+      {
+        "text": "por",
+        "start": 20.854,
+        "end": 20.991
+      },
+      {
+        "text": "un",
+        "start": 21.065,
+        "end": 21.118
+      },
+      {
+        "text": "número:",
+        "start": 21.171,
+        "end": 21.677
+      },
+      {
+        "text": "el",
+        "start": 22.025,
+        "end": 22.141
+      },
+      {
+        "text": "damero",
+        "start": 22.205,
+        "end": 22.511
+      },
+      {
+        "text": "quedó",
+        "start": 22.553,
+        "end": 22.796
+      },
+      {
+        "text": "en",
+        "start": 22.87,
+        "end": 22.975
+      },
+      {
+        "text": "12",
+        "start": 23.049,
+        "end": 23.302
+      },
+      {
+        "text": "avenidas",
+        "start": 23.334,
+        "end": 23.767
+      },
+      {
+        "text": "en",
+        "start": 23.831,
+        "end": 23.883
+      },
+      {
+        "text": "un",
+        "start": 23.968,
+        "end": 24.031
+      },
+      {
+        "text": "sentido",
+        "start": 24.083,
+        "end": 24.643
+      },
+      {
+        "text": "y",
+        "start": 24.864,
+        "end": 24.97
+      },
+      {
+        "text": "18",
+        "start": 25.043,
+        "end": 25.603
+      },
+      {
+        "text": "calles",
+        "start": 25.666,
+        "end": 26.014
+      },
+      {
+        "text": "en",
+        "start": 26.078,
+        "end": 26.141
+      },
+      {
+        "text": "el",
+        "start": 26.204,
+        "end": 26.268
+      },
+      {
+        "text": "otro.",
+        "start": 26.331,
+        "end": 26.764
+      },
+      {
+        "text": "En",
+        "start": 27.308,
+        "end": 27.467
+      },
+      {
+        "text": "1880,",
+        "start": 27.53,
+        "end": 28.86
+      },
+      {
+        "text": "la",
+        "start": 28.933,
+        "end": 29.018
+      },
+      {
+        "text": "mayor",
+        "start": 29.061,
+        "end": 29.281
+      },
+      {
+        "text": "parte",
+        "start": 29.335,
+        "end": 29.567
+      },
+      {
+        "text": "de",
+        "start": 29.609,
+        "end": 29.661
+      },
+      {
+        "text": "la",
+        "start": 29.704,
+        "end": 29.768
+      },
+      {
+        "text": "ciudad",
+        "start": 29.799,
+        "end": 30.126
+      },
+      {
+        "text": "todavía",
+        "start": 30.158,
+        "end": 30.611
+      },
+      {
+        "text": "vivía",
+        "start": 30.654,
+        "end": 31.044
+      },
+      {
+        "text": "en",
+        "start": 31.087,
+        "end": 31.171
+      },
+      {
+        "text": "ese",
+        "start": 31.245,
+        "end": 31.392
+      },
+      {
+        "text": "damero.",
+        "start": 31.435,
+        "end": 32.058
+      },
+      {
+        "text": "Pero",
+        "start": 32.5,
+        "end": 32.711
+      },
+      {
+        "text": "la",
+        "start": 32.743,
+        "end": 32.806
+      },
+      {
+        "text": "ciudad",
+        "start": 32.827,
+        "end": 33.144
+      },
+      {
+        "text": "está",
+        "start": 33.196,
+        "end": 33.386
+      },
+      {
+        "text": "sobre",
+        "start": 33.429,
+        "end": 33.661
+      },
+      {
+        "text": "una",
+        "start": 33.725,
+        "end": 33.862
+      },
+      {
+        "text": "meseta",
+        "start": 33.904,
+        "end": 34.284
+      },
+      {
+        "text": "rodeada",
+        "start": 34.347,
+        "end": 34.801
+      },
+      {
+        "text": "de",
+        "start": 34.843,
+        "end": 34.895
+      },
+      {
+        "text": "barrancos,",
+        "start": 34.938,
+        "end": 35.645
+      },
+      {
+        "text": "y",
+        "start": 35.804,
+        "end": 35.845
+      },
+      {
+        "text": "al",
+        "start": 35.898,
+        "end": 35.962
+      },
+      {
+        "text": "norte",
+        "start": 36.025,
+        "end": 36.3
+      },
+      {
+        "text": "quedan",
+        "start": 36.363,
+        "end": 36.585
+      },
+      {
+        "text": "más",
+        "start": 36.627,
+        "end": 36.764
+      },
+      {
+        "text": "cerca:",
+        "start": 36.785,
+        "end": 37.355
+      },
+      {
+        "text": "por",
+        "start": 37.545,
+        "end": 37.693
+      },
+      {
+        "text": "eso",
+        "start": 37.756,
+        "end": 37.935
+      },
+      {
+        "text": "se",
+        "start": 37.988,
+        "end": 38.062
+      },
+      {
+        "text": "salió",
+        "start": 38.115,
+        "end": 38.389
+      },
+      {
+        "text": "del",
+        "start": 38.442,
+        "end": 38.548
+      },
+      {
+        "text": "damero",
+        "start": 38.601,
+        "end": 39.002
+      },
+      {
+        "text": "hacia",
+        "start": 39.034,
+        "end": 39.255
+      },
+      {
+        "text": "el",
+        "start": 39.276,
+        "end": 39.339
+      },
+      {
+        "text": "sur.",
+        "start": 39.414,
+        "end": 39.815
+      },
+      {
+        "text": "Y",
+        "start": 40.374,
+        "end": 40.437
+      },
+      {
+        "text": "en",
+        "start": 40.511,
+        "end": 40.564
+      },
+      {
+        "text": "1892,",
+        "start": 40.627,
+        "end": 42.432
+      },
+      {
+        "text": "el",
+        "start": 42.591,
+        "end": 42.706
+      },
+      {
+        "text": "presidente",
+        "start": 42.759,
+        "end": 43.287
+      },
+      {
+        "text": "Reina",
+        "start": 43.393,
+        "end": 43.688
+      },
+      {
+        "text": "Barrios",
+        "start": 43.741,
+        "end": 44.132
+      },
+      {
+        "text": "abrió",
+        "start": 44.353,
+        "end": 44.67
+      },
+      {
+        "text": "hacia",
+        "start": 44.723,
+        "end": 44.945
+      },
+      {
+        "text": "el",
+        "start": 44.975,
+        "end": 45.039
+      },
+      {
+        "text": "sur",
+        "start": 45.103,
+        "end": 45.355
+      },
+      {
+        "text": "un",
+        "start": 45.461,
+        "end": 45.577
+      },
+      {
+        "text": "bulevar",
+        "start": 45.62,
+        "end": 45.978
+      },
+      {
+        "text": "inspirado",
+        "start": 46.031,
+        "end": 46.601
+      },
+      {
+        "text": "en",
+        "start": 46.643,
+        "end": 46.685
+      },
+      {
+        "text": "los",
+        "start": 46.727,
+        "end": 46.844
+      },
+      {
+        "text": "Campos",
+        "start": 46.907,
+        "end": 47.224
+      },
+      {
+        "text": "Elíseos",
+        "start": 47.329,
+        "end": 47.773
+      },
+      {
+        "text": "de",
+        "start": 47.815,
+        "end": 47.867
+      },
+      {
+        "text": "París:",
+        "start": 47.91,
+        "end": 48.458
+      },
+      {
+        "text": "hoy",
+        "start": 48.648,
+        "end": 48.986
+      },
+      {
+        "text": "es",
+        "start": 49.092,
+        "end": 49.229
+      },
+      {
+        "text": "la",
+        "start": 49.335,
+        "end": 49.408
+      },
+      {
+        "text": "avenida",
+        "start": 49.461,
+        "end": 49.946
+      },
+      {
+        "text": "La",
+        "start": 50.031,
+        "end": 50.105
+      },
+      {
+        "text": "Reforma.",
+        "start": 50.179,
+        "end": 50.823
+      },
+      {
+        "text": "Desde",
+        "start": 51.299,
+        "end": 51.51
+      },
+      {
+        "text": "la",
+        "start": 51.563,
+        "end": 51.616
+      },
+      {
+        "text": "Navidad",
+        "start": 51.659,
+        "end": 52.112
+      },
+      {
+        "text": "de",
+        "start": 52.186,
+        "end": 52.27
+      },
+      {
+        "text": "1917,",
+        "start": 52.376,
+        "end": 54.149
+      },
+      {
+        "text": "una",
+        "start": 54.308,
+        "end": 54.476
+      },
+      {
+        "text": "serie",
+        "start": 54.529,
+        "end": 54.793
+      },
+      {
+        "text": "de",
+        "start": 54.835,
+        "end": 54.899
+      },
+      {
+        "text": "terremotos",
+        "start": 54.951,
+        "end": 55.51
+      },
+      {
+        "text": "echó",
+        "start": 55.574,
+        "end": 55.796
+      },
+      {
+        "text": "abajo",
+        "start": 55.838,
+        "end": 56.197
+      },
+      {
+        "text": "buena",
+        "start": 56.239,
+        "end": 56.587
+      },
+      {
+        "text": "parte",
+        "start": 56.661,
+        "end": 56.978
+      },
+      {
+        "text": "de",
+        "start": 57.019,
+        "end": 57.072
+      },
+      {
+        "text": "la",
+        "start": 57.115,
+        "end": 57.179
+      },
+      {
+        "text": "ciudad.",
+        "start": 57.209,
+        "end": 57.769
+      },
+      {
+        "text": "La",
+        "start": 58.141,
+        "end": 58.279
+      },
+      {
+        "text": "ciudad",
+        "start": 58.31,
+        "end": 58.595
+      },
+      {
+        "text": "se",
+        "start": 58.627,
+        "end": 58.7
+      },
+      {
+        "text": "rehízo",
+        "start": 58.785,
+        "end": 59.239
+      },
+      {
+        "text": "llenando",
+        "start": 59.26,
+        "end": 59.629
+      },
+      {
+        "text": "los",
+        "start": 59.671,
+        "end": 59.777
+      },
+      {
+        "text": "cantones",
+        "start": 59.829,
+        "end": 60.273
+      },
+      {
+        "text": "del",
+        "start": 60.305,
+        "end": 60.41
+      },
+      {
+        "text": "sur.",
+        "start": 60.463,
+        "end": 60.959
+      },
+      {
+        "text": "En",
+        "start": 61.4,
+        "end": 61.537
+      },
+      {
+        "text": "1949,",
+        "start": 61.59,
+        "end": 63.332
+      },
+      {
+        "text": "la",
+        "start": 63.385,
+        "end": 63.469
+      },
+      {
+        "text": "Municipalidad",
+        "start": 63.511,
+        "end": 64.228
+      },
+      {
+        "text": "puso",
+        "start": 64.292,
+        "end": 64.577
+      },
+      {
+        "text": "al",
+        "start": 64.608,
+        "end": 64.661
+      },
+      {
+        "text": "ingeniero",
+        "start": 64.715,
+        "end": 65.189
+      },
+      {
+        "text": "Raúl",
+        "start": 65.274,
+        "end": 65.622
+      },
+      {
+        "text": "Aguilar",
+        "start": 65.664,
+        "end": 66.044
+      },
+      {
+        "text": "Batres",
+        "start": 66.128,
+        "end": 66.625
+      },
+      {
+        "text": "al",
+        "start": 66.815,
+        "end": 66.952
+      },
+      {
+        "text": "frente",
+        "start": 67.015,
+        "end": 67.311
+      },
+      {
+        "text": "de",
+        "start": 67.353,
+        "end": 67.416
+      },
+      {
+        "text": "su",
+        "start": 67.458,
+        "end": 67.543
+      },
+      {
+        "text": "oficina",
+        "start": 67.595,
+        "end": 67.996
+      },
+      {
+        "text": "de",
+        "start": 68.049,
+        "end": 68.113
+      },
+      {
+        "text": "planificación.",
+        "start": 68.155,
+        "end": 69.063
+      },
+      {
+        "text": "Para",
+        "start": 69.468,
+        "end": 69.669
+      },
+      {
+        "text": "1950,",
+        "start": 69.71,
+        "end": 71.378
+      },
+      {
+        "text": "en",
+        "start": 71.515,
+        "end": 71.61
+      },
+      {
+        "text": "el",
+        "start": 71.674,
+        "end": 71.737
+      },
+      {
+        "text": "viejo",
+        "start": 71.769,
+        "end": 72.011
+      },
+      {
+        "text": "damero",
+        "start": 72.053,
+        "end": 72.38
+      },
+      {
+        "text": "vivía",
+        "start": 72.423,
+        "end": 72.719
+      },
+      {
+        "text": "solo",
+        "start": 72.782,
+        "end": 73.046
+      },
+      {
+        "text": "el",
+        "start": 73.109,
+        "end": 73.215
+      },
+      {
+        "text": "27",
+        "start": 73.268,
+        "end": 73.859
+      },
+      {
+        "text": "por",
+        "start": 73.9,
+        "end": 74.028
+      },
+      {
+        "text": "ciento",
+        "start": 74.09,
+        "end": 74.449
+      },
+      {
+        "text": "de",
+        "start": 74.502,
+        "end": 74.566
+      },
+      {
+        "text": "la",
+        "start": 74.619,
+        "end": 74.682
+      },
+      {
+        "text": "ciudad.",
+        "start": 74.714,
+        "end": 75.22
+      },
+      {
+        "text": "Aguilar",
+        "start": 75.851,
+        "end": 76.251
+      },
+      {
+        "text": "Batres",
+        "start": 76.325,
+        "end": 76.705
+      },
+      {
+        "text": "diseñó",
+        "start": 76.747,
+        "end": 77.138
+      },
+      {
+        "text": "las",
+        "start": 77.201,
+        "end": 77.339
+      },
+      {
+        "text": "zonas",
+        "start": 77.381,
+        "end": 77.719
+      },
+      {
+        "text": "y",
+        "start": 77.802,
+        "end": 77.834
+      },
+      {
+        "text": "la",
+        "start": 77.898,
+        "end": 77.961
+      },
+      {
+        "text": "manera",
+        "start": 78.003,
+        "end": 78.288
+      },
+      {
+        "text": "de",
+        "start": 78.331,
+        "end": 78.383
+      },
+      {
+        "text": "numerar",
+        "start": 78.415,
+        "end": 78.731
+      },
+      {
+        "text": "calles,",
+        "start": 78.805,
+        "end": 79.249
+      },
+      {
+        "text": "avenidas",
+        "start": 79.291,
+        "end": 79.892
+      },
+      {
+        "text": "y",
+        "start": 79.998,
+        "end": 80.041
+      },
+      {
+        "text": "casas.",
+        "start": 80.146,
+        "end": 80.758
+      },
+      {
+        "text": "Partió",
+        "start": 81.081,
+        "end": 81.419
+      },
+      {
+        "text": "de",
+        "start": 81.471,
+        "end": 81.524
+      },
+      {
+        "text": "una",
+        "start": 81.609,
+        "end": 81.799
+      },
+      {
+        "text": "cuadrícula",
+        "start": 81.851,
+        "end": 82.421
+      },
+      {
+        "text": "de",
+        "start": 82.474,
+        "end": 82.537
+      },
+      {
+        "text": "calles",
+        "start": 82.601,
+        "end": 82.949
+      },
+      {
+        "text": "y",
+        "start": 83.001,
+        "end": 83.022
+      },
+      {
+        "text": "avenidas,",
+        "start": 83.054,
+        "end": 83.614
+      },
+      {
+        "text": "y",
+        "start": 83.667,
+        "end": 83.72
+      },
+      {
+        "text": "de",
+        "start": 83.793,
+        "end": 83.846
+      },
+      {
+        "text": "ella",
+        "start": 83.91,
+        "end": 84.1
+      },
+      {
+        "text": "salió",
+        "start": 84.152,
+        "end": 84.49
+      },
+      {
+        "text": "una",
+        "start": 84.574,
+        "end": 84.701
+      },
+      {
+        "text": "espiral:",
+        "start": 84.722,
+        "end": 85.345
+      },
+      {
+        "text": "un",
+        "start": 85.641,
+        "end": 85.767
+      },
+      {
+        "text": "eje",
+        "start": 85.851,
+        "end": 86.073
+      },
+      {
+        "text": "que",
+        "start": 86.136,
+        "end": 86.221
+      },
+      {
+        "text": "puede",
+        "start": 86.284,
+        "end": 86.538
+      },
+      {
+        "text": "crecer",
+        "start": 86.58,
+        "end": 87.001
+      },
+      {
+        "text": "sin",
+        "start": 87.065,
+        "end": 87.213
+      },
+      {
+        "text": "límite.",
+        "start": 87.287,
+        "end": 87.846
+      },
+      {
+        "text": "En",
+        "start": 88.633,
+        "end": 88.771
+      },
+      {
+        "text": "el",
+        "start": 88.812,
+        "end": 88.876
+      },
+      {
+        "text": "viejo",
+        "start": 88.929,
+        "end": 89.182
+      },
+      {
+        "text": "damero",
+        "start": 89.224,
+        "end": 89.594
+      },
+      {
+        "text": "quedó",
+        "start": 89.647,
+        "end": 89.858
+      },
+      {
+        "text": "la",
+        "start": 89.911,
+        "end": 89.984
+      },
+      {
+        "text": "zona",
+        "start": 90.037,
+        "end": 90.291
+      },
+      {
+        "text": "1,",
+        "start": 90.396,
+        "end": 90.765
+      },
+      {
+        "text": "y",
+        "start": 91.061,
+        "end": 91.124
+      },
+      {
+        "text": "en",
+        "start": 91.177,
+        "end": 91.219
+      },
+      {
+        "text": "el",
+        "start": 91.271,
+        "end": 91.325
+      },
+      {
+        "text": "antiguo",
+        "start": 91.378,
+        "end": 91.8
+      },
+      {
+        "text": "pueblo",
+        "start": 91.852,
+        "end": 92.201
+      },
+      {
+        "text": "de",
+        "start": 92.243,
+        "end": 92.306
+      },
+      {
+        "text": "Jocotenango,",
+        "start": 92.349,
+        "end": 93.182
+      },
+      {
+        "text": "que",
+        "start": 93.372,
+        "end": 93.467
+      },
+      {
+        "text": "la",
+        "start": 93.51,
+        "end": 93.583
+      },
+      {
+        "text": "ciudad",
+        "start": 93.615,
+        "end": 93.963
+      },
+      {
+        "text": "se",
+        "start": 94.016,
+        "end": 94.101
+      },
+      {
+        "text": "anexó",
+        "start": 94.132,
+        "end": 94.522
+      },
+      {
+        "text": "en",
+        "start": 94.607,
+        "end": 94.66
+      },
+      {
+        "text": "1879,",
+        "start": 94.744,
+        "end": 96.644
+      },
+      {
+        "text": "la",
+        "start": 96.834,
+        "end": 96.929
+      },
+      {
+        "text": "zona",
+        "start": 96.981,
+        "end": 97.235
+      },
+      {
+        "text": "2.",
+        "start": 97.288,
+        "end": 97.794
+      },
+      {
+        "text": "De",
+        "start": 98.341,
+        "end": 98.437
+      },
+      {
+        "text": "la",
+        "start": 98.479,
+        "end": 98.542
+      },
+      {
+        "text": "zona",
+        "start": 98.595,
+        "end": 98.859
+      },
+      {
+        "text": "2",
+        "start": 98.932,
+        "end": 99.228
+      },
+      {
+        "text": "a",
+        "start": 99.365,
+        "end": 99.397
+      },
+      {
+        "text": "la",
+        "start": 99.46,
+        "end": 99.534
+      },
+      {
+        "text": "6",
+        "start": 99.598,
+        "end": 99.946
+      },
+      {
+        "text": "le",
+        "start": 100.168,
+        "end": 100.252
+      },
+      {
+        "text": "dan",
+        "start": 100.294,
+        "end": 100.399
+      },
+      {
+        "text": "la",
+        "start": 100.452,
+        "end": 100.516
+      },
+      {
+        "text": "vuelta",
+        "start": 100.548,
+        "end": 100.853
+      },
+      {
+        "text": "al",
+        "start": 100.885,
+        "end": 100.949
+      },
+      {
+        "text": "centro,",
+        "start": 101.001,
+        "end": 101.519
+      },
+      {
+        "text": "y",
+        "start": 101.74,
+        "end": 101.803
+      },
+      {
+        "text": "de",
+        "start": 101.878,
+        "end": 101.93
+      },
+      {
+        "text": "la",
+        "start": 101.972,
+        "end": 102.046
+      },
+      {
+        "text": "7",
+        "start": 102.099,
+        "end": 102.51
+      },
+      {
+        "text": "a",
+        "start": 102.553,
+        "end": 102.574
+      },
+      {
+        "text": "la",
+        "start": 102.616,
+        "end": 102.669
+      },
+      {
+        "text": "14",
+        "start": 102.711,
+        "end": 103.27
+      },
+      {
+        "text": "siguen",
+        "start": 103.429,
+        "end": 103.788
+      },
+      {
+        "text": "hacia",
+        "start": 103.829,
+        "end": 104.03
+      },
+      {
+        "text": "el",
+        "start": 104.051,
+        "end": 104.125
+      },
+      {
+        "text": "sur.",
+        "start": 104.178,
+        "end": 104.621
+      },
+      {
+        "text": "Solo",
+        "start": 105.25,
+        "end": 105.523
+      },
+      {
+        "text": "se",
+        "start": 105.566,
+        "end": 105.64
+      },
+      {
+        "text": "contemplaron",
+        "start": 105.692,
+        "end": 106.315
+      },
+      {
+        "text": "esas",
+        "start": 106.368,
+        "end": 106.579
+      },
+      {
+        "text": "14:",
+        "start": 106.621,
+        "end": 107.297
+      },
+      {
+        "text": "lo",
+        "start": 107.487,
+        "end": 107.561
+      },
+      {
+        "text": "demás",
+        "start": 107.603,
+        "end": 107.846
+      },
+      {
+        "text": "no",
+        "start": 107.899,
+        "end": 107.961
+      },
+      {
+        "text": "estaba",
+        "start": 108.014,
+        "end": 108.331
+      },
+      {
+        "text": "urbanizado",
+        "start": 108.384,
+        "end": 109.07
+      },
+      {
+        "text": "o",
+        "start": 109.176,
+        "end": 109.281
+      },
+      {
+        "text": "era",
+        "start": 109.344,
+        "end": 109.534
+      },
+      {
+        "text": "área",
+        "start": 109.587,
+        "end": 109.82
+      },
+      {
+        "text": "verde.",
+        "start": 109.872,
+        "end": 110.431
+      },
+      {
+        "text": "La",
+        "start": 110.834,
+        "end": 110.93
+      },
+      {
+        "text": "espiral",
+        "start": 110.951,
+        "end": 111.31
+      },
+      {
+        "text": "se",
+        "start": 111.362,
+        "end": 111.425
+      },
+      {
+        "text": "pensó",
+        "start": 111.468,
+        "end": 111.774
+      },
+      {
+        "text": "para",
+        "start": 111.837,
+        "end": 111.995
+      },
+      {
+        "text": "seguir",
+        "start": 112.038,
+        "end": 112.301
+      },
+      {
+        "text": "girando,",
+        "start": 112.344,
+        "end": 112.903
+      },
+      {
+        "text": "contra",
+        "start": 112.935,
+        "end": 113.199
+      },
+      {
+        "text": "las",
+        "start": 113.241,
+        "end": 113.346
+      },
+      {
+        "text": "agujas",
+        "start": 113.41,
+        "end": 113.801
+      },
+      {
+        "text": "del",
+        "start": 113.842,
+        "end": 113.938
+      },
+      {
+        "text": "reloj,",
+        "start": 113.991,
+        "end": 114.401
+      },
+      {
+        "text": "y",
+        "start": 114.486,
+        "end": 114.561
+      },
+      {
+        "text": "sumar",
+        "start": 114.623,
+        "end": 114.909
+      },
+      {
+        "text": "zonas",
+        "start": 114.982,
+        "end": 115.321
+      },
+      {
+        "text": "cuando",
+        "start": 115.383,
+        "end": 115.605
+      },
+      {
+        "text": "la",
+        "start": 115.647,
+        "end": 115.711
+      },
+      {
+        "text": "ciudad",
+        "start": 115.742,
+        "end": 116.07
+      },
+      {
+        "text": "creciera.",
+        "start": 116.111,
+        "end": 116.787
+      },
+      {
+        "text": "Y",
+        "start": 117.266,
+        "end": 117.34
+      },
+      {
+        "text": "creció:",
+        "start": 117.446,
+        "end": 118.142
+      },
+      {
+        "text": "tras",
+        "start": 118.301,
+        "end": 118.522
+      },
+      {
+        "text": "los",
+        "start": 118.565,
+        "end": 118.681
+      },
+      {
+        "text": "censos",
+        "start": 118.701,
+        "end": 119.071
+      },
+      {
+        "text": "de",
+        "start": 119.113,
+        "end": 119.166
+      },
+      {
+        "text": "1964",
+        "start": 119.241,
+        "end": 121.224
+      },
+      {
+        "text": "entraron",
+        "start": 121.382,
+        "end": 121.868
+      },
+      {
+        "text": "7",
+        "start": 121.942,
+        "end": 122.28
+      },
+      {
+        "text": "más:",
+        "start": 122.332,
+        "end": 122.776
+      },
+      {
+        "text": "las",
+        "start": 123.177,
+        "end": 123.303
+      },
+      {
+        "text": "zonas",
+        "start": 123.346,
+        "end": 123.621
+      },
+      {
+        "text": "16,",
+        "start": 123.673,
+        "end": 124.391
+      },
+      {
+        "text": "17,",
+        "start": 124.549,
+        "end": 125.341
+      },
+      {
+        "text": "18,",
+        "start": 125.478,
+        "end": 126.301
+      },
+      {
+        "text": "19,",
+        "start": 126.46,
+        "end": 127.209
+      },
+      {
+        "text": "21,",
+        "start": 127.314,
+        "end": 128.159
+      },
+      {
+        "text": "24",
+        "start": 128.349,
+        "end": 129.13
+      },
+      {
+        "text": "y",
+        "start": 129.182,
+        "end": 129.214
+      },
+      {
+        "text": "25.",
+        "start": 129.267,
+        "end": 130.111
+      },
+      {
+        "text": "La",
+        "start": 130.999,
+        "end": 131.137
+      },
+      {
+        "text": "zona",
+        "start": 131.179,
+        "end": 131.359
+      },
+      {
+        "text": "19",
+        "start": 131.4,
+        "end": 131.876
+      },
+      {
+        "text": "quedó",
+        "start": 131.929,
+        "end": 132.129
+      },
+      {
+        "text": "como",
+        "start": 132.192,
+        "end": 132.403
+      },
+      {
+        "text": "una",
+        "start": 132.456,
+        "end": 132.593
+      },
+      {
+        "text": "isla,",
+        "start": 132.657,
+        "end": 133.015
+      },
+      {
+        "text": "rodeada",
+        "start": 133.205,
+        "end": 133.585
+      },
+      {
+        "text": "de",
+        "start": 133.628,
+        "end": 133.69
+      },
+      {
+        "text": "colonias",
+        "start": 133.743,
+        "end": 134.208
+      },
+      {
+        "text": "de",
+        "start": 134.26,
+        "end": 134.324
+      },
+      {
+        "text": "Mixco.",
+        "start": 134.429,
+        "end": 135.443
+      },
+      {
+        "text": "¿Y",
+        "start": 135.9,
+        "end": 136.069
+      },
+      {
+        "text": "las",
+        "start": 136.143,
+        "end": 136.248
+      },
+      {
+        "text": "que",
+        "start": 136.291,
+        "end": 136.354
+      },
+      {
+        "text": "faltan?",
+        "start": 136.406,
+        "end": 136.966
+      },
+      {
+        "text": "Según",
+        "start": 137.219,
+        "end": 137.515
+      },
+      {
+        "text": "la",
+        "start": 137.557,
+        "end": 137.61
+      },
+      {
+        "text": "Municipalidad,",
+        "start": 137.652,
+        "end": 138.423
+      },
+      {
+        "text": "nadie",
+        "start": 138.528,
+        "end": 138.865
+      },
+      {
+        "text": "se",
+        "start": 138.908,
+        "end": 138.993
+      },
+      {
+        "text": "las",
+        "start": 139.035,
+        "end": 139.161
+      },
+      {
+        "text": "saltó:",
+        "start": 139.183,
+        "end": 139.763
+      },
+      {
+        "text": "no",
+        "start": 139.953,
+        "end": 140.069
+      },
+      {
+        "text": "fue",
+        "start": 140.122,
+        "end": 140.27
+      },
+      {
+        "text": "un",
+        "start": 140.323,
+        "end": 140.406
+      },
+      {
+        "text": "error",
+        "start": 140.449,
+        "end": 140.692
+      },
+      {
+        "text": "de",
+        "start": 140.745,
+        "end": 140.797
+      },
+      {
+        "text": "cálculo,",
+        "start": 140.85,
+        "end": 141.325
+      },
+      {
+        "text": "sino",
+        "start": 141.346,
+        "end": 141.536
+      },
+      {
+        "text": "el",
+        "start": 141.568,
+        "end": 141.61
+      },
+      {
+        "text": "resultado",
+        "start": 141.674,
+        "end": 142.201
+      },
+      {
+        "text": "de",
+        "start": 142.244,
+        "end": 142.306
+      },
+      {
+        "text": "medir",
+        "start": 142.349,
+        "end": 142.624
+      },
+      {
+        "text": "los",
+        "start": 142.676,
+        "end": 142.803
+      },
+      {
+        "text": "límites",
+        "start": 142.866,
+        "end": 143.299
+      },
+      {
+        "text": "de",
+        "start": 143.341,
+        "end": 143.394
+      },
+      {
+        "text": "la",
+        "start": 143.436,
+        "end": 143.499
+      },
+      {
+        "text": "ciudad.",
+        "start": 143.531,
+        "end": 144.133
+      },
+      {
+        "text": "Según",
+        "start": 144.675,
+        "end": 144.959
+      },
+      {
+        "text": "esa",
+        "start": 145.001,
+        "end": 145.128
+      },
+      {
+        "text": "explicación,",
+        "start": 145.149,
+        "end": 145.888
+      },
+      {
+        "text": "las",
+        "start": 145.93,
+        "end": 146.046
+      },
+      {
+        "text": "zonas",
+        "start": 146.078,
+        "end": 146.342
+      },
+      {
+        "text": "20,",
+        "start": 146.415,
+        "end": 146.996
+      },
+      {
+        "text": "22",
+        "start": 147.155,
+        "end": 147.819
+      },
+      {
+        "text": "y",
+        "start": 148.073,
+        "end": 148.178
+      },
+      {
+        "text": "23",
+        "start": 148.252,
+        "end": 148.949
+      },
+      {
+        "text": "caían",
+        "start": 149.245,
+        "end": 149.582
+      },
+      {
+        "text": "en",
+        "start": 149.635,
+        "end": 149.677
+      },
+      {
+        "text": "municipios",
+        "start": 149.719,
+        "end": 150.299
+      },
+      {
+        "text": "vecinos,",
+        "start": 150.352,
+        "end": 150.975
+      },
+      {
+        "text": "no",
+        "start": 151.08,
+        "end": 151.249
+      },
+      {
+        "text": "en",
+        "start": 151.302,
+        "end": 151.355
+      },
+      {
+        "text": "la",
+        "start": 151.407,
+        "end": 151.471
+      },
+      {
+        "text": "capital.",
+        "start": 151.513,
+        "end": 152.167
+      },
+      {
+        "text": "Y",
+        "start": 152.816,
+        "end": 152.901
+      },
+      {
+        "text": "del",
+        "start": 152.975,
+        "end": 153.08
+      },
+      {
+        "text": "otro",
+        "start": 153.133,
+        "end": 153.323
+      },
+      {
+        "text": "lado",
+        "start": 153.375,
+        "end": 153.608
+      },
+      {
+        "text": "del",
+        "start": 153.65,
+        "end": 153.755
+      },
+      {
+        "text": "límite,",
+        "start": 153.787,
+        "end": 154.252
+      },
+      {
+        "text": "Mixco",
+        "start": 154.305,
+        "end": 154.674
+      },
+      {
+        "text": "lleva",
+        "start": 154.695,
+        "end": 154.948
+      },
+      {
+        "text": "su",
+        "start": 154.99,
+        "end": 155.085
+      },
+      {
+        "text": "propia",
+        "start": 155.17,
+        "end": 155.475
+      },
+      {
+        "text": "cuenta:",
+        "start": 155.529,
+        "end": 156.098
+      },
+      {
+        "text": "11",
+        "start": 156.447,
+        "end": 156.827
+      },
+      {
+        "text": "zonas.",
+        "start": 156.89,
+        "end": 157.503
+      },
+      {
+        "text": "Villa",
+        "start": 157.966,
+        "end": 158.231
+      },
+      {
+        "text": "Nueva",
+        "start": 158.305,
+        "end": 158.579
+      },
+      {
+        "text": "también",
+        "start": 158.632,
+        "end": 158.98
+      },
+      {
+        "text": "numera",
+        "start": 159.012,
+        "end": 159.296
+      },
+      {
+        "text": "las",
+        "start": 159.339,
+        "end": 159.455
+      },
+      {
+        "text": "suyas.",
+        "start": 159.476,
+        "end": 160.099
+      },
+      {
+        "text": "La",
+        "start": 160.567,
+        "end": 160.693
+      },
+      {
+        "text": "calzada",
+        "start": 160.736,
+        "end": 161.137
+      },
+      {
+        "text": "que",
+        "start": 161.189,
+        "end": 161.295
+      },
+      {
+        "text": "entra",
+        "start": 161.348,
+        "end": 161.58
+      },
+      {
+        "text": "desde",
+        "start": 161.622,
+        "end": 161.876
+      },
+      {
+        "text": "el",
+        "start": 161.907,
+        "end": 161.981
+      },
+      {
+        "text": "sur",
+        "start": 162.044,
+        "end": 162.287
+      },
+      {
+        "text": "lleva",
+        "start": 162.319,
+        "end": 162.604
+      },
+      {
+        "text": "el",
+        "start": 162.625,
+        "end": 162.678
+      },
+      {
+        "text": "nombre",
+        "start": 162.762,
+        "end": 163.026
+      },
+      {
+        "text": "del",
+        "start": 163.058,
+        "end": 163.163
+      },
+      {
+        "text": "autor",
+        "start": 163.205,
+        "end": 163.532
+      },
+      {
+        "text": "de",
+        "start": 163.596,
+        "end": 163.649
+      },
+      {
+        "text": "la",
+        "start": 163.701,
+        "end": 163.765
+      },
+      {
+        "text": "espiral,",
+        "start": 163.818,
+        "end": 164.45
+      },
+      {
+        "text": "Raúl",
+        "start": 164.704,
+        "end": 165.084
+      },
+      {
+        "text": "Aguilar",
+        "start": 165.127,
+        "end": 165.538
+      },
+      {
+        "text": "Batres.",
+        "start": 165.643,
+        "end": 166.266
+      },
+      {
+        "text": "Las",
+        "start": 166.668,
+        "end": 166.826
+      },
+      {
+        "text": "zonas",
+        "start": 166.858,
+        "end": 167.121
+      },
+      {
+        "text": "terminan",
+        "start": 167.195,
+        "end": 167.659
+      },
+      {
+        "text": "en",
+        "start": 167.723,
+        "end": 167.776
+      },
+      {
+        "text": "el",
+        "start": 167.839,
+        "end": 167.891
+      },
+      {
+        "text": "límite;",
+        "start": 167.944,
+        "end": 168.546
+      },
+      {
+        "text": "la",
+        "start": 168.768,
+        "end": 168.862
+      },
+      {
+        "text": "ciudad,",
+        "start": 168.894,
+        "end": 169.507
+      },
+      {
+        "text": "no.",
+        "start": 169.802,
+        "end": 170.203
+      },
+      {
+        "text": "Sígueme:",
+        "start": 170.499,
+        "end": 171.1
+      },
+      {
+        "text": "en",
+        "start": 171.396,
+        "end": 171.49
+      },
+      {
+        "text": "la",
+        "start": 171.533,
+        "end": 171.586
+      },
+      {
+        "text": "tercera",
+        "start": 171.628,
+        "end": 171.955
+      },
+      {
+        "text": "parte,",
+        "start": 171.998,
+        "end": 172.409
+      },
+      {
+        "text": "dónde",
+        "start": 172.44,
+        "end": 172.758
+      },
+      {
+        "text": "quedó",
+        "start": 172.81,
+        "end": 173.074
+      },
+      {
+        "text": "la",
+        "start": 173.137,
+        "end": 173.211
+      },
+      {
+        "text": "ciudad",
+        "start": 173.243,
+        "end": 173.665
+      },
+      {
+        "text": "que",
+        "start": 173.739,
+        "end": 173.834
+      },
+      {
+        "text": "ya",
+        "start": 173.939,
+        "end": 174.045
+      },
+      {
+        "text": "no",
+        "start": 174.119,
+        "end": 174.214
+      },
+      {
+        "text": "cupo.",
+        "start": 174.277,
+        "end": 174.879
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        10.9,
+        135.9
+      ]
+    },
+    "seguir": {
+      "t": 85.2667,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Calles, zonas y lugares: © OpenStreetMap (ODbL) · Municipios: geoBoundaries (CC BY 3.0 IGO), aprox.",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · reconstrucción ilustrativa",
+    "cierre": {
+      "t": 170.5,
+      "frase": "Las zonas terminan en el límite de la capital. La ciudad, no.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ],
+      "nota": "Empieza por la Parte 1 · fijada en mi perfil"
+    },
+    "etiqueta": {
+      "texto": "Parte 2/3",
+      "t": 3.0,
+      "hasta": 170.5
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "hoy": {
+      "escala": "ciudad",
+      "set": "capital",
+      "exageracion": 1.5,
+      "estilo": "contorno",
+      "sonido": "amb-ciudad",
+      "protagonista": "ciudad",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ciudad",
+          "tipo": "zonasespiral",
+          "vestido": "hoy",
+          "limites": "sesiones/video3d-capital-zonas-en-espiral/osm_zonas_limites.json",
+          "encendidas": [],
+          "espiral": 0,
+          "carros": 0.85,
+          "techos": 0.7,
+          "vecinos": [
+            "mixco",
+            "villa-nueva"
+          ],
+          "vecinos_encendidos": []
+        }
+      ],
+      "notas": "Gancho y cierre (el cierre vuelve al mundo del gancho, C3D13). Las 22 zonas con sus límites reales de OpenStreetMap (osm_zonas_limites.json, admin_level 8) se encienden por número en el gancho (lila encendida contra beige apagada) con la cámara que sube desde la zona 1; en el cierre siguen encendidas (fase «encender» fija en 1), la calzada Aguilar Batres se aviva entera con su marca, la espiral se dibuja sobre la ciudad y, con «Las zonas terminan en el límite», la cámara gira al poniente: el límite pulsa y se encienden las vías y techos de Mixco y luego Villa Nueva (la ciudad sigue más allá del límite, puente a la parte 3), sin que ninguna zona que falta se dibuje en un vecino. El velo de la frase final entra con la invitación, para que el encendido de los vecinos se vea.",
+      "escena": {
+        "que_pasa": "la Ciudad de Guatemala de hoy, partida en sus 22 zonas: la numeración llega a la 25 y en la 20, la 22 y la 23 no se enciende nada; en el cierre, la calzada que entra desde el sur y la ciudad que sigue más allá del límite",
+        "quien": "nadie",
+        "con_que": "las vías principales de OpenStreetMap, techos bajos genéricos, los límites de las zonas y del municipio, carros y buses en las vías principales y la calzada",
+        "se_mueve": "las zonas se encienden una tras otra por número; los carros y los buses corren por las vías principales y la calzada Aguilar Batres; el límite del municipio pulsa; en el cierre se encienden las calles de Mixco y Villa Nueva",
+        "sostiene": [
+          {
+            "que": "22 zonas hoy, con la numeración hasta la 25",
+            "hecho": "visual-hoy-h01"
+          },
+          {
+            "que": "la 20, la 22 y la 23 no existen: en la cuenta no se enciende nada",
+            "hecho": "visual-hoy-h02"
+          },
+          {
+            "que": "la calzada Aguilar Batres como la entrada desde el sur, con buses",
+            "hecho": "visual-hoy-h03"
+          },
+          {
+            "que": "la calzada sigue al sur hacia Villa Nueva, más allá del límite",
+            "hecho": "visual-hoy-h04"
+          },
+          {
+            "que": "Mixco con su propia cuenta de zonas (no continúa la de la capital: no se rotula)",
+            "hecho": "visual-hoy-h07"
+          },
+          {
+            "que": "los límites de las zonas y del municipio (OpenStreetMap y geoBoundaries, el pie los nombra)",
+            "generico": true
+          },
+          {
+            "que": "cuántos carros, buses y techos (ilustran, no cuentan)",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "damero": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "colinas",
+      "tamano_m": 3000,
+      "semilla": 1877,
+      "estilo": "contorno",
+      "sonido": "amb-pueblo",
+      "protagonista": "damero",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "damero",
+          "tipo": "ciudadcolonial",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "manzanas": 25,
+          "personas": 30,
+          "volcan_fondo": false,
+          "semilla": 1877
+        }
+      ],
+      "notas": "Esquema (reconstrucción ilustrativa): un damero colonial cualquiera alrededor de su plaza, no el trazado real calle por calle ni su número de manzanas. Sirve para 1776 (el recordatorio de la parte 1) y para 1877-1880 (casas bajas de teja con patios y portales, gente). Nombres genéricos en las marcas (plaza mayor). El empedrado y el mercado de la pieza son genéricos (el pavimento de 1877-1880 está en disputa: no se afirma). Sin carros. La zona 1 se nombra en el mundo espiral, no aquí.",
+      "escena": {
+        "que_pasa": "la ciudad de fines del siglo XIX en su damero alrededor de la plaza mayor: casas bajas de teja con patios, portales, la catedral y el palacio; gente en la plaza y en los portales; en 1877 sus calles reciben número",
+        "quien": "vecinos que caminan por la plaza y los portales, vendedores que atienden y un cargador",
+        "con_que": "puestos de mercado, una carreta y un carretón de mano",
+        "se_mueve": "la gente camina por la plaza y las calles, los vendedores atienden, el cargador baja sacos, el carretón da la vuelta a la plaza, el agua de la fuente cae",
+        "sostiene": [
+          {
+            "que": "el damero de calles trazadas a cordel alrededor de la plaza",
+            "hecho": "visual-centro-h01"
+          },
+          {
+            "que": "las calles numeradas en 1877",
+            "hecho": "visual-centro-h08"
+          },
+          {
+            "que": "casas bajas de uno y dos pisos con patios",
+            "hecho": "visual-centro-h04"
+          },
+          {
+            "que": "edificios de un piso con portales en arcada",
+            "hecho": "visual-centro-h05"
+          },
+          {
+            "que": "la mayor parte de la ciudad vivía en el centro en 1880",
+            "hecho": "visual-centro-c01"
+          },
+          {
+            "que": "la forma de la catedral, el palacio, la fuente y el mercado de la plaza",
+            "generico": true
+          },
+          {
+            "que": "el pavimento de las calles y cuánta gente",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un damero colonial cualquiera: el centro real de 1877-1880 no está dibujado calle por calle"
+      }
+    },
+    "bulevar": {
+      "escala": "ciudad",
+      "set": "capital",
+      "exageracion": 1.5,
+      "estilo": "contorno",
+      "sonido": "amb-pueblo",
+      "protagonista": "bulevar",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "bulevar",
+          "tipo": "bulevar1890",
+          "desde": [
+            -90.514801,
+            14.609813
+          ],
+          "hacia": [
+            -90.5166536,
+            14.5950971
+          ],
+          "estatuas": 8,
+          "carruajes": 8,
+          "paseantes": 20,
+          "grupos_paseantes": 8,
+          "escala_gente": 2,
+          "quintas": 8,
+          "palacio": true,
+          "semilla": 1,
+          "ancho_inicio_m": 70,
+          "ancho_fin_m": 70,
+          "estatua_ecuestre": true,
+          "edificios_publicos": true,
+          "quintas_sur": 3,
+          "paseantes_explanada": 18,
+          "carruajes_explanada": 3
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 1.0,
+          "radio_m": 1500,
+          "semilla": 1892
+        },
+        {
+          "id": "coche",
+          "tipo": "actor",
+          "objeto": "carruaje",
+          "camino": "bulevar.carruajes-1",
+          "pose": "trote",
+          "claves": [
+            {
+              "t": 0,
+              "s": "80%",
+              "vel_kmh": 12
+            }
+          ],
+          "tamano": 1.6
+        },
+        {
+          "id": "coche2",
+          "tipo": "actor",
+          "objeto": "carruaje",
+          "camino": "bulevar.carruajes-2",
+          "pose": "trote",
+          "claves": [
+            {
+              "t": 0,
+              "s": "8%",
+              "vel_kmh": 11
+            }
+          ],
+          "tamano": 1.6
+        },
+        {
+          "id": "paseante1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "camino": "bulevar.peatones-oeste",
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "78%",
+              "vel_kmh": 4
+            }
+          ],
+          "tamano": 1.8,
+          "variante": 4
+        },
+        {
+          "id": "paseante2",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "camino": "bulevar.peatones-oeste",
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "79%",
+              "vel_kmh": 4
+            }
+          ],
+          "tamano": 1.8,
+          "variante": 2
+        },
+        {
+          "id": "paseante3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "camino": "bulevar.peatones-este",
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "84%",
+              "vel_kmh": 4
+            }
+          ],
+          "tamano": 1.8,
+          "variante": 6
+        },
+        {
+          "id": "paseante4",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "camino": "bulevar.peatones-este",
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "85%",
+              "vel_kmh": 4
+            }
+          ],
+          "tamano": 1.8,
+          "variante": 3
+        }
+      ],
+      "notas": "El bulevar sobre el relieve del set: primero su jardín central (la última fuente), con carruajes y paseantes; la cámara lo recorre hacia el sur hasta la explanada del final, con la estatua ecuestre, los edificios públicos a los lados y el palacio al fondo (volumen genérico, sin nombrarse). Los terremotos de 1917-18 sacuden la explanada: caen el frente y un ala del palacio (no se afirma si cayó entero) y la gente se junta en la explanada, lejos de los muros; sin víctimas. Después la cámara se alza hacia el sur, donde quedan pocas quintas.",
+      "escena": {
+        "que_pasa": "el paseo abierto al sur de la ciudad en los 1890, con carruajes y paseantes entre jardines, árboles y algunas estatuas, que termina en una explanada con una estatua ecuestre frente a un palacio; en la Navidad de 1917 los terremotos lo sacuden, el palacio se viene abajo en parte y la gente se refugia en la explanada",
+        "quien": "paseantes a pie y cocheros",
+        "con_que": "carruajes de caballos, calzadas, jardines, árboles, estatuas, fuentes, la estatua ecuestre, edificios públicos a los lados y el palacio al final",
+        "se_mueve": "los carruajes van y vienen al trote por las calzadas, los paseantes caminan por las aceras y la explanada; en el terremoto el suelo tiembla, cae parte del palacio, sube el polvo y la gente se junta en la explanada",
+        "sostiene": [
+          {
+            "que": "dos calzadas centrales para carruajes y dos laterales para peatones",
+            "hecho": "visual-bulevar-h01"
+          },
+          {
+            "que": "el paseo inspirado en los Campos Elíseos",
+            "hecho": "visual-bulevar-h02"
+          },
+          {
+            "que": "el paseo lleno de árboles",
+            "hecho": "visual-bulevar-h03"
+          },
+          {
+            "que": "algunas esculturas, pocas y genéricas",
+            "hecho": "visual-bulevar-h05"
+          },
+          {
+            "que": "el sur casi vacío, con pocas quintas",
+            "hecho": "visual-bulevar-h10"
+          },
+          {
+            "que": "escombro tras los terremotos de 1917-18",
+            "hecho": "visual-bulevar-h14"
+          },
+          {
+            "que": "la plaza al final del bulevar con la estatua ecuestre frente al palacio",
+            "hecho": "visual-bulevar-h04"
+          },
+          {
+            "que": "edificios públicos grandes a los lados",
+            "hecho": "visual-bulevar-h06"
+          },
+          {
+            "que": "el palacio del final (volumen genérico) que cae en parte con los terremotos (la referencia visual lo permite; su sitio exacto y si cayó entero no se afirman)",
+            "generico": true
+          },
+          {
+            "que": "la gente que se junta en la explanada, a cielo abierto, lejos de los muros",
+            "generico": true
+          },
+          {
+            "que": "la forma de las fuentes, del palacio y de las quintas (genéricas de la pieza)",
+            "generico": true
+          },
+          {
+            "que": "cuántos carruajes y paseantes",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "oficina": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "horizonte": "ciudad",
+      "tamano_m": 600,
+      "semilla": 1949,
+      "estilo": "contorno",
+      "sonido": "amb-ciudad",
+      "protagonista": "oficina",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "oficina",
+          "tipo": "oficinaplanos",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "tamano": 1,
+          "mesas": 6,
+          "dibujantes": 6,
+          "oficinistas": 2,
+          "jefe": true,
+          "ciudad": true,
+          "semilla": 1
+        },
+        {
+          "id": "visita",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": "oficina.ventanal",
+          "lado_m": 1.6,
+          "rumbo": 90,
+          "pose": "hablar",
+          "variante": 3
+        }
+      ],
+      "notas": "Una oficina de planificación cualquiera de mediados del siglo XX (esquema: el plano de la mesa es de una ciudad genérica). Entra con oscuro (salto de 1917 a 1949). El rollo se desenrolla, la espiral se dibuja y el plano sube a la pared con la voz; sale con fundido del plano colgado a la lámina de la ciudad.",
+      "escena": {
+        "que_pasa": "una oficina municipal de planificación de mediados del siglo XX: dibujantes en sus mesas; en la mesa grande, el plano de una ciudad donde se traza una espiral que reparte zonas; al final el plano sube a la pared",
+        "quien": "el jefe de planificación, los dibujantes que trazan y dos ayudantes que cuelgan el plano",
+        "con_que": "mesas de dibujo, reglas T, escuadras, rollos de planos, una máquina de escribir",
+        "se_mueve": "los dibujantes trazan; el jefe deja el ventanal, camina a la mesa grande y señala; la tinta dibuja la espiral y los sectores se tiñen; los ayudantes cuelgan el plano",
+        "sostiene": [
+          {
+            "que": "un jefe de urbanismo municipal al frente, en 1949 (sin rostro ni parecido)",
+            "hecho": "visual-oficina-h01"
+          },
+          {
+            "que": "la espiral como eje directriz del sistema de calles y avenidas",
+            "hecho": "visual-oficina-h02"
+          },
+          {
+            "que": "el dibujo a mano con regla T y escuadra",
+            "hecho": "visual-oficina-h03"
+          },
+          {
+            "que": "la oficina, sus muebles, cuántos dibujantes y que el plano suba a la pared",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "no se halló cómo era la oficina municipal de planificación en 1949-1954: se dibuja una oficina de planificación cualquiera de la época, sin afirmar el lugar ni cuántos dibujantes tenía"
+      }
+    },
+    "espiral": {
+      "escala": "ciudad",
+      "set": "capital",
+      "exageracion": 1.5,
+      "estilo": "contorno",
+      "sonido": "ninguno",
+      "protagonista": "ciudad",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ciudad",
+          "tipo": "zonasespiral",
+          "vestido": "lamina",
+          "limites": "sesiones/video3d-capital-zonas-en-espiral/osm_zonas_limites.json",
+          "zonas": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "16",
+            "17",
+            "18",
+            "19",
+            "21",
+            "24",
+            "25"
+          ],
+          "encendidas": [],
+          "espiral": 0,
+          "vueltas": 2.5,
+          "inicio_rumbo": 90,
+          "color_espiral": "secundario",
+          "vecinos": [
+            "mixco"
+          ]
+        }
+      ],
+      "notas": "El mismo lugar que hoy en otro momento: la lámina del plano de 1954 (sin edificios). Se dibujan las 21 zonas cuya fecha se cuenta (1 a 14 en 1954; 16 a 19, 21, 24 y 25 tras 1964); la 15 no se dibuja porque no está verificado cuándo entró (1952 dice 15 zonas, 1954 dice 14). La fase «encender» va en orden numérico: j/21 a (j+1)/21 es la zona j-ésima (1/21 = la 1, 2/21 = la 2, 6/21 = hasta la 6, 9/21 = hasta la 9, 12/21 = hasta la 12, 14/21 = hasta la 14, 21/21 = las de 1964). Cada zona de la 2 a la 14 entra con su número (marca «Zona N» en «ciudad.numero-N», el lugar que publica zonasespiral para la toma de la lámina entera): la 1 a la 6 con la cámara quieta en el anillo ([-90.51536, 14.62926], 7.8 km) y la 7 a la 14 con la cámara al sur ([-90.5265, 14.60574], 8.8 km), nunca más de 3 a la vez (M3D4). Los límites son los de hoy (OSM). La espiral es idealizada. La 19 pulsa cuando la voz la nombra (fase-pulso «zona-19»: fuera de la caja del set, sin lugar para su número); de las siete de 1964 no hay lugar para la marca de la 17, 18, 19, 21, 24 ni 25, y la 16 cae en el pie y bajo la cifra «7»: se cuentan con la voz y la cifra.",
+      "escena": {
+        "que_pasa": "el sistema de 1954 sobre la ciudad: la zona 1 al centro, de la 2 a la 6 alrededor, de la 7 a la 14 hacia el sur; una espiral que gira contra las agujas del reloj y suma zonas cuando la ciudad crece: siete más tras los censos de 1964",
+        "quien": "nadie",
+        "con_que": "los límites de las zonas, la línea de la espiral, el relieve del valle y sus barrancos",
+        "se_mueve": "las zonas se encienden cuando la voz las nombra; la espiral se dibuja desde la zona 1; la cámara se aleja a medida que la espiral crece",
+        "sostiene": [
+          {
+            "que": "la espiral que parte de la zona 1 y suma zonas con el crecimiento",
+            "hecho": "visual-espiral-h01"
+          },
+          {
+            "que": "la zona 1 al centro, de la 2 a la 6 alrededor, de la 7 a la 14 hacia el sur; 14 en 1954",
+            "hecho": "visual-espiral-h02"
+          },
+          {
+            "que": "el giro contra las agujas del reloj",
+            "hecho": "visual-espiral-h03"
+          },
+          {
+            "que": "las siete zonas de 1964",
+            "hecho": "visual-espiral-h04"
+          },
+          {
+            "que": "la zona 19, isla dentro de Mixco",
+            "hecho": "visual-espiral-h06"
+          },
+          {
+            "que": "la 22 de 1972 contada dentro de la 21 (sin polígono)",
+            "hecho": "visual-espiral-h07"
+          },
+          {
+            "que": "la 20, la 22 y la 23 sin encender",
+            "hecho": "visual-espiral-h08"
+          },
+          {
+            "que": "los límites de las zonas (los de hoy, OSM)",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "la espiral es el eje directriz idealizado que describe la Municipalidad, no un trazo que pase por cada zona en un orden verificado"
+      }
+    },
+    "valle": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5,
+      "estilo": "papel",
+      "protagonista": "vecinos",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "vecinos",
+          "tipo": "luces",
+          "lugares": [
+            "guatemala",
+            "mixco",
+            "villa-nueva",
+            "san-miguel-petapa",
+            "santa-catarina-pinula",
+            "chinautla"
+          ],
+          "encendidas": false
+        },
+        {
+          "id": "lim-guatemala",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.5293,
+              14.6651
+            ],
+            [
+              -90.5362,
+              14.6576
+            ],
+            [
+              -90.5661,
+              14.6493
+            ],
+            [
+              -90.5659,
+              14.633
+            ],
+            [
+              -90.5728,
+              14.6286
+            ],
+            [
+              -90.5738,
+              14.625
+            ],
+            [
+              -90.5721,
+              14.597
+            ],
+            [
+              -90.579,
+              14.5793
+            ],
+            [
+              -90.5758,
+              14.5767
+            ],
+            [
+              -90.5612,
+              14.5803
+            ],
+            [
+              -90.5565,
+              14.5765
+            ],
+            [
+              -90.5551,
+              14.5679
+            ],
+            [
+              -90.5497,
+              14.5646
+            ],
+            [
+              -90.5556,
+              14.5554
+            ],
+            [
+              -90.5566,
+              14.5444
+            ],
+            [
+              -90.5469,
+              14.5435
+            ],
+            [
+              -90.5375,
+              14.5371
+            ],
+            [
+              -90.5319,
+              14.5538
+            ],
+            [
+              -90.5244,
+              14.56
+            ],
+            [
+              -90.5163,
+              14.5741
+            ],
+            [
+              -90.5042,
+              14.5775
+            ],
+            [
+              -90.4823,
+              14.5786
+            ],
+            [
+              -90.4715,
+              14.5936
+            ],
+            [
+              -90.4573,
+              14.5991
+            ],
+            [
+              -90.4464,
+              14.6095
+            ],
+            [
+              -90.4344,
+              14.6139
+            ],
+            [
+              -90.4226,
+              14.6109
+            ],
+            [
+              -90.391,
+              14.6198
+            ],
+            [
+              -90.3863,
+              14.6288
+            ],
+            [
+              -90.3908,
+              14.6682
+            ],
+            [
+              -90.3807,
+              14.7032
+            ],
+            [
+              -90.3841,
+              14.7083
+            ],
+            [
+              -90.3966,
+              14.7132
+            ],
+            [
+              -90.4142,
+              14.7084
+            ],
+            [
+              -90.4237,
+              14.7092
+            ],
+            [
+              -90.4339,
+              14.7067
+            ],
+            [
+              -90.4411,
+              14.7093
+            ],
+            [
+              -90.4447,
+              14.7064
+            ],
+            [
+              -90.4519,
+              14.7059
+            ],
+            [
+              -90.4606,
+              14.6942
+            ],
+            [
+              -90.4708,
+              14.6931
+            ],
+            [
+              -90.4715,
+              14.6883
+            ],
+            [
+              -90.4806,
+              14.6821
+            ],
+            [
+              -90.4844,
+              14.6732
+            ],
+            [
+              -90.5054,
+              14.6769
+            ],
+            [
+              -90.5293,
+              14.6651
+            ]
+          ],
+          "color": "linea",
+          "ancho_px": 5,
+          "brillo": true
+        },
+        {
+          "id": "lim-mixco",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.5251,
+              14.7075
+            ],
+            [
+              -90.537,
+              14.7098
+            ],
+            [
+              -90.5473,
+              14.7021
+            ],
+            [
+              -90.5565,
+              14.6905
+            ],
+            [
+              -90.5644,
+              14.6852
+            ],
+            [
+              -90.5759,
+              14.682
+            ],
+            [
+              -90.5851,
+              14.6719
+            ],
+            [
+              -90.6063,
+              14.6636
+            ],
+            [
+              -90.6181,
+              14.667
+            ],
+            [
+              -90.6299,
+              14.6636
+            ],
+            [
+              -90.6324,
+              14.6566
+            ],
+            [
+              -90.6385,
+              14.6532
+            ],
+            [
+              -90.6433,
+              14.6264
+            ],
+            [
+              -90.6331,
+              14.621
+            ],
+            [
+              -90.6333,
+              14.6171
+            ],
+            [
+              -90.6383,
+              14.6121
+            ],
+            [
+              -90.6365,
+              14.6002
+            ],
+            [
+              -90.6292,
+              14.5945
+            ],
+            [
+              -90.6137,
+              14.59
+            ],
+            [
+              -90.6129,
+              14.5827
+            ],
+            [
+              -90.5976,
+              14.5768
+            ],
+            [
+              -90.579,
+              14.5793
+            ],
+            [
+              -90.5721,
+              14.597
+            ],
+            [
+              -90.5738,
+              14.625
+            ],
+            [
+              -90.5728,
+              14.6286
+            ],
+            [
+              -90.5659,
+              14.633
+            ],
+            [
+              -90.5661,
+              14.6493
+            ],
+            [
+              -90.5588,
+              14.6525
+            ],
+            [
+              -90.547,
+              14.6532
+            ],
+            [
+              -90.5329,
+              14.6594
+            ],
+            [
+              -90.5293,
+              14.6651
+            ],
+            [
+              -90.5322,
+              14.6693
+            ],
+            [
+              -90.5282,
+              14.6796
+            ],
+            [
+              -90.5187,
+              14.6841
+            ],
+            [
+              -90.5159,
+              14.6881
+            ],
+            [
+              -90.5161,
+              14.6908
+            ],
+            [
+              -90.5228,
+              14.6945
+            ],
+            [
+              -90.5251,
+              14.7075
+            ]
+          ],
+          "color": "secundario",
+          "ancho_px": 3
+        },
+        {
+          "id": "lim-villa-nueva",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.6105,
+              14.4906
+            ],
+            [
+              -90.5811,
+              14.4812
+            ],
+            [
+              -90.5768,
+              14.4875
+            ],
+            [
+              -90.5803,
+              14.498
+            ],
+            [
+              -90.5757,
+              14.5067
+            ],
+            [
+              -90.5754,
+              14.5137
+            ],
+            [
+              -90.5633,
+              14.5246
+            ],
+            [
+              -90.5583,
+              14.5357
+            ],
+            [
+              -90.5556,
+              14.5554
+            ],
+            [
+              -90.5497,
+              14.5646
+            ],
+            [
+              -90.5551,
+              14.5679
+            ],
+            [
+              -90.5565,
+              14.5765
+            ],
+            [
+              -90.5612,
+              14.5803
+            ],
+            [
+              -90.5695,
+              14.5771
+            ],
+            [
+              -90.5758,
+              14.5767
+            ],
+            [
+              -90.579,
+              14.5793
+            ],
+            [
+              -90.5976,
+              14.5768
+            ],
+            [
+              -90.6129,
+              14.5827
+            ],
+            [
+              -90.6219,
+              14.5795
+            ],
+            [
+              -90.6314,
+              14.5803
+            ],
+            [
+              -90.6302,
+              14.5698
+            ],
+            [
+              -90.6346,
+              14.5635
+            ],
+            [
+              -90.6415,
+              14.5753
+            ],
+            [
+              -90.6514,
+              14.5831
+            ],
+            [
+              -90.6643,
+              14.5849
+            ],
+            [
+              -90.668,
+              14.5809
+            ],
+            [
+              -90.6678,
+              14.5741
+            ],
+            [
+              -90.6488,
+              14.5596
+            ],
+            [
+              -90.6502,
+              14.5563
+            ],
+            [
+              -90.6584,
+              14.5527
+            ],
+            [
+              -90.6576,
+              14.5423
+            ],
+            [
+              -90.663,
+              14.5293
+            ],
+            [
+              -90.6433,
+              14.5197
+            ],
+            [
+              -90.6282,
+              14.516
+            ],
+            [
+              -90.6238,
+              14.5102
+            ],
+            [
+              -90.6222,
+              14.4984
+            ],
+            [
+              -90.6105,
+              14.4906
+            ]
+          ],
+          "color": "secundario",
+          "ancho_px": 3
+        },
+        {
+          "id": "lim-petapa",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.5566,
+              14.5444
+            ],
+            [
+              -90.5633,
+              14.5246
+            ],
+            [
+              -90.5733,
+              14.5173
+            ],
+            [
+              -90.5803,
+              14.498
+            ],
+            [
+              -90.5768,
+              14.4875
+            ],
+            [
+              -90.5684,
+              14.4866
+            ],
+            [
+              -90.5686,
+              14.4834
+            ],
+            [
+              -90.5472,
+              14.4718
+            ],
+            [
+              -90.5436,
+              14.4735
+            ],
+            [
+              -90.5378,
+              14.4852
+            ],
+            [
+              -90.5427,
+              14.4977
+            ],
+            [
+              -90.5377,
+              14.5118
+            ],
+            [
+              -90.5399,
+              14.5265
+            ],
+            [
+              -90.5375,
+              14.5371
+            ],
+            [
+              -90.5469,
+              14.5435
+            ],
+            [
+              -90.5566,
+              14.5444
+            ]
+          ],
+          "color": "secundario",
+          "ancho_px": 3
+        },
+        {
+          "id": "lim-santa-catarina-pinula",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.4294,
+              14.547
+            ],
+            [
+              -90.4248,
+              14.558
+            ],
+            [
+              -90.4141,
+              14.561
+            ],
+            [
+              -90.4355,
+              14.5875
+            ],
+            [
+              -90.4071,
+              14.6146
+            ],
+            [
+              -90.4226,
+              14.6109
+            ],
+            [
+              -90.4344,
+              14.6139
+            ],
+            [
+              -90.4464,
+              14.6095
+            ],
+            [
+              -90.4573,
+              14.5991
+            ],
+            [
+              -90.4715,
+              14.5936
+            ],
+            [
+              -90.4823,
+              14.5786
+            ],
+            [
+              -90.5042,
+              14.5775
+            ],
+            [
+              -90.5163,
+              14.5741
+            ],
+            [
+              -90.5244,
+              14.56
+            ],
+            [
+              -90.5179,
+              14.5593
+            ],
+            [
+              -90.5199,
+              14.5545
+            ],
+            [
+              -90.5184,
+              14.5433
+            ],
+            [
+              -90.5132,
+              14.5453
+            ],
+            [
+              -90.508,
+              14.5386
+            ],
+            [
+              -90.4941,
+              14.5366
+            ],
+            [
+              -90.4931,
+              14.5327
+            ],
+            [
+              -90.4838,
+              14.5291
+            ],
+            [
+              -90.4807,
+              14.5211
+            ],
+            [
+              -90.4742,
+              14.5198
+            ],
+            [
+              -90.4652,
+              14.5255
+            ],
+            [
+              -90.4504,
+              14.5229
+            ],
+            [
+              -90.447,
+              14.5285
+            ],
+            [
+              -90.4462,
+              14.5395
+            ],
+            [
+              -90.4337,
+              14.5433
+            ],
+            [
+              -90.4294,
+              14.547
+            ]
+          ],
+          "color": "secundario",
+          "ancho_px": 3
+        },
+        {
+          "id": "lim-chinautla",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.4519,
+              14.7059
+            ],
+            [
+              -90.4558,
+              14.7127
+            ],
+            [
+              -90.4734,
+              14.7294
+            ],
+            [
+              -90.4738,
+              14.7555
+            ],
+            [
+              -90.4823,
+              14.7564
+            ],
+            [
+              -90.4898,
+              14.7626
+            ],
+            [
+              -90.4936,
+              14.7789
+            ],
+            [
+              -90.4872,
+              14.7972
+            ],
+            [
+              -90.4951,
+              14.806
+            ],
+            [
+              -90.5032,
+              14.8044
+            ],
+            [
+              -90.505,
+              14.7929
+            ],
+            [
+              -90.5103,
+              14.7919
+            ],
+            [
+              -90.5166,
+              14.7826
+            ],
+            [
+              -90.5102,
+              14.768
+            ],
+            [
+              -90.5104,
+              14.7629
+            ],
+            [
+              -90.5125,
+              14.7608
+            ],
+            [
+              -90.5294,
+              14.7607
+            ],
+            [
+              -90.533,
+              14.7665
+            ],
+            [
+              -90.5399,
+              14.7585
+            ],
+            [
+              -90.537,
+              14.7452
+            ],
+            [
+              -90.5188,
+              14.7433
+            ],
+            [
+              -90.5136,
+              14.7367
+            ],
+            [
+              -90.5131,
+              14.7274
+            ],
+            [
+              -90.5247,
+              14.7103
+            ],
+            [
+              -90.5254,
+              14.701
+            ],
+            [
+              -90.5228,
+              14.6945
+            ],
+            [
+              -90.5161,
+              14.6908
+            ],
+            [
+              -90.5159,
+              14.6881
+            ],
+            [
+              -90.5187,
+              14.6841
+            ],
+            [
+              -90.5282,
+              14.6796
+            ],
+            [
+              -90.5322,
+              14.6693
+            ],
+            [
+              -90.5293,
+              14.6651
+            ],
+            [
+              -90.5054,
+              14.6769
+            ],
+            [
+              -90.4844,
+              14.6732
+            ],
+            [
+              -90.4806,
+              14.6821
+            ],
+            [
+              -90.4715,
+              14.6883
+            ],
+            [
+              -90.4708,
+              14.6931
+            ],
+            [
+              -90.4606,
+              14.6942
+            ],
+            [
+              -90.4519,
+              14.7059
+            ]
+          ],
+          "color": "secundario",
+          "ancho_px": 3
+        }
+      ],
+      "mapa_razon": "Lo que se cuenta es el territorio: qué números quedaron dentro de la capital y cuáles del otro lado de su límite, en los municipios vecinos que llevan su propia cuenta; eso se entiende desde arriba, con la capital y sus vecinos encendiéndose uno tras otro.",
+      "notas": "Mismo set (guatemala) y estilo (papel) que el mapa de la parte 1 y el valle de la parte 3. Solo lo que Blender dibuja: luces + encender, linea + trazar, pulso y marcas en la capa. Los límites son los anillos de geoBoundaries del set (design/sets3d/guatemala/divisiones.json: GT01-guatemala, GT01-mixco, GT01-villa-nueva, GT01-petapa, GT01-santa-catarina-pinula, GT01-chinautla), aproximados; el pie lo dice. Con «medir los límites de la ciudad» se traza el del municipio de Guatemala; con «municipios vecinos» se trazan y se encienden los de cinco vecinos con su nombre, en dos tandas y nunca al ritmo de los números: ninguna zona que falta se rotula ni se dibuja en un vecino (en disputa). Entra con acercamiento desde la lámina y sale con fundido a la ciudad de hoy."
+    }
+  },
+  "tramos": [
+    {
+      "id": "hoy-1",
+      "mundo": "hoy",
+      "desde": 0.0,
+      "hasta": 10.9,
+      "camara": [
+        {
+          "mira": "zona-1",
+          "azimut": 0,
+          "elevacion": 74,
+          "dist_m": 4200,
+          "t": 0.0
+        },
+        {
+          "mira": [
+            -90.505,
+            14.618
+          ],
+          "azimut": 0,
+          "elevacion": 66,
+          "dist_m": 8800,
+          "t": 4.4333
+        },
+        {
+          "mira": [
+            -90.505,
+            14.612
+          ],
+          "azimut": 0,
+          "elevacion": 58,
+          "dist_m": 9000,
+          "t": 10.4333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.2,
+          "tipo": "resaltar",
+          "pieza": "ciudad",
+          "elemento": "ciudad.zona-1",
+          "sfx": "lampara"
+        },
+        {
+          "t": 0.0,
+          "dur": 6.5,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "encender",
+          "de": 0,
+          "a": 1,
+          "curva": "lineal"
+        },
+        {
+          "dur": 2.599,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "limite",
+          "de": 0,
+          "a": 1,
+          "sfx": "grave",
+          "t": 8.3
+        }
+      ]
+    },
+    {
+      "id": "damero-2",
+      "mundo": "damero",
+      "desde": 10.9,
+      "hasta": 32.5,
+      "camara": [
+        {
+          "mira": "damero.plaza",
+          "azimut": 200,
+          "elevacion": 40,
+          "dist_m": 520,
+          "t": 10.9
+        },
+        {
+          "mira": "damero.plaza",
+          "azimut": 215,
+          "elevacion": 32,
+          "dist_m": 380,
+          "t": 16.6
+        },
+        {
+          "mira": "damero.plaza",
+          "azimut": 230,
+          "elevacion": 48,
+          "dist_m": 560,
+          "t": 22.0333
+        },
+        {
+          "mira": "damero.plaza",
+          "azimut": 245,
+          "elevacion": 44,
+          "dist_m": 520,
+          "t": 26.7667
+        },
+        {
+          "mira": "damero.portal",
+          "azimut": 232,
+          "elevacion": 30,
+          "dist_m": 240,
+          "t": 28.9333
+        },
+        {
+          "mira": "damero.mercado",
+          "azimut": 218,
+          "elevacion": 24,
+          "dist_m": 130,
+          "t": 32.0667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "damero.plaza",
+          "sfx": "foco",
+          "t": 15.2667
+        },
+        {
+          "dur": 2.6,
+          "tipo": "resaltar",
+          "lugar": "damero.plaza",
+          "sfx": "marcador",
+          "t": 20.8667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "damero.plaza",
+          "texto": "Plaza mayor",
+          "sub": "1776",
+          "alto": 30,
+          "t": 15.0333,
+          "hasta": 16.8333
+        },
+        {
+          "lugar": "damero.portal",
+          "texto": "1880",
+          "sub": "La ciudad vive en el damero",
+          "alto": 20,
+          "t": 28.6667,
+          "hasta": 32.1
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "damero.plaza"
+          ],
+          "radio_m": 40,
+          "t": 15.0333,
+          "hasta": 17.6333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "bulevar-3",
+      "mundo": "bulevar",
+      "desde": 32.5,
+      "hasta": 61.4,
+      "camara": [
+        {
+          "mira": "bulevar.fuente-3",
+          "azimut": 185,
+          "elevacion": 22,
+          "dist_m": 110,
+          "t": 32.5
+        },
+        {
+          "mira": "bulevar.fuente-3",
+          "azimut": 178,
+          "elevacion": 20,
+          "dist_m": 75,
+          "t": 39.8
+        },
+        {
+          "mira": "bulevar.tramo-2",
+          "azimut": 180,
+          "elevacion": 24,
+          "dist_m": 90,
+          "t": 44.3667
+        },
+        {
+          "mira": "bulevar.tramo-4",
+          "azimut": 185,
+          "elevacion": 24,
+          "dist_m": 145,
+          "t": 47.8
+        },
+        {
+          "mira": "bulevar.plaza",
+          "azimut": 180,
+          "elevacion": 28,
+          "dist_m": 140,
+          "t": 50.8333
+        },
+        {
+          "mira": "bulevar.plaza",
+          "azimut": 178,
+          "elevacion": 26,
+          "dist_m": 160,
+          "t": 57.7667
+        },
+        {
+          "mira": "bulevar.palacio",
+          "azimut": 180,
+          "elevacion": 42,
+          "dist_m": 460,
+          "t": 60.9667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "pieza": "bulevar",
+          "elemento": "fuente-3",
+          "sfx": "whoosh",
+          "t": 37.5333
+        },
+        {
+          "dur": 6.0,
+          "tipo": "terremoto",
+          "pieza": "bulevar",
+          "intensidad": 0.85,
+          "danos": 0.45,
+          "centro": "bulevar.plaza",
+          "radio_m": 320,
+          "lugares": [
+            "bulevar.palacio-frente",
+            "bulevar.palacio-ala-este"
+          ],
+          "refugio": "bulevar.plaza",
+          "radio_refugio_m": 30,
+          "polvo": true,
+          "personas": 12,
+          "t": 54.3
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "bulevar.tramo-4",
+          "texto": "El bulevar",
+          "sub": "Inspirado en los Campos Elíseos",
+          "alto": 10,
+          "t": 45.7667,
+          "hasta": 48.5667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "oficina-4",
+      "mundo": "oficina",
+      "desde": 61.4,
+      "hasta": 88.6333,
+      "camara": [
+        {
+          "mira": "oficina.oficina",
+          "azimut": 0,
+          "elevacion": 26,
+          "dist_m": 22,
+          "t": 61.4
+        },
+        {
+          "mira": "oficina.ventanal",
+          "azimut": 10,
+          "elevacion": 18,
+          "dist_m": 9,
+          "t": 66.6333
+        },
+        {
+          "mira": "oficina.mesa-plano",
+          "azimut": 0,
+          "elevacion": 24,
+          "dist_m": 16,
+          "t": 75.2333
+        },
+        {
+          "mira": "oficina.mesa-plano",
+          "azimut": 5,
+          "elevacion": 34,
+          "dist_m": 11,
+          "t": 80.7667
+        },
+        {
+          "mira": "oficina.mesa-plano",
+          "azimut": 10,
+          "elevacion": 60,
+          "dist_m": 6.5,
+          "para": true,
+          "t": 83.6667
+        },
+        {
+          "mira": "oficina.mesa-plano",
+          "azimut": 0,
+          "elevacion": 34,
+          "dist_m": 16.2,
+          "t": 87.8333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "oficina.ventanal",
+          "sfx": "papel",
+          "t": 66.8
+        },
+        {
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "oficina",
+          "nombre": "desenrollar",
+          "de": 0,
+          "a": 1,
+          "sfx": "papel",
+          "t": 75.8667
+        },
+        {
+          "dur": 4.0,
+          "tipo": "fase",
+          "pieza": "oficina",
+          "nombre": "espiral",
+          "de": 0,
+          "a": 1,
+          "sfx": "marcador",
+          "t": 83.6667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "oficina.ventanal",
+          "texto": "Raúl Aguilar Batres",
+          "sub": "Jefe de planificación",
+          "t": 65.0333,
+          "hasta": 69.2667
+        }
+      ],
+      "transicion": "oscuro"
+    },
+    {
+      "id": "espiral-5",
+      "mundo": "espiral",
+      "desde": 88.6333,
+      "hasta": 135.9,
+      "camara": [
+        {
+          "mira": "zona-1",
+          "azimut": 0,
+          "elevacion": 68,
+          "dist_m": 2600,
+          "t": 88.6333
+        },
+        {
+          "mira": [
+            -90.51536,
+            14.62926
+          ],
+          "azimut": 0,
+          "elevacion": 62,
+          "dist_m": 7800,
+          "t": 93.1667
+        },
+        {
+          "mira": [
+            -90.51536,
+            14.62926
+          ],
+          "azimut": 0,
+          "elevacion": 62,
+          "dist_m": 7800,
+          "para": true,
+          "t": 100.9
+        },
+        {
+          "mira": [
+            -90.5265,
+            14.60574
+          ],
+          "azimut": 0,
+          "elevacion": 62,
+          "dist_m": 8800,
+          "para": true,
+          "t": 102.5667
+        },
+        {
+          "mira": [
+            -90.5265,
+            14.60574
+          ],
+          "azimut": 0,
+          "elevacion": 62,
+          "dist_m": 8800,
+          "para": true,
+          "t": 106.3667
+        },
+        {
+          "mira": [
+            -90.5,
+            14.615
+          ],
+          "azimut": 0,
+          "elevacion": 62,
+          "dist_m": 8600,
+          "t": 110.4333
+        },
+        {
+          "mira": [
+            -90.5,
+            14.615
+          ],
+          "azimut": 12,
+          "elevacion": 63,
+          "dist_m": 8800,
+          "t": 112.9333
+        },
+        {
+          "mira": [
+            -90.495,
+            14.615
+          ],
+          "azimut": 24,
+          "elevacion": 64,
+          "dist_m": 9000,
+          "t": 115.3333
+        },
+        {
+          "mira": [
+            -90.49,
+            14.62
+          ],
+          "azimut": 10,
+          "elevacion": 62,
+          "dist_m": 7500,
+          "t": 117.2667
+        },
+        {
+          "mira": [
+            -90.5,
+            14.625
+          ],
+          "azimut": -20,
+          "elevacion": 60,
+          "dist_m": 7500,
+          "t": 123.1667
+        },
+        {
+          "mira": [
+            -90.52,
+            14.62
+          ],
+          "azimut": -20,
+          "elevacion": 62,
+          "dist_m": 9000,
+          "t": 130.1
+        },
+        {
+          "mira": [
+            -90.5493,
+            14.649
+          ],
+          "azimut": -85,
+          "elevacion": 42,
+          "dist_m": 9000,
+          "t": 132.4667
+        },
+        {
+          "mira": [
+            -90.5493,
+            14.649
+          ],
+          "azimut": -95,
+          "elevacion": 44,
+          "dist_m": 9000,
+          "t": 135.4333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 88.6333,
+          "dur": 1.0,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "encender",
+          "de": 0,
+          "a": 0.0476,
+          "sfx": "papel"
+        },
+        {
+          "t": 88.6333,
+          "dur": 7.5,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "espiral",
+          "de": 0,
+          "a": 0.15,
+          "curva": "lineal"
+        },
+        {
+          "dur": 1.2,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "encender",
+          "de": 0.0476,
+          "a": 0.0952,
+          "t": 96.8333
+        },
+        {
+          "dur": 2.2,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "zona-2",
+          "de": 0,
+          "a": 1,
+          "t": 96.8333
+        },
+        {
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "encender",
+          "de": 0.0952,
+          "a": 0.2857,
+          "curva": "lineal",
+          "sfx": "marcador",
+          "t": 98.3333
+        },
+        {
+          "dur": 5.5,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "espiral",
+          "de": 0.15,
+          "a": 0.4,
+          "curva": "lineal",
+          "t": 98.3333
+        },
+        {
+          "dur": 0.6,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "encender",
+          "de": 0.2857,
+          "a": 0.4286,
+          "curva": "lineal",
+          "sfx": "sello",
+          "t": 101.8667
+        },
+        {
+          "dur": 0.6,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "encender",
+          "de": 0.4286,
+          "a": 0.5714,
+          "curva": "lineal",
+          "t": 103.4333
+        },
+        {
+          "t": 104.9333,
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "espiral",
+          "de": 0.4,
+          "a": 0.5,
+          "curva": "lineal"
+        },
+        {
+          "dur": 0.6,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "encender",
+          "de": 0.5714,
+          "a": 0.6667,
+          "curva": "lineal",
+          "t": 105.2333
+        },
+        {
+          "dur": 4.0,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "limite",
+          "de": 0,
+          "a": 1,
+          "sfx": "lampara",
+          "t": 107.5
+        },
+        {
+          "dur": 6.5,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "espiral",
+          "de": 0.5,
+          "a": 0.8,
+          "curva": "lineal",
+          "t": 112.0333
+        },
+        {
+          "dur": 9.0,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "espiral",
+          "de": 0.8,
+          "a": 1,
+          "curva": "lineal",
+          "t": 117.2667
+        },
+        {
+          "dur": 5.5,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "encender",
+          "de": 0.6667,
+          "a": 1,
+          "curva": "lineal",
+          "sfx": "marcador",
+          "t": 121.3667
+        },
+        {
+          "dur": 1.6,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "zona-19",
+          "de": 0,
+          "a": 1,
+          "sfx": "alfiler",
+          "t": 132.4667
+        },
+        {
+          "dur": 1.2,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "vecinos",
+          "de": 0,
+          "a": 1,
+          "t": 133.2
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "zona-1",
+          "texto": "Zona 1",
+          "sub": "El viejo damero",
+          "t": 89.4,
+          "hasta": 91.4
+        },
+        {
+          "lugar": "ciudad.numero-5",
+          "texto": "Zona 5",
+          "alto": 90,
+          "t": 99.9333,
+          "hasta": 101.1333
+        },
+        {
+          "lugar": "ciudad.numero-4",
+          "texto": "Zona 4",
+          "alto": 90,
+          "t": 99.1,
+          "hasta": 100.3
+        },
+        {
+          "lugar": "ciudad.numero-2",
+          "texto": "Zona 2",
+          "alto": 90,
+          "t": 98.1,
+          "hasta": 99.3
+        },
+        {
+          "lugar": "ciudad.numero-3",
+          "texto": "Zona 3",
+          "alto": 90,
+          "t": 98.1,
+          "hasta": 99.3
+        },
+        {
+          "lugar": "ciudad.numero-6",
+          "texto": "Zona 6",
+          "alto": 90,
+          "t": 99.9333,
+          "hasta": 101.1333
+        },
+        {
+          "lugar": "ciudad.numero-7",
+          "texto": "Zona 7",
+          "alto": 90,
+          "t": 101.7333,
+          "hasta": 102.9333
+        },
+        {
+          "lugar": "ciudad.numero-8",
+          "texto": "Zona 8",
+          "alto": 90,
+          "t": 101.7333,
+          "hasta": 102.9333
+        },
+        {
+          "lugar": "ciudad.numero-9",
+          "texto": "Zona 9",
+          "alto": 90,
+          "t": 101.7333,
+          "hasta": 102.9333
+        },
+        {
+          "lugar": "ciudad.numero-10",
+          "texto": "Zona 10",
+          "alto": 90,
+          "t": 103.1667,
+          "hasta": 104.3667
+        },
+        {
+          "lugar": "ciudad.numero-11",
+          "texto": "Zona 11",
+          "alto": 90,
+          "t": 103.1667,
+          "hasta": 104.3667
+        },
+        {
+          "lugar": "ciudad.numero-12",
+          "texto": "Zona 12",
+          "alto": 90,
+          "t": 103.1667,
+          "hasta": 104.3667
+        },
+        {
+          "lugar": "ciudad.numero-13",
+          "texto": "Zona 13",
+          "alto": 90,
+          "t": 105.0,
+          "hasta": 106.2
+        },
+        {
+          "lugar": "ciudad.numero-14",
+          "texto": "Zona 14",
+          "alto": 90,
+          "t": 105.0,
+          "hasta": 106.2
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "valle-6",
+      "mundo": "valle",
+      "desde": 135.9,
+      "hasta": 160.5667,
+      "camara": [
+        {
+          "mira": "guatemala",
+          "azimut": 0,
+          "elevacion": 60,
+          "dist_km": 24,
+          "t": 135.9
+        },
+        {
+          "mira": "guatemala",
+          "azimut": 10,
+          "elevacion": 56,
+          "dist_km": 30,
+          "t": 137.2333
+        },
+        {
+          "mira": [
+            -90.53,
+            14.6
+          ],
+          "azimut": -6,
+          "elevacion": 50,
+          "dist_km": 42,
+          "t": 144.1333
+        },
+        {
+          "mira": [
+            -90.55,
+            14.6
+          ],
+          "azimut": 0,
+          "elevacion": 55,
+          "dist_km": 57,
+          "t": 152.1667
+        },
+        {
+          "mira": [
+            -90.606,
+            14.69
+          ],
+          "azimut": 0,
+          "elevacion": 55,
+          "dist_km": 46.0,
+          "t": 154.3
+        },
+        {
+          "mira": "villa-nueva",
+          "azimut": 0,
+          "elevacion": 55,
+          "dist_km": 30,
+          "t": 160.1
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.4,
+          "tipo": "trazar",
+          "trazo": "lim-guatemala",
+          "sfx": "marcador",
+          "t": 142.3333
+        },
+        {
+          "dur": 1.6,
+          "tipo": "encender",
+          "lugares": [
+            "guatemala"
+          ],
+          "t": 142.3333
+        },
+        {
+          "dur": 2.0,
+          "tipo": "trazar",
+          "trazo": "lim-mixco",
+          "t": 149.7333
+        },
+        {
+          "dur": 2.0,
+          "tipo": "trazar",
+          "trazo": "lim-chinautla",
+          "t": 149.7333
+        },
+        {
+          "dur": 2.0,
+          "tipo": "trazar",
+          "trazo": "lim-santa-catarina-pinula",
+          "t": 149.7333
+        },
+        {
+          "dur": 2.0,
+          "tipo": "trazar",
+          "trazo": "lim-petapa",
+          "t": 149.7333
+        },
+        {
+          "dur": 2.0,
+          "tipo": "trazar",
+          "trazo": "lim-villa-nueva",
+          "t": 149.7333
+        },
+        {
+          "dur": 2.0,
+          "tipo": "encender",
+          "lugares": [
+            "mixco",
+            "villa-nueva",
+            "san-miguel-petapa",
+            "santa-catarina-pinula",
+            "chinautla"
+          ],
+          "sfx": "lampara",
+          "t": 149.7333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "guatemala",
+          "texto": "Ciudad de Guatemala",
+          "t": 136.3,
+          "hasta": 144.4
+        },
+        {
+          "lugar": "mixco",
+          "texto": "Mixco",
+          "t": 149.4667,
+          "hasta": 150.6667
+        },
+        {
+          "lugar": "chinautla",
+          "texto": "Chinautla",
+          "t": 149.4667,
+          "hasta": 150.6667
+        },
+        {
+          "lugar": "villa-nueva",
+          "texto": "Villa Nueva",
+          "t": 149.4667,
+          "hasta": 150.6667
+        },
+        {
+          "lugar": "santa-catarina-pinula",
+          "texto": "Santa Catarina Pinula",
+          "t": 150.8333,
+          "hasta": 152.3333
+        },
+        {
+          "lugar": "san-miguel-petapa",
+          "texto": "San Miguel Petapa",
+          "t": 150.8333,
+          "hasta": 152.3333
+        },
+        {
+          "lugar": "mixco",
+          "texto": "Mixco",
+          "alto": 0,
+          "t": 154.0667,
+          "hasta": 160.1667
+        },
+        {
+          "lugar": "villa-nueva",
+          "texto": "Villa Nueva",
+          "t": 157.7,
+          "hasta": 160.1667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "mixco"
+          ],
+          "radio_m": 2500,
+          "t": 154.0667,
+          "hasta": 156.6667
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "villa-nueva"
+          ],
+          "radio_m": 2500,
+          "t": 157.7,
+          "hasta": 160.1667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "hoy-7",
+      "mundo": "hoy",
+      "desde": 160.5667,
+      "hasta": 177.6667,
+      "camara": [
+        {
+          "mira": [
+            -90.524,
+            14.606
+          ],
+          "azimut": 0,
+          "elevacion": 64,
+          "dist_m": 8800,
+          "t": 160.5667
+        },
+        {
+          "mira": [
+            -90.545,
+            14.628
+          ],
+          "azimut": -70,
+          "elevacion": 56,
+          "dist_m": 9000,
+          "t": 166.6667
+        },
+        {
+          "mira": "zona-1",
+          "azimut": 0,
+          "elevacion": 74,
+          "dist_m": 4200,
+          "t": 172.4
+        }
+      ],
+      "eventos": [
+        {
+          "t": 160.5667,
+          "dur": 0.3,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "encender",
+          "de": 1,
+          "a": 1,
+          "sfx": "ninguno"
+        },
+        {
+          "dur": 2.6,
+          "tipo": "resaltar",
+          "pieza": "ciudad",
+          "elemento": "ciudad.calzada",
+          "sfx": "lampara",
+          "t": 160.5667
+        },
+        {
+          "dur": 5.0,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "espiral",
+          "de": 0,
+          "a": 1,
+          "curva": "lineal",
+          "t": 162.6333
+        },
+        {
+          "dur": 2.0,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "limite",
+          "de": 0,
+          "a": 1,
+          "t": 166.6667
+        },
+        {
+          "dur": 1.8,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "vecinos",
+          "de": 0,
+          "a": 0.5,
+          "t": 166.6667
+        },
+        {
+          "dur": 6.0,
+          "tipo": "fase",
+          "pieza": "ciudad",
+          "nombre": "vecinos",
+          "de": 0.5,
+          "a": 1,
+          "t": 168.7667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ciudad.calzada",
+          "texto": "Calzada Raúl Aguilar Batres",
+          "sub": "La entrada desde el sur",
+          "t": 162.0667,
+          "hasta": 165.6667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    }
+  ]
+}

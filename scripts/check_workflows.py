@@ -278,7 +278,7 @@ def historia_workflow():
                  "PALABRAS_CASO_MIN": HI.FORMATOS["historia-caso"]["PALABRAS"][0], "PALABRAS_CASO_MAX": HI.FORMATOS["historia-caso"]["PALABRAS"][1],
                  # SE14 (m132): la última parte suma el resumen; el workflow topa con los mismos números
                  "RESUMEN_EXTRA_S": HI.RESUMEN_EXTRA_S, "RESUMEN_EXTRA_PAL": round(HI.RESUMEN_EXTRA_S * 145 / 60),
-                 # 2026-12-05: las partes largas (2–3 partes de hasta 6 min) sacan sus palabras de su objetivo
+                 # 2026-12-05: las partes largas (2–3 partes de hasta 3 min) sacan sus palabras de su objetivo
                  "PARTE_SERIE_MAX_S": HI.VD.PARTE_SERIE_MAX_S, "PALABRAS_POR_MIN": HI.VD.PALABRAS_POR_MIN}
     for nombre, py in escalares.items():
         m = re.search(r"\b%s = (\d+)" % nombre, src)
@@ -301,7 +301,7 @@ def video3d_workflow():
         return
     escalares = {"ESCENAS_MIN": V3.ESCENAS[0], "ESCENAS_MAX": V3.ESCENAS[1], "GANCHO_VOZ_S": V3.GANCHO_VOZ_S,
                  "DURACION_MIN_S": V3.DURACION_MIN_S, "DURACION_MAX_S": V3.DURACION_MAX_S,
-                 "DURACION_MAX_PARTE_S": V3.DURACION_MAX_PARTE_S}   # 2026-12-05: una parte de serie 3D llega a 6 min
+                 "DURACION_MAX_PARTE_S": V3.DURACION_MAX_PARTE_S}   # 2026-12-08: una parte de serie 3D llega a 3 min
     for nombre, py in escalares.items():
         m = re.search(r"\b%s = ([\d.]+)" % nombre, src)
         if not m:

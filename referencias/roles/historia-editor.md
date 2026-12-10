@@ -116,7 +116,7 @@ No toques ejes, periodos, paleta ni protagonista. Repite `premisas --check` y `e
 
 ## Modo serie (`/serie`, `args.serie = {partes: M, objetivo_s}` y `hasta: "consolidar"`)
 
-Desde el 2026-12-05 una serie va en **2–3 partes largas** (≈ `objetivo_s` cada una, hasta 6 min; nunca a YouTube: a
+Desde el 2026-12-05 una serie va en **2–3 partes largas** (≈ `objetivo_s` cada una, hasta 3 min desde el 2026-12-08; nunca a YouTube: a
 YouTube va solo el video completo). Cada parte es casi una historia entera: su arco de tres actos, su espina y el
 material para llenar 4–5 minutos (≥ 4 hechos por cada 90 s de su objetivo en su periodo, SE3). Reparte de modo que ninguna
 quede corta: mejor 2 partes llenas que 3 delgadas.
@@ -140,7 +140,7 @@ posterior. Corre `python3 scripts/serie.py plan <TRABAJO> --check` hasta 0 falla
 - **Cada parte cuenta lo nuevo** (SE15–SE16, 2026-11-09): reparte de modo que ninguna parte necesite volver a contar
   lo de otra para entenderse: si depende de un hecho anterior, lo recuerda en una oración (SE15 deja ≤ 2 ids ya
   contados). Dos partes nunca se reparten el mismo momento desde dos ángulos (las capturas del 16 de abril, una vez).
-- **La última parte lleva el resumen de toda la serie** (SE14, 2026-11-07): 20–30 s en su acto 3 que repasan lo que contaron las demás. Dale ese margen en su plan: puede durar hasta 30 s más que las otras (sin pasar de 360 s).
+- **La última parte lleva el resumen de toda la serie** (SE14, 2026-11-07): 20–30 s en su acto 3 que repasan lo que contaron las demás. Dale ese margen en su plan: puede durar hasta 30 s más que las otras, sin pasar de 180 s (desde el 2026-12-08): con partes de 150 s, dale a la última menos hechos propios para que el resumen quepa.
 
 ## Archivos que la historia puede mostrar (2026-11-12)
 

@@ -64,6 +64,10 @@ og:image de las fuentes leídas del eje). **≤ 8 búsquedas y ≤ 10 `leer`**, 
 - **Hecho compuesto** (m028): cada cláusula (separada por «;» o «y») lleva su cita. `hechos --check` avisa la cláusula sin
   respaldo: adjunta la fuente que la dice o parte el hecho. `consolidar` avisa cuando un hecho publicable se parece a uno
   descartado en otro eje: cruza las fuentes antes de dejarlo.
+- **Un plan lleva su desenlace** (H38, 2026-12-08, capital-1776): un hecho que cuenta un proyecto, un plano, un diseño o una propuesta
+  («el primer proyecto fue de…») falla sin `desenlace` `{texto, cambio: true|false, nombra: ["Ibáñez"] si cambió, fuente}`:
+  qué pasó con él (se ejecutó tal cual, se cambió, lo reemplazó otro plan). El video de la capital dijo que el trazo de
+  Diez de Navarro «sigue ahí» y calló que se construyó el plano de Marcos Ibáñez (1778), aunque `trazo-h08` lo tenía.
 - **Una ilustración no es una foto** (m024): «representación», «ilustración», «render», «infografía», «recreación» en la
   descripción fallan H7 salvo que la marques de referencia. Busca una foto del hecho.
 - **La descripción dice lo que se ve** (m029), no el tema de la nota de donde salió: «granos tostados en una taza», no

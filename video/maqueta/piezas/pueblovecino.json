@@ -1,0 +1,235 @@
+{
+ "tipo": "pueblovecino",
+ "clase": "pieza",
+ "cuando": "pueblo genérico vecino de una capital o de indios junto a un camino real: traza, familias que llegan, colonias, mesón y recua que pasa",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la plaza (un lugar del mundo o [x, y] en metros en un esquema). Va en un esquema de suelo liso (sin `ambiente` encima) de tamano_m ≥ 1600 × tamano: el lugar va de ≈ 340 m del lado opuesto a la ciudad a ≈ 690 m del lado de la ciudad (el borde de la ciudad, a ≈ 480 m de la plaza) y ± 340 m a los lados"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [0, 360],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda el ORIENTE de la traza en la escena (grados; 0 = este). Con `lado_ciudad` decide hacia dónde queda la ciudad: rumbo 0 y «oriente» = la ciudad al este"
+  },
+  "lado_ciudad": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": ["oriente", "norte", "poniente", "sur"],
+   "defecto": "oriente",
+   "descripcion": "de qué lado de la traza llega la ciudad (el camino, los potreros de las colonias y el borde de techos en el horizonte). La iglesia queda en la manzana de ese lado de la plaza con su fachada mirando a la plaza (de espaldas a la ciudad) y el cabildo a su izquierda. Cámaras (ciudad al este con rumbo 0, «oriente»): la plaza con la fachada y la ciudad al fondo: mira «<id>.plaza», azimut −55 a −70, elevación 22–35, dist_m 300–600; de cerca (la plaza, la gente, la carreta): mira «<id>.plaza», dist_m 60–140; la traza que se dibuja: mira «<id>.plaza», elevación 55–75, dist_m 350–500; las familias por el camino: mira «<id>.entrada», azimut −40 a −60, dist_m 120–220; las colonias hasta tocar el pueblo: mira «<id>.colonias», azimut −100 a −130 (desde el lado del pueblo) o 60–90 (desde la ciudad), elevación 25–40, dist_m 450–750"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [0.6, 2],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = manzanas de 64 m y calles de 10 m, casas de 3.2–3.7 m de muro: una maqueta, no a escala)"
+  },
+  "manzanas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [4, 12],
+   "defecto": 8,
+   "descripcion": "cuántas manzanas de casas alrededor de la plaza (además de la de la iglesia y la del cabildo), primero el anillo y luego las de afuera. Genérico: no es el número de manzanas de ningún pueblo"
+  },
+  "epoca": {
+   "tipo": "entero",
+   "requerido": false,
+   "valores": [1763, 1950],
+   "defecto": 1950,
+   "descripcion": "1950: casas de adobe encalado con teja (≈ 14 % con lámina, ≈ 20 % cementadas con cornisa), milpas, iglesia con pilastras, remate escalonado y campanario corto, y un bus de época que va y viene por el camino de tierra (ilustrativo: ningún bus ni ruta afirmados). 1763: ranchos de bajareque o caña con paja y casitas de adobe con teja, nopales en surcos en lugar de milpa (o milpa con `cultivo`), iglesia sencilla con espadaña y sin torre; sin bus, postes ni calzada. Ninguna de las dos afirma cómo era la plaza de un pueblo real"
+  },
+  "ciudad": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "el borde de la ciudad en el horizonte del lado de `lado_ciudad` (manzanas de techos bajos, ventanas encendidas de noche). Sin él: sí en 1950, no en 1763 (para ese año no se afirma una ciudad en ese valle; ponlo en true solo si la voz lo dice)"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [0, 30],
+   "defecto": 14,
+   "descripcion": "la gente del pueblo, en este orden: vendedora que atiende su puesto y su compradora, quien camina la vuelta de la plaza, un grupo que habla, quien carga sacos en la carreta, quien barre el atrio, otro puesto, el boyero, más grupos y caminantes, el arriero de las mulas, quien va y viene por la calle y dos con el rastrillo en la milpa más cercana. Las mujeres van con el objeto mujer. Figuras genéricas: sin vestimenta de un pueblo; el número no es un dato"
+  },
+  "mulas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [0, 4],
+   "defecto": 2,
+   "descripcion": "mulas cargadas (sacos y un bulto) atadas al palo de la orilla de la plaza, quietas. Las familias de «llegan» traen las suyas (una cada tres familias, hasta tres). Ilustrativas: ninguna fuente las describe"
+  },
+  "carreta": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "una carreta de bueyes con sacos parada en la plaza, con su boyero y alguien que carga (si `personas` alcanza). Ilustrativa"
+  },
+  "familias": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [0, 10],
+   "defecto": 6,
+   "descripcion": "las familias que llegan con la fase «llegan» (2–10; 0 = ninguna): hombre y mujer con su bulto a la espalda y 0–2 niños, en columna por el camino y la calle hasta su lugar en la mitad sur de la plaza, donde se quedan de pie con los bultos en el suelo; tras cada tercera familia, una mula con su arriero. Sin cómo ni de dónde llegaron (ilustrativo)"
+  },
+  "lotes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [20, 200],
+   "defecto": 120,
+   "descripcion": "cuántos lotes de 8 × 15 m (casas iguales de una planta, losa con pretil, puerta y ventana; sin material afirmado) suben con «colonias», en franjas a los dos lados del camino de la ciudad hasta tocar las manzanas del pueblo: con más lotes, más filas hacia los lados (≈ 70 lotes por fila de cada lado). Ilustrativo: no es el número de casas de ninguna colonia"
+  },
+  "orden": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": ["desde_ciudad", "azar"],
+   "defecto": "desde_ciudad",
+   "descripcion": "en qué orden se estacan y suben los lotes: desde_ciudad (del borde de la ciudad hacia el pueblo) o azar. El frente que abre las calles de tierra y quita las cercas siempre avanza desde la ciudad"
+  },
+  "buses": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [0, 6],
+   "defecto": 3,
+   "descripcion": "buses (objeto bus) en la calzada cuando las colonias están hechas (desde ≈ 0.6 de la fase), en los dos sentidos. Cuántos no es un dato"
+  },
+  "carros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [0, 16],
+   "defecto": 8,
+   "descripcion": "carros (objeto carro) en la calzada junto con los buses. Cuántos no es un dato"
+  },
+  "trazado": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [0, 1],
+   "defecto": 1,
+   "descripcion": "cuánto de la traza está hecho sin evento (1 = el pueblo entero). Fase «traza» (evento `fase` de 0 a 1, dur 6–10 s): antes de él solo está el núcleo (la plaza, la iglesia y el cabildo) entre los campos; la pluma dibuja en tinta el contorno de cada manzana (de 0.04 a 0.6, la plaza primero y luego hacia afuera), la tierra de las calles y los patios aparece bajo ella y las casas suben lado por lado tras cerrar su contorno; la tinta se va de 0.8 a 1"
+  },
+  "llegado": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [0, 1],
+   "defecto": 0,
+   "descripcion": "cuánto de la llegada de las familias ha pasado sin evento (0 = nadie; 1 = todas en la plaza). Fase «llegan» (evento `fase` 0→1, curva lineal, dur 10–16 s): la columna aparece por el camino a ≈ 45 m de la entrada y avanza con la fase (a 6–8 familias, ≈ 260 m de punta a cola en toda la fase: más dur, paso más natural); cada quien se queda en su lugar. Cámara sobre la columna: mira «<id>.entrada»"
+  },
+  "colonizado": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [0, 1],
+   "defecto": 0,
+   "descripcion": "cuánto de las colonias está hecho sin evento. Fase «colonias» (evento `fase` 0→1, dur 8–14 s): de 0.02 a 0.32 un frente desde la ciudad abre las calles de tierra, pela la tierra de los lotes y quita las cercas y los árboles de los potreros; de 0.04 a 0.44 se clavan las estacas y se tiran los cordeles lote por lote (cuatro obreros: dos en cuclillas, uno con el cordel, uno que dirige); de 0.36 a 0.98 suben las casas en el `orden`; de 0.3 a 0.6 el camino se vuelve calzada asfaltada desde la ciudad; desde 0.55 entran los buses y los carros y el bus de época se va (0.18–0.32)"
+  },
+  "tamano_gente": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [1, 6],
+   "defecto": 1,
+   "descripcion": "escala de las figuras (gente, bultos, mulas, la carreta con sus bueyes) y de sus pasos; 1 = la de siempre. Con más de 1, ropa clara para que la silueta se lea sobre la tierra. A 300–600 m, 1.5–2.5; de cerca (≤ 150 m), 1"
+  },
+  "meson": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "el mesón a la entrada (genérico: la forma —cuartos en torno a un patio con zaguán y caballeriza— es la de los mesones de México, no la de uno de Guatemala): galera de adobe encalado con techo de teja y corredor de horcones con su tejaván, puertas de los cuartos, zaguán con portón, patio con fogón (humo de día, brasa de noche), cuartos del costado, caballeriza con pesebre y mulas, corral de trancas con su abrevadero de cal y canto y mulas sueltas (una bebe), la carga dejada en el corredor; arrieros que descansan (sentados, uno acostado en su petate, uno que habla), la mesonera y uno en el corral. Queda en la esquina del camino del pueblo y el camino real, del lado del pueblo, con el corredor mirando al camino; trae el camino real aunque `recua` sea 0. Publica «<id>.meson» (su corredor). Cámaras (ciudad al este con rumbo 0): el corredor, la gente y el corral: mira «<id>.meson», azimut −25 a −45, elevación 15–25, dist_m 50–90; la recua que pasa de largo frente al mesón: mira «<id>.camino-real», azimut −50 a −70, elevación 20–30, dist_m 110–160. Sin `meson` ni `recua`, nada de esto existe"
+  },
+  "recua": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [0, 8],
+   "defecto": 0,
+   "descripcion": "mulas cargadas (sacos o cajones, alternadas) de una recua que pasa DE LARGO por el camino real, sin entrar a la plaza: adelante un arriero, las mulas en fila, desde 4 otro arriero a un lado y un trajinero con su bulto a la espalda (dos desde 7), y un arriero atrás. Con > 0 dibuja el camino real de tierra (cruza el camino del pueblo ≈ 60 m afuera de la traza, del lado de la ciudad) y publica el camino «<id>.camino-real» y el lugar «<id>.camino-real» (frente al corral del mesón). Ilustra: el número de mulas, arrieros o trajineros no es un dato, y la dirección del camino no es una ruta trazada"
+  },
+  "recua_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [0, 120],
+   "defecto": 8,
+   "descripcion": "el segundo en que la cabeza de la recua cruza el camino del pueblo (la entrada) y sigue de largo; va a paso de mula (≈ 1.25 m/s, más con `tamano_gente`), siempre andando: antes viene por el camino real, después se aleja (patas que caminan, los trajineros con el bulto que se mece). Pon el segundo de la frase que dice que pasaban recuas"
+  },
+  "cultivo": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": ["nopal", "milpa"],
+   "defecto": "nopal",
+   "descripcion": "qué se siembra alrededor en la época 1763: nopal (el de siempre: nopales en surcos) o milpa (matas de maíz en surcos, como en 1950). En 1950 ya es milpa y no cambia nada"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [0, 100000],
+   "defecto": 1,
+   "descripcion": "el azar fijo: qué casa lleva teja, lámina o cornisa, sus medidas y sus ventanas, el tipo de cada campo, los árboles, las familias y el andar de cada quien"
+  }
+ },
+ "escalas": ["esquema"],
+ "motores": ["three"],
+ "usa": ["persona", "mujer", "arbol", "bus", "carro"],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "plaza",
+  "azimut": -58,
+  "elevacion": 27,
+  "dist": 430
+ },
+ "ejemplo": {
+  "id": "pueblo",
+  "tipo": "pueblovecino",
+  "lugar": [0, 0],
+  "rumbo": 0,
+  "lado_ciudad": "oriente",
+  "tamano": 1,
+  "manzanas": 8,
+  "epoca": 1950,
+  "personas": 16,
+  "mulas": 2,
+  "carreta": true,
+  "familias": 6,
+  "lotes": 120,
+  "orden": "desde_ciudad",
+  "buses": 3,
+  "carros": 8,
+  "trazado": 1,
+  "llegado": 1,
+  "colonizado": 1,
+  "tamano_gente": 1.6,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "un suelo de pasto con su ruido de tono, celdas de milpa en surcos (matas en zigzag de ≈ 2 m; en 1763 nopales), barbechos y potreros con cercas de postes y dos hilos, árboles sueltos y una vereda",
+  "la plaza de tierra apisonada con árboles, dos o tres puestos (mesa, mercancía, toldo de tela sobre cuatro palos), el palo de las mulas y una carreta de bueyes con sacos",
+  "la iglesia de fachada blanca con su atrio y su barda: en 1950 pilastras, cornisa, remate escalonado con pináculos, puerta en arco, ventana del coro y campanario corto con su cupulín; nave con contrafuertes, ventanas altas y techo de teja; en 1763 piñón sencillo con espadaña y campana; la casa cural y la tapia del huerto",
+  "el cabildo con su portal de pilares (1763: horcones de madera), techo de teja en tejaván sobre el portal, puertas y ventanas",
+  "la traza: el contorno de cada manzana en tinta, la tierra de las calles y de los patios; casas de adobe encalado con zócalo, puerta con marco, ventanas con repisa y techo de teja a dos aguas (algunas con lámina, otras cementadas con cornisa y pretil), tapias con caballete de teja; en 1763 ranchos de bajareque o caña con techo de paja a cuatro aguas y casitas de adobe, con cercas de palos",
+  "un camino de tierra con sus rodadas, derecho a la ciudad; en 1950 un bus de época (nariz de motor, parrilla con bultos, escalera atrás) que va, para en la entrada, da la vuelta en el ensanche y regresa",
+  "el borde de la ciudad en el horizonte: manzanas de casas bajas de techo plano, lámina o teja, con un borde irregular",
+  "las colonias: calles de tierra, lotes pelados con estacas y cordeles, hileras de casas iguales de una planta con losa y pretil, puerta y ventana; la calzada asfaltada con sus rayas, buses y carros",
+  "gente: vendedoras, compradores, grupos que hablan, caminantes, quien barre, quien carga, el boyero, el arriero, dos en la milpa con el rastrillo; las familias con bultos y sus mulas; los obreros de las estacas",
+  "de noche: ventanas y puertas encendidas en el pueblo (con su brillo que tiembla), en las colonias y en la ciudad; faros",
+  "con `cultivo` milpa en 1763: milpa en surcos alrededor del pueblo en lugar de nopales",
+  "el camino real (con `meson` o `recua`): de tierra, más ancho que el del pueblo, con la huella de las bestias al medio y orillas de monte, piedras sueltas y árboles; cruza el camino del pueblo a la entrada",
+  "el mesón (con `meson`): galera de adobe encalado con zócalo y techo de teja, corredor empedrado con horcones, zapatas, viga y tejaván de teja, puertas de los cuartos con su dintel y ventanillas con barrotes, zaguán con su portón abierto y un farol; patio de tierra con fogón de piedras y olla y un árbol; cuartos del costado; caballeriza con techo de una agua, pesebre de tablas con forraje y paja en el suelo; tapia del fondo con caballete; corral de trancas con tranquera al camino real y abrevadero de cal y canto con agua; costales, petacas y aparejos en el corredor y un petate",
+  "la recua (con `recua`): mulas en fila con sacos o con cajones amarrados y su enjalma, arrieros adelante, a un lado y atrás, trajineros con su bulto; en el mesón, mulas sueltas en el corral (una bebe en el abrevadero) y en la caballeriza, arrieros sentados, uno acostado, uno que habla, la mesonera y uno en el corral",
+  "de noche (con `meson`): puertas encendidas en el corredor y en los cuartos, el farol del zaguán y la brasa del fogón con su brillo"
+ ],
+ "animado": "fase «traza»: la pluma dibuja el contorno de cada manzana (punta brillante), la tierra de las calles aparece bajo ella y las casas suben del suelo lado por lado; fase «llegan»: la columna de familias y mulas entra por el camino, dobla a la plaza y cada quien se queda en su lugar (las patas de las mulas se mueven con lo recorrido); fase «colonias»: el frente quita cercas y árboles y abre calles, se clavan estacas con obreros en cuclillas, suben las casas en hileras y se tiende la calzada; entran los buses y los carros. Siempre: caminantes en la vuelta de la plaza y en la calle, vendedoras que atienden, grupos que hablan, quien barre y quien carga, la milpa con el rastrillo, el humo de las cocinas; en 1950 el bus de época va y viene; de noche tiembla la luz de las ventanas. Se mueven con el evento genérico `fase` ({pieza, nombre, de, a, dur}). Con `recua`: la recua pasa de largo por el camino real a paso de mula (patas que caminan, el bulto de los trajineros se mece) y su cabeza cruza la entrada en `recua_s`; con `meson`: el humo del fogón del patio sube siempre y de noche titila su brasa y el farol",
+ "gente": true,
+ "distancia_m": [40, 900],
+ "caja_m": [1030, 680, 20],
+ "poses": [
+  "caminar",
+  "cargar",
+  "atender",
+  "hablar",
+  "rastrillar",
+  "de_pie",
+  "cuclillas",
+  "sentado",
+  "acostado"
+ ]
+}

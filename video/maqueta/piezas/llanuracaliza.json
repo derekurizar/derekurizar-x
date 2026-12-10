@@ -1,0 +1,172 @@
+{
+ "tipo": "llanuracaliza",
+ "clase": "pieza",
+ "cuando": "llanura de caliza bajo la selva en corte: suelo delgado, grietas, cavidades y un sumidero con agua; la lluvia se mete bajo tierra en vez de hacer ríos",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en suelo liso, sin ambiente, en 400 m × tamano_m/400 a la redonda. Publica los lugares sumidero (el agua del fondo), corte (la cara del frente a media altura), dosel (sobre las copas) y vereda, con su lev, y el camino «<id>.vereda»"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "giro del bloque (grados; 0 = el largo va al este y la cara del corte con el sumidero mira al sur). La cara del corte se ve de frente con azimut = rumbo; elevación 12–28°"
+  },
+  "tamano_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    200,
+    1200
+   ],
+   "defecto": 400,
+   "descripcion": "el largo del bloque en metros (400 = 400 × 240 m de planta y 52 m de corte: una maqueta, no a escala). Para verlo entero en 9:16: dist_m ≈ 1.4 × tamano_m; de cerca al sumidero, ≈ 0.45 × tamano_m mirando a «sumidero»"
+  },
+  "densidad_dosel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.92,
+   "descripcion": "qué tan cerrado está el dosel: 1 = copas que se tocan (ilustrativo, sin cifra)"
+  },
+  "emergentes": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.12,
+   "descripcion": "la parte de los árboles que sobresale del dosel con copas más anchas y claras (ilustrativo: sin altura ni especie)"
+  },
+  "sumidero": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el sumidero al borde del corte: la boca abierta en la llanura, la garganta y la caverna con agua en el fondo, en sección (genérico, sin nombre)"
+  },
+  "corte": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "las caras con el corte kárstico (juntas, poros, grietas y cavidades, y la infiltración con la lluvia); false = caliza en capas lisas, sin grietas"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 0,
+   "descripcion": "gente que camina por la vereda (0 si la referencia no la pone en la escena)"
+  },
+  "lluvia": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase «lluvia» fija desde el principio (0 = seco; 1 = llueve, las grietas y las cavidades ya mojadas). Un evento `fase` {pieza, nombre: \"lluvia\"} o `lluvia_desde` la mueven"
+  },
+  "lluvia_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que empieza a llover: el agua baja por las grietas, llena las cavidades y sube en el sumidero en `lluvia_s`; ponlo en la frase que lo dice"
+  },
+  "lluvia_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    30
+   ],
+   "defecto": 4,
+   "descripcion": "cuánto tarda la fase «lluvia» en llegar a 1 (la lluvia aparece en el primer quinto; el frente de agua baja por las grietas hasta el final)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo de las lomas, los árboles, las grietas y las cavidades"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "sumidero",
+  "azimut": 12,
+  "elevacion": 16,
+  "dist": 300
+ },
+ "ejemplo": {
+  "id": "karst",
+  "tipo": "llanuracaliza",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano_m": 400,
+  "densidad_dosel": 0.92,
+  "emergentes": 0.12,
+  "sumidero": true,
+  "corte": true,
+  "personas": 0,
+  "lluvia_desde": 1.0,
+  "lluvia_s": 5,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la llanura de lomas bajas con el piso de la selva (hojarasca) y una hondonada suave hacia el sumidero",
+  "el dosel cerrado de copas de varios verdes, con emergentes más anchas y algunas palmas (genérico: sin altura ni especie)",
+  "troncos y arbustos en los cantos del bloque, en la orilla de la vereda y en la boca del sumidero",
+  "la vereda de tierra con piedras sueltas que cruza el bloque",
+  "el sumidero: la boca abierta, la garganta y la caverna que se ensancha abajo, con agua en el fondo, en sección",
+  "el corte: el suelo delgado y pedregoso, la caliza en capas casi horizontales con sus juntas y sus poros",
+  "grietas que bajan desde el suelo hasta cavidades oscuras o hasta la caverna del sumidero, y otras más hondas",
+  "la lluvia sobre la selva y el agua que baja por las grietas, llena las cavidades y sube en el sumidero"
+ ],
+ "animado": "el dosel se mece (más con la lluvia) y el agua del sumidero brilla; con la fase «lluvia» (lluvia_desde, o un evento `fase` sobre la pieza) cae la lluvia, el suelo del corte se oscurece, un frente de agua baja por las grietas con gotas que corren por ellas, las cavidades se llenan desde abajo, caen gotas del techo de la caverna y sube el agua del sumidero (todo función de t); con `personas`, gente que camina por la vereda; de noche no hay luces que inventar: el dosel y la caliza se aclaran",
+ "gente": true,
+ "poses": [
+  "caminar"
+ ],
+ "distancia_m": [
+  180,
+  900
+ ],
+ "caja_m": [
+  400,
+  240,
+  90
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "tipo": "callealfombra",
+ "clase": "pieza",
+ "cuando": "calle genérica con su alfombra de aserrín por fases (marcar, base, rociar, moldes, terminada, deshecha): colonial con una familia o avenida con multitud",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el INICIO de la alfombra, al centro de la calle (un lugar del mundo o [x, y] en metros en un esquema); la alfombra corre `largo_m` hacia `rumbo`. Va mejor sobre una base lisa (esquema_liso) y sin `ambiente` encima de la calle"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corre la alfombra desde su inicio (grados; 0 = este, 90 = norte). A ras de la calle mirando a lo largo: mira «<id>.centro», azimut ≈ rumbo − 75 (o rumbo + 105 desde el otro lado), elevación 15–30°, dist 10–18; el molde de cerca: mira «<id>.centro», dist 5–8, elevación 35–55°; la franja larguísima (avenida): mira «<id>.centro», azimut ≈ rumbo − 90, elevación 25–40°, dist 40–120"
+  },
+  "fondo": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "colonial",
+    "avenida"
+   ],
+   "defecto": "colonial",
+   "descripcion": "colonial: calle empedrada con banquetas, fachadas bajas de colores (terracota, rojo, amarillo, blanco) con rejas de hierro y alero de teja, cerros y un volcán genérico al fondo, sacos en la banqueta y una familia que trabaja, tramo tras tramo · avenida: avenida ancha de asfalto sin carros, edificios genéricos de varias alturas, una franja larga con muchos grupos que trabajan a la vez, cada uno en su tramo"
+  },
+  "largo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    4,
+    4000
+   ],
+   "defecto": 32,
+   "descripcion": "el largo de la alfombra en metros. A más de 70 m del tramo central la alfombra, la calle y las fachadas se dibujan simples (un fondo y una figura plana por tramo; fachadas sin ventanas): para tomas de lejos de la franja entera"
+  },
+  "ancho_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    8
+   ],
+   "defecto": 4,
+   "descripcion": "el ancho de la alfombra en metros; el tramo mide ≈ 0.9 × ancho (de 1.5 a 6 m) y la calle se ensancha con ella"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    200
+   ],
+   "defecto": 8,
+   "descripcion": "cuántas personas trabajan. colonial: una familia con papeles (quien pone el molde en cuclillas, quien cierne con el cernidor, quien rocía con la cubeta, dos o tres en el tablón atravesado, quien lleva la palangana de los sacos al molde, quien llena en los sacos, quien señala); avenida: grupos de 2–4, cada uno en su tramo desde el inicio (cuclillas, cernidor, quien señala), y al terminar su tramo se paran a la orilla. Sin número en pantalla"
+  },
+  "mujeres": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.4,
+   "descripcion": "qué parte de la gente sin herramienta en la mano es mujer (objeto mujer); grupo genérico, sin vestimenta de un pueblo"
+  },
+  "agentes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    8
+   ],
+   "defecto": 0,
+   "descripcion": "agentes de tránsito de uniforme y gorra (genéricos, sin rótulo): dos en el inicio de la calle cerrada y los demás a lo largo de la orilla"
+  },
+  "limpieza": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "con la fase «deshacer» en curso, una cuadrilla de cuatro barre detrás del frente de lo deshecho (la herramienta es la de mango largo del objeto persona)"
+  },
+  "faroles": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "faroles de pared cada ≈ 16 m, alternando lado (encendidos de noche). Por defecto no: solo si la fuente los respalda; sin ellos la luz de noche sale de ventanas y portones"
+  },
+  "colores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    3,
+    7
+   ],
+   "defecto": 6,
+   "descripcion": "cuántos colores de aserrín teñido usa el diseño, de la paleta (vivos: el acento, rojos, azules, verdes, naranjas, morados y blanco)"
+  },
+  "fase_inicial": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "marcar",
+    "base",
+    "rociar",
+    "moldes",
+    "terminada",
+    "deshecha"
+   ],
+   "defecto": "moldes",
+   "descripcion": "en qué fase está la alfombra cuando nadie mueve sus fases: las de antes, completas; esa, con `avance`. Las fases que LEE (evento `fase` con su `nombre`, 0–1): «marcar» (tiza, tablones de canto, estacas con hilo y bolsas de aserrín), «base» (la capa pareja que avanza y se come las bolsas), «rociar» (se oscurece con el agua; alguien camina con la cubeta y caen gotas), «moldes» (por tramo: centro, dos guardas y cuatro esquineras; cada molde baja, cae el polvo de color del cernidor y al subir queda la figura; ≥ 1 = terminada: se van tablones e hilo), «deshacer» (la alfombra pisada y revuelta avanza desde el inicio). Una fase de después que ya empezó da por completas las de antes"
+  },
+  "avance": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.45,
+   "descripcion": "cuánto lleva la `fase_inicial` (0–1); con «deshecha», 0 = toda deshecha"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: las fachadas (ancho, alto, color, portón), las piedras, el orden de las figuras y sus colores, los sacos y la gente"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "mujer"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "centro",
+  "azimut": -70,
+  "elevacion": 24,
+  "dist": 15
+ },
+ "ejemplo": {
+  "id": "alfombra",
+  "tipo": "callealfombra",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "fondo": "colonial",
+  "largo_m": 32,
+  "ancho_m": 4,
+  "personas": 9,
+  "mujeres": 0.4,
+  "agentes": 0,
+  "limpieza": false,
+  "faroles": false,
+  "colores": 6,
+  "fase_inicial": "moldes",
+  "avance": 0.45,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la alfombra por tramos: fondo de color, figura del centro (flor, cruz con rayos, paloma, estrella o ramo, genéricas y distintas de tramo a tramo), dos guardas con su greca y cuatro esquineras",
+  "las fases del suelo: líneas de tiza, tablones de canto, estacas con hilo, bolsas de aserrín sin teñir, la capa base pareja y la misma capa mojada",
+  "el molde de cartón con su hueco y agarraderas que baja, se queda mientras cae el polvo de color del cernidor y sube; el tablón atravesado sobre dos tacos (andamio) del lado de lo ya hecho",
+  "la alfombra deshecha: colores revueltos y regados a los lados, con pisadas",
+  "colonial: empedrado de piedras con su junta, banquetas con bordillo, fachadas bajas de colores con zócalo, cornisa, alero de teja, portón de madera entreabierto y ventanas con reja de hierro saliente; cerros y un volcán genérico al fondo",
+  "avenida: asfalto con su pintura, edificios genéricos de varias alturas con ventanas, sin carros; grupos con su palangana en cada tramo y agentes de tránsito (opcional)",
+  "sacos de aserrín en la banqueta (algunos abiertos con color), palanganas con aserrín teñido, cubeta de agua y cernidores en las manos",
+  "gente (hombres y mujeres, genéricos): en cuclillas junto al molde, cerniendo, rociando, en el tablón, llevando la palangana, llenando en los sacos, señalando; al terminar, mirando desde la orilla"
+ ],
+ "animado": "las fases «marcar», «base», «rociar», «moldes» y «deshacer» (barridos a lo largo y, en los moldes, el ciclo baja · polvo de color · sube por cada parte); quien rocía camina con su cubeta y caen gotas; quien lleva la palangana va y viene; quien señala gesticula; el tablón y la gente del molde siguen al tramo activo; con `limpieza`, la cuadrilla barre detrás de lo deshecho; de noche se encienden ventanas y portones",
+ "gente": true,
+ "distancia_m": [
+  4,
+  120
+ ],
+ "caja_m": [
+  62,
+  30,
+  6
+ ],
+ "poses": [
+  "cuclillas",
+  "clasificar",
+  "caminar",
+  "de_pie",
+  "hablar",
+  "gesticular",
+  "rastrillar"
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "tipo": "cablesubmarino",
+ "clase": "pieza",
+ "cuando": "cable submarino de fibra óptica en bloque-diagrama: en el fondo sobre el lecho o en la costa enterrado hasta la caseta; su corte con fibras y luz",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en una receta llana sin `ambiente` en 40 m × tamano a la redonda: en una receta `costa`, pon `\"ambiente\": false` en el mundo y no agregues la pieza `ambiente` (sus postes con tendido eléctrico de la costanera se confunden con el cable). Publica los lugares corte (el corte agrandado, con su altura), lejos (donde el cable se va mar adentro) y cable; en costa, además playa, camara (la cámara de playa) y caseta"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corre el cable de tierra a mar adentro (grados; 0 = este, 90 = norte). La cara del corte se ve de frente con azimut = rumbo; elevación 8–25°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = bloque de 32 m × 14 m; una maqueta, no a escala: el cable se dibuja más grueso de lo real para leerse). Bloque entero: dist_m ≈ 34 × tamano, mira «<id>.corte»; el corte de cerca: dist_m ≈ 9 × tamano (fondo) o 11 × tamano (costa), elevación 8–15°, azimut ≈ rumbo + 25"
+  },
+  "tramo": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "fondo",
+    "costa"
+   ],
+   "defecto": "fondo",
+   "descripcion": "fondo = el lecho del mar profundo con el cable apoyado encima, sin enterrar, y el agua oscura; corte de cuatro capas (unidad óptica con las fibras, alambres de acero, tubo de cobre, vaina de polietileno: esquema típico, sin número de capas ni de fibras afirmado) · costa = el lecho sube a una playa; el cable, más grueso por el acero extra (dos capas de alambre de armadura y su forro), va en la cara del corte, sobre el lecho o enterrado; en la playa siempre bajo la arena hasta una cámara de playa de concreto (en corte, con el empalme) y bajo tierra hasta una caseta genérica con cerco"
+  },
+  "fibras": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    4,
+    24
+   ],
+   "defecto": 12,
+   "descripcion": "cuántas fibras se dibujan en la unidad óptica (ilustrativo: no es el número de fibras de ningún cable; no se dice)"
+  },
+  "luz": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase de la luz: los pulsos (lo único en el acento) corren por las fibras del corte, brillan en sus puntas y corren a lo largo del cable. 0 = apagado. Un evento `fase` con nombre «luz» la mueve (manda sobre este valor)"
+  },
+  "corte": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase del corte: 0 = no está; al subir, el corte agrandado sale del punto del cable y crece hasta flotar a su lado, con las líneas de la lupa. Evento `fase` «corte»"
+  },
+  "capas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase de las capas: 0 = el corte plano (las coronas en un mismo plano); 1 = escalonadas, la de afuera más corta, y las fibras abiertas en abanico en la punta. Evento `fase` «capas»"
+  },
+  "enterrar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "solo costa: cuánto del cable en el agua baja a su zanja cubierta (del mar hacia la orilla; en la cara del corte se ve el relleno encima, sin cifra). En la playa va siempre enterrado. 0 = apoyado sobre el lecho poco hondo; para animarlo, pon 0 y un evento `fase` «enterrar» de 0 a 1"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el trazo del cable en el fondo, el relieve, piedras, palmas, arbustos y las partículas del agua"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "corte",
+  "azimut": 20,
+  "elevacion": 12,
+  "dist": 15
+ },
+ "ejemplo": {
+  "id": "cable",
+  "tipo": "cablesubmarino",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "tramo": "fondo",
+  "fibras": 12,
+  "luz": 1,
+  "corte": 1,
+  "capas": 1,
+  "enterrar": 1,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el lecho del mar en bloque: arena con ondas, sedimento en capas en la cara del corte, piedras y guijarros, un montículo",
+  "el agua translúcida en el corte (oscura en el fondo, con rayos de luz en la costa) y la nieve marina que flota",
+  "el cable delgado frente al lecho, con su forro rayado, apoyado sobre el fondo y sin enterrar (fondo)",
+  "el corte agrandado del cable: unidad óptica con gel y fibras de vidrio, alambres de acero en hélice, tubo de cobre, vaina de polietileno; en costa, dos capas de alambre de armadura en sentidos opuestos y su forro",
+  "las fibras que se abren en abanico en la punta, con los pulsos de luz y el resplandor de sus puntas",
+  "las líneas de la lupa del punto del cable al corte",
+  "costa: la playa con su orilla, olas y espuma; el cable en su zanja cubierta: al enterrarse pasa a la cara del corte y se ve dentro del relleno claro de la zanja",
+  "costa: la cámara de playa de concreto en corte (piso, muros, losa con su junta y argollas) con el empalme dentro",
+  "costa: la caseta genérica sobre su losa (muros de block, pretil, puerta metálica, rejilla, ventana alta, lámpara, aire acondicionado con su ventilador), el patio de grava y el cerco de malla",
+  "costa: palmas, arbustos y un tronco de deriva en lo alto de la playa",
+  "en el estilo plano: el lecho, el talud y las capas del corte aclarados hacia la línea, el cable oscuro encima, los cantos del bloque, el perfil del lecho y la línea del agua en línea clara, y la caseta y la cámara de playa legibles"
+ ],
+ "animado": "los pulsos de luz corren por las fibras y a lo largo del cable (fase luz); el corte sale del cable y crece (fase corte) y sus capas se escalonan (fase capas); en costa el cable baja a su zanja y el relleno lo cubre (fase enterrar); la nieve marina flota; en la costa las olas llegan a la orilla con su espuma, las palmas y los arbustos se mecen y gira el ventilador del aire acondicionado (todo función de t); de noche, la lámpara y la ventana de la caseta",
+ "gente": false,
+ "distancia_m": [
+  8,
+  45
+ ],
+ "caja_m": [
+  32,
+  14,
+  12
+ ]
+}

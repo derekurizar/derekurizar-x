@@ -12,7 +12,7 @@ La pieza PUBLICA:
 - `_caminos`: «<id>.camino» (el camino, a lo largo de v) y «<id>.orilla» (por la playa).
 La misma geometría vive en video/maqueta/piezas/orillalago.js (constantes con el mismo nombre).
 Resuelta: {x, y, rumbo, tamano, tul, seco, construcciones, epoca, camino, personas, cargadores, vendedoras (−1 = los de
-`personas`), dispersion, gente_escala, cayucos, lanchas, aves, semilla, usa, manchas_tul: [[u, v, radio], …]}."""
+`personas`), dispersion, gente_escala, cayucos, lanchas, aves, semilla, volcanes_fondo, volcanes_lado, usa, manchas_tul: [[u, v, radio], …]}."""
 import math
 import random
 
@@ -28,6 +28,7 @@ U_CAMINO = -95.0    # el eje del camino
 MUELLE_U = (-6.0, 48.0)
 MUELLE_V = 1.6
 LV_TIERRA = 700.0   # medio largo de la tierra y del lago a lo largo de v
+U_OTRA = 1300.0     # la otra orilla del lago cuando hay volcanes_fondo (m; maqueta, no a escala)
 TU0 = 5.0           # donde empieza el tular (u, m); termina en 5 + 34·max(0.25, tul)
 
 
@@ -60,7 +61,8 @@ def resolver(p, X, que):
          "lanchas": int(p["lanchas"]), "aves": int(p["aves"]), "semilla": int(p["semilla"]),
          "cargadores": int(p["cargadores"]) if p.get("cargadores") is not None else -1,
          "vendedoras": int(p["vendedoras"]) if p.get("vendedoras") is not None else -1,
-         "dispersion": float(p.get("dispersion") or 0), "gente_escala": float(p.get("gente_escala") or 1.25)}
+         "dispersion": float(p.get("dispersion") or 0), "gente_escala": float(p.get("gente_escala") or 1.25),
+         "volcanes_fondo": int(p.get("volcanes_fondo") or 0), "volcanes_lado": p.get("volcanes_lado") or "centro"}
     usa = ["persona"]
     usa += ["carro", "bus", "camion"]
     r["usa"] = usa
@@ -96,6 +98,11 @@ def resolver(p, X, que):
         lug["tular"] = ("Tular", (g[0], g[1]), 0.7)
     for n, (u, v, R) in enumerate(r["manchas_tul"], 1):
         lug["tul-%d" % n] = ("Tul %d" % n, (u, v), 0.4)
+    # los volcanes del otro lado del agua (volcanes_fondo > 0): la otra orilla a U_OTRA y el centro de los conos
+    if r["volcanes_fondo"] > 0:
+        lado = {"izq": 1, "der": -1}.get(r["volcanes_lado"], 0)
+        lug["otra-orilla"] = ("Otra orilla", (U_OTRA, lado * 900.0), 0.5)
+        lug["volcanes"] = ("Volcanes", (U_OTRA + 1600.0, lado * 900.0), 0.6)
     r["_lugares"] = {}
     for i, (nombre, (u, v), peso) in lug.items():
         x, y = mundo(u, v)

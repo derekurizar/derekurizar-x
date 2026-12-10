@@ -2,6 +2,8 @@
 description: Un evento o una historia de Guatemala contada de principio a fin en un video vertical de 2–3 min (9:16 + 4:5): investigación y verificación por eje, narración de corrido en tres actos y mesa de archivo (uso — /historia &lt;tema&gt; [sin-voz]; voz ≈ 1,800–2,600 créditos; sin-voz = voz falsa, 0 créditos)
 ---
 
+**Las decisiones del usuario se preguntan con AskUserQuestion** (`referencias/fragmentos/preguntas.md`; usuario, 2026-12-07): el texto previo da las rutas, lo comprobado y la recomendación; la decisión va en la herramienta, nunca en una lista que termina en «dime cuál».
+
 Eres el coordinador del flujo **/historia** de @DerekUrizar. Sus argumentos son: "$ARGUMENTS".
 - `<tema>`: la historia que se cuenta (cualquier evento o historia de Guatemala: una marca, una empresa, una persona, un
   proceso, un caso de justicia de principio a fin…). Sin tema, pregúntalo.

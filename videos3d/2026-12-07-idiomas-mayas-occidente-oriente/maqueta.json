@@ -1,0 +1,2583 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "noche",
+  "paleta": "maiz",
+  "fps": 30,
+  "duracion_s": 98.5333,
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "CUCHUMATANES · ESQUEMA",
+        "texto": "Un día de camino, hasta 5 cambios de idioma",
+        "hasta": 5.6333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "5",
+        "rotulo": "cambios de idioma en un día",
+        "fuente": "Universidad del Valle de Guatemala",
+        "t": 2.6333,
+        "hasta": 5.2333
+      },
+      {
+        "valor": "9",
+        "rotulo": "de los 22 idiomas mayas",
+        "t": 6.4333,
+        "hasta": 8.8333
+      },
+      {
+        "valor": "98 %",
+        "rotulo": "población maya de Totonicapán",
+        "fuente": "INE, Censo 2018",
+        "t": 13.6,
+        "hasta": 16.4
+      },
+      {
+        "valor": "1 %",
+        "rotulo": "población maya de Jutiapa",
+        "fuente": "INE, Censo 2018",
+        "t": 16.5,
+        "hasta": 19.1
+      },
+      {
+        "valor": "4,000",
+        "rotulo": "años: el idioma madre, según Kaufman",
+        "disputa": true,
+        "fuente": "Kaufman (1976), en guía de la UVG",
+        "t": 23.7333,
+        "hasta": 26.5333
+      },
+      {
+        "valor": "700",
+        "rotulo": "años aparte: por lo general, idiomas distintos",
+        "fuente": "UVG",
+        "t": 36.9,
+        "hasta": 41.1333
+      },
+      {
+        "valor": "1750",
+        "rotulo": "ya no hacía falta intérprete",
+        "fuente": "Castro Ramos (2023)",
+        "t": 74.5333,
+        "hasta": 82.3333
+      },
+      {
+        "valor": "22,413",
+        "rotulo": "habitantes de Ipala",
+        "fuente": "Castro Ramos (2023), Censo 2018",
+        "t": 84.6,
+        "hasta": 87.9
+      },
+      {
+        "valor": "21",
+        "rotulo": "se cuentan ch'orti' o poqomam",
+        "fuente": "Castro Ramos (2023), Censo 2018",
+        "t": 87.9667,
+        "hasta": 91.7
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.126
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.179,
+        "end": 0.771
+      },
+      {
+        "text": "caminando",
+        "start": 0.802,
+        "end": 1.266
+      },
+      {
+        "text": "un",
+        "start": 1.372,
+        "end": 1.446
+      },
+      {
+        "text": "día",
+        "start": 1.499,
+        "end": 1.689
+      },
+      {
+        "text": "por",
+        "start": 1.731,
+        "end": 1.857
+      },
+      {
+        "text": "los",
+        "start": 1.889,
+        "end": 1.995
+      },
+      {
+        "text": "Cuchumatanes",
+        "start": 2.047,
+        "end": 2.713
+      },
+      {
+        "text": "cambias",
+        "start": 2.871,
+        "end": 3.261
+      },
+      {
+        "text": "de",
+        "start": 3.315,
+        "end": 3.367
+      },
+      {
+        "text": "idioma",
+        "start": 3.398,
+        "end": 3.8
+      },
+      {
+        "text": "hasta",
+        "start": 3.842,
+        "end": 4.095
+      },
+      {
+        "text": "cinco",
+        "start": 4.137,
+        "end": 4.496
+      },
+      {
+        "text": "veces.",
+        "start": 4.549,
+        "end": 5.193
+      },
+      {
+        "text": "En",
+        "start": 5.633,
+        "end": 5.76
+      },
+      {
+        "text": "Huehuetenango",
+        "start": 5.802,
+        "end": 6.583
+      },
+      {
+        "text": "se",
+        "start": 6.668,
+        "end": 6.783
+      },
+      {
+        "text": "hablan",
+        "start": 6.837,
+        "end": 7.101
+      },
+      {
+        "text": "9",
+        "start": 7.153,
+        "end": 7.449
+      },
+      {
+        "text": "de",
+        "start": 7.491,
+        "end": 7.554
+      },
+      {
+        "text": "los",
+        "start": 7.596,
+        "end": 7.712
+      },
+      {
+        "text": "22",
+        "start": 7.765,
+        "end": 8.219
+      },
+      {
+        "text": "idiomas",
+        "start": 8.282,
+        "end": 8.683
+      },
+      {
+        "text": "mayas.",
+        "start": 8.747,
+        "end": 9.232
+      },
+      {
+        "text": "Y",
+        "start": 9.454,
+        "end": 9.528
+      },
+      {
+        "text": "de",
+        "start": 9.612,
+        "end": 9.654
+      },
+      {
+        "text": "occidente",
+        "start": 9.697,
+        "end": 10.214
+      },
+      {
+        "text": "a",
+        "start": 10.277,
+        "end": 10.299
+      },
+      {
+        "text": "oriente,",
+        "start": 10.351,
+        "end": 10.9
+      },
+      {
+        "text": "la",
+        "start": 10.952,
+        "end": 11.016
+      },
+      {
+        "text": "población",
+        "start": 11.059,
+        "end": 11.522
+      },
+      {
+        "text": "maya",
+        "start": 11.586,
+        "end": 11.934
+      },
+      {
+        "text": "cae:",
+        "start": 12.008,
+        "end": 12.536
+      },
+      {
+        "text": "en",
+        "start": 12.884,
+        "end": 13.021
+      },
+      {
+        "text": "Totonicapán",
+        "start": 13.095,
+        "end": 13.781
+      },
+      {
+        "text": "es",
+        "start": 13.834,
+        "end": 13.898
+      },
+      {
+        "text": "el",
+        "start": 13.961,
+        "end": 14.013
+      },
+      {
+        "text": "98 %;",
+        "start": 14.066,
+        "end": 15.47
+      },
+      {
+        "text": "en",
+        "start": 15.66,
+        "end": 15.808
+      },
+      {
+        "text": "Jutiapa,",
+        "start": 15.861,
+        "end": 16.6
+      },
+      {
+        "text": "el",
+        "start": 16.758,
+        "end": 16.927
+      },
+      {
+        "text": "1 %.",
+        "start": 17.011,
+        "end": 18.056
+      },
+      {
+        "text": "¿Por",
+        "start": 18.347,
+        "end": 18.601
+      },
+      {
+        "text": "qué",
+        "start": 18.654,
+        "end": 18.716
+      },
+      {
+        "text": "tantos",
+        "start": 18.769,
+        "end": 19.023
+      },
+      {
+        "text": "idiomas",
+        "start": 19.065,
+        "end": 19.487
+      },
+      {
+        "text": "de",
+        "start": 19.54,
+        "end": 19.593
+      },
+      {
+        "text": "un",
+        "start": 19.677,
+        "end": 19.751
+      },
+      {
+        "text": "lado",
+        "start": 19.815,
+        "end": 20.067
+      },
+      {
+        "text": "y",
+        "start": 20.12,
+        "end": 20.162
+      },
+      {
+        "text": "tan",
+        "start": 20.246,
+        "end": 20.384
+      },
+      {
+        "text": "pocos",
+        "start": 20.458,
+        "end": 20.806
+      },
+      {
+        "text": "del",
+        "start": 20.859,
+        "end": 20.965
+      },
+      {
+        "text": "otro?",
+        "start": 21.028,
+        "end": 21.471
+      },
+      {
+        "text": "Según",
+        "start": 22.02,
+        "end": 22.315
+      },
+      {
+        "text": "el",
+        "start": 22.357,
+        "end": 22.41
+      },
+      {
+        "text": "lingüista",
+        "start": 22.432,
+        "end": 22.97
+      },
+      {
+        "text": "Terrence",
+        "start": 23.044,
+        "end": 23.445
+      },
+      {
+        "text": "Kaufman,",
+        "start": 23.476,
+        "end": 23.962
+      },
+      {
+        "text": "hace",
+        "start": 23.994,
+        "end": 24.195
+      },
+      {
+        "text": "unos",
+        "start": 24.247,
+        "end": 24.447
+      },
+      {
+        "text": "4,000",
+        "start": 24.5,
+        "end": 25.091
+      },
+      {
+        "text": "años",
+        "start": 25.134,
+        "end": 25.503
+      },
+      {
+        "text": "el",
+        "start": 25.608,
+        "end": 25.693
+      },
+      {
+        "text": "idioma",
+        "start": 25.745,
+        "end": 26.052
+      },
+      {
+        "text": "madre",
+        "start": 26.115,
+        "end": 26.4
+      },
+      {
+        "text": "de",
+        "start": 26.442,
+        "end": 26.495
+      },
+      {
+        "text": "los",
+        "start": 26.526,
+        "end": 26.654
+      },
+      {
+        "text": "mayas",
+        "start": 26.727,
+        "end": 27.023
+      },
+      {
+        "text": "se",
+        "start": 27.044,
+        "end": 27.117
+      },
+      {
+        "text": "habló",
+        "start": 27.149,
+        "end": 27.382
+      },
+      {
+        "text": "cerca",
+        "start": 27.435,
+        "end": 27.74
+      },
+      {
+        "text": "de",
+        "start": 27.783,
+        "end": 27.846
+      },
+      {
+        "text": "Soloma,",
+        "start": 27.899,
+        "end": 28.405
+      },
+      {
+        "text": "en",
+        "start": 28.511,
+        "end": 28.616
+      },
+      {
+        "text": "los",
+        "start": 28.669,
+        "end": 28.785
+      },
+      {
+        "text": "Cuchumatanes.",
+        "start": 28.838,
+        "end": 29.82
+      },
+      {
+        "text": "De",
+        "start": 30.267,
+        "end": 30.436
+      },
+      {
+        "text": "esa",
+        "start": 30.489,
+        "end": 30.658
+      },
+      {
+        "text": "tierra",
+        "start": 30.699,
+        "end": 30.974
+      },
+      {
+        "text": "alta",
+        "start": 31.027,
+        "end": 31.238
+      },
+      {
+        "text": "bajan",
+        "start": 31.28,
+        "end": 31.565
+      },
+      {
+        "text": "ríos",
+        "start": 31.649,
+        "end": 31.924
+      },
+      {
+        "text": "al",
+        "start": 31.987,
+        "end": 32.061
+      },
+      {
+        "text": "norte,",
+        "start": 32.114,
+        "end": 32.568
+      },
+      {
+        "text": "al",
+        "start": 32.641,
+        "end": 32.779
+      },
+      {
+        "text": "este",
+        "start": 32.884,
+        "end": 33.095
+      },
+      {
+        "text": "y",
+        "start": 33.179,
+        "end": 33.211
+      },
+      {
+        "text": "al",
+        "start": 33.254,
+        "end": 33.317
+      },
+      {
+        "text": "oeste,",
+        "start": 33.369,
+        "end": 33.929
+      },
+      {
+        "text": "y",
+        "start": 34.035,
+        "end": 34.109
+      },
+      {
+        "text": "por",
+        "start": 34.182,
+        "end": 34.299
+      },
+      {
+        "text": "esos",
+        "start": 34.34,
+        "end": 34.52
+      },
+      {
+        "text": "valles",
+        "start": 34.573,
+        "end": 34.942
+      },
+      {
+        "text": "se",
+        "start": 34.963,
+        "end": 35.038
+      },
+      {
+        "text": "habrían",
+        "start": 35.069,
+        "end": 35.354
+      },
+      {
+        "text": "separado",
+        "start": 35.418,
+        "end": 35.871
+      },
+      {
+        "text": "los",
+        "start": 35.913,
+        "end": 36.019
+      },
+      {
+        "text": "idiomas.",
+        "start": 36.071,
+        "end": 36.62
+      },
+      {
+        "text": "Con",
+        "start": 36.947,
+        "end": 37.105
+      },
+      {
+        "text": "más",
+        "start": 37.158,
+        "end": 37.327
+      },
+      {
+        "text": "de",
+        "start": 37.37,
+        "end": 37.423
+      },
+      {
+        "text": "700",
+        "start": 37.465,
+        "end": 38.066
+      },
+      {
+        "text": "años",
+        "start": 38.098,
+        "end": 38.362
+      },
+      {
+        "text": "aparte,",
+        "start": 38.425,
+        "end": 38.995
+      },
+      {
+        "text": "dos",
+        "start": 39.154,
+        "end": 39.344
+      },
+      {
+        "text": "hablas",
+        "start": 39.396,
+        "end": 39.639
+      },
+      {
+        "text": "por",
+        "start": 39.681,
+        "end": 39.786
+      },
+      {
+        "text": "lo",
+        "start": 39.829,
+        "end": 39.892
+      },
+      {
+        "text": "general",
+        "start": 39.935,
+        "end": 40.304
+      },
+      {
+        "text": "ya",
+        "start": 40.378,
+        "end": 40.505
+      },
+      {
+        "text": "son",
+        "start": 40.557,
+        "end": 40.726
+      },
+      {
+        "text": "idiomas",
+        "start": 40.779,
+        "end": 41.19
+      },
+      {
+        "text": "distintos.",
+        "start": 41.233,
+        "end": 42.014
+      },
+      {
+        "text": "Y",
+        "start": 42.362,
+        "end": 42.435
+      },
+      {
+        "text": "las",
+        "start": 42.52,
+        "end": 42.625
+      },
+      {
+        "text": "que",
+        "start": 42.678,
+        "end": 42.753
+      },
+      {
+        "text": "se",
+        "start": 42.795,
+        "end": 42.868
+      },
+      {
+        "text": "separaron",
+        "start": 42.9,
+        "end": 43.354
+      },
+      {
+        "text": "primero",
+        "start": 43.417,
+        "end": 43.839
+      },
+      {
+        "text": "suelen",
+        "start": 43.892,
+        "end": 44.166
+      },
+      {
+        "text": "ser",
+        "start": 44.209,
+        "end": 44.377
+      },
+      {
+        "text": "hoy",
+        "start": 44.42,
+        "end": 44.578
+      },
+      {
+        "text": "las",
+        "start": 44.663,
+        "end": 44.832
+      },
+      {
+        "text": "más",
+        "start": 44.937,
+        "end": 45.148
+      },
+      {
+        "text": "diferentes.",
+        "start": 45.18,
+        "end": 45.887
+      },
+      {
+        "text": "Para",
+        "start": 46.095,
+        "end": 46.275
+      },
+      {
+        "text": "la",
+        "start": 46.316,
+        "end": 46.369
+      },
+      {
+        "text": "Universidad",
+        "start": 46.423,
+        "end": 47.035
+      },
+      {
+        "text": "del",
+        "start": 47.076,
+        "end": 47.214
+      },
+      {
+        "text": "Valle,",
+        "start": 47.277,
+        "end": 47.584
+      },
+      {
+        "text": "eso",
+        "start": 47.615,
+        "end": 47.815
+      },
+      {
+        "text": "explicaría",
+        "start": 47.857,
+        "end": 48.48
+      },
+      {
+        "text": "tanta",
+        "start": 48.586,
+        "end": 48.976
+      },
+      {
+        "text": "variedad",
+        "start": 49.019,
+        "end": 49.483
+      },
+      {
+        "text": "en",
+        "start": 49.535,
+        "end": 49.578
+      },
+      {
+        "text": "la",
+        "start": 49.631,
+        "end": 49.705
+      },
+      {
+        "text": "sierra.",
+        "start": 49.757,
+        "end": 50.496
+      },
+      {
+        "text": "En",
+        "start": 50.967,
+        "end": 51.093
+      },
+      {
+        "text": "el",
+        "start": 51.146,
+        "end": 51.199
+      },
+      {
+        "text": "oriente,",
+        "start": 51.251,
+        "end": 51.684
+      },
+      {
+        "text": "la",
+        "start": 51.716,
+        "end": 51.79
+      },
+      {
+        "text": "colonia",
+        "start": 51.843,
+        "end": 52.233
+      },
+      {
+        "text": "trajo",
+        "start": 52.286,
+        "end": 52.571
+      },
+      {
+        "text": "encomiendas",
+        "start": 52.613,
+        "end": 53.289
+      },
+      {
+        "text": "y",
+        "start": 53.362,
+        "end": 53.394
+      },
+      {
+        "text": "epidemias",
+        "start": 53.426,
+        "end": 54.049
+      },
+      {
+        "text": "que",
+        "start": 54.101,
+        "end": 54.165
+      },
+      {
+        "text": "devastaron",
+        "start": 54.218,
+        "end": 54.777
+      },
+      {
+        "text": "a",
+        "start": 54.829,
+        "end": 54.85
+      },
+      {
+        "text": "los",
+        "start": 54.882,
+        "end": 55.009
+      },
+      {
+        "text": "ch'orti'.",
+        "start": 55.072,
+        "end": 55.706
+      },
+      {
+        "text": "Crecieron",
+        "start": 56.35,
+        "end": 56.782
+      },
+      {
+        "text": "las",
+        "start": 56.814,
+        "end": 56.91
+      },
+      {
+        "text": "haciendas",
+        "start": 56.962,
+        "end": 57.437
+      },
+      {
+        "text": "de",
+        "start": 57.48,
+        "end": 57.532
+      },
+      {
+        "text": "ganado",
+        "start": 57.585,
+        "end": 57.997
+      },
+      {
+        "text": "y",
+        "start": 58.06,
+        "end": 58.081
+      },
+      {
+        "text": "de",
+        "start": 58.155,
+        "end": 58.218
+      },
+      {
+        "text": "añil,",
+        "start": 58.261,
+        "end": 58.778
+      },
+      {
+        "text": "y",
+        "start": 58.893,
+        "end": 58.957
+      },
+      {
+        "text": "los",
+        "start": 59.031,
+        "end": 59.158
+      },
+      {
+        "text": "ch'orti'",
+        "start": 59.211,
+        "end": 59.801
+      },
+      {
+        "text": "fueron",
+        "start": 59.939,
+        "end": 60.202
+      },
+      {
+        "text": "obligados",
+        "start": 60.245,
+        "end": 60.688
+      },
+      {
+        "text": "a",
+        "start": 60.751,
+        "end": 60.772
+      },
+      {
+        "text": "trabajar",
+        "start": 60.814,
+        "end": 61.216
+      },
+      {
+        "text": "de",
+        "start": 61.279,
+        "end": 61.331
+      },
+      {
+        "text": "cargadores",
+        "start": 61.374,
+        "end": 61.954
+      },
+      {
+        "text": "y",
+        "start": 62.018,
+        "end": 62.05
+      },
+      {
+        "text": "peones.",
+        "start": 62.102,
+        "end": 62.725
+      },
+      {
+        "text": "Por",
+        "start": 63.199,
+        "end": 63.357
+      },
+      {
+        "text": "los",
+        "start": 63.399,
+        "end": 63.504
+      },
+      {
+        "text": "caminos",
+        "start": 63.557,
+        "end": 63.948
+      },
+      {
+        "text": "reales",
+        "start": 64.085,
+        "end": 64.476
+      },
+      {
+        "text": "pasaban",
+        "start": 64.529,
+        "end": 64.898
+      },
+      {
+        "text": "recuas",
+        "start": 65.003,
+        "end": 65.341
+      },
+      {
+        "text": "hacia",
+        "start": 65.383,
+        "end": 65.584
+      },
+      {
+        "text": "el",
+        "start": 65.605,
+        "end": 65.658
+      },
+      {
+        "text": "Golfo",
+        "start": 65.731,
+        "end": 66.006
+      },
+      {
+        "text": "Dulce.",
+        "start": 66.049,
+        "end": 66.555
+      },
+      {
+        "text": "Como",
+        "start": 66.956,
+        "end": 67.157
+      },
+      {
+        "text": "escribió",
+        "start": 67.178,
+        "end": 67.547
+      },
+      {
+        "text": "el",
+        "start": 67.589,
+        "end": 67.642
+      },
+      {
+        "text": "historiador",
+        "start": 67.674,
+        "end": 68.222
+      },
+      {
+        "text": "Jorge",
+        "start": 68.286,
+        "end": 68.655
+      },
+      {
+        "text": "Luján",
+        "start": 68.698,
+        "end": 69.004
+      },
+      {
+        "text": "Muñoz,",
+        "start": 69.057,
+        "end": 69.616
+      },
+      {
+        "text": "los",
+        "start": 69.869,
+        "end": 70.006
+      },
+      {
+        "text": "pueblos",
+        "start": 70.059,
+        "end": 70.344
+      },
+      {
+        "text": "del",
+        "start": 70.376,
+        "end": 70.47
+      },
+      {
+        "text": "camino",
+        "start": 70.523,
+        "end": 70.871
+      },
+      {
+        "text": "recibían",
+        "start": 70.935,
+        "end": 71.379
+      },
+      {
+        "text": "ladinos",
+        "start": 71.452,
+        "end": 71.896
+      },
+      {
+        "text": "y",
+        "start": 71.969,
+        "end": 72.043
+      },
+      {
+        "text": "perdían",
+        "start": 72.117,
+        "end": 72.508
+      },
+      {
+        "text": "rápido",
+        "start": 72.613,
+        "end": 72.972
+      },
+      {
+        "text": "su",
+        "start": 73.025,
+        "end": 73.119
+      },
+      {
+        "text": "idioma.",
+        "start": 73.162,
+        "end": 73.869
+      },
+      {
+        "text": "En",
+        "start": 74.333,
+        "end": 74.46
+      },
+      {
+        "text": "1750,",
+        "start": 74.523,
+        "end": 76.043
+      },
+      {
+        "text": "en",
+        "start": 76.201,
+        "end": 76.307
+      },
+      {
+        "text": "Ipala",
+        "start": 76.36,
+        "end": 76.666
+      },
+      {
+        "text": "ya",
+        "start": 76.803,
+        "end": 76.941
+      },
+      {
+        "text": "no",
+        "start": 76.982,
+        "end": 77.046
+      },
+      {
+        "text": "hacía",
+        "start": 77.078,
+        "end": 77.321
+      },
+      {
+        "text": "falta",
+        "start": 77.394,
+        "end": 77.658
+      },
+      {
+        "text": "intérprete:",
+        "start": 77.69,
+        "end": 78.376
+      },
+      {
+        "text": "los",
+        "start": 78.671,
+        "end": 78.798
+      },
+      {
+        "text": "indígenas",
+        "start": 78.871,
+        "end": 79.347
+      },
+      {
+        "text": "hablaban",
+        "start": 79.4,
+        "end": 79.716
+      },
+      {
+        "text": "castellano",
+        "start": 79.759,
+        "end": 80.307
+      },
+      {
+        "text": "como",
+        "start": 80.36,
+        "end": 80.508
+      },
+      {
+        "text": "si",
+        "start": 80.55,
+        "end": 80.613
+      },
+      {
+        "text": "fuera",
+        "start": 80.666,
+        "end": 80.877
+      },
+      {
+        "text": "su",
+        "start": 80.92,
+        "end": 81.025
+      },
+      {
+        "text": "lengua",
+        "start": 81.088,
+        "end": 81.362
+      },
+      {
+        "text": "materna.",
+        "start": 81.405,
+        "end": 82.006
+      },
+      {
+        "text": "En",
+        "start": 82.651,
+        "end": 82.788
+      },
+      {
+        "text": "el",
+        "start": 82.83,
+        "end": 82.904
+      },
+      {
+        "text": "censo",
+        "start": 82.946,
+        "end": 83.294
+      },
+      {
+        "text": "de",
+        "start": 83.347,
+        "end": 83.411
+      },
+      {
+        "text": "2018,",
+        "start": 83.463,
+        "end": 84.698
+      },
+      {
+        "text": "de",
+        "start": 84.835,
+        "end": 84.92
+      },
+      {
+        "text": "22,413",
+        "start": 84.972,
+        "end": 86.805
+      },
+      {
+        "text": "habitantes",
+        "start": 86.826,
+        "end": 87.417
+      },
+      {
+        "text": "de",
+        "start": 87.459,
+        "end": 87.511
+      },
+      {
+        "text": "Ipala,",
+        "start": 87.554,
+        "end": 88.061
+      },
+      {
+        "text": "21",
+        "start": 88.219,
+        "end": 88.715
+      },
+      {
+        "text": "personas",
+        "start": 88.779,
+        "end": 89.359
+      },
+      {
+        "text": "se",
+        "start": 89.38,
+        "end": 89.475
+      },
+      {
+        "text": "cuentan",
+        "start": 89.517,
+        "end": 89.887
+      },
+      {
+        "text": "ch'orti'",
+        "start": 89.961,
+        "end": 90.531
+      },
+      {
+        "text": "o",
+        "start": 90.636,
+        "end": 90.721
+      },
+      {
+        "text": "poqomam.",
+        "start": 90.805,
+        "end": 91.512
+      },
+      {
+        "text": "Pero",
+        "start": 91.875,
+        "end": 92.085
+      },
+      {
+        "text": "el",
+        "start": 92.117,
+        "end": 92.17
+      },
+      {
+        "text": "ch'orti'",
+        "start": 92.233,
+        "end": 92.655
+      },
+      {
+        "text": "sigue",
+        "start": 92.687,
+        "end": 92.962
+      },
+      {
+        "text": "vivo",
+        "start": 93.015,
+        "end": 93.278
+      },
+      {
+        "text": "en",
+        "start": 93.384,
+        "end": 93.553
+      },
+      {
+        "text": "Jocotán,",
+        "start": 93.605,
+        "end": 94.249
+      },
+      {
+        "text": "Camotán",
+        "start": 94.291,
+        "end": 94.829
+      },
+      {
+        "text": "y",
+        "start": 94.914,
+        "end": 94.966
+      },
+      {
+        "text": "Olopa.",
+        "start": 95.051,
+        "end": 95.726
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        30.2667,
+        50.9667
+      ]
+    },
+    "seguir": {
+      "t": 49.2667,
+      "dur": 3.0
+    },
+    "pie": "Datos: INE, ALMG, UVG, Castro Ramos · Relieve: Mapzen · Límites: geoBoundaries · Frontera: Natural Earth · Lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no es un lugar real",
+    "cierre": {
+      "t": 95.1,
+      "frase": "16,663 personas aprendieron a hablar en ch'orti', no en castellano.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "sierra": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-campo",
+      "piezas": [
+        {
+          "id": "sierra",
+          "tipo": "sierravalles",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "epoca": "hoy",
+          "valles": 3,
+          "aldeas_por_valle": 2,
+          "personas": 6,
+          "vereda": true,
+          "tonos": true,
+          "pulsos": 5,
+          "caminante": "caminante",
+          "arboles": 170,
+          "ovejas": 12,
+          "molino": true,
+          "semilla": 1,
+          "suelo_propio": true
+        },
+        {
+          "id": "ruta",
+          "tipo": "trazo",
+          "camino": "sierra.vereda",
+          "color": "acento",
+          "ancho_px": 6,
+          "brillo": true
+        },
+        {
+          "id": "caminante",
+          "tipo": "actor",
+          "objeto": "persona",
+          "camino": "sierra.vereda",
+          "pose": "caminar",
+          "tamano": 3,
+          "claves": [
+            {
+              "t": 0,
+              "s": "0%"
+            },
+            {
+              "t": 3.8333,
+              "s": "100%"
+            }
+          ]
+        }
+      ],
+      "protagonista": "ruta",
+      "escena": {
+        "que_pasa": "Un caminante cruza la sierra por una vereda, de cresta en cresta, y en cada valle hay una aldea donde se habla otro idioma: en un día puede cambiar de idioma hasta cinco veces.",
+        "quien": "el caminante y la gente de cada aldea, que trabaja la milpa, parte leña, cuida las ovejas o platica en el patio",
+        "con_que": "vereda de tierra, milpas en ladera, casas de aldea, ovejas, molino",
+        "se_mueve": "el caminante que sigue la vereda mientras la línea de su camino se dibuja; al llegar a cada valle su aldea late; la gente trabaja en cada aldea; las ovejas pastan",
+        "sostiene": [
+          {
+            "que": "cambiar de idioma hasta cinco veces en un día de camino por la sierra",
+            "hecho": "origen-h07"
+          },
+          {
+            "que": "la tierra alta: picos y planicies, suelo rocoso con pasto, sin maíz",
+            "hecho": "visual-sierra-h01"
+          },
+          {
+            "que": "rebaño de ovejas con pastores, de día",
+            "hecho": "visual-sierra-h03"
+          },
+          {
+            "que": "aldeas en los valles de la zona media",
+            "hecho": "visual-sierra-h04"
+          },
+          {
+            "que": "milpa en laderas medias",
+            "hecho": "visual-sierra-h05"
+          },
+          {
+            "que": "casas de aldea mezcladas",
+            "hecho": "visual-sierra-h06"
+          },
+          {
+            "que": "vereda angosta y empinada que se recorre a pie",
+            "hecho": "visual-sierra-h08"
+          },
+          {
+            "que": "de día y en verano seco",
+            "hecho": "visual-sierra-h09"
+          },
+          {
+            "que": "grandes montañas y valles profundos, sin medidas",
+            "hecho": "visual-sierra-h10"
+          },
+          {
+            "que": "valle con río y molino",
+            "hecho": "visual-sierra-h11"
+          },
+          {
+            "que": "quién parte leña y los trajes",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "sierravalles (b1) en su época de hoy: el caminante sigue la vereda de aldea-1 a aldea-6 (oeste → norte → este) y cada aldea late al llegar él (5 pulsos: los cinco cambios de idioma). Es un esquema: ninguna aldea lleva nombre ni idioma; el caminante no se acerca a ningún borde. Entra a mapa por acercamiento sobre la sierra.",
+      "tamano_m": 3600,
+      "ambiente": false
+    },
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "noche",
+      "exageracion": 5,
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "deptos",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "mas_es_peor",
+          "inicio": "neutro",
+          "valores": {
+            "gt01": 13.3,
+            "gt02": 1.5,
+            "gt03": 40.2,
+            "gt04": 78.2,
+            "gt05": 5.1,
+            "gt06": 2.0,
+            "gt07": 96.4,
+            "gt08": 98.0,
+            "gt09": 50.9,
+            "gt10": 38.1,
+            "gt11": 15.0,
+            "gt12": 30.8,
+            "gt13": 65.0,
+            "gt14": 89.2,
+            "gt15": 60.0,
+            "gt16": 92.9,
+            "gt17": 30.2,
+            "gt18": 28.2,
+            "gt19": 1.9,
+            "gt20": 26.8,
+            "gt21": 7.3,
+            "gt22": 1.0
+          }
+        }
+      ],
+      "protagonista": "deptos",
+      "mapa_razon": "Lo contado es el territorio: cómo se reparte el pueblo maya de occidente a oriente en los 22 departamentos (Censo 2018); solo desde arriba se ve el mapa que se apaga hacia el oriente, Huehuetenango y dónde queda Soloma.",
+      "notas": "mapadato con el % de población maya por departamento (INE, Censo 2018, Cuadro A4.1; serie censo2018_maya_pct, mapa-c74 a c95, en el orden de códigos del INE gt01–gt22). Es pueblo de pertenencia, no idioma hablado: la voz dice «la población maya». Huehuetenango se enciende con sus 9 idiomas; luego se pinta todo de oeste a este; pulso en Soloma para la hipótesis de Kaufman. Sale a cuna por acercamiento sobre Soloma."
+    },
+    "cuna": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "contorno",
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "cuna",
+          "tipo": "sierravalles",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "epoca": "origen",
+          "valles": 3,
+          "aldeas_por_valle": 2,
+          "personas": 8,
+          "tonos": true,
+          "parte_aldea": 2,
+          "semilla": 3,
+          "suelo_propio": true,
+          "vereda": true,
+          "arboles": 150
+        }
+      ],
+      "protagonista": "cuna",
+      "escena": {
+        "que_pasa": "Desde una tierra alta de la que bajan ríos al norte, al este y al oeste, grupos de familias bajan por los valles y fundan aldeas; con los siglos el habla de cada aldea se aparta de la de su vecina, y las que se separaron primero quedan más distintas.",
+        "quien": "familias que bajan con su carga y fundan aldeas en cada valle",
+        "con_que": "veredas por los valles, ranchos, cargas a la espalda",
+        "se_mueve": "las columnas de gente que bajan; las aldeas que nacen; el tono de cada aldea que se aparta del de su vecina; una aldea que se vuelve a partir en su valle",
+        "sostiene": [
+          {
+            "que": "meseta alta de roca y pasto con pinos, genérica",
+            "hecho": "visual-cuna-h01"
+          },
+          {
+            "que": "aldeas en los valles bajo la meseta",
+            "hecho": "visual-cuna-h02"
+          },
+          {
+            "que": "roca caliza genérica",
+            "hecho": "visual-cuna-h03"
+          },
+          {
+            "que": "milpa como cultivo genérico",
+            "hecho": "visual-cuna-h04"
+          },
+          {
+            "que": "ríos que bajan de la tierra alta en tres direcciones (hipótesis de Kaufman)",
+            "hecho": "visual-cuna-h05"
+          },
+          {
+            "que": "por esos valles se habrían separado los idiomas",
+            "hecho": "origen-h03"
+          },
+          {
+            "que": "grupos que bajan y se apartan: migración",
+            "hecho": "origen-h04"
+          },
+          {
+            "que": "los que se separaron primero son más diferentes",
+            "hecho": "origen-h05"
+          },
+          {
+            "que": "divisiones en dos, sucesivas",
+            "hecho": "origen-h10"
+          },
+          {
+            "que": "ranchos, ropa y cargas de la gente",
+            "generico": true
+          },
+          {
+            "que": "el tono de cada aldea como su habla",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Es un mecanismo (cómo un idioma se parte con el tiempo), no la sierra real: aviso «Esquema», nombres genéricos (tierra alta, valle norte, valle este, valle oeste)."
+      },
+      "notas": "sierravalles (b1) en su época de origen: la aldea madre en la hondonada de la tierra alta; fases bajar (las columnas bajan por los tres valles y fundan aldeas), separar (cada aldea se tiñe hacia su tono) y partir (una aldea se vuelve a partir en su valle). Ningún nombre de idioma ni de rama; nombres genéricos (tierra alta, valle norte…).",
+      "tamano_m": 3600,
+      "ambiente": false
+    },
+    "valle": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "colinas",
+      "estilo": "contorno",
+      "sonido": "amb-campo",
+      "piezas": [
+        {
+          "id": "valle",
+          "tipo": "valleanil",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "ranchos": 10,
+          "cargadores": 6,
+          "ganado": 18,
+          "peones": 6,
+          "vaqueros": 2,
+          "vaciado": 0,
+          "hacendado": 0,
+          "tamano_gente": 1.6,
+          "rio": false,
+          "semilla": 1
+        },
+        {
+          "id": "cargador-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "camino": "valle.vereda",
+          "pose": "cargar",
+          "tamano": 3,
+          "claves": [
+            {
+              "t": 0,
+              "s": "5%"
+            },
+            {
+              "t": 61.3667,
+              "s": "55%"
+            }
+          ]
+        },
+        {
+          "id": "cargador-2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "camino": "valle.vereda",
+          "pose": "cargar",
+          "tamano": 3,
+          "claves": [
+            {
+              "t": 0,
+              "s": "0%"
+            },
+            {
+              "t": 61.3667,
+              "s": "48%"
+            }
+          ]
+        }
+      ],
+      "protagonista": "valle",
+      "escena": {
+        "que_pasa": "En un valle seco del oriente colonial, la gente ch'orti' del fondo se va quedando sin gente; crecen las haciendas de ganado y de añil, y los ch'orti' trabajan de cargadores y de peones que baten el añil en las pilas.",
+        "quien": "cargadores y peones ch'orti', vaqueros de la hacienda",
+        "con_que": "bultos a la espalda, pilas de añil con palas, corrales, ganado",
+        "se_mueve": "la fila de cargadores que sale por la vereda; la gente del fondo que se va; las cercas, la casa y el obraje que suben; los peones que baten el añil; el ganado",
+        "sostiene": [
+          {
+            "que": "encomiendas y epidemias que devastaron a los ch'orti' (sin cuerpos)",
+            "hecho": "oriente-h07"
+          },
+          {
+            "que": "ch'orti' obligados a trabajar de cargadores y peones de añil",
+            "hecho": "oriente-h28"
+          },
+          {
+            "que": "cargadores con bulto a la espalda",
+            "hecho": "visual-valle-h06"
+          },
+          {
+            "que": "haciendas con ganado y añil",
+            "hecho": "visual-valle-h07"
+          },
+          {
+            "que": "haciendas que crecen en Chiquimula y Jutiapa",
+            "hecho": "oriente-h12"
+          },
+          {
+            "que": "obraje de añil con pilas en grada",
+            "hecho": "visual-valle-h01"
+          },
+          {
+            "que": "dos peones baten el añil con palas",
+            "hecho": "visual-valle-h04"
+          },
+          {
+            "que": "valle seco de vegetación baja",
+            "hecho": "visual-valle-h08"
+          },
+          {
+            "que": "casa de hacienda, corrales y ranchos pequeños",
+            "hecho": "visual-valle-h10"
+          }
+        ]
+      },
+      "notas": "valleanil (b2) sin río (ninguna fuente colonial del oriente lo dice). Fases con la voz: vaciar (las epidemias: la gente del fondo se va, nadie cae) y haciendas (suben cercas, casa, corrales y obraje). Sin la fase laderas: el desplazamiento a las montañas es la lectura de González-Izás y la voz no la dice."
+    },
+    "camino": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "colinas",
+      "estilo": "contorno",
+      "sonido": "amb-pueblo",
+      "piezas": [
+        {
+          "id": "pueblo",
+          "tipo": "pueblovecino",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "lado_ciudad": "oriente",
+          "tamano": 1,
+          "manzanas": 6,
+          "epoca": 1763,
+          "ciudad": false,
+          "personas": 16,
+          "mulas": 4,
+          "carreta": false,
+          "familias": 8,
+          "lotes": 120,
+          "orden": "desde_ciudad",
+          "buses": 0,
+          "carros": 0,
+          "trazado": 1,
+          "llegado": 0,
+          "colonizado": 0,
+          "tamano_gente": 1.6,
+          "meson": true,
+          "recua": 6,
+          "recua_s": 1.2,
+          "cultivo": "milpa",
+          "semilla": 5
+        }
+      ],
+      "protagonista": "pueblo",
+      "escena": {
+        "que_pasa": "Por el camino real pasa una recua de mulas con sus arrieros; en el pueblo de indios junto al camino hay un mesón para arrieros, y familias ladinas llegan y se quedan.",
+        "quien": "arrieros, familias ladinas que llegan, la gente del pueblo en la plaza",
+        "con_que": "mulas con carga, mesón, plaza, iglesia, cabildo",
+        "se_mueve": "la recua que pasa de largo; la columna de familias que entra por el camino y dobla a la plaza",
+        "sostiene": [
+          {
+            "que": "caravanas por los caminos reales hacia el Golfo Dulce",
+            "hecho": "oriente-h16"
+          },
+          {
+            "que": "plaza del pueblo de indios con cabildo, cruz, iglesia y ranchos genéricos",
+            "hecho": "visual-camino-h01"
+          },
+          {
+            "que": "mesón a la entrada del pueblo",
+            "hecho": "visual-camino-h02"
+          },
+          {
+            "que": "forma del mesón, genérica",
+            "hecho": "visual-camino-h03"
+          },
+          {
+            "que": "recua de mulas con arrieros",
+            "hecho": "visual-camino-h04"
+          },
+          {
+            "que": "milpa alrededor del pueblo",
+            "hecho": "visual-camino-h06"
+          },
+          {
+            "que": "familias ladinas que llegan y se establecen",
+            "hecho": "oriente-h13"
+          },
+          {
+            "que": "los pueblos del camino recibían ladinos y perdían su idioma (Luján-Muñoz, atribuido)",
+            "hecho": "oriente-h27"
+          },
+          {
+            "que": "cuántas mulas, arrieros y familias",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "pueblovecino (b3) en 1763 con mesón, recua y milpa: la recua pasa frente al mesón y sigue de largo (recua_s = segundo de la frase de las recuas; en el guion se ancla a su frase); fase «llegan»: las familias entran por el camino real y doblan a la plaza. Pueblo genérico, no Ipala. Las mulas y las familias ilustran, no cuentan."
+    },
+    "orientehoy": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "noche",
+      "exageracion": 5,
+      "lugares": {
+        "olopa": {
+          "lon": -89.3162,
+          "lat": 14.6992,
+          "nombre": "Olopa"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "deptos-oriente",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "mas_es_peor",
+          "inicio": "pintado",
+          "valores": {
+            "gt01": 13.3,
+            "gt02": 1.5,
+            "gt03": 40.2,
+            "gt04": 78.2,
+            "gt05": 5.1,
+            "gt06": 2.0,
+            "gt07": 96.4,
+            "gt08": 98.0,
+            "gt09": 50.9,
+            "gt10": 38.1,
+            "gt11": 15.0,
+            "gt12": 30.8,
+            "gt13": 65.0,
+            "gt14": 89.2,
+            "gt15": 60.0,
+            "gt16": 92.9,
+            "gt17": 30.2,
+            "gt18": 28.2,
+            "gt19": 1.9,
+            "gt20": 26.8,
+            "gt21": 7.3,
+            "gt22": 1.0
+          }
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "grosor": 0.8
+        },
+        {
+          "id": "oriente",
+          "tipo": "luces",
+          "encendidas": false,
+          "lugares": [
+            "ipala",
+            "jocotan",
+            "camotan",
+            "olopa"
+          ]
+        }
+      ],
+      "protagonista": "oriente",
+      "mapa_razon": "Lo contado es el territorio del oriente: Ipala, que ya hablaba castellano en 1750, y los pueblos ch'orti' de Jocotán, Camotán y Olopa; desde arriba se ve qué luz se apaga y cuáles siguen en el mismo oriente.",
+      "notas": "Entra desde camino por acercamiento sobre Ipala. Se enciende Ipala (1750), se apaga (21 de 22,413) y en el cierre se encienden Jocotán, Camotán y Olopa. Olopa va en lugares con las coordenadas de oriente-lugar-olopa. Lleva pintado el % de población maya por departamento (la misma serie mapa-c74 a c95 del mundo mapa, INE Censo 2018) para ubicar a Ipala en el oriente, y los ríos de fondo."
+    }
+  },
+  "tramos": [
+    {
+      "id": "sierra-1",
+      "mundo": "sierra",
+      "desde": 0.0,
+      "hasta": 5.6333,
+      "camara": [
+        {
+          "mira": "sierra.aldea-1",
+          "dist_m": 370,
+          "azimut": -25,
+          "elevacion": 32,
+          "t": 0.0
+        },
+        {
+          "mira": "sierra.madre",
+          "azimut": 20,
+          "elevacion": 38,
+          "dist_m": 980,
+          "t": 5.0333
+        },
+        {
+          "mira": "sierra.madre",
+          "azimut": 20,
+          "elevacion": 38,
+          "dist_m": 1430.1757,
+          "t": 5.6333
+        },
+        {
+          "mira": "sierra.madre",
+          "azimut": 20,
+          "elevacion": 38,
+          "dist_m": 1622.2228,
+          "t": 5.8333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 5.4,
+          "tipo": "trazar",
+          "trazo": "ruta",
+          "sfx": "pulso"
+        },
+        {
+          "t": 0.0,
+          "dur": 0.5,
+          "tipo": "aparecer",
+          "pieza": "caminante"
+        }
+      ]
+    },
+    {
+      "id": "mapa-2",
+      "mundo": "mapa",
+      "desde": 5.6333,
+      "hasta": 30.2667,
+      "camara": [
+        {
+          "mira": "huehuetenango",
+          "dist_km": 95.2095,
+          "azimut": 0,
+          "elevacion": 55,
+          "t": 5.4333
+        },
+        {
+          "mira": "huehuetenango",
+          "dist_km": 107.9944,
+          "azimut": 0,
+          "elevacion": 55,
+          "t": 5.6333
+        },
+        {
+          "mira": "huehuetenango",
+          "dist_km": 230,
+          "azimut": 0,
+          "elevacion": 55,
+          "t": 6.8333
+        },
+        {
+          "mira": "jutiapa",
+          "dist_km": 930,
+          "azimut": 0,
+          "elevacion": 52,
+          "t": 10.9
+        },
+        {
+          "mira": "jutiapa",
+          "dist_km": 930,
+          "azimut": 0,
+          "elevacion": 52,
+          "para": true,
+          "t": 21.4667
+        },
+        {
+          "mira": "san-pedro-soloma",
+          "dist_km": 140,
+          "azimut": 10,
+          "elevacion": 50,
+          "t": 27.4333
+        },
+        {
+          "mira": "san-pedro-soloma",
+          "dist_km": 140.0,
+          "azimut": 10,
+          "elevacion": 50,
+          "t": 29.0667
+        },
+        {
+          "mira": "san-pedro-soloma",
+          "dist_km": 65.7357,
+          "azimut": 10,
+          "elevacion": 50,
+          "t": 30.2667
+        },
+        {
+          "mira": "san-pedro-soloma",
+          "dist_km": 57.9536,
+          "azimut": 10,
+          "elevacion": 50,
+          "t": 30.4667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "deptos",
+          "accion": "encender",
+          "unidades": [
+            "gt13"
+          ],
+          "sfx": "lampara",
+          "t": 5.6333
+        },
+        {
+          "dur": 3.5,
+          "tipo": "mapear",
+          "pieza": "deptos",
+          "accion": "pintar",
+          "orden": "oeste-este",
+          "sfx": "marcador",
+          "t": 9.6
+        },
+        {
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "deptos",
+          "accion": "encender",
+          "unidades": [
+            "gt13"
+          ],
+          "sfx": "foco",
+          "t": 22.0333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "huehuetenango",
+          "texto": "Huehuetenango",
+          "t": 5.8333,
+          "hasta": 11.3
+        },
+        {
+          "lugar": "totonicapan",
+          "texto": "Totonicapán",
+          "t": 12.8333,
+          "hasta": 18.2
+        },
+        {
+          "lugar": "jutiapa",
+          "texto": "Jutiapa",
+          "t": 15.6,
+          "hasta": 18.2
+        },
+        {
+          "lugar": "san-pedro-soloma",
+          "texto": "Soloma",
+          "sub": "La cuna, según Kaufman",
+          "t": 27.2,
+          "hasta": 29.2
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "huehuetenango"
+          ],
+          "radio_m": 30000,
+          "periodo_s": 1.2,
+          "anillos": 2,
+          "t": 19.3,
+          "hasta": 20.9
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "jutiapa"
+          ],
+          "radio_m": 30000,
+          "periodo_s": 1.2,
+          "anillos": 2,
+          "t": 20.0,
+          "hasta": 21.6
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "san-pedro-soloma"
+          ],
+          "radio_m": 12000,
+          "periodo_s": 1.4,
+          "anillos": 2,
+          "t": 27.2,
+          "hasta": 30.0667
+        }
+      ],
+      "transicion": "acercamiento"
+    },
+    {
+      "id": "cuna-3",
+      "mundo": "cuna",
+      "desde": 30.2667,
+      "hasta": 50.9667,
+      "camara": [
+        {
+          "mira": "cuna.madre",
+          "azimut": 20,
+          "elevacion": 40,
+          "dist_m": 2174.1537,
+          "t": 30.0667
+        },
+        {
+          "mira": "cuna.madre",
+          "azimut": 20,
+          "elevacion": 40,
+          "dist_m": 1916.7662,
+          "t": 30.2667
+        },
+        {
+          "mira": "cuna.madre",
+          "azimut": 20,
+          "elevacion": 40,
+          "dist_m": 900,
+          "t": 31.4667
+        },
+        {
+          "mira": "cuna.madre",
+          "dist_m": 1150,
+          "azimut": 35,
+          "elevacion": 44,
+          "t": 34.9333
+        },
+        {
+          "mira": [
+            -135.0,
+            19.3
+          ],
+          "dist_m": 650,
+          "azimut": 30,
+          "elevacion": 38,
+          "t": 39.1667
+        },
+        {
+          "mira": "cuna.madre",
+          "azimut": 45,
+          "elevacion": 46,
+          "dist_m": 1050,
+          "t": 43.8333
+        },
+        {
+          "mira": "cuna.madre",
+          "azimut": 60,
+          "elevacion": 52,
+          "dist_m": 1200,
+          "t": 50.5
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 5.5,
+          "tipo": "fase",
+          "pieza": "cuna",
+          "nombre": "bajar",
+          "de": 0,
+          "a": 1,
+          "sfx": "hojas",
+          "t": 31.2667
+        },
+        {
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "cuna",
+          "nombre": "separar",
+          "de": 0,
+          "a": 1,
+          "t": 37.4667
+        },
+        {
+          "dur": 2.6,
+          "tipo": "fase",
+          "pieza": "cuna",
+          "nombre": "partir",
+          "de": 0,
+          "a": 1,
+          "t": 42.5333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "cuna.tierra-alta",
+          "texto": "Tierra alta",
+          "sub": "Esquema",
+          "t": 30.5,
+          "hasta": 32.9667
+        },
+        {
+          "lugar": "cuna.valle-norte",
+          "texto": "Norte",
+          "t": 31.7333,
+          "hasta": 34.7333
+        },
+        {
+          "lugar": "cuna.valle-este",
+          "texto": "Este",
+          "t": 32.4,
+          "hasta": 35.4
+        },
+        {
+          "lugar": "cuna.valle-oeste",
+          "texto": "Oeste",
+          "t": 33.0,
+          "hasta": 36.0
+        },
+        {
+          "lugar": "cuna.aldea-1",
+          "texto": "Cada color, un idioma",
+          "t": 38.9,
+          "hasta": 46.0
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "cuna.aldea-1",
+            "cuna.aldea-3",
+            "cuna.aldea-5"
+          ],
+          "radio_m": 60,
+          "periodo_s": 1.2,
+          "anillos": 2,
+          "t": 48.3333,
+          "hasta": 50.3333
+        }
+      ],
+      "transicion": "acercamiento"
+    },
+    {
+      "id": "valle-4",
+      "mundo": "valle",
+      "desde": 50.9667,
+      "hasta": 62.9667,
+      "camara": [
+        {
+          "mira": "valle.valle",
+          "azimut": 15,
+          "elevacion": 32,
+          "dist_m": 600,
+          "t": 50.9667
+        },
+        {
+          "mira": [
+            -7.5,
+            36.0
+          ],
+          "azimut": 30,
+          "elevacion": 36,
+          "dist_m": 140,
+          "t": 54.0333
+        },
+        {
+          "mira": [
+            -30.0,
+            -12.0
+          ],
+          "dist_m": 150,
+          "azimut": 10,
+          "elevacion": 42,
+          "t": 56.3333
+        },
+        {
+          "mira": "valle.obraje",
+          "azimut": 25,
+          "elevacion": 32,
+          "dist_m": 130,
+          "t": 58.1667
+        },
+        {
+          "mira": "valle.obraje",
+          "azimut": 40,
+          "elevacion": 24,
+          "dist_m": 75,
+          "t": 60.7
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 0.6,
+          "tipo": "fase",
+          "pieza": "valle",
+          "nombre": "cargadores",
+          "de": 0,
+          "a": 0.05,
+          "sfx": "grave",
+          "t": 50.9667
+        },
+        {
+          "dur": 4.0,
+          "tipo": "fase",
+          "pieza": "valle",
+          "nombre": "vaciar",
+          "de": 0,
+          "a": 1,
+          "t": 53.4333
+        },
+        {
+          "dur": 2.0,
+          "tipo": "fase",
+          "pieza": "valle",
+          "nombre": "haciendas",
+          "de": 0,
+          "a": 1,
+          "t": 56.3333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "valle.valle",
+          "texto": "Un valle del oriente",
+          "sub": "La colonia · esquema",
+          "t": 50.9667,
+          "hasta": 53.9667
+        }
+      ],
+      "transicion": "oscuro"
+    },
+    {
+      "id": "camino-5",
+      "mundo": "camino",
+      "desde": 62.9667,
+      "hasta": 74.3333,
+      "camara": [
+        {
+          "mira": "pueblo.meson",
+          "azimut": -35,
+          "elevacion": 20,
+          "dist_m": 72,
+          "t": 62.9667
+        },
+        {
+          "mira": "pueblo.camino-real",
+          "azimut": -62,
+          "elevacion": 24,
+          "dist_m": 130,
+          "t": 64.5333
+        },
+        {
+          "mira": [
+            88.3,
+            -14.2
+          ],
+          "dist_m": 345,
+          "azimut": -75,
+          "elevacion": 30,
+          "mira_lev_m": 1.5,
+          "t": 66.9667
+        },
+        {
+          "mira": [
+            88.3,
+            -14.2
+          ],
+          "dist_m": 380,
+          "azimut": -60,
+          "elevacion": 34,
+          "mira_lev_m": 1.5,
+          "t": 73.7333
+        },
+        {
+          "mira": [
+            88.3,
+            -14.2
+          ],
+          "dist_m": 554.5579,
+          "azimut": -60,
+          "elevacion": 34,
+          "mira_lev_m": 1.5,
+          "t": 74.3333
+        },
+        {
+          "mira": [
+            88.3,
+            -14.2
+          ],
+          "dist_m": 629.0252,
+          "azimut": -60,
+          "elevacion": 34,
+          "mira_lev_m": 1.5,
+          "t": 74.5333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 7.0,
+          "tipo": "fase",
+          "pieza": "pueblo",
+          "nombre": "llegan",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh",
+          "t": 66.9667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "pueblo.camino-real",
+          "texto": "Camino real",
+          "sub": "Pueblo de indios · esquema",
+          "t": 63.2333,
+          "hasta": 66.4667
+        },
+        {
+          "lugar": "pueblo.meson",
+          "texto": "Mesón",
+          "t": 64.2667,
+          "hasta": 67.2667
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "orientehoy-6",
+      "mundo": "orientehoy",
+      "desde": 74.3333,
+      "hasta": 95.0667,
+      "camara": [
+        {
+          "mira": "ipala",
+          "dist_km": 39.3256,
+          "azimut": 0,
+          "elevacion": 52,
+          "t": 74.1333
+        },
+        {
+          "mira": "ipala",
+          "dist_km": 44.6064,
+          "azimut": 0,
+          "elevacion": 52,
+          "t": 74.3333
+        },
+        {
+          "mira": "ipala",
+          "dist_km": 95,
+          "azimut": 0,
+          "elevacion": 52,
+          "t": 75.5333
+        },
+        {
+          "mira": "ipala",
+          "dist_km": 80,
+          "azimut": 5,
+          "elevacion": 52,
+          "t": 82.0
+        },
+        {
+          "mira": "ipala",
+          "dist_km": 50,
+          "azimut": 5,
+          "elevacion": 52,
+          "t": 91.5
+        },
+        {
+          "mira": [
+            -89.45,
+            14.84
+          ],
+          "dist_km": 110,
+          "azimut": 5,
+          "elevacion": 52,
+          "t": 92.7
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.5,
+          "tipo": "encender",
+          "lugares": [
+            "ipala"
+          ],
+          "sfx": "alfiler",
+          "t": 76.2
+        },
+        {
+          "dur": 2.0,
+          "tipo": "apagar",
+          "lugares": [
+            "ipala"
+          ],
+          "t": 88.2333
+        },
+        {
+          "dur": 1.8,
+          "tipo": "encender",
+          "lugares": [
+            "jocotan",
+            "camotan",
+            "olopa"
+          ],
+          "sfx": "lampara",
+          "t": 92.7
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ipala",
+          "texto": "Ipala",
+          "sub": "Chiquimula",
+          "t": 75.9667,
+          "hasta": 91.7
+        },
+        {
+          "lugar": "jocotan",
+          "texto": "Jocotán",
+          "t": 92.4333,
+          "hasta": 94.8
+        },
+        {
+          "lugar": "camotan",
+          "texto": "Camotán",
+          "alto": 190,
+          "t": 92.4333,
+          "hasta": 94.8
+        },
+        {
+          "lugar": "olopa",
+          "texto": "Olopa",
+          "alto": 120,
+          "t": 92.4333,
+          "hasta": 94.8
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "ipala"
+          ],
+          "radio_m": 7000,
+          "periodo_s": 1.3,
+          "anillos": 2,
+          "t": 75.9667,
+          "hasta": 78.5667
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "ipala"
+          ],
+          "radio_m": 4000,
+          "periodo_s": 1.6,
+          "anillos": 1,
+          "t": 87.9667,
+          "hasta": 89.7667
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "jocotan",
+            "camotan",
+            "olopa"
+          ],
+          "radio_m": 5000,
+          "periodo_s": 1.2,
+          "anillos": 2,
+          "t": 92.4333,
+          "hasta": 94.4333
+        }
+      ],
+      "transicion": "acercamiento"
+    },
+    {
+      "id": "sierra-7",
+      "mundo": "sierra",
+      "desde": 95.0667,
+      "hasta": 98.5333,
+      "camara": [
+        {
+          "mira": "sierra.aldea-1",
+          "dist_m": 370,
+          "azimut": -25,
+          "elevacion": 32,
+          "t": 95.0667
+        },
+        {
+          "mira": "sierra.aldea-1",
+          "dist_m": 370,
+          "azimut": -25,
+          "elevacion": 32,
+          "t": 95.7333
+        }
+      ],
+      "eventos": [],
+      "transicion": "fundido"
+    }
+  ]
+}

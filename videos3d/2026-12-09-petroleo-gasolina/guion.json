@@ -1,0 +1,1572 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "gasolinera",
+      "secuencia": 1,
+      "protagonista": "estacion",
+      "texto": "En Guatemala se saca petróleo, pero casi toda la gasolina viene de afuera.",
+      "titular": {
+        "kicker": "GUATEMALA · ESQUEMA",
+        "texto": "Hay petróleo, pero la gasolina viene de afuera"
+      },
+      "camara": [
+        {
+          "mira": "estacion.centro",
+          "azimut": 350,
+          "elevacion": 26,
+          "dist_m": 95
+        },
+        {
+          "al": "fin",
+          "mira": "estacion.tanques",
+          "azimut": 340,
+          "elevacion": 30,
+          "dist_m": 115
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "estacion.pipa"
+        },
+        {
+          "t": 0,
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "estacion",
+          "nombre": "descargar",
+          "de": 0,
+          "a": 1,
+          "sfx": "filtracion"
+        },
+        {
+          "t": 0.5,
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "estacion",
+          "nombre": "despachar",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "hechos_voz": [
+        "combustibles-h19"
+      ],
+      "n": 1,
+      "tipo": "gancho"
+    },
+    {
+      "n": 2,
+      "tipo": "dato",
+      "acto": 1,
+      "mundo": "gasolinera",
+      "secuencia": 1,
+      "texto": "En 2023, el país compró afuera el 99 % de los derivados del petróleo que consumió. ¿Y por qué no se hace aquí, si hay petróleo?",
+      "camara": [
+        {
+          "dice": "compró afuera",
+          "mira": "estacion.centro",
+          "azimut": 335,
+          "elevacion": 24,
+          "dist_m": 85
+        },
+        {
+          "dice": "¿Y por qué no se hace aquí, si hay petróleo?",
+          "mira": "estacion.centro",
+          "azimut": 325,
+          "elevacion": 30,
+          "dist_m": 105
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "compró afuera",
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "estacion",
+          "nombre": "despachar",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dice": "¿Y por qué no se hace aquí, si hay petróleo?",
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "estacion",
+          "nombre": "descargar",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "99 %",
+          "valor": "99 %",
+          "rotulo": "de los derivados que consumió · 2023",
+          "cifra": "combustibles-c03",
+          "fuente": "CEPAL"
+        }
+      ],
+      "hechos": [
+        "combustibles-h01",
+        "combustibles-h19"
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "dato",
+      "acto": 1,
+      "mundo": "crudo",
+      "secuencia": 2,
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "El crudo pesado de Guatemala salía de Petén por un tubo hasta el Caribe. Es pesado de verdad: 16 grados API y mucho azufre, y de un crudo así sale muy poca gasolina.",
+      "titular": {
+        "kicker": "EL CRUDO",
+        "texto": "Un campo petrolero en la selva de Petén"
+      },
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 30,
+          "elevacion": 34,
+          "dist_m": 420
+        },
+        {
+          "dice": "Es pesado de verdad",
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 15,
+          "elevacion": 18,
+          "dist_m": 260
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 0,
+          "elevacion": 14,
+          "dist_m": 220
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 6,
+          "tipo": "fase",
+          "pieza": "campo",
+          "nombre": "operar",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "16 grados API",
+          "valor": "16°",
+          "rotulo": "API · crudo pesado",
+          "cifra": "combustibles-c29",
+          "fuente": "CEPAL"
+        }
+      ],
+      "hechos": [
+        "combustibles-h21",
+        "oleoducto-h27",
+        "visual-crudo-h04"
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "dato",
+      "acto": 2,
+      "mundo": "asfalto",
+      "secuencia": 2,
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "En 2022, el 40 % del crudo de Perenco se volvía asfalto para las carreteras y el 60 % se exportaba.",
+      "titular": {
+        "kicker": "EL ASFALTO",
+        "texto": "Una carretera en obra"
+      },
+      "camara": [
+        {
+          "mira": "obra.obra",
+          "azimut": 28,
+          "elevacion": 24,
+          "dist_m": 200
+        },
+        {
+          "dice": "se volvía asfalto",
+          "mira": [
+            -26.5,
+            0.0
+          ],
+          "dist_m": 80.0,
+          "azimut": 40,
+          "elevacion": 18,
+          "mira_lev_m": 3.1
+        },
+        {
+          "al": "fin",
+          "mira": "obra.obra",
+          "azimut": 10,
+          "elevacion": 22,
+          "dist_m": 180
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "hasta_dice": "el 60 % se exportaba",
+          "tipo": "fase",
+          "pieza": "obra",
+          "nombre": "asfaltar",
+          "de": 0.15,
+          "a": 0.7
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "40 %",
+          "valor": "40 %",
+          "rotulo": "del crudo de Perenco, a asfalto · 2022",
+          "cifra": "combustibles-c38",
+          "fuente": "Prensa Libre",
+          "dura": 4.2
+        },
+        {
+          "dice": "el 60 % se exportaba",
+          "valor": "60 %",
+          "rotulo": "se exportaba · 2022",
+          "cifra": "combustibles-c39",
+          "fuente": "Prensa Libre"
+        }
+      ],
+      "hechos": [
+        "combustibles-h13",
+        "combustibles-h21",
+        "combustibles-h22"
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "dato",
+      "acto": 2,
+      "mundo": "refineria",
+      "secuencia": 3,
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Combustible sí se hizo aquí. En Escuintla, Texaco tuvo una refinería que abrió en 1965 y en 2002 refinaba unos 17,000 barriles diarios. No usaba el crudo de Petén: el suyo llegaba por barco.",
+      "titular": {
+        "kicker": "1965 – 2002",
+        "texto": "Refinería · Escuintla"
+      },
+      "camara": [
+        {
+          "mira": "planta.planta",
+          "azimut": 270,
+          "elevacion": 32,
+          "dist_m": 460
+        },
+        {
+          "dice": "refinaba unos 17,000 barriles diarios",
+          "mira": "planta.planta",
+          "azimut": 255,
+          "elevacion": 22,
+          "dist_m": 300
+        },
+        {
+          "dice": "No usaba el crudo de Petén",
+          "mira": "planta.entrada",
+          "azimut": 245,
+          "elevacion": 26,
+          "dist_m": 300
+        }
+      ],
+      "marcas": [],
+      "cifras": [
+        {
+          "dice": "1965",
+          "valor": "1965",
+          "rotulo": "abrió",
+          "cifra": "anio-1965",
+          "fuente": "Prensa Libre",
+          "dura": 3.1
+        },
+        {
+          "dice": "refinaba unos 17,000 barriles diarios",
+          "valor": "17,000",
+          "rotulo": "barriles diarios · 2002",
+          "cifra": "combustibles-c23"
+        }
+      ],
+      "hechos": [
+        "combustibles-h06",
+        "combustibles-h20",
+        "visual-refineria-h01",
+        "visual-refineria-h02"
+      ],
+      "eventos": [
+        {
+          "dice": "el suyo llegaba por barco",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "planta.entrada"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "dato",
+      "acto": 2,
+      "mundo": "refineria",
+      "secuencia": 3,
+      "texto": "En 2002 dejó de procesar y cerró. Texaco dijo que la planta era obsoleta y no era rentable. El viceministro de Energía dijo que le salía más barato importar el producto ya refinado.",
+      "camara": [
+        {
+          "dice": "dejó de procesar y cerró",
+          "mira": "planta.entrada",
+          "azimut": 238,
+          "elevacion": 26,
+          "dist_m": 320
+        },
+        {
+          "dice": "Texaco dijo que la planta era obsoleta",
+          "mira": "planta.planta",
+          "azimut": 225,
+          "elevacion": 30,
+          "dist_m": 420
+        },
+        {
+          "al": "fin",
+          "mira": "planta.planta",
+          "azimut": 215,
+          "elevacion": 36,
+          "dist_m": 520
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "dejó de procesar y cerró",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "planta",
+          "nombre": "apagar",
+          "de": 0,
+          "a": 1,
+          "sfx": "apagon"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2002",
+          "valor": "2002",
+          "rotulo": "dejó de procesar",
+          "cifra": "anio-2002",
+          "fuente": "CEPAL"
+        }
+      ],
+      "hechos": [
+        "combustibles-h05",
+        "combustibles-h07",
+        "combustibles-h08",
+        "combustibles-h09",
+        "combustibles-h20",
+        "visual-refineria-h09"
+      ],
+      "marcas": [
+        {
+          "dice": "Texaco dijo que la planta era obsoleta",
+          "lugar": "planta.planta",
+          "texto": "Texaco: obsoleta y no rentable",
+          "hasta_dice": "El viceministro de Energía dijo"
+        },
+        {
+          "dice": "El viceministro de Energía dijo",
+          "lugar": "planta.planta",
+          "texto": "Viceministro: más barato importar refinado",
+          "alto": 190
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "dato",
+      "acto": 2,
+      "mundo": "terminal",
+      "secuencia": 4,
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Desde entonces el combustible llega ya hecho. Buques tanque lo descargan en terminales de las dos costas.",
+      "titular": {
+        "kicker": "LA VUELTA",
+        "texto": "Una terminal en la costa"
+      },
+      "camara": [
+        {
+          "mira": "descarga.orilla",
+          "azimut": 290,
+          "elevacion": 36,
+          "dist_m": 600
+        },
+        {
+          "al": "fin",
+          "mira": [
+            73.0,
+            -208.2
+          ],
+          "dist_m": 250.0,
+          "azimut": 300,
+          "elevacion": 24,
+          "mira_lev_m": 12.0
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "descarga",
+          "nombre": "llegar",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "Buques tanque lo descargan",
+          "dur": 6,
+          "tipo": "fase",
+          "pieza": "descarga",
+          "nombre": "descargar",
+          "de": 0,
+          "a": 0.4
+        }
+      ],
+      "hechos": [
+        "combustibles-h07",
+        "visual-terminal-h01",
+        "visual-terminal-h02"
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "dato",
+      "acto": 3,
+      "mundo": "terminal",
+      "secuencia": 4,
+      "texto": "En 2023, el 86.6 % de los hidrocarburos que Guatemala importó vino de Estados Unidos. Lo más grande de esa cuenta: unos 17.5 millones de barriles de gasolinas y 14 millones de diésel.",
+      "camara": [
+        {
+          "mira": "descarga.barco",
+          "azimut": 300,
+          "elevacion": 28,
+          "dist_m": 220,
+          "dice": "vino de Estados Unidos"
+        },
+        {
+          "dice": "Lo más grande de esa cuenta",
+          "mira": "descarga.orilla",
+          "azimut": 280,
+          "elevacion": 34,
+          "dist_m": 450
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "hasta_dice": "14 millones de diésel",
+          "tipo": "fase",
+          "pieza": "descarga",
+          "nombre": "descargar",
+          "de": 0.4,
+          "a": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "86.6 %",
+          "valor": "86.6 %",
+          "rotulo": "de lo importado vino de EE.UU. · 2023",
+          "cifra": "combustibles-c07",
+          "fuente": "CEPAL",
+          "dura": 7.5
+        },
+        {
+          "dice": "17.5 millones de barriles de gasolinas",
+          "valor": "17.5 millones",
+          "rotulo": "de barriles de gasolinas · 2023",
+          "cifra": "combustibles-c04",
+          "fuente": "CEPAL",
+          "dura": 3.0
+        },
+        {
+          "dice": "14 millones de diésel",
+          "valor": "14 millones",
+          "rotulo": "de barriles de diésel · 2023",
+          "cifra": "combustibles-c05",
+          "fuente": "CEPAL",
+          "dura": 2.9
+        }
+      ],
+      "hechos": [
+        "combustibles-h02",
+        "combustibles-h03"
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "dato",
+      "acto": 3,
+      "mundo": "terminal",
+      "secuencia": 4,
+      "texto": "Solo en enero y febrero de 2025, importar derivados costó 780.6 millones de dólares.",
+      "camara": [
+        {
+          "mira": "descarga.salida",
+          "azimut": 270,
+          "elevacion": 26,
+          "dist_m": 140
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "de 2025",
+          "valor": "US$780.6M",
+          "rotulo": "de dólares · importar derivados · ene–feb 2025",
+          "cifra": "combustibles-c17",
+          "fuente": "DGH · Prensa Libre"
+        }
+      ],
+      "hechos": [
+        "combustibles-h17"
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "dato",
+      "acto": 3,
+      "mundo": "terminal",
+      "secuencia": 4,
+      "texto": "De esos tanques, las pipas lo llevan por carretera hasta las gasolineras: diésel, súper y regular.",
+      "camara": [
+        {
+          "mira": "descarga.salida",
+          "azimut": 230,
+          "elevacion": 24,
+          "dist_m": 130
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "las pipas lo llevan por carretera",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "descarga.salida"
+        }
+      ],
+      "hechos": [
+        "visual-pipas-h05",
+        "visual-pipas-h06",
+        "visual-terminal-h04"
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "resumen",
+      "acto": 3,
+      "mundo": "mapa",
+      "secuencia": 6,
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Así queda la ruta entera: pozos dentro de un parque nacional en Petén, un tubo que bajaba el crudo hasta el Caribe y hoy no lo lleva, y una gasolina que hace el camino al revés. Un crudo que casi no da gasolina y la única refinería, apagada en 2002.",
+      "camara": [
+        {
+          "mira": [
+            -90.2,
+            15.7
+          ],
+          "dist_km": 1320,
+          "azimut": 0,
+          "elevacion": 64
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.2,
+            15.7
+          ],
+          "dist_km": 1295,
+          "azimut": 0,
+          "elevacion": 60
+        },
+        {
+          "dice": "Un crudo que casi no da gasolina",
+          "mira": [
+            -90.3,
+            15.4
+          ],
+          "dist_km": 1100,
+          "azimut": 0,
+          "elevacion": 52
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "pozos dentro de un parque nacional en Petén",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "xan"
+        },
+        {
+          "dice": "un tubo que bajaba el crudo hasta el Caribe",
+          "dur": 3,
+          "tipo": "trazar",
+          "trazo": "oleo-trazo",
+          "sfx": "marcador"
+        },
+        {
+          "dice": "la única refinería",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "refineria-texaco"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "pozos dentro de un parque nacional en Petén",
+          "lugar": "xan",
+          "texto": "Pozos de Petén",
+          "sub": "Parque Nacional Laguna del Tigre"
+        },
+        {
+          "dice": "hasta el Caribe",
+          "lugar": "piedras-negras",
+          "texto": "Terminal en el Caribe",
+          "sub": "el tubo, hoy sin crudo"
+        },
+        {
+          "dice": "la única refinería",
+          "lugar": "refineria-texaco",
+          "texto": "Refinería · Escuintla",
+          "sub": "apagada"
+        }
+      ],
+      "cifras": [],
+      "hechos": [
+        "xan-h05",
+        "oleoducto-h27",
+        "oleoducto-h11",
+        "combustibles-h20",
+        "visual-crudo-h04"
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "mundo": "gasolinera",
+      "secuencia": 7,
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Por eso la ruta termina aquí: casi todo lo que entra al tanque ya viene refinado de afuera.",
+      "final": "Hay petróleo, pero casi todo lo del tanque se refinó afuera.",
+      "camara": [
+        {
+          "mira": "estacion.tanques",
+          "azimut": 340,
+          "elevacion": 30,
+          "dist_m": 110
+        },
+        {
+          "dice": "casi todo lo que entra al tanque",
+          "mira": "estacion.isla-1",
+          "azimut": 355,
+          "elevacion": 22,
+          "dist_m": 44
+        },
+        {
+          "al": "fin",
+          "mira": "estacion.centro",
+          "azimut": 350,
+          "elevacion": 26,
+          "dist_m": 95
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "estacion",
+          "nombre": "salir",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "hechos": [
+        "combustibles-h19",
+        "combustibles-h21"
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "contorno",
+    "elegido_por_usuario": true,
+    "confianza": "alta",
+    "razon": "Heredado de las partes 1 y 2 (la serie comparte estilo global, paleta y mapa; pedido del usuario) y además el que mejor cuenta esta idea: la refinería de Texaco y el crudo que salía son un tiempo que ya no existe, y la línea de tinta los deja como reconstrucción; la gasolinera, la terminal y las pipas, en la misma tinta, se leen como la lámina de una ruta y no como foto de una empresa real; en el mapa, la ida y la vuelta se leen como lámina que se traza. El segundo mejor era `dia` en la gasolinera y las pipas (el presente, con sol y sombra), pero partiría el video en dos lenguajes y rompería la unidad de la serie; `plano` dibujaría bien la refinería en corte, pero enfriaría las escenas con gente."
+  },
+  "idea_visual": "La ruta al revés: el crudo pesado de Petén salía hacia el mar y la gasolina vuelve ya hecha, del barco a la pipa y de la pipa a la manguera que llena el tanque de un carro; la única refinería que la hacía, en Escuintla, está apagada.",
+  "protagonista": "gasolinera",
+  "mundos": {
+    "gasolinera": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "estilo": "contorno",
+      "sonido": "amb-ciudad",
+      "protagonista": "estacion",
+      "piezas": [
+        {
+          "id": "estacion",
+          "tipo": "gasolinera",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "islas": 3,
+          "carros": 4,
+          "personas": 5,
+          "corte": true,
+          "pipa": true,
+          "ciclo": true,
+          "semilla": 1
+        },
+        {
+          "id": "barrio",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.5,
+          "radio_m": 260,
+          "semilla": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "carros cargan combustible en una gasolinera cualquiera de ciudad; una pipa descarga a los tanques bajo tierra",
+        "quien": "despachadores y conductores genéricos (≥ 2, sin rostro)",
+        "con_que": "islas de bombas con mangueras, techo, tanques enterrados, pipa",
+        "se_mueve": "carros que entran y salen, la manguera que despacha, la pipa que descarga",
+        "sostiene": [
+          {
+            "que": "estación con marquesina, islas de bombas y tanques",
+            "hecho": "visual-gasolinera-h01"
+          },
+          {
+            "que": "la manguera llena el tanque del carro",
+            "hecho": "visual-gasolinera-h02"
+          },
+          {
+            "que": "la pipa descarga en la estación",
+            "hecho": "visual-gasolinera-h03"
+          },
+          {
+            "que": "sin marca, color ni logo; tanques en corte como convención",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Abre el video (gancho en el cuadro 0: la manguera llena un tanque) y vuelve en el cierre (C3D13). Aviso «Esquema»."
+    },
+    "crudo": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-selva",
+      "protagonista": "campo",
+      "piezas": [
+        {
+          "id": "campo",
+          "tipo": "campopetrolero",
+          "lugar": [
+            0,
+            0
+          ],
+          "corte": true,
+          "pozos": 8,
+          "bombas": true,
+          "personas": 3,
+          "camion": true,
+          "faldon_m": 200,
+          "semilla": 3
+        }
+      ],
+      "escena": {
+        "que_pasa": "un campo petrolero en selva baja saca crudo pesado (16° API) que corre hacia la salida del tubo",
+        "quien": "operarios genéricos (≥ 2)",
+        "con_que": "balancines, tanques, camión",
+        "se_mueve": "los balancines cabecean y el crudo corre en pulsos hacia la salida",
+        "sostiene": [
+          {
+            "que": "campo en selva y humedal, pozos desperdigados, sin rótulo Xan",
+            "hecho": "visual-crudo-h01"
+          },
+          {
+            "que": "el crudo sale del campo por el tubo hacia el Caribe",
+            "hecho": "oleoducto-h27"
+          },
+          {
+            "que": "crudo pesado 16° API con mucho azufre",
+            "hecho": "combustibles-h21"
+          },
+          {
+            "que": "el crudo pesado rinde muy poca gasolina",
+            "hecho": "visual-crudo-h04"
+          },
+          {
+            "que": "balancines, operarios y el camión",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Recordatorio en UNA frase de lo que contaron las partes 1 y 2 (el crudo de Petén y su tubo al Caribe). Es un campo genérico: no se rotula «Xan» (pedido: «el crudo pesado de Guatemala»)."
+    },
+    "asfalto": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "estilo": "contorno",
+      "sonido": "amb-campo",
+      "protagonista": "obra",
+      "piezas": [
+        {
+          "id": "obra",
+          "tipo": "asfaltado",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "largo_m": 160,
+          "avance": 0.15,
+          "pipa": true,
+          "personas": 6,
+          "rastrillos": false,
+          "semilla": 3
+        }
+      ],
+      "escena": {
+        "que_pasa": "una cuadrilla tiende asfalto en una carretera: la pipa riega la liga, el volteo vacía la mezcla en la tolva, la pavimentadora tiende y la aplanadora compacta",
+        "quien": "cuadrilla genérica (≥ 2)",
+        "con_que": "pipa de liga, volteo, pavimentadora, aplanadora",
+        "se_mueve": "el tramo asfaltado avanza; la aplanadora va y viene",
+        "sostiene": [
+          {
+            "que": "el volteo descarga mezcla caliente en la tolva",
+            "hecho": "visual-asfalto-h01"
+          },
+          {
+            "que": "la pavimentadora tiende la capa",
+            "hecho": "visual-asfalto-h02"
+          },
+          {
+            "que": "la pipa riega la liga delante",
+            "hecho": "visual-asfalto-h03"
+          },
+          {
+            "que": "la aplanadora va y viene detrás",
+            "hecho": "visual-asfalto-h04"
+          },
+          {
+            "que": "en 2022, 40 % del crudo de Perenco iba a asfalto y 60 % se exportaba",
+            "hecho": "combustibles-h13"
+          },
+          {
+            "que": "la carretera y la cuadrilla",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "refineria": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-fabrica",
+      "protagonista": "planta",
+      "piezas": [
+        {
+          "id": "planta",
+          "tipo": "refineria",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "torres": 1,
+          "tanques": 6,
+          "personas": 6,
+          "operando": true,
+          "apagada": false,
+          "semilla": 1
+        },
+        {
+          "id": "entorno",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 700,
+          "semilla": 4
+        }
+      ],
+      "escena": {
+        "que_pasa": "la refinería de Texaco, km 64.5 de la antigua carretera a Puerto Quetzal, procesa crudo de 1965 a 2002 y se apaga",
+        "quien": "operarios genéricos (≥ 2), sin contarlos",
+        "con_que": "torres de destilación, hornos, tanques, tubería, antorcha",
+        "se_mueve": "humo y antorcha encendidos, pulsos por la tubería; en el cierre todo se apaga y queda quieto",
+        "sostiene": [
+          {
+            "que": "planta tierra adentro en Escuintla, sin mar",
+            "hecho": "visual-refineria-h01"
+          },
+          {
+            "que": "ducto de entrada del crudo traído por barco",
+            "hecho": "visual-refineria-h02"
+          },
+          {
+            "que": "una sola torre atmosférica, tanques y unidades menores",
+            "hecho": "visual-refineria-h03"
+          },
+          {
+            "que": "operarios genéricos",
+            "hecho": "visual-refineria-h07"
+          },
+          {
+            "que": "se apaga en 2002",
+            "hecho": "combustibles-h20"
+          },
+          {
+            "que": "humo y antorcha de una planta operando",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Rótulo genérico «Refinería · Escuintla» por la verificación de lugar combustibles-lugar-refineria-texaco; el aspecto es genérico hasta la referencia visual."
+    },
+    "terminal": {
+      "escala": "esquema",
+      "receta": "costa",
+      "estilo": "contorno",
+      "sonido": "amb-costa",
+      "protagonista": "descarga",
+      "piezas": [
+        {
+          "id": "descarga",
+          "tipo": "terminalpetrolera",
+          "lugar": [
+            0,
+            -200
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "tanques": 6,
+          "barco": true,
+          "cargando": false,
+          "personas": 4,
+          "semilla": 7,
+          "sentido": "descargar",
+          "llegar": 0,
+          "descargar": 0,
+          "nivel": 0.15,
+          "pipas": 0
+        },
+        {
+          "id": "pipa-1",
+          "tipo": "actor",
+          "objeto": "pipa",
+          "pose": "rodar",
+          "claves": [
+            {
+              "t": 95.83,
+              "dice": "las pipas lo llevan por carretera",
+              "s": 0
+            },
+            {
+              "t": 100.6,
+              "dice": "súper y regular",
+              "s": 50
+            }
+          ],
+          "puntos": [
+            [
+              -216,
+              -223
+            ],
+            [
+              -208,
+              -250
+            ],
+            [
+              -208,
+              -258
+            ],
+            [
+              -227,
+              -258
+            ]
+          ],
+          "lev_m": 5.12
+        },
+        {
+          "id": "pipa-2",
+          "tipo": "actor",
+          "objeto": "pipa",
+          "pose": "rodar",
+          "claves": [
+            {
+              "t": 97.1,
+              "dice": "por carretera",
+              "s": 0
+            },
+            {
+              "t": 100.6,
+              "dice": "súper y regular",
+              "s": 38
+            }
+          ],
+          "puntos": [
+            [
+              -202,
+              -223
+            ],
+            [
+              -202,
+              -258
+            ],
+            [
+              -227,
+              -258
+            ]
+          ],
+          "lev_m": 5.12
+        },
+        {
+          "id": "pipa-3",
+          "tipo": "actor",
+          "objeto": "pipa",
+          "pose": "rodar",
+          "claves": [
+            {
+              "t": 98.0,
+              "dice": "hasta las gasolineras",
+              "s": 0
+            },
+            {
+              "t": 100.6,
+              "dice": "súper y regular",
+              "s": 26
+            }
+          ],
+          "puntos": [
+            [
+              -188,
+              -223
+            ],
+            [
+              -188,
+              -258
+            ],
+            [
+              -227,
+              -258
+            ]
+          ],
+          "lev_m": 5.12
+        }
+      ],
+      "escena": {
+        "que_pasa": "un buque tanque atraca y descarga combustible ya refinado a los tanques de una terminal en la costa",
+        "quien": "operarios genéricos del muelle (≥ 2)",
+        "con_que": "buque tanque, conducto de descarga, tanques y pipas",
+        "se_mueve": "el barco llega, los pulsos van del barco a los tanques, los tanques se llenan y las pipas salen de la terminal por la carretera",
+        "sostiene": [
+          {
+            "que": "buque tanque genérico que atraca y descarga",
+            "hecho": "visual-terminal-h01"
+          },
+          {
+            "que": "descarga, tanques y luego pipas",
+            "hecho": "visual-terminal-h04"
+          },
+          {
+            "que": "conducto genérico del barco a los tanques",
+            "hecho": "visual-terminal-h05"
+          },
+          {
+            "que": "tanques cilíndricos separados (número ilustrativo)",
+            "hecho": "visual-terminal-h06"
+          },
+          {
+            "que": "86.6 % de lo importado vino de EE.UU. en 2023",
+            "hecho": "combustibles-h03"
+          },
+          {
+            "que": "terminal sin nombre ni marca",
+            "generico": true
+          },
+          {
+            "que": "las pipas salen cargadas de la terminal hacia las gasolineras",
+            "hecho": "visual-pipas-h05"
+          }
+        ]
+      },
+      "notas": "Terminal genérica sin puerto ni marca; los pulsos van del barco a los tanques."
+    },
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 10,
+      "estilo": "contorno",
+      "protagonista": "oleo-trazo",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "hasta_orden": 3,
+          "grosor": 2.2
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos",
+          "orilla": true
+        },
+        {
+          "id": "oleo-trazo",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.7778,
+              17.5338
+            ],
+            [
+              -90.1685,
+              16.3328
+            ],
+            [
+              -90.04164,
+              15.86389
+            ],
+            [
+              -88.6118,
+              15.6866
+            ]
+          ],
+          "color": "acento",
+          "ancho_px": 12,
+          "brillo": true
+        }
+      ],
+      "lugares": {
+        "xan": {
+          "nombre": "Campo Xan",
+          "lon": -90.7778,
+          "lat": 17.5338
+        },
+        "piedras-negras": {
+          "nombre": "Terminal Piedras Negras",
+          "lon": -88.6118,
+          "lat": 15.6866
+        },
+        "refineria-texaco": {
+          "nombre": "Antigua refinería Texaco",
+          "lon": -90.7889,
+          "lat": 13.9334
+        }
+      },
+      "mapa_razon": "La serie entera es una ruta que cruza el país: el crudo bajaba de Petén por un tubo al Caribe y el combustible ya hecho entra por la costa; ese ida y vuelta de lado a lado solo se entiende desde arriba.",
+      "notas": "El mismo mundo de país de las partes 1 y 2 (set guatemala, relieve x10, frontera con vecinos, ríos de orden 3, lagunas con orilla; trazo del oleoducto de la parte 2, aviso «Traza esquemática»). La entrada del combustible se dibuja solo con un punto de entrada verificado (dudas_visuales); si no lo hay, el mapa muestra la ida y la vuelta se cuenta en la terminal. Pie: OpenStreetMap, Natural Earth."
+    }
+  },
+  "pie": "Fuentes: CEPAL, MEM, DGH, Prensa Libre · Mapa: OpenStreetMap, Natural Earth, Mapzen · Esquema genérico",
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g1",
+    "familia": "revelacion",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala se saca petróleo, pero casi toda la gasolina viene de afuera. En 2023, el país compró afuera el 99 % de los derivados del petróleo que consumió. ¿Y por qué no se hace aquí, si hay petróleo? El crudo pesado de Guatemala salía de Petén por un tubo hasta el Caribe. Es pesado de verdad: 16 grados API y mucho azufre, y de un crudo así sale muy poca gasolina. En 2022, el 40 % del crudo de Perenco se volvía asfalto para las carreteras y el 60 % se exportaba. Combustible sí se hizo aquí. En Escuintla, Texaco tuvo una refinería que abrió en 1965 y en 2002 refinaba unos 17,000 barriles diarios. No usaba el crudo de Petén: el suyo llegaba por barco. En 2002 dejó de procesar y cerró. Texaco dijo que la planta era obsoleta y no era rentable. El viceministro de Energía dijo que le salía más barato importar el producto ya refinado. Desde entonces el combustible llega ya hecho. Buques tanque lo descargan en terminales de las dos costas. En 2023, el 86.6 % de los hidrocarburos que Guatemala importó vino de Estados Unidos. Lo más grande de esa cuenta: unos 17.5 millones de barriles de gasolinas y 14 millones de diésel. Solo en enero y febrero de 2025, importar derivados costó 780.6 millones de dólares. De esos tanques, las pipas lo llevan por carretera hasta las gasolineras: diésel, súper y regular. Así queda la ruta entera: pozos dentro de un parque nacional en Petén, un tubo que bajaba el crudo hasta el Caribe y hoy no lo lleva, y una gasolina que hace el camino al revés. Un crudo que casi no da gasolina y la única refinería, apagada en 2002. Por eso la ruta termina aquí: casi todo lo que entra al tanque ya viene refinado de afuera.",
+  "serie": {
+    "slug": "petroleo-guatemala",
+    "parte": 3,
+    "de": 3,
+    "titulo": "Por qué un país con petróleo importa toda su gasolina"
+  },
+  "promesa": {
+    "pregunta": "¿Por qué no se hace aquí la gasolina, si hay petróleo?",
+    "abre": 2,
+    "paga": 11
+  },
+  "no_afirmar": [
+    "«no hay refinería» como hecho: se dice que la única refinería se apagó en 2002",
+    "el motivo del cierre de Texaco como uno solo: va atribuido (Texaco, viceministro)",
+    "el día exacto del cierre en pantalla; marca o logo de Texaco",
+    "que la refinería procesaba crudo de Petén",
+    "el crudo como «el de Xan»: es el crudo pesado de Guatemala; sin rótulo Xan en el campo",
+    "que el crudo pesado no puede volverse gasolina: solo que rinde muy poca",
+    "el 40 % como cifra de hoy (es de 2022)",
+    "que todos los combustibles y lubricantes importados son gasolina",
+    "el 86.6 % como parte del consumo: es de lo importado",
+    "mezclar 41,469 (derivados) con 44,691 (con gas natural)",
+    "puerto de origen en EE.UU., ruta marítima, puerto de descarga o que llega solo por barco",
+    "nombre, marca o número de tanques de la terminal; tipo o bandera del buque",
+    "cuántas pipas hay, una carretera concreta o que el costo de importar es el del transporte",
+    "marca, color o logo de la gasolinera"
+  ],
+  "caption": {
+    "tiktok": "Gasolina importada: Guatemala saca petróleo, pero en 2023 compró afuera el 99 % de los derivados que consumió (CEPAL). Su crudo es pesado (16° API) y la refinería de Texaco en Escuintla dejó de procesar en 2002. Parte 3 de 3. Empieza por la Parte 1, fijada en mi perfil. #Guatemala #petróleo #gasolina #combustibles\n\nHay petróleo, pero casi todo lo del tanque se refinó afuera.",
+    "instagram": "Gasolina importada en Guatemala. En 2023 el país compró afuera el 99 % de los derivados del petróleo que consumió (CEPAL); el 86.6 % de lo importado vino de Estados Unidos.\n\nEl crudo nacional es pesado (16° API): en 2022, el 40 % del de Perenco iba a asfalto y el 60 % se exportaba. La refinería de Texaco en Escuintla operó de 1965 a 2002.\n\nParte 3 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\n#Guatemala #petróleo #gasolina #combustibles #refinería\n\nHay petróleo, pero casi todo lo del tanque se refinó afuera.",
+    "facebook": "Gasolina importada: Guatemala tiene petróleo, pero en 2023 importó el 99 % de los derivados que consumió (CEPAL). Solo en enero y febrero de 2025, importarlos costó US$780.6 millones (DGH). Parte 3 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nHay petróleo, pero casi todo lo del tanque se refinó afuera."
+  },
+  "palabra_clave": "gasolina importada",
+  "portada_t": "evento",
+  "ajustes": [
+    {
+      "fecha": "2026-12-09",
+      "escena": 9,
+      "elemento": "cifras:0",
+      "antes": {
+        "valor": "780.6 millones",
+        "rotulo": "de dólares · importar derivados · ene–feb 2025"
+      },
+      "cambios": {
+        "valor": "US$780.6M",
+        "rotulo": "millones de dólares · importar derivados · ene–feb 2025"
+      },
+      "quita": [],
+      "por": "cifra cabe en 9:16"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 9,
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "millones de dólares · importar derivados · ene–feb 2025"
+      },
+      "cambios": {
+        "rotulo": "de dólares · importar derivados · ene–feb 2025"
+      },
+      "quita": [],
+      "por": "rótulo sin repetir millones"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 2,
+      "quita": [],
+      "por": "C6 y 3C12 del crítico (probados)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "¿Y qué se hace, entonces, con el petróleo de aquí?"
+      },
+      "cambios": {
+        "frase": "¿Y por qué no se hace aquí, si hay petróleo?"
+      },
+      "anclas": [
+        "camara:1.dice",
+        "eventos:1.dice"
+      ]
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "quita": [],
+      "por": "C6 y 3C12 del crítico (probados)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "No se consumía en el país. En 2022"
+      },
+      "cambios": {
+        "frase": "En 2022"
+      },
+      "anclas": []
+    },
+    {
+      "elemento": "promesa",
+      "set": {
+        "pregunta": "¿Por qué no se hace aquí la gasolina, si hay petróleo?"
+      },
+      "por": "C6 del crítico: la promesa abre en 2 y paga en 11 (aplicar no admite promesa)",
+      "fecha": "2026-12-09",
+      "antes": {
+        "pregunta": "¿Qué se hace con el petróleo de aquí?"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 8,
+      "quita": [],
+      "por": "correccion critico: 3C12 e8, 3C10/3C14 e11, 3C11 e12",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Lo más grande de esa cuenta: 17.5 millones"
+      },
+      "cambios": {
+        "frase": "Lo más grande de esa cuenta: unos 17.5 millones"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 11,
+      "quita": [],
+      "por": "correccion critico: 3C12 e8, 3C10/3C14 e11, 3C11 e12",
+      "elemento": "camara:2",
+      "antes": null,
+      "cambios": {
+        "dice": "Un crudo que casi no da gasolina",
+        "mira": [
+          -90.3,
+          15.4
+        ],
+        "dist_km": 1100,
+        "azimut": 0,
+        "elevacion": 52
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 11,
+      "quita": [],
+      "por": "correccion critico: 3C12 e8, 3C10/3C14 e11, 3C11 e12",
+      "elemento": "eventos:1",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "marcador"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 12,
+      "quita": [],
+      "por": "correccion critico: 3C12 e8, 3C10/3C14 e11, 3C11 e12",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 70
+      },
+      "cambios": {
+        "dist_m": 44
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 12,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Por eso la ruta termina aquí: casi todo lo que entra al tanque ya viene refinado y pagado afuera.",
+        "final": "Hay petróleo, pero casi todo lo del tanque se refinó afuera."
+      },
+      "cambios": {
+        "texto": "Por eso la ruta termina aquí: casi todo lo que entra al tanque ya viene refinado y pagado afuera.",
+        "final": "Hay petróleo, pero casi todo lo del tanque se refinó afuera."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 8,
+      "quita": [],
+      "por": "correcciones del usuario: cifra de la escena 9 a tiempo y «y pagado afuera» fuera de la escena 12",
+      "elemento": "cifras:2",
+      "antes": {
+        "dura": 6.4
+      },
+      "cambios": {
+        "dura": 3.0
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 9,
+      "quita": [],
+      "por": "correcciones del usuario: cifra de la escena 9 a tiempo y «y pagado afuera» fuera de la escena 12",
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "780.6 millones de dólares"
+      },
+      "cambios": {
+        "dice": "importar derivados costó"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 12,
+      "quita": [],
+      "por": "correcciones del usuario: cifra de la escena 9 a tiempo y «y pagado afuera» fuera de la escena 12",
+      "elemento": "voz",
+      "antes": {
+        "frase": "casi todo lo que entra al tanque ya viene refinado y pagado afuera."
+      },
+      "cambios": {
+        "frase": "casi todo lo que entra al tanque ya viene refinado de afuera."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 1,
+      "elemento": "portada_encuadre",
+      "antes": {
+        "portada_encuadre": null
+      },
+      "cambios": {
+        "acercar": 0.7
+      },
+      "quita": [],
+      "por": "m599 portada vacía"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "m495 captions desde el guion final, cierre c1",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Gasolina importada: Guatemala saca petróleo, pero en 2023 compró afuera el 99 % de los derivados que consumió. Su crudo es pesado (16° API) y la refinería de Texaco en Escuintla se apagó en 2002. Parte 3 de 3. Empieza por la Parte 1, fijada en mi perfil. #Guatemala #petróleo #gasolina #combustibles",
+        "instagram": "Gasolina importada en Guatemala. En 2023 el país compró afuera el 99 % de los derivados del petróleo que consumió (CEPAL); el 86.6 % de lo importado vino de Estados Unidos.\n\nEl crudo nacional es pesado (16° API): en 2022, el 40 % del de Perenco iba a asfalto y el 60 % se exportaba. La refinería de Texaco en Escuintla operó de 1965 a 2002.\n\nParte 3 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\n#Guatemala #petróleo #gasolina #combustibles #refinería",
+        "facebook": "Gasolina importada: Guatemala tiene petróleo, pero en 2023 importó el 99 % de los derivados que consumió (CEPAL). Solo en enero y febrero de 2025, importarlos costó US$780.6 millones (DGH). Parte 3 de 3. Empieza por la Parte 1, fijada en mi perfil."
+      },
+      "cambios": {
+        "tiktok": "Gasolina importada: Guatemala saca petróleo, pero en 2023 compró afuera el 99 % de los derivados que consumió (CEPAL). Su crudo es pesado (16° API) y la refinería de Texaco en Escuintla dejó de procesar en 2002. Parte 3 de 3. Empieza por la Parte 1, fijada en mi perfil. #Guatemala #petróleo #gasolina #combustibles\n\nHay petróleo, pero casi todo lo del tanque se refinó afuera.",
+        "instagram": "Gasolina importada en Guatemala. En 2023 el país compró afuera el 99 % de los derivados del petróleo que consumió (CEPAL); el 86.6 % de lo importado vino de Estados Unidos.\n\nEl crudo nacional es pesado (16° API): en 2022, el 40 % del de Perenco iba a asfalto y el 60 % se exportaba. La refinería de Texaco en Escuintla operó de 1965 a 2002.\n\nParte 3 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\n#Guatemala #petróleo #gasolina #combustibles #refinería\n\nHay petróleo, pero casi todo lo del tanque se refinó afuera.",
+        "facebook": "Gasolina importada: Guatemala tiene petróleo, pero en 2023 importó el 99 % de los derivados que consumió (CEPAL). Solo en enero y febrero de 2025, importarlos costó US$780.6 millones (DGH). Parte 3 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nHay petróleo, pero casi todo lo del tanque se refinó afuera."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 8,
+      "quita": [],
+      "por": "corrección del usuario 1: la cifra de ene–feb 2025 toma la pantalla y no sigue «14 millones»",
+      "elemento": "cifras:2",
+      "antes": {
+        "dura": 3.0
+      },
+      "cambios": {
+        "dura": 2.9
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 9,
+      "quita": [],
+      "por": "corrección del usuario 1: la cifra de ene–feb 2025 toma la pantalla y no sigue «14 millones»",
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "importar derivados costó"
+      },
+      "cambios": {
+        "dice": "de 2025"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 5.1
+      },
+      "cambios": {
+        "dura": 4.2
+      },
+      "quita": [],
+      "por": "M3D5 con la voz real: 40 % y 60 % a la vez"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 8,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 8.5
+      },
+      "cambios": {
+        "dura": 7.5
+      },
+      "quita": [],
+      "por": "M3D5 con la voz real: 86.6 % y 17.5 millones a la vez"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 8,
+      "elemento": "cifras:1",
+      "antes": {
+        "dura": 3.7
+      },
+      "cambios": {
+        "dura": 3.0
+      },
+      "quita": [],
+      "por": "M3D5 con la voz real: 17.5 y 14 millones a la vez"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 8,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 7.5
+      },
+      "cambios": {
+        "dura": 7.5
+      },
+      "quita": [],
+      "por": "M3D5 con la voz real: 86.6 % y 17.5 millones a la vez"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 4.2
+      },
+      "cambios": {
+        "dura": 4.2
+      },
+      "quita": [],
+      "por": "M3D5 con la voz real: 40 % y 60 % a la vez"
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "portada_encuadre": {
+    "acercar": 0.7
+  },
+  "id": "video3d-petroleo-gasolina",
+  "slug": "petroleo-gasolina",
+  "tema": "Por qué Guatemala, un país con petróleo, importa toda su gasolina: no hay refinería que la produzca",
+  "fecha": "2026-12-09",
+  "paleta": "cacao",
+  "musica": "cacao-1",
+  "desde": "sesiones/video3d-petroleo-xan",
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 125.6,
+  "creditos_voz": 1902
+}

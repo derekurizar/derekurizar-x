@@ -129,6 +129,9 @@ la voz no describe lo que ya se ve.
   **sin mencionarlo**. **H37** (usuario, 2026-11-21): ni la voz, ni la pantalla, ni el cierre, ni los captions declaran
   lo que la investigación no encontró («nunca se ha publicado quién lo fundó», «tampoco se sabe si sigue abierto»,
   «ninguna fuente lo dice»): no suena a parte de la historia. `sin_respuesta` ya no vale.
+- **Un plan que cambió no se cuenta como lo que existe** (H38, 2026-12-08, capital-1776): si una escena ancla un hecho cuyo `desenlace`
+  dice que cambió (el digesto lo marca «↳ DESENLACE (cambió: la voz nombra …)»), la voz nombra lo que lo reemplazó antes
+  de unirlo con el presente («ese trazo sigue ahí»). `guion --check` falla si no.
 - **Personajes** (H18): cada persona u organización del digesto que no es el protagonista llega presentada en la voz
   de su primera mención (o la escena anterior) con una raíz de su `presentacion` («Mario Baldetti, hermano de la
   vicepresidenta»). Prefiere el nombre completo si un alias lo comparten dos personas.

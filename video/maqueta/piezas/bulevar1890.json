@@ -1,7 +1,7 @@
 {
  "tipo": "bulevar1890",
  "clase": "pieza",
- "cuando": "el Bulevar 30 de Junio de los 1890 sobre el trazo real de la Reforma: calzadas, aceras, jardines, estatuas, fuentes, el palacio al sur y quintas",
+ "cuando": "el Bulevar 30 de Junio de los 1890 sobre la Reforma: calzadas, jardines, estatuas, fuentes, quintas y el palacio al sur, con su extremo lleno",
  "parametros": {
   "desde": {
    "tipo": "lugar",
@@ -95,7 +95,49 @@
    "tipo": "bool",
    "requerido": false,
    "defecto": true,
-   "descripcion": "el palacio genérico de estilo renacimiento italiano al extremo sur (volumen declarado genérico: planta, pisos y remate no se afirman), con la explanada y el monumento ecuestre genérico al frente; se rompe por partes con `terremoto` (pieza: el id, lugares: [«<id>.palacio»])"
+   "descripcion": "el palacio genérico de estilo renacimiento italiano al extremo sur (volumen declarado genérico: planta, pisos y remate no se afirman), con la explanada y el monumento ecuestre genérico al frente; se rompe por partes con `terremoto` (pieza: el id, lugares: [«<id>.palacio»]; con «<id>.palacio-ala-este», «<id>.palacio-ala-oeste» y «<id>.palacio-frente» también caen sus pabellones y su frontón) y a su pie crecen montones de escombro genérico (adobe, ladrillo, repello y teja) que se quedan"
+  },
+  "estatua_ecuestre": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el monumento ecuestre genérico de bronce sobre su pedestal, en la explanada frente al palacio (con `palacio`); false lo quita"
+  },
+  "edificios_publicos": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "a los lados del último tramo, frente al palacio, tres edificios públicos grandes y genéricos (su forma no se afirma): el cuartel (manzana de dos pisos con patio de armas, pabellones de esquina y portada; a 30–120 m del extremo, a un lado), el hospital militar (bloque de entrada con pórtico, cuatro pabellones de un piso unidos por una galería y jardines, dentro de su tapia; a 65–185 m, al otro) y el instituto agrícola (casa de dos pisos con corredor de pilares, galera, huerto y campos de ensayo en surcos con gente que los trabaja; a 170–270 m). Publica los lugares «<id>.cuartel», «<id>.hospital» e «<id>.instituto»"
+  },
+  "quintas_sur": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 0,
+   "descripcion": "quintas aisladas de más alrededor del extremo del palacio (a sus lados y detrás), lejos de los edificios públicos; se suman a `quintas`"
+  },
+  "paseantes_explanada": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    30
+   ],
+   "defecto": 0,
+   "descripcion": "gente genérica en la explanada (con `palacio`; la ropa de `grupos_paseantes`): corros que conversan de pie, parejas que dan la vuelta a la estatua y grupos que llegan por el último tramo de las aceras, se detienen en la explanada mirando la estatua y se vuelven"
+  },
+  "carruajes_explanada": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 0,
+   "descripcion": "carruajes que bajan por su calzada, frenan y se detienen frente a la estatua ≈ 12 s, dan la media vuelta y se van por la otra (con `palacio`; el primero acaba de llegar en t = 0); se suman a `carruajes`, que pasan de largo"
   },
   "semilla": {
    "tipo": "entero",
@@ -132,13 +174,23 @@
   "quintas dispersas: casa de teja con corredor de horcones, tapia con portón, patio, huerto y galera",
   "carruajes de un caballo con su cochero, ruedas de rayos y faroles",
   "paseantes que caminan",
-  "grupos de 2 a 4 paseantes en las aceras, con sombrero y algunas con falda larga (genéricos), que pasean juntos o conversan de pie"
+  "grupos de 2 a 4 paseantes en las aceras, con sombrero y algunas con falda larga (genéricos), que pasean juntos o conversan de pie",
+  "con `edificios_publicos`: el cuartel genérico (manzana de dos pisos con patio de armas de tierra, azotea con pretil, pabellones de esquina, portada con frontón y portón en arco, ventanas con repisa)",
+  "con `edificios_publicos`: el hospital militar genérico (tapia con portón de reja, bloque de entrada de dos pisos con pórtico de columnas y frontón, cuatro pabellones de un piso con techo de teja, galería cubierta de horcones que los une, jardines con árboles, gente en la galería y a la puerta)",
+  "con `edificios_publicos`: el instituto agrícola genérico (casa de dos pisos con corredor de pilares y mirador, galera con heno, huerto, tres parcelas de surcos, seto y gente que trabaja la tierra)",
+  "con `paseantes_explanada`: corros que conversan en la explanada, parejas que dan la vuelta a la estatua y grupos que llegan por las aceras y se detienen",
+  "con `carruajes_explanada`: carruajes que llegan a la explanada, se detienen frente a la estatua y se van",
+  "con un `terremoto` que alcanza el palacio: montones de escombro de adobe, ladrillo, repello y teja al pie de sus muros"
  ],
- "animado": "los carruajes van y vienen por sus calzadas con el caballo al trote y las ruedas girando, entran y salen por las puntas; los paseantes caminan ida y vuelta por las aceras y el sendero, los grupos pasean juntos a paso lento o conversan de pie; el agua de las fuentes cae (todo función de t); de noche, ventanas del palacio y de las quintas y faroles de los carruajes encendidos",
+ "animado": "los carruajes van y vienen por sus calzadas con el caballo al trote y las ruedas girando, entran y salen por las puntas; los paseantes caminan ida y vuelta por las aceras y el sendero, los grupos pasean juntos a paso lento o conversan de pie; el agua de las fuentes cae; en la explanada, los corros conversan, las parejas dan la vuelta a la estatua, los grupos llegan por las aceras, se detienen y se vuelven, y los carruajes llegan, frenan, esperan y se van; en el instituto, gente que rastrilla y cosecha, y en el hospital, gente que va por la galería (todo función de t); con un terremoto que alcanza el palacio, el escombro crece a su pie y se queda; de noche, ventanas del palacio, de los edificios públicos y de las quintas y faroles de los carruajes encendidos",
  "gente": true,
  "poses": [
   "caminar",
-  "de_pie"
+  "de_pie",
+  "hablar",
+  "gesticular",
+  "rastrillar",
+  "cosechar"
  ],
  "distancia_m": [
   60,
@@ -149,7 +201,7 @@
   560,
   24
  ],
- "publica": "caminos «<id>» y «<id>.eje», «<id>.carruajes-1» (en el sentido del eje), «<id>.carruajes-2» (en contra), «<id>.peatones-este» y «<id>.peatones-oeste»; lugares «<id>.inicio», «<id>.jardin», «<id>.estatuas», «<id>.fuente-1» … «<id>.fuente-3» (las fuentes del jardín central, de desde a hacia), «<id>.estanque-1» y «<id>.estanque-2» (los de los jardines laterales), «<id>.palacio» y «<id>.plaza» (la explanada: el refugio de un terremoto). resaltar con `elemento`: palacio, jardin (también una fuente o un estanque), estatuas (en orden), inicio o una estatua",
+ "publica": "caminos «<id>» y «<id>.eje», «<id>.carruajes-1» (en el sentido del eje), «<id>.carruajes-2» (en contra), «<id>.peatones-este» y «<id>.peatones-oeste»; lugares «<id>.inicio», «<id>.jardin», «<id>.estatuas», «<id>.fuente-1» … «<id>.fuente-3» (las fuentes del jardín central, de desde a hacia), «<id>.estanque-1» y «<id>.estanque-2» (los de los jardines laterales), «<id>.palacio», «<id>.palacio-ala-este», «<id>.palacio-ala-oeste» y «<id>.palacio-frente» (sus pabellones de esquina y su cuerpo central: con los cuatro en los `lugares` de un `terremoto`, cae entero), «<id>.plaza» (la explanada: el refugio de un terremoto), «<id>.tramo-1» … «<id>.tramo-4» (el eje, de la fuente más cercana al palacio hasta la explanada, en partes iguales: para encuadrar de cerca el último tramo sin paneos largos) y, con `edificios_publicos`, «<id>.cuartel», «<id>.hospital» e «<id>.instituto». resaltar con `elemento`: palacio, jardin (también una fuente o un estanque), estatuas (en orden), inicio, una estatua o un edificio público (cuartel, hospital, instituto: los tres). Lee ctx.cuadro.sismo[<id>] del `terremoto` para su escombro",
  "ejemplo": {
   "id": "bulevar",
   "tipo": "bulevar1890",
@@ -168,6 +220,17 @@
   "palacio": true,
   "semilla": 1,
   "grupos_paseantes": 6,
-  "escala_gente": 1.5
+  "escala_gente": 1.5,
+  "estatua_ecuestre": true,
+  "edificios_publicos": true,
+  "quintas_sur": 3,
+  "paseantes_explanada": 18,
+  "carruajes_explanada": 3
+ },
+ "camara_prueba": {
+  "mira": "tramo-4",
+  "azimut": 194,
+  "elevacion": 20,
+  "dist": 170
  }
 }

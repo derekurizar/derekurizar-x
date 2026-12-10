@@ -1,0 +1,1748 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "plano",
+  "paleta": "atitlan",
+  "fps": 30,
+  "duracion_s": 82.4333,
+  "protagonista": "caldera",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "ATITLÁN · ESQUEMA",
+        "texto": "Atitlán no tiene salida al mar",
+        "hasta": 4.5667
+      },
+      {
+        "t": 51.9333,
+        "kicker": "SIN SALIDA AL MAR",
+        "texto": "¿Adónde se va el agua?",
+        "hasta": 63.8333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "75 mil-85 mil",
+        "rotulo": "años atrás",
+        "disputa": true,
+        "fuente": "USGS · Cisneros de León",
+        "t": 15.5667,
+        "hasta": 20.4667
+      },
+      {
+        "valor": "270 a 280",
+        "rotulo": "km³ de magma",
+        "fuente": "Rose et al. · USGS",
+        "t": 20.7333,
+        "hasta": 28.4
+      },
+      {
+        "valor": "3",
+        "rotulo": "volcanes dentro de la caldera",
+        "t": 39.3,
+        "hasta": 43.9667
+      },
+      {
+        "valor": "+300",
+        "rotulo": "metros de hondo",
+        "t": 44.7,
+        "hasta": 48.6
+      },
+      {
+        "valor": "300",
+        "rotulo": "metros bajo el fondo de hoy",
+        "t": 48.6667,
+        "hasta": 51.9333
+      },
+      {
+        "valor": "80",
+        "rotulo": "años tarda en renovarse",
+        "fuente": "Neher et al. 2021",
+        "t": 60.6333,
+        "hasta": 62.8333
+      },
+      {
+        "valor": "0.30",
+        "rotulo": "m menos · enero a octubre de 2025",
+        "t": 65.6333,
+        "hasta": 71.1333
+      },
+      {
+        "valor": "3",
+        "rotulo": "metros menos desde 2014",
+        "t": 72.7667,
+        "hasta": 74.9667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.126
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.169,
+        "end": 0.749
+      },
+      {
+        "text": "dos",
+        "start": 0.781,
+        "end": 0.982
+      },
+      {
+        "text": "ríos",
+        "start": 1.097,
+        "end": 1.372
+      },
+      {
+        "text": "entran",
+        "start": 1.456,
+        "end": 1.752
+      },
+      {
+        "text": "al",
+        "start": 1.826,
+        "end": 1.889
+      },
+      {
+        "text": "lago",
+        "start": 1.932,
+        "end": 2.195
+      },
+      {
+        "text": "de",
+        "start": 2.248,
+        "end": 2.312
+      },
+      {
+        "text": "Atitlán",
+        "start": 2.354,
+        "end": 2.828
+      },
+      {
+        "text": "y",
+        "start": 3.05,
+        "end": 3.155
+      },
+      {
+        "text": "ninguno",
+        "start": 3.219,
+        "end": 3.631
+      },
+      {
+        "text": "sale",
+        "start": 3.684,
+        "end": 3.926
+      },
+      {
+        "text": "al",
+        "start": 3.947,
+        "end": 4.011
+      },
+      {
+        "text": "mar.",
+        "start": 4.074,
+        "end": 4.433
+      },
+      {
+        "text": "Entonces,",
+        "start": 4.715,
+        "end": 5.518
+      },
+      {
+        "text": "¿adónde",
+        "start": 5.559,
+        "end": 6.066
+      },
+      {
+        "text": "se",
+        "start": 6.119,
+        "end": 6.203
+      },
+      {
+        "text": "va",
+        "start": 6.256,
+        "end": 6.351
+      },
+      {
+        "text": "el",
+        "start": 6.414,
+        "end": 6.489
+      },
+      {
+        "text": "agua?",
+        "start": 6.562,
+        "end": 6.9
+      },
+      {
+        "text": "Para",
+        "start": 7.153,
+        "end": 7.343
+      },
+      {
+        "text": "entenderlo",
+        "start": 7.364,
+        "end": 7.934
+      },
+      {
+        "text": "hay",
+        "start": 7.998,
+        "end": 8.082
+      },
+      {
+        "text": "que",
+        "start": 8.124,
+        "end": 8.188
+      },
+      {
+        "text": "mirar",
+        "start": 8.229,
+        "end": 8.451
+      },
+      {
+        "text": "debajo",
+        "start": 8.525,
+        "end": 8.905
+      },
+      {
+        "text": "del",
+        "start": 8.948,
+        "end": 9.064
+      },
+      {
+        "text": "lago.",
+        "start": 9.117,
+        "end": 9.655
+      },
+      {
+        "text": "Ahí",
+        "start": 10.1,
+        "end": 10.279
+      },
+      {
+        "text": "abajo",
+        "start": 10.332,
+        "end": 10.67
+      },
+      {
+        "text": "quedó",
+        "start": 10.723,
+        "end": 10.934
+      },
+      {
+        "text": "la",
+        "start": 10.986,
+        "end": 11.05
+      },
+      {
+        "text": "huella",
+        "start": 11.092,
+        "end": 11.356
+      },
+      {
+        "text": "de",
+        "start": 11.409,
+        "end": 11.462
+      },
+      {
+        "text": "un",
+        "start": 11.546,
+        "end": 11.609
+      },
+      {
+        "text": "volcán",
+        "start": 11.652,
+        "end": 12.085
+      },
+      {
+        "text": "que",
+        "start": 12.137,
+        "end": 12.211
+      },
+      {
+        "text": "explotó:",
+        "start": 12.253,
+        "end": 12.992
+      },
+      {
+        "text": "la",
+        "start": 13.34,
+        "end": 13.445
+      },
+      {
+        "text": "erupción",
+        "start": 13.477,
+        "end": 13.995
+      },
+      {
+        "text": "Los",
+        "start": 14.047,
+        "end": 14.164
+      },
+      {
+        "text": "Chocoyos.",
+        "start": 14.216,
+        "end": 14.955
+      },
+      {
+        "text": "Pasó",
+        "start": 15.251,
+        "end": 15.546
+      },
+      {
+        "text": "hace",
+        "start": 15.599,
+        "end": 15.789
+      },
+      {
+        "text": "entre",
+        "start": 15.821,
+        "end": 16.095
+      },
+      {
+        "text": "75",
+        "start": 16.137,
+        "end": 16.95
+      },
+      {
+        "text": "mil",
+        "start": 17.024,
+        "end": 17.245
+      },
+      {
+        "text": "y",
+        "start": 17.351,
+        "end": 17.415
+      },
+      {
+        "text": "85",
+        "start": 17.52,
+        "end": 18.301
+      },
+      {
+        "text": "mil",
+        "start": 18.354,
+        "end": 18.502
+      },
+      {
+        "text": "años,",
+        "start": 18.544,
+        "end": 18.997
+      },
+      {
+        "text": "según",
+        "start": 19.103,
+        "end": 19.398
+      },
+      {
+        "text": "los",
+        "start": 19.451,
+        "end": 19.567
+      },
+      {
+        "text": "geólogos.",
+        "start": 19.62,
+        "end": 20.285
+      },
+      {
+        "text": "Echó",
+        "start": 20.64,
+        "end": 20.936
+      },
+      {
+        "text": "entre",
+        "start": 20.989,
+        "end": 21.199
+      },
+      {
+        "text": "270",
+        "start": 21.231,
+        "end": 22.244
+      },
+      {
+        "text": "y",
+        "start": 22.276,
+        "end": 22.298
+      },
+      {
+        "text": "280",
+        "start": 22.339,
+        "end": 23.363
+      },
+      {
+        "text": "kilómetros",
+        "start": 23.406,
+        "end": 23.922
+      },
+      {
+        "text": "cúbicos",
+        "start": 24.08,
+        "end": 24.598
+      },
+      {
+        "text": "de",
+        "start": 24.65,
+        "end": 24.703
+      },
+      {
+        "text": "magma,",
+        "start": 24.767,
+        "end": 25.273
+      },
+      {
+        "text": "y",
+        "start": 25.431,
+        "end": 25.495
+      },
+      {
+        "text": "su",
+        "start": 25.559,
+        "end": 25.653
+      },
+      {
+        "text": "ceniza",
+        "start": 25.696,
+        "end": 26.17
+      },
+      {
+        "text": "llegó",
+        "start": 26.287,
+        "end": 26.582
+      },
+      {
+        "text": "hasta",
+        "start": 26.603,
+        "end": 26.761
+      },
+      {
+        "text": "el",
+        "start": 26.793,
+        "end": 26.836
+      },
+      {
+        "text": "Pacífico",
+        "start": 26.899,
+        "end": 27.469
+      },
+      {
+        "text": "y",
+        "start": 27.532,
+        "end": 27.553
+      },
+      {
+        "text": "el",
+        "start": 27.585,
+        "end": 27.638
+      },
+      {
+        "text": "Caribe.",
+        "start": 27.69,
+        "end": 28.271
+      },
+      {
+        "text": "Cuando",
+        "start": 28.526,
+        "end": 28.79
+      },
+      {
+        "text": "terminó,",
+        "start": 28.843,
+        "end": 29.318
+      },
+      {
+        "text": "quedó",
+        "start": 29.36,
+        "end": 29.635
+      },
+      {
+        "text": "una",
+        "start": 29.677,
+        "end": 29.877
+      },
+      {
+        "text": "olla",
+        "start": 29.983,
+        "end": 30.205
+      },
+      {
+        "text": "enorme",
+        "start": 30.278,
+        "end": 30.743
+      },
+      {
+        "text": "hundida",
+        "start": 30.764,
+        "end": 31.25
+      },
+      {
+        "text": "en",
+        "start": 31.292,
+        "end": 31.345
+      },
+      {
+        "text": "la",
+        "start": 31.397,
+        "end": 31.471
+      },
+      {
+        "text": "tierra:",
+        "start": 31.524,
+        "end": 32.094
+      },
+      {
+        "text": "la",
+        "start": 32.284,
+        "end": 32.379
+      },
+      {
+        "text": "caldera.",
+        "start": 32.432,
+        "end": 33.181
+      },
+      {
+        "text": "Con",
+        "start": 33.937,
+        "end": 34.084
+      },
+      {
+        "text": "el",
+        "start": 34.137,
+        "end": 34.2
+      },
+      {
+        "text": "tiempo",
+        "start": 34.253,
+        "end": 34.517
+      },
+      {
+        "text": "se",
+        "start": 34.559,
+        "end": 34.644
+      },
+      {
+        "text": "llenó",
+        "start": 34.665,
+        "end": 34.908
+      },
+      {
+        "text": "de",
+        "start": 34.96,
+        "end": 35.024
+      },
+      {
+        "text": "agua,",
+        "start": 35.087,
+        "end": 35.489
+      },
+      {
+        "text": "y",
+        "start": 35.625,
+        "end": 35.668
+      },
+      {
+        "text": "así",
+        "start": 35.731,
+        "end": 35.995
+      },
+      {
+        "text": "nació",
+        "start": 36.069,
+        "end": 36.449
+      },
+      {
+        "text": "el",
+        "start": 36.512,
+        "end": 36.575
+      },
+      {
+        "text": "lago.",
+        "start": 36.628,
+        "end": 37.135
+      },
+      {
+        "text": "Después,",
+        "start": 37.483,
+        "end": 37.969
+      },
+      {
+        "text": "dentro",
+        "start": 38.085,
+        "end": 38.411
+      },
+      {
+        "text": "de",
+        "start": 38.465,
+        "end": 38.528
+      },
+      {
+        "text": "ella,",
+        "start": 38.601,
+        "end": 38.919
+      },
+      {
+        "text": "crecieron",
+        "start": 38.95,
+        "end": 39.436
+      },
+      {
+        "text": "tres",
+        "start": 39.541,
+        "end": 39.784
+      },
+      {
+        "text": "volcanes:",
+        "start": 39.847,
+        "end": 40.607
+      },
+      {
+        "text": "San",
+        "start": 40.902,
+        "end": 41.092
+      },
+      {
+        "text": "Pedro,",
+        "start": 41.167,
+        "end": 41.641
+      },
+      {
+        "text": "Tolimán",
+        "start": 41.684,
+        "end": 42.2
+      },
+      {
+        "text": "y",
+        "start": 42.307,
+        "end": 42.39
+      },
+      {
+        "text": "Atitlán.",
+        "start": 42.454,
+        "end": 43.52
+      },
+      {
+        "text": "Hoy",
+        "start": 43.967,
+        "end": 44.168
+      },
+      {
+        "text": "el",
+        "start": 44.251,
+        "end": 44.358
+      },
+      {
+        "text": "lago",
+        "start": 44.42,
+        "end": 44.663
+      },
+      {
+        "text": "tiene",
+        "start": 44.716,
+        "end": 44.917
+      },
+      {
+        "text": "más",
+        "start": 44.959,
+        "end": 45.107
+      },
+      {
+        "text": "de",
+        "start": 45.128,
+        "end": 45.17
+      },
+      {
+        "text": "300",
+        "start": 45.223,
+        "end": 45.824
+      },
+      {
+        "text": "metros",
+        "start": 45.909,
+        "end": 46.268
+      },
+      {
+        "text": "de",
+        "start": 46.309,
+        "end": 46.373
+      },
+      {
+        "text": "hondo.",
+        "start": 46.416,
+        "end": 46.901
+      },
+      {
+        "text": "Y",
+        "start": 47.197,
+        "end": 47.259
+      },
+      {
+        "text": "el",
+        "start": 47.323,
+        "end": 47.387
+      },
+      {
+        "text": "piso",
+        "start": 47.449,
+        "end": 47.735
+      },
+      {
+        "text": "de",
+        "start": 47.788,
+        "end": 47.85
+      },
+      {
+        "text": "aquella",
+        "start": 47.893,
+        "end": 48.252
+      },
+      {
+        "text": "olla",
+        "start": 48.337,
+        "end": 48.569
+      },
+      {
+        "text": "quedó",
+        "start": 48.632,
+        "end": 48.853
+      },
+      {
+        "text": "unos",
+        "start": 48.917,
+        "end": 49.128
+      },
+      {
+        "text": "300",
+        "start": 49.17,
+        "end": 49.74
+      },
+      {
+        "text": "metros",
+        "start": 49.814,
+        "end": 50.141
+      },
+      {
+        "text": "debajo",
+        "start": 50.183,
+        "end": 50.531
+      },
+      {
+        "text": "del",
+        "start": 50.574,
+        "end": 50.69
+      },
+      {
+        "text": "fondo",
+        "start": 50.753,
+        "end": 51.07
+      },
+      {
+        "text": "de",
+        "start": 51.123,
+        "end": 51.197
+      },
+      {
+        "text": "hoy.",
+        "start": 51.229,
+        "end": 51.609
+      },
+      {
+        "text": "Por",
+        "start": 51.933,
+        "end": 52.123
+      },
+      {
+        "text": "arriba,",
+        "start": 52.165,
+        "end": 52.63
+      },
+      {
+        "text": "ningún",
+        "start": 52.682,
+        "end": 53.083
+      },
+      {
+        "text": "río",
+        "start": 53.19,
+        "end": 53.495
+      },
+      {
+        "text": "sale",
+        "start": 53.559,
+        "end": 53.843
+      },
+      {
+        "text": "de",
+        "start": 53.896,
+        "end": 53.981
+      },
+      {
+        "text": "él.",
+        "start": 54.002,
+        "end": 54.413
+      },
+      {
+        "text": "Para",
+        "start": 54.709,
+        "end": 54.899
+      },
+      {
+        "text": "la",
+        "start": 54.941,
+        "end": 55.005
+      },
+      {
+        "text": "autoridad",
+        "start": 55.026,
+        "end": 55.596
+      },
+      {
+        "text": "del",
+        "start": 55.67,
+        "end": 55.828
+      },
+      {
+        "text": "lago,",
+        "start": 55.933,
+        "end": 56.366
+      },
+      {
+        "text": "el",
+        "start": 56.409,
+        "end": 56.514
+      },
+      {
+        "text": "agua",
+        "start": 56.588,
+        "end": 56.789
+      },
+      {
+        "text": "se",
+        "start": 56.841,
+        "end": 56.936
+      },
+      {
+        "text": "va",
+        "start": 56.989,
+        "end": 57.084
+      },
+      {
+        "text": "por",
+        "start": 57.147,
+        "end": 57.274
+      },
+      {
+        "text": "debajo",
+        "start": 57.327,
+        "end": 57.685
+      },
+      {
+        "text": "de",
+        "start": 57.728,
+        "end": 57.781
+      },
+      {
+        "text": "la",
+        "start": 57.822,
+        "end": 57.886
+      },
+      {
+        "text": "tierra,",
+        "start": 57.95,
+        "end": 58.403
+      },
+      {
+        "text": "y",
+        "start": 58.561,
+        "end": 58.625
+      },
+      {
+        "text": "con",
+        "start": 58.699,
+        "end": 58.815
+      },
+      {
+        "text": "el",
+        "start": 58.868,
+        "end": 58.931
+      },
+      {
+        "text": "calor,",
+        "start": 58.983,
+        "end": 59.374
+      },
+      {
+        "text": "que",
+        "start": 59.406,
+        "end": 59.501
+      },
+      {
+        "text": "la",
+        "start": 59.553,
+        "end": 59.617
+      },
+      {
+        "text": "evapora.",
+        "start": 59.67,
+        "end": 60.409
+      },
+      {
+        "text": "Tarda",
+        "start": 60.873,
+        "end": 61.179
+      },
+      {
+        "text": "unos",
+        "start": 61.231,
+        "end": 61.421
+      },
+      {
+        "text": "80",
+        "start": 61.485,
+        "end": 61.96
+      },
+      {
+        "text": "años",
+        "start": 62.002,
+        "end": 62.351
+      },
+      {
+        "text": "en",
+        "start": 62.414,
+        "end": 62.467
+      },
+      {
+        "text": "renovarse.",
+        "start": 62.541,
+        "end": 63.374
+      },
+      {
+        "text": "Y",
+        "start": 63.833,
+        "end": 63.907
+      },
+      {
+        "text": "su",
+        "start": 63.96,
+        "end": 64.034
+      },
+      {
+        "text": "nivel",
+        "start": 64.076,
+        "end": 64.308
+      },
+      {
+        "text": "depende",
+        "start": 64.371,
+        "end": 64.72
+      },
+      {
+        "text": "del",
+        "start": 64.762,
+        "end": 64.878
+      },
+      {
+        "text": "cielo.",
+        "start": 64.921,
+        "end": 65.47
+      },
+      {
+        "text": "De",
+        "start": 65.871,
+        "end": 65.997
+      },
+      {
+        "text": "enero",
+        "start": 66.05,
+        "end": 66.43
+      },
+      {
+        "text": "a",
+        "start": 66.535,
+        "end": 66.556
+      },
+      {
+        "text": "octubre",
+        "start": 66.62,
+        "end": 67.084
+      },
+      {
+        "text": "de",
+        "start": 67.137,
+        "end": 67.211
+      },
+      {
+        "text": "2025,",
+        "start": 67.253,
+        "end": 68.53
+      },
+      {
+        "text": "el",
+        "start": 68.667,
+        "end": 68.783
+      },
+      {
+        "text": "calor",
+        "start": 68.836,
+        "end": 69.121
+      },
+      {
+        "text": "le",
+        "start": 69.174,
+        "end": 69.237
+      },
+      {
+        "text": "quitó",
+        "start": 69.28,
+        "end": 69.511
+      },
+      {
+        "text": "treinta",
+        "start": 69.617,
+        "end": 70.029
+      },
+      {
+        "text": "centímetros.",
+        "start": 70.061,
+        "end": 70.937
+      },
+      {
+        "text": "Desde",
+        "start": 71.333,
+        "end": 71.586
+      },
+      {
+        "text": "2014",
+        "start": 71.629,
+        "end": 72.494
+      },
+      {
+        "text": "ya",
+        "start": 72.568,
+        "end": 72.663
+      },
+      {
+        "text": "bajó",
+        "start": 72.705,
+        "end": 72.959
+      },
+      {
+        "text": "unos",
+        "start": 73.032,
+        "end": 73.222
+      },
+      {
+        "text": "3",
+        "start": 73.286,
+        "end": 73.497
+      },
+      {
+        "text": "metros.",
+        "start": 73.581,
+        "end": 74.151
+      },
+      {
+        "text": "Un",
+        "start": 74.404,
+        "end": 74.562
+      },
+      {
+        "text": "lago",
+        "start": 74.626,
+        "end": 74.911
+      },
+      {
+        "text": "en",
+        "start": 74.985,
+        "end": 75.059
+      },
+      {
+        "text": "el",
+        "start": 75.111,
+        "end": 75.175
+      },
+      {
+        "text": "hueco",
+        "start": 75.217,
+        "end": 75.491
+      },
+      {
+        "text": "de",
+        "start": 75.533,
+        "end": 75.597
+      },
+      {
+        "text": "un",
+        "start": 75.671,
+        "end": 75.745
+      },
+      {
+        "text": "volcán",
+        "start": 75.787,
+        "end": 76.251
+      },
+      {
+        "text": "vive",
+        "start": 76.315,
+        "end": 76.579
+      },
+      {
+        "text": "de",
+        "start": 76.621,
+        "end": 76.684
+      },
+      {
+        "text": "lo",
+        "start": 76.737,
+        "end": 76.821
+      },
+      {
+        "text": "que",
+        "start": 76.874,
+        "end": 76.948
+      },
+      {
+        "text": "le",
+        "start": 77.001,
+        "end": 77.075
+      },
+      {
+        "text": "llueve",
+        "start": 77.106,
+        "end": 77.486
+      },
+      {
+        "text": "y",
+        "start": 77.708,
+        "end": 77.792
+      },
+      {
+        "text": "de",
+        "start": 77.866,
+        "end": 77.919
+      },
+      {
+        "text": "lo",
+        "start": 77.961,
+        "end": 78.046
+      },
+      {
+        "text": "que",
+        "start": 78.099,
+        "end": 78.172
+      },
+      {
+        "text": "le",
+        "start": 78.214,
+        "end": 78.299
+      },
+      {
+        "text": "traen",
+        "start": 78.351,
+        "end": 78.679
+      },
+      {
+        "text": "sus",
+        "start": 78.731,
+        "end": 78.88
+      },
+      {
+        "text": "ríos.",
+        "start": 78.985,
+        "end": 79.619
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        10.1,
+        51.9333
+      ]
+    },
+    "seguir": {
+      "t": 41.2,
+      "dur": 3.0
+    },
+    "pie": "Fuentes: USGS (Newhall et al. 1987; Rose et al. 1987), Cisneros de León et al. 2025, AMSCLAE, Neher et al. 2021",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 76.3,
+      "frase": "Sin salida al mar, Atitlán vive de la lluvia y de sus ríos.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "caldera": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 8501,
+      "tamano_m": 6000,
+      "estilo": "plano",
+      "sonido": "amb-viento",
+      "protagonista": "caldera",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "caldera",
+          "tipo": "calderacorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "conos_sur": 3,
+          "exageracion_vertical": 2,
+          "relleno": 0.5,
+          "rios": 2,
+          "ceniza": 1,
+          "semilla": 1,
+          "columna_tono": "claro",
+          "contraste": 1
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un volcán revienta, deja una olla que con el tiempo se llena de agua hasta ser lago, crecen tres conos en su lado sur, y el agua solo sale por debajo de la tierra y por evaporación.",
+        "quien": "nadie",
+        "con_que": "roca, ceniza, agua, tres conos volcánicos",
+        "se_mueve": "la columna de ceniza, el piso de la olla, el agua que sube, los conos que crecen, las gotas que se filtran y el vapor",
+        "sostiene": [
+          {
+            "que": "erupción por fracturas en anillo con columna de ceniza",
+            "hecho": "visual-caldera-h01"
+          },
+          {
+            "que": "primero sale la ceniza, después queda la olla",
+            "hecho": "visual-caldera-h02"
+          },
+          {
+            "que": "lago de más de 300 m en la olla, fondo plano",
+            "hecho": "visual-caldera-h03"
+          },
+          {
+            "que": "dos cauces que entran por el norte",
+            "hecho": "visual-caldera-h04"
+          },
+          {
+            "que": "tres conos al sur",
+            "hecho": "visual-caldera-h05"
+          },
+          {
+            "que": "piso viejo unos 300 m bajo el fondo, como una línea",
+            "hecho": "visual-caldera-h06"
+          },
+          {
+            "que": "fondo limpio, sin bocas ni fallas",
+            "hecho": "visual-caldera-h07"
+          },
+          {
+            "que": "Los Chocoyos forma la caldera; ceniza; ríos; salida subterránea y evaporación",
+            "hecho": "caldera-h02"
+          },
+          {
+            "que": "forma del cono previo y del bloque",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un esquema del mecanismo, no la geometría real de Atitlán: el cono previo, el corte y las proporciones son ilustrativos"
+      },
+      "notas": "Gancho y mecanismo. Marcas genéricas; los nombres reales solo en la voz. Sin magma, fallas ni flechas al mar; solo gotas hacia abajo.",
+      "capas": {
+        "curvas": false,
+        "batimetria": false,
+        "reticula": false
+      }
+    },
+    "orilla": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 8502,
+      "tamano_m": 400,
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-pueblo",
+      "protagonista": "orilla",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "orilla",
+          "tipo": "orillalago",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1.2,
+          "tul": 0,
+          "seco": 0,
+          "construcciones": 0.6,
+          "epoca": "hoy",
+          "camino": "tierra",
+          "personas": 6,
+          "cargadores": 0,
+          "vendedoras": 0,
+          "cayucos": 0,
+          "lanchas": 3,
+          "aves": 0,
+          "dispersion": 0.5,
+          "gente_escala": 1.6,
+          "volcanes_fondo": 3,
+          "volcanes_lado": "centro",
+          "semilla": 11
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un día cualquiera en la orilla de un pueblo del lago: las lanchas públicas van y vienen, la gente camina por la orilla y el agua se retira y deja la playa erosionada.",
+        "quien": "vecinos que caminan por la orilla y lancheros",
+        "con_que": "lanchas, muelles pequeños, tular",
+        "se_mueve": "las lanchas que cruzan, la gente por el camino, las aves y la orilla del agua que se va",
+        "sostiene": [
+          {
+            "que": "el agua más abajo de los muelles, con la orilla erosionada",
+            "hecho": "visual-orilla-h02"
+          },
+          {
+            "que": "muelles en la orilla, sin quedar en seco",
+            "hecho": "visual-orilla-h01"
+          },
+          {
+            "que": "tul en el agua somera de la orilla",
+            "hecho": "visual-orilla-h03"
+          },
+          {
+            "que": "muelles pequeños",
+            "hecho": "visual-orilla-h04"
+          },
+          {
+            "que": "lanchas públicas entre poblados",
+            "hecho": "visual-orilla-h05"
+          },
+          {
+            "que": "sube con la lluvia y baja con el calor",
+            "hecho": "visual-orilla-h06"
+          },
+          {
+            "que": "el nivel bajó 0.30 m en 2025",
+            "hecho": "cuenca-h07"
+          },
+          {
+            "que": "tendencia a bajar desde 2014",
+            "hecho": "cuenca-h08"
+          },
+          {
+            "que": "las casas, la gente y los tres conos al otro lado",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Consecuencia y cierre. Fundido desde caldera. Sin cayucos, cargadores ni vendedoras (visual-orilla-h07 no confirmado). bajarlago con seca baja: orilla erosionada, no lodo seco."
+    }
+  },
+  "tramos": [
+    {
+      "id": "caldera-1",
+      "mundo": "caldera",
+      "desde": 0.0,
+      "hasta": 63.8333,
+      "camara": [
+        {
+          "mira": [
+            280.4,
+            271.8
+          ],
+          "dist_m": 3460,
+          "azimut": 0,
+          "elevacion": 30,
+          "mira_lev_m": 860,
+          "t": 0.0
+        },
+        {
+          "mira": "caldera.centro",
+          "azimut": 0,
+          "elevacion": 40,
+          "dist_m": 4200,
+          "t": 4.4333
+        },
+        {
+          "mira": "caldera.fondo",
+          "azimut": 0,
+          "elevacion": 14,
+          "dist_m": 2600,
+          "t": 9.6667
+        },
+        {
+          "mira": "caldera.centro",
+          "azimut": 0,
+          "elevacion": 26,
+          "dist_m": 4745,
+          "t": 11.5333
+        },
+        {
+          "mira": "caldera.centro",
+          "azimut": 10,
+          "elevacion": 28,
+          "dist_m": 4400,
+          "t": 14.9667
+        },
+        {
+          "mira": "caldera.centro",
+          "azimut": -25,
+          "elevacion": 34,
+          "dist_m": 4200,
+          "t": 28.2667
+        },
+        {
+          "mira": "caldera.fondo",
+          "azimut": -10,
+          "elevacion": 38,
+          "dist_m": 3000,
+          "t": 33.1667
+        },
+        {
+          "mira": "caldera.centro",
+          "azimut": 0,
+          "elevacion": 40,
+          "dist_m": 4200,
+          "t": 34.5667
+        },
+        {
+          "mira": "caldera.cono-2",
+          "azimut": -45,
+          "elevacion": 44,
+          "dist_m": 4200,
+          "t": 40.6
+        },
+        {
+          "mira": "caldera.piso",
+          "azimut": 0,
+          "elevacion": 8,
+          "dist_m": 1600,
+          "t": 48.5667
+        },
+        {
+          "mira": "caldera.centro",
+          "azimut": 0,
+          "elevacion": 40,
+          "dist_m": 4200,
+          "t": 52.6667
+        },
+        {
+          "mira": "caldera.fondo",
+          "azimut": 0,
+          "elevacion": 12,
+          "dist_m": 2200,
+          "para": true,
+          "t": 56.4
+        },
+        {
+          "mira": "caldera.centro",
+          "azimut": 15,
+          "elevacion": 26,
+          "dist_m": 4200,
+          "t": 63.3667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "caldera",
+          "nombre": "salidas",
+          "de": 0,
+          "a": 0.4,
+          "sfx": "crecida"
+        },
+        {
+          "t": 0.0,
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "caldera.rio-1"
+        },
+        {
+          "t": 0.0,
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "caldera.rio-2"
+        },
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "t": 4.5667,
+          "dur": 1.0,
+          "nombre": "salidas",
+          "de": 0.4,
+          "a": 0,
+          "sfx": "ninguno"
+        },
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dur": 2.0,
+          "nombre": "abrir",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh",
+          "t": 8.2333
+        },
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dur": 1.6,
+          "nombre": "epoca",
+          "de": 0,
+          "a": 1,
+          "t": 11.5333
+        },
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dur": 4.0,
+          "nombre": "erupcion",
+          "de": 0,
+          "a": 0.55,
+          "sfx": "erupcion",
+          "t": 13.3333
+        },
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dur": 4.5,
+          "nombre": "erupcion",
+          "de": 0.55,
+          "a": 1,
+          "t": 20.6333
+        },
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dur": 2.8,
+          "nombre": "caldera",
+          "de": 0,
+          "a": 1,
+          "sfx": "hundimiento",
+          "t": 28.5333
+        },
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dur": 3.5,
+          "nombre": "llenar",
+          "de": 0,
+          "a": 1,
+          "sfx": "crecida",
+          "t": 34.5667
+        },
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dur": 2.4,
+          "nombre": "volcanes",
+          "de": 0,
+          "a": 1,
+          "sfx": "retumbo",
+          "t": 38.9667
+        },
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dur": 1.2,
+          "nombre": "piso",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh",
+          "t": 47.3333
+        },
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dur": 1.6,
+          "nombre": "salidas",
+          "de": 0,
+          "a": 0.4,
+          "sfx": "whoosh",
+          "t": 52.6667
+        },
+        {
+          "tipo": "fase",
+          "pieza": "caldera",
+          "dur": 4.0,
+          "nombre": "salidas",
+          "de": 0.4,
+          "a": 1,
+          "sfx": "filtracion",
+          "t": 56.4
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "caldera.rio-1",
+          "texto": "Río",
+          "t": 0.5333,
+          "hasta": 2.1333
+        },
+        {
+          "lugar": "caldera.rio-2",
+          "texto": "Río",
+          "t": 2.9667,
+          "hasta": 4.5667
+        },
+        {
+          "lugar": "caldera.fondo",
+          "texto": "Debajo del lago",
+          "t": 7.9667,
+          "hasta": 10.1
+        },
+        {
+          "lugar": "caldera.centro",
+          "texto": "El volcán",
+          "sub": "Esquema",
+          "t": 11.3,
+          "hasta": 15.3667
+        },
+        {
+          "lugar": "caldera.centro",
+          "texto": "Ceniza",
+          "sub": "Hasta el Pacífico y el Caribe",
+          "t": 25.3,
+          "hasta": 28.4
+        },
+        {
+          "lugar": "caldera.fondo",
+          "texto": "Caldera",
+          "t": 29.1,
+          "hasta": 33.5667
+        },
+        {
+          "lugar": "caldera.fondo",
+          "texto": "Fondo de hoy",
+          "t": 44.7,
+          "hasta": 48.9667
+        },
+        {
+          "lugar": "caldera.piso",
+          "texto": "Piso viejo",
+          "t": 47.0667,
+          "hasta": 48.5667
+        },
+        {
+          "lugar": "caldera.fondo",
+          "texto": "Se filtra",
+          "sub": "Fuente: AMSCLAE",
+          "t": 56.1667,
+          "hasta": 59.7667
+        },
+        {
+          "lugar": "caldera.centro",
+          "texto": "Se evapora",
+          "t": 59.1667,
+          "hasta": 63.4
+        }
+      ]
+    },
+    {
+      "id": "orilla-2",
+      "mundo": "orilla",
+      "desde": 63.8333,
+      "hasta": 82.4333,
+      "camara": [
+        {
+          "mira": [
+            0,
+            120
+          ],
+          "azimut": 0,
+          "elevacion": 9,
+          "dist_m": 300,
+          "t": 63.8333
+        },
+        {
+          "mira": [
+            27.6,
+            36.0
+          ],
+          "dist_m": 380,
+          "azimut": 20,
+          "elevacion": 12,
+          "t": 70.9333
+        },
+        {
+          "mira": [
+            0,
+            120
+          ],
+          "azimut": 0,
+          "elevacion": 9,
+          "dist_m": 360,
+          "t": 76.2667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3.0,
+          "tipo": "bajarlago",
+          "pieza": "orilla",
+          "de": 0,
+          "baja": 0.25,
+          "seca": 0,
+          "tul": 0.4,
+          "sfx": "filtracion",
+          "t": 68.6667
+        },
+        {
+          "dur": 2.6,
+          "tipo": "bajarlago",
+          "pieza": "orilla",
+          "de": 0.25,
+          "baja": 0.55,
+          "seca": 0.1,
+          "tul": 0.7,
+          "sfx": "filtracion",
+          "t": 71.3333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "orilla.muelle",
+          "texto": "Orilla del lago",
+          "sub": "Hoy",
+          "t": 64.2333,
+          "hasta": 71.3333
+        },
+        {
+          "lugar": "orilla.muelle",
+          "texto": "Nivel de hoy",
+          "t": 74.1667,
+          "hasta": 75.8667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    }
+  ]
+}

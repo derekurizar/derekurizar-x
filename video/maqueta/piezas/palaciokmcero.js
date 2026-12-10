@@ -11,6 +11,9 @@
 //   mundo (las resuelve palaciokmcero.py, con su distancia a la placa en cada punto) se encienden en el acento de adentro
 //   hacia fuera, en círculo: ninguna ruta, ningún lado cardinal. Después quedan quietas, encendidas.
 // De noche (ctx.ES.noche): farolas con su charco de luz y la placa con un brillo tenue. Sin colores escritos.
+// - LO QUE CUBRE EL PISO (`suelo_pieza`: una `pila` sobre la plaza; b3): la gente camina DENTRO de ella, con los pies hasta
+//   `hundir_m` bajo su cara de arriba (lee MAQ.PILA.pilas[id] en cada cuadro: su cima con la fracción de este cuadro, que
+//   `crecer` fija antes de los `en`); `paso` «caminar_alto»: más lenta y con un vaivén vertical corto (puro de t).
 (function (MAQ) {
   // las medidas del palacio y de su entorno son las de `palacionacional` (MAQ.PALACIONACIONAL, m475): se toman al armar
   // (el orden de carga de los módulos no importa)
@@ -303,7 +306,7 @@
         }
 
         // ================= la gente: cruza la plaza (de borde a borde) y va y viene por el pasillo de la entrada
-        const NPER = clamp(p.personas | 0, 0, 40), NPAS = Math.round(NPER * 0.2);
+        const NPER = clamp(p.personas | 0, 0, 40), NPAS = Math.round(NPER * 0.2), alto = p.paso === "caminar_alto";
         const camisas = [tonos.mal.clone().multiplyScalar(0.9), lin(COL.mar).multiplyScalar(0.8), tonos.bien.clone().multiplyScalar(0.8),
           lin(COL.costa).multiplyScalar(0.85), tonos.medio.clone().multiplyScalar(0.9), lin(COL.tierra_media).multiplyScalar(0.85), tonos.secundario.clone()]
           .map((x) => (pisoClaro ? x.multiplyScalar(0.55) : x.lerp(lin(COL.costa), 0.25).multiplyScalar(1.3)));
@@ -313,7 +316,7 @@
         const borde = (e, f) => (e === 0 ? [A0, B0 + (B1 - B0) * f] : e === 1 ? [A1, B0 + (B1 - B0) * f] : e === 2 ? [A0 + (A1 - A0) * f, B0] : [A0 + (A1 - A0) * f, B1]);
         const gente = [];
         for (let i = 0; i < NPER; i++) {
-          const vel = 1.0 + 0.5 * hz(i, 21);
+          const vel = (alto ? 0.55 + 0.25 * hz(i, 21) : 1.0 + 0.5 * hz(i, 21));
           if (i < NPAS) {        // el pasillo: de la plaza a las gradas (carril de ida) o de vuelta, por un lado de la placa
             const ida = i % 2 === 0, lado = (Math.floor(i / 2) % 2 ? 1 : -1) * (2.0 + 0.5 * hz(i, 22));
             const a = [UP + 4, lado], b = [DU + 2.4, lado];
@@ -330,7 +333,8 @@
         const flP = NPER ? ctx.flota("persona", NPER, { tamano: KG, lev: H0 * K, orden: 6, semilla: (p.semilla * 13 + np * 7) % 991,
           color: (i) => camisas[(i + Math.floor(hz(1, 31) * camisas.length)) % camisas.length], pose: "caminar" }) : null;
 
-        return { id: p.id, sub, W, ux, uy, gente, flP, matPlaca, matHalo, noche, lineas, anillo, RPLZ, M,
+        return { id: p.id, sub, W, ux, uy, gente, flP, suelo: p.suelo_pieza || null, hundir: clamp(+p.hundir_m || 0, 0, 0.5),
+          alto, KG, levP: H0 * K, Mu: metros(1), matPlaca, matHalo, noche, lineas, anillo, RPLZ, M,
           mats: [matSuelo, matMue], desde: hay ? +p.salidas_desde : null, dur: Math.max(0.3, +p.salidas_dur || 4), largo: +p.salidas_largo_m || 700 };
       });
     },
@@ -365,13 +369,24 @@
         if (s.matHalo) s.matHalo.uniforms.uAlfa.value = clamp(0.25 * baseP + 0.9 * flash + 0.35 * kr + (s.desde !== null && t >= s.desde ? 0.25 : 0), 0, 1);
         // la gente: posición = función de t (sin estado): cada uno recorre su tramo, se desvanece en los extremos y vuelve
         if (s.flP) {
+          const pila = s.suelo && MAQ.PILA && MAQ.PILA.pilas ? MAQ.PILA.pilas[s.suelo] || null : null;
           s.gente.forEach((g, i) => {
             const tt = ((t + g.f0 * g.per) % g.per + g.per) % g.per, d = Math.min(g.L, tt * g.vel);
             const fuera = tt * g.vel > g.L;
             const kk = fuera ? 0 : clamp(d / 1.5, 0, 1) * clamp((g.L - d) / 1.5, 0, 1);
             const du = (g.Q[0] - g.P[0]) / g.L, dv = (g.Q[1] - g.P[1]) / g.L;
             const [x, y] = s.W(g.P[0] + du * d, g.P[1] + dv * d);
-            s.flP.poner(i, x, y, du * s.ux - dv * s.uy, du * s.uy + dv * s.ux, kk, 0, g.vel);
+            // lo que cubre el piso: cuánto queda la cara de arriba de la pila sobre la plaza aquí (m reales) y los pies,
+            // `hundir` metros por debajo de ella (nunca bajo la plaza)
+            let sube = 0;
+            if (pila) {
+              const piso = ctx.altura(x, y) + s.levP * s.Mu;
+              const capa = Math.min(pila.f * pila.alto_m, Math.max(0, (pila.cima ? pila.cima(pila.f) - piso : pila.f * pila.alto_m * pila.M) / pila.M));
+              sube = Math.max(0, capa - s.hundir);
+            }
+            // paso alto: un vaivén corto (sube al cruzar la pierna), con su propio periodo por persona
+            if (s.alto && kk > 0) sube += 0.035 * s.KG * Math.abs(Math.sin(Math.PI * (t / (0.95 + 0.2 * ctx.hash(i, 41)) + ctx.hash(i, 42))));
+            s.flP.poner(i, x, y, du * s.ux - dv * s.uy, du * s.uy + dv * s.ux, kk, 0, g.vel, sube ? { lev: sube } : null);
           });
           s.flP.listo();
         }

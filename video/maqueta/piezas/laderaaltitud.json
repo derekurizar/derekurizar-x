@@ -1,0 +1,121 @@
+{
+ "tipo": "laderaaltitud",
+ "clase": "pieza",
+ "cuando": "ladera larga en corte que baja en altitud: bosque nuboso con nubes y frutos tras un lindero, finca de helecho degradada y zona baja con parcelas y casas",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema). Publica los lugares percha y comedero (en el dosel, con lev), lindero, finca-helecho y zona-baja (en el parche denso del barranco; ≈ 5.5 km de la percha con tamano 1)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "hacia dónde baja la ladera, de lo alto a lo bajo (grados; 0 = este, 90 = norte). La cara cortada del frente se ve de lado con azimut = rumbo (lo alto a la izquierda); con azimut = rumbo + 65 el ojo queda abajo y la ladera sube hacia el fondo",
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "escala de todo (1 = bloque de 6 km de largo y 1.8 km de ancho, desnivel de esquema 700 m × 2 de exageración vertical: no son medidas reales). La cámara del esquema llega a 5000 m: para verlo entero en 9:16, tamano ≈ 0.55, dist_m ≈ 4600, azimut = rumbo + 65 (el ojo abajo: la ladera sube hacia el fondo, el corte a la izquierda) y elevación ≈ 28°",
+   "rango": [
+    0.3,
+    2
+   ],
+   "defecto": 1
+  },
+  "frutos_arriba": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuántos frutos (genéricos, pequeños, sin especie ni rótulo) hay en las copas del bosque nuboso (0–1). Un evento `fase` los apaga: {pieza, nombre: \"apagar\", de: 0, a: 1} (o escribe «frutos» con la cantidad)",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1
+  },
+  "nubes": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "nubes persistentes pegadas al dosel de arriba (dentro del lindero), que pasan despacio a lo largo de la ladera (su espesor no es un dato)",
+   "defecto": true
+  },
+  "casas_abajo": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "casas genéricas junto al camino de la zona baja (ilustrativas, sin rótulo; 0 si no se respaldan)",
+   "rango": [
+    0,
+    20
+   ],
+   "defecto": 8
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "el azar fijo: el relieve fino, los árboles, las parcelas, las casas, las nubes y los frutos",
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "carro"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "azimut": 65,
+  "elevacion": 28,
+  "dist": 4600
+ },
+ "ejemplo": {
+  "id": "ladera",
+  "tipo": "laderaaltitud",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 0.55,
+  "frutos_arriba": 1,
+  "nubes": true,
+  "casas_abajo": 8,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el bosque nuboso arriba: copas oscuras y apretadas, troncos con musgo y helechos arborescentes",
+  "nubes persistentes pegadas al dosel",
+  "frutos pequeños genéricos en las copas, que se apagan con la fase «apagar»",
+  "el lindero de la reserva: una franja despejada y una línea discontinua genérica (sin cerco ni postes)",
+  "la carretera por el borde de la reserva, con pocos vehículos (faros de noche)",
+  "la finca de helecho: hileras bajas de follaje verde bajo un bosque ralo y degradado",
+  "la zona baja: parcelas genéricas en mosaico con setos, parches de bosque y un camino de tierra",
+  "casas genéricas junto al camino, con su ventana encendida de noche",
+  "el parche denso del barranco: ladera rocosa con peñas y bosque bien conservado",
+  "las caras del bloque: suelo oscuro arriba y roca en capas"
+ ],
+ "animado": "las nubes pasan despacio pegadas al dosel de arriba; los vehículos recorren la carretera; los frutos se apagan con la fase «apagar» (todo función de t); de noche, las ventanas y los faros se encienden",
+ "gente": false,
+ "distancia_m": [
+  300,
+  5000
+ ],
+ "caja_m": [
+  6000,
+  1800,
+  1650
+ ]
+}

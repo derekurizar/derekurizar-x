@@ -115,7 +115,7 @@
   "lev_m": {
    "tipo": "numero",
    "requerido": false,
-   "descripcion": "metros sobre el suelo (un pin que flota, un teléfono en la mano)",
+   "descripcion": "metros sobre el suelo (un pin que flota, un teléfono en la mano, el ave en su rama). Con lev_m su centro (lo que miden resaltar y los gates) va a su altura: lev_m + medio alto del objeto; quieto con `lugar`, publica además el lugar «<id>.posado» a esa altura para `mira` y `resaltar`",
    "rango": [
     0,
     500

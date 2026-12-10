@@ -4,6 +4,8 @@ description: «Si Guatemala fuera un pueblo de 100» — la saga de /video-3d en
 
 # /pueblo-100 $ARGUMENTS
 
+**Las decisiones del usuario se preguntan con AskUserQuestion** (`referencias/fragmentos/preguntas.md`; usuario, 2026-12-07): el texto previo da las rutas, lo comprobado y la recomendación; la decisión va en la herramienta, nunca en una lista que termina en «dime cuál».
+
 - `anuncio:<marca>` o `anuncio:libre` (el espacio sin anunciante): **solo si viene en los argumentos**, tras la entrega normal sigue `referencias/fragmentos/anuncio.md` (el video se vuelve a grabar con la pausa de anuncio y se guarda la versión sin él). Sin el sufijo no hay anuncio: no lo propongas ni lo añadas.
 
 Es `/video-3d` en **modo pueblo**: sigue `.claude/commands/video-3d.md` y `referencias/flujo-video3d.md` (§ «Modos pueblo

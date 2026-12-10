@@ -1,0 +1,189 @@
+{
+ "tipo": "mesetaalta",
+ "clase": "pieza",
+ "cuando": "altiplanicie alta genérica: pasto, rocas, pinos, parcelas con cerco de piedra, casas, ovejas y carretera; el borde cae a un barranco hondo con río",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la meseta (un lugar del mundo o [x, y] en metros en un esquema); el borde queda ≈ 200 m hacia `rumbo`"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda el barranco (grados; 0 = este, 90 = norte). Desde la meseta mirando a la caída: mira «borde», azimut = rumbo − 90 (± 30 para verla en diagonal), elevación 12–25°, dist_m 400–1200; de lado, a lo largo del borde: azimut = rumbo"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: casas de ≈ 6 m, pinos de 8–16 m, ovejas de ≈ 1.3 m)"
+  },
+  "profundidad_barranco": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    60,
+    400
+   ],
+   "defecto": 180,
+   "descripcion": "cuánto baja el barranco bajo la meseta (m, genérico: ninguna fuente da la cota; el dibujo no la dice). Las paredes son empinadas, no verticales"
+  },
+  "afloramientos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    40
+   ],
+   "defecto": 14,
+   "descripcion": "grupos de bloques de roca clara genérica que asoman entre el pasto (además de las piedras sueltas del suelo rocoso)"
+  },
+  "arboles": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    400
+   ],
+   "defecto": 110,
+   "descripcion": "pinos y juníperos en manchones dispersos, nunca en el borde (0: pasto abierto)"
+  },
+  "casas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    16
+   ],
+   "defecto": 7,
+   "descripcion": "casas chicas de adobe o madera (techo de teja, paja, tejamanil o lámina) con su corral de postes; ni iglesia ni aldea grande"
+  },
+  "ovejas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    40
+   ],
+   "defecto": 18,
+   "descripcion": "ovejas del rebaño que pasta en la meseta, con su pastora a pie (0: sin rebaño ni pastora)"
+  },
+  "vehiculos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 2,
+   "descripcion": "carros genéricos que pasan por la carretera en los dos sentidos (el firme no dice si es pavimento)"
+  },
+  "nubes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    16
+   ],
+   "defecto": 6,
+   "descripcion": "grupos de nubes ALTAS que pasan despacio (nunca bajas ni lluvia: sin fuente que las ponga en la meseta)"
+  },
+  "parcelas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    8
+   ],
+   "defecto": 6,
+   "descripcion": "parcelas de papa, habas y trigo (en ese turno; nunca maíz), con cerco de piedra y agaves encima"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el trazo del borde y de la carretera, dónde crecen los árboles y asoman las rocas, las casas y el rebaño"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "mujer",
+  "persona",
+  "carro"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "barranco",
+  "azimut": 320,
+  "elevacion": 32,
+  "dist": 800
+ },
+ "ejemplo": {
+  "id": "meseta",
+  "tipo": "mesetaalta",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "profundidad_barranco": 180,
+  "afloramientos": 14,
+  "arboles": 110,
+  "casas": 7,
+  "ovejas": 18,
+  "vehiculos": 2,
+  "nubes": 6,
+  "parcelas": 6,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la meseta casi plana con pasto bajo y suelo rocoso (manchas de roca clara entre el pasto, piedras sueltas)",
+  "afloramientos de bloques de roca clara genérica medio enterrados",
+  "manchones dispersos de pino y junípero, nunca en el borde",
+  "parcelas de papa, habas y trigo en surcos, con cerco de piedra seca y agaves encima",
+  "una carretera de firme neutro, sin pintura, con orillas de tierra y carros que pasan",
+  "casas chicas de adobe o madera con cimiento de piedra, puerta, ventana y techo de teja, paja, tejamanil o lámina; corral de postes y leña afuera; veredas a la carretera",
+  "un rebaño de ovejas que pasta, con su pastora a pie",
+  "el borde y la caída empinada (no vertical) al barranco, con peñas en la pared",
+  "el fondo de grava con bloques y el río que corre",
+  "del otro lado, la meseta que sigue",
+  "nubes altas que pasan",
+  "de noche: ventanas y faros encendidos"
+ ],
+ "animado": "las ovejas pastan y el rebaño avanza despacio con la pastora detrás, los carros van y vienen por la carretera, un vecino camina de su casa a la carretera, el agua del río corre (destellos), el humo de algunas casas sube y las nubes altas pasan (todo función de t)",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "de_pie"
+ ],
+ "distancia_m": [
+  60,
+  2200
+ ],
+ "caja_m": [
+  1960,
+  1640,
+  200
+ ]
+}

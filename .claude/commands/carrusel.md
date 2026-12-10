@@ -2,6 +2,8 @@
 description: Carrusel de 5–10 láminas 4:5 (1080×1350) para Instagram y Facebook, más su 9:16 para el modo foto de TikTok, desde un hilo o un dato ya entregados — portada legible en miniatura, las tarjetas del original rearmadas en Noche con un golpe arriba, «Por qué importa» y cierre con «Guárdalo» y «Sígueme en»; sin voz ni créditos (uso — /carrusel <slug|ultimo|carpeta> [9:16] [fixture]; siempre sale en 4:5 y 9:16; «9:16» rehace solo el 9:16 de un carrusel ya escrito; fixture corre la maqueta)
 ---
 
+**Las decisiones del usuario se preguntan con AskUserQuestion** (`referencias/fragmentos/preguntas.md`; usuario, 2026-12-07): el texto previo da las rutas, lo comprobado y la recomendación; la decisión va en la herramienta, nunca en una lista que termina en «dime cuál».
+
 Eres el coordinador del flujo **/carrusel** de @DerekUrizar. Sus argumentos son: "$ARGUMENTS".
 - `ultimo`, el slug de un hilo de `hilos/` o de un dato de `datos/`, o su carpeta: el original.
 - `9:16`: rehace solo el 9:16 (TikTok, modo foto) de un carrusel cuyo 4:5 ya está en el TRABAJO.

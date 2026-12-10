@@ -1,0 +1,88 @@
+{
+ "version": 1,
+ "fecha": "2026-12-07T19:18:58",
+ "momento": "entrega",
+ "nucleo": {
+  "video/maqueta/motor.js": "8997aafe4bc5700bedf5e399c3291da0a873fed8",
+  "video/maqueta/capa.js": "88ebedcb524d7b469822678c3f7f4178dac5e676"
+ },
+ "tipos": {
+  "ambiente": {
+   "video/maqueta/piezas/ambiente.js": "393c5fe3f4b7c9c3d7e896e6c7657c691f7bfe87",
+   "video/maqueta/piezas/ambiente.json": "672d292ec7ba1518773b62f2cab0de645b94fb68",
+   "scripts/maqueta_tipos/ambiente.py": "801244ff665fa50a4f4f2d76662e95454bbd42e6"
+  },
+  "bicicleta": {
+   "video/maqueta/objetos/bicicleta.js": "ede1bd68163588fc75bda16f34ac079e8ab7fa0d",
+   "video/maqueta/objetos/bicicleta.json": "bac72ce2a48c54fba9ceef8a0eda0d1f9308241b"
+  },
+  "carreteras": {
+   "video/maqueta/piezas/carreteras.js": "4b3c7ddcbfa86308c233ad13044204c245190160",
+   "video/maqueta/piezas/carreteras.json": "1efa69292ed0bd9dae7dd70896756fc12be26148",
+   "scripts/maqueta_tipos/carreteras.py": "472d425a6ba167750a3bd4f2b2d78846408e18be"
+  },
+  "ciudad": {
+   "video/maqueta/mundos/ciudad.js": "5823cd78ee23a8b1fc1e9960376a3b7fac7408cd",
+   "video/maqueta/mundos/ciudad.json": "cba2c01feae007035c7f080e1574b8f7cc492342",
+   "scripts/maqueta_tipos/ciudad.py": "2e715bed3b83b65b8670e91b380615b08e57edd5"
+  },
+  "cocinacomal": {
+   "video/maqueta/piezas/cocinacomal.js": "4ec704c19a63de2c3c70afa0872eb8f3209f965a",
+   "video/maqueta/piezas/cocinacomal.json": "c510c8b6e886eeeda544e1cd1f445e6ae8f6c593",
+   "scripts/maqueta_tipos/cocinacomal.py": "b1bded6f43831d8cd2d3c297ccd8c01bca576755"
+  },
+  "crecer": {
+   "video/maqueta/eventos/crecer.js": "c16280b9969df244d33ae63d71d82eb7f4ae17b7",
+   "video/maqueta/eventos/crecer.json": "28cc44effd56292ef4e2aa6a5f6e3f856ed68a90",
+   "scripts/maqueta_tipos/crecer.py": "992726b3b85d6491e90fe57cc1affe42d71d2d14"
+  },
+  "esquema": {
+   "video/maqueta/mundos/esquema.js": "8ae6f20853c0f1f4a7c3b3e6d8f0c7074b8822ec",
+   "video/maqueta/mundos/esquema.json": "34fb2b376e374c75ac84a007d7947cfb429023b5",
+   "scripts/maqueta_tipos/esquema.py": "b191d4a386a54e4f49ac2e1f60313e012f228864"
+  },
+  "fase": {
+   "video/maqueta/eventos/fase.js": "1a3a5c693331d8a8b4c1226499127e5af50b94b0",
+   "video/maqueta/eventos/fase.json": "38ddf9623f5012d8bc030bdf0de2ee47705e03f8",
+   "scripts/maqueta_tipos/fase.py": "7974d3b9b491a4ebf24cf7c8fa60b551242969fa"
+  },
+  "mujer": {
+   "video/maqueta/objetos/mujer.js": "2cff345bbce2555f6c9fd0c830327de213ffa7ac",
+   "video/maqueta/objetos/mujer.json": "a9d198f274606c9cf422556a1cd32aeab08febb8"
+  },
+  "pais": {
+   "video/maqueta/mundos/pais.js": "b32d6ba0a45aa1f7f00238215ab90bd23e884103",
+   "video/maqueta/mundos/pais.json": "8dc09d182a40c7abb85b5d620764397100787d2d",
+   "scripts/maqueta_tipos/pais.py": "3ce1fbc0cac2fbcb52dbcf14532a276854ef1a4e"
+  },
+  "palaciokmcero": {
+   "video/maqueta/piezas/palaciokmcero.js": "d862977609e2c469fac8bef3cc65a7867f85a84a",
+   "video/maqueta/piezas/palaciokmcero.json": "cd6a375b5f50c9a69e11930b3279825bf38e0d3d",
+   "scripts/maqueta_tipos/palaciokmcero.py": "85f7fb1f89e067108d5463a67e15c8f5d74f090d"
+  },
+  "palacionacional": {
+   "video/maqueta/piezas/palacionacional.js": "85168d6898366b085769cae7f14698f56e9971d1",
+   "video/maqueta/piezas/palacionacional.json": "0b353026c7be78dfb856d0bcbd488aeb4967b15e",
+   "scripts/maqueta_tipos/palacionacional.py": "a41000704ecd490e9cfb6d2edc84b1a944dd2059"
+  },
+  "persona": {
+   "video/maqueta/objetos/persona.js": "0818830f096d542d67db11b4c284d7c162961509",
+   "video/maqueta/objetos/persona.json": "0086c09c084af6bc31f63f947284deaae2e8c62e"
+  },
+  "pila": {
+   "video/maqueta/piezas/pila.js": "46abb91056e26f32cf41d140123a33251509df5d",
+   "video/maqueta/piezas/pila.json": "cca24f860a5c485b094736497c0fa3f5d81dc8a5",
+   "scripts/maqueta_tipos/pila.py": "016904555e88b60793dd1d4fa216eb41cdcd9d5b"
+  },
+  "resaltar": {
+   "video/maqueta/eventos/resaltar.js": "8bb2f24187931d9a05190e7f931762bbf5265c83",
+   "video/maqueta/eventos/resaltar.json": "50872c538c1a97c8f990b6bd838ae542e15b76c7",
+   "scripts/maqueta_tipos/resaltar.py": "3ae57d93ee7593b9ec9fe01f93df170665851d03"
+  },
+  "ruta": {
+   "video/maqueta/piezas/ruta.js": "c0f114a4fd17fb058c75c6b429e1bb1c6a165fc1",
+   "video/maqueta/piezas/ruta.json": "8a96d7524ae99446c75474f6f37bd7810fa35c2e",
+   "scripts/maqueta_tipos/ruta.py": "bd007e58214a2f258239af339ea9af161ac5a70d"
+  }
+ }
+}

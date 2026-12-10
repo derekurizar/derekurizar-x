@@ -1,0 +1,984 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "En Guatemala, la mayoría es pobre, pero no en el departamento de la capital.",
+      "titular": {
+        "kicker": "EL MAPA DE · ENCOVI 2023",
+        "texto": "País 56.0 % · Depto. de Guatemala 21.6 %",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": "mapa.gt01",
+          "azimut": 0,
+          "elevacion": 85,
+          "dist_km": 950
+        },
+        {
+          "al": "fin",
+          "mira": "mapa.gt01",
+          "azimut": 12,
+          "elevacion": 60,
+          "dist_km": 420
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.4,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "orden": "peor-primero",
+          "sfx": "riser"
+        }
+      ],
+      "anotaciones": [
+        {
+          "t": 2.4,
+          "hasta": 5.0,
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt01",
+          "texto": "Guatemala",
+          "sub": "departamento"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "la mayoría",
+          "valor": "56.0 %",
+          "rotulo": "el país",
+          "cifra": "enc23-c23",
+          "dura": 1.9,
+          "fuente": "INE, ENCOVI 2023"
+        },
+        {
+          "dice": "departamento de la capital",
+          "valor": "21.6 %",
+          "rotulo": "departamento de Guatemala",
+          "cifra": "enc23-c01",
+          "dura": 2.2,
+          "fuente": "INE, ENCOVI 2023"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "Ahí, la pobreza alcanza al 21.6 % de la gente. En el país entero, al 56 %.",
+      "camara": [
+        {
+          "mira": [
+            -90.35,
+            15.6
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 84,
+          "dice": "En el país entero"
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "t": 0,
+          "dur": 1.2,
+          "unidades": [
+            "gt01"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "restaurar",
+          "dice": "En el país entero",
+          "dur": 1.6
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "Ahí",
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt01",
+          "texto": "Guatemala",
+          "sub": "departamento",
+          "hasta_dice": "En el país entero"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "21.6 %",
+          "valor": "21.6 %",
+          "rotulo": "departamento de Guatemala",
+          "cifra": "enc23-c01",
+          "fuente": "INE, ENCOVI 2023",
+          "dura": 4.2
+        },
+        {
+          "dice": "56 %",
+          "valor": "56.0 %",
+          "rotulo": "todo el país",
+          "cifra": "enc23-c23",
+          "fuente": "INE, ENCOVI 2023"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "texto": "Se encienden los diez que están peor que el país.",
+      "hechos": [
+        "enc23-h03"
+      ],
+      "camara": [
+        {
+          "mira": [
+            -90.35,
+            15.4
+          ],
+          "dist_km": 980,
+          "azimut": 0,
+          "elevacion": 82
+        },
+        {
+          "mira": [
+            -90.4,
+            15.2
+          ],
+          "dist_km": 820,
+          "azimut": -8,
+          "elevacion": 72,
+          "dice": "peor que el país"
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Se encienden",
+          "dur": 2.0,
+          "unidades": [
+            "gt07",
+            "gt08",
+            "gt13",
+            "gt14",
+            "gt15",
+            "gt16",
+            "gt21",
+            "gt20",
+            "gt06",
+            "gt22"
+          ],
+          "orden": "juntos",
+          "sfx": "pulso"
+        }
+      ],
+      "anotaciones": []
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "texto": "Jalapa llega al 79.9 %. Baja Verapaz, al 80.1 %. Huehuetenango, al 81.3 %. Quiché, al 86.4 %.",
+      "camara": [
+        {
+          "mira": [
+            -90.85,
+            15.15
+          ],
+          "dist_km": 820,
+          "azimut": 0,
+          "elevacion": 70
+        },
+        {
+          "dice": "Quiché",
+          "mira": "mapa.gt14",
+          "dist_km": 905,
+          "azimut": -6,
+          "elevacion": 68
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Jalapa",
+          "dur": 1.2,
+          "unidades": [
+            "gt21"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Baja Verapaz",
+          "dur": 1.2,
+          "unidades": [
+            "gt21",
+            "gt15"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Huehuetenango",
+          "dur": 1.2,
+          "unidades": [
+            "gt21",
+            "gt15",
+            "gt13"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Quiché",
+          "dur": 1.2,
+          "unidades": [
+            "gt21",
+            "gt15",
+            "gt13",
+            "gt14"
+          ],
+          "sfx": "tic"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "Baja Verapaz",
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt15",
+          "texto": "Baja Verapaz"
+        },
+        {
+          "dice": "Quiché",
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt14",
+          "texto": "Quiché"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "79.9 %",
+          "valor": "79.9 %",
+          "rotulo": "Jalapa",
+          "cifra": "enc23-c21",
+          "fuente": "INE, ENCOVI 2023",
+          "dura": 3.6
+        },
+        {
+          "dice": "80.1 %",
+          "valor": "80.1 %",
+          "rotulo": "Baja Verapaz",
+          "cifra": "enc23-c15",
+          "fuente": "INE, ENCOVI 2023",
+          "dura": 3.0
+        },
+        {
+          "dice": "81.3 %",
+          "valor": "81.3 %",
+          "rotulo": "Huehuetenango",
+          "cifra": "enc23-c13",
+          "fuente": "INE, ENCOVI 2023",
+          "dura": 3.0
+        },
+        {
+          "dice": "86.4 %",
+          "valor": "86.4 %",
+          "rotulo": "Quiché",
+          "cifra": "enc23-c14",
+          "fuente": "INE, ENCOVI 2023"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Jalapa",
+          "lugar": "mapa.gt21",
+          "texto": "Jalapa",
+          "sub": "departamento",
+          "dura": 3.4
+        },
+        {
+          "dice": "Huehuetenango",
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "sub": "departamento"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "Y por encima de todos se levanta Alta Verapaz: ahí es pobre el 90.3 % de la gente.",
+      "camara": [
+        {
+          "mira": "mapa.gt16",
+          "dist_km": 400,
+          "azimut": -15,
+          "elevacion": 58
+        },
+        {
+          "dice": "se levanta",
+          "al": "fin",
+          "mira": "mapa.gt16",
+          "dist_km": 300,
+          "azimut": 15,
+          "elevacion": 48
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt16"
+          ],
+          "dice": "Y por encima de todos",
+          "dur": 1.0
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dice": "se levanta",
+          "dur": 2.0,
+          "peores": 1,
+          "km": 12,
+          "sfx": "grave"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "Alta Verapaz",
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt16",
+          "texto": "Alta Verapaz"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "90.3 %",
+          "valor": "90.3 %",
+          "rotulo": "Alta Verapaz",
+          "cifra": "enc23-c16",
+          "fuente": "INE, ENCOVI 2023"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "Del departamento más pobre al menos pobre, el mapa va de Alta Verapaz al departamento de Guatemala.",
+      "hechos": [
+        "enc23-h10"
+      ],
+      "camara": [
+        {
+          "mira": "mapa.gt16",
+          "dist_km": 600,
+          "azimut": 0,
+          "elevacion": 70
+        },
+        {
+          "mira": [
+            -90.4,
+            15.2
+          ],
+          "dist_km": 900,
+          "azimut": 0,
+          "elevacion": 80,
+          "dice": "el mapa va"
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "restaurar",
+          "dice": "el mapa va",
+          "dur": 1.6
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "al menos pobre",
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt01",
+          "texto": "Guatemala",
+          "sub": "departamento"
+        },
+        {
+          "dice": "Del departamento más pobre",
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt16",
+          "texto": "Alta Verapaz"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "mapa",
+      "texto": "Es el mismo país. En Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no.",
+      "final": "En Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no.",
+      "hechos": [
+        "enc23-h10"
+      ],
+      "camara": [
+        {
+          "mira": "mapa.gt16",
+          "dist_km": 500,
+          "azimut": 0,
+          "elevacion": 72
+        },
+        {
+          "al": "fin",
+          "mira": "mapa.gt16",
+          "dist_km": 330,
+          "azimut": 10,
+          "elevacion": 50
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Es el mismo país",
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt16",
+            "gt01"
+          ],
+          "dur": 1.2
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "peores": 1,
+          "km": 12,
+          "dice": "En Alta Verapaz",
+          "dur": 1.6
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "noche",
+    "confianza": "alta",
+    "candidatos": [
+      "noche",
+      "color"
+    ],
+    "razon": "El de direccion.json: el país a oscuras y solo lo que la voz nombra a plena luz; noche hace que lo encendido sea lo único que se lee."
+  },
+  "idea_visual": "El país a oscuras y Alta Verapaz que se levanta encendida con el 90.3 %; luego el mapa entero se pinta y el departamento de Guatemala, con 21.6 %, queda como la mancha más clara.",
+  "protagonista": "mapa",
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 2.5,
+      "estilo": "noche",
+      "mapa_razon": "Lo contado es un dato por departamento que cubre todo el país: solo desde arriba se ve cuál de los 22 tiene más pobreza y dónde quedan frente a la capital.",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "mapa",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "mas_es_peor",
+          "inicio": "neutro",
+          "valores": {
+            "gt01": 21.6,
+            "gt02": 46.4,
+            "gt03": 38.7,
+            "gt04": 47.8,
+            "gt05": 39.2,
+            "gt06": 74.0,
+            "gt07": 61.9,
+            "gt08": 62.1,
+            "gt09": 44.1,
+            "gt10": 53.7,
+            "gt11": 50.9,
+            "gt12": 53.7,
+            "gt13": 81.3,
+            "gt14": 86.4,
+            "gt15": 80.1,
+            "gt16": 90.3,
+            "gt17": 50.6,
+            "gt18": 50.5,
+            "gt19": 52.6,
+            "gt20": 59.6,
+            "gt21": 79.9,
+            "gt22": 74.0
+          }
+        }
+      ],
+      "protagonista": "mapa",
+      "sonido": "ninguno",
+      "notas": "Pie: «Fuente: INE, ENCOVI 2023 · Límites: geoBoundaries». Sin serie de otra ENCOVI verificada: no hay R5 (cambio)."
+    }
+  },
+  "pie": "Fuente: INE, ENCOVI 2023 · Límites: geoBoundaries · Relieve: Mapzen · Lugares: © OpenStreetMap",
+  "gancho": {
+    "id": "g5",
+    "familia": "paradoja",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, la mayoría es pobre, pero no en el departamento de la capital. Ahí, la pobreza alcanza al 21.6 % de la gente. En el país entero, al 56 %. Se encienden los diez que están peor que el país. Jalapa llega al 79.9 %. Baja Verapaz, al 80.1 %. Huehuetenango, al 81.3 %. Quiché, al 86.4 %. Y por encima de todos se levanta Alta Verapaz: ahí es pobre el 90.3 % de la gente. Del departamento más pobre al menos pobre, el mapa va de Alta Verapaz al departamento de Guatemala. Es el mismo país. En Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no.",
+  "no_afirmar": [
+    "El cambio entre dos ENCOVI: no hay serie de la ENCOVI anterior verificada en este trabajo; no se dice ni se dibuja (sin mapear cambio)",
+    "Causas de la pobreza por departamento (no hay hecho verificado)",
+    "Pobreza por municipio: no hay datos municipales verificados; el mapa no baja a municipios",
+    "Pobreza extrema por departamento (solo el nacional 16.2 % está verificado)"
+  ],
+  "caption": {
+    "tiktok": "Pobreza en Guatemala por departamento, según la ENCOVI 2023 del INE: en Alta Verapaz era pobre el 90.3 % de la gente; en el departamento de Guatemala, el 21.6 %. En todo el país, el 56.0 %.\n\nEn Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no.\n\n#Guatemala #pobreza #AltaVerapaz #ENCOVI",
+    "instagram": "Pobreza en Guatemala por departamento (ENCOVI 2023, INE).\n\nAlta Verapaz: 90.3 %\nQuiché: 86.4 %\nHuehuetenango: 81.3 %\nBaja Verapaz: 80.1 %\nJalapa: 79.9 %\nDepartamento de Guatemala: 21.6 %\nTodo el país: 56.0 %\n\n(% de personas en pobreza total, 2023)\n\nEn Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no.\n\n#Guatemala #pobreza #AltaVerapaz #datos",
+    "facebook": "En Guatemala, el 56.0 % de la gente era pobre en 2023, según la ENCOVI del INE. Pero el mapa no se reparte parejo: en Alta Verapaz, el 90.3 %; en el departamento de Guatemala, el 21.6 %.\n\nEn Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no.\n\n#Guatemala #pobreza",
+    "shorts": "Pobreza en Guatemala por departamento: Alta Verapaz 90.3 % (ENCOVI 2023)\n\nEl país, 56.0 %; el departamento de Guatemala, 21.6 % (INE, ENCOVI 2023).\n\nEn Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no.\n\n#Shorts #Guatemala #pobreza"
+  },
+  "palabra_clave": "pobreza en Guatemala",
+  "portada_t": "evento",
+  "portada_encuadre": {
+    "acercar": 0.6
+  },
+  "ajustes": [
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "elemento": "portada_encuadre",
+      "antes": {
+        "portada_encuadre": null
+      },
+      "cambios": {
+        "acercar": 0.6
+      },
+      "quita": [],
+      "por": "m599 portada vacía"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 4,
+      "quita": [],
+      "por": "crítico: 3C14 escena 4 y 3C5 escena 6",
+      "elemento": "marcas:0",
+      "antes": {
+        "dura": null
+      },
+      "cambios": {
+        "dura": 3.4
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 6,
+      "quita": [],
+      "por": "crítico: 3C14 escena 4 y 3C5 escena 6",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Del departamento más pobre al menos pobre, el mapa va del color más oscuro al más claro."
+      },
+      "cambios": {
+        "frase": "Del departamento más pobre al menos pobre, el mapa va de Alta Verapaz al departamento de Guatemala."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 3,
+      "quita": [],
+      "por": "crítico vuelta 2: C5 esc3, 3C2 esc4, 3C14 esc3-4, 3C6 esc7",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Se encienden los que están peor que el país, de Jutiapa a Sololá."
+      },
+      "cambios": {
+        "frase": "Se encienden los diez que están peor que el país, de Jutiapa a Sololá."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 4,
+      "quita": [],
+      "por": "crítico vuelta 2: C5 esc3, 3C2 esc4, 3C14 esc3-4, 3C6 esc7",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "mapa.gt13"
+      },
+      "cambios": {
+        "mira": "mapa.gt14"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 3,
+      "quita": [],
+      "por": "crítico vuelta 2: C5 esc3, 3C2 esc4, 3C14 esc3-4, 3C6 esc7",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "pulso"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 4,
+      "quita": [],
+      "por": "crítico vuelta 2: C5 esc3, 3C2 esc4, 3C14 esc3-4, 3C6 esc7",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "tic"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 4,
+      "quita": [],
+      "por": "crítico vuelta 2: C5 esc3, 3C2 esc4, 3C14 esc3-4, 3C6 esc7",
+      "elemento": "eventos:1",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "tic"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 4,
+      "quita": [],
+      "por": "crítico vuelta 2: C5 esc3, 3C2 esc4, 3C14 esc3-4, 3C6 esc7",
+      "elemento": "eventos:2",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "tic"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 4,
+      "quita": [],
+      "por": "crítico vuelta 2: C5 esc3, 3C2 esc4, 3C14 esc3-4, 3C6 esc7",
+      "elemento": "eventos:3",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "tic"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico vuelta 2: C5 esc3, 3C2 esc4, 3C14 esc3-4, 3C6 esc7",
+      "elemento": "camara:1",
+      "antes": {},
+      "cambios": {}
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 7,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "En un mismo país, ser pobre depende del departamento donde vives.",
+        "final": "En Guatemala, ser pobre depende de dónde vives."
+      },
+      "cambios": {
+        "texto": "Es el mismo país. En Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no.",
+        "final": "En Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no."
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 3,
+      "quita": [],
+      "por": "usuario: E3 sin «de Jutiapa a Sololá»; Alta Verapaz se levanta claro (km 12, cámara 45–60°, 250–450 km); cierre termina sobre Alta Verapaz levantada",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Se encienden los diez que están peor que el país, de Jutiapa a Sololá."
+      },
+      "cambios": {
+        "frase": "Se encienden los diez que están peor que el país."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 3,
+      "quita": [],
+      "por": "usuario: E3 sin «de Jutiapa a Sololá»; Alta Verapaz se levanta claro (km 12, cámara 45–60°, 250–450 km); cierre termina sobre Alta Verapaz levantada",
+      "elemento": "marcas:1",
+      "antes": {
+        "dice": "Jutiapa",
+        "lugar": "mapa.gt22",
+        "texto": "Jutiapa",
+        "sub": "departamento"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 3,
+      "quita": [],
+      "por": "usuario: E3 sin «de Jutiapa a Sololá»; Alta Verapaz se levanta claro (km 12, cámara 45–60°, 250–450 km); cierre termina sobre Alta Verapaz levantada",
+      "elemento": "marcas:0",
+      "antes": {
+        "dice": "Sololá",
+        "lugar": "mapa.gt07",
+        "texto": "Sololá",
+        "sub": "departamento",
+        "dura": 1.2
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 3,
+      "quita": [],
+      "por": "usuario: E3 sin «de Jutiapa a Sololá»; Alta Verapaz se levanta claro (km 12, cámara 45–60°, 250–450 km); cierre termina sobre Alta Verapaz levantada",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": "de Jutiapa a Sololá"
+      },
+      "cambios": {
+        "dice": "peor que el país"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 5,
+      "quita": [],
+      "por": "usuario: E3 sin «de Jutiapa a Sololá»; Alta Verapaz se levanta claro (km 12, cámara 45–60°, 250–450 km); cierre termina sobre Alta Verapaz levantada",
+      "elemento": "eventos:1",
+      "antes": {
+        "km": 10
+      },
+      "cambios": {
+        "km": 12
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 5,
+      "quita": [],
+      "por": "usuario: E3 sin «de Jutiapa a Sololá»; Alta Verapaz se levanta claro (km 12, cámara 45–60°, 250–450 km); cierre termina sobre Alta Verapaz levantada",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_km": 420,
+        "elevacion": 55,
+        "azimut": -15
+      },
+      "cambios": {
+        "dist_km": 400,
+        "elevacion": 58,
+        "azimut": -15
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 5,
+      "quita": [],
+      "por": "usuario: E3 sin «de Jutiapa a Sololá»; Alta Verapaz se levanta claro (km 12, cámara 45–60°, 250–450 km); cierre termina sobre Alta Verapaz levantada",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_km": 320,
+        "elevacion": 48,
+        "azimut": 10
+      },
+      "cambios": {
+        "dist_km": 300,
+        "elevacion": 48,
+        "azimut": 15
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 7,
+      "quita": [],
+      "por": "usuario: E3 sin «de Jutiapa a Sololá»; Alta Verapaz se levanta claro (km 12, cámara 45–60°, 250–450 km); cierre termina sobre Alta Verapaz levantada",
+      "elemento": "eventos:1",
+      "antes": null,
+      "cambios": {
+        "tipo": "mapear",
+        "pieza": "mapa",
+        "accion": "levantar",
+        "peores": 1,
+        "km": 12,
+        "dice": "En Alta Verapaz",
+        "dur": 1.6
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 7,
+      "quita": [],
+      "por": "usuario: E3 sin «de Jutiapa a Sololá»; Alta Verapaz se levanta claro (km 12, cámara 45–60°, 250–450 km); cierre termina sobre Alta Verapaz levantada",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "mapa.gt01",
+        "dist_km": 950,
+        "azimut": 0,
+        "elevacion": 85
+      },
+      "cambios": {
+        "mira": "mapa.gt16",
+        "dist_km": 380,
+        "azimut": 10,
+        "elevacion": 52
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": null,
+      "quita": [],
+      "por": "m495: captions desde el guion final con el cierre c2",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Pobreza en Guatemala por departamento: en Alta Verapaz es pobre el 90.3 % de la gente; en el departamento de Guatemala, el 21.6 %. En todo el país, el 56.0 % (ENCOVI 2023, INE).\n\n#Guatemala #pobreza #AltaVerapaz #ENCOVI",
+        "instagram": "Pobreza en Guatemala por departamento, ENCOVI 2023.\n\nAlta Verapaz: 90.3 %\nQuiché: 86.4 %\nHuehuetenango: 81.3 %\nDepartamento de Guatemala: 21.6 %\nTodo el país: 56.0 %\n\nFuente: INE, ENCOVI 2023.\n\n#Guatemala #pobreza #AltaVerapaz #datos",
+        "facebook": "En Guatemala, el 56.0 % de la gente es pobre, según la ENCOVI 2023 del INE. Pero el mapa no se reparte parejo: en Alta Verapaz es el 90.3 %; en el departamento de Guatemala, el 21.6 %.\n\n#Guatemala #pobreza",
+        "shorts": "Pobreza en Guatemala por departamento: Alta Verapaz 90.3 %\n\nEl país 56.0 %, el departamento de Guatemala 21.6 % (INE, ENCOVI 2023).\n\n#Shorts #Guatemala #pobreza"
+      },
+      "cambios": {
+        "tiktok": "Pobreza en Guatemala por departamento, según la ENCOVI 2023 del INE: en Alta Verapaz era pobre el 90.3 % de la gente; en el departamento de Guatemala, el 21.6 %. En todo el país, el 56.0 %.\n\nEn Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no.\n\n#Guatemala #pobreza #AltaVerapaz #ENCOVI",
+        "instagram": "Pobreza en Guatemala por departamento (ENCOVI 2023, INE).\n\nAlta Verapaz: 90.3 %\nQuiché: 86.4 %\nHuehuetenango: 81.3 %\nBaja Verapaz: 80.1 %\nJalapa: 79.9 %\nDepartamento de Guatemala: 21.6 %\nTodo el país: 56.0 %\n\n(% de personas en pobreza total, 2023)\n\nEn Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no.\n\n#Guatemala #pobreza #AltaVerapaz #datos",
+        "facebook": "En Guatemala, el 56.0 % de la gente era pobre en 2023, según la ENCOVI del INE. Pero el mapa no se reparte parejo: en Alta Verapaz, el 90.3 %; en el departamento de Guatemala, el 21.6 %.\n\nEn Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no.\n\n#Guatemala #pobreza",
+        "shorts": "Pobreza en Guatemala por departamento: Alta Verapaz 90.3 % (ENCOVI 2023)\n\nEl país, 56.0 %; el departamento de Guatemala, 21.6 % (INE, ENCOVI 2023).\n\nEn Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no.\n\n#Shorts #Guatemala #pobreza"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 7,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Es el mismo país. En Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no.",
+        "final": "En Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no."
+      },
+      "cambios": {
+        "texto": "Es el mismo país. En Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no.",
+        "final": "En Alta Verapaz, ser pobre es la regla; en el departamento capitalino, no."
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 7,
+      "quita": [],
+      "por": "usuario: cierre con luz, termina sobre Alta Verapaz encendida y levantada",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "ser pobre es la regla",
+        "unidades": [
+          "gt16",
+          "gt01"
+        ]
+      },
+      "cambios": {
+        "dice": "Es el mismo país",
+        "unidades": [
+          "gt16",
+          "gt01"
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 7,
+      "quita": [],
+      "por": "usuario: cierre con luz, termina sobre Alta Verapaz encendida y levantada",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_km": 380,
+        "elevacion": 52,
+        "azimut": 10
+      },
+      "cambios": {
+        "dist_km": 330,
+        "elevacion": 50,
+        "azimut": 10
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 2.2
+      },
+      "cambios": {
+        "dura": 1.9
+      },
+      "quita": [],
+      "por": "M3D5 con la voz real: 56.0 % y 21.6 % a la vez en pantalla"
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c2",
+    "por": "usuario"
+  },
+  "id": "video3d-pobreza-por-departamento",
+  "slug": "pobreza-por-departamento",
+  "tema": "Pobreza por departamento (y su cambio entre dos ENCOVI)",
+  "fecha": "2026-12-06",
+  "paleta": "jacaranda",
+  "musica": "jacaranda-2",
+  "desde": null,
+  "modo": "relieve",
+  "motor": "three",
+  "duracion_s": 54.7,
+  "creditos_voz": 754
+}

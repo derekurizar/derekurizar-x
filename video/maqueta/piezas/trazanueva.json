@@ -1,0 +1,252 @@
+{
+ "tipo": "trazanueva",
+ "clase": "pieza",
+ "cuando": "ciudad colonial nueva en su fundación sobre un valle de potreros: la traza se dibuja con la voz, se marcan las plazas, suben los frentes y se puebla a medias",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la plaza mayor (un lugar del mundo o [x, y] en metros en un esquema). Va en un esquema de suelo liso de tamano_m ≥ 1700 (la traza de 12 calles mide ≈ 1.07 km y el valle ≈ 1.67 km), sin `ambiente` encima"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda el ORIENTE de la traza en la escena (grados; 0 = este: los lados de la plaza quedan en su brújula). Toda la traza de cerca: mira «<id>.plaza», azimut 15–35, elevación 35–55, dist_m 1100–1500; la plaza con sus frentes: mira «<id>.plaza», elevación 20–30, dist_m 220–380; un frente de cerca (de frente: azimut = rumbo + 90 mira el palacio del poniente desde el oriente…): dist_m 60–120; los medidores o un solar: dist_m 40–80"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    1.5
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = calles de 12 m, ranchos de 5–7 m, casas de 3.3 m de muro: una maqueta, no a escala)"
+  },
+  "calles": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    4,
+    14
+   ],
+   "defecto": 12,
+   "descripcion": "cuántas calles de norte a sur (y otras tantas de oriente a poniente): calles − 1 manzanas por lado. Con un número par, la plaza mayor queda en el centro exacto; con impar, la traza tiene una manzana más al poniente y al sur"
+  },
+  "manzana_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    60,
+    120
+   ],
+   "defecto": 84,
+   "descripcion": "el lado de una manzana en metros (84 ≈ cien varas; genérico: no afirmar la medida si la fuente no la da)"
+  },
+  "plazas_barrio": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 4,
+   "descripcion": "cuántas plazas de barrio, en molinete (una por cuadrante y a la misma distancia del centro), en este orden: norte, sur, oriente, poniente. Vacías, de tierra apisonada"
+  },
+  "barranca": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "una barranca honda (≈ 22 m, con bosque en las orillas y un hilo de agua) a lo largo de un borde del valle, a ≈ 95 m de la traza"
+  },
+  "lado_barranca": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "oriente",
+    "norte",
+    "poniente",
+    "sur"
+   ],
+   "defecto": "norte",
+   "descripcion": "de qué lado de la traza va la barranca (ilustrativo: ninguna fuente fija el lado). Los dos caminos entran por el lado opuesto y por el siguiente (con «norte»: por el sur y por el poniente)"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    80
+   ],
+   "defecto": 16,
+   "descripcion": "vecinos: ≈ 35 % de pie en su solar (junto a la puerta de su rancho; salen con su solar) y los demás llegan en la FILA de «poblar» (la mitad con un bulto a la espalda), repartidos entre los dos caminos. Figuras genéricas, sin vestimenta de un pueblo; el número no es un dato. Por la entrada pasa ≈ uno cada 5 s y la cola la cruza ≈ 1.2 s × personas después del primer evento «poblar» (16 → ≈ 20 s; 40 → ≈ 50 s): para que la entrada no se vacíe en una fase de 30–40 s, 30–40 personas"
+  },
+  "medidores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 3,
+   "descripcion": "los medidores en la punta del trazo: dos tienden un cordel entre ellos y el tercero, atrás, se agacha junto a la estaca. Genéricos: ninguna fuente dice cómo se marcó la traza (la voz no lo afirma)"
+  },
+  "mulas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "mulas con carga (bultos y tres vigas de madera atadas a lo largo) y su arriero al lado, dentro de la fila de «poblar»: entran por los caminos, doblan por una calle y se quedan dentro de la traza"
+  },
+  "carretas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "carretas de bueyes (ruedas macizas que giran, sacos) con su boyero, dentro de la fila de «poblar». Genéricas: la fuente habla de mulas y carga a mano (no atribuir carretas)"
+  },
+  "tamano_gente": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    12
+   ],
+   "defecto": 1,
+   "descripcion": "escala de las figuras (gente, bultos, mulas con su carga, carretas, el cordel), con sus pasos, distancias y velocidad en proporción; 1 = la de siempre. Con más de 1 la ropa va clara y cada figura lleva una sombra al pie: la silueta se lee sobre el pasto y la tierra (una maqueta: no a escala). Una persona mide ≈ 1.9 × tamano × tamano_gente m y en 9:16 (fov 50) ocupa ≈ alto × 2,050 / distancia px: para ≈ 12–14 px a 1,500 m hacen falta ≈ 9–10 m (tamano_gente ≈ 9–10 con tamano 0.5; ≈ 5 con tamano 1); a 1,000 m, ≈ 6–7 con tamano 0.5. Es una sola escala para todo el mundo: en una toma de ≤ 600 m esas figuras quedan más altas que los ranchos (se leen como signos del esquema); de cerca (≤ 300 m) deja 1–2"
+  },
+  "trazado": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto de la traza está dibujado sin evento (1 = todas las calles). Con un evento `fase` «trazar» 0→1 de esta pieza, antes de él no se ve ninguna calle: primero se dibujan las de norte a sur y luego las de oriente a poniente, con los medidores en la punta (dur 5–9 s para 12 calles)"
+  },
+  "plazas_marcadas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto de las plazas está marcado sin evento. Con un evento `fase` «plazas» 0→1: la plaza mayor (hasta 0.38) y luego las de barrio, una tras otra, con su suelo apisonado y su contorno de tinta"
+  },
+  "edificado": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto de los cuatro frentes de la plaza está en pie sin evento. Con un evento `fase` «edificios» 0→1 suben del suelo en este orden: palacio (poniente), ayuntamiento con su portal (norte), catedral en obra con el palacio arzobispal (oriente) y portal de comercio (sur), cada uno en ≈ 0.28 de la fase. Todos genéricos y de una planta: solo se sabe qué edificio iba en cada lado"
+  },
+  "poblado": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto de los solares se ha llenado sin evento. Con un evento `fase` «poblar» 0→1 brotan lote a lote del centro hacia afuera; en 1 la ciudad sigue A MEDIAS (la proporción de ranchos, casas de teja, solares vacíos y potreros es ilustrativa) y la tinta del trazo baja a la mitad. LA FILA: desde el primer instante del primer evento «poblar» (sin evento, desde t = 0) una columna por camino ya cruza la entrada (la cabeza adentro, la cola en el camino; los que faltan salen por la orilla del valle), al mismo paso, y cada quien dobla por una calle transversal antes de la plaza y se queda de pie; ≈ 40 s después de llegar entra a su solar y vuelve a salir por la orilla al final de la fila. Varios eventos «poblar» seguidos (0→0.5 y 0.5→1) no la cortan: el reloj de la fila corre desde el primero. Cámara sobre la fila: mira «<id>.entrada»"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: qué solar es rancho, casa, solar vacío o potrero, sus medidas y su techo, los potreros del valle, los árboles, el serpenteo de la barranca y de los caminos, y el andar de cada quien"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "plaza",
+  "azimut": 24,
+  "elevacion": 34,
+  "dist": 620
+ },
+ "ejemplo": {
+  "id": "traza",
+  "tipo": "trazanueva",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "calles": 12,
+  "manzana_m": 84,
+  "plazas_barrio": 4,
+  "barranca": true,
+  "lado_barranca": "norte",
+  "personas": 16,
+  "medidores": 3,
+  "mulas": 2,
+  "carretas": 1,
+  "tamano_gente": 2.5,
+  "trazado": 1,
+  "plazas_marcadas": 1,
+  "edificado": 1,
+  "poblado": 1,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "un valle abierto de pasto con potreros de tonos distintos, cercas de postes y dos hilos, y árboles sueltos",
+  "una barranca honda tallada en el valle, con taludes de tierra, bosque en las orillas y un hilo de agua al fondo",
+  "dos caminos de tierra con sus rodadas que entran al valle hasta el borde de la traza",
+  "la traza: calles de tierra rectas a escuadra, dibujadas con líneas de tinta, y una estaca en cada esquina de manzana",
+  "la plaza mayor vacía, de tierra apisonada, en el centro, y cuatro plazas de barrio en molinete, cada una con su contorno",
+  "el palacio (poniente): crujías de una planta alrededor de un patio, zócalo, cornisa, portón con marco de piedra, ventanas, techos de teja a dos aguas",
+  "el ayuntamiento (norte) con su portal de pilares y techo en tejaván, crujías y tapia",
+  "la catedral en obra (oriente): planta de cruz latina con muros gruesos que apenas se levantan, pilares truncos, piedra labrada y vigas apiladas; al lado, el palacio arzobispal",
+  "el portal de comercio (sur): pilares, viga y tejaván sobre una fila de tiendas con su puerta",
+  "solares a medias: pocas casas de adobe enlucido con zócalo, ventanas y techo de teja tras su tapia; muchos ranchos de caña, tabla o bajareque con techo de paja a dos o cuatro aguas (con fleco) y su cocina; patios de tierra, solares vacíos cercados y potreros",
+  "los medidores con su cordel en la punta del trazo; en «poblar», una fila por camino que cruza la entrada: vecinos con bultos, mulas cargadas de madera con su arriero y una carreta de bueyes con su boyero, que se reparten por las calles; vecinos en sus solares. Con `tamano_gente`, figuras agrandadas de ropa clara con su sombra al pie",
+  "de noche: puertas de ranchos y fogones, ventanas de casas y las puertas de los frentes encendidas"
+ ],
+ "animado": "fase «trazar»: las calles se dibujan una tras otra (primero las de norte a sur, luego las de oriente a poniente) como tinta con la punta brillante, la tierra de la calle y las estacas aparecen bajo ella y los medidores caminan en la punta con el cordel tendido; fase «plazas»: el suelo de cada plaza crece desde su centro y su contorno se dibuja; fase «edificios»: los cuatro frentes suben del suelo uno tras otro; fase «poblar»: los solares brotan lote a lote del centro hacia afuera y, desde su primer instante, una fila por camino (gente, mulas y carreta, al mismo paso) cruza la entrada, dobla por las calles transversales y se queda; quien lleva un rato entra a su solar y vuelve a salir por la orilla del valle. Siempre: los vecinos caminan (posición = función de t), las patas de las mulas y los bueyes se mueven y las ruedas giran con lo recorrido, el humo de las cocinas sube; de noche tiembla la luz de puertas y fogones. Se mueven con el evento genérico `fase` ({pieza, nombre, de, a, dur})",
+ "gente": true,
+ "distancia_m": [
+  60,
+  1500
+ ],
+ "caja_m": [
+  1670,
+  1670,
+  30
+ ],
+ "poses": [
+  "caminar",
+  "de_pie",
+  "cuclillas"
+ ]
+}

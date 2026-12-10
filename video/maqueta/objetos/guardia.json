@@ -1,0 +1,47 @@
+{
+ "tipo": "guardia",
+ "clase": "objeto",
+ "cuando": "soldado de guardia genérico sin rostro ni insignias ni armas (campaña oliva lisa, casco): de pie junto a un cerco o una instalación, o en ronda corta",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 0.55,
+  "ancho_m": 0.62,
+  "alto_m": 1.78
+ },
+ "ejemplo": {
+  "objeto": "guardia"
+ },
+ "notas": "Articulado con el esqueleto del policía (cuerpo → torso con guerrera y correaje → cabeza con el casco; brazos con codo, piernas con rodilla; IK de dos huesos). La pose la pide el actor con `pose` (de_pie, caminar, vigilar; `quieto`, `guardia` y `parado` valen como de_pie, `ronda` como caminar) o una pieza con ctx.flota(\"guardia\", n, {pose: nombre | {nombre, manos: \"frente\"|\"atras\"|\"cinturon\"}}). Sin pose: caminar si vel > 0.3 m/s (o si nadie la da), de_pie si no. Por instancia (la semilla del actor): talla 0.95–1.03; el uniforme es el mismo en todos (oliva liso, sin camuflaje dibujado): no toma el color del actor; en de_pie las manos van atrás, al frente o en el cinto según la instancia. de_pie: guardia con los pies abiertos, respira, barre con la mirada y cada 10–15 s se acomoda el casco con la mano derecha. caminar: paso de ronda medido (1.0–1.15 s). vigilar: de_pie con las manos atrás. De noche se enciende la linterna del cinto. Genérico: sin insignias, parches, nombre, grado, bandera ni número; SIN ARMAS (los portacargadores van cerrados y lisos, no hay fusil ni funda); ningún rostro ni persona real. El grupo ilustra presencia, no cuenta soldados.",
+ "nivel": "objeto",
+ "contiene": [
+  "guerrera de campaña lisa con bolsillos de pecho y bajos",
+  "pantalón de campaña con bolsillos de cargo",
+  "casco con cubierta y barboquejo",
+  "correaje con tirantes, cinto y portacargadores cerrados",
+  "cantimplora y linterna al cinto",
+  "botas altas de campaña"
+ ],
+ "animado": "según la pose: de pie hace guardia (respira, cambia el peso, barre con la mirada y se acomoda el casco), camina su ronda con paso medido mirando a los lados; de noche se enciende la linterna del cinto",
+ "gente": true,
+ "distancia_m": [
+  4,
+  40
+ ],
+ "caja_m": [
+  0.55,
+  0.62,
+  1.78
+ ],
+ "poses": [
+  "de_pie",
+  "caminar",
+  "vigilar"
+ ]
+}

@@ -1,6 +1,6 @@
 # /video-3d: la maqueta que vuela
 
-Un video vertical 100 % en 3D (9:16 + 4:5, de 45 s a 3 min como los demás videos; `--duracion S`, 20–180, por defecto 45; C3D9 falla por encima de 180 s estimados o reales; una parte de una serie 3D llega a 360 s, ver «Serie 3D»): un mundo simple (el relieve del país, una ciudad, una plaza)
+Un video vertical 100 % en 3D (9:16 + 4:5, de 45 s a 3 min como los demás videos; `--duracion S`, 20–180, por defecto 45; C3D9 falla por encima de 180 s estimados o reales; una parte de una serie 3D también llega a 180 s, ver «Serie 3D»): un mundo simple (el relieve del país, una ciudad, una plaza)
 que una cámara recorre mientras la voz cuenta, con una capa 2D encima (titular, pines que siguen al 3D, cifras,
 subtítulos). Sirve cuando **el lugar o el mecanismo se entienden mejor viéndolos moverse** (2026-11-15; antes: «cuando el
 lugar es la información»): una falla que cruza el país, una ruta, una cuenca, un cierre vial; o cómo se forma una cola,
@@ -32,6 +32,15 @@ Decisiones del usuario (2026-11-14):
    país (un mundo `pais`) entra después, unos segundos, para decir **dónde**. Solo se queda más cuando lo que se cuenta
    **es** el territorio: algo que lo cruza o lo cubre (una falla, una tormenta, una ruta larga, una frontera, un dato
    por departamento). Gate C3D20, abajo; `/relieve` es un mapa por definición y no entra.
+   **El dónde** (usuario, 2026-12-09, sobre «Las tradiciones por dentro»: el relieve de cerca y sin divisiones no dice
+   dónde queda nada): ese momento va **país → departamento → punto**. La primera clave muestra el país entero (`dist_km`
+   ≈ 1000, `elevacion` ≈ 78) con la pieza `ubicacion` (los 22 departamentos en gris con su borde; `departamento` = el del
+   lugar, `tambien` hasta 2 más si la voz nombra lugares de otros); un `mapear` `encender` de esa pieza enciende el
+   departamento en el acento cuando la voz nombra el lugar, con una marca en `<pieza>.gt14` que dice su nombre; la cámara
+   espera ahí (`para: true`) y luego baja hasta el punto (≈ 100–250 km) con el contorno del departamento a la vista,
+   donde entra la marca del lugar. Si la escena es corta, el vuelo empieza antes y termina más lejos (M3D3: el zoom va
+   a ≤ ×3 por segundo). Un video ya grabado lo recibe con `aplicar --elemento mundos.<mundo>.<id> --agregar pieza --set
+   tipo=ubicacion --set departamento=GT14` (suma «geoBoundaries» al pie) y un `--lote` con la cámara, el evento y las marcas.
 
 Contrato del motor: `referencias/diseno/maqueta3d.md`. Scripts: `scripts/video3d.py` (guion, voz, tiempos, audio,
 entrega) y `scripts/maqueta3d.py` (gates M3D, cuadros sueltos, render).
@@ -110,11 +119,16 @@ aplica); `forma` escribe `<TRABAJO>/forma.json` con las escenas posibles y los n
 | Modo | Mundo y piezas | Escenas (la forma del dato) | Gates |
 |---|---|---|---|
 | `pueblo` | `esquema` (receta plaza) con la pieza `pueblo` (100 personas; 1,000 si el dato es < 1 %; `objeto: casa` si es de hogares) y el evento `gente` | P1 un porcentaje · P2 partes que suman 100 (resto mayor: 100 exacto) · P3 dos grupos (dos pueblos) · P4 etapas (el embudo) · P5 hogares o de cada 1,000 · P6 un dato dentro de otro · P7 flujos de un año · P8 edades (pirámide) · P9 deciles (la fila del dinero) · P10 «tú» | PB1 hay pueblo · PB2 1,000 solo si hace falta · PB3 cada número sale de una cifra · PB4 montones de los deciles |
-| `relieve` | `pais` (set guatemala, exageración 2–3) con la pieza `mapadato` (los 22 departamentos, o los municipios de UN departamento, pintados sobre el relieve) y el evento `mapear` | R1 gradiente · R2 peor que el país · R3 uno por uno · R4 el peor se levanta (gancho) · R5 mejoró o empeoró (dos años) · R6 un departamento por dentro (municipios) | RL1 hay mapa, por municipio con departamento · RL2 valores verificados y crudos · RL3 `antes` de otra serie · RL4 cada nombre pegado a su unidad |
+| `relieve` | `pais` (set guatemala, exageración 2–3) con la pieza `mapadato` (los 22 departamentos, o los municipios de UN departamento, pintados sobre el relieve) y el evento `mapear` | R1 gradiente · R2 peor que el país · R3 uno por uno · R4 el peor se levanta (gancho) · R5 mejoró o empeoró (dos años) · R6 un departamento por dentro (municipios) · R7 los extremos y sus razones | RL1 hay mapa, por municipio con departamento · RL2 valores verificados y crudos · RL3 `antes` de otra serie · RL4 cada nombre pegado a su unidad · RL5 la voz nombra los 8 de arriba y los 8 de abajo · RL6 ≥ 1 razón verificada por lado (`razon`) · RL7 las 3 puntas de cada lado con su valor dicho y en pantalla; los demás, en su etiqueta (aviso) |
 
 - **Relieve sin barras** (usuario, 2026-11-19): el mapa visto desde arriba, cada unidad con su forma y su borde; el que
   tiene el problema se levanta como bloque (paredes y sombra) y lleva su nombre (anotación `etiqueta` en el lugar que
   publica la pieza, `mapa.gt16`). **Nunca los 340 municipios a la vez:** por municipio se entra a un departamento.
+- **No solo el dato: por qué** (usuario, 2026-12-07): la voz nombra los 8 de arriba y los 8 de abajo (`forma.json →
+  extremos`; por municipio, la mitad si hay menos de 16) y explica con hechos verificados por qué cada extremo está ahí
+  (eje `razones` de la investigación, hechos con `razon: "arriba"|"abajo"` y `unidades`; basta 1 por lado en `hechos`,
+  para no alargar). Los 3 más altos y los 3 más bajos dicen su valor y lo ponen en `cifras`; los demás de los 8 lo
+  llevan en la etiqueta del mapa (`sub`) cuando se pueda (RL7, aviso). RL5–RL7 fallan desde los TRABAJOS del 2026-12-06 (`EXTREMOS_DESDE`); antes, aviso. `/relieve` prepara 90 s.
 - Los límites salen de la capa `divisiones` del set (geoBoundaries, CC BY 3.0 IGO; 22 departamentos y 340 municipios,
   `build_set3d.py guatemala --capa divisiones`); el pie nombra «geoBoundaries». Ids: `video3d_modos.py ids`.
 - El director lee su guía de saga (`referencias/roles/video3d-director/pueblo.md` o `relieve.md`): sale del `modo` de
@@ -541,6 +555,14 @@ lo que se ve sin tocar la voz, deja el rastro en `guion.ajustes` y vuelve a corr
   `secuencia` de sus vecinas si la comparten, corre `guion --check` y corre también las voces (`renumerar_audio`); con
   `--lote`, los cambios que solo pasan junto con ella (el kicker del gancho que el sello reemplaza), ya con la numeración
   nueva. Después: `voz --pendientes --sueltas --solo N --plan` y `producir --desde tiempos`.
+- **`--eliminar N [--eliminar M …] [--lote …]`** (2026-12-08, acortar un video ya grabado: la serie de la capital al
+  tope de Instagram): el espejo de `--insertar`. Saca el texto de cada escena de `guion.narracion`, baja el `n` de las
+  que siguen, sus `hasta` y `promesa.pago`, quita el mundo que se queda sin escenas (C3D12) y mueve las voces
+  (`video.quitar_audio`: las de las quitadas a `audio/_quitadas/`, las demás bajan; `quitar_secuencias` deja rota la
+  secuencia que perdió una escena). Corre `guion --check` y `tiempos`; si fallan, lo deshace todo desde una copia
+  (guion, voces, locución, tiempos y maqueta). No salen el gancho, el cierre, el temario ni la promesa o su pago. Lo que
+  solo pasa con el recorte (una marca que el fundido alcanza, un caption que nombraba lo quitado, una cámara que ahora
+  llega desde otra escena) va en `--lote`, con la numeración nueva. Después: `producir --desde tiempos` (0 créditos).
 - **`--lote JSON|ARCHIVO`** (m568): varios cambios en **un** ajuste (un `borrar` con un `set` de otro elemento, dos fallas
   que dependen una de otra). Se prueban juntos en una copia y solo se escriben si pasan (con voz real, también si no
   dejan ninguna falla nueva y arreglan alguna); cada cambio deja su rastro. Las formas: `video3d.py probar --help`.
@@ -580,7 +602,7 @@ de `maqueta_encuadre.py` coinciden con los gates en las 3,128 cotejadas sobre la
 | C3D6 | El gancho: evento y cámara en el cuadro cero, voz ≤ 6 s, «Guatemala» en ≤ 6 s, titular; `portada_t` válido y aviso si la portada muestra el evento a medias; `portada_encuadre` es `{acercar: 0.5–1}` (m599) |
 | C3D7 | Ritmo: aviso a los 6 s sin nada nuevo en pantalla; falla a los 9 s. Con la maqueta ya armada, aviso «el mismo plano» (m612): ≥ 5 s con la cámara casi quieta (menos de 15 % de distancia, 10° de giro y 5° de elevación) y sin que entre un evento, una marca, una anotación, una cifra ni un titular; una clave de cámara que no cambia el plano no cuenta como algo nuevo |
 | C3D8 | El cierre: frase final corta, sin anunciar el final, sin «sígueme» ni fuentes en la voz, ≤ 160 caracteres |
-| C3D9 | Duración estimada dentro del objetivo ±20 %; aviso si un video de más de 60 s no trae ningún `sfx` (m403, m413) |
+| C3D9 | Duración estimada dentro del objetivo ±20 % y bajo el tope; con la voz ya grabada mide la voz real de cada escena cuya toma casa con su texto (`duracion_con_voz`; el estimado se pasa ≈ 3–4 %, 2026-12-08) y estima solo las demás; aviso si un video de más de 60 s no trae ningún `sfx` (m403, m413) |
 | C3D10 | El cierre lleva su cámara; aviso si no vuelve a mirar lo que abrió el gancho (el bucle), con el comando que lo prueba (`aplicar --sugerir bucle`). Aviso «el último cuadro queda casi negro» (m612): la luminancia estimada del mundo bajo el velo del cierre cae por debajo de 1.2 % (lo decide el usuario) |
 | C3D12 | Varios mundos: cada escena dice un mundo de `mundos` (y no hay `mundo` a la vez), la `transicion` es `corte`, `fundido`, `oscuro` o `acercamiento` (este solo desde `OFICIO_DESDE`, m600), y todo mundo se usa; un mundo solo lleva claves del catálogo (las notas del director, en `notas`; m535) |
 | C3D13 | No se vuelve a un mundo a mitad del video (solo el cierre puede volver al del gancho) |
@@ -590,7 +612,7 @@ de `maqueta_encuadre.py` coinciden con los gates en las 3,128 cotejadas sobre la
 | C3D17 | **Gente:** si `escena.quien` nombra personas, en la escena hay ≥ 2 haciendo algo (objetos con `gente`, piezas con `personas`) |
 | C3D18 | **Un objeto, un papel:** el mismo objeto no se rotula como dos cosas distintas (la casa no es beneficio, bodega y tostador) |
 | C3D19 | **La hora:** `mundos.<id>.hora` (`amanecer`, `dia`, `atardecer`, `noche`) distinta del día lleva `hora_razon`; un salto de hora entre escenas de cerca seguidas entra con `oscuro`, con `fundido` (o `acercamiento`) si el mundo es además otro lugar (otra escala, set o receta; m476), o lleva `salto_hora` (la frase de la voz) |
-| C3D20 | **El mapa es un momento** (usuario, 2026-11-30): sin `mundos.<id>.mapa_razon`, un rato seguido en mundos `pais` dura ≤ 8 s (con la voz real falla desde 10 s y avisa entre 8 y 10), todos juntos suman ≤ 20 % del video y un video con mundos de cerca no **abre** en el mapa. Con `mapa_razon` (una frase de ≥ 30 caracteres: qué cruza o cubre el territorio y por qué se entiende desde arriba) el mapa se queda; si pasa de 30 % del video, `guion --check` avisa y **la sesión le enseña al usuario el storyboard y la razón antes de la voz**. El crítico juzga la razón (3C10). Se mide sobre la maqueta construida (`revisar_mapa`: `guion --check` con los segundos estimados, `tiempos` con los reales) e imprime siempre «mapa del país: X s (Y %)…». FALLA en los TRABAJOS preparados desde el 2026-11-30; aviso en los anteriores; `/relieve` no entra |
+| C3D20 | **El mapa es un momento** (usuario, 2026-11-30): sin `mundos.<id>.mapa_razon`, un rato seguido en mundos `pais` dura ≤ 8 s (con la voz real falla desde 10 s y avisa entre 8 y 10), todos juntos suman ≤ 20 % del video y un video con mundos de cerca no **abre** en el mapa. Con `mapa_razon` (una frase de ≥ 30 caracteres: qué cruza o cubre el territorio y por qué se entiende desde arriba) el mapa se queda; si pasa de 30 % del video, `guion --check` avisa y **la sesión le enseña al usuario el storyboard y la razón antes de la voz**. El crítico juzga la razón (3C10). Se mide sobre la maqueta construida (`revisar_mapa`: `guion --check` con los segundos estimados, `tiempos` con los reales) e imprime siempre «mapa del país: X s (Y %)…». FALLA en los TRABAJOS preparados desde el 2026-11-30; aviso en los anteriores; `/relieve` no entra. **El dónde** (2026-12-09, `revisar_ubicacion`): un mundo `pais` sin `mapa_razon` lleva la pieza `ubicacion`, su primera escena abre con el país entero (`dist_km` ≥ 800) y un `mapear` `encender` enciende el departamento; FALLA desde el 2026-12-09, aviso antes |
 | C3D11 | Un pin cuyo texto dice una distancia («A 25 km») declara `separada_de` con la pieza de la que está a esa distancia: M3D11 mide que en pantalla no queden pegados |
 
 Los gates M3D (dónde cae cada pin, velocidad de la cámara, tiempos de lectura, separación, en 9:16 y 4:5) los corre
@@ -677,9 +699,9 @@ No es un comando nuevo: es `/video-3d` con una serie declarada. **Se activa solo
 3 partes (tampoco `/serie`, desde el 2026-12-05). Las sagas (`pueblo`, `relieve`) no llevan serie.
 
 **Partes largas, sin YouTube (decisión del usuario, 2026-12-05).** Las partes van a TikTok, Instagram y Facebook, nunca a
-YouTube: con `--serie`, `--duracion` llega a **360 s** (`DURACION_MAX_PARTE_S`; C3D9 con ese tope, estimado y real; un
-video suelto, una saga o una noticia express siguen en 180 s o menos) y el caption va **sin `shorts`** (V5 y S3D4 no lo
-piden; `caption.md` sale sin su sección). El tope de escenas sube con la duración (≈ una cada 7 s: 51 a 360 s). A YouTube
+YouTube: con `--serie`, `--duracion` llega a **180 s** (`DURACION_MAX_PARTE_S`; desde el 2026-12-08, el tope de Instagram; C3D9 con
+ese tope, estimado y real; un video suelto, una saga o una noticia express, también 180 s o menos) y el caption va **sin `shorts`** (V5 y S3D4 no lo
+piden; `caption.md` sale sin su sección). El tope de escenas sube con la duración (≈ una cada 7 s: 25 a 180 s). A YouTube
 va **solo el video completo** de la serie, en 16:9 (Fase 5 del plan del 2026-12-05: zona 16:9 en la maqueta y
 `video3d.py largo`, con un piloto antes); mientras no exista, la serie 3D no va a YouTube. **Piloto (2026-12-05)**:
 `maqueta3d.ZONAS["16:9"]` (1920×1080; titular y cifra en una columna a la izquierda, el mundo a lo ancho; fuera de

@@ -1,0 +1,371 @@
+{
+ "id": "2026-12-08-presupuesto-2027-codedes-salud-educacion-parte-2",
+ "tipo": "historia",
+ "slug": "presupuesto-2027-codedes-salud-educacion-parte-2",
+ "tema": "Presupuesto 2027: los Codedes suben y Salud y Educación bajan",
+ "fecha": "2026-12-08",
+ "pregunta": "¿Qué son los Codedes y por qué preocupa que reciban tanto dinero?",
+ "arco": "contraste y decisión: quién pierde y quién gana cuando se reparte el dinero de todos",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "2025",
+   "titulo": "Mucho y despacio",
+   "escena": 6
+  },
+  {
+   "numero": 3,
+   "anio": "Nov 2026",
+   "titulo": "Las alarmas",
+   "escena": 10
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "Hubo quienes ganaron con el presupuesto de Guatemala. Se llaman Codedes. Es dinero para obras en todo el país, pero no a todos les toca igual. Los consejos Codedes trabajan en cada departamento, pero los proyectos los proponen las municipalidades: para 2024 se aprobó el 98 % de ellos. En noviembre de 2025, al aprobar el presupuesto de 2026, el Congreso les sumó un extra de 6 mil 312.1 millones de quetzales que no venía en el proyecto que mandó el Ejecutivo. Entre 2024 y 2026, su dinero asignado más que se duplicó."
+  },
+  {
+   "acto": 2,
+   "texto": "Pero tener el dinero no es gastarlo: en 2025 gastaron el 62.19 %, y la Segeplan, que revisa la inversión pública, les frenó proyectos: en el 85 % de los que no aprobó, los papeles no seguían su guía. Al 24 de noviembre de 2026 llevaban gastado solo el 34.8 %. Al día siguiente, el presupuesto de 2027 les subió la parte extra: de los mil {200:m} millones del Ejecutivo a 7 mil 46 millones. Pero los diputados no solo cambiaron la cifra. Un día después, Jonathan Menkos, ministro de Finanzas Públicas, dijo que borraron dos reglas: que el extra fuera solo a agua y saneamiento, y que los informes de supervisión llegaran a la Contraloría. Y en el mismo presupuesto que les subió el extra, Educación, Salud y Desarrollo Social recibieron 12.4 % menos de lo que pedían para 2027."
+  },
+  {
+   "acto": 3,
+   "texto": "Dos días después del voto, el Icefi, que estudia el gasto, sacó la cuenta por municipio. Según el Icefi, Sanarate, en El Progreso, recibiría Q181 millones, y 45 municipios, solo Q100 mil cada uno. El 2 de diciembre, Jorge Lavarreda, investigador del CIEN, dijo de las obras de los Codedes: no responden a criterios técnicos, sino que simplemente es una asignación totalmente discrecional. Mientras tanto, el CACIF, la cúpula empresarial, dijo que hay que fiscalizar lo que reciben los Codedes, y Menkos, que defendió los controles que siguen en pie, advirtió: los recursos no son un cheque en blanco ni para alcaldes ni para comunidades. Los Codedes salieron ganando frente al proyecto del Ejecutivo, el del presidente Bernardo Arévalo. ¿Podía él frenar ese presupuesto?"
+  }
+ ],
+ "hilos": [
+  {
+   "id": "p2h1",
+   "escena": 3
+  },
+  {
+   "id": "p2h2",
+   "escena": 7
+  },
+  {
+   "id": "p2h3",
+   "escena": 8
+  },
+  {
+   "id": "p2h4",
+   "escena": 12
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10,
+   11,
+   12,
+   13
+  ]
+ ],
+ "paleta": "obsidiana",
+ "musica": "obsidiana-1",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 2513.74,
+ "duracion_s": 159.2,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 4,
+   "tension": 4,
+   "claridad": 3,
+   "flujo": 3,
+   "precision": 4,
+   "cierre": 4,
+   "recompensa": 4
+  }
+ },
+ "gancho": {
+  "familia": "misterio",
+  "visual": "foto",
+  "pantalla": "Los que ganaron",
+  "linea": "se llaman Codedes",
+  "id": "g3",
+  "elegido_por": "usuario",
+  "recomendado": "g3"
+ },
+ "promesa": {
+  "texto": "Es dinero para obras en todo el país, pero no a todos les toca igual.",
+  "forma": "contradiccion",
+  "en": 2,
+  "pago": 11,
+  "revela": 3,
+  "pregunta": "¿A qué municipio le tocan más los Codedes?"
+ },
+ "bisagra": {
+  "texto": "Pero los diputados no solo cambiaron la cifra.",
+  "forma": "presagio",
+  "en": 8,
+  "pago": 8
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "Hubo quienes ganaron con el presupuesto de Guatemala. Se llaman Codedes.",
+   "voz": "Hubo quienes ganaron con el presupuesto de Guatemala. Se llaman Codedes.",
+   "dur": 5.059,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "golpe",
+   "pantalla": "Es dinero para obras en todo el país, pero no a todos les toca igual.",
+   "voz": "Es dinero para obras en todo el país, pero no a todos les toca igual.",
+   "dur": 4.605,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "foto",
+   "pantalla": "Los consejos Codedes trabajan en cada departamento, pero los proyectos los proponen las municipalidades: para 2024 se aprobó el 98 % de ellos.",
+   "voz": "Los consejos Codedes trabajan en cada departamento, pero los proyectos los proponen las municipalidades: para dos mil veinticuatro se aprobó el noventa y ocho por ciento de ellos.",
+   "dur": 10.677,
+   "hechos": [
+    "cod-h31"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: AGN",
+     "origen": "oficial",
+     "licencia": "© AGN (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "foto",
+   "pantalla": "En noviembre de 2025, al aprobar el presupuesto de 2026, el Congreso les sumó un extra de 6 mil 312.1 millones de quetzales que no venía en el proyecto que mandó el Ejecutivo.",
+   "voz": "En noviembre de dos mil veinticinco, al aprobar el presupuesto de dos mil veintiséis, el Congreso les sumó un extra de seis mil trescientos doce millones cien mil quetzales que no venía en el proyecto que mandó el Ejecutivo.",
+   "dur": 13.488,
+   "hechos": [
+    "cod-h25"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Arielaasturias · CC BY-SA 3.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 3.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "golpe",
+   "pantalla": "Entre 2024 y 2026, su dinero asignado más que se duplicó.",
+   "voz": "Entre dos mil veinticuatro y dos mil veintiséis, su dinero asignado más que se duplicó.",
+   "dur": 6.085,
+   "hechos": [
+    "cif-h28"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "foto",
+   "pantalla": "Pero tener el dinero no es gastarlo: en 2025 gastaron el 62.19 %, y la Segeplan, que revisa la inversión pública, les frenó proyectos: en el 85 % de los que no aprobó, los papeles no seguían su guía.",
+   "voz": "Pero tener el dinero no es gastarlo: en dos mil veinticinco gastaron el sesenta y dos punto diecinueve por ciento, y la Segeplan, que revisa la inversión pública, les frenó proyectos: en el ochenta y cinco por ciento de los que no aprobó, los papeles no seguían su guía.",
+   "dur": 16.847,
+   "hechos": [
+    "cif-h28",
+    "cod-h29"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Presidencia de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "foto",
+   "pantalla": "Al 24 de noviembre de 2026 llevaban gastado solo el 34.8 %. Al día siguiente, el presupuesto de 2027 les subió la parte extra: de los mil 200 millones del Ejecutivo a 7 mil 46 millones.",
+   "voz": "Al veinticuatro de noviembre de dos mil veintiséis llevaban gastado solo el treinta y cuatro punto ocho por ciento. Al día siguiente, el presupuesto de dos mil veintisiete les subió la parte extra: de los mil doscientos millones del Ejecutivo a siete mil cuarenta y seis millones.",
+   "dur": 17.67,
+   "hechos": [
+    "cif-h29",
+    "cod-h04",
+    "cif-h05"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "foto",
+   "pantalla": "Pero los diputados no solo cambiaron la cifra. Un día después, Jonathan Menkos, ministro de Finanzas Públicas, dijo que borraron dos reglas: que el extra fuera solo a agua y saneamiento, y que los informes de supervisión llegaran a la Contraloría.",
+   "voz": "Pero los diputados no solo cambiaron la cifra. Un día después, Jonathan Menkos, ministro de Finanzas Públicas, dijo que borraron dos reglas: que el extra fuera solo a agua y saneamiento, y que los informes de supervisión llegaran a la Contraloría.",
+   "dur": 15.902,
+   "hechos": [
+    "vot-h17",
+    "vot-h18"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "explica",
+   "pantalla": "Y en el mismo presupuesto que les subió el extra, Educación, Salud y Desarrollo Social recibieron 12.4 % menos de lo que pedían para 2027.",
+   "voz": "Y en el mismo presupuesto que les subió el extra, Educación, Salud y Desarrollo Social recibieron doce punto cuatro por ciento menos de lo que pedían para dos mil veintisiete.",
+   "dur": 11.594,
+   "hechos": [
+    "cod-h09",
+    "cif-h09"
+   ],
+   "fotos": [],
+   "animacion": "recorte-columnas",
+   "mecanismo": "proporcion"
+  },
+  {
+   "n": 10,
+   "tipo": "golpe",
+   "pantalla": "Dos días después del voto, el Icefi, que estudia el gasto, sacó la cuenta por municipio.",
+   "voz": "Dos días después del voto, el Icefi, que estudia el gasto, sacó la cuenta por municipio.",
+   "dur": 5.92,
+   "hechos": [
+    "cod-h23"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "deptos",
+   "pantalla": "Según el Icefi, Sanarate, en El Progreso, recibiría Q181 millones, y 45 municipios, solo Q100 mil cada uno.",
+   "voz": "Según el Icefi, Sanarate, en El Progreso, recibiría ciento ochenta y un millones de quetzales, y cuarenta y cinco municipios, solo cien mil quetzales cada uno.",
+   "dur": 10.837,
+   "hechos": [
+    "cod-h23"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 12,
+   "tipo": "cita",
+   "pantalla": "El 2 de diciembre, Jorge Lavarreda, investigador del CIEN, dijo de las obras de los Codedes: no responden a criterios técnicos, sino que simplemente es una asignación totalmente discrecional.",
+   "voz": "El dos de diciembre, Jorge Lavarreda, investigador del CIEN, dijo de las obras de los Codedes: no responden a criterios técnicos, sino que simplemente es una asignación totalmente discrecional.",
+   "dur": 12.539,
+   "hechos": [
+    "cif-h31"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 13,
+   "tipo": "cita",
+   "pantalla": "Mientras tanto, el CACIF, la cúpula empresarial, dijo que hay que fiscalizar lo que reciben los Codedes, y Menkos, que defendió los controles que siguen en pie, advirtió: los recursos no son un cheque en blanco ni para alcaldes ni para comunidades.",
+   "voz": "Mientras tanto, el Cacif, la cúpula empresarial, dijo que hay que fiscalizar lo que reciben los Codedes, y Menkos, que defendió los controles que siguen en pie, advirtió: los recursos no son un cheque en blanco ni para alcaldes ni para comunidades.",
+   "dur": 15.604,
+   "hechos": [
+    "cif-h32"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 14,
+   "tipo": "cierre",
+   "pantalla": "Los Codedes salieron ganando frente al proyecto del Ejecutivo, el del presidente Bernardo Arévalo. ¿Podía él frenar ese presupuesto? Sígueme: en la tercera parte te cuento qué hizo el presidente con ese presupuesto.",
+   "voz": "Los Codedes salieron ganando frente al proyecto del Ejecutivo, el del presidente Bernardo Arévalo. ¿Podía él frenar ese presupuesto? Sígueme: en la tercera parte te cuento qué hizo el presidente con ese presupuesto.",
+   "dur": 15.638,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Así quedó",
+  "resumen": [
+   "Las obras las proponen los alcaldes",
+   "Gastan despacio y reciben más",
+   "Las alarmas, atribuidas"
+  ],
+  "texto": "Los Codedes salieron ganando frente al proyecto del Ejecutivo, el del presidente Bernardo Arévalo. ¿Podía él frenar ese presupuesto?",
+  "tipo": "pregunta",
+  "forma": "puente",
+  "final": "¿Podía él frenar ese presupuesto?",
+  "invitacion": "Sígueme: en la tercera parte te cuento qué hizo el presidente con ese presupuesto.",
+  "id": "c1",
+  "elegido_por": "usuario",
+  "recomendado": "c1"
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 2 de 3: Los Codedes, los que ganaron · Presupuesto 2027\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\nLos Codedes reparten dinero para obras que proponen las municipalidades. Al 24 de noviembre llevaban ejecutado 34.8 %, y el decreto de 2027 multiplicó su aporte extraordinario frente al proyecto del Ejecutivo. #Guatemala #Codedes #Presupuesto2027 #historia",
+  "instagram": "Serie · Parte 2 de 3: Los Codedes, los que ganaron · Presupuesto 2027\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\nQué son los Codedes, quién propone sus obras y por qué el Icefi, el CIEN y el CACIF encendieron alarmas. #Guatemala #Codedes #Presupuesto2027 #historia",
+  "facebook": "Serie · Parte 2 de 3: Los Codedes, los que ganaron · Presupuesto 2027\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\nLos Codedes llevaban ejecutado 34.8 % de su presupuesto vigente y el decreto de 2027 multiplicó su aporte extraordinario frente al proyecto del Ejecutivo, mientras Educación, Salud y Desarrollo Social recibieron 12.4 % menos de lo que pidieron. Fuentes en el primer comentario."
+ }
+}

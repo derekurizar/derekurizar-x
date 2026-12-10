@@ -1,7 +1,7 @@
 {
  "tipo": "pila",
  "clase": "pieza",
- "cuando": "«¿cuánto es eso?»: un volumen de basura (o tierra, o agua) apilado en capas sobre un lugar conocido, con su planta y su alto; sube con crecer",
+ "cuando": "«¿cuánto es eso?»: basura, tierra, agua o tortillas (capas de 2 mm) apiladas sobre un lugar conocido, con su planta y su alto; sube con crecer",
  "parametros": {
   "lugar": {
    "tipo": "lugar",
@@ -46,10 +46,40 @@
    "tipo": "numero",
    "requerido": true,
    "rango": [
-    0.1,
+    0.002,
     500
    ],
-   "descripcion": "el alto final en metros (con f = 1): el que sale de la cuenta (volumen ÷ área), con su respaldo"
+   "descripcion": "el alto final en metros (con f = 1): el que sale de la cuenta (volumen ÷ área), con su respaldo. Desde 0.1 m; con `material: tortilla`, desde 0.002 (una capa de 2 mm: 87 capas = 0.174)"
+  },
+  "piso_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 0,
+   "descripcion": "solo con `material: tortilla`: cuántos metros sobre el suelo del mundo está el piso donde se posa, cuando ese piso es una losa que una pieza dibuja sin publicarla (0.15 en la explanada de `palaciokmcero`); 0 = el suelo"
+  },
+  "disco_x": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 1,
+   "descripcion": "solo con `material: tortilla`: la escala de lectura del disco (1 = 10 cm, el tamaño real; 2.5 = 25 cm, del largo de un pie de la gente a `gente_tamano` 2, se lee disco por disco a 40 m y como mosaico de tonos a 220 m). Agranda los discos de la capa, del canto, del borde y los que caen; el grueso de la capa (2 mm) y el alto no cambian. Con `disco_x` > 1 la maqueta va «no a escala» en el disco"
+  },
+  "disco_lejos": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    16
+   ],
+   "defecto": 1,
+   "descripcion": "solo con `material: tortilla`: la escala de lectura más grande que usa la capa a lo lejos. Con un valor mayor que `disco_x`, a cada píxel el disco sube en saltos ×2 desde `disco_x` (2.5 → 5 → 10) hasta medir ≈ 11 px, fundiendo un salto con el siguiente: de cerca, junto a la gente, el disco queda a `disco_x`; a 120–220 m se sigue leyendo disco por disco en vez de como arena o grava. Cada escala es un dibujo fijo en el piso (no nada cuando la cámara se mueve). Lo que cae con `crecer` va entonces al doble de `disco_x` (o a `disco_lejos` si es menor), para verse plano en el aire. 1 (o ≤ `disco_x`) = como siempre. Ejemplo para la plaza de 40 a 220 m: `disco_x` 2.5, `disco_lejos` 10"
   },
   "inicio": {
    "tipo": "numero",
@@ -67,10 +97,11 @@
    "valores": [
     "basura",
     "tierra",
-    "agua"
+    "agua",
+    "tortilla"
    ],
    "defecto": "basura",
-   "descripcion": "basura: mezclada (plásticos y orgánicos: arriba, bultos de alto desigual con su pliegue oscuro y encima bolsas negras y blancas sobre todo, alguna gris o de color, botellas tendidas, cajas y láminas de cartón y restos orgánicos, cada una con su volumen; sin marcas, texto ni animales); tierra: terrones y piedras; agua: lisa, sin cosas"
+   "descripcion": "basura: mezclada (plásticos y orgánicos: arriba, bultos de alto desigual con su pliegue oscuro y encima bolsas negras y blancas sobre todo, alguna gris o de color, botellas tendidas, cajas y láminas de cartón y restos orgánicos, cada una con su volumen; sin marcas, texto ni animales); tierra: terrones y piedras; agua: lisa, sin cosas; tortilla: discos de maíz de 10 cm (crema con manchas tostadas) en capas de 2 mm que caen planos y cubren el piso capa por capa (cada capa, un golpe de `crecer`: con 87 capas, `a` = k/87); se leen disco por disco a 6 m y como un piso que cambia de color a 200 m; sin bolsas ni bultos"
   },
   "acento": {
    "tipo": "bool",
@@ -120,12 +151,18 @@
   "cajas de cartón aplastadas y láminas, restos orgánicos",
   "faldón de cosas rodadas al pie",
   "sombra de contacto",
-  "filo en el acento (opcional)"
+  "filo en el acento (opcional)",
+  "tortilla: el piso de arriba dibujado disco por disco (10 cm, crema o maíz, canto más tostado, manchas del comal, sombra del canto del de encima) y la capa que cae dejando ver la de abajo o el piso",
+  "tortilla: el canto de la pila con una raya por capa de 2 mm y los bordes de los discos",
+  "tortilla: tortillas en 3D que asoman y se doblan en el borde de la capa de arriba, y caídas al pie sobre el piso",
+  "tortilla: a media distancia, un mosaico de discos (uno por celda, con su tono propio y su canto oscuro, suavizado al píxel) antes de fundirse en el color medio",
+  "tortilla: con `disco_lejos`, a lo lejos el disco crece en saltos ×2 (un dibujo fijo por salto, fundidos) para que la capa se lea disco por disco a 220 m y no como arena",
+  "tortilla: el filo de la capa de arriba termina en festón de discos a `disco_x`, junto a los pies de la gente"
  ],
- "animado": "sube con f (lo fija el evento crecer: los lados se descubren y la superficie de arriba sube con su talud); bolsas sueltas arriba se mecen e inflan con el viento y las botellas destellan, más de noche",
+ "animado": "sube con f (lo fija el evento crecer: los lados se descubren y la superficie de arriba sube con su talud); bolsas sueltas arriba se mecen e inflan con el viento y las botellas destellan, más de noche; tortilla: con crecer, los discos de la capa que se forma aparecen uno a uno sobre la de abajo (o el piso) y el borde sube 2 mm por capa (un golpe por capa); lo que cae lo dibuja crecer con los discos de la pila (a su `disco_x`): bajan girando y se asientan planos sobre la capa; con `disco_lejos`, las que caen van al doble de `disco_x` para verse planas en el aire a 200 m",
  "gente": false,
  "distancia_m": [
-  40,
+  6,
   600
  ],
  "caja_m": [

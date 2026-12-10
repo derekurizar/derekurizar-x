@@ -45,7 +45,11 @@ def resolver(p, X, que):
          "placa_km0": bool(p["placa_km0"]), "estrella": bool(p["estrella"]), "semilla": int(p["semilla"]),
          "salidas_desde": (float(p["salidas_desde"]) if p.get("salidas_desde") is not None else None),
          "salidas_dur": float(p["salidas_dur"]), "salidas_largo_m": float(p["salidas_largo_m"]),
-         "podio": "terreno" if p.get("podio") == "terreno" else "muro"}
+         "podio": "terreno" if p.get("podio") == "terreno" else "muro",
+         # m(b3): la gente camina DENTRO de lo que cubre el piso (una `pila` sobre la plaza): los pies se hunden hasta
+         # `hundir_m` bajo su cara de arriba; `paso` «caminar_alto» = el paso lento de quien camina en algo suelto
+         "suelo_pieza": p.get("suelo_pieza") or None, "hundir_m": float(p.get("hundir_m", 0.5)),
+         "paso": "caminar_alto" if p.get("paso") == "caminar_alto" else "caminar"}
     malas = [c for c in p["salidas_clases"] if c not in CLASES]
     if malas:
         raise X.m3.Falla("M3D2", "%s: `salidas_clases` lleva %s, y van: %s" % (que, ", ".join("«%s»" % c for c in malas), ", ".join(CLASES)))

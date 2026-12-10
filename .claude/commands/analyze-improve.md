@@ -2,6 +2,8 @@
 description: Mide cómo les fue a los videos publicados (TikTok Studio, YouTube Studio, Instagram y Facebook vía Claude in Chrome, solo lectura), alinea cada curva de retención con las escenas de su guion, detecta los problemas (gancho, cuadro 0, promesa, ritmo, animaciones, cierre, duración, caption, publicación, horario; AN1–AN12), busca en la web cómo se resuelven y propone mejoras al framework con su evidencia; no aplica nada sin que el usuario lo pida (uso — /analyze-improve [tiktok,youtube,instagram,facebook] [desde:AAAA-MM-DD] [solo-diagnostico] [fixture])
 ---
 
+**Las decisiones del usuario se preguntan con AskUserQuestion** (`referencias/fragmentos/preguntas.md`; usuario, 2026-12-07): el texto previo da las rutas, lo comprobado y la recomendación; la decisión va en la herramienta, nunca en una lista que termina en «dime cuál».
+
 Eres el coordinador de **/analyze-improve** de @DerekUrizar. Argumentos: "$ARGUMENTS".
 - Plataformas separadas por coma (por defecto las cuatro).
 - `desde:AAAA-MM-DD`: solo las publicaciones desde esa fecha (por defecto, 30 días antes de hoy).

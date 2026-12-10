@@ -1,0 +1,165 @@
+{
+ "tipo": "calderacorte",
+ "clase": "pieza",
+ "cuando": "caldera con su lago en corte: hoy (olla honda, conos al sur, ríos al norte; agua, relleno, piso viejo y roca) y por fases cómo se formó",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la olla (un lugar del mundo o [x, y] en metros en un esquema): la cara del corte pasa por aquí. Va mejor en un esquema liso y sin ambiente en 1.3 km × tamano a la redonda. Publica los lugares centro (sobre el agua), rio-1…n (la boca de cada cauce), cono-1…n (la cima de cada cono del sur), piso (el piso viejo en la cara del corte) y fondo (el fondo del lago de hoy en el corte), con su lev"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde va el eje del corte, del sur (los conos) al norte (los ríos), en grados (0 = este, 90 = norte). La cara del corte se ve de frente con azimut = rumbo; elevación 12–28°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = bloque de 2.3 km de cara y 1.25 km de fondo; la olla de 1.56 km de ancho; un esquema, no a escala). Todo el bloque en 9:16: dist_m ≈ 3600 × tamano, elevación ≈ 22°, mira «<id>.centro»; el corte de cerca (agua, relleno, piso viejo): mira «<id>.fondo», dist_m ≈ 1500 × tamano, elevación ≈ 10°; con la columna de ceniza (fase «erupcion»): mira «<id>.centro», dist_m ≈ 4200–4700 × tamano, elevación 24–34°: el paraguas queda en el tercio de arriba"
+  },
+  "conos_sur": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 3,
+   "descripcion": "cuántos conos hay en el borde sur, parte en el agua (genéricos, sin humo ni lava; crecen con la fase «volcanes»)"
+  },
+  "exageracion_vertical": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "cuánto se estira lo vertical (2 = el agua de unos 340 m y el piso viejo unos 300 m más abajo en proporción entre sí; el ancho no va a escala)"
+  },
+  "relleno": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.5,
+   "descripcion": "el grosor del relleno entre el fondo de hoy y el piso viejo (0.5 = los ≈ 300 m de la referencia; ilustrativo, sin cifra en pantalla)"
+  },
+  "rios": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 2,
+   "descripcion": "cuántos cauces genéricos bajan por el norte con su delta (sin nombre ni punto exacto de entrada)"
+  },
+  "ceniza": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "qué tan densa es la columna de ceniza de la fase «erupcion» (cuántas bolas de nube y partículas; ilustrativo: ni altura ni duración)"
+  },
+  "columna_tono": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "claro",
+    "oscuro"
+   ],
+   "defecto": "claro",
+   "descripcion": "el tono de la columna y del paraguas de ceniza: claro (gris claro, blanco hueso: se lee frente a un cono oscuro) u oscuro (el gris de la ceniza que tiñe el suelo)"
+  },
+  "contraste": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto se separan las tres materias del corte en el estilo plano: 1 = el agua azul clara (del token de agua, más clara en la orilla y honda al centro), el relleno de ceniza crema en estratos finos, la roca de paredes, bloque y conos en un tono medio y el piso viejo como una línea oscura y neta; 0 = como estaba (todo del color del fondo). En los otros estilos no cambia nada"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el borde, las lomas, los árboles, las casas, el tul, las lanchas y las partículas"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "centro",
+  "azimut": 0,
+  "elevacion": 24,
+  "dist": 4600
+ },
+ "ejemplo": {
+  "id": "caldera",
+  "tipo": "calderacorte",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "conos_sur": 3,
+  "exageracion_vertical": 2,
+  "relleno": 0.5,
+  "rios": 2,
+  "ceniza": 0.8,
+  "semilla": 1,
+  "columna_tono": "claro",
+  "contraste": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la olla de paredes empinadas con el fondo plano y el agua honda (más oscura al centro, más clara en la orilla)",
+  "tres conos genéricos en el borde sur, parte en el agua, sin humo",
+  "dos cauces que bajan por el norte con su lecho, su corriente y un delta que crece en la orilla",
+  "la orilla de hoy: casas genéricas, muelles chicos que entran al agua, tul en lo somero y lanchas que cruzan el lago",
+  "lomas con bosque fuera de la olla",
+  "la cara del corte: el agua, el relleno en capas, la línea del piso viejo y la roca; afuera, suelo, depósitos en bandas y roca",
+  "el cono viejo (época), la columna de ceniza clara que sale del cráter y se abre arriba en un paraguas ancho de nubes low poly, las fracturas en anillo y los flujos (erupción); con «caldera» la columna se corta y el paraguas se abre y se deshace hacia los lados",
+  "el borde resaltado cerrado, las gotas que bajan a la roca y el vapor que sube (salidas)"
+ ],
+ "animado": "fases que mueve el evento `fase` (la fase manda; sin ninguna, la caldera de hoy): abrir (si hay un `fase` «abrir» de la pieza, la mitad del frente está puesta y se retira hacia el frente), epoca (el lago se vacía, los conos bajan y sube un solo cono grande; cualquiera de erupcion, caldera, llenar o volcanes sin epoca arranca ya en esa época), erupcion (la columna de ceniza clara crece desde el cráter con la fase y arriba se abre en paraguas; las bolas suben por la columna y el paraguas respira; fracturas en anillo y flujos; todo se cubre de gris), caldera (la columna se corta desde la base, el paraguas se abre y se deshace hacia los lados, y el cono se hunde y queda la olla vacía y gris), llenar (los ríos corren, sube el relleno y el agua), volcanes (los conos del sur crecen uno tras otro), piso (la línea del piso viejo en el acento), salidas (0–0.4 el borde cerrado en el acento; 0.4–1 gotas hacia la roca y vapor). Hoy: las lanchas cruzan con su estela y la corriente baja por los cauces; de noche, ventanas y luces de las lanchas (todo función de t)",
+ "gente": false,
+ "distancia_m": [
+  500,
+  5200
+ ],
+ "caja_m": [
+  2300,
+  1250,
+  2700
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "version": 1,
+ "fecha": "2026-12-09T23:08:59",
+ "momento": "entrega",
+ "nucleo": {
+  "video/maqueta/motor.js": "ed178d33e499e1d7b1edfc675d0cac7cb9c177b2",
+  "video/maqueta/capa.js": "88ebedcb524d7b469822678c3f7f4178dac5e676"
+ },
+ "tipos": {
+  "actor": {
+   "video/maqueta/piezas/actor.js": "5e871e510384d9920d16592a0ad573a4b8dae7a8",
+   "video/maqueta/piezas/actor.json": "96c8cd17fcd9a47755bd7d2556cfb07959cd7ed2",
+   "scripts/maqueta_tipos/actor.py": "42c18f8efebd38db64c5964cae4256d104766ae9"
+  },
+  "ambiente": {
+   "video/maqueta/piezas/ambiente.js": "393c5fe3f4b7c9c3d7e896e6c7657c691f7bfe87",
+   "video/maqueta/piezas/ambiente.json": "672d292ec7ba1518773b62f2cab0de645b94fb68",
+   "scripts/maqueta_tipos/ambiente.py": "801244ff665fa50a4f4f2d76662e95454bbd42e6"
+  },
+  "aparecer": {
+   "video/maqueta/eventos/aparecer.js": "e118c793219dbc13b3d60e67ca9bd6e4ee881da1",
+   "video/maqueta/eventos/aparecer.json": "8a404520eff20b09b61c8f8272dcb7d7d711eb83",
+   "scripts/maqueta_tipos/aparecer.py": "f56ff51cb9a1533f282e530a139a38daae380bed"
+  },
+  "bicicleta": {
+   "video/maqueta/objetos/bicicleta.js": "ede1bd68163588fc75bda16f34ac079e8ab7fa0d",
+   "video/maqueta/objetos/bicicleta.json": "bac72ce2a48c54fba9ceef8a0eda0d1f9308241b"
+  },
+  "caminoselva": {
+   "video/maqueta/piezas/caminoselva.js": "f880c83ff72319983a2374abf05d2ed06c580716",
+   "video/maqueta/piezas/caminoselva.json": "b53c2f109b19543bfd99848611f8c2e178521865",
+   "scripts/maqueta_tipos/caminoselva.py": "bbf5b12b814a1bf533a4bcccfa58cf6912093712"
+  },
+  "camion": {
+   "video/maqueta/objetos/camion.js": "97caffd4aa1ac13370c0ca8d5abc0400163c5c77",
+   "video/maqueta/objetos/camion.json": "e6f1b1b83265886ec8c85d69c4c295b14cfdb6bd"
+  },
+  "campopetrolero": {
+   "video/maqueta/piezas/campopetrolero.js": "b0b04ac15094b3bdb75fee5e3b6b1af52a3ac0f3",
+   "video/maqueta/piezas/campopetrolero.json": "cb512f349b4eda50c22a6c544cb404a1e423c136",
+   "scripts/maqueta_tipos/campopetrolero.py": "d6ae57937a1dfc3cf5e0ea19826e745392eec523"
+  },
+  "esquema": {
+   "video/maqueta/mundos/esquema.js": "8ae6f20853c0f1f4a7c3b3e6d8f0c7074b8822ec",
+   "video/maqueta/mundos/esquema.json": "34fb2b376e374c75ac84a007d7947cfb429023b5",
+   "scripts/maqueta_tipos/esquema.py": "b191d4a386a54e4f49ac2e1f60313e012f228864"
+  },
+  "fase": {
+   "video/maqueta/eventos/fase.js": "1a3a5c693331d8a8b4c1226499127e5af50b94b0",
+   "video/maqueta/eventos/fase.json": "38ddf9623f5012d8bc030bdf0de2ee47705e03f8",
+   "scripts/maqueta_tipos/fase.py": "7974d3b9b491a4ebf24cf7c8fa60b551242969fa"
+  },
+  "frontera": {
+   "video/maqueta/piezas/frontera.js": "1953b583a7dbedbaa1428c55bdad64db8b244256",
+   "video/maqueta/piezas/frontera.json": "dbbcd29efdad08e4c316c6eb4f3f1aea4b0766ea",
+   "scripts/maqueta_tipos/frontera.py": "cdd0ed51320b63fd7f3188e28b581d56bfb092a8"
+  },
+  "lagos": {
+   "video/maqueta/piezas/lagos.js": "dc58e605ac55b752fba78cfb155255f9a6c5e91e",
+   "video/maqueta/piezas/lagos.json": "5025d4ca6c8d0aeb441574d50c74b24aa45f5bc4",
+   "scripts/maqueta_tipos/lagos.py": "a632cd8965eb0278cc5b785c50f940df65200e03"
+  },
+  "pais": {
+   "video/maqueta/mundos/pais.js": "b32d6ba0a45aa1f7f00238215ab90bd23e884103",
+   "video/maqueta/mundos/pais.json": "8dc09d182a40c7abb85b5d620764397100787d2d",
+   "scripts/maqueta_tipos/pais.py": "3ce1fbc0cac2fbcb52dbcf14532a276854ef1a4e"
+  },
+  "persona": {
+   "video/maqueta/objetos/persona.js": "0818830f096d542d67db11b4c284d7c162961509",
+   "video/maqueta/objetos/persona.json": "0086c09c084af6bc31f63f947284deaae2e8c62e"
+  },
+  "policia": {
+   "video/maqueta/objetos/policia.js": "3f417a238bc29ab128c2ff7eadcd75f9485d62fe",
+   "video/maqueta/objetos/policia.json": "582bd2d80e885ad20162dc86c09786a2ea705682"
+  },
+  "resaltar": {
+   "video/maqueta/eventos/resaltar.js": "8bb2f24187931d9a05190e7f931762bbf5265c83",
+   "video/maqueta/eventos/resaltar.json": "50872c538c1a97c8f990b6bd838ae542e15b76c7",
+   "scripts/maqueta_tipos/resaltar.py": "3ae57d93ee7593b9ec9fe01f93df170665851d03"
+  },
+  "rios": {
+   "video/maqueta/piezas/rios.js": "f44eb5abc66d25494cab57ae71a2ef5505964e7f",
+   "video/maqueta/piezas/rios.json": "70920b8078fc1e1635593d16dd356f6c90fb33a2",
+   "scripts/maqueta_tipos/rios.py": "6454341c12e3045e43a56e55a49a6c046243c034"
+  }
+ }
+}

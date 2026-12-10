@@ -1,0 +1,222 @@
+{
+ "tipo": "arboladotraficoosm",
+ "clase": "pieza",
+ "cuando": "el arbolado y el tráfico de calles reales de OSM: árboles en hilera, jardineras, luminarias y carros en ambos sentidos por los bulevares",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": false,
+   "defecto": "ciudad-cayala",
+   "descripcion": "el centro del círculo donde se pone el arbolado y el tráfico; por defecto, el punto «ciudad-cayala» del set"
+  },
+  "radio_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    100,
+    3000
+   ],
+   "defecto": 900,
+   "descripcion": "hasta dónde llegan los árboles, las jardineras, las luminarias y los carros desde el centro"
+  },
+  "arboles_clases": {
+   "tipo": "lista",
+   "requerido": false,
+   "defecto": [
+    "primaria",
+    "secundaria",
+    "terciaria",
+    "residencial"
+   ],
+   "descripcion": "las clases de calle de OSM que llevan árboles, de: autopista, primaria, secundaria, terciaria, residencial, peatonal (primarias y secundarias con doble hilera a tresbolillo; residenciales más espaciadas)"
+  },
+  "arboles_sep_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    6,
+    40
+   ],
+   "defecto": 14,
+   "descripcion": "la separación base entre árboles de una hilera (los bulevares la acortan, las residenciales la alargan)"
+  },
+  "arboles_max": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4000
+   ],
+   "defecto": 1500,
+   "descripcion": "el tope de árboles (se llenan primero los bulevares; las residenciales, al azar fijo hasta el tope)"
+  },
+  "arboles_tono": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "auto",
+    "oliva",
+    "claro"
+   ],
+   "defecto": "auto",
+   "descripcion": "el tono de los árboles de calle: «oliva» (el de siempre, de cerca), «claro» (un verde claro y amarillento propio, más bajo: no pasa por la copa de una cobertura por celdas ni se aviva con ella); «auto» = claro con tamano ≥ 3, oliva si no"
+  },
+  "jardineras": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "jardineras de piedra con arbustos al borde de las vías peatonales"
+  },
+  "luminarias": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "luminarias de brazo a lo largo de primarias y secundarias (encendidas de noche)"
+  },
+  "carros_clases": {
+   "tipo": "lista",
+   "requerido": false,
+   "defecto": [
+    "primaria",
+    "secundaria"
+   ],
+   "descripcion": "las clases de calle por donde circulan los carros, de: autopista, primaria, secundaria, terciaria, residencial (nunca peatonal: falla)"
+  },
+  "carros_densidad": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.5,
+   "descripcion": "cuántos carros por tramo (1 ≈ uno cada 40 m de bulevar); ilustrativo: sin cifra"
+  },
+  "carros_max": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    400
+   ],
+   "defecto": 120,
+   "descripcion": "el tope de carros; si las vías piden más, el tope se reparte entre todos los tramos (uno a cada uno y el resto en proporción), no solo el bulevar más largo"
+  },
+  "vel_kmh": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    5,
+    90
+   ],
+   "defecto": 35,
+   "descripcion": "la velocidad media de los carros (cada uno ±15 %)"
+  },
+  "carros_color": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "auto",
+    "estilo",
+    "claro",
+    "variado"
+   ],
+   "defecto": "auto",
+   "descripcion": "el color de los carros: «estilo» (el de los vehículos del estilo, de siempre), «claro» (blancos, crema y gris claro que se leen sobre el asfalto desde lejos), «variado» (claros y unos pocos de color); «auto» = claro con tamano ≥ 3, estilo si no"
+  },
+  "evitar_nucleo_radio_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1500
+   ],
+   "defecto": 0,
+   "descripcion": "un círculo alrededor de `lugar` sin carros (el núcleo peatonal)"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 1,
+   "descripcion": "escala de árboles, alcorques y carros para que se lean desde arriba (1 = de cerca; 3–4 a 2 km)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: dónde arranca cada hilera, qué residenciales llevan árbol, cada carro"
+  }
+ },
+ "escalas": [
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "capas": [
+  "calles",
+  "edificios"
+ ],
+ "usa": [
+  "arbol",
+  "carro"
+ ],
+ "camara_prueba": {
+  "mira": "bulevar",
+  "azimut": 30,
+  "elevacion": 24,
+  "dist": 180
+ },
+ "ejemplo": {
+  "id": "arbolado",
+  "tipo": "arboladotraficoosm",
+  "lugar": "ciudad-cayala",
+  "radio_m": 600,
+  "arboles_clases": [
+   "primaria",
+   "secundaria",
+   "terciaria",
+   "residencial"
+  ],
+  "arboles_sep_m": 14,
+  "jardineras": true,
+  "luminarias": true,
+  "carros_clases": [
+   "primaria",
+   "secundaria"
+  ],
+  "carros_densidad": 0.6,
+  "vel_kmh": 35,
+  "evitar_nucleo_radio_m": 0,
+  "tamano": 1,
+  "semilla": 1,
+  "carros_color": "auto"
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "árboles de calle en hilera, doble y a tresbolillo en primarias y secundarias, más chicos que los de una cobertura por celdas: de cerca, verde oliva; en el mapa de lejos (tamano ≥ 3), un verde claro propio y más bajo que no se aviva con la cobertura",
+  "alcorques: la tierra al pie de cada árbol con su bordillo",
+  "jardineras de piedra con arbustos y flores al borde de las vías peatonales de OSM",
+  "luminarias de brazo a lo largo de los bulevares (la cabeza encendida de noche, con su charco de luz)",
+  "carros que circulan en ambos sentidos por su carril en primarias y secundarias (faros de noche), nunca por las peatonales; con tope, repartidos entre todos los tramos; de lejos, de colores claros sobre el asfalto"
+ ],
+ "animado": "los carros van por su tramo de OSM a su velocidad (posición = función de t y de su semilla, por el carril derecho de su sentido) y se desvanecen en los cabos; de noche las luminarias y los faros encendidos; «resaltar» aviva las jardineras",
+ "gente": false,
+ "distancia_m": [
+  60,
+  2600
+ ],
+ "caja_m": [
+  1800,
+  1800,
+  9
+ ]
+}

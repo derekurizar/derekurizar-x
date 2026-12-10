@@ -1,0 +1,45 @@
+{
+ "tipo": "pipa",
+ "clase": "objeto",
+ "cuando": "camión cisterna (pipa) genérico sin marca, cabina de cofre y tanque cilíndrico largo, ruedas que giran: el combustible o el condensado que va por carretera",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 10.0,
+  "ancho_m": 2.5,
+  "alto_m": 3.2
+ },
+ "ejemplo": {
+  "objeto": "pipa"
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "cabina de cofre con parrilla, defensa, guardafangos, espejos, estribos, luces de techo y escape vertical",
+  "tanque cilíndrico de sección elíptica con tapas abombadas y anillos de refuerzo",
+  "tres domos arriba con pasarela de rejilla y barandal",
+  "escalera trasera, colector de descarga con válvula de volante y caja de válvulas",
+  "tubos porta-manguera a los costados, luces de gálibo y protección lateral",
+  "tres ejes (tándem trasero de llantas dobles) con rines y tuercas que giran con lo recorrido"
+ ],
+ "animado": "las ruedas giran con lo recorrido (vel × t o la distancia que da quien lo lleva); la cabina se mece en la suspensión y el tanque cabecea apenas al rodar; el escape echa bocanadas que se tienden hacia atrás",
+ "gente": false,
+ "distancia_m": [
+  15,
+  300
+ ],
+ "caja_m": [
+  10.3,
+  2.9,
+  3.6
+ ],
+ "poses": [
+  "rodar"
+ ],
+ "notas": "Sin logo, marca, rótulo ni rombo de carga: la pipa no afirma empresa, carga ni capacidad (un volumen va en la capa 2D con su respaldo). La cabina toma el color de la instancia (o el acento si es el protagonista); el tanque, tonos de metal claro del estilo, nunca el acento. El número de pipas en un flujo es ilustrativo. De noche: faros, pilotos, luces de techo, de gálibo y cabina encendidos."
+}

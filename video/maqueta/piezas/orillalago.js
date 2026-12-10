@@ -485,6 +485,53 @@
           poner(vol, {}, 1);
         }
 
+        // ================= los volcanes del otro lado del agua (volcanes_fondo 0–3; conos genéricos, quietos, sin humo ni lava)
+        // el lago sigue hasta la otra orilla (U_OTRA), una franja de tierra y los conos: verde oscuro abajo, gris arriba
+        const NVF = Math.max(0, Math.min(3, Math.round(p.volcanes_fondo || 0)));
+        if (NVF > 0) {
+          const U_OTRA = 1300, LVO = 2300, vf = nueva(), orl = nueva();
+          const cVerdeO = tonos.verde.clone().multiplyScalar(oscuro ? 0.75 : 0.5).lerp(tonos.asfalto, 0.08);
+          const cGris = tonos.asfalto.clone().lerp(tonos.muro, 0.3).multiplyScalar(oscuro ? 0.75 : 0.78);
+          const cOrilla = tonos.verde.clone().multiplyScalar(oscuro ? 0.85 : 0.68);
+          // el agua hasta la otra orilla (sigue la del lago: mismo tono hondo)
+          losa(agua, 760, U_OTRA + 30, -LV, LV, 40, 40, () => HA, (u, v) => cAguaH.clone().multiplyScalar(0.95 + 0.08 * ruido(u, v, 90, 3)));
+          // la otra orilla: una franja de tierra con su playa y monte bajo
+          losa(orl, U_OTRA, U_OTRA + 2600, -LVO, LVO, 100, 100, (u) => (u < U_OTRA + 40 ? HA + (HL - HA) * (u - U_OTRA) / 40 : HL),
+            (u, v) => (u < U_OTRA + 40 ? cArena.clone().multiplyScalar(0.85) : cOrilla.clone().lerp(cVerdeO, 0.5 * ruido(u, v, 220, 71))));
+          for (let j = 0; j < 160; j++) { const u = U_OTRA + 60 + 500 * hz(j, 171), v = -LVO + 2 * LVO * hz(j, 172);
+            gema(vf, E(u, v, HL + 6), 9 * M, 8 * M, 9 * M, 1700 + j, cVerdeO.clone().multiplyScalar(0.8 + 0.35 * hz(j, 173))); }
+          // los conos: de 1 a 3, centrados según volcanes_lado (izq = +v, der = −v visto desde la orilla hacia el lago)
+          const lado = p.volcanes_lado === "izq" ? 1 : p.volcanes_lado === "der" ? -1 : 0;
+          const POS = NVF === 1 ? [0] : NVF === 2 ? [-800, 800] : [-1500, 0, 1500];
+          const NR = 72, NA = 18;
+          POS.forEach((v0, kv) => {
+            const cu = U_OTRA + 1500 + 200 * hz(kv, 181), cv = v0 + lado * 900 + 120 * (hz(kv, 182) - 0.5);
+            const hh = 520 + 160 * hz(kv, 183) + (kv === 1 || NVF === 1 ? 90 : 0), rb = hh * (1.55 + 0.25 * hz(kv, 184));
+            const fs = 1 + 4 * hz(kv, 185), q0 = vf.pos.length / 3;
+            for (let a = 0; a <= NA; a++) for (let s = 0; s < NR; s++) {
+              const x = a / NA, th = TAU * s / NR;
+              // barrancas: surcos radiales que se abren hacia abajo (más hondos a media falda)
+              const surco = Math.pow(Math.abs(Math.sin(7 * th + fs)), 3) * 0.06 * Math.sin(Math.PI * x);
+              const rad = rb * (0.035 + 0.965 * x) * (1 + 0.04 * Math.sin(3 * th + kv) - surco);
+              const hgt = hh * Math.pow(1 - x, 1.45) * (1 + 0.03 * Math.sin(11 * th + kv * 2) * x);
+              const P = E(cu + rad * Math.cos(th), cv + rad * Math.sin(th), HL + hgt);
+              const wx = Math.cos(th) * ux - Math.sin(th) * uy, wy = Math.cos(th) * uy + Math.sin(th) * ux;
+              const l = Math.min(1, sombra(0.5 * wx, 0.8, -0.5 * wy)) * (1 - 2.2 * surco);
+              // gris arriba, verde oscuro abajo, con un borde irregular entre los dos
+              const lim = 0.42 + 0.08 * Math.sin(5 * th + fs) + 0.05 * Math.sin(13 * th + kv);
+              const c = cGris.clone().lerp(cVerdeO, ctx.suave(lim - 0.06, lim + 0.06, x)).multiplyScalar(0.94 + 0.1 * hz(s + 97 * a, 186 + kv));
+              vf.pos.push(P[0], P[1], P[2]); vf.col.push(c.r * l, c.g * l, c.b * l);
+            }
+            for (let a = 0; a < NA; a++) for (let s = 0; s < NR; s++) { const i0 = q0 + a * NR + s, i1 = q0 + a * NR + (s + 1) % NR; vf.idx.push(i0, i0 + NR, i1 + NR, i0, i1 + NR, i1); }
+            // el bosque de la falda baja: manchas de árboles oscuros
+            for (let j = 0; j < 70; j++) { const th = TAU * hz(j + 40 * kv, 187), x = 0.62 + 0.36 * hz(j + 40 * kv, 188);
+              const rad = rb * (0.035 + 0.965 * x), hgt = hh * Math.pow(1 - x, 1.45);
+              gema(vf, E(cu + rad * Math.cos(th), cv + rad * Math.sin(th), HL + hgt + 8), 16 * M, 12 * M, 16 * M, 1900 + j + 80 * kv, cVerdeO.clone().multiplyScalar(0.7 + 0.3 * hz(j, 189))); }
+          });
+          poner(orl, { desfase: 2 }, 1);
+          poner(vf, { lejos: 0.7 }, 1);
+        }
+
         // ================= las mallas fijas
         poner(agua, { desfase: 1 }, 1);
         poner(suelo, { desfase: 2 }, 2);

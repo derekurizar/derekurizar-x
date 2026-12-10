@@ -1,0 +1,122 @@
+{
+ "tipo": "sueloosm",
+ "clase": "pieza",
+ "cuando": "el suelo de un lugar real con textura en vez del verde plano: césped con manchas, parques, canchas con líneas, cementerio y setos de OSM; núcleo en losa",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": false,
+   "defecto": "ciudad-cayala",
+   "descripcion": "el centro del círculo que se viste; por defecto, el punto «ciudad-cayala» del set"
+  },
+  "radio_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    100,
+    3000
+   ],
+   "defecto": 1200,
+   "descripcion": "hasta dónde llega el suelo con textura (en la orilla se funde con el suelo del mundo); las matas y los setos de calle llegan a lo más a 650 y 900 m"
+  },
+  "clases": {
+   "tipo": "lista",
+   "requerido": false,
+   "defecto": [
+    "todas"
+   ],
+   "descripcion": "las clases de zonas.json que se visten: park, garden, grass, pitch, recreation_ground, cemetery, o «todas»"
+  },
+  "cesped_variacion": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.5,
+   "descripcion": "cuánto varía el tono del césped por manchas (0 = parejo)"
+  },
+  "setos": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "setos al borde de jardines, parques y cementerio, y a lo largo de las calles residenciales donde el borde es verde (con entradas)"
+  },
+  "losa_nucleo_radio_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    400
+   ],
+   "defecto": 0,
+   "descripcion": "radio del núcleo en losa con juntas desde el lugar: plazas y calles compartidas (peatonal, residencial, terciaria) sin carriles marcados; fuera, edificios, zonas verdes, agua y calles de tránsito. 0 = sin losa. Material genérico, sin rótulo"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: las manchas, dónde van arbustos, matas y entradas de los setos"
+  }
+ },
+ "escalas": [
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "capas": [
+  "zonas",
+  "calles",
+  "edificios",
+  "agua"
+ ],
+ "camara_prueba": {
+  "mira": "centro",
+  "azimut": 200,
+  "elevacion": 30,
+  "dist": 420
+ },
+ "ejemplo": {
+  "id": "suelo",
+  "tipo": "sueloosm",
+  "lugar": "ciudad-cayala",
+  "radio_m": 900,
+  "clases": [
+   "todas"
+  ],
+  "cesped_variacion": 0.5,
+  "setos": true,
+  "losa_nucleo_radio_m": 0,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "césped entre manzanas sobre la rejilla del suelo, con manchas de tono más claras y amarillentas que la copa, fundido en su orilla",
+  "parques y jardines de OSM con césped cuidado en franjas de corte, caminos de grava con su orilla y arbustos",
+  "arriates con flores genéricas en los jardines",
+  "canchas (pitch rectangulares de OSM) con superficie, líneas y porterías o tableros genéricos, según su tamaño",
+  "césped gastado en los recreation_ground y césped en las grass",
+  "cementerio con hileras de tumbas genéricas y sus andadores",
+  "setos con entradas al borde de jardines, parques y calles residenciales",
+  "matas sueltas en el verde entre manzanas",
+  "con losa_nucleo_radio_m, el núcleo en losa con juntas (calles compartidas sin carriles marcados)",
+  "faroles de parque que se encienden de noche y aspersores de día"
+ ],
+ "animado": "de día los aspersores de los parques barren el césped (giro = función de t); de noche, los faroles de los caminos encendidos con su charco de luz; «resaltar» aviva las zonas",
+ "gente": false,
+ "distancia_m": [
+  120,
+  2600
+ ],
+ "caja_m": [
+  1800,
+  1800,
+  4
+ ]
+}

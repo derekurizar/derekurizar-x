@@ -56,6 +56,32 @@ def main():
     g3 = {"mundo": {"piezas": [{"id": "mapa", "tipo": "mapadato", "valores": m["valores"]}]},
           "escenas": [{"n": 2, "anotaciones": [{"tipo": "etiqueta", "sigue": "mapa.gt13", "texto": "Alta Verapaz"}]}]}
     ok(any(f.startswith("RL4") for f in M.gates(g3, t, "relieve")[0]), "RL4: «Alta Verapaz» pegado a Huehuetenango falla")
+    # ---- RL5–RL6 (2026-12-07): los 8 de cada extremo nombrados y ≥ 2 razones verificadas por lado
+    ex = m["extremos"]
+    ok(ex["k"] == 8 and len(ex["arriba"]) == 8 and len(ex["abajo"]) == 8, "RL5: los 8 de arriba y los 8 de abajo")
+    ok(any("RL5" in f for f in M.gates(g, t, "relieve")[1]), "RL5: en un TRABAJO sin fecha (viejo) es aviso")
+    with open(os.path.join(t, "video3d.json"), "w", encoding="utf-8") as f:
+        json.dump({"fecha": "2026-12-07", "modo": "relieve"}, f)
+    fa = M.gates(g, t, "relieve")[0]
+    ok(any(f.startswith("RL5") for f in fa) and any(f.startswith("RL6") for f in fa), "RL5–RL6: sin extremos ni razones falla")
+    hs = [{"id": "r%d" % i, "estado": "una_fuente", "razon": lado} for i, lado in enumerate(["arriba", "arriba", "abajo", "abajo"])]
+    with open(os.path.join(t, "verificacion_r.json"), "w", encoding="utf-8") as f:
+        json.dump({"hechos": hs}, f)
+    voz = lambda us: " ".join(("el departamento de Guatemala" if u["id"] == "gt01" else u["nombre"]) for u in us)
+    g4 = dict(g, escenas=[{"n": 3, "texto": voz(ex["arriba"]), "hechos": ["r0", "r1"]},
+                          {"n": 4, "texto": voz(ex["abajo"]), "hechos": ["r2", "r3"]}])
+    ok(not [f for f in M.gates(g4, t, "relieve")[0] if f[:3] in ("RL5", "RL6")], "RL5–RL6: 8 + 8 nombrados y 2 + 2 razones pasan")
+    g4["escenas"][1]["hechos"] = ["r2"]
+    ok(not [f for f in M.gates(g4, t, "relieve")[0] if f.startswith("RL6")], "RL6: una razón por lado basta")
+    g4["escenas"][1]["hechos"] = []
+    ok(any(f.startswith("RL6") for f in M.gates(g4, t, "relieve")[0]), "RL6: sin razón de abajo falla")
+    # RL7: los 3 de cada punta con su valor en la voz y en `cifras`; los demás, aviso si su etiqueta no lo lleva
+    fa, av = M.gates(g4, t, "relieve")
+    ok(len([f for f in fa if f.startswith("RL7")]) == 6 and len([x for x in av if x.startswith("RL7")]) == 10, "RL7: 6 puntas fallan, 10 avisos")
+    top = ex["arriba"][:3] + list(reversed(ex["abajo"]))[:3]
+    g4["escenas"].append({"n": 5, "texto": " ".join("%s, %g." % (u["nombre"] if u["id"] != "gt01" else "el departamento de Guatemala", u["valor"]) for u in top),
+                          "cifras": [{"valor": "%g" % u["valor"], "cifra": m["cifras"][u["id"]]} for u in top]})
+    ok(not [f for f in M.gates(g4, t, "relieve")[0] if f.startswith("RL7")], "RL7: las 6 puntas dichas y en pantalla pasan")
     # ---- relieve por municipio: los 33 de Huehuetenango
     mus = [x for x in D["municipios"] if x["depto"] == "GT13"]
     t = trabajo("municipios", [cifra(i, 30.0 + i, "%", serie="m", clave=x["id"]) for i, x in enumerate(mus)])

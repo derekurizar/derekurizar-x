@@ -1,0 +1,1614 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "dia",
+  "paleta": "cacao",
+  "fps": 30,
+  "duracion_s": 84.5667,
+  "protagonista": "aldea",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "¿QUÉ PASARÍA SI…? · VOLCÁN DE AGUA",
+        "texto": "La ladera se suelta",
+        "hasta": 4.7667
+      },
+      {
+        "t": 37.9667,
+        "kicker": "SEPTIEMBRE DE 1541",
+        "texto": "La capital, al pie del volcán",
+        "hasta": 46.5333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "más de 300",
+        "rotulo": "mm de lluvia en 2 días",
+        "fuente": "CIV e INSIVUMEH",
+        "t": 9.0667,
+        "hasta": 13.4667
+      },
+      {
+        "valor": "más de 10",
+        "rotulo": "veces su tamaño · lahares en general",
+        "fuente": "USGS",
+        "t": 16.8667,
+        "hasta": 21.9667
+      },
+      {
+        "valor": "25",
+        "rotulo": "puntos críticos en las carreteras",
+        "fuente": "CIV",
+        "t": 23.2,
+        "hasta": 27.5333
+      },
+      {
+        "valor": "2025",
+        "rotulo": "julio: sismos en el Agua",
+        "fuente": "INSIVUMEH",
+        "t": 27.9,
+        "hasta": 37.9667
+      },
+      {
+        "valor": "1541",
+        "rotulo": "septiembre",
+        "fuente": "USGS",
+        "t": 40.8333,
+        "hasta": 46.5333
+      },
+      {
+        "valor": "más de 600",
+        "rotulo": "muertos, según el USGS",
+        "fuente": "USGS",
+        "t": 54.1,
+        "hasta": 57.1
+      },
+      {
+        "valor": "más de 700",
+        "rotulo": "víctimas, según los cronistas",
+        "fuente": "Cronistas (Valladares Reguero)",
+        "t": 58.7,
+        "hasta": 62.0333
+      },
+      {
+        "valor": "5 a 10 km",
+        "rotulo": "del volcán",
+        "fuente": "USGS",
+        "t": 65.7,
+        "hasta": 69.5
+      },
+      {
+        "valor": "175,000",
+        "rotulo": "personas alrededor del volcán",
+        "fuente": "CIV",
+        "t": 73.8667,
+        "hasta": 76.4667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "Si",
+        "start": 0.0,
+        "end": 0.137
+      },
+      {
+        "text": "el",
+        "start": 0.169,
+        "end": 0.222
+      },
+      {
+        "text": "Volcán",
+        "start": 0.264,
+        "end": 0.591
+      },
+      {
+        "text": "de",
+        "start": 0.665,
+        "end": 0.739
+      },
+      {
+        "text": "Agua",
+        "start": 0.813,
+        "end": 1.097
+      },
+      {
+        "text": "soltara",
+        "start": 1.15,
+        "end": 1.573
+      },
+      {
+        "text": "su",
+        "start": 1.615,
+        "end": 1.71
+      },
+      {
+        "text": "ladera,",
+        "start": 1.763,
+        "end": 2.248
+      },
+      {
+        "text": "Guatemala",
+        "start": 2.47,
+        "end": 2.935
+      },
+      {
+        "text": "vería",
+        "start": 2.965,
+        "end": 3.251
+      },
+      {
+        "text": "bajar",
+        "start": 3.293,
+        "end": 3.578
+      },
+      {
+        "text": "un",
+        "start": 3.641,
+        "end": 3.705
+      },
+      {
+        "text": "río",
+        "start": 3.768,
+        "end": 4.0
+      },
+      {
+        "text": "de",
+        "start": 4.043,
+        "end": 4.105
+      },
+      {
+        "text": "lodo.",
+        "start": 4.158,
+        "end": 4.644
+      },
+      {
+        "text": "El",
+        "start": 4.767,
+        "end": 5.03
+      },
+      {
+        "text": "CIV",
+        "start": 5.094,
+        "end": 5.653
+      },
+      {
+        "text": "y",
+        "start": 5.759,
+        "end": 5.79
+      },
+      {
+        "text": "el",
+        "start": 5.864,
+        "end": 5.97
+      },
+      {
+        "text": "INSIVUMEH",
+        "start": 6.076,
+        "end": 6.857
+      },
+      {
+        "text": "ya",
+        "start": 7.258,
+        "end": 7.384
+      },
+      {
+        "text": "trazaron",
+        "start": 7.437,
+        "end": 7.933
+      },
+      {
+        "text": "ese",
+        "start": 7.997,
+        "end": 8.187
+      },
+      {
+        "text": "escenario:",
+        "start": 8.229,
+        "end": 8.957
+      },
+      {
+        "text": "más",
+        "start": 9.305,
+        "end": 9.506
+      },
+      {
+        "text": "de",
+        "start": 9.538,
+        "end": 9.59
+      },
+      {
+        "text": "300",
+        "start": 9.632,
+        "end": 10.202
+      },
+      {
+        "text": "milímetros",
+        "start": 10.266,
+        "end": 10.825
+      },
+      {
+        "text": "de",
+        "start": 10.868,
+        "end": 10.92
+      },
+      {
+        "text": "lluvia",
+        "start": 10.951,
+        "end": 11.321
+      },
+      {
+        "text": "en",
+        "start": 11.363,
+        "end": 11.416
+      },
+      {
+        "text": "2",
+        "start": 11.469,
+        "end": 11.638
+      },
+      {
+        "text": "días",
+        "start": 11.68,
+        "end": 11.997
+      },
+      {
+        "text": "sobre",
+        "start": 12.018,
+        "end": 12.239
+      },
+      {
+        "text": "el",
+        "start": 12.26,
+        "end": 12.313
+      },
+      {
+        "text": "volcán.",
+        "start": 12.366,
+        "end": 13.464
+      },
+      {
+        "text": "Según",
+        "start": 13.699,
+        "end": 14.12
+      },
+      {
+        "text": "el",
+        "start": 14.195,
+        "end": 14.31
+      },
+      {
+        "text": "USGS,",
+        "start": 14.469,
+        "end": 15.679
+      },
+      {
+        "text": "un",
+        "start": 15.869,
+        "end": 15.986
+      },
+      {
+        "text": "lahar",
+        "start": 16.049,
+        "end": 16.408
+      },
+      {
+        "text": "puede",
+        "start": 16.481,
+        "end": 16.692
+      },
+      {
+        "text": "crecer",
+        "start": 16.724,
+        "end": 17.04
+      },
+      {
+        "text": "más",
+        "start": 17.115,
+        "end": 17.326
+      },
+      {
+        "text": "de",
+        "start": 17.358,
+        "end": 17.42
+      },
+      {
+        "text": "10",
+        "start": 17.495,
+        "end": 17.738
+      },
+      {
+        "text": "veces",
+        "start": 17.8,
+        "end": 18.128
+      },
+      {
+        "text": "al",
+        "start": 18.191,
+        "end": 18.255
+      },
+      {
+        "text": "bajar",
+        "start": 18.297,
+        "end": 18.709
+      },
+      {
+        "text": "y",
+        "start": 18.793,
+        "end": 18.867
+      },
+      {
+        "text": "arrastra",
+        "start": 18.93,
+        "end": 19.341
+      },
+      {
+        "text": "piedras,",
+        "start": 19.394,
+        "end": 19.975
+      },
+      {
+        "text": "árboles",
+        "start": 20.112,
+        "end": 20.577
+      },
+      {
+        "text": "y",
+        "start": 20.682,
+        "end": 20.756
+      },
+      {
+        "text": "hasta",
+        "start": 20.829,
+        "end": 21.041
+      },
+      {
+        "text": "puentes.",
+        "start": 21.094,
+        "end": 21.727
+      },
+      {
+        "text": "Por",
+        "start": 22.199,
+        "end": 22.357
+      },
+      {
+        "text": "eso",
+        "start": 22.409,
+        "end": 22.61
+      },
+      {
+        "text": "el",
+        "start": 22.652,
+        "end": 22.737
+      },
+      {
+        "text": "estudio",
+        "start": 22.789,
+        "end": 23.117
+      },
+      {
+        "text": "marca",
+        "start": 23.169,
+        "end": 23.412
+      },
+      {
+        "text": "25",
+        "start": 23.455,
+        "end": 24.099
+      },
+      {
+        "text": "puntos",
+        "start": 24.14,
+        "end": 24.479
+      },
+      {
+        "text": "críticos",
+        "start": 24.531,
+        "end": 25.059
+      },
+      {
+        "text": "en",
+        "start": 25.111,
+        "end": 25.164
+      },
+      {
+        "text": "las",
+        "start": 25.207,
+        "end": 25.301
+      },
+      {
+        "text": "carreteras",
+        "start": 25.354,
+        "end": 25.903
+      },
+      {
+        "text": "alrededor",
+        "start": 25.967,
+        "end": 26.494
+      },
+      {
+        "text": "del",
+        "start": 26.558,
+        "end": 26.653
+      },
+      {
+        "text": "volcán.",
+        "start": 26.706,
+        "end": 27.318
+      },
+      {
+        "text": "Y",
+        "start": 27.733,
+        "end": 27.807
+      },
+      {
+        "text": "desde",
+        "start": 27.891,
+        "end": 28.102
+      },
+      {
+        "text": "julio",
+        "start": 28.145,
+        "end": 28.482
+      },
+      {
+        "text": "de",
+        "start": 28.525,
+        "end": 28.589
+      },
+      {
+        "text": "2025,",
+        "start": 28.662,
+        "end": 30.023
+      },
+      {
+        "text": "sismos",
+        "start": 30.182,
+        "end": 30.583
+      },
+      {
+        "text": "agrietaron",
+        "start": 30.647,
+        "end": 31.227
+      },
+      {
+        "text": "el",
+        "start": 31.28,
+        "end": 31.354
+      },
+      {
+        "text": "Agua,",
+        "start": 31.46,
+        "end": 31.861
+      },
+      {
+        "text": "y",
+        "start": 32.156,
+        "end": 32.209
+      },
+      {
+        "text": "el",
+        "start": 32.261,
+        "end": 32.314
+      },
+      {
+        "text": "INSIVUMEH",
+        "start": 32.367,
+        "end": 33.032
+      },
+      {
+        "text": "advierte",
+        "start": 33.095,
+        "end": 33.549
+      },
+      {
+        "text": "que",
+        "start": 33.591,
+        "end": 33.665
+      },
+      {
+        "text": "el",
+        "start": 33.697,
+        "end": 33.75
+      },
+      {
+        "text": "peligro",
+        "start": 33.802,
+        "end": 34.182
+      },
+      {
+        "text": "no",
+        "start": 34.246,
+        "end": 34.414
+      },
+      {
+        "text": "es",
+        "start": 34.457,
+        "end": 34.51
+      },
+      {
+        "text": "una",
+        "start": 34.615,
+        "end": 34.741
+      },
+      {
+        "text": "erupción:",
+        "start": 34.773,
+        "end": 35.428
+      },
+      {
+        "text": "son",
+        "start": 35.829,
+        "end": 36.03
+      },
+      {
+        "text": "los",
+        "start": 36.092,
+        "end": 36.23
+      },
+      {
+        "text": "flujos",
+        "start": 36.282,
+        "end": 36.726
+      },
+      {
+        "text": "de",
+        "start": 36.79,
+        "end": 36.863
+      },
+      {
+        "text": "lodo.",
+        "start": 36.916,
+        "end": 37.507
+      },
+      {
+        "text": "Ya",
+        "start": 37.967,
+        "end": 38.115
+      },
+      {
+        "text": "pasó",
+        "start": 38.157,
+        "end": 38.42
+      },
+      {
+        "text": "una",
+        "start": 38.484,
+        "end": 38.631
+      },
+      {
+        "text": "vez,",
+        "start": 38.674,
+        "end": 39.064
+      },
+      {
+        "text": "en",
+        "start": 39.149,
+        "end": 39.201
+      },
+      {
+        "text": "la",
+        "start": 39.265,
+        "end": 39.329
+      },
+      {
+        "text": "capital",
+        "start": 39.381,
+        "end": 39.793
+      },
+      {
+        "text": "de",
+        "start": 39.856,
+        "end": 39.899
+      },
+      {
+        "text": "entonces.",
+        "start": 39.94,
+        "end": 40.648
+      },
+      {
+        "text": "En",
+        "start": 40.901,
+        "end": 41.028
+      },
+      {
+        "text": "septiembre",
+        "start": 41.069,
+        "end": 41.524
+      },
+      {
+        "text": "de",
+        "start": 41.566,
+        "end": 41.629
+      },
+      {
+        "text": "1541",
+        "start": 41.703,
+        "end": 43.212
+      },
+      {
+        "text": "llovió",
+        "start": 43.434,
+        "end": 43.825
+      },
+      {
+        "text": "jueves,",
+        "start": 43.878,
+        "end": 44.352
+      },
+      {
+        "text": "viernes",
+        "start": 44.384,
+        "end": 44.827
+      },
+      {
+        "text": "y",
+        "start": 44.911,
+        "end": 44.943
+      },
+      {
+        "text": "sábado",
+        "start": 45.028,
+        "end": 45.449
+      },
+      {
+        "text": "sobre",
+        "start": 45.503,
+        "end": 45.703
+      },
+      {
+        "text": "el",
+        "start": 45.724,
+        "end": 45.777
+      },
+      {
+        "text": "volcán.",
+        "start": 45.829,
+        "end": 46.379
+      },
+      {
+        "text": "Esa",
+        "start": 46.681,
+        "end": 46.914
+      },
+      {
+        "text": "noche,",
+        "start": 46.967,
+        "end": 47.41
+      },
+      {
+        "text": "escribió",
+        "start": 47.441,
+        "end": 47.917
+      },
+      {
+        "text": "el",
+        "start": 47.98,
+        "end": 48.054
+      },
+      {
+        "text": "obispo",
+        "start": 48.117,
+        "end": 48.455
+      },
+      {
+        "text": "Marroquín,",
+        "start": 48.508,
+        "end": 49.141
+      },
+      {
+        "text": "la",
+        "start": 49.436,
+        "end": 49.521
+      },
+      {
+        "text": "«lavada»",
+        "start": 49.573,
+        "end": 49.932
+      },
+      {
+        "text": "bajó",
+        "start": 49.985,
+        "end": 50.323
+      },
+      {
+        "text": "del",
+        "start": 50.376,
+        "end": 50.502
+      },
+      {
+        "text": "volcán",
+        "start": 50.555,
+        "end": 50.988
+      },
+      {
+        "text": "sobre",
+        "start": 51.041,
+        "end": 51.251
+      },
+      {
+        "text": "la",
+        "start": 51.294,
+        "end": 51.357
+      },
+      {
+        "text": "ciudad.",
+        "start": 51.389,
+        "end": 51.864
+      },
+      {
+        "text": "El",
+        "start": 52.181,
+        "end": 52.392
+      },
+      {
+        "text": "USGS",
+        "start": 52.443,
+        "end": 53.607
+      },
+      {
+        "text": "cuenta",
+        "start": 53.902,
+        "end": 54.261
+      },
+      {
+        "text": "más",
+        "start": 54.335,
+        "end": 54.525
+      },
+      {
+        "text": "de",
+        "start": 54.568,
+        "end": 54.631
+      },
+      {
+        "text": "600",
+        "start": 54.683,
+        "end": 55.222
+      },
+      {
+        "text": "muertos,",
+        "start": 55.275,
+        "end": 55.845
+      },
+      {
+        "text": "entre",
+        "start": 56.003,
+        "end": 56.32
+      },
+      {
+        "text": "ellos",
+        "start": 56.351,
+        "end": 56.658
+      },
+      {
+        "text": "la",
+        "start": 56.848,
+        "end": 56.931
+      },
+      {
+        "text": "gobernadora",
+        "start": 56.974,
+        "end": 57.501
+      },
+      {
+        "text": "Beatriz",
+        "start": 57.544,
+        "end": 57.956
+      },
+      {
+        "text": "de",
+        "start": 58.019,
+        "end": 58.061
+      },
+      {
+        "text": "la",
+        "start": 58.114,
+        "end": 58.177
+      },
+      {
+        "text": "Cueva;",
+        "start": 58.23,
+        "end": 58.694
+      },
+      {
+        "text": "los",
+        "start": 58.948,
+        "end": 59.085
+      },
+      {
+        "text": "cronistas,",
+        "start": 59.127,
+        "end": 59.792
+      },
+      {
+        "text": "más",
+        "start": 59.982,
+        "end": 60.172
+      },
+      {
+        "text": "de",
+        "start": 60.214,
+        "end": 60.278
+      },
+      {
+        "text": "700",
+        "start": 60.32,
+        "end": 61.006
+      },
+      {
+        "text": "víctimas.",
+        "start": 61.059,
+        "end": 61.734
+      },
+      {
+        "text": "La",
+        "start": 62.308,
+        "end": 62.413
+      },
+      {
+        "text": "capital",
+        "start": 62.455,
+        "end": 62.846
+      },
+      {
+        "text": "se",
+        "start": 62.899,
+        "end": 62.961
+      },
+      {
+        "text": "mudó",
+        "start": 63.004,
+        "end": 63.289
+      },
+      {
+        "text": "al",
+        "start": 63.352,
+        "end": 63.416
+      },
+      {
+        "text": "valle",
+        "start": 63.479,
+        "end": 63.721
+      },
+      {
+        "text": "de",
+        "start": 63.774,
+        "end": 63.838
+      },
+      {
+        "text": "Panchoy:",
+        "start": 63.891,
+        "end": 64.566
+      },
+      {
+        "text": "la",
+        "start": 64.788,
+        "end": 64.882
+      },
+      {
+        "text": "Antigua",
+        "start": 64.914,
+        "end": 65.326
+      },
+      {
+        "text": "de",
+        "start": 65.369,
+        "end": 65.431
+      },
+      {
+        "text": "hoy,",
+        "start": 65.463,
+        "end": 65.791
+      },
+      {
+        "text": "entre",
+        "start": 65.949,
+        "end": 66.255
+      },
+      {
+        "text": "5",
+        "start": 66.287,
+        "end": 66.645
+      },
+      {
+        "text": "y",
+        "start": 66.688,
+        "end": 66.72
+      },
+      {
+        "text": "10",
+        "start": 66.782,
+        "end": 66.962
+      },
+      {
+        "text": "kilómetros",
+        "start": 67.015,
+        "end": 67.532
+      },
+      {
+        "text": "del",
+        "start": 67.563,
+        "end": 67.67
+      },
+      {
+        "text": "mismo",
+        "start": 67.722,
+        "end": 68.007
+      },
+      {
+        "text": "volcán.",
+        "start": 68.039,
+        "end": 69.051
+      },
+      {
+        "text": "Tan",
+        "start": 69.5,
+        "end": 69.743
+      },
+      {
+        "text": "cerca,",
+        "start": 69.806,
+        "end": 70.281
+      },
+      {
+        "text": "el",
+        "start": 70.313,
+        "end": 70.407
+      },
+      {
+        "text": "lodo",
+        "start": 70.482,
+        "end": 70.766
+      },
+      {
+        "text": "podría",
+        "start": 70.819,
+        "end": 71.189
+      },
+      {
+        "text": "ganarle",
+        "start": 71.231,
+        "end": 71.675
+      },
+      {
+        "text": "a",
+        "start": 71.705,
+        "end": 71.727
+      },
+      {
+        "text": "la",
+        "start": 71.78,
+        "end": 71.843
+      },
+      {
+        "text": "alerta.",
+        "start": 71.895,
+        "end": 72.487
+      },
+      {
+        "text": "Alrededor",
+        "start": 72.965,
+        "end": 73.493
+      },
+      {
+        "text": "del",
+        "start": 73.535,
+        "end": 73.641
+      },
+      {
+        "text": "volcán",
+        "start": 73.683,
+        "end": 74.063
+      },
+      {
+        "text": "viven",
+        "start": 74.116,
+        "end": 74.411
+      },
+      {
+        "text": "175,000",
+        "start": 74.453,
+        "end": 76.131
+      },
+      {
+        "text": "personas.",
+        "start": 76.195,
+        "end": 76.955
+      },
+      {
+        "text": "Con",
+        "start": 77.303,
+        "end": 77.472
+      },
+      {
+        "text": "lluvia",
+        "start": 77.504,
+        "end": 77.779
+      },
+      {
+        "text": "intensa,",
+        "start": 77.81,
+        "end": 78.264
+      },
+      {
+        "text": "el",
+        "start": 78.285,
+        "end": 78.359
+      },
+      {
+        "text": "aviso",
+        "start": 78.401,
+        "end": 78.686
+      },
+      {
+        "text": "es",
+        "start": 78.729,
+        "end": 78.781
+      },
+      {
+        "text": "uno:",
+        "start": 78.887,
+        "end": 79.245
+      },
+      {
+        "text": "no",
+        "start": 79.647,
+        "end": 79.826
+      },
+      {
+        "text": "cruzar",
+        "start": 79.89,
+        "end": 80.301
+      },
+      {
+        "text": "los",
+        "start": 80.353,
+        "end": 80.501
+      },
+      {
+        "text": "cauces",
+        "start": 80.575,
+        "end": 80.945
+      },
+      {
+        "text": "del",
+        "start": 80.987,
+        "end": 81.082
+      },
+      {
+        "text": "volcán.",
+        "start": 81.124,
+        "end": 81.758
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        37.9667,
+        72.7333
+      ]
+    },
+    "seguir": {
+      "t": 47.3667,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · escenario",
+    "cierre": {
+      "t": 79.6333,
+      "frase": "Alrededor del Agua viven 175,000 personas: su peligro es el lodo.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "barranca": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 1541,
+      "tamano_m": 3000,
+      "hora": "dia",
+      "protagonista": "aldea",
+      "sonido": "amb-lluvia",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "aldea",
+          "tipo": "aldeabarranca",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1.2,
+          "casas": 45,
+          "personas": 8,
+          "vehiculos": 2,
+          "ancho_barranca_m": 90,
+          "semilla": 7
+        }
+      ],
+      "escena": {
+        "que_pasa": "Escenario (así sería): tras días de lluvia, lo alto de la ladera empapada del volcán se suelta y se vuelve un flujo de lodo que baja por la barranca, crece, arrastra piedras y troncos y se lleva el puente de la carretera; los vecinos se alejan del cauce y los carros frenan lejos.",
+        "quien": "vecinos de la aldea (muñecos sin rostro) que se alejan del cauce por sus calles y se quedan mirando",
+        "con_que": "la barranca de arena, la carretera y su puente, carros (genéricos)",
+        "se_mueve": "la lluvia, la cicatriz que se abre, el frente de lodo que baja y crece, piedras y troncos que ruedan, los tramos del puente que se van; los vecinos que se alejan y los carros que frenan",
+        "sostiene": [
+          {
+            "que": "frente de lodo espeso, como concreto húmedo, que baja y se hincha arrastrando rocas, suelo, vegetación y puentes",
+            "hecho": "visual-barranca-h01"
+          },
+          {
+            "que": "el lodo sigue el cauce y deja arena y grava lodosa",
+            "hecho": "visual-barranca-h02"
+          },
+          {
+            "que": "frente con rocas y troncos revueltos",
+            "hecho": "visual-barranca-h03"
+          },
+          {
+            "que": "lluvia de varios días que empapa la ladera y suelta el deslave",
+            "hecho": "visual-barranca-h04"
+          },
+          {
+            "que": "lluvia de la época de lluvias",
+            "hecho": "visual-barranca-h05"
+          },
+          {
+            "que": "el puente y el camino que caen bajo el flujo",
+            "hecho": "visual-barranca-h06"
+          },
+          {
+            "que": "impacto y entierro de lo que está en el cauce",
+            "hecho": "visual-barranca-h07"
+          },
+          {
+            "que": "aviso de no cruzar el cauce con lluvia intensa",
+            "hecho": "amenaza-h15"
+          },
+          {
+            "que": "la aldea, sus casas, el puente, la carretera, los carros y el color del lodo",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Escenario hipotético sin fecha: titular «¿Qué pasaría si…?» / «Así sería»; aviso «Esquema · escenario». Los vecinos nunca caminan hacia el cauce mientras baja el lodo. El cierre vuelve aquí (C3D13) con transición oscuro: la aldea antes de la lluvia."
+    },
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "diorama",
+      "protagonista": "volcanes",
+      "lugares": {
+        "volcan-de-agua": {
+          "lon": -90.743,
+          "lat": 14.465,
+          "nombre": "Volcán de Agua"
+        }
+      },
+      "piezas": [
+        {
+          "id": "volcanes",
+          "tipo": "volcanes",
+          "lugares": [
+            [
+              -90.743,
+              14.465
+            ]
+          ],
+          "radio_km": 5,
+          "alto_m": {
+            "0": 3760
+          },
+          "tono": "acento",
+          "forma": "cono"
+        }
+      ],
+      "notas": "Momento de ubicación ≤ 8 s (C3D20), sin mapa_razon: resaltar antigua-guatemala y ciudad-vieja al norte del cono; medida de 10 km alrededor de la cima (amenaza-c05). Solo lo que Blender dibuja (volcanes, resaltar, pulso, medida, etiqueta)."
+    },
+    "capital1541": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 1541,
+      "tamano_m": 2000,
+      "hora": "noche",
+      "hora_razon": "El obispo Marroquín, testigo de la época, escribe que la «lavada» llegó «dos horas de noche» (p1541-h01).",
+      "protagonista": "falda",
+      "sonido": "amb-lluvia",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "falda",
+          "tipo": "faldavolcan",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1.2,
+          "casas": 30,
+          "lluvia": 0.7,
+          "ventanas": true,
+          "personas": 12,
+          "teja": 0,
+          "traza": 0.3,
+          "semilla": 41
+        }
+      ],
+      "escena": {
+        "que_pasa": "Septiembre de 1541: tras llover jueves, viernes y sábado, de noche baja del volcán una tormenta de agua y lodo por sus barrancas sobre la capital, pequeña y al pie del volcán, y la destruye.",
+        "quien": "vecinos (muñecos sin rostro) que caminan por la plaza bajo la lluvia antes del lodo; con el lodo la cámara se queda lejos",
+        "con_que": "nada: casas bajas, una iglesia y una plaza genéricas, cercas de caña",
+        "se_mueve": "la lluvia sesgada, la luz de las ventanas que tiembla, el alud que baja por el cauce y cubre el pueblo",
+        "sostiene": [
+          {
+            "que": "escena de noche, con lluvia, en la capital al pie del volcán",
+            "hecho": "visual-capital1541-h09"
+          },
+          {
+            "que": "barrancas del volcán que bajan hacia la ciudad; lodo de lluvias de días, sin lago de cráter ni temblor",
+            "hecho": "visual-capital1541-h08"
+          },
+          {
+            "que": "centro con plaza e iglesia genéricas",
+            "hecho": "visual-capital1541-h02"
+          },
+          {
+            "que": "pueblo pequeño de pocas calles con cercas de caña",
+            "hecho": "visual-capital1541-h03"
+          },
+          {
+            "que": "casas bajas de adobe y paja como material genérico de la región",
+            "hecho": "visual-capital1541-h05"
+          },
+          {
+            "que": "depósito de arena y piedras en un frente ancho",
+            "hecho": "visual-capital1541-h07"
+          },
+          {
+            "que": "la forma de cada casa, la iglesia y la traza",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Reconstrucción ilustrativa: aviso «Esquema · reconstrucción», marcas genéricas (plaza, iglesia). Fecha 1541 en pantalla (precedente). Con la frase de víctimas la cámara se aleja y nadie va hacia el lodo."
+    }
+  },
+  "tramos": [
+    {
+      "id": "barranca-1",
+      "mundo": "barranca",
+      "desde": 0.0,
+      "hasta": 37.9667,
+      "camara": [
+        {
+          "mira": [
+            363.2,
+            86.8
+          ],
+          "dist_m": 1465,
+          "azimut": 70,
+          "elevacion": 42,
+          "mira_lev_m": 58.7,
+          "t": 0.0
+        },
+        {
+          "mira": [
+            447.8,
+            103.5
+          ],
+          "dist_m": 1300,
+          "azimut": -30,
+          "elevacion": 20,
+          "mira_lev_m": 58.7,
+          "t": 4.6333
+        },
+        {
+          "mira": [
+            300,
+            40
+          ],
+          "dist_m": 1000,
+          "azimut": -55,
+          "elevacion": 22,
+          "t": 13.4667
+        },
+        {
+          "mira": "aldea.puente",
+          "para": true,
+          "dist_m": 600,
+          "azimut": -35,
+          "elevacion": 16,
+          "t": 20.8333
+        },
+        {
+          "mira": "aldea.puente",
+          "dist_m": 1800,
+          "azimut": 10,
+          "elevacion": 42,
+          "t": 27.3333
+        },
+        {
+          "mira": "aldea.barranca-alta",
+          "dist_m": 1300,
+          "azimut": -15,
+          "elevacion": 26,
+          "t": 37.5
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 33.5,
+          "tipo": "lahar",
+          "pieza": "aldea",
+          "lluvia": 0.7,
+          "crece": 8,
+          "puente": true,
+          "desborde": 0.2,
+          "bloques": 18,
+          "troncos": 8,
+          "gente": 0,
+          "carros": 2,
+          "queda": true,
+          "semilla": 1,
+          "sfx": "crecida",
+          "sfx_puente": "derrumbe"
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "aldea.puente",
+          "dur": 2.5,
+          "sfx": "derrumbe",
+          "t": 20.8333
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "aldea.barranca-alta",
+          "dur": 3,
+          "sfx": "retumbo",
+          "t": 30.1667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "aldea.puente",
+          "texto": "El puente",
+          "sub": "Así sería",
+          "t": 20.5667,
+          "hasta": 22.5667
+        },
+        {
+          "lugar": "aldea.barranca-alta",
+          "texto": "Flujos de lodo",
+          "sub": "INSIVUMEH",
+          "t": 33.4333,
+          "hasta": 37.9667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "aldea.puente"
+          ],
+          "radio_m": 60,
+          "sfx": "pulso",
+          "t": 23.2,
+          "hasta": 27.2
+        }
+      ]
+    },
+    {
+      "id": "capital1541-2",
+      "mundo": "capital1541",
+      "desde": 37.9667,
+      "hasta": 64.8,
+      "camara": [
+        {
+          "mira": "falda.pueblo",
+          "azimut": 20,
+          "elevacion": 20,
+          "dist_m": 700,
+          "t": 37.9667
+        },
+        {
+          "mira": "falda.pueblo",
+          "azimut": 0,
+          "elevacion": 14,
+          "dist_m": 420,
+          "t": 46.3667
+        },
+        {
+          "mira": [
+            336.8,
+            6.0
+          ],
+          "dist_m": 2200,
+          "azimut": 145,
+          "elevacion": 28,
+          "mira_lev_m": 121.1,
+          "t": 51.8667
+        },
+        {
+          "mira": "falda.pueblo",
+          "azimut": 20,
+          "elevacion": 42,
+          "dist_m": 365,
+          "t": 61.7333
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "lugar": "falda.pueblo",
+          "dur": 3,
+          "sfx": "trueno",
+          "t": 43.4333
+        },
+        {
+          "tipo": "alud",
+          "pieza": "falda",
+          "desde": "falda.ladera-alta",
+          "hacia": "falda.pueblo",
+          "ancho_m": 160,
+          "cubre": 0.7,
+          "arboles": 14,
+          "casas": true,
+          "dur": 9,
+          "bloques": 40,
+          "deposito": "cafe",
+          "t": 49.4333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "falda.ladera-alta",
+          "texto": "«La lavada»",
+          "sub": "Obispo Marroquín, testigo",
+          "t": 49.2,
+          "hasta": 52.2
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "mapa-3",
+      "mundo": "mapa",
+      "desde": 64.8,
+      "hasta": 72.7333,
+      "camara": [
+        {
+          "mira": "volcan-de-agua",
+          "dist_km": 45,
+          "azimut": 0,
+          "elevacion": 55,
+          "t": 64.8
+        },
+        {
+          "mira": "volcan-de-agua",
+          "dist_km": 38,
+          "azimut": -15,
+          "elevacion": 50,
+          "t": 72.5
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "lugar": "antigua-guatemala",
+          "dur": 5,
+          "sfx": "whoosh",
+          "t": 64.8
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "antigua-guatemala",
+          "texto": "Antigua Guatemala",
+          "t": 64.9667,
+          "hasta": 69.5
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "volcan-de-agua"
+          ],
+          "radio_m": 10000,
+          "periodo_s": 1.4,
+          "anillos": 2,
+          "t": 70.9667,
+          "hasta": 72.7333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.3
+    },
+    {
+      "id": "barranca-4",
+      "mundo": "barranca",
+      "desde": 72.7333,
+      "hasta": 84.5667,
+      "camara": [
+        {
+          "mira": "aldea.puente",
+          "azimut": -50,
+          "elevacion": 20,
+          "dist_m": 600,
+          "t": 72.7333
+        },
+        {
+          "mira": "aldea.puente",
+          "azimut": -50,
+          "elevacion": 20,
+          "dist_m": 600,
+          "t": 77.3
+        },
+        {
+          "mira": [
+            363.2,
+            86.8
+          ],
+          "azimut": 70,
+          "elevacion": 42,
+          "dist_m": 1465,
+          "mira_lev_m": 58.7,
+          "t": 81.7667
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "lugar": "aldea.puente",
+          "texto": "No cruzar el cauce",
+          "sub": "INSIVUMEH y CONRED",
+          "t": 77.0667,
+          "hasta": 79.6667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "aldea.puente"
+          ],
+          "radio_m": 70,
+          "sfx": "pulso",
+          "t": 78.0333,
+          "hasta": 82.0333
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.3
+    }
+  ]
+}

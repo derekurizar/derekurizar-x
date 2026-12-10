@@ -40,8 +40,8 @@ const MODOS = {
 }
 const EJES_MAX_SERIE = 5   // /serie: la investigación compartida del temario cubre todas las partes
 const EJES_MIN = 1, EJES_MAX = 3, CANDIDATOS = 5, CIERRES_N = 5, GANCHO_USUARIO = 'gu', DURACION_MAX_S = 180
-// 2026-12-05 (usuario): una serie va en 2–3 partes de hasta 6 min y sus partes no van a YouTube (args.serie.objetivo_s)
-const PARTE_SERIE_MAX_S = 360   // W13: PARTE_SERIE_MAX_S de video.py
+// 2026-12-05 (usuario): una serie va en 2–3 partes de hasta 3 min y sus partes no van a YouTube (args.serie.objetivo_s)
+const PARTE_SERIE_MAX_S = 180   // W13: PARTE_SERIE_MAX_S de video.py
 const VUELTAS_CRITICA = 2, PUNTAJE_MIN = 3, SEGUN_MAX = 2
 
 // ── Argumentos ───────────────────────────────────────────────────────────────

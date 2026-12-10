@@ -194,11 +194,33 @@
     }
   };
 
+  // EN UNA CIUDAD (2026-12-08): la malla del suelo tiene un vértice cada ≈ 15 m y triángulos con su diagonal; una banda
+  // posada cada 24 m (malla.banda) quedaba por debajo del suelo entre muestra y muestra y en el medio de las anchas (el
+  // relieve exagerado asomaba en parches por dentro de la calle). Aquí la banda lleva una muestra cada ≤ SUELO_PASO m a lo
+  // largo y un vértice cada ≤ SUELO_PASO m a lo ancho, cada uno sobre el suelo que SE VE (ctx.sueloVisto, triángulo a
+  // triángulo) o el del mundo, el más alto.
+  const SUELO_PASO = 5;
+  function bandaSuelo(acc, pts, ancho, lev, color) {
+    const ctx = bandaSuelo.ctx, paso = ctx.metros(SUELO_PASO), d = T.densa(pts, paso);
+    if (d.length < 2) return;
+    const n = Math.max(2, Math.ceil(ancho / paso) + 1), h = ancho / 2, base = acc.pos.length / 3;
+    const z = (x, y) => Math.max(ctx.suelo(x, y), ctx.sueloVisto(x, y)) + lev;
+    for (let i = 0; i < d.length; i++) {
+      const a = d[Math.max(0, i - 1)], b = d[Math.min(d.length - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      const nx = -(b[1] - a[1]) / L, ny = (b[0] - a[0]) / L, x = d[i][0], y = d[i][1];
+      for (let k = 0; k < n; k++) { const s = -h + ancho * k / (n - 1), px = x + nx * s, py = y + ny * s;
+        acc.pos.push(px, z(px, py), -py); acc.col.push(color.r, color.g, color.b); }
+      if (i) { const q0 = base + n * (i - 1), q1 = base + n * i;
+        for (let k = 0; k < n - 1; k++) acc.idx.push(q0 + k, q0 + k + 1, q1 + k, q0 + k + 1, q1 + k + 1, q1 + k); }
+    }
+  }
+
   const MAYORES = { autopista: 1, primaria: 0.75, secundaria: 0.45, terciaria: 0.25 };
   MAQ.PIEZAS.calles = {
     orden: 6,
     armar(ctx, piezas) {
       const { malla, tonos } = ctx;
+      bandaSuelo.ctx = ctx;
       return piezas.map((p) => {
         const acc = malla.nueva(), tono = p.clases.map((cl) => tonos.calle.clone().lerp(tonos.calle_mayor, MAYORES[cl] || 0));
         const R = (ctx.recortes || []).filter((z) => z.pieza !== p.id);
@@ -228,7 +250,7 @@
           if (pos < L - 0.5) suma(pos, L, null);
           return out; };
         const banda = (a, i, ancho, lev, paso, color) => { for (const { run, piso } of partes(i))
-          if (piso) T.banda(ctx, a, run, ancho, lev, paso, color, piso); else malla.banda(a, run, ancho, lev, paso, color); };
+          if (piso) T.banda(ctx, a, run, ancho, lev, paso, color, piso); else if (ctx.rejillaSuelo) bandaSuelo(a, run, ancho, lev, color); else malla.banda(a, run, ancho, lev, paso, color); };
         const levDe = (q) => 0.3 + 0.02 * (p.clases.length - q[0]);
         for (let i = 0; i < p.calles.length; i++) { const q = p.calles[i]; banda(acc, i, p.anchos[q[0]], levDe(q), 24, tono[q[0]]); }
         const mat = malla.material({ desfase: 1, textura: ctx.CFG.textura || 0 }), mesh = malla.poner(acc, mat, 1);

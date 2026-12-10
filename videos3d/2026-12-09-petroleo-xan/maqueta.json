@@ -1,0 +1,2850 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "contorno",
+  "paleta": "cacao",
+  "fps": 30,
+  "duracion_s": 143.0667,
+  "protagonista": "campo",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "",
+        "texto": "59 pozos de petróleo dentro de un parque nacional",
+        "hasta": 4.6,
+        "sello": {
+          "texto": "Parte 1 de 3",
+          "nota": "",
+          "hasta": 3.0
+        }
+      },
+      {
+        "t": 44.4333,
+        "kicker": "ESQUEMA",
+        "texto": "Un camino en la selva",
+        "hasta": 54.7333
+      },
+      {
+        "t": 84.7,
+        "kicker": "AGOSTO DE 2025",
+        "texto": "El contrato se acaba",
+        "hasta": 95.0667
+      },
+      {
+        "t": 105.5,
+        "kicker": "LA PREGUNTA",
+        "texto": "¿Quién cierra los pozos?",
+        "hasta": 121.4667
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "59",
+        "rotulo": "pozos abiertos en el campo",
+        "t": 0.6333,
+        "hasta": 3.2333
+      },
+      {
+        "valor": "40",
+        "rotulo": "años de contrato",
+        "t": 13.6,
+        "hasta": 21.5
+      },
+      {
+        "valor": "337,899",
+        "rotulo": "hectáreas",
+        "t": 31.8,
+        "hasta": 36.2667
+      },
+      {
+        "valor": "1985",
+        "rotulo": "el contrato petrolero",
+        "t": 38.9333,
+        "hasta": 41.8333
+      },
+      {
+        "valor": "1990",
+        "rotulo": "el parque protegido",
+        "t": 42.0,
+        "hasta": 44.1667
+      },
+      {
+        "valor": "30 %",
+        "rotulo": "del bosque del parque, perdido",
+        "fuente": "U. de Maryland vía Mongabay",
+        "t": 56.6667,
+        "hasta": 64.1
+      },
+      {
+        "valor": "120",
+        "rotulo": "barriles de agua por barril de crudo",
+        "fuente": "Bernardo Arévalo, 2025",
+        "t": 74.3,
+        "hasta": 78.6
+      },
+      {
+        "valor": "146.4 M",
+        "rotulo": "barriles extraídos en 40 años",
+        "fuente": "MEM",
+        "t": 80.5333,
+        "hasta": 84.7
+      },
+      {
+        "valor": "2.3 millones",
+        "rotulo": "barriles de crudo en el país, 2021",
+        "fuente": "MEM",
+        "t": 88.6667,
+        "hasta": 92.4667
+      },
+      {
+        "valor": "1.87 M",
+        "rotulo": "barriles de crudo en el país, 2024",
+        "fuente": "MEM",
+        "t": 92.8,
+        "hasta": 96.3
+      },
+      {
+        "valor": "59",
+        "rotulo": "pozos abiertos",
+        "t": 100.2,
+        "hasta": 105.5
+      },
+      {
+        "valor": "US$50 M",
+        "rotulo": "costo estimado del cierre",
+        "t": 112.0333,
+        "hasta": 116.0333
+      },
+      {
+        "valor": "Q148.5 M",
+        "rotulo": "por decreto, para el cierre",
+        "t": 124.5667,
+        "hasta": 129.2
+      },
+      {
+        "valor": "10 millones",
+        "rotulo": "barriles que quedan bajo el parque",
+        "fuente": "MEM",
+        "t": 130.3333,
+        "hasta": 133.2333
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.137
+      },
+      {
+        "text": "Guatemala",
+        "start": 0.179,
+        "end": 0.707
+      },
+      {
+        "text": "hay",
+        "start": 0.739,
+        "end": 0.845
+      },
+      {
+        "text": "cincuenta",
+        "start": 0.876,
+        "end": 1.446
+      },
+      {
+        "text": "y",
+        "start": 1.477,
+        "end": 1.499
+      },
+      {
+        "text": "nueve",
+        "start": 1.541,
+        "end": 1.847
+      },
+      {
+        "text": "pozos",
+        "start": 1.9,
+        "end": 2.237
+      },
+      {
+        "text": "de",
+        "start": 2.29,
+        "end": 2.333
+      },
+      {
+        "text": "petróleo",
+        "start": 2.375,
+        "end": 2.839
+      },
+      {
+        "text": "dentro",
+        "start": 2.892,
+        "end": 3.177
+      },
+      {
+        "text": "de",
+        "start": 3.219,
+        "end": 3.261
+      },
+      {
+        "text": "un",
+        "start": 3.335,
+        "end": 3.409
+      },
+      {
+        "text": "parque",
+        "start": 3.462,
+        "end": 3.736
+      },
+      {
+        "text": "nacional.",
+        "start": 3.778,
+        "end": 4.454
+      },
+      {
+        "text": "Tres",
+        "start": 4.747,
+        "end": 4.98
+      },
+      {
+        "text": "partes:",
+        "start": 5.044,
+        "end": 5.666
+      },
+      {
+        "text": "hoy,",
+        "start": 5.856,
+        "end": 6.267
+      },
+      {
+        "text": "los",
+        "start": 6.342,
+        "end": 6.489
+      },
+      {
+        "text": "pozos",
+        "start": 6.542,
+        "end": 6.827
+      },
+      {
+        "text": "de",
+        "start": 6.869,
+        "end": 6.922
+      },
+      {
+        "text": "Xan;",
+        "start": 6.975,
+        "end": 7.45
+      },
+      {
+        "text": "en",
+        "start": 7.745,
+        "end": 7.84
+      },
+      {
+        "text": "la",
+        "start": 7.893,
+        "end": 7.945
+      },
+      {
+        "text": "segunda,",
+        "start": 7.988,
+        "end": 8.484
+      },
+      {
+        "text": "el",
+        "start": 8.526,
+        "end": 8.621
+      },
+      {
+        "text": "oleoducto",
+        "start": 8.685,
+        "end": 9.191
+      },
+      {
+        "text": "al",
+        "start": 9.234,
+        "end": 9.296
+      },
+      {
+        "text": "Caribe;",
+        "start": 9.36,
+        "end": 9.919
+      },
+      {
+        "text": "en",
+        "start": 10.215,
+        "end": 10.31
+      },
+      {
+        "text": "la",
+        "start": 10.352,
+        "end": 10.405
+      },
+      {
+        "text": "tercera,",
+        "start": 10.457,
+        "end": 10.954
+      },
+      {
+        "text": "por",
+        "start": 10.996,
+        "end": 11.134
+      },
+      {
+        "text": "qué",
+        "start": 11.186,
+        "end": 11.27
+      },
+      {
+        "text": "importamos",
+        "start": 11.313,
+        "end": 11.893
+      },
+      {
+        "text": "toda",
+        "start": 11.956,
+        "end": 12.231
+      },
+      {
+        "text": "la",
+        "start": 12.284,
+        "end": 12.336
+      },
+      {
+        "text": "gasolina.",
+        "start": 12.389,
+        "end": 13.075
+      },
+      {
+        "text": "Durante",
+        "start": 13.501,
+        "end": 13.828
+      },
+      {
+        "text": "cuarenta",
+        "start": 13.86,
+        "end": 14.26
+      },
+      {
+        "text": "años",
+        "start": 14.313,
+        "end": 14.587
+      },
+      {
+        "text": "se",
+        "start": 14.609,
+        "end": 14.683
+      },
+      {
+        "text": "sacó",
+        "start": 14.725,
+        "end": 14.957
+      },
+      {
+        "text": "crudo",
+        "start": 15.02,
+        "end": 15.315
+      },
+      {
+        "text": "de",
+        "start": 15.379,
+        "end": 15.443
+      },
+      {
+        "text": "esta",
+        "start": 15.505,
+        "end": 15.695
+      },
+      {
+        "text": "selva.",
+        "start": 15.738,
+        "end": 16.224
+      },
+      {
+        "text": "Cuando",
+        "start": 16.572,
+        "end": 16.835
+      },
+      {
+        "text": "el",
+        "start": 16.856,
+        "end": 16.899
+      },
+      {
+        "text": "contrato",
+        "start": 16.941,
+        "end": 17.353
+      },
+      {
+        "text": "se",
+        "start": 17.395,
+        "end": 17.469
+      },
+      {
+        "text": "acabó,",
+        "start": 17.511,
+        "end": 17.923
+      },
+      {
+        "text": "quedó",
+        "start": 17.955,
+        "end": 18.165
+      },
+      {
+        "text": "una",
+        "start": 18.218,
+        "end": 18.366
+      },
+      {
+        "text": "pregunta:",
+        "start": 18.408,
+        "end": 19.084
+      },
+      {
+        "text": "quién",
+        "start": 19.379,
+        "end": 19.612
+      },
+      {
+        "text": "va",
+        "start": 19.675,
+        "end": 19.844
+      },
+      {
+        "text": "a",
+        "start": 19.907,
+        "end": 19.96
+      },
+      {
+        "text": "cerrar",
+        "start": 19.992,
+        "end": 20.34
+      },
+      {
+        "text": "los",
+        "start": 20.403,
+        "end": 20.54
+      },
+      {
+        "text": "pozos.",
+        "start": 20.604,
+        "end": 21.3
+      },
+      {
+        "text": "Es",
+        "start": 21.767,
+        "end": 22.009
+      },
+      {
+        "text": "el",
+        "start": 22.051,
+        "end": 22.115
+      },
+      {
+        "text": "campo",
+        "start": 22.179,
+        "end": 22.474
+      },
+      {
+        "text": "Xan,",
+        "start": 22.516,
+        "end": 22.959
+      },
+      {
+        "text": "en",
+        "start": 22.991,
+        "end": 23.097
+      },
+      {
+        "text": "el",
+        "start": 23.149,
+        "end": 23.213
+      },
+      {
+        "text": "Parque",
+        "start": 23.266,
+        "end": 23.529
+      },
+      {
+        "text": "Nacional",
+        "start": 23.571,
+        "end": 24.057
+      },
+      {
+        "text": "Laguna",
+        "start": 24.141,
+        "end": 24.521
+      },
+      {
+        "text": "del",
+        "start": 24.564,
+        "end": 24.679
+      },
+      {
+        "text": "Tigre,",
+        "start": 24.729,
+        "end": 25.219
+      },
+      {
+        "text": "en",
+        "start": 25.439,
+        "end": 25.545
+      },
+      {
+        "text": "el",
+        "start": 25.609,
+        "end": 25.672
+      },
+      {
+        "text": "norte",
+        "start": 25.735,
+        "end": 26.009
+      },
+      {
+        "text": "de",
+        "start": 26.052,
+        "end": 26.105
+      },
+      {
+        "text": "Petén,",
+        "start": 26.158,
+        "end": 26.738
+      },
+      {
+        "text": "junto",
+        "start": 26.843,
+        "end": 27.086
+      },
+      {
+        "text": "a",
+        "start": 27.118,
+        "end": 27.139
+      },
+      {
+        "text": "la",
+        "start": 27.16,
+        "end": 27.223
+      },
+      {
+        "text": "frontera",
+        "start": 27.276,
+        "end": 27.719
+      },
+      {
+        "text": "con",
+        "start": 27.772,
+        "end": 27.909
+      },
+      {
+        "text": "México.",
+        "start": 27.962,
+        "end": 28.532
+      },
+      {
+        "text": "Es",
+        "start": 28.997,
+        "end": 29.155
+      },
+      {
+        "text": "el",
+        "start": 29.197,
+        "end": 29.26
+      },
+      {
+        "text": "parque",
+        "start": 29.313,
+        "end": 29.556
+      },
+      {
+        "text": "nacional",
+        "start": 29.599,
+        "end": 30.02
+      },
+      {
+        "text": "más",
+        "start": 30.084,
+        "end": 30.274
+      },
+      {
+        "text": "grande",
+        "start": 30.327,
+        "end": 30.675
+      },
+      {
+        "text": "del",
+        "start": 30.717,
+        "end": 30.822
+      },
+      {
+        "text": "país,",
+        "start": 30.886,
+        "end": 31.498
+      },
+      {
+        "text": "con",
+        "start": 31.657,
+        "end": 31.772
+      },
+      {
+        "text": "unas",
+        "start": 31.825,
+        "end": 31.994
+      },
+      {
+        "text": "trescientas",
+        "start": 32.047,
+        "end": 32.765
+      },
+      {
+        "text": "treinta",
+        "start": 32.818,
+        "end": 33.134
+      },
+      {
+        "text": "y",
+        "start": 33.176,
+        "end": 33.198
+      },
+      {
+        "text": "siete",
+        "start": 33.239,
+        "end": 33.514
+      },
+      {
+        "text": "mil",
+        "start": 33.588,
+        "end": 33.778
+      },
+      {
+        "text": "hectáreas,",
+        "start": 33.809,
+        "end": 34.517
+      },
+      {
+        "text": "y",
+        "start": 34.58,
+        "end": 34.654
+      },
+      {
+        "text": "su",
+        "start": 34.739,
+        "end": 34.854
+      },
+      {
+        "text": "humedal",
+        "start": 34.876,
+        "end": 35.309
+      },
+      {
+        "text": "más",
+        "start": 35.382,
+        "end": 35.551
+      },
+      {
+        "text": "grande.",
+        "start": 35.593,
+        "end": 36.089
+      },
+      {
+        "text": "Y",
+        "start": 36.44,
+        "end": 36.514
+      },
+      {
+        "text": "los",
+        "start": 36.619,
+        "end": 36.747
+      },
+      {
+        "text": "pozos",
+        "start": 36.799,
+        "end": 37.084
+      },
+      {
+        "text": "llegaron",
+        "start": 37.116,
+        "end": 37.475
+      },
+      {
+        "text": "primero:",
+        "start": 37.517,
+        "end": 38.077
+      },
+      {
+        "text": "el",
+        "start": 38.372,
+        "end": 38.478
+      },
+      {
+        "text": "contrato",
+        "start": 38.54,
+        "end": 38.91
+      },
+      {
+        "text": "es",
+        "start": 38.963,
+        "end": 39.027
+      },
+      {
+        "text": "de",
+        "start": 39.058,
+        "end": 39.11
+      },
+      {
+        "text": "1985;",
+        "start": 39.185,
+        "end": 41.095
+      },
+      {
+        "text": "el",
+        "start": 41.496,
+        "end": 41.644
+      },
+      {
+        "text": "parque,",
+        "start": 41.707,
+        "end": 42.066
+      },
+      {
+        "text": "de",
+        "start": 42.109,
+        "end": 42.182
+      },
+      {
+        "text": "1990.",
+        "start": 42.256,
+        "end": 43.966
+      },
+      {
+        "text": "Para",
+        "start": 44.433,
+        "end": 44.644
+      },
+      {
+        "text": "llegar",
+        "start": 44.665,
+        "end": 44.898
+      },
+      {
+        "text": "a",
+        "start": 44.93,
+        "end": 44.951
+      },
+      {
+        "text": "los",
+        "start": 44.971,
+        "end": 45.098
+      },
+      {
+        "text": "pozos",
+        "start": 45.161,
+        "end": 45.478
+      },
+      {
+        "text": "se",
+        "start": 45.583,
+        "end": 45.69
+      },
+      {
+        "text": "abrieron",
+        "start": 45.721,
+        "end": 46.08
+      },
+      {
+        "text": "caminos",
+        "start": 46.132,
+        "end": 46.533
+      },
+      {
+        "text": "en",
+        "start": 46.597,
+        "end": 46.65
+      },
+      {
+        "text": "la",
+        "start": 46.702,
+        "end": 46.766
+      },
+      {
+        "text": "selva.",
+        "start": 46.819,
+        "end": 47.346
+      },
+      {
+        "text": "Junto",
+        "start": 47.98,
+        "end": 48.264
+      },
+      {
+        "text": "a",
+        "start": 48.317,
+        "end": 48.339
+      },
+      {
+        "text": "esos",
+        "start": 48.371,
+        "end": 48.613
+      },
+      {
+        "text": "caminos",
+        "start": 48.666,
+        "end": 49.056
+      },
+      {
+        "text": "aparecieron",
+        "start": 49.12,
+        "end": 49.637
+      },
+      {
+        "text": "las",
+        "start": 49.669,
+        "end": 49.774
+      },
+      {
+        "text": "primeras",
+        "start": 49.827,
+        "end": 50.249
+      },
+      {
+        "text": "pérdidas",
+        "start": 50.322,
+        "end": 50.798
+      },
+      {
+        "text": "de",
+        "start": 50.84,
+        "end": 50.903
+      },
+      {
+        "text": "bosque,",
+        "start": 50.956,
+        "end": 51.59
+      },
+      {
+        "text": "y",
+        "start": 51.748,
+        "end": 51.832
+      },
+      {
+        "text": "con",
+        "start": 51.916,
+        "end": 52.043
+      },
+      {
+        "text": "ellos",
+        "start": 52.106,
+        "end": 52.412
+      },
+      {
+        "text": "llegaron",
+        "start": 52.602,
+        "end": 52.971
+      },
+      {
+        "text": "especuladores",
+        "start": 53.014,
+        "end": 53.679
+      },
+      {
+        "text": "de",
+        "start": 53.721,
+        "end": 53.784
+      },
+      {
+        "text": "tierra.",
+        "start": 53.837,
+        "end": 54.407
+      },
+      {
+        "text": "Con",
+        "start": 55.051,
+        "end": 55.209
+      },
+      {
+        "text": "los",
+        "start": 55.241,
+        "end": 55.367
+      },
+      {
+        "text": "años,",
+        "start": 55.41,
+        "end": 55.905
+      },
+      {
+        "text": "el",
+        "start": 56.042,
+        "end": 56.148
+      },
+      {
+        "text": "parque",
+        "start": 56.211,
+        "end": 56.465
+      },
+      {
+        "text": "perdió",
+        "start": 56.518,
+        "end": 56.845
+      },
+      {
+        "text": "casi",
+        "start": 56.908,
+        "end": 57.172
+      },
+      {
+        "text": "el",
+        "start": 57.214,
+        "end": 57.278
+      },
+      {
+        "text": "treinta",
+        "start": 57.351,
+        "end": 57.711
+      },
+      {
+        "text": "por",
+        "start": 57.752,
+        "end": 57.89
+      },
+      {
+        "text": "ciento",
+        "start": 57.953,
+        "end": 58.343
+      },
+      {
+        "text": "de",
+        "start": 58.386,
+        "end": 58.45
+      },
+      {
+        "text": "su",
+        "start": 58.491,
+        "end": 58.586
+      },
+      {
+        "text": "bosque.",
+        "start": 58.64,
+        "end": 59.231
+      },
+      {
+        "text": "El",
+        "start": 59.631,
+        "end": 59.779
+      },
+      {
+        "text": "fuego",
+        "start": 59.842,
+        "end": 60.149
+      },
+      {
+        "text": "abre",
+        "start": 60.233,
+        "end": 60.539
+      },
+      {
+        "text": "el",
+        "start": 60.571,
+        "end": 60.634
+      },
+      {
+        "text": "monte,",
+        "start": 60.697,
+        "end": 61.161
+      },
+      {
+        "text": "y",
+        "start": 61.351,
+        "end": 61.415
+      },
+      {
+        "text": "hoy",
+        "start": 61.479,
+        "end": 61.616
+      },
+      {
+        "text": "la",
+        "start": 61.679,
+        "end": 61.742
+      },
+      {
+        "text": "mayor",
+        "start": 61.784,
+        "end": 62.027
+      },
+      {
+        "text": "parte",
+        "start": 62.091,
+        "end": 62.386
+      },
+      {
+        "text": "la",
+        "start": 62.439,
+        "end": 62.502
+      },
+      {
+        "text": "tumba",
+        "start": 62.555,
+        "end": 62.882
+      },
+      {
+        "text": "la",
+        "start": 62.935,
+        "end": 62.998
+      },
+      {
+        "text": "ganadería.",
+        "start": 63.051,
+        "end": 63.906
+      },
+      {
+        "text": "Bajo",
+        "start": 64.367,
+        "end": 64.63
+      },
+      {
+        "text": "el",
+        "start": 64.651,
+        "end": 64.715
+      },
+      {
+        "text": "campo",
+        "start": 64.779,
+        "end": 65.042
+      },
+      {
+        "text": "había",
+        "start": 65.084,
+        "end": 65.338
+      },
+      {
+        "text": "dos",
+        "start": 65.39,
+        "end": 65.539
+      },
+      {
+        "text": "clases",
+        "start": 65.612,
+        "end": 66.034
+      },
+      {
+        "text": "de",
+        "start": 66.077,
+        "end": 66.129
+      },
+      {
+        "text": "pozos:",
+        "start": 66.182,
+        "end": 66.837
+      },
+      {
+        "text": "unos",
+        "start": 67.132,
+        "end": 67.385
+      },
+      {
+        "text": "sacaban",
+        "start": 67.491,
+        "end": 67.913
+      },
+      {
+        "text": "el",
+        "start": 67.955,
+        "end": 68.019
+      },
+      {
+        "text": "crudo",
+        "start": 68.071,
+        "end": 68.409
+      },
+      {
+        "text": "y",
+        "start": 68.63,
+        "end": 68.737
+      },
+      {
+        "text": "otros",
+        "start": 68.81,
+        "end": 69.042
+      },
+      {
+        "text": "inyectaban",
+        "start": 69.106,
+        "end": 69.623
+      },
+      {
+        "text": "agua.",
+        "start": 69.686,
+        "end": 70.129
+      },
+      {
+        "text": "El",
+        "start": 70.594,
+        "end": 70.71
+      },
+      {
+        "text": "presidente",
+        "start": 70.752,
+        "end": 71.259
+      },
+      {
+        "text": "Arévalo",
+        "start": 71.322,
+        "end": 71.766
+      },
+      {
+        "text": "lo",
+        "start": 71.829,
+        "end": 71.903
+      },
+      {
+        "text": "dijo",
+        "start": 71.956,
+        "end": 72.209
+      },
+      {
+        "text": "así:",
+        "start": 72.229,
+        "end": 72.652
+      },
+      {
+        "text": "por",
+        "start": 72.948,
+        "end": 73.106
+      },
+      {
+        "text": "cada",
+        "start": 73.19,
+        "end": 73.454
+      },
+      {
+        "text": "barril",
+        "start": 73.507,
+        "end": 73.877
+      },
+      {
+        "text": "de",
+        "start": 73.939,
+        "end": 74.014
+      },
+      {
+        "text": "crudo,",
+        "start": 74.056,
+        "end": 74.489
+      },
+      {
+        "text": "ciento",
+        "start": 74.552,
+        "end": 75.016
+      },
+      {
+        "text": "veinte",
+        "start": 75.09,
+        "end": 75.428
+      },
+      {
+        "text": "barriles",
+        "start": 75.47,
+        "end": 75.892
+      },
+      {
+        "text": "de",
+        "start": 75.935,
+        "end": 76.009
+      },
+      {
+        "text": "agua",
+        "start": 76.061,
+        "end": 76.261
+      },
+      {
+        "text": "dulce,",
+        "start": 76.304,
+        "end": 76.842
+      },
+      {
+        "text": "que",
+        "start": 76.948,
+        "end": 77.043
+      },
+      {
+        "text": "salía",
+        "start": 77.096,
+        "end": 77.444
+      },
+      {
+        "text": "contaminada.",
+        "start": 77.497,
+        "end": 78.351
+      },
+      {
+        "text": "En",
+        "start": 78.832,
+        "end": 78.958
+      },
+      {
+        "text": "cuarenta",
+        "start": 79.001,
+        "end": 79.444
+      },
+      {
+        "text": "años,",
+        "start": 79.486,
+        "end": 80.014
+      },
+      {
+        "text": "Xan",
+        "start": 80.173,
+        "end": 80.394
+      },
+      {
+        "text": "sacó",
+        "start": 80.446,
+        "end": 80.742
+      },
+      {
+        "text": "ciento",
+        "start": 80.795,
+        "end": 81.217
+      },
+      {
+        "text": "cuarenta",
+        "start": 81.27,
+        "end": 81.661
+      },
+      {
+        "text": "y",
+        "start": 81.703,
+        "end": 81.724
+      },
+      {
+        "text": "seis",
+        "start": 81.787,
+        "end": 82.04
+      },
+      {
+        "text": "punto",
+        "start": 82.115,
+        "end": 82.484
+      },
+      {
+        "text": "cuatro",
+        "start": 82.589,
+        "end": 82.916
+      },
+      {
+        "text": "millones",
+        "start": 82.959,
+        "end": 83.37
+      },
+      {
+        "text": "de",
+        "start": 83.402,
+        "end": 83.455
+      },
+      {
+        "text": "barriles.",
+        "start": 83.497,
+        "end": 84.225
+      },
+      {
+        "text": "Pero",
+        "start": 84.7,
+        "end": 84.932
+      },
+      {
+        "text": "cada",
+        "start": 84.975,
+        "end": 85.154
+      },
+      {
+        "text": "vez",
+        "start": 85.196,
+        "end": 85.355
+      },
+      {
+        "text": "salía",
+        "start": 85.375,
+        "end": 85.703
+      },
+      {
+        "text": "menos:",
+        "start": 85.766,
+        "end": 86.283
+      },
+      {
+        "text": "en",
+        "start": 86.579,
+        "end": 86.685
+      },
+      {
+        "text": "2021,",
+        "start": 86.737,
+        "end": 87.93
+      },
+      {
+        "text": "el",
+        "start": 87.972,
+        "end": 88.088
+      },
+      {
+        "text": "país",
+        "start": 88.151,
+        "end": 88.415
+      },
+      {
+        "text": "produjo",
+        "start": 88.457,
+        "end": 88.858
+      },
+      {
+        "text": "dos",
+        "start": 88.922,
+        "end": 89.101
+      },
+      {
+        "text": "punto",
+        "start": 89.175,
+        "end": 89.481
+      },
+      {
+        "text": "tres",
+        "start": 89.565,
+        "end": 89.798
+      },
+      {
+        "text": "millones",
+        "start": 89.861,
+        "end": 90.273
+      },
+      {
+        "text": "de",
+        "start": 90.305,
+        "end": 90.346
+      },
+      {
+        "text": "barriles;",
+        "start": 90.389,
+        "end": 90.991
+      },
+      {
+        "text": "en",
+        "start": 91.392,
+        "end": 91.507
+      },
+      {
+        "text": "2024,",
+        "start": 91.56,
+        "end": 92.88
+      },
+      {
+        "text": "uno",
+        "start": 93.038,
+        "end": 93.26
+      },
+      {
+        "text": "punto",
+        "start": 93.45,
+        "end": 93.893
+      },
+      {
+        "text": "ocho",
+        "start": 93.935,
+        "end": 94.188
+      },
+      {
+        "text": "siete.",
+        "start": 94.231,
+        "end": 94.737
+      },
+      {
+        "text": "El",
+        "start": 95.384,
+        "end": 95.531
+      },
+      {
+        "text": "doce",
+        "start": 95.584,
+        "end": 95.817
+      },
+      {
+        "text": "de",
+        "start": 95.859,
+        "end": 95.911
+      },
+      {
+        "text": "agosto",
+        "start": 95.943,
+        "end": 96.323
+      },
+      {
+        "text": "de",
+        "start": 96.376,
+        "end": 96.429
+      },
+      {
+        "text": "2025",
+        "start": 96.481,
+        "end": 97.516
+      },
+      {
+        "text": "venció",
+        "start": 97.569,
+        "end": 97.938
+      },
+      {
+        "text": "el",
+        "start": 97.969,
+        "end": 98.022
+      },
+      {
+        "text": "contrato,",
+        "start": 98.086,
+        "end": 98.688
+      },
+      {
+        "text": "y",
+        "start": 98.846,
+        "end": 98.899
+      },
+      {
+        "text": "el",
+        "start": 98.951,
+        "end": 99.004
+      },
+      {
+        "text": "Estado",
+        "start": 99.057,
+        "end": 99.363
+      },
+      {
+        "text": "recibió",
+        "start": 99.448,
+        "end": 99.817
+      },
+      {
+        "text": "el",
+        "start": 99.849,
+        "end": 99.89
+      },
+      {
+        "text": "campo",
+        "start": 99.954,
+        "end": 100.239
+      },
+      {
+        "text": "con",
+        "start": 100.281,
+        "end": 100.408
+      },
+      {
+        "text": "cincuenta",
+        "start": 100.45,
+        "end": 100.989
+      },
+      {
+        "text": "y",
+        "start": 101.02,
+        "end": 101.041
+      },
+      {
+        "text": "nueve",
+        "start": 101.083,
+        "end": 101.369
+      },
+      {
+        "text": "pozos",
+        "start": 101.432,
+        "end": 101.769
+      },
+      {
+        "text": "abiertos.",
+        "start": 101.833,
+        "end": 102.498
+      },
+      {
+        "text": "Desde",
+        "start": 102.793,
+        "end": 103.004
+      },
+      {
+        "text": "entonces,",
+        "start": 103.026,
+        "end": 103.564
+      },
+      {
+        "text": "la",
+        "start": 103.701,
+        "end": 103.775
+      },
+      {
+        "text": "policía",
+        "start": 103.817,
+        "end": 104.302
+      },
+      {
+        "text": "lo",
+        "start": 104.356,
+        "end": 104.419
+      },
+      {
+        "text": "custodia.",
+        "start": 104.461,
+        "end": 105.168
+      },
+      {
+        "text": "¿Quién",
+        "start": 105.816,
+        "end": 106.228
+      },
+      {
+        "text": "los",
+        "start": 106.27,
+        "end": 106.397
+      },
+      {
+        "text": "cierra?",
+        "start": 106.418,
+        "end": 107.02
+      },
+      {
+        "text": "El",
+        "start": 107.758,
+        "end": 107.906
+      },
+      {
+        "text": "mismo",
+        "start": 107.959,
+        "end": 108.191
+      },
+      {
+        "text": "Estado:",
+        "start": 108.234,
+        "end": 108.835
+      },
+      {
+        "text": "el",
+        "start": 109.299,
+        "end": 109.405
+      },
+      {
+        "text": "contrato",
+        "start": 109.468,
+        "end": 109.88
+      },
+      {
+        "text": "no",
+        "start": 110.017,
+        "end": 110.144
+      },
+      {
+        "text": "lo",
+        "start": 110.186,
+        "end": 110.26
+      },
+      {
+        "text": "decía,",
+        "start": 110.302,
+        "end": 110.872
+      },
+      {
+        "text": "y",
+        "start": 111.125,
+        "end": 111.199
+      },
+      {
+        "text": "cerrarlos",
+        "start": 111.305,
+        "end": 111.78
+      },
+      {
+        "text": "costaría",
+        "start": 111.822,
+        "end": 112.223
+      },
+      {
+        "text": "unos",
+        "start": 112.297,
+        "end": 112.465
+      },
+      {
+        "text": "cincuenta",
+        "start": 112.487,
+        "end": 112.983
+      },
+      {
+        "text": "millones",
+        "start": 113.025,
+        "end": 113.436
+      },
+      {
+        "text": "de",
+        "start": 113.468,
+        "end": 113.532
+      },
+      {
+        "text": "dólares.",
+        "start": 113.574,
+        "end": 114.155
+      },
+      {
+        "text": "El",
+        "start": 114.45,
+        "end": 114.555
+      },
+      {
+        "text": "ministerio",
+        "start": 114.598,
+        "end": 115.051
+      },
+      {
+        "text": "dijo",
+        "start": 115.094,
+        "end": 115.336
+      },
+      {
+        "text": "no",
+        "start": 115.41,
+        "end": 115.505
+      },
+      {
+        "text": "tener",
+        "start": 115.547,
+        "end": 115.769
+      },
+      {
+        "text": "gente",
+        "start": 115.822,
+        "end": 116.159
+      },
+      {
+        "text": "ni",
+        "start": 116.213,
+        "end": 116.318
+      },
+      {
+        "text": "equipo",
+        "start": 116.36,
+        "end": 116.708
+      },
+      {
+        "text": "para",
+        "start": 116.751,
+        "end": 116.898
+      },
+      {
+        "text": "cuidar",
+        "start": 116.93,
+        "end": 117.215
+      },
+      {
+        "text": "los",
+        "start": 117.257,
+        "end": 117.374
+      },
+      {
+        "text": "pozos,",
+        "start": 117.436,
+        "end": 118.006
+      },
+      {
+        "text": "así",
+        "start": 118.196,
+        "end": 118.386
+      },
+      {
+        "text": "que",
+        "start": 118.439,
+        "end": 118.524
+      },
+      {
+        "text": "contrata",
+        "start": 118.629,
+        "end": 119.073
+      },
+      {
+        "text": "a",
+        "start": 119.105,
+        "end": 119.125
+      },
+      {
+        "text": "una",
+        "start": 119.189,
+        "end": 119.315
+      },
+      {
+        "text": "empresa",
+        "start": 119.347,
+        "end": 119.758
+      },
+      {
+        "text": "y",
+        "start": 119.801,
+        "end": 119.833
+      },
+      {
+        "text": "le",
+        "start": 119.885,
+        "end": 119.948
+      },
+      {
+        "text": "paga",
+        "start": 120.012,
+        "end": 120.265
+      },
+      {
+        "text": "según",
+        "start": 120.318,
+        "end": 120.593
+      },
+      {
+        "text": "avance.",
+        "start": 120.645,
+        "end": 121.215
+      },
+      {
+        "text": "En",
+        "start": 121.699,
+        "end": 121.846
+      },
+      {
+        "text": "febrero",
+        "start": 121.888,
+        "end": 122.258
+      },
+      {
+        "text": "de",
+        "start": 122.299,
+        "end": 122.363
+      },
+      {
+        "text": "2026,",
+        "start": 122.437,
+        "end": 123.725
+      },
+      {
+        "text": "un",
+        "start": 123.883,
+        "end": 123.989
+      },
+      {
+        "text": "decreto",
+        "start": 124.03,
+        "end": 124.453
+      },
+      {
+        "text": "le",
+        "start": 124.495,
+        "end": 124.559
+      },
+      {
+        "text": "dio",
+        "start": 124.6,
+        "end": 124.78
+      },
+      {
+        "text": "ciento",
+        "start": 124.833,
+        "end": 125.255
+      },
+      {
+        "text": "cuarenta",
+        "start": 125.319,
+        "end": 125.73
+      },
+      {
+        "text": "y",
+        "start": 125.804,
+        "end": 125.836
+      },
+      {
+        "text": "ocho",
+        "start": 125.899,
+        "end": 126.12
+      },
+      {
+        "text": "punto",
+        "start": 126.184,
+        "end": 126.542
+      },
+      {
+        "text": "cinco",
+        "start": 126.596,
+        "end": 126.912
+      },
+      {
+        "text": "millones",
+        "start": 126.965,
+        "end": 127.387
+      },
+      {
+        "text": "de",
+        "start": 127.439,
+        "end": 127.492
+      },
+      {
+        "text": "quetzales",
+        "start": 127.535,
+        "end": 128.052
+      },
+      {
+        "text": "para",
+        "start": 128.105,
+        "end": 128.252
+      },
+      {
+        "text": "el",
+        "start": 128.274,
+        "end": 128.337
+      },
+      {
+        "text": "cierre.",
+        "start": 128.389,
+        "end": 128.907
+      },
+      {
+        "text": "Bajo",
+        "start": 129.475,
+        "end": 129.728
+      },
+      {
+        "text": "el",
+        "start": 129.749,
+        "end": 129.813
+      },
+      {
+        "text": "parque",
+        "start": 129.876,
+        "end": 130.151
+      },
+      {
+        "text": "quedan",
+        "start": 130.214,
+        "end": 130.477
+      },
+      {
+        "text": "unos",
+        "start": 130.584,
+        "end": 130.836
+      },
+      {
+        "text": "diez",
+        "start": 130.91,
+        "end": 131.132
+      },
+      {
+        "text": "millones",
+        "start": 131.216,
+        "end": 131.681
+      },
+      {
+        "text": "de",
+        "start": 131.723,
+        "end": 131.775
+      },
+      {
+        "text": "barriles,",
+        "start": 131.818,
+        "end": 132.441
+      },
+      {
+        "text": "y",
+        "start": 132.578,
+        "end": 132.631
+      },
+      {
+        "text": "el",
+        "start": 132.673,
+        "end": 132.736
+      },
+      {
+        "text": "plan",
+        "start": 132.778,
+        "end": 132.926
+      },
+      {
+        "text": "es",
+        "start": 132.968,
+        "end": 133.021
+      },
+      {
+        "text": "dejarlos",
+        "start": 133.053,
+        "end": 133.485
+      },
+      {
+        "text": "ahí.",
+        "start": 133.56,
+        "end": 133.918
+      },
+      {
+        "text": "Sígueme:",
+        "start": 134.319,
+        "end": 134.858
+      },
+      {
+        "text": "en",
+        "start": 135.048,
+        "end": 135.143
+      },
+      {
+        "text": "la",
+        "start": 135.195,
+        "end": 135.259
+      },
+      {
+        "text": "segunda",
+        "start": 135.301,
+        "end": 135.639
+      },
+      {
+        "text": "parte,",
+        "start": 135.692,
+        "end": 136.145
+      },
+      {
+        "text": "el",
+        "start": 136.283,
+        "end": 136.43
+      },
+      {
+        "text": "tubo",
+        "start": 136.536,
+        "end": 136.736
+      },
+      {
+        "text": "que",
+        "start": 136.779,
+        "end": 136.853
+      },
+      {
+        "text": "llevaba",
+        "start": 136.885,
+        "end": 137.243
+      },
+      {
+        "text": "ese",
+        "start": 137.306,
+        "end": 137.485
+      },
+      {
+        "text": "crudo",
+        "start": 137.549,
+        "end": 137.824
+      },
+      {
+        "text": "de",
+        "start": 137.865,
+        "end": 137.929
+      },
+      {
+        "text": "Petén",
+        "start": 137.972,
+        "end": 138.32
+      },
+      {
+        "text": "hasta",
+        "start": 138.362,
+        "end": 138.552
+      },
+      {
+        "text": "la",
+        "start": 138.605,
+        "end": 138.657
+      },
+      {
+        "text": "costa",
+        "start": 138.721,
+        "end": 139.037
+      },
+      {
+        "text": "del",
+        "start": 139.08,
+        "end": 139.185
+      },
+      {
+        "text": "Caribe.",
+        "start": 139.248,
+        "end": 140.283
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        44.4333,
+        84.7
+      ]
+    },
+    "seguir": {
+      "t": 71.5333,
+      "dur": 3.0
+    },
+    "pie": "Fuentes: MEM, CONAP, Icefi, Prensa Libre, Mongabay · Mapa: OpenStreetMap, relieve Mapzen · Esquema genérico del campo",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 134.7,
+      "frase": "La selva se queda con los pozos; el Estado, con la cuenta.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    },
+    "temario": {
+      "t": 4.6,
+      "hasta": 13.3,
+      "parte": 1,
+      "kicker": "En tres partes",
+      "partes": [
+        {
+          "n": 1,
+          "titulo": "Xan: los pozos dentro de la Laguna del Tigre",
+          "t_on": 4.6
+        },
+        {
+          "n": 2,
+          "titulo": "El oleoducto: del Petén a la costa del Caribe",
+          "t_on": 8.0
+        },
+        {
+          "n": 3,
+          "titulo": "Por qué un país con petróleo importa toda su gasolina",
+          "t_on": 10.4667
+        }
+      ]
+    },
+    "etiqueta": {
+      "texto": "Parte 1/3",
+      "t": 3.0,
+      "hasta": 134.7
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "campo": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-selva",
+      "protagonista": "campo",
+      "piezas": [
+        {
+          "id": "campo",
+          "tipo": "campopetrolero",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "pozos": 8,
+          "inyectores": 2,
+          "corte": false,
+          "hondo": 1,
+          "bombas": true,
+          "personas": 3,
+          "camion": true,
+          "semilla": 3
+        }
+      ],
+      "escena": {
+        "que_pasa": "un campo petrolero en operación dentro del parque: plataformas de pozo en claros separados, rodeados de selva y zonas inundables, cada una con su camino de terracería, unidas por tuberías",
+        "quien": "trabajadores del campo (figuras genéricas sin rótulo)",
+        "con_que": "plataformas de pozo, bombas (el balancín es un símbolo genérico), tuberías, tanques y piletas genéricos, caminos de terracería",
+        "se_mueve": "las bombas en marcha, figuras genéricas que caminan entre plataformas, la cámara que baja sobre una plataforma",
+        "sostiene": [
+          {
+            "que": "pozos dentro del parque",
+            "hecho": "xan-h05"
+          },
+          {
+            "que": "claros con plataformas separadas entre selva y humedal",
+            "hecho": "visual-campo-h01"
+          },
+          {
+            "que": "cada pozo con su plataforma y camino de terracería",
+            "hecho": "visual-campo-h02"
+          },
+          {
+            "que": "tuberías, torres y tanques o piletas genéricos",
+            "hecho": "visual-campo-h05"
+          },
+          {
+            "que": "la forma de la bomba (balancín) y el número de pozos dibujados",
+            "generico": true
+          },
+          {
+            "que": "figuras y vehículo sin rótulo",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Mundo del gancho y del temario (S3D8: la escena del temario sigue aquí con cámara lenta y nada más). Sin hora: contorno es siempre de día."
+    },
+    "yacimiento": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-subsuelo",
+      "protagonista": "corte",
+      "piezas": [
+        {
+          "id": "corte",
+          "tipo": "campopetrolero",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "pozos": 8,
+          "inyectores": 2,
+          "corte": true,
+          "hondo": 1,
+          "bombas": true,
+          "personas": 0,
+          "camion": false,
+          "semilla": 3,
+          "faldon_m": 500,
+          "cara_cerrada": "capas"
+        },
+        {
+          "id": "monte",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.95,
+          "radio_m": 900,
+          "semilla": 5
+        }
+      ],
+      "escena": {
+        "que_pasa": "bajo el campo, unos pozos sacan crudo y otros inyectan agua",
+        "quien": "nadie",
+        "con_que": "pozos productores, pozos inyectores, el yacimiento en corte",
+        "se_mueve": "el corte que se abre, crudo que sube por los productores, agua que baja por los inyectores",
+        "sostiene": [
+          {
+            "que": "corte con pozos productores e inyectores bajo claros en la selva",
+            "hecho": "visual-yacimiento-h03"
+          },
+          {
+            "que": "plataformas como islas entre árboles y humedales",
+            "hecho": "visual-yacimiento-h01"
+          },
+          {
+            "que": "inyectores que reinyectan agua",
+            "hecho": "visual-yacimiento-h04"
+          },
+          {
+            "que": "120 barriles de agua por barril solo como rótulo atribuido",
+            "hecho": "visual-yacimiento-h05"
+          },
+          {
+            "que": "profundidad, capas y forma del yacimiento; origen y color del agua",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "el corte es un mecanismo: las capas, la profundidad y la geometría de los pozos son genéricas"
+      },
+      "notas": "Aviso «Esquema · no a escala». El 120 por 1 va como cifra en la capa, nunca como volúmenes dibujados.",
+      "horizonte": "llano"
+    },
+    "campo-hoy": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-selva",
+      "protagonista": "campohoy",
+      "piezas": [
+        {
+          "id": "campohoy",
+          "tipo": "campopetrolero",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "pozos": 8,
+          "inyectores": 2,
+          "corte": false,
+          "hondo": 1,
+          "bombas": true,
+          "personas": 0,
+          "camion": false,
+          "semilla": 3
+        },
+        {
+          "id": "custodia-1",
+          "tipo": "actor",
+          "objeto": "policia",
+          "lugar": [
+            -145,
+            25
+          ],
+          "rumbo": 200,
+          "pose": "vigilar",
+          "tamano": 2
+        },
+        {
+          "id": "custodia-2",
+          "tipo": "actor",
+          "objeto": "policia",
+          "junto_a": "custodia-1",
+          "lado_m": 1.8,
+          "rumbo": 160,
+          "pose": "de_pie",
+          "tamano": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "el contrato vence, el campo deja de operar y el Estado lo recibe con 59 pozos; la policía lo custodia mientras el cierre técnico espera su licitación",
+        "quien": "policías que custodian el campo (figuras genéricas sin rótulo)",
+        "con_que": "plataformas paradas, bombas quietas, la caseta y el camino del campo; ninguna cuadrilla ni máquina de cierre",
+        "se_mueve": "las bombas que se detienen cuando la voz dice que venció el contrato, figuras de custodia que caminan junto a la caseta",
+        "sostiene": [
+          {
+            "que": "el campo parado tras vencer el contrato; el Estado recibe 59 pozos",
+            "hecho": "xan-h06"
+          },
+          {
+            "que": "el contrato venció el 12 de agosto de 2025",
+            "hecho": "xan-h08"
+          },
+          {
+            "que": "policías custodiando el campo",
+            "hecho": "visual-campo-hoy-h04"
+          },
+          {
+            "que": "seis meses después seguía sin operar, el cierre por licitar",
+            "hecho": "visual-campo-hoy-h01"
+          },
+          {
+            "que": "el cierre lo hará una empresa de servicios petroleros",
+            "hecho": "visual-campo-hoy-h02"
+          },
+          {
+            "que": "el MEM sin recursos técnicos ni humanos",
+            "hecho": "visual-campo-hoy-h03"
+          },
+          {
+            "que": "pago por avance de obra",
+            "hecho": "visual-campo-hoy-h06"
+          },
+          {
+            "que": "US$50 millones y Q148.5 millones (voz y capa)",
+            "hecho": "visual-campo-hoy-c01"
+          },
+          {
+            "que": "que las bombas se detengan juntas es simbólico; cómo se cierra un pozo",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "El mismo lugar en otro momento: entra con transicion «fundido» (o «oscuro», salto de tiempo, fuera de los primeros 8 s). Es el cierre: puede rimar con el gancho (mismo encuadre del dosel)."
+    },
+    "caminos": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-selva",
+      "protagonista": "caminoselva",
+      "piezas": [
+        {
+          "id": "caminoselva",
+          "tipo": "caminoselva",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "largo_m": 480,
+          "ancho_selva_m": 150,
+          "densidad": 0.5,
+          "personas": 4,
+          "ganado": 12,
+          "ranchos": 2,
+          "camion": true,
+          "f_abrir": 1,
+          "f_potreros": 0,
+          "f_ganado": 0,
+          "f_quema": 0,
+          "semilla": 1
+        }
+      ],
+      "escena": {
+        "que_pasa": "un camino de terracería abierto para llegar a los pozos cruza la selva; a sus lados se pierde el bosque, el fuego desmonta y quedan potreros con ganado",
+        "quien": "especuladores y ganaderos genéricos, sin rostro ni nombre",
+        "con_que": "camino de terracería, un camión, cercos, ranchos, ganado, quemas",
+        "se_mueve": "el camino que se abre, los potreros que aparecen a sus lados, las franjas quemadas con humo, el ganado",
+        "sostiene": [
+          {
+            "que": "orden camino, gente de fuera, pérdida de bosque (sin plazos)",
+            "hecho": "visual-caminos-h01"
+          },
+          {
+            "que": "pérdida de bosque junto a los caminos petroleros",
+            "hecho": "parque-h36"
+          },
+          {
+            "que": "potreros despejados con cercos",
+            "hecho": "visual-caminos-h02"
+          },
+          {
+            "que": "desmonte con fuego",
+            "hecho": "visual-caminos-h03"
+          },
+          {
+            "que": "borde donde la selva termina en pastizal con ganado",
+            "hecho": "visual-caminos-h05"
+          },
+          {
+            "que": "camino de terracería con un camión",
+            "hecho": "visual-caminos-h07"
+          },
+          {
+            "que": "casi 30 % perdido",
+            "hecho": "parque-h14"
+          },
+          {
+            "que": "la ganadería como causa principal hoy",
+            "hecho": "parque-h38"
+          },
+          {
+            "que": "color, ancho y materiales del camino y los cercos",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Esquema: nombres genéricos (camino, potrero), aviso «Esquema». No dibujar el 90 % a 2 km de los caminos (en disputa)."
+    },
+    "parque": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 10,
+      "estilo": "contorno",
+      "protagonista": "rios",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "hasta_orden": 3,
+          "grosor": 2.2
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos",
+          "orilla": true
+        }
+      ],
+      "lugares": {
+        "xan": {
+          "nombre": "Campo Xan",
+          "lon": -90.7778,
+          "lat": 17.5338
+        },
+        "parque-lt": {
+          "nombre": "Parque Nacional Laguna del Tigre",
+          "lon": -90.6829,
+          "lat": 17.4709
+        },
+        "mexico": {
+          "nombre": "México",
+          "lon": -91.3,
+          "lat": 17.75
+        }
+      },
+      "mapa_razon": "Lo contado es el territorio: un parque que ocupa la esquina noroeste de Petén contra México, con sus ríos y humedales, y un campo petrolero que quedó adentro; eso solo se lee desde arriba.",
+      "notas": "Coordenadas: xan-lugar-campo (OSM, aproximada) y xan-lugar-pnlt (centroide OSM). Sin polígono del parque: el tipo areaprotegida existe, pero la sesión no tiene el GeoJSON verificado (WDPA/CONAP) en geodatos/laguna-del-tigre.geojson; cuando esté, entra la pieza pnlt con fase «dibujar» en «el parque, de 1990». Detalle (corrección del usuario): relieve x10, ríos del set (San Pedro, Escondido, Candelaria, Usumacinta) más gruesos y lagunas con orilla, para que el plano no se vea vacío."
+    }
+  },
+  "tramos": [
+    {
+      "id": "campo-1",
+      "mundo": "campo",
+      "desde": 0.0,
+      "hasta": 21.7667,
+      "camara": [
+        {
+          "mira": "campo.plataforma-4",
+          "azimut": 20,
+          "elevacion": 55,
+          "dist_m": 420,
+          "t": 0.0
+        },
+        {
+          "mira": "campo.plataforma-4",
+          "azimut": 35,
+          "elevacion": 30,
+          "dist_m": 220,
+          "t": 4.4667
+        },
+        {
+          "mira": "campo.plataforma-4",
+          "azimut": 60,
+          "elevacion": 34,
+          "dist_m": 260,
+          "t": 13.0667
+        },
+        {
+          "mira": "campo.plataforma-2",
+          "azimut": 80,
+          "elevacion": 22,
+          "dist_m": 110,
+          "t": 14.6
+        },
+        {
+          "mira": "campo.estacion",
+          "azimut": 100,
+          "elevacion": 35,
+          "dist_m": 240,
+          "t": 19.1
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "campo",
+          "sfx": "foco"
+        },
+        {
+          "t": 0.0,
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "campo",
+          "nombre": "operar",
+          "de": 0,
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "parque-2",
+      "mundo": "parque",
+      "desde": 21.7667,
+      "hasta": 44.4333,
+      "camara": [
+        {
+          "mira": "xan",
+          "dist_km": 150,
+          "azimut": 0,
+          "elevacion": 55,
+          "t": 21.7667
+        },
+        {
+          "mira": "parque-lt",
+          "dist_km": 200,
+          "azimut": 0,
+          "elevacion": 55,
+          "t": 23.2667
+        },
+        {
+          "mira": [
+            -91.0,
+            17.6
+          ],
+          "dist_km": 240,
+          "azimut": 0,
+          "elevacion": 55,
+          "t": 26.8333
+        },
+        {
+          "mira": "el-naranjo",
+          "dist_km": 110,
+          "azimut": 25,
+          "elevacion": 40,
+          "t": 36.1
+        },
+        {
+          "mira": "xan",
+          "dist_km": 160,
+          "azimut": -15,
+          "elevacion": 55,
+          "t": 38.3667
+        },
+        {
+          "mira": "parque-lt",
+          "dist_km": 260,
+          "azimut": -5,
+          "elevacion": 55,
+          "t": 43.9667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 21.7667,
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "xan",
+          "sfx": "whoosh"
+        },
+        {
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "el-naranjo",
+          "t": 34.5667
+        },
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "xan",
+          "t": 38.3667
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "parque-lt",
+          "t": 41.5
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "xan",
+          "texto": "Campo Xan",
+          "sub": "San Andrés, Petén",
+          "t": 22.0333,
+          "hasta": 24.2667
+        },
+        {
+          "lugar": "parque-lt",
+          "texto": "Parque Nacional Laguna del Tigre",
+          "sub": "Petén",
+          "t": 25.2,
+          "hasta": 28.2
+        },
+        {
+          "lugar": "mexico",
+          "texto": "México",
+          "t": 26.6,
+          "hasta": 31.9
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "caminos-3",
+      "mundo": "caminos",
+      "desde": 44.4333,
+      "hasta": 64.3667,
+      "camara": [
+        {
+          "mira": "caminoselva.centro",
+          "azimut": 0,
+          "elevacion": 40,
+          "dist_m": 300,
+          "t": 44.4333
+        },
+        {
+          "mira": "caminoselva.centro",
+          "azimut": 10,
+          "elevacion": 36,
+          "dist_m": 280,
+          "t": 49.1333
+        },
+        {
+          "mira": "caminoselva.centro",
+          "azimut": 20,
+          "elevacion": 32,
+          "dist_m": 240,
+          "t": 54.4
+        },
+        {
+          "mira": "caminoselva.centro",
+          "azimut": 25,
+          "elevacion": 32,
+          "dist_m": 250,
+          "t": 56.0333
+        },
+        {
+          "mira": "caminoselva.centro",
+          "azimut": 35,
+          "elevacion": 30,
+          "dist_m": 260,
+          "t": 59.6333
+        },
+        {
+          "mira": "caminoselva.centro",
+          "azimut": 45,
+          "elevacion": 28,
+          "dist_m": 230,
+          "t": 63.9
+        }
+      ],
+      "eventos": [
+        {
+          "t": 44.4333,
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "caminoselva",
+          "nombre": "abrir"
+        },
+        {
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "caminoselva",
+          "nombre": "potreros",
+          "t": 49.1333
+        },
+        {
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "caminoselva",
+          "nombre": "quema",
+          "t": 59.6333
+        },
+        {
+          "dur": 1.933,
+          "tipo": "fase",
+          "pieza": "caminoselva",
+          "nombre": "ganado",
+          "t": 62.4333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "caminoselva.centro",
+          "texto": "Camino de terracería",
+          "t": 45.3333,
+          "hasta": 48.3333
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "yacimiento-4",
+      "mundo": "yacimiento",
+      "desde": 64.3667,
+      "hasta": 84.7,
+      "camara": [
+        {
+          "mira": "corte.yacimiento",
+          "azimut": 0,
+          "elevacion": 16,
+          "dist_m": 620,
+          "t": 64.3667
+        },
+        {
+          "mira": "corte.plataforma-1",
+          "azimut": 0,
+          "elevacion": 15,
+          "dist_m": 290,
+          "t": 68.8
+        },
+        {
+          "mira": "corte.yacimiento",
+          "azimut": 15,
+          "elevacion": 18,
+          "dist_m": 520,
+          "t": 72.6667
+        },
+        {
+          "mira": "corte.tuberia-salida",
+          "azimut": 30,
+          "elevacion": 25,
+          "dist_m": 250,
+          "t": 84.2333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 64.3667,
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "corte",
+          "nombre": "abrir",
+          "sfx": "whoosh"
+        },
+        {
+          "dur": 2,
+          "tipo": "fase",
+          "pieza": "corte",
+          "nombre": "operar",
+          "t": 67.1333
+        },
+        {
+          "dur": 2,
+          "tipo": "fase",
+          "pieza": "corte",
+          "nombre": "inyectar",
+          "t": 68.8
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "corte.yacimiento",
+          "texto": "El yacimiento",
+          "t": 64.6333,
+          "hasta": 66.9
+        },
+        {
+          "lugar": "corte.plataforma-1",
+          "texto": "Pozo inyector",
+          "sub": "mete agua",
+          "t": 68.5667,
+          "hasta": 71.0667
+        },
+        {
+          "lugar": "corte.tuberia-salida",
+          "texto": "Salida del crudo",
+          "t": 79.9333,
+          "hasta": 82.9333
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "campo-hoy-5",
+      "mundo": "campo-hoy",
+      "desde": 84.7,
+      "hasta": 143.0667,
+      "camara": [
+        {
+          "mira": [
+            -96.0,
+            12.0
+          ],
+          "azimut": 20,
+          "elevacion": 45,
+          "dist_m": 420,
+          "t": 84.7
+        },
+        {
+          "mira": "campohoy.plataforma-4",
+          "azimut": 30,
+          "elevacion": 38,
+          "dist_m": 340,
+          "t": 94.7333
+        },
+        {
+          "mira": [
+            -96.0,
+            12.0
+          ],
+          "azimut": 40,
+          "elevacion": 34,
+          "dist_m": 400,
+          "t": 97.5667
+        },
+        {
+          "mira": {
+            "actor": "custodia-1"
+          },
+          "azimut": 75,
+          "elevacion": 22,
+          "dist_m": 50,
+          "mira_lev_m": 1.4,
+          "t": 105.1667
+        },
+        {
+          "mira": "campohoy.estacion",
+          "azimut": 75,
+          "elevacion": 30,
+          "dist_m": 260,
+          "t": 109.3
+        },
+        {
+          "mira": "campohoy.camino",
+          "azimut": 85,
+          "elevacion": 26,
+          "dist_m": 250,
+          "t": 118.2
+        },
+        {
+          "mira": "campohoy.caseta",
+          "azimut": 120,
+          "elevacion": 40,
+          "dist_m": 300,
+          "t": 121.2
+        },
+        {
+          "mira": "campohoy.estacion",
+          "azimut": 80,
+          "elevacion": 36,
+          "dist_m": 320,
+          "t": 123.8667
+        },
+        {
+          "mira": "campohoy.plataforma-6",
+          "azimut": 55,
+          "elevacion": 30,
+          "dist_m": 240,
+          "t": 128.9
+        },
+        {
+          "mira": "campohoy.plataforma-4",
+          "azimut": 50,
+          "elevacion": 36,
+          "dist_m": 280,
+          "t": 132.5667
+        },
+        {
+          "mira": "campohoy.plataforma-4",
+          "azimut": 20,
+          "elevacion": 55,
+          "dist_m": 420,
+          "t": 140.2667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "campohoy",
+          "nombre": "parar",
+          "sfx": "apagon",
+          "t": 97.5667
+        },
+        {
+          "dur": 0.6,
+          "tipo": "aparecer",
+          "pieza": "custodia-1",
+          "t": 103.7
+        },
+        {
+          "dur": 0.6,
+          "tipo": "aparecer",
+          "pieza": "custodia-2",
+          "t": 103.7
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "campohoy.estacion",
+          "t": 114.4667
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "campohoy.camino",
+          "t": 118.2
+        }
+      ],
+      "transicion": "oscuro"
+    }
+  ]
+}

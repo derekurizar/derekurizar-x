@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Negativos de scripts/check_docs.py: cada regla D0–D7 muerde sobre una raíz mínima fabricada en un temporal.
+"""Negativos de scripts/check_docs.py: cada regla D0–D8 muerde sobre una raíz mínima fabricada en un temporal.
 
 Uso: python3 scripts/pruebas/check_docs_neg.py   (exit 0 ok · 1 falla)
 """
@@ -38,7 +38,7 @@ def raiz_sana(base):
 
 def fallas(r, sin_d4=True):
     D = C.docs(r)
-    f = C.d0(r, D)[0] + C.d1(D) + C.d2(r, D) + C.d3(r, D) + C.d5(r) + C.d6(D) + C.d7(r, D)
+    f = C.d0(r, D)[0] + C.d1(D) + C.d2(r, D) + C.d3(r, D) + C.d5(r) + C.d6(D) + C.d7(r, D) + C.d8(D)
     return f + ([] if sin_d4 else C.d4(r))
 
 
@@ -56,6 +56,8 @@ def main():
             ("D6", lambda r: escribir(r, "referencias/flujo-x.md", "# X\n\n## Reglas\n\n`V99` `cosa.json`. Corre /noticias cada día.\n")),
             ("D7", lambda r: escribir(r, "referencias/roles/rol-a/otro.md", "# otro\n")),                             # modo sin citar en el núcleo
             ("D7", lambda r: escribir(r, ".claude/workflows/flujo.js", "const x = guia('rol-a', 'fantasma')\n")),     # guia() a un archivo que no existe
+            ("D8", lambda r: escribir(r, ".claude/commands/hola.md", "hola\n\nEl usuario elige el gancho.\n")),       # parada sin la guía de preguntas
+            ("D8", lambda r: escribir(r, ".claude/commands/hola.md", "hola\n\nAvísalo y pregunta\nsi se rehace.\n")),
         ]
         for codigo, romper in casos:
             r = raiz_sana(base)
@@ -73,9 +75,13 @@ def main():
         assert fallas(r) == [], fallas(r)
         escribir(r, C.RETIRADOS, "V99\n")
         assert any("sin motivo" in x for x in fallas(r)), fallas(r)
+        # una parada que cita la guía de preguntas pasa D8
+        r = raiz_sana(base)
+        escribir(r, ".claude/commands/hola.md", "hola\n\nEl usuario elige el gancho (`referencias/fragmentos/preguntas.md`).\n")
+        assert fallas(r) == [], fallas(r)
         # D4 sobre la raíz real: todas las anclas están donde les toca
         assert C.d4(C.RAIZ) == [], C.d4(C.RAIZ)
-        print("[check_docs · negativos] ok (%d casos)" % (len(casos) + 4))
+        print("[check_docs · negativos] ok (%d casos)" % (len(casos) + 5))
         return 0
     finally:
         shutil.rmtree(base, ignore_errors=True)

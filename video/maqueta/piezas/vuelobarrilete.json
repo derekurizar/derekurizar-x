@@ -1,0 +1,219 @@
+{
+ "tipo": "vuelobarrilete",
+ "clase": "pieza",
+ "cuando": "campo de tierra pisada donde un grupo eleva un barrilete mediano: corren con el lazo, sube con su cola, frenos o cae; público y gigantes",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "donde descansa el barrilete sostenido por el grupo (un lugar del mundo o [x, y] en metros en un esquema). La pieza trae su propio campo (una cancha genérica de 104 × 66 m de tierra pisada, que abre el suelo del mundo en `radio_suelo_m`), las casas, los árboles y los cerros en 125 m a la redonda: sin `ambiente` alrededor"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corren con el lazo (grados; 0 = este, 90 = norte); el viento viene de ahí y la cola se va hacia atrás. De lado, con el vuelo entero: mira «<id>.vuelo», de frente al lienzo que sube: azimut = rumbo + 45 a rumbo + 70, elevación 8–14°, dist 35–50. El grupo y el lienzo de cerca: mira «<id>.barrilete», azimut = rumbo + 90 (de frente al lienzo) o rumbo − 60, dist 10–16. El barrilete en el aire: mira «<id>.aire», dist 18–30, elevación 5–15°"
+  },
+  "suelo": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "tierra",
+    "pasto"
+   ],
+   "defecto": "tierra",
+   "descripcion": "el piso de la cancha: «tierra» (tierra pisada con manchas de pasto seco, polvo y huellas) o «pasto» (pasto cortado en franjas, gastado y amarillento, con calvas de tierra). En los dos, lo más pisado (donde se para el grupo, por donde corren, la orilla del público) es tierra apretada con pares de huellas y raspones; afuera de la cancha, pasto"
+  },
+  "radio_suelo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    80,
+    125
+   ],
+   "defecto": 125,
+   "descripcion": "hasta cuántos metros alrededor de `lugar` llega el piso propio de la pieza: ahí se abre el suelo del mundo (ni el pavimento ni las parcelas de la receta se ven dentro). Más allá quedan los suelos de la receta"
+  },
+  "diametro_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    7
+   ],
+   "defecto": 4.5,
+   "descripcion": "el diámetro del lienzo en metros (los que vuelan son medianos: 4 a 5 m o menos). Redondo como forma genérica; el dibujo de papel de china es genérico, con el acento de la paleta"
+  },
+  "sostienen": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    8,
+    16
+   ],
+   "defecto": 13,
+   "descripcion": "cuántos del grupo sostienen la armazón por detrás (empujan con las manos a la altura de la orilla); al elevarse se hacen atrás y tres de ellos toman los frenos. Su número no es un dato en pantalla"
+  },
+  "corren": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    6
+   ],
+   "defecto": 4,
+   "descripcion": "cuántos corren con el lazo, en fila (el lazo pasa por sus manos). Genérico: la fuente no dice cuántos"
+  },
+  "largo_cola_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    4,
+    30
+   ],
+   "defecto": 12,
+   "descripcion": "el largo de la cola de retazos trenzados con pita (genérico: la fuente no da el largo). Cuelga de abajo, se va con el viento y ondula; en el suelo queda tendida"
+  },
+  "gigantes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 2,
+   "descripcion": "cuántos barriletes gigantes de pie al fondo, sobre dos parales cada uno (sin anclaje, cables ni maquinaria); no vuelan. 0 = el campo sin ellos"
+  },
+  "publico": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    200
+   ],
+   "defecto": 90,
+   "descripcion": "cuántas personas del público en las orillas de la cancha (de pie, hablando; algunos niños), mirando el barrilete de lejos. Sin vallas ni cordones (no se afirman)"
+  },
+  "correr": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «correr» (0–1): los del lazo corren 20 m y el lazo se tensa. Con el evento `fase` (nombre «correr») la fase manda; antes de que empiece, su `de`"
+  },
+  "elevar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «elevar» (0–1): el barrilete sube en arco (genérico: unos 16 m al final, sin cifra), se bambolea y la cola ondula; el grupo se hace atrás y tres toman los frenos. Evento `fase` nombre «elevar»"
+  },
+  "frenos": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «frenos» (0–1): las pitas que llegan a las manos del grupo se tensan y el barrilete deja de bambolearse (corrige). Si empieza, el barrilete ya está arriba. Evento `fase` nombre «frenos»"
+  },
+  "caer": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «caer» (0–1, opcional): el barrilete baja al campo y queda casi tendido; los que están cerca se apartan caminando (nadie queda debajo, nadie herido). Evento `fase` nombre «caer»"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el dibujo y los colores del lienzo, los retazos de la cola, la gente, el público, las casas, los árboles y los cerros"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "mujer"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "vuelo",
+  "azimut": 55,
+  "elevacion": 9,
+  "dist": 40
+ },
+ "ejemplo": {
+  "id": "vuelo",
+  "tipo": "vuelobarrilete",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "diametro_m": 4.5,
+  "sostienen": 13,
+  "corren": 4,
+  "largo_cola_m": 12,
+  "gigantes": 2,
+  "publico": 90,
+  "elevar": 0.85,
+  "frenos": 0.3,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el barrilete mediano: lienzo redondo de papel de china en anillos de colores (el acento manda) con las uniones de los pliegos, el forro detrás, el borde de pita, la cruz de caña y una corona de flecos que aletean",
+  "la cola larga de retazos de colores trenzados con pita: cuelga de abajo, se va con el viento y ondula; en el suelo queda tendida",
+  "el lazo de los que corren (pasa por las manos de la fila) con su comba cuando está flojo, y tres frenos de pita de la orilla a las manos del grupo",
+  "el grupo que sostiene la armazón por detrás (empuja con las manos), que se hace atrás al elevarse; tres toman los frenos",
+  "los que corren con el lazo, en fila, y se voltean a mirar el barrilete",
+  "el público en las orillas, de pie y hablando, con niños, mirando de lejos",
+  "la cancha genérica de tierra pisada (o de pasto gastado, `suelo`): textura de polvo y pasto seco, tierra apretada donde se para el grupo, por donde corren y en la orilla del público, pares de huellas y raspones, rayas de cal gastadas, el círculo del centro, las áreas y las porterías; afuera, pasto",
+  "al fondo, gigantes de pie sobre dos parales cada uno (sin anclaje ni maquinaria), con sus flecos",
+  "las casas de lámina detrás de la cancha (ventanas y faroles que se encienden de noche), los árboles y un anillo de cerros",
+  "en el suelo junto al grupo, cañas de repuesto y un rollo de pita"
+ ],
+ "animado": "los flecos aletean y la cola ondula con el viento (más en el aire); con la fase «correr» la fila corre y el lazo se tensa; con «elevar» el barrilete sube en arco, se bambolea y el grupo se hace atrás; con «frenos» las pitas se tensan y el bamboleo se apaga; con «caer» baja al campo y los de cerca se apartan; el grupo hace fuerza, el público habla y gesticula",
+ "gente": true,
+ "distancia_m": [
+  8,
+  70
+ ],
+ "caja_m": [
+  250,
+  250,
+  20
+ ],
+ "poses": [
+  "empujar",
+  "caminar",
+  "atender",
+  "de_pie",
+  "hablar",
+  "gesticular"
+ ]
+}

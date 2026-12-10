@@ -1,0 +1,517 @@
+{
+ "version": 7,
+ "slug": "presupuesto-2027-codedes-salud-educacion",
+ "tema": "Presupuesto 2027: los Codedes suben y Salud y Educación bajan",
+ "motor": "historia",
+ "fecha": "2026-12-08",
+ "carpeta": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion",
+ "trabajo": "sesiones/serie-presupuesto-2027-codedes-salud-educacion",
+ "n_partes": 3,
+ "objetivo_s": 150,
+ "paleta": "obsidiana",
+ "musica": "obsidiana-1",
+ "plan_aprobado": true,
+ "estado": "completa",
+ "partes": [
+  {
+   "n": 1,
+   "titulo": "La madrugada de las tijeras",
+   "pregunta": "Si el Congreso recortó el presupuesto 2027, ¿a quién le quitó y a quién le dio más?",
+   "periodo": {
+    "desde": "2026-11-24",
+    "hasta": "2026-11-27"
+   },
+   "mecanismo": null,
+   "ejes": null,
+   "puente": "¿Qué son los Codedes y por qué el Congreso les dio casi el doble de lo que proponía el Ejecutivo?",
+   "hilos": [
+    "p1h1",
+    "p1h2",
+    "p1h3",
+    "p1h4"
+   ],
+   "revelaciones": [
+    "El Congreso recortó Q19,624.2 millones al proyecto del Ejecutivo y no lo repartió parejo: Salud, Educación y Desarrollo Social bajaron mientras los Codedes subieron",
+    "Salud pidió Q18,615.5 millones y el Congreso le aprobó Q16,482.8 millones",
+    "Los Codedes subieron a Q12,031.4 millones, 94.5 % más que lo que propuso el Ejecutivo"
+   ],
+   "tema": "el contraste: quién pierde y quién gana frente al proyecto",
+   "hechos": [
+    "cod-h01",
+    "vot-h02",
+    "cif-h23",
+    "cif-h02",
+    "cod-h06",
+    "cod-h07",
+    "cod-h08",
+    "cod-h09",
+    "cod-h10",
+    "vot-h16",
+    "cif-h11",
+    "cif-h12",
+    "cif-h14",
+    "cod-h03",
+    "cod-h15",
+    "cod-h16",
+    "cif-c01",
+    "cif-c02",
+    "cif-c03",
+    "cif-c04",
+    "cif-c05",
+    "cif-c06",
+    "cif-c09",
+    "cif-c10",
+    "cif-c11",
+    "cif-c12",
+    "cif-c13",
+    "cif-c15",
+    "cif-c16",
+    "cif-c17",
+    "cif-c18",
+    "cif-c19",
+    "cod-c17",
+    "cod-c20",
+    "vot-c20",
+    "vot-c24",
+    "vot-c25",
+    "cif-c26",
+    "cif-c27",
+    "cif-c28",
+    "cod-q04",
+    "cod-q05",
+    "vot-c15"
+   ],
+   "obligatorio": [
+    "cif-h02",
+    "cod-h06",
+    "cod-h07",
+    "cod-h08",
+    "cod-h03",
+    "cod-h16"
+   ],
+   "en_juego": "hospitales, escuelas y programas sociales de todo el país",
+   "estado": "entregada",
+   "trabajo": "sesiones/serie-presupuesto-2027-codedes-salud-educacion/parte-1",
+   "ruta": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion/parte-1",
+   "duracion_s": 169.0
+  },
+  {
+   "n": 2,
+   "titulo": "Los Codedes, los que ganaron",
+   "pregunta": "¿Qué son los Codedes y por qué preocupa que reciban tanto dinero?",
+   "periodo": {
+    "desde": "2024-09",
+    "hasta": "2026-12-02"
+   },
+   "mecanismo": null,
+   "ejes": null,
+   "puente": "¿Puede el presidente frenar un presupuesto que el Congreso ya aprobó?",
+   "hilos": [
+    "p2h1",
+    "p2h2",
+    "p2h3",
+    "p2h4"
+   ],
+   "revelaciones": [
+    "En 2026 el Congreso ya les había dado a los Codedes un aporte extraordinario de Q6,312.1 millones que no estaba en el proyecto del Minfin",
+    "Al 24 de noviembre de 2026 los Codedes habían ejecutado 34.8 % de su presupuesto vigente",
+    "Según el Icefi, Sanarate recibiría Q181 millones y 45 municipios solo Q100 mil cada uno"
+   ],
+   "tema": "quién ganó: los Codedes, su historial y sus críticas",
+   "hechos": [
+    "cod-h31",
+    "cod-h25",
+    "cif-h28",
+    "cif-h29",
+    "cod-h28",
+    "cod-h29",
+    "cod-h27",
+    "cod-h04",
+    "cod-h24",
+    "vot-h18",
+    "vot-h17",
+    "cod-h23",
+    "cod-h22",
+    "cif-h31",
+    "cif-h22",
+    "cif-h32",
+    "cif-h24",
+    "cif-h30",
+    "cif-c07",
+    "cif-c08",
+    "cod-c23",
+    "cif-c20",
+    "cif-c22",
+    "cod-q07",
+    "cod-q08",
+    "cod-q09",
+    "cif-q06",
+    "cif-q07",
+    "cif-q08",
+    "cif-q03",
+    "cif-q09",
+    "vot-q05"
+   ],
+   "obligatorio": [
+    "cod-h31",
+    "cod-h25",
+    "cif-h29",
+    "cod-h04",
+    "vot-h17",
+    "cod-h23"
+   ],
+   "en_juego": "el dinero de las obras de agua, escuelas y caminos de cada municipio",
+   "estado": "entregada",
+   "trabajo": "sesiones/serie-presupuesto-2027-codedes-salud-educacion/parte-2",
+   "ruta": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion/parte-2",
+   "duracion_s": 159.2
+  },
+  {
+   "n": 3,
+   "titulo": "El veto y enero",
+   "pregunta": "¿Puede Arévalo frenar el presupuesto, y con qué dinero arranca el país en 2027?",
+   "periodo": {
+    "desde": "2026-11-25",
+    "hasta": "2026-12-07"
+   },
+   "mecanismo": null,
+   "ejes": null,
+   "puente": null,
+   "hilos": [
+    "p3h1",
+    "p3h2",
+    "p3h3"
+   ],
+   "revelaciones": [
+    "El presupuesto pasó con 117 votos y para superar un veto hacen falta 107",
+    "Arévalo lo llamó «vergonzoso» y anunció que lo vetará: el Ejecutivo se prepara para arrancar 2027 con el presupuesto de 2026"
+   ],
+   "tema": "qué pasa ahora: el veto y el presupuesto con que arranca 2027",
+   "hechos": [
+    "vot-h14",
+    "cod-h18",
+    "cif-h18",
+    "cif-h16",
+    "vot-h06",
+    "cif-h17",
+    "cif-h15",
+    "cif-h26",
+    "cif-h19",
+    "vot-h30",
+    "cif-h33",
+    "vot-h35",
+    "cif-h34",
+    "cif-c23",
+    "cif-c24",
+    "vot-c29",
+    "vot-c09",
+    "cif-q01",
+    "cif-q02",
+    "cif-q04",
+    "cod-q03",
+    "vot-q10"
+   ],
+   "obligatorio": [
+    "vot-h14",
+    "cif-h16",
+    "cif-h19",
+    "cif-h33",
+    "cif-h34"
+   ],
+   "en_juego": "el presupuesto con que arranca el país en 2027",
+   "estado": "entregada",
+   "trabajo": "sesiones/serie-presupuesto-2027-codedes-salud-educacion/parte-3",
+   "ruta": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion/parte-3",
+   "duracion_s": 163.5
+  }
+ ],
+ "historial": [
+  {
+   "version": 1,
+   "fecha": "2026-12-08",
+   "nota": "plan nuevo",
+   "partes": [
+    {
+     "n": 1,
+     "titulo": "Los Codedes antes del voto",
+     "pregunta": "¿Cómo llegaron los Codedes a manejar tanto dinero antes de 2027?",
+     "periodo": {
+      "desde": "2024-09",
+      "hasta": "2026-11-24"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué haría el Congreso con los Codedes en el presupuesto del año electoral?"
+    },
+    {
+     "n": 2,
+     "titulo": "La madrugada de las tijeras",
+     "pregunta": "¿Qué hizo el Congreso con los Codedes y con Salud en el presupuesto del año electoral?",
+     "periodo": {
+      "desde": "2026-11-25",
+      "hasta": "2026-11-25"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué haría Arévalo con el presupuesto que aprobó el Congreso?"
+    },
+    {
+     "n": 3,
+     "titulo": "El veto y los 107 votos",
+     "pregunta": "¿Qué haría Arévalo con el presupuesto aprobado y qué regirá en 2027?",
+     "periodo": {
+      "desde": "2026-11-26",
+      "hasta": "2026-12-07"
+     },
+     "mecanismo": null,
+     "puente": null
+    }
+   ]
+  },
+  {
+   "version": 2,
+   "fecha": "2026-12-08",
+   "nota": "plan nuevo",
+   "partes": [
+    {
+     "n": 1,
+     "titulo": "Los Codedes antes del voto",
+     "pregunta": "¿Cómo llegaron los Codedes a manejar tanto dinero antes de 2027?",
+     "periodo": {
+      "desde": "2024-09",
+      "hasta": "2026-11-24"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué haría el Congreso con los Codedes en el presupuesto del año electoral?"
+    },
+    {
+     "n": 2,
+     "titulo": "La madrugada de las tijeras",
+     "pregunta": "¿Qué hizo el Congreso con los Codedes y con Salud en el presupuesto del año electoral?",
+     "periodo": {
+      "desde": "2026-11-25",
+      "hasta": "2026-11-25"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué haría Arévalo con el presupuesto que aprobó el Congreso?"
+    },
+    {
+     "n": 3,
+     "titulo": "El veto de Arévalo",
+     "pregunta": "¿Qué haría Arévalo con el presupuesto aprobado y qué regirá en 2027?",
+     "periodo": {
+      "desde": "2026-11-26",
+      "hasta": "2026-12-07"
+     },
+     "mecanismo": null,
+     "puente": null
+    }
+   ]
+  },
+  {
+   "version": 3,
+   "fecha": "2026-12-08",
+   "nota": "plan nuevo",
+   "partes": [
+    {
+     "n": 1,
+     "titulo": "La madrugada de las tijeras",
+     "pregunta": "Si el Congreso recortó el presupuesto 2027, ¿a quién le quitó y a quién le dio más?",
+     "periodo": {
+      "desde": "2026-11-24",
+      "hasta": "2026-11-27"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué son los Codedes y por qué el Congreso les dio casi el doble de lo que proponía el Ejecutivo?"
+    },
+    {
+     "n": 2,
+     "titulo": "Los Codedes, los que ganaron",
+     "pregunta": "¿Qué son los Codedes y por qué preocupa que reciban tanto dinero?",
+     "periodo": {
+      "desde": "2024-09",
+      "hasta": "2026-12-02"
+     },
+     "mecanismo": null,
+     "puente": "¿Puede el presidente frenar un presupuesto que el Congreso ya aprobó?"
+    },
+    {
+     "n": 3,
+     "titulo": "El veto y enero",
+     "pregunta": "¿Puede Arévalo frenar el presupuesto, y con qué dinero arranca el país en 2027?",
+     "periodo": {
+      "desde": "2026-11-25",
+      "hasta": "2026-12-07"
+     },
+     "mecanismo": null,
+     "puente": null
+    }
+   ]
+  },
+  {
+   "version": 4,
+   "fecha": "2026-12-08",
+   "nota": "plan aprobado por el usuario",
+   "partes": [
+    {
+     "n": 1,
+     "titulo": "La madrugada de las tijeras",
+     "pregunta": "Si el Congreso recortó el presupuesto 2027, ¿a quién le quitó y a quién le dio más?",
+     "periodo": {
+      "desde": "2026-11-24",
+      "hasta": "2026-11-27"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué son los Codedes y por qué el Congreso les dio casi el doble de lo que proponía el Ejecutivo?"
+    },
+    {
+     "n": 2,
+     "titulo": "Los Codedes, los que ganaron",
+     "pregunta": "¿Qué son los Codedes y por qué preocupa que reciban tanto dinero?",
+     "periodo": {
+      "desde": "2024-09",
+      "hasta": "2026-12-02"
+     },
+     "mecanismo": null,
+     "puente": "¿Puede el presidente frenar un presupuesto que el Congreso ya aprobó?"
+    },
+    {
+     "n": 3,
+     "titulo": "El veto y enero",
+     "pregunta": "¿Puede Arévalo frenar el presupuesto, y con qué dinero arranca el país en 2027?",
+     "periodo": {
+      "desde": "2026-11-25",
+      "hasta": "2026-12-07"
+     },
+     "mecanismo": null,
+     "puente": null
+    }
+   ]
+  },
+  {
+   "version": 5,
+   "fecha": "2026-12-08",
+   "nota": "serie completa revisada (SE17)",
+   "partes": [
+    {
+     "n": 1,
+     "titulo": "La madrugada de las tijeras",
+     "pregunta": "Si el Congreso recortó el presupuesto 2027, ¿a quién le quitó y a quién le dio más?",
+     "periodo": {
+      "desde": "2026-11-24",
+      "hasta": "2026-11-27"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué son los Codedes y por qué el Congreso les dio casi el doble de lo que proponía el Ejecutivo?"
+    },
+    {
+     "n": 2,
+     "titulo": "Los Codedes, los que ganaron",
+     "pregunta": "¿Qué son los Codedes y por qué preocupa que reciban tanto dinero?",
+     "periodo": {
+      "desde": "2024-09",
+      "hasta": "2026-12-02"
+     },
+     "mecanismo": null,
+     "puente": "¿Puede el presidente frenar un presupuesto que el Congreso ya aprobó?"
+    },
+    {
+     "n": 3,
+     "titulo": "El veto y enero",
+     "pregunta": "¿Puede Arévalo frenar el presupuesto, y con qué dinero arranca el país en 2027?",
+     "periodo": {
+      "desde": "2026-11-25",
+      "hasta": "2026-12-07"
+     },
+     "mecanismo": null,
+     "puente": null
+    }
+   ]
+  },
+  {
+   "version": 6,
+   "fecha": "2026-12-08",
+   "nota": "serie completa revisada (SE17)",
+   "partes": [
+    {
+     "n": 1,
+     "titulo": "La madrugada de las tijeras",
+     "pregunta": "Si el Congreso recortó el presupuesto 2027, ¿a quién le quitó y a quién le dio más?",
+     "periodo": {
+      "desde": "2026-11-24",
+      "hasta": "2026-11-27"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué son los Codedes y por qué el Congreso les dio casi el doble de lo que proponía el Ejecutivo?"
+    },
+    {
+     "n": 2,
+     "titulo": "Los Codedes, los que ganaron",
+     "pregunta": "¿Qué son los Codedes y por qué preocupa que reciban tanto dinero?",
+     "periodo": {
+      "desde": "2024-09",
+      "hasta": "2026-12-02"
+     },
+     "mecanismo": null,
+     "puente": "¿Puede el presidente frenar un presupuesto que el Congreso ya aprobó?"
+    },
+    {
+     "n": 3,
+     "titulo": "El veto y enero",
+     "pregunta": "¿Puede Arévalo frenar el presupuesto, y con qué dinero arranca el país en 2027?",
+     "periodo": {
+      "desde": "2026-11-25",
+      "hasta": "2026-12-07"
+     },
+     "mecanismo": null,
+     "puente": null
+    }
+   ]
+  },
+  {
+   "version": 7,
+   "fecha": "2026-12-09",
+   "nota": "serie completa revisada (SE17)",
+   "partes": [
+    {
+     "n": 1,
+     "titulo": "La madrugada de las tijeras",
+     "pregunta": "Si el Congreso recortó el presupuesto 2027, ¿a quién le quitó y a quién le dio más?",
+     "periodo": {
+      "desde": "2026-11-24",
+      "hasta": "2026-11-27"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué son los Codedes y por qué el Congreso les dio casi el doble de lo que proponía el Ejecutivo?"
+    },
+    {
+     "n": 2,
+     "titulo": "Los Codedes, los que ganaron",
+     "pregunta": "¿Qué son los Codedes y por qué preocupa que reciban tanto dinero?",
+     "periodo": {
+      "desde": "2024-09",
+      "hasta": "2026-12-02"
+     },
+     "mecanismo": null,
+     "puente": "¿Puede el presidente frenar un presupuesto que el Congreso ya aprobó?"
+    },
+    {
+     "n": 3,
+     "titulo": "El veto y enero",
+     "pregunta": "¿Puede Arévalo frenar el presupuesto, y con qué dinero arranca el país en 2027?",
+     "periodo": {
+      "desde": "2026-11-25",
+      "hasta": "2026-12-07"
+     },
+     "mecanismo": null,
+     "puente": null
+    }
+   ]
+  }
+ ],
+ "fixture": false,
+ "modo": "caso",
+ "promesa": "¿Por qué el Congreso recortó a Salud y subió a los Codedes?",
+ "guiones_revisados": {
+  "fecha": "2026-12-09",
+  "huella": "e28c49ac232d"
+ }
+}

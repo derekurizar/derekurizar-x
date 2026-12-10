@@ -1,0 +1,155 @@
+{
+ "tipo": "gasolinera",
+ "clase": "pieza",
+ "cuando": "gasolinera genérica sin marca en una esquina: islas bajo marquesina, carros que cargan, tienda y tanques enterrados en corte donde descarga una pipa",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la esquina (un lugar del mundo, o [x, y] en metros en un esquema): el bloque va 38 m hacia la calle del frente y hacia atrás, 34 m hacia la calle del costado y 36 m hacia el lado del corte (× tamano)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda la calle del frente (grados; 0 = este, 90 = norte); la calle del costado queda a su izquierda y el corte de los tanques a su derecha. Para verlo entero en 9:16 con el corte: mira «<id>.centro», dist_m 90–120 × tamano, elevación 22–32°, azimut ≈ rumbo − 10 (desde el lado del corte); desde la calle del frente: azimut ≈ rumbo + 90. Los tanques y la pipa de cerca: mira «<id>.tanques», dist_m 30–45, azimut ≈ rumbo, elevación 12–20°. Una isla con su carro y su despachador: mira «<id>.isla-1», dist_m 14–22, azimut ≈ rumbo + 60, elevación 14–22°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: la marquesina a 5.2 m, bombas de 2.4 m, tanques de 2.6 m de diámetro y 7 m de largo, la gente 1.75 m)"
+  },
+  "islas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 3,
+   "descripcion": "cuántas islas de bombas hay bajo la marquesina (cada una con dos bombas y un carril a cada lado): número ilustrativo, no un dato"
+  },
+  "carros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 4,
+   "descripcion": "cuántos carros genéricos usan la gasolinera, uno por carril (si sobran, esperan detrás): número ilustrativo"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 4,
+   "descripcion": "gente genérica sin rótulo: 1–2 = despachadores de los dos primeros carriles; 3 = y alguien que camina de la tienda a las islas; 4 = y el despachador del tercer carril; 5 = y alguien que sale de la tienda con su vaso; 6 = y el del cuarto carril (sin esos carriles, alguien junto a la pipa)"
+  },
+  "corte": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el costado del lado de la pipa cortado: los tres tanques enterrados abiertos por la mitad con el combustible adentro y el tubo de llenado (genérico: la forma no es un dato). false = el costado de tierra entero"
+  },
+  "pipa": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la pipa genérica (objeto `pipa`) estacionada junto a las bocas de los tanques con su manguera y codo de descarga sobre la bandeja de recolección; sin la fase «descargar» escrita, descarga (pulsos de la pipa al tanque)"
+  },
+  "ciclo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "sin las fases «despachar» ni «salir» escritas, ¿van y vienen los carros solos (entran, cargan ≈ 12 s y salen, en un ciclo de 32 s)? false = quietos en su bomba con la manguera puesta y sin pulsos hasta que una fase los mueva"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el color de los carros, cuándo entra cada uno, el tamaño de los árboles, el piedrín del corte y la ropa"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "carro",
+  "pipa",
+  "persona"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "gasolinera.centro",
+  "azimut": -12,
+  "elevacion": 24,
+  "dist": 95
+ },
+ "ejemplo": {
+  "id": "gasolinera",
+  "tipo": "gasolinera",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "islas": 3,
+  "carros": 4,
+  "personas": 5,
+  "corte": true,
+  "pipa": true,
+  "ciclo": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "esquina en bloque-diagrama: calle del frente y del costado con raya y paso de cebra, aceras con bordillo y rampas de entrada y salida con chevrones",
+  "losa de concreto con juntas, jardineras y estacionamiento de la tienda",
+  "1–4 islas con bordillo y topes, dos bombas surtidoras por isla (zócalo, cuerpo, cabezal con pantallas, teclado, pistolas colgadas y manguera), columna, basurero y dispensador",
+  "marquesina de techo plano con faldón y franja sin rótulo, y lámparas abajo",
+  "tienda chica con vidriera y parteluces, puerta, alero, banca, basurero, pretil y aires acondicionados en el techo",
+  "tótem sin texto en la esquina, postes de luz, árboles en la acera, bolardos, poste de aire y agua",
+  "bocas de llenado de los tanques con tapa, bandeja de recolección, tubos de venteo y conos de la zona de descarga",
+  "en corte: tres tanques horizontales enterrados abiertos por la mitad sobre cunas de concreto, en relleno de arena con piedrín, con el combustible adentro (el acento) y el tubo de llenado",
+  "pipa genérica (objeto pipa) con manguera y codo de descarga a la boca del tanque",
+  "carros genéricos (objeto carro) que entran, se detienen junto a la bomba y salen; despachadores y gente"
+ ],
+ "animado": "los carros entran desde la calle del frente, frenan junto a su bomba, el despachador se acerca y les pone la manguera (pulsos del acento de la bomba al carro) y salen por la rampa de salida; la pipa descarga (pulsos del acento por su manguera, la boca y, en corte, el tubo de llenado hasta el tanque); alguien camina de la tienda a las islas y vuelve, otro sale con su vaso. Fases (con el evento `fase`; «la fase manda»): `despachar` (escrita: carros quietos en su bomba, pulsos encendidos entre 0 y 1), `salir` (0–1: los carros se van uno tras otro por la salida), `descargar` (escrita: pulsos de la pipa y el nivel del tanque de en medio sube con la fase; sin escribir, la pipa descarga si `pipa`). De noche: lámparas de la marquesina con su charco, vidriera de la tienda, pantallas de las bombas, tótem y postes encendidos; faros de carros y pipa",
+ "gente": true,
+ "poses": [
+  "atender",
+  "de_pie",
+  "caminar",
+  "sorber"
+ ],
+ "distancia_m": [
+  14,
+  140
+ ],
+ "caja_m": [
+  76,
+  70,
+  14
+ ]
+}

@@ -1,0 +1,1778 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "cuadro",
+      "secuencia": 1,
+      "protagonista": "palo",
+      "texto": "En Guatemala, el Palo Volador esconde en su punta el lazo que los baja girando.",
+      "titular": {
+        "kicker": "PALO VOLADOR · JOYABAJ, QUICHÉ · ESQUEMA",
+        "texto": "Lo que hay en la punta del palo"
+      },
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 11,
+          "azimut": 40,
+          "elevacion": 14,
+          "dist_m": 48
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 11,
+          "azimut": 60,
+          "elevacion": 14,
+          "dist_m": 48
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 6,
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "descenso",
+          "de": 0,
+          "a": 0.12,
+          "sfx": "lampara"
+        },
+        {
+          "t": 0,
+          "dur": 4,
+          "tipo": "resaltar",
+          "lugar": "palo.lazo"
+        }
+      ],
+      "cifras": [],
+      "hechos_voz": [
+        "palo-h12",
+        "palo-h13",
+        "palo-h15"
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "texto": "Ese lazo espera enrollado allá arriba. ¿Cómo puede una cuerda enrollada hacer girar en el aire a quien se lanza?",
+      "tipo": "promesa",
+      "acto": 1,
+      "mundo": "cuadro",
+      "secuencia": 1,
+      "camara": [
+        {
+          "dice": "¿Cómo puede una cuerda enrollada",
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 11,
+          "azimut": 120,
+          "elevacion": 14,
+          "dist_m": 48
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Ese lazo espera enrollado",
+          "tipo": "resaltar",
+          "lugar": "palo.lazo",
+          "dur": 2.5
+        }
+      ],
+      "hechos": [
+        "palo-h13",
+        "palo-h15"
+      ]
+    },
+    {
+      "n": 3,
+      "texto": "Pasa cada catorce y quince de agosto en Joyabaj, Quiché, en la fiesta de la Virgen de la Asunción.",
+      "tipo": "lugar",
+      "acto": 1,
+      "mundo": "pais",
+      "transicion": "fundido",
+      "secuencia": 2,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78
+        },
+        {
+          "al": "inicio",
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "dice": "Joyabaj",
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.95,
+            14.72
+          ],
+          "dist_km": 230,
+          "azimut": 0,
+          "elevacion": 62
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "fiesta",
+          "tipo": "resaltar",
+          "lugar": "joyabaj",
+          "dur": 2.5,
+          "sfx": "whoosh"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "ubic",
+          "accion": "encender",
+          "unidades": [
+            "gt14"
+          ],
+          "dice": "Joyabaj",
+          "dur": 0.8
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "fiesta",
+          "lugar": "joyabaj",
+          "texto": "Joyabaj"
+        },
+        {
+          "lugar": "ubic.gt14",
+          "texto": "Quiché",
+          "dice": "Joyabaj",
+          "hasta_dice": "fiesta"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "catorce y quince de agosto",
+          "valor": "14 y 15",
+          "rotulo": "de agosto · la fiesta de la Asunción",
+          "cifra": "palo-c07",
+          "fuente": "Prensa Libre"
+        }
+      ],
+      "hechos": [
+        "palo-h01",
+        "palo-h25"
+      ]
+    },
+    {
+      "n": 4,
+      "texto": "Todo empieza con un fuego. Los bailadores hacen el ritual del Fuego Sagrado: le piden a la naturaleza el árbol adecuado.",
+      "tipo": "contexto",
+      "acto": 2,
+      "mundo": "monte",
+      "transicion": "fundido",
+      "secuencia": 3,
+      "camara": [
+        {
+          "mira": [
+            1.0,
+            -2.8
+          ],
+          "azimut": 60,
+          "elevacion": 46,
+          "dist_m": 74
+        },
+        {
+          "dice": "Los bailadores hacen",
+          "mira": [
+            1.0,
+            -2.8
+          ],
+          "azimut": 78,
+          "elevacion": 46,
+          "dist_m": 165
+        },
+        {
+          "dice": "el árbol adecuado",
+          "al": "fin",
+          "mira": "tronco.fuego",
+          "azimut": 80,
+          "elevacion": 44,
+          "dist_m": 150
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "tronco",
+          "nombre": "fuego",
+          "de": 0,
+          "a": 1,
+          "sfx": "roce",
+          "dice": "Todo empieza con un fuego"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "tronco.fuego",
+          "texto": "El Fuego Sagrado",
+          "sub": "Se pide el árbol",
+          "hasta_dice": "le piden a la naturaleza"
+        }
+      ],
+      "hechos": [
+        "palo-h08"
+      ]
+    },
+    {
+      "n": 5,
+      "texto": "Después, entre decenas de hombres, lo trasladan hasta el parque.",
+      "tipo": "contexto",
+      "acto": 2,
+      "mundo": "monte",
+      "secuencia": 3,
+      "camara": [
+        {
+          "dice": "entre decenas de hombres",
+          "mira": "tronco.fila",
+          "azimut": 80,
+          "elevacion": 40,
+          "dist_m": 100
+        },
+        {
+          "al": "fin",
+          "mira": "tronco.fila",
+          "azimut": 84,
+          "elevacion": 40,
+          "dist_m": 110
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "entre decenas de hombres",
+          "tipo": "fase",
+          "pieza": "tronco",
+          "nombre": "cargar",
+          "de": 0,
+          "a": 0.6,
+          "dur": 12
+        }
+      ],
+      "hechos": [
+        "palo-h08"
+      ]
+    },
+    {
+      "n": 6,
+      "texto": "Un viejo relato recogido por la Usac cuenta que llegaba de lejos, de noche y sin que lo viera ninguna mujer.",
+      "tipo": "contexto",
+      "acto": 2,
+      "mundo": "monte",
+      "secuencia": 3,
+      "camara": [
+        {
+          "dice": "llegaba de lejos",
+          "mira": [
+            1.0,
+            -1.4
+          ],
+          "mira_lev_m": 14,
+          "azimut": 86,
+          "elevacion": 42,
+          "dist_m": 170
+        },
+        {
+          "al": "fin",
+          "mira": [
+            35.4,
+            0.1
+          ],
+          "mira_lev_m": 14,
+          "azimut": 88,
+          "elevacion": 40,
+          "dist_m": 220
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "llegaba de lejos",
+          "tipo": "fase",
+          "pieza": "tronco",
+          "nombre": "cargar",
+          "de": 0.6,
+          "a": 1,
+          "dur": 6
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Un viejo relato",
+          "lugar": "tronco.fila",
+          "texto": "Un relato recogido por la Usac",
+          "sub": "Celso A. Lara · CECEG",
+          "alto": 230
+        }
+      ],
+      "hechos": [
+        "palo-h26"
+      ]
+    },
+    {
+      "n": 7,
+      "texto": "Allí, el tronco queda de pie, en el centro de la plaza. Para la UVG, ese palo es el centro del mundo.",
+      "tipo": "mecanismo",
+      "acto": 2,
+      "mundo": "plaza",
+      "transicion": "oscuro",
+      "secuencia": 4,
+      "camara": [
+        {
+          "mira": "palo.plaza",
+          "azimut": 90,
+          "elevacion": 18,
+          "dist_m": 65
+        },
+        {
+          "dice": "Para la UVG",
+          "mira": "palo.base",
+          "azimut": 100,
+          "elevacion": 24,
+          "dist_m": 52
+        },
+        {
+          "dice": "el centro del mundo",
+          "al": "fin",
+          "mira": "palo.base",
+          "azimut": 110,
+          "elevacion": 30,
+          "dist_m": 45
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 6,
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "plantar",
+          "de": 0,
+          "a": 1,
+          "sfx": "impacto"
+        },
+        {
+          "dice": "el centro del mundo",
+          "tipo": "resaltar",
+          "lugar": "palo.base",
+          "dur": 2
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "palo.base",
+          "texto": "El centro de la plaza",
+          "hasta_dice": "Para la UVG"
+        }
+      ],
+      "hechos": [
+        "palo-h08",
+        "palo-h13",
+        "palo-h22"
+      ]
+    },
+    {
+      "n": 8,
+      "texto": "La feria dura ocho días, y el parque se llena de gente que mira hacia arriba. A los que bajan les dicen voladores, o mashines.",
+      "tipo": "contexto",
+      "acto": 2,
+      "mundo": "plaza",
+      "secuencia": 4,
+      "camara": [
+        {
+          "dice": "el parque se llena",
+          "mira": "palo.publico",
+          "azimut": 140,
+          "elevacion": 22,
+          "dist_m": 32
+        },
+        {
+          "dice": "les dicen voladores",
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 6,
+          "azimut": 160,
+          "elevacion": 14,
+          "dist_m": 50
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "ocho días",
+          "valor": "8",
+          "rotulo": "días de feria",
+          "cifra": "palo-c06",
+          "fuente": "EFE"
+        }
+      ],
+      "hechos": [
+        "palo-h03",
+        "palo-h06"
+      ]
+    },
+    {
+      "n": 9,
+      "texto": "Luego, los voladores suben por el palo hasta la punta.",
+      "tipo": "mecanismo",
+      "acto": 2,
+      "mundo": "plaza",
+      "secuencia": 4,
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 7,
+          "azimut": 180,
+          "elevacion": 12,
+          "dist_m": 46
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "subir",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "hechos": [
+        "palo-h27",
+        "palo-h12"
+      ]
+    },
+    {
+      "n": 10,
+      "texto": "Allá los espera un marco de cuatro maderas, según el esquema de la UVG. Cada una mide un metro, y encima gira un carrete de madera.",
+      "tipo": "mecanismo",
+      "acto": 2,
+      "mundo": "plaza",
+      "secuencia": 4,
+      "camara": [
+        {
+          "dice": "según el esquema de la UVG",
+          "mira": "palo.marco",
+          "azimut": 200,
+          "elevacion": 14,
+          "dist_m": 12
+        },
+        {
+          "dice": "un carrete de madera",
+          "al": "fin",
+          "mira": "palo.carrete",
+          "azimut": 225,
+          "elevacion": 16,
+          "dist_m": 9
+        }
+      ],
+      "eventos": [],
+      "cifras": [
+        {
+          "dice": "cuatro maderas",
+          "valor": "4",
+          "rotulo": "maderas en el marco",
+          "cifra": "palo-c08",
+          "fuente": "UVG",
+          "dura": 2.4
+        },
+        {
+          "dice": "un metro",
+          "valor": "1",
+          "rotulo": "metro cada madera",
+          "cifra": "palo-c15",
+          "fuente": "UVG"
+        }
+      ],
+      "hechos": [
+        "palo-h13",
+        "palo-h14",
+        "palo-h15"
+      ]
+    },
+    {
+      "n": 11,
+      "texto": "En el carrete va enrollado el lazo: un mecate de ixte. Los voladores se atan a él.",
+      "tipo": "mecanismo",
+      "acto": 2,
+      "mundo": "plaza",
+      "secuencia": 4,
+      "camara": [
+        {
+          "dice": "Los voladores se atan",
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 11,
+          "azimut": 235,
+          "elevacion": 14,
+          "dist_m": 48
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 11,
+          "azimut": 242,
+          "elevacion": 14,
+          "dist_m": 48
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "se atan a él",
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "atar",
+          "de": 0,
+          "a": 1,
+          "dur": 3
+        }
+      ],
+      "hechos": [
+        "palo-h15"
+      ]
+    },
+    {
+      "n": 12,
+      "texto": "Y se lanzan. El lazo se desenrolla vuelta a vuelta, el marco gira y ellos bajan en círculos alrededor del palo.",
+      "tipo": "giro",
+      "acto": 3,
+      "mundo": "plaza",
+      "secuencia": 5,
+      "camara": [
+        {
+          "dice": "el marco gira",
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 11,
+          "azimut": 252,
+          "elevacion": 14,
+          "dist_m": 48
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 7,
+          "azimut": 262,
+          "elevacion": 14,
+          "dist_m": 30,
+          "dice": "ellos bajan en círculos"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Y se lanzan",
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "descenso",
+          "de": 0,
+          "a": 0.3,
+          "dur": 7,
+          "sfx": "cuerda"
+        }
+      ],
+      "hechos": [
+        "palo-h12",
+        "palo-h13"
+      ]
+    },
+    {
+      "n": 13,
+      "texto": "En dos mil veinticuatro, un equipo de la UVG midió un descenso con drones: unas veintisiete vueltas.",
+      "tipo": "mecanismo",
+      "acto": 3,
+      "mundo": "plaza",
+      "secuencia": 5,
+      "camara": [
+        {
+          "dice": "midió un descenso",
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 12,
+          "azimut": 290,
+          "elevacion": 18,
+          "dist_m": 50
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 12,
+          "azimut": 285,
+          "elevacion": 18,
+          "dist_m": 52
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "descenso",
+          "de": 0.3,
+          "a": 0.5,
+          "dur": 6,
+          "sfx": "ninguno"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "dos mil veinticuatro",
+          "valor": "2024",
+          "rotulo": "la UVG mide con drones",
+          "cifra": "anio-2024",
+          "fuente": "UVG",
+          "dura": 4.5
+        },
+        {
+          "dice": "unas veintisiete vueltas",
+          "valor": "27",
+          "rotulo": "vueltas en un descenso",
+          "cifra": "palo-c05",
+          "fuente": "UVG",
+          "hasta": 14
+        }
+      ],
+      "hechos": [
+        "palo-h16"
+      ]
+    },
+    {
+      "n": 14,
+      "texto": "Bajan bailando, al ritmo de la música tradicional de Joyabaj, y abajo todos los siguen con la mirada mientras se acercan al suelo.",
+      "tipo": "mecanismo",
+      "acto": 3,
+      "mundo": "plaza",
+      "secuencia": 5,
+      "camara": [
+        {
+          "dice": "al ritmo de la música",
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 4,
+          "azimut": 280,
+          "elevacion": 30,
+          "dist_m": 44
+        },
+        {
+          "dice": "abajo todos los siguen",
+          "mira": "palo.publico",
+          "azimut": 250,
+          "elevacion": 26,
+          "dist_m": 48
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 8,
+          "azimut": 255,
+          "elevacion": 20,
+          "dist_m": 48
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "descenso",
+          "de": 0.5,
+          "a": 0.7,
+          "dur": 5
+        }
+      ],
+      "hechos": [
+        "palo-h12"
+      ]
+    },
+    {
+      "n": 15,
+      "texto": "Su raíz se busca en el Popol Vuh: Jun Batz y Jun Ch'owen, dos hermanos que los dioses convirtieron en monos.",
+      "tipo": "contexto",
+      "acto": 3,
+      "mundo": "plaza",
+      "secuencia": 5,
+      "camara": [
+        {
+          "dice": "el Popol Vuh",
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 8,
+          "azimut": 262,
+          "elevacion": 14,
+          "dist_m": 52
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 8,
+          "azimut": 256,
+          "elevacion": 14,
+          "dist_m": 50
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "descenso",
+          "de": 0.7,
+          "a": 0.85,
+          "dur": 6
+        },
+        {
+          "dice": "dos hermanos",
+          "tipo": "resaltar",
+          "lugar": "palo.lazo",
+          "dur": 2.5
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "el Popol Vuh",
+          "lugar": "palo.base",
+          "texto": "Jun Batz y Jun Ch'owen",
+          "sub": "Popol Vuh",
+          "alto": 12
+        }
+      ],
+      "hechos": [
+        "palo-h17"
+      ]
+    },
+    {
+      "n": 16,
+      "texto": "Desde la conquista española se baila en las fiestas patronales. El Centro de Estudios Folclóricos lo resume así: la esencia es prehispánica; los trajes y parte del ritual, hispánicos.",
+      "tipo": "contexto",
+      "acto": 3,
+      "mundo": "plaza",
+      "secuencia": 5,
+      "camara": [
+        {
+          "dice": "se baila en las fiestas patronales",
+          "mira": "palo.publico",
+          "azimut": 250,
+          "elevacion": 18,
+          "dist_m": 45
+        },
+        {
+          "dice": "El Centro de Estudios Folclóricos",
+          "mira": "centro",
+          "azimut": 246,
+          "elevacion": 20,
+          "dist_m": 58
+        },
+        {
+          "dice": "la esencia es prehispánica",
+          "mira": "centro",
+          "azimut": 242,
+          "elevacion": 20,
+          "dist_m": 60
+        },
+        {
+          "al": "fin",
+          "mira": "palo.plaza",
+          "azimut": 238,
+          "elevacion": 22,
+          "dist_m": 66
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "descenso",
+          "de": 0.85,
+          "a": 0.97,
+          "dur": 8
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Centro de Estudios Folclóricos",
+          "lugar": "palo.base",
+          "texto": "«Su esencia es prehispánica»",
+          "sub": "Cefol"
+        }
+      ],
+      "hechos": [
+        "palo-h18",
+        "palo-h19"
+      ]
+    },
+    {
+      "n": 17,
+      "texto": "El lazo se desenrolla vuelta a vuelta. Y la gente de Joyabaj mira hacia arriba hasta que tocan el suelo.",
+      "tipo": "cierre",
+      "acto": 3,
+      "mundo": "cuadro",
+      "transicion": "fundido",
+      "secuencia": 6,
+      "final": "Y la gente de Joyabaj mira hacia arriba hasta que tocan el suelo.",
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 11,
+          "azimut": 100,
+          "elevacion": 14,
+          "dist_m": 48
+        },
+        {
+          "dice": "mira hacia arriba",
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 11,
+          "azimut": 65,
+          "elevacion": 14,
+          "dist_m": 48
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 11,
+          "azimut": 40,
+          "elevacion": 14,
+          "dist_m": 48
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "tipo": "fase",
+          "pieza": "palo",
+          "nombre": "descenso",
+          "de": 0.12,
+          "a": 1,
+          "dur": 7,
+          "sfx": "resolucion"
+        },
+        {
+          "dice": "El lazo se desenrolla",
+          "tipo": "resaltar",
+          "lugar": "palo.lazo",
+          "dur": 2
+        }
+      ],
+      "hechos": [
+        "palo-h12"
+      ],
+      "consecuencia": {
+        "mecanismo": "quien",
+        "quien": "la gente",
+        "verbo": "mira"
+      }
+    }
+  ],
+  "estilo": {
+    "id": "color",
+    "elegido_por_usuario": true,
+    "confianza": "alta",
+    "razon": "El estilo lo eligió el usuario: color en todos los mundos, el mismo de las partes 1 y 2 de la serie «tradiciones-por-dentro», con la paleta jacaranda."
+  },
+  "idea_visual": "Un palo solo en el centro de la plaza de Joyabaj y, desde su punta, un lazo de ixte que se desenrolla del carrete mientras los voladores bajan en círculos cada vez más cerca del suelo.",
+  "protagonista": "palo",
+  "mundos": {
+    "pais": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "ubic",
+          "tipo": "ubicacion",
+          "departamento": "GT14"
+        }
+      ],
+      "protagonista": "frontera",
+      "notas": "El mismo mundo `pais` de la parte 1 (set guatemala, frontera, estilo color). ≤ 8 s, solo dice dónde: resaltar + pulso sobre el lugar `joyabaj` del set (-90.80422, 14.99379; coincide con palo-lugar-joyabaj). Sin mapa_razon: no es el territorio. Entra y sale con transición «acercamiento»."
+    },
+    "monte": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "color",
+      "sonido": "amb-noche",
+      "horizonte": "montanas",
+      "protagonista": "tronco",
+      "piezas": [
+        {
+          "id": "tronco",
+          "tipo": "trasladopalo",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "cargadores": 40,
+          "largo_tronco_m": 24,
+          "bailadores": 10,
+          "fuego": true,
+          "pueblo_lejos": true,
+          "cargar": 0,
+          "cargar_dur": 40,
+          "semilla": 1,
+          "escala_gente": 2.2,
+          "borde": "bosque"
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.7,
+          "radio_m": 300,
+          "semilla": 19
+        },
+        {
+          "id": "mira1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "hablar",
+          "lugar": "tronco.fuego",
+          "lado_m": 3,
+          "rumbo": 180,
+          "variante": 1,
+          "tamano": 2
+        },
+        {
+          "id": "mira2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "gesticular",
+          "lugar": "tronco.fuego",
+          "lado_m": -3,
+          "rumbo": 0,
+          "variante": 2,
+          "tamano": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "Los bailadores hacen el ritual del Fuego Sagrado para pedir a la naturaleza el árbol adecuado; después, entre decenas de hombres, el tronco se carga hacia el pueblo, de noche",
+        "quien": "los bailadores y decenas de hombres que cargan",
+        "con_que": "el fuego de la ceremonia, el árbol, el tronco largo en hombros, la vereda",
+        "se_mueve": "las llamas del fuego, la fila de hombres que avanza con el tronco",
+        "sostiene": [
+          {
+            "que": "hoguera ceremonial del Fuego Sagrado y la fila de hombres con el tronco",
+            "hecho": "visual-monte-h01"
+          },
+          {
+            "que": "el traslado de noche, de lejos, atribuido al relato",
+            "hecho": "visual-monte-h02"
+          },
+          {
+            "que": "fila solo de hombres",
+            "hecho": "visual-monte-h03"
+          },
+          {
+            "que": "un tronco largo sin medida ni rótulo",
+            "generico": true
+          },
+          {
+            "que": "la especie del árbol y cómo se carga",
+            "generico": true
+          },
+          {
+            "que": "la cantidad exacta de cargadores",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Solo hombres en la escena (palo-h26): ninguna figura `mujer`. Sin hacha ni motosierra en pantalla: no está verificado cómo se corta. Al pasar a `plaza` (de día) entra con transición «oscuro» o la voz dice el salto. Hora: Según el relato de 1971 (palo-h26), el palo llegaba de lejos y de noche: el traslado se cuenta a oscuras, con el fuego como luz. (el estilo color no tiene horas: M3D1; la escena se dibuja con la luz del estilo)."
+    },
+    "plaza": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "estilo": "color",
+      "sonido": "amb-pueblo",
+      "horizonte": "montanas",
+      "protagonista": "palo",
+      "piezas": [
+        {
+          "id": "palo",
+          "tipo": "palovolador",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "vista": "plaza",
+          "voladores": 2,
+          "vueltas": 27,
+          "publico": 90,
+          "marimba": true,
+          "templo": true,
+          "descenso": 0,
+          "semilla": 2,
+          "escalera": false
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "plaza",
+          "densidad": 0.6,
+          "radio_m": 220,
+          "semilla": 11
+        },
+        {
+          "id": "mira1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "palo.publico",
+          "lado_m": 1.2,
+          "rumbo": 0,
+          "variante": 1
+        },
+        {
+          "id": "mira2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "gesticular",
+          "lugar": "palo.publico",
+          "lado_m": -1.2,
+          "rumbo": 0,
+          "variante": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "En el centro de la plaza el palo queda de pie en su excavación; en la feria, con la gente mirando hacia arriba, los voladores suben por la escalera de madera, se atan al lazo enrollado en el carrete y bajan girando mientras el lazo se desenrolla",
+        "quien": "los voladores, los marimbistas y el público de la feria",
+        "con_que": "el palo en su excavación, la escalera de madera, el marco y el carrete de la punta, el mecate de ixte, la marimba",
+        "se_mueve": "el palo que se endereza, los voladores que suben y luego bajan girando, el marco y el carrete que giran, el lazo que se alarga, la gente que mira",
+        "sostiene": [
+          {
+            "que": "el palo erguido en el centro de la plaza, en su excavación",
+            "hecho": "visual-plaza-h01"
+          },
+          {
+            "que": "la excavación al pie y el marco de cuatro maderas en la punta",
+            "hecho": "visual-plaza-h08"
+          },
+          {
+            "que": "un templo al borde de la plaza como fondo genérico",
+            "hecho": "visual-plaza-h02"
+          },
+          {
+            "que": "escaleras de madera junto al palo, sin contarlas",
+            "hecho": "visual-plaza-h04"
+          },
+          {
+            "que": "los voladores suben sin cuerda ni arnés",
+            "hecho": "visual-plaza-h10"
+          },
+          {
+            "que": "luz de día",
+            "hecho": "visual-plaza-h06"
+          },
+          {
+            "que": "gente mirando hacia arriba en la plaza",
+            "hecho": "visual-vuelo-h01"
+          },
+          {
+            "que": "bajan girando alrededor del palo desenrollando el lazo",
+            "hecho": "visual-vuelo-h02"
+          },
+          {
+            "que": "marimba en el parque, sin posición fija",
+            "hecho": "visual-vuelo-h11"
+          },
+          {
+            "que": "trajes de color de los voladores (paleta genérica)",
+            "hecho": "visual-plaza-h05"
+          },
+          {
+            "que": "pose y amarre del volador",
+            "generico": true
+          },
+          {
+            "que": "fachada del templo y casas de la plaza",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Un solo tramo para el palo plantado, la subida, el amarre y el descenso (fases plantar → subir → atar → descenso de la pieza). Sin medida de altura ni número de voladores en pantalla (en disputa). La plaza es la escena del oficio, no la plaza real de Joyabaj. Hora: La plaza en feria y el descenso son de día (visual-plaza-h06); solo el traslado del palo es de noche. (el estilo color no tiene horas: M3D1; la escena se dibuja con la luz del estilo)."
+    },
+    "cuadro": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "estilo": "color",
+      "sonido": "amb-viento",
+      "horizonte": "montanas",
+      "protagonista": "palo",
+      "piezas": [
+        {
+          "id": "palo",
+          "tipo": "palovolador",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "vista": "plaza",
+          "voladores": 2,
+          "vueltas": 27,
+          "publico": 90,
+          "marimba": true,
+          "templo": true,
+          "descenso": 0,
+          "semilla": 3,
+          "escalera": false
+        },
+        {
+          "id": "mira1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "palo.publico",
+          "lado_m": 1.2,
+          "rumbo": 0,
+          "variante": 1
+        },
+        {
+          "id": "mira2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "gesticular",
+          "lugar": "palo.publico",
+          "lado_m": -1.2,
+          "rumbo": 0,
+          "variante": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "En la punta, el marco giratorio de cuatro maderas de un metro rodea el carrete de madera; el mecate de ixte está enrollado alrededor; los voladores se atan, se lanzan y, al desenrollarse el lazo, el marco gira y ellos bajan en círculos",
+        "quien": "los voladores",
+        "con_que": "el marco de cuatro maderas, el carrete (tecomate) giratorio, el mecate de ixte enrollado",
+        "se_mueve": "el lazo que se desenrolla vuelta a vuelta, el marco que gira, los voladores que se alejan hacia abajo",
+        "sostiene": [
+          {
+            "que": "el marco de cuatro maderas y el carrete giratorio en la punta",
+            "hecho": "visual-cuadro-h03"
+          },
+          {
+            "que": "el mecate enrollado que se suelta al bajar",
+            "hecho": "visual-cuadro-h01"
+          },
+          {
+            "que": "mecate de ixte y dispositivo de madera",
+            "hecho": "visual-cuadro-h05"
+          },
+          {
+            "que": "dos voladores colgando del lazo, sin número ni amarre",
+            "generico": true
+          },
+          {
+            "que": "luz de día",
+            "hecho": "visual-cuadro-h09"
+          },
+          {
+            "que": "cuántas vueltas de mecate se ven enrolladas",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "El gancho y el cierre: el palo entero desde la plaza, con los voladores en la punta (vista plaza: la vista punta sale brumosa en el storyboard)."
+    }
+  },
+  "pie": "Fuentes: UVG, Prensa Libre, EFE, Cefol · Relieve: Mapzen · Fronteras: Natural Earth y geoBoundaries · Lugares: © OpenStreetMap",
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g2",
+    "familia": "revelacion",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, el Palo Volador esconde en su punta el lazo que los baja girando. Ese lazo espera enrollado allá arriba. ¿Cómo puede una cuerda enrollada hacer girar en el aire a quien se lanza? Pasa cada catorce y quince de agosto en Joyabaj, Quiché, en la fiesta de la Virgen de la Asunción. Todo empieza con un fuego. Los bailadores hacen el ritual del Fuego Sagrado: le piden a la naturaleza el árbol adecuado. Después, entre decenas de hombres, lo trasladan hasta el parque. Un viejo relato recogido por la Usac cuenta que llegaba de lejos, de noche y sin que lo viera ninguna mujer. Allí, el tronco queda de pie, en el centro de la plaza. Para la UVG, ese palo es el centro del mundo. La feria dura ocho días, y el parque se llena de gente que mira hacia arriba. A los que bajan les dicen voladores, o mashines. Luego, los voladores suben por el palo hasta la punta. Allá los espera un marco de cuatro maderas, según el esquema de la UVG. Cada una mide un metro, y encima gira un carrete de madera. En el carrete va enrollado el lazo: un mecate de ixte. Los voladores se atan a él. Y se lanzan. El lazo se desenrolla vuelta a vuelta, el marco gira y ellos bajan en círculos alrededor del palo. En dos mil veinticuatro, un equipo de la UVG midió un descenso con drones: unas veintisiete vueltas. Bajan bailando, al ritmo de la música tradicional de Joyabaj, y abajo todos los siguen con la mirada mientras se acercan al suelo. Su raíz se busca en el Popol Vuh: Jun Batz y Jun Ch'owen, dos hermanos que los dioses convirtieron en monos. Desde la conquista española se baila en las fiestas patronales. El Centro de Estudios Folclóricos lo resume así: la esencia es prehispánica; los trajes y parte del ritual, hispánicos. El lazo se desenrolla vuelta a vuelta. Y la gente de Joyabaj mira hacia arriba hasta que tocan el suelo.",
+  "serie": {
+    "slug": "tradiciones-por-dentro",
+    "parte": 3,
+    "de": 3,
+    "titulo": "El Palo Volador de Joyabaj"
+  },
+  "promesa": {
+    "pregunta": "¿Cómo puede una cuerda enrollada hacer girar en el aire a quien se lanza?",
+    "escena": 2,
+    "pago": 12
+  },
+  "no_afirmar": [
+    "La altura del palo: en disputa (22.5 m o 24.4 m en la misma tesis de la UVG; más de 30 m según EFE). Ni en la voz ni en una medida 3D",
+    "Cuántos voladores bajan a la vez en Joyabaj (2, 3 o 4): en disputa; se dibujan dos sin número en pantalla ni en la voz",
+    "Que bajan cabeza abajo o atados de los pies: la forma de atarse está en disputa (rodillas o cintura)",
+    "«Más de 400 hombres» cargaron el palo: descartado (atribución falsa al Popol Vuh)",
+    "Que la danza es Patrimonio Intangible de la Nación: no hay declaratoria, solo una petición de 2024",
+    "13 vueltas por descenso: son de Papantla (México), no de Joyabaj",
+    "Que el palo se cambia cada dos años en Joyabaj: el dato es de Chichicastenango (palo-h23)",
+    "Los 200 comunitarios y los 20 km del bosque: son de Cubulco (palo-h09, palo-c10), no de Joyabaj",
+    "Que el palo de Joyabaj es un pino: la descripción del pino es de Chichicastenango (palo-h07)",
+    "La forma de cortar el árbol y sus herramientas",
+    "Que la fuerza del peso es lo que hace girar el marco o cualquier cálculo de velocidad: solo se dice que el lazo se desenrolla y el marco gira",
+    "Que la marimba es de tecomates o dónde toca respecto del palo en Joyabaj (descrito en Chichicastenango)",
+    "Que suben sin protección (la cita es de Chichicastenango): solo se dibuja la subida",
+    "La declaratoria de patrimonio: no existe; no se menciona"
+  ],
+  "caption": {
+    "tiktok": "Palo Volador de Joyabaj, Guatemala · Parte 3 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nEn la punta del palo gira un carrete de madera con el mecate de ixte enrollado; el esquema de la UVG le pone un marco de 4 maderas de 1 m. Cuando los voladores se lanzan, el lazo se desenrolla y bajan en círculos: la UVG midió unas 27 vueltas en un descenso en 2024. Y la gente de Joyabaj mira hacia arriba hasta que tocan el suelo.\n\n#Guatemala #PaloVolador #Joyabaj #Quiche #tradiciones",
+    "instagram": "Palo Volador de Joyabaj, Guatemala · Parte 3 de 3\nEmpieza por la Parte 1, fijada en mi perfil.\n\nTodo empieza con el ritual del Fuego Sagrado, que pide a la naturaleza el árbol adecuado; entre decenas de hombres lo llevan al centro del parque. En la fiesta del 14 y 15 de agosto, dentro de una feria de 8 días, los voladores suben a la punta, se atan al mecate de ixte enrollado en el carrete y se lanzan: el lazo se desenrolla, el marco gira y bajan en círculos. La UVG midió unas 27 vueltas en un descenso en 2024.\n\nY la gente de Joyabaj mira hacia arriba hasta que tocan el suelo.\n\n#Guatemala #PaloVolador #Joyabaj #Quiche #tradiciones",
+    "facebook": "Palo Volador de Joyabaj, Guatemala · Parte 3 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nDel Fuego Sagrado en el monte al centro de la plaza: el palo queda de pie, los voladores suben, se atan al mecate de ixte enrollado en la punta y bajan girando mientras el lazo se desenrolla. La UVG midió unas 27 vueltas en un descenso en 2024. Y la gente de Joyabaj mira hacia arriba hasta que tocan el suelo."
+  },
+  "palabra_clave": "Palo Volador",
+  "ajustes": [
+    {
+      "fecha": "2026-12-09",
+      "escena": 2,
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 90
+      },
+      "cambios": {
+        "azimut": 120
+      },
+      "quita": [],
+      "por": "M3D5 contraste"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 4,
+      "quita": [],
+      "por": "corrección del crítico: 3C11 esc 4, 3C12 esc 7, 9, 10 y caption",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          1.0,
+          -2.8
+        ],
+        "dist_m": 170,
+        "azimut": 75,
+        "elevacion": 46
+      },
+      "cambios": {
+        "mira": [
+          1.0,
+          -2.8
+        ],
+        "dist_m": 74,
+        "azimut": 60,
+        "elevacion": 46
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 7,
+      "quita": [],
+      "por": "corrección del crítico: 3C11 esc 4, 3C12 esc 7, 9, 10 y caption",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Allí, el tronco entra en una excavación que lo deja de pie, en el centro de la plaza."
+      },
+      "cambios": {
+        "frase": "Allí, el tronco queda de pie, en el centro de la plaza."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 9,
+      "quita": [],
+      "por": "corrección del crítico: 3C11 esc 4, 3C12 esc 7, 9, 10 y caption",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Los voladores suben por una escalera de madera hasta la punta."
+      },
+      "cambios": {
+        "frase": "Luego, los voladores suben por el palo hasta la punta."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 9,
+      "quita": [],
+      "por": "corrección del crítico: 3C11 esc 4, 3C12 esc 7, 9, 10 y caption",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 180
+      },
+      "cambios": {
+        "azimut": 190
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 10,
+      "quita": [],
+      "por": "corrección del crítico: 3C11 esc 4, 3C12 esc 7, 9, 10 y caption",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Allá los espera un marco de cuatro maderas, sujeto con barras rígidas."
+      },
+      "cambios": {
+        "frase": "Allá los espera un marco de cuatro maderas, según el esquema de la UVG."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 10,
+      "quita": [],
+      "por": "corrección del crítico: 3C11 esc 4, 3C12 esc 7, 9, 10 y caption",
+      "elemento": "camara:0",
+      "antes": {
+        "dice": "sujeto con barras rígidas"
+      },
+      "cambios": {
+        "dice": "según el esquema de la UVG"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "corrección del crítico: 3C11 esc 4, 3C12 esc 7, 9, 10 y caption",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Palo Volador de Joyabaj, Guatemala · Parte 3 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nEn la punta del palo hay un marco de 4 maderas de 1 m y un carrete con el mecate de ixte enrollado. Cuando los voladores se lanzan, el lazo se desenrolla y bajan en círculos: la UVG midió unas 27 vueltas en un descenso en 2024. Lo que vuela en Joyabaj no es papel ni aserrín: es la gente.\n\n#Guatemala #PaloVolador #Joyabaj #Quiche #tradiciones"
+      },
+      "cambios": {
+        "tiktok": "Palo Volador de Joyabaj, Guatemala · Parte 3 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nEn la punta del palo gira un carrete de madera con el mecate de ixte enrollado; el esquema de la UVG le pone un marco de 4 maderas de 1 m. Cuando los voladores se lanzan, el lazo se desenrolla y bajan en círculos: la UVG midió unas 27 vueltas en un descenso en 2024. Lo que vuela en Joyabaj no es papel ni aserrín: es la gente.\n\n#Guatemala #PaloVolador #Joyabaj #Quiche #tradiciones"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 6,
+      "elemento": "marcas:0",
+      "antes": {
+        "alto": null
+      },
+      "cambios": {
+        "alto": 230
+      },
+      "quita": [],
+      "por": "M3D20: la marca del relato tapaba a los bailadores"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 6,
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          1.0,
+          -1.4
+        ],
+        "dist_m": 180,
+        "azimut": 88,
+        "elevacion": 40,
+        "mira_lev_m": 14
+      },
+      "cambios": {
+        "mira": [
+          35.4,
+          0.1
+        ],
+        "dist_m": 220,
+        "azimut": 88,
+        "elevacion": 40,
+        "mira_lev_m": 14
+      },
+      "quita": [],
+      "por": "encuadre: lo que ya mira"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 15,
+      "quita": [],
+      "por": "3C11/C3D7: resaltar el lazo en «dos hermanos» (crítico, probado)",
+      "elemento": "eventos:1",
+      "antes": null,
+      "cambios": {
+        "dice": "dos hermanos",
+        "tipo": "resaltar",
+        "lugar": "palo.lazo",
+        "dur": 2.5
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 17,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Los barriletes gigantes no se hacen para volar, y la alfombra dura lo que tarda en pasar la procesión. Aquí, lo que vuela es la gente.",
+        "final": "Lo que vuela en Joyabaj no es papel ni aserrín: es la gente."
+      },
+      "cambios": {
+        "texto": "El lazo se desenrolla vuelta a vuelta. Y la gente de Joyabaj mira hacia arriba hasta que tocan el suelo.",
+        "final": "Y la gente de Joyabaj mira hacia arriba hasta que tocan el suelo."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 5,
+      "quita": [
+        "mira_lev_m"
+      ],
+      "por": "mejoras aprobadas: escenas 5 y 12 más cerca; captions con el cierre c3",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          1.0,
+          -1.4
+        ],
+        "dist_m": 160,
+        "azimut": 80,
+        "elevacion": 45,
+        "mira_lev_m": 10
+      },
+      "cambios": {
+        "mira": "tronco.fila",
+        "dist_m": 100,
+        "azimut": 80,
+        "elevacion": 40
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 5,
+      "quita": [
+        "mira_lev_m"
+      ],
+      "por": "mejoras aprobadas: escenas 5 y 12 más cerca; captions con el cierre c3",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          1.0,
+          -1.4
+        ],
+        "dist_m": 165,
+        "azimut": 83,
+        "elevacion": 45,
+        "mira_lev_m": 10
+      },
+      "cambios": {
+        "mira": "tronco.fila",
+        "dist_m": 110,
+        "azimut": 84,
+        "elevacion": 40
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 12,
+      "quita": [
+        "al"
+      ],
+      "por": "mejoras aprobadas: escenas 5 y 12 más cerca; captions con el cierre c3",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": null,
+        "mira": [
+          0,
+          0
+        ],
+        "mira_lev_m": 11,
+        "dist_m": 48,
+        "azimut": 262,
+        "elevacion": 14,
+        "al": "fin"
+      },
+      "cambios": {
+        "dice": "ellos bajan en círculos",
+        "mira": [
+          0,
+          0
+        ],
+        "mira_lev_m": 7,
+        "dist_m": 30,
+        "azimut": 262,
+        "elevacion": 14
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "mejoras aprobadas: escenas 5 y 12 más cerca; captions con el cierre c3",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Palo Volador de Joyabaj, Guatemala · Parte 3 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nEn la punta del palo gira un carrete de madera con el mecate de ixte enrollado; el esquema de la UVG le pone un marco de 4 maderas de 1 m. Cuando los voladores se lanzan, el lazo se desenrolla y bajan en círculos: la UVG midió unas 27 vueltas en un descenso en 2024. Lo que vuela en Joyabaj no es papel ni aserrín: es la gente.\n\n#Guatemala #PaloVolador #Joyabaj #Quiche #tradiciones",
+        "instagram": "Palo Volador de Joyabaj, Guatemala · Parte 3 de 3\nEmpieza por la Parte 1, fijada en mi perfil.\n\nTodo empieza con el ritual del Fuego Sagrado, que pide a la naturaleza el árbol adecuado; entre decenas de hombres lo llevan al centro del parque. En la fiesta del 14 y 15 de agosto, dentro de una feria de 8 días, los voladores suben a la punta, se atan al mecate de ixte enrollado en el carrete y se lanzan: el lazo se desenrolla, el marco gira y bajan en círculos. La UVG midió unas 27 vueltas en un descenso en 2024.\n\nLo que vuela en Joyabaj no es papel ni aserrín: es la gente.\n\n#Guatemala #PaloVolador #Joyabaj #Quiche #tradiciones",
+        "facebook": "Palo Volador de Joyabaj, Guatemala · Parte 3 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nDel Fuego Sagrado en el monte al centro de la plaza: el palo queda de pie, los voladores suben, se atan al mecate de ixte enrollado en la punta y bajan girando mientras el lazo se desenrolla. La UVG midió unas 27 vueltas en un descenso en 2024. Lo que vuela en Joyabaj no es papel ni aserrín: es la gente."
+      },
+      "cambios": {
+        "tiktok": "Palo Volador de Joyabaj, Guatemala · Parte 3 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nEn la punta del palo gira un carrete de madera con el mecate de ixte enrollado; el esquema de la UVG le pone un marco de 4 maderas de 1 m. Cuando los voladores se lanzan, el lazo se desenrolla y bajan en círculos: la UVG midió unas 27 vueltas en un descenso en 2024. Y la gente de Joyabaj mira hacia arriba hasta que tocan el suelo.\n\n#Guatemala #PaloVolador #Joyabaj #Quiche #tradiciones",
+        "instagram": "Palo Volador de Joyabaj, Guatemala · Parte 3 de 3\nEmpieza por la Parte 1, fijada en mi perfil.\n\nTodo empieza con el ritual del Fuego Sagrado, que pide a la naturaleza el árbol adecuado; entre decenas de hombres lo llevan al centro del parque. En la fiesta del 14 y 15 de agosto, dentro de una feria de 8 días, los voladores suben a la punta, se atan al mecate de ixte enrollado en el carrete y se lanzan: el lazo se desenrolla, el marco gira y bajan en círculos. La UVG midió unas 27 vueltas en un descenso en 2024.\n\nY la gente de Joyabaj mira hacia arriba hasta que tocan el suelo.\n\n#Guatemala #PaloVolador #Joyabaj #Quiche #tradiciones",
+        "facebook": "Palo Volador de Joyabaj, Guatemala · Parte 3 de 3. Empieza por la Parte 1, fijada en mi perfil.\n\nDel Fuego Sagrado en el monte al centro de la plaza: el palo queda de pie, los voladores suben, se atan al mecate de ixte enrollado en la punta y bajan girando mientras el lazo se desenrolla. La UVG midió unas 27 vueltas en un descenso en 2024. Y la gente de Joyabaj mira hacia arriba hasta que tocan el suelo."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 17,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "El lazo se desenrolla vuelta a vuelta. Y la gente de Joyabaj mira hacia arriba hasta que tocan el suelo.",
+        "final": "Y la gente de Joyabaj mira hacia arriba hasta que tocan el suelo."
+      },
+      "cambios": {
+        "texto": "El lazo se desenrolla vuelta a vuelta. Y la gente de Joyabaj mira hacia arriba hasta que tocan el suelo.",
+        "final": "Y la gente de Joyabaj mira hacia arriba hasta que tocan el suelo."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "quita": [],
+      "por": "mejora 3C11 esc. 4-5: cargadores de trasladopalo legibles a 100-120 m (escala_gente del constructor)",
+      "elemento": "mundos.monte.tronco",
+      "antes": {
+        "escala_gente": 1.6
+      },
+      "cambios": {
+        "escala_gente": 2.2
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 9,
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 190
+      },
+      "cambios": {
+        "azimut": 180
+      },
+      "quita": [],
+      "por": "M3D5: el subtítulo caía sobre el pavimento claro (2.9:1); azimut sugerido"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": null,
+      "elemento": "mundos.pais.ubic",
+      "antes": {
+        "tipo": null,
+        "departamento": null
+      },
+      "cambios": {
+        "tipo": "ubicacion",
+        "departamento": "GT14"
+      },
+      "quita": [],
+      "por": "usuario 2026-12-09: el dónde con los 22 departamentos (opción A)"
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 3,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "joyabaj",
+        "dist_km": 160,
+        "azimut": 0,
+        "elevacion": 55
+      },
+      "cambios": {
+        "mira": [
+          -90.25,
+          15.25
+        ],
+        "dist_km": 1000,
+        "azimut": 0,
+        "elevacion": 78
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 3,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": null,
+        "al": "fin",
+        "mira": "joyabaj",
+        "dist_km": 90,
+        "azimut": 10,
+        "elevacion": 50,
+        "para": null
+      },
+      "cambios": {
+        "dice": "Joyabaj",
+        "al": "inicio",
+        "mira": [
+          -90.25,
+          15.25
+        ],
+        "dist_km": 1000,
+        "azimut": 0,
+        "elevacion": 78,
+        "para": true
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 3,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "camara:2",
+      "antes": null,
+      "cambios": {
+        "al": "fin",
+        "mira": [
+          -90.95,
+          14.72
+        ],
+        "dist_km": 230,
+        "azimut": 0,
+        "elevacion": 62
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 3,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "eventos:1",
+      "antes": null,
+      "cambios": {
+        "tipo": "mapear",
+        "pieza": "ubic",
+        "accion": "encender",
+        "unidades": [
+          "gt14"
+        ],
+        "dice": "Joyabaj",
+        "dur": 0.8
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 3,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "Joyabaj, Quiché"
+      },
+      "cambios": {
+        "dice": "fiesta"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 3,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "marcas:1",
+      "antes": null,
+      "cambios": {
+        "lugar": "ubic.gt14",
+        "texto": "Quiché",
+        "dice": "Joyabaj",
+        "hasta_dice": "fiesta"
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "escena": 3,
+      "quita": [],
+      "por": "usuario 2026-12-09: país → departamento → punto (opción A)",
+      "elemento": "marcas:0",
+      "antes": {
+        "dice": "Joyabaj, Quiché",
+        "texto": "Joyabaj, Quiché"
+      },
+      "cambios": {
+        "dice": "fiesta",
+        "texto": "Joyabaj"
+      }
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c3",
+    "por": "usuario"
+  },
+  "id": "video3d-palo-volador-joyabaj",
+  "slug": "palo-volador-joyabaj",
+  "tema": "El Palo Volador de Joyabaj, Quiché: el palo, la cuerda enrollada que se desenrolla y los voladores que bajan girando, la danza y su fecha (feria de agosto)",
+  "fecha": "2026-12-09",
+  "paleta": "jacaranda",
+  "musica": "jacaranda-1",
+  "desde": "sesiones/video3d-barriletes-sumpango",
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 128.2,
+  "creditos_voz": 1821.82
+}

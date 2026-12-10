@@ -1,0 +1,130 @@
+{
+ "tipo": "catedralobra",
+ "clase": "pieza",
+ "cuando": "catedral colonial EN OBRA por fases (cimientos, muros con andamios y polea, estreno sin campanarios, torres) junto a una plaza de tierra",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la fachada, al pie (un lugar del mundo o [x, y] en metros en un esquema). La plaza queda delante (hacia `rumbo`) y el lugar ocupa un círculo de 112 m con centro 22 m delante de la fachada: va mejor en la receta campo o plaza sin `ambiente` en 130 m a la redonda"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [0, 360],
+   "defecto": 180,
+   "descripcion": "hacia dónde mira la fachada y queda la plaza (grados; 0 = este, 90 = norte; 180 = la catedral al oriente de la plaza, mirando al poniente). La puerta lateral, el taller de los canteros y el andamio largo quedan a la derecha de quien mira la fachada (v negativo); el palacio arzobispal, a la izquierda. De frente: azimut = rumbo + 90, elevación 10–22°, dist_m 60–120 (con mira «fachada»); en tres cuartos, con el taller: azimut ≈ rumbo + 60, dist_m 90–130; la polea y el torno de cerca: mira «andamio», dist_m 18–35; las torres: mira «campanarios», dist_m 50–90; todo el lugar desde arriba: dist_m 220–260, elevación 40–55°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [0.6, 2],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = fachada de 35 m de ancho y 16.4 m a la cornisa, nave de 54 m, cúpula a 33 m, torres a 31 m, plaza de 94 × 100 m: una maqueta, no a escala, y nunca la altura ni las medidas del templo real)"
+  },
+  "obra": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [0, 1],
+   "defecto": 1,
+   "descripcion": "la fase de la obra cuando ningún evento `fase` escribió «obra» (la fase manda: con un `fase` sobre esta pieza y nombre «obra» vale lo que diga el evento). 0 = cimientos (la planta a ras del suelo, zanjas, tierra removida, las criptas abovedadas); 0.4 = muros y pilares a media altura (6 m) con andamios, la cabria con su polea, obreros, canteros y la carreta; 0.56–0.66 = los muros llegan arriba, se cierran las bóvedas, el cimborrio y la cúpula, y se desarma el andamio; 0.7 = estrenada SIN campanarios ni espadaña, sin andamios ni obreros, los vecinos entran por la puerta lateral; 0.72–0.95 = suben los campanarios (con su andamio y cuatro obreros); 0.88–0.98 = la espadaña; 1 = completa. Para contarla: `obra` 0 y eventos `fase` {pieza, nombre: «obra», de, a, dur} 0 → 0.4, 0.4 → 0.7, 0.7 → 1, cada uno en su frase. Entre 0.7 y 0.72 la obra está parada (nadie trabaja)"
+  },
+  "obreros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [0, 30],
+   "defecto": 14,
+   "descripcion": "obreros genéricos, sin rostro, en este orden: 1 empuja el torno de la polea, 2 cantero que labra, 3 carga la piedra labrada al gancho, 4 asienta piedra en lo alto del andamio de la fachada, 5 otro en el torno, 6 cantero, 7 albañil, 8 descarga la carreta, 9 albañil en el andamio del costado, 10 maestro de obra (habla), 11 cantero, 12 carga, 13 albañil, 14 en la cal; y así hasta 30. Solo mientras hay obra (fase < 0.66) y, con los campanarios (0.72–0.975), los cuatro primeros en su andamio. El número no es un dato: no atribuir cuántos trabajaban. De noche, un vigilante junto a su fogata"
+  },
+  "carretas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [0, 3],
+   "defecto": 1,
+   "descripcion": "carretas de dos ruedas macizas cargadas de bloques de piedra, cada una tirada por dos de las `mulas` (si quedan), con su carretero al lado; entran por el camino de la plaza y se detienen junto a la piedra en bruto en `llegada_s`. Genéricas: ninguna fuente dice cómo llegaba la piedra (no atribuir; la voz no lo dice)"
+  },
+  "mulas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [0, 4],
+   "defecto": 2,
+   "descripcion": "mulas en total: primero tiran de las carretas (dos por carreta); las que sobran van de carga, con un bloque de piedra en angarillas a cada lado y su arriero, detrás de la carreta. Patas al paso según lo recorrido"
+  },
+  "vecinos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [0, 30],
+   "defecto": 12,
+   "descripcion": "vecinos genéricos: antes del estreno (fase < 0.68) pasean por la plaza o miran la obra; desde el estreno entran en fila por la PUERTA LATERAL (no por el centro de la fachada) y desaparecen al cruzarla. De noche, la mitad"
+  },
+  "casas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [0, 12],
+   "defecto": 8,
+   "descripcion": "ranchos de paja (bajareque o adobe, con su fogón y su humo) y casas de teja enlucidas en las orillas de la plaza y alguno dentro, todos mirando a la plaza. Proporción ilustrativa, no un dato"
+  },
+  "arzobispal_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [0, 1],
+   "defecto": 0,
+   "descripcion": "la fase desde la que se ve el palacio arzobispal (bajo, de una planta, cuatro alas de teja alrededor de un patio, al lado izquierdo de la catedral mirando la fachada): 0 = siempre; p. ej. 0.7 = sube por hiladas al pasar el estreno. Ninguna fuente dice que estuviera en pie al empezar la obra: con la frase de los cimientos, súbelo"
+  },
+  "llegada_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [0, 60],
+   "defecto": 6,
+   "descripcion": "el segundo en que la carreta (y las mulas de carga detrás) se detienen junto a la piedra en bruto; antes van entrando a paso de bestia por la plaza (que caiga en la frase que las muestra)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [0, 100000],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el tono de cada hilada y de cada tablón, qué casa es rancho o de teja y sus medidas, dónde caen las matas y los árboles, y el ritmo de cada quien"
+  }
+ },
+ "escalas": ["esquema"],
+ "motores": ["three"],
+ "usa": ["persona"],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {"mira": "fachada", "azimut": 235, "elevacion": 16, "dist": 75},
+ "ejemplo": {
+  "id": "catedral",
+  "tipo": "catedralobra",
+  "lugar": [0, 0],
+  "rumbo": 180,
+  "tamano": 1,
+  "obra": 0.4,
+  "obreros": 14,
+  "carretas": 1,
+  "mulas": 2,
+  "vecinos": 12,
+  "casas": 8,
+  "arzobispal_desde": 0,
+  "llegada_s": 6,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la catedral genérica en planta de cruz latina: fachada sobria con zócalo, pilastras, cornisa media y alta, tres ingresos con su marco y su clave, ventana del coro; bases de las dos torres; naves con contrafuertes y ventanas altas; brazos del crucero; ábside de medio octágono",
+  "por fases: cimientos a ras del suelo con sus zanjas y la tierra removida, y las criptas abovedadas; muros y pilares que suben por hiladas; el muro alto de la nave mayor; bóveda de cañón de la nave y del crucero, terrados de las naves bajas, cimborrio octogonal con ventanas, cúpula y linterna",
+  "los dos campanarios (cuerpo de campanas con sus pilares, campanas, cornisa, tambor octogonal, cupulín y linterna con una cruz chica) y la espadaña con tres vanos, sus campanas, su frontón y su cruz, más dos remates en las esquinas; forma genérica",
+  "andamios de madera en la fachada y en los dos costados: pies derechos, mechinales, largueros, barandas, tablones de tonos distintos, riostras y escaleras de mano, nivel a nivel; y el de cada campanario",
+  "la cabria de dos patas con su polea y su cuerda, el viento a una estaca, la piedra colgada del gancho y el torno de barras",
+  "el taller: cobertizo de paja de los canteros con los bloques que labran y sus lascas, la piedra en bruto amontonada, pilas de piedra labrada, la artesa de la cal, el montón de arena, maderos, cántaros y la fogata del vigilante",
+  "la carreta de ruedas macizas cargada de bloques con su tiro de mulas y su carretero, y mulas de carga con piedra en angarillas y su arriero",
+  "la plaza de tierra apisonada con sus calles y las rodadas de la carreta; ranchos de paja y casas de teja enlucidas con zócalo, puertas y ventanas enrejadas, fogones con humo",
+  "el palacio arzobispal bajo, de una planta: cuatro alas de teja alrededor de un patio con su árbol, portón y ventanas enrejadas hacia la plaza",
+  "árboles y matas de zacate fuera de la plaza",
+  "obreros (torno, canteros, cargadores, albañiles en el andamio, maestro de obra, la cal) y vecinos que pasean, miran la obra o entran en fila por la puerta lateral",
+  "de noche: las ventanas y puertas de la catedral estrenada, las puertas de los ranchos, las ventanas del palacio, los fogones y la fogata del vigilante encendidos"
+ ],
+ "animado": "la fase «obra» (la escribe el evento `fase`) sube los muros por hiladas de 0.8 m, levanta y desarma los andamios, cierra bóvedas y cúpula y, al final, sube los campanarios y la espadaña; dos o tres obreros empujan las barras del torno, que gira mientras la piedra sube colgada de la polea (ciclo de 18 s: sube, se asienta, el gancho baja y otro bloque se amarra); la punta de la cabria sigue al muro; cargadores llevan la piedra labrada al gancho al compás de la polea; canteros que labran; albañiles en el nivel más alto del andamio; la carreta y las mulas entran y frenan hasta detenerse en llegada_s (patas y ruedas según lo recorrido); vecinos que pasean o, desde el estreno, entran en fila por la puerta lateral; humo de los fogones; de noche las luces tiemblan",
+ "gente": true,
+ "distancia_m": [15, 250],
+ "caja_m": [224, 224, 34],
+ "poses": ["empujar", "hachar", "cargar", "atender", "hablar", "de_pie", "caminar"]
+}

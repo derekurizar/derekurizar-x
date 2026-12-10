@@ -249,8 +249,19 @@
         }
 
         // ================= el pueblo: calles, plaza, iglesia, casas, solares
-        const suelos = nueva(), muros = nueva(), techos = nueva(), huecos = nueva(), focos = nueva();
-        const brillos = [], humos = [];
+        const suelos = nueva(), muros = nueva(), techos = nueva(), huecos = nueva(), focos = nueva(), luces = nueva();
+        const brillos = [], humos = [], LN = noche && p.ventanas;
+        // de noche (b2): lo que la luz de una ventana, una puerta o el farol pinta en el muro y en el suelo, en una malla que
+        // SUMA (aditiva) y emite: el borde en negro no suma nada. Así el pueblo se recorta bajo la lluvia a 300–700 m.
+        const negro = new THREE.Color(0, 0, 0);
+        const lavado = (P, cs) => { const q = luces.pos.length / 3;
+          P.forEach((v, i) => { luces.pos.push(v[0], v[1], v[2]); luces.col.push(cs[i].r, cs[i].g, cs[i].b); }); luces.idx.push(q, q + 1, q + 2, q, q + 2, q + 3); };
+        const charco = (B, s, t, R, k) => {     // centro, un anillo a 0.4 R con 0.38 k y el borde en negro: cae suave, no un disco
+          const q = luces.pos.length / 3, c0 = cLuz.clone().multiplyScalar(k), c1 = cLuz.clone().multiplyScalar(k * 0.38), n = 18;
+          luces.pos.push(...B.F(s, t, 0.14)); luces.col.push(c0.r, c0.g, c0.b);
+          for (const [f, c] of [[0.4, c1], [1, negro]]) for (let i = 0; i < n; i++) { const a = TAU * (i + 0.5 * f) / n; luces.pos.push(...B.F(s + f * R * Math.cos(a), t + f * R * Math.sin(a), 0.14)); luces.col.push(c.r, c.g, c.b); }
+          for (let i = 0; i < n; i++) { const j = (i + 1) % n, a1 = q + 1 + i, b1 = q + 1 + j, a2 = q + 1 + n + i, b2 = q + 1 + n + j;
+            luces.idx.push(q, a1, b1, a1, a2, b2, a1, b2, b1); } };
         // el marco de un edificio: s a lo largo de `ang` (radianes en el plano local), t a su izquierda
         const marco = (cu, cv, ang) => {
           const a = ang + r, ax = Math.cos(a), ay = Math.sin(a), [cx, cy] = W2(cu, cv), y0 = ctx.suelo(cx, cy);
@@ -379,7 +390,25 @@
           cara(pr ? focos : huecos, [F(sP, -1.3, 0.6), F(sP, 1.3, 0.6), F(sP, 1.3, 4.3), F(sP, -1.3, 4.3)], pr ? cLuz.clone().multiplyScalar(0.8) : cHueco, refP);
           cara(pr ? focos : huecos, [F(sP, -0.5, 5.2), F(sP, 0.5, 5.2), F(sP, 0.5, 6.1), F(sP, -0.5, 6.1)], pr ? cLuz.clone().multiplyScalar(0.7) : cHueco, refP);
           if (pr) { brillos.push(F(-L - 1.6, 0, 2.4)); brillos.push(F(-L - 1.4, 0, 5.6)); }
-          for (const sc of [-5.6, 0, 5.6]) for (const sg of [1, -1]) vano(B, sg * Wn, sg, sc - 0.4, sc + 0.4, 4.6, 5.7, pr && hz(Math.round(sc) + sg, 90) < 0.7);
+          for (const sc of [-5.6, 0, 5.6]) for (const sg of [1, -1]) vano(B, sg * Wn, sg, sc - 0.4, sc + 0.4, 4.6, 5.7, pr);
+          if (pr) {                                                   // b2: la fachada bañada de luz cálida desde la puerta, y el atrio
+            const sW = sP - 0.03, tW = Wn + 0.7, yT = yR + 3.6, cB = cLuz.clone().multiplyScalar(0.42), cE = cLuz.clone().multiplyScalar(0.13), cA = cLuz.clone().multiplyScalar(0.05);
+            lavado([F(sW, -tW, -0.3), F(sW, 0, -0.3), F(sW, 0, yT), F(sW, -tW, yT)], [cE, cB, cA, negro]);
+            lavado([F(sW, 0, -0.3), F(sW, tW, -0.3), F(sW, tW, yT), F(sW, 0, yT)], [cB, cE, negro, cA]);
+            charco(B, -L - 5.5, 0, 10, 0.4);
+            for (const sg of [1, -1]) charco(B, 0, sg * (Wn + 3.2), 7, 0.16);
+          }
+        }
+
+        // ---- b2: el farol de la plaza (poste de madera y linterna; de noche, encendido, con su halo y su charco de luz)
+        { const B = marco(-4, -12, 0), F = B.F;
+          caja(muros, B, -0.45, 0.45, -0.45, 0.45, -0.2, 0.35, cZocalo);
+          tubo(solido, F(0, 0, 0.3), F(0, 0, 3.5), 0.12 * M, 12, cMadera);
+          caja(solido, B, -0.36, 0.36, -0.36, 0.36, 3.35, 3.47, cMadera);
+          caja(LN ? focos : huecos, B, -0.26, 0.26, -0.26, 0.26, 3.47, 4.12, LN ? cLuz : cHueco);
+          for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) caja(solido, B, a * 0.29 - 0.03, a * 0.29 + 0.03, b * 0.29 - 0.03, b * 0.29 + 0.03, 3.47, 4.12, cMadera);
+          cono(solido, F(0, 0, 4.12), 0.5 * M, 0.45 * M, 12, cMadera.clone().multiplyScalar(0.85));
+          if (LN) { brillos.push(F(0, 0, 3.8)); brillos.push(F(0, 0, 3.8)); charco(B, 0, 0, 12, 0.42); }
         }
 
         // ---- el árbol grande de la plaza
@@ -427,7 +456,7 @@
         }
         // m306: cada casa es un GRUPO de vértices (malla.marcarGrupo) en las mallas que la forman: un evento (alud) la hunde y
         // le apaga las ventanas por ctx.faldas[id] sin rehacer nada
-        const casasPub = [], brG = [], ACCS = [muros, techos, huecos, focos, solido];
+        const casasPub = [], brG = [], ACCS = [muros, techos, huecos, focos, solido, luces];
         puestas.forEach((c, ic) => {
           const ini = ACCS.map((a) => a.pos.length / 3), nb = brillos.length;
           dibujarCasa(c);
@@ -448,11 +477,18 @@
             cara(muros, [F(-L, sg * (Wd + 0.02), yy), F(L, sg * (Wd + 0.02), yy), F(L, sg * (Wd + 0.02), yy + 0.1), F(-L, sg * (Wd + 0.02), yy + 0.1)], cMadera, sg > 0 ? B.T : neg(B.T));
           const yR = techo(B, L, Wd, Hw, paja, corredor ? 0.25 : (paja ? 0.8 : 0.5), (paja ? cPaja : cTeja).clone().multiplyScalar(0.92 + 0.14 * hz(k, 124)), cm);
           // puerta y ventana en el frente (t = +Wd); otra ventana atrás
-          const sD = (hz(k, 125) - 0.5) * (L - 1.0), luzOn = noche && p.ventanas && hz(k, 126) < 0.7;
+          const sD = (hz(k, 125) - 0.5) * (L - 1.0), luzOn = LN && hz(k, 126) < 0.82;
           vano(B, Wd, 1, sD - 0.48, sD + 0.48, 0.4, 2.0, false);
           const sV = sD > 0 ? sD - 1.6 : sD + 1.6;
           if (Math.abs(sV) < L - 0.5) vano(B, Wd, 1, sV - 0.35, sV + 0.35, 1.2, 1.75, luzOn);
-          if (luzOn && hz(k, 127) < 0.5) { cara(focos, [F(sD - 0.48, Wd + 0.05, 0.4), F(sD + 0.48, Wd + 0.05, 0.4), F(sD + 0.48, Wd + 0.05, 2.0), F(sD - 0.48, Wd + 0.05, 2.0)], cLuz.clone().multiplyScalar(0.55), B.T); brillos.push(F(sD, Wd + 0.7, 1.1)); }
+          const puertaOn = luzOn && hz(k, 127) < 0.65;
+          if (puertaOn) { cara(focos, [F(sD - 0.48, Wd + 0.05, 0.4), F(sD + 0.48, Wd + 0.05, 0.4), F(sD + 0.48, Wd + 0.05, 2.0), F(sD - 0.48, Wd + 0.05, 2.0)], cLuz.clone().multiplyScalar(0.55), B.T); brillos.push(F(sD, Wd + 0.7, 1.1)); }
+          if (luzOn) {                                                  // b2: el frente bañado alrededor de la luz y su charco en la calle
+            const tW = Wd + 0.07, sc = puertaOn ? sD : clamp(sV, -L, L), cC = cLuz.clone().multiplyScalar(puertaOn ? 0.26 : 0.18), cE = cLuz.clone().multiplyScalar(0.05), cA = cLuz.clone().multiplyScalar(0.03);
+            lavado([F(-L, tW, 0.4), F(sc, tW, 0.4), F(sc, tW, Hw), F(-L, tW, Hw)], [cE, cC, cA, negro]);
+            lavado([F(sc, tW, 0.4), F(L, tW, 0.4), F(L, tW, Hw), F(sc, tW, Hw)], [cC, cE, negro, cA]);
+            charco(B, sc, Wd + 2.2, puertaOn ? 4.6 : 3.6, puertaOn ? 0.32 : 0.22);
+          }
           vano(B, -Wd, -1, -0.3, 0.3, 1.25, 1.7, false);
           if (corredor) {                                                              // corredor de horcones con su alero
             const tE = Wd + 2.0, yE = 2.15, dth = 0.3;
@@ -487,6 +523,8 @@
         poner(veg, {}, 3);
         poner(huecos, { desfase: 2 }, 3);
         const matFoc = malla.material({ desfase: 3, grupos: focos.grp ? Math.max(...focos.grp, 0) : 0 }); malla.poner(focos, matFoc, 4); if (focos.grp) matsCasa.push(matFoc); matFoc.uniforms.uBrillo.value = noche ? 1.7 : 1;
+        if (luces.pos.length) { malla.marcarLuz(luces, 0, 1); const matL = malla.material({ aditivo: true, desfase: 4, luz: true, grupos: luces.grp ? Math.max(...luces.grp, 0) : 0 });
+          malla.poner(luces, matL, 5); if (luces.grp) matsCasa.push(matL); }
 
         // ================= lo que se mueve: brillos de las ventanas, humo y lluvia (shaders con uT)
         const uPx = { value: 1 }, uT = { value: 0 };
@@ -496,9 +534,9 @@
           brillos.forEach((b, i) => { pos.set(b, i * 3); fa[i] = hz(i, 140); });
           g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("aF", new THREE.BufferAttribute(fa, 1));
           g.setAttribute("aOn", new THREE.BufferAttribute(new Float32Array(brillos.length).fill(1), 1));   // m306: la casa que el lodo tapa se apaga
-          matB = new THREE.ShaderMaterial({ uniforms: { uPx, uT, uTam: { value: 3.6 * M }, cA: { value: cLuz.clone() } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-            vertexShader: "uniform float uPx, uTam, uT; attribute float aF, aOn; varying float vA; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = aOn > 0.01 ? clamp(uTam * uPx / max(1e-3, -mv.z), 1.5, 26.0) : 0.0; vA = aOn * (0.8 + 0.12 * sin(uT * 7.3 + aF * 40.0) + 0.08 * sin(uT * 2.9 + aF * 17.0)); }",
-            fragmentShader: sRGB + "uniform vec3 cA; varying float vA; void main(){ float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0) discard; float a = 0.5 * vA * exp(-r * r * 4.5); gl_FragColor = vec4(srgb(cA) * a, a); }" });
+          matB = new THREE.ShaderMaterial({ uniforms: { uPx, uT, uTam: { value: (noche ? 5.4 : 3.6) * M }, cA: { value: cLuz.clone() } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+            vertexShader: "uniform float uPx, uTam, uT; attribute float aF, aOn; varying float vA; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = aOn > 0.01 ? clamp(uTam * uPx / max(1e-3, -mv.z), 2.0, 34.0) : 0.0; vA = aOn * (0.8 + 0.12 * sin(uT * 7.3 + aF * 40.0) + 0.08 * sin(uT * 2.9 + aF * 17.0)); }",
+            fragmentShader: sRGB + "uniform vec3 cA; varying float vA; void main(){ float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0) discard; float a = 0.72 * vA * exp(-r * r * 4.5); gl_FragColor = vec4(srgb(cA) * a, a); }" });
           const m = new THREE.Points(g, matB); m.frustumCulled = false; m.renderOrder = 9; scene.add(m);
           matB.userData.aOn = g.attributes.aOn;
         }

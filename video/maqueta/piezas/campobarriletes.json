@@ -1,0 +1,144 @@
+{
+ "tipo": "campobarriletes",
+ "clase": "pieza",
+ "cuando": "cancha de pueblo con UN barrilete gigante de papel de china de pie sobre parales y público lejos: se arma, se levanta, ondea al viento o se quiebra y cae",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la cancha (un lugar del mundo, o [x, y] en metros en un esquema). El barrilete grande queda 20 m detrás del centro (u = −20), el público delante (u ≈ +16…+32) y en las gradas (u ≈ +37…+42); el muro, al fondo (u = −44). Va mejor en una receta llana sin `ambiente` en 70 m a la redonda"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde mira la cara del barrilete (grados; 0 = este, 90 = norte): ahí quedan el público y las gradas; el muro, del lado contrario. De frente: mira «<id>.barrilete», azimut = rumbo + 90, elevación 8–20°, dist_m 35–60; el lienzo tendido (armar): mira «<id>.borde», elevación 30–50°, dist_m 25–40; la caña que se parte: mira «<id>.cana-rota», azimut = rumbo + 90 + 150…200 (desde atrás), dist_m 12–20; toda la cancha: elevación 30–45°, dist_m 110–150"
+  },
+  "diametro_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    2,
+    22
+   ],
+   "defecto": 20,
+   "descripcion": "el diámetro del lienzo del grande (m); su borde de abajo queda a 1.2 m del suelo. Forma redonda genérica: no afirma que todos sean círculos perfectos"
+  },
+  "fondo": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 3,
+   "descripcion": "barriletes menores (30–45 % del grande) de pie sobre sus parales, a los lados y un poco detrás, con otros colores"
+  },
+  "publico": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "cuánto público (0 = nadie; 1 = ≈ 60 de pie en grupos delante, 8 que caminan y 30 sentados en las gradas). Ilustrativo: no cuenta a nadie; siempre lejos de donde cae el barrilete"
+  },
+  "levantado": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "la fase levantar cuando ningún evento la nombra (0 = tendido boca abajo con la estructura encima; 1 = de pie). Con un evento `fase` (pieza: <id>, nombre: levantar, de 0 a 1) el izado se anima"
+  },
+  "viento": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.3,
+   "descripcion": "la fase viento cuando ningún evento la nombra: cuánto se infla el lienzo y ondean los flecos (0 = quieto). Con un evento `fase` nombre viento, manda el evento (0 antes de que llegue)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el diseño de colores de cada lienzo (pétalos, zigzag, sectores, giro), los tamaños de los menores, las casas tras el muro y dónde se para cada quien"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "barrilete",
+  "azimut": 0,
+  "elevacion": 14,
+  "dist": 62
+ },
+ "ejemplo": {
+  "id": "barriletes",
+  "tipo": "campobarriletes",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 270,
+  "diametro_m": 20,
+  "fondo": 3,
+  "publico": 0.7,
+  "levantado": 1,
+  "viento": 0.4,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "cancha de fútbol municipal: pasto en franjas, desgaste de tierra en las áreas, líneas de cal (rectángulo, media cancha, círculo central, áreas, punto penal) y la orilla de tierra",
+  "dos porterías con postes, travesaño, marco de atrás y red",
+  "gradas bajas de cemento de tres escalones con su canto y pasillos, del lado del público",
+  "un muro genérico al fondo: tapia enlucida con pilastras, zócalo y remate; detrás, casas del pueblo con techo de teja y árboles",
+  "EL barrilete gigante: lienzo redondo de pliegos de papel de china en un diseño de colores genérico (centro, pétalos, zigzag, sectores, banda), forro por detrás, lazo de pita en el borde y flecos de colores",
+  "su estructura de caña o bambú por detrás: 16 rayos, tres anillos amarrados y la cruz; y dos parales de tronco y uno de bambú con travesaños, sin anclaje dibujado",
+  "0–4 barriletes menores de pie sobre sus parales, con otros colores",
+  "barrileteros junto al barrilete (de cuclillas atando el borde mientras está tendido) y el público a distancia: de pie en grupos, caminando y sentado en las gradas",
+  "de noche: las ventanas de las casas tras el muro encendidas (nada de lámparas ni reflectores)"
+ ],
+ "animado": "fases: armar (el lazo del borde se ata en orden con el lienzo tendido boca abajo y la gente de cuclillas), levantar (de tendido a de pie girando sobre su borde de abajo; la gente se aparta a los costados), viento (el lienzo se infla entre el centro y el borde y los flecos ondean; también en los menores), quebrar (una caña de la estructura se dobla y se parte y el barrilete cae hacia adelante sobre la cancha vacía); con viento > 0 los flecos se mueven solos; público que camina y conversa",
+ "gente": true,
+ "distancia_m": [
+  12,
+  160
+ ],
+ "caja_m": [
+  98,
+  136,
+  24
+ ],
+ "poses": [
+  "cuclillas",
+  "de_pie",
+  "hablar",
+  "gesticular",
+  "caminar",
+  "sentado"
+ ]
+}

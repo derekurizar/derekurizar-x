@@ -1,7 +1,7 @@
 {
  "tipo": "coberturaceldas",
  "clase": "pieza",
- "cuando": "la cobertura de un área año por año (pérdida de bosque por celdas): cada celda brilla por su cobertura y se apaga el año que la pierde",
+ "cuando": "cobertura por celdas año por año (pérdida de copa, Hansen): en pais celdas que se apagan; en ciudad, árboles 3D por celda que caen el año de la pérdida",
  "parametros": {
   "datos": {
    "tipo": "texto",
@@ -95,10 +95,33 @@
    ],
    "defecto": 1.5,
    "descripcion": "el grosor de la línea del contorno («resaltar» lo engruesa)"
+  },
+  "arboles": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "solo en escala ciudad: árboles 3D en cada celda con copa, más o menos según su cobertura del año base; el año de la pérdida caen y se encogen (false = solo el suelo de las celdas)"
+  },
+  "arboles_por_celda": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    40
+   ],
+   "defecto": 16,
+   "descripcion": "solo en ciudad: cuántos árboles lleva una celda con copa llena (una de media copa, la mitad); ilustrativo, no es un conteo"
+  },
+  "evitar_edificios": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "solo en ciudad: los árboles no pisan edificios ni calles del set y el suelo sin copa queda transparente (la ciudad de hoy); false = el terreno entero de las celdas (antes de la ciudad)"
   }
  },
  "escalas": [
-  "pais"
+  "pais",
+  "ciudad"
  ],
  "motores": [
   "three"
@@ -125,9 +148,16 @@
   "brillo de cada celda según su cobertura del año base",
   "lo perdido apagado en un tono oscuro tenue",
   "destello breve el año de la pérdida",
-  "marco fino de cada celda y suelo visible entre celdas"
+  "marco fino de cada celda y suelo visible entre celdas",
+  "en ciudad: el suelo de cada celda pegado al relieve (copa, tierra donde se perdió, pasto donde no había)",
+  "en ciudad: árboles 3D por celda en tres siluetas genéricas (redonda, extendida, cónica), con sombra de contacto",
+  "en ciudad: con evitar_edificios, árboles solo fuera de edificios y calles del set",
+  "en ciudad: copas de árboles por celda",
+  "en ciudad: tierra de celdas perdidas",
+  "en ciudad: contorno de la caja",
+  "en ciudad: celdas que destellan el año de la pérdida"
  ],
- "animado": "el año corre de `anio` a `anio_fin` entre corre_desde y corre_hasta: cada celda apaga lo que perdió ese año con un destello; «resaltar» aviva las celdas y engruesa el contorno",
+ "animado": "el año corre de `anio` a `anio_fin` entre corre_desde y corre_hasta (o lo mueve correranios): cada celda apaga lo que perdió ese año con un destello; en ciudad las copas de sus árboles se mecen todo el tramo y, el año de la pérdida, caen hacia un lado, destellan y se encogen hasta dejar tierra; «resaltar» aviva las celdas, los árboles y el contorno",
  "gente": false,
  "distancia_m": [
   40000,
@@ -135,5 +165,11 @@
  ],
  "publica": [
   "centro"
- ]
+ ],
+ "nivel_ciudad": "escenario",
+ "distancia_ciudad_m": [
+  300,
+  1600
+ ],
+ "nota_nivel": "`nivel` es el de pais (fondo); en ciudad con `arboles` cada celda viva sale en `_cosas` como «arboleda» de nivel escenario, animada, con su `contiene` y a 300–1600 m (M3D15–M3D18)"
 }

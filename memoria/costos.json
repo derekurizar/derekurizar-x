@@ -8331,6 +8331,3734 @@
       "entrega": "videos3d/2026-11-30-sismo-tiquisate",
       "minutos_pieza": 165.3,
       "registrado": "2026-11-30"
+    },
+    {
+      "pieza": "video3d-aguas-negras",
+      "flujo": "video3d",
+      "run": "sesion-e6c5b53c-aguas-negras",
+      "workflow": "sesion",
+      "fecha": "2026-12-01",
+      "inicio": "2026-12-02T03:12:09.981000+00:00",
+      "fin": "2026-12-02T03:24:09.317000+00:00",
+      "minutos": 12.0,
+      "minutos_activos": 12.0,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 360,
+        "output": 199639,
+        "cache_read": 14028660,
+        "cache_create": 731873,
+        "total": 14960532
+      },
+      "herramientas": 217,
+      "pico_alto": 2,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 6059670,
+          "salida": 68741,
+          "minutos": 14.3
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 8900862,
+          "salida": 130898,
+          "minutos": 19.9
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 14960532,
+          "salida": 199639
+        }
+      },
+      "minutos_producir": 14.6,
+      "entrega": "videos3d/2026-12-02-aguas-negras",
+      "minutos_pieza": 298.1,
+      "registrado": "2026-12-02"
+    },
+    {
+      "pieza": "video3d-aguas-negras",
+      "flujo": "video3d",
+      "run": "wf_7cc4dda2-77d",
+      "workflow": "video3d",
+      "fecha": "2026-12-01",
+      "inicio": "2026-12-02T03:24:15.830000+00:00",
+      "fin": "2026-12-03T02:32:59.978000+00:00",
+      "minutos": 1388.7,
+      "minutos_activos": 171.0,
+      "agentes": 22,
+      "completados": 21,
+      "fallbacks": 1,
+      "tokens": {
+        "input": 846,
+        "output": 388546,
+        "cache_read": 36404721,
+        "cache_create": 1986347,
+        "total": 38780460
+      },
+      "herramientas": 466,
+      "pico_alto": 3,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 11,
+          "tokens": 20729710,
+          "salida": 154271,
+          "minutos": 136.6
+        },
+        "historia-verificador": {
+          "agentes": 4,
+          "tokens": 3496502,
+          "salida": 48189,
+          "minutos": 6.9
+        },
+        "maqueta-constructor": {
+          "agentes": 4,
+          "tokens": 11812034,
+          "salida": 142263,
+          "minutos": 24.4
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2742214,
+          "salida": 43823,
+          "minutos": 6.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 18,
+          "tokens": 35283958,
+          "salida": 340357
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 3496502,
+          "salida": 48189
+        }
+      },
+      "minutos_producir": 14.6,
+      "entrega": "videos3d/2026-12-02-aguas-negras",
+      "minutos_pieza": 298.1,
+      "registrado": "2026-12-02"
+    },
+    {
+      "pieza": "2026-12-03-solicitud-de-retiro-del-antejuicio-de-alejandro-giammattei-p",
+      "flujo": "historia",
+      "run": "wf_f8d0d6a5-3a9",
+      "workflow": "historia",
+      "fecha": "2026-12-03",
+      "inicio": "2026-12-03T13:16:24.745000+00:00",
+      "fin": "2026-12-03T14:08:02.510000+00:00",
+      "minutos": 51.6,
+      "minutos_activos": 28.4,
+      "agentes": 20,
+      "completados": 20,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 422,
+        "output": 270801,
+        "cache_read": 11876885,
+        "cache_create": 1332216,
+        "total": 13480324
+      },
+      "herramientas": 244,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 2,
+          "tokens": 331608,
+          "salida": 8273,
+          "minutos": 1.6
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 4911706,
+          "salida": 67598,
+          "minutos": 10.1
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 3294705,
+          "salida": 52336,
+          "minutos": 7.2
+        },
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 343474,
+          "salida": 10267,
+          "minutos": 1.5
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2375709,
+          "salida": 65842,
+          "minutos": 9.4
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 1937711,
+          "salida": 52142,
+          "minutos": 7.7
+        },
+        "historia-oyente": {
+          "agentes": 3,
+          "tokens": 285411,
+          "salida": 14343,
+          "minutos": 1.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 11,
+          "tokens": 4988502,
+          "salida": 136524
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 9,
+          "tokens": 8491822,
+          "salida": 134277
+        }
+      },
+      "entrega": "historias/2026-12-03-solicitud-de-retiro-del-antejuicio-de-alejandro-giammattei-p",
+      "minutos_pieza": 77.7,
+      "registrado": "2026-12-03"
+    },
+    {
+      "pieza": "2026-12-03-solicitud-de-retiro-del-antejuicio-de-alejandro-giammattei-p",
+      "flujo": "historia",
+      "run": "wf_535fd99c-9c2",
+      "workflow": "plano",
+      "fecha": "2026-12-03",
+      "inicio": "2026-12-03T14:14:47.897000+00:00",
+      "fin": "2026-12-03T14:24:00.344000+00:00",
+      "minutos": 9.2,
+      "minutos_activos": 9.2,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 98,
+        "output": 61032,
+        "cache_read": 3721470,
+        "cache_create": 259049,
+        "total": 4041649
+      },
+      "herramientas": 52,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 3944115,
+          "salida": 56616,
+          "minutos": 8.7
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 97534,
+          "salida": 4416,
+          "minutos": 0.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 3944115,
+          "salida": 56616
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 97534,
+          "salida": 4416
+        }
+      },
+      "entrega": "historias/2026-12-03-solicitud-de-retiro-del-antejuicio-de-alejandro-giammattei-p",
+      "minutos_pieza": 77.7,
+      "registrado": "2026-12-03"
+    },
+    {
+      "pieza": "video3d-kaminaljuyu",
+      "flujo": "video3d",
+      "run": "sesion-65c604b1-kaminaljuyu",
+      "workflow": "sesion",
+      "fecha": "2026-12-04",
+      "inicio": "2026-12-04T14:47:37.282000+00:00",
+      "fin": "2026-12-04T14:56:10.866000+00:00",
+      "minutos": 8.6,
+      "minutos_activos": 8.6,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 192,
+        "output": 95159,
+        "cache_read": 6501224,
+        "cache_create": 388955,
+        "total": 6985530
+      },
+      "herramientas": 111,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 3851113,
+          "salida": 51821,
+          "minutos": 7.6
+        },
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 3134417,
+          "salida": 43338,
+          "minutos": 7.4
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 6985530,
+          "salida": 95159
+        }
+      },
+      "minutos_producir": 6.4,
+      "entrega": "videos3d/2026-12-04-kaminaljuyu",
+      "minutos_pieza": 106.8,
+      "registrado": "2026-12-04"
+    },
+    {
+      "pieza": "video3d-atitlan-la-caldera",
+      "flujo": "video3d",
+      "run": "sesion-6dce449c-atitlan-la-caldera",
+      "workflow": "sesion",
+      "fecha": "2026-12-04",
+      "inicio": "2026-12-04T14:48:15.951000+00:00",
+      "fin": "2026-12-04T14:59:06.090000+00:00",
+      "minutos": 10.8,
+      "minutos_activos": 10.8,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 184,
+        "output": 91043,
+        "cache_read": 5519554,
+        "cache_create": 351592,
+        "total": 5962373
+      },
+      "herramientas": 112,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 2431708,
+          "salida": 34342,
+          "minutos": 8.2
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 3530665,
+          "salida": 56701,
+          "minutos": 10.7
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 5962373,
+          "salida": 91043
+        }
+      },
+      "minutos_producir": 10.7,
+      "entrega": "videos3d/2026-12-04-atitlan-la-caldera",
+      "minutos_pieza": 96.5,
+      "registrado": "2026-12-04"
+    },
+    {
+      "pieza": "video3d-volcan-de-agua-lahar",
+      "flujo": "video3d",
+      "run": "sesion-2f076cbb-volcan-de-agua-lahar",
+      "workflow": "sesion",
+      "fecha": "2026-12-04",
+      "inicio": "2026-12-04T14:51:21.308000+00:00",
+      "fin": "2026-12-04T15:03:12.419000+00:00",
+      "minutos": 11.9,
+      "minutos_activos": 11.9,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 324,
+        "output": 181672,
+        "cache_read": 11184821,
+        "cache_create": 606119,
+        "total": 11972936
+      },
+      "herramientas": 197,
+      "pico_alto": 0,
+      "por_rol": {
+        "hipotesis-investigador": {
+          "agentes": 3,
+          "tokens": 5550327,
+          "salida": 75743,
+          "minutos": 14.8
+        },
+        "hipotesis-verificador": {
+          "agentes": 3,
+          "tokens": 6422609,
+          "salida": 105929,
+          "minutos": 16.1
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 11972936,
+          "salida": 181672
+        }
+      },
+      "minutos_producir": 17.7,
+      "entrega": "videos3d/2026-12-05-volcan-de-agua-lahar",
+      "minutos_pieza": 132.7,
+      "registrado": "2026-12-07"
+    },
+    {
+      "pieza": "video3d-cayala-de-finca-a-ciudad",
+      "flujo": "video3d",
+      "run": "sesion-7d7aff99-cayala-de-finca-a-ciudad",
+      "workflow": "sesion",
+      "fecha": "2026-12-04",
+      "inicio": "2026-12-04T14:51:55.217000+00:00",
+      "fin": "2026-12-04T15:01:42.877000+00:00",
+      "minutos": 9.8,
+      "minutos_activos": 9.8,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 258,
+        "output": 112779,
+        "cache_read": 7800592,
+        "cache_create": 506097,
+        "total": 8419726
+      },
+      "herramientas": 158,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 3125142,
+          "salida": 41302,
+          "minutos": 8.3
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 5294584,
+          "salida": 71477,
+          "minutos": 11.9
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 8419726,
+          "salida": 112779
+        }
+      },
+      "minutos_producir": 23.1,
+      "entrega": "videos3d/2026-12-04-cayala-de-finca-a-ciudad",
+      "minutos_pieza": 261.2,
+      "registrado": "2026-12-04"
+    },
+    {
+      "pieza": "video3d-kaminaljuyu",
+      "flujo": "video3d",
+      "run": "wf_bf23e1b4-3c1",
+      "workflow": "video3d",
+      "fecha": "2026-12-04",
+      "inicio": "2026-12-04T14:56:20.712000+00:00",
+      "fin": "2026-12-04T16:21:09.731000+00:00",
+      "minutos": 84.8,
+      "minutos_activos": 71.1,
+      "agentes": 17,
+      "completados": 17,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 696,
+        "output": 391204,
+        "cache_read": 30303186,
+        "cache_create": 1723453,
+        "total": 32418539
+      },
+      "herramientas": 393,
+      "pico_alto": 4,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 7,
+          "tokens": 12704550,
+          "salida": 115155,
+          "minutos": 42.9
+        },
+        "historia-verificador": {
+          "agentes": 4,
+          "tokens": 3681701,
+          "salida": 46576,
+          "minutos": 8.1
+        },
+        "maqueta-constructor": {
+          "agentes": 3,
+          "tokens": 12725857,
+          "salida": 184848,
+          "minutos": 30.4
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 3306431,
+          "salida": 44625,
+          "minutos": 12.1
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 13,
+          "tokens": 28736838,
+          "salida": 344628
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 3681701,
+          "salida": 46576
+        }
+      },
+      "minutos_producir": 6.4,
+      "entrega": "videos3d/2026-12-04-kaminaljuyu",
+      "minutos_pieza": 106.8,
+      "registrado": "2026-12-04"
+    },
+    {
+      "pieza": "video3d-atitlan-la-caldera",
+      "flujo": "video3d",
+      "run": "wf_de0f454a-247",
+      "workflow": "video3d",
+      "fecha": "2026-12-04",
+      "inicio": "2026-12-04T14:59:15.358000+00:00",
+      "fin": "2026-12-04T15:57:36.548000+00:00",
+      "minutos": 58.4,
+      "minutos_activos": 55.6,
+      "agentes": 18,
+      "completados": 18,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 672,
+        "output": 307571,
+        "cache_read": 24729655,
+        "cache_create": 1592608,
+        "total": 26630506
+      },
+      "herramientas": 375,
+      "pico_alto": 2,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 9,
+          "tokens": 11296847,
+          "salida": 116513,
+          "minutos": 25.5
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 1185057,
+          "salida": 17218,
+          "minutos": 3.2
+        },
+        "maqueta-constructor": {
+          "agentes": 4,
+          "tokens": 12007413,
+          "salida": 138661,
+          "minutos": 26.2
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2141189,
+          "salida": 35179,
+          "minutos": 5.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 16,
+          "tokens": 25445449,
+          "salida": 290353
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 1185057,
+          "salida": 17218
+        }
+      },
+      "minutos_producir": 10.7,
+      "entrega": "videos3d/2026-12-04-atitlan-la-caldera",
+      "minutos_pieza": 96.5,
+      "registrado": "2026-12-04"
+    },
+    {
+      "pieza": "video3d-cayala-de-finca-a-ciudad",
+      "flujo": "video3d",
+      "run": "wf_8c960c85-898",
+      "workflow": "video3d",
+      "fecha": "2026-12-04",
+      "inicio": "2026-12-04T15:02:05.705000+00:00",
+      "fin": "2026-12-04T16:50:11.960000+00:00",
+      "minutos": 108.1,
+      "minutos_activos": 91.0,
+      "agentes": 21,
+      "completados": 21,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 886,
+        "output": 402409,
+        "cache_read": 36417503,
+        "cache_create": 2014988,
+        "total": 38835786
+      },
+      "herramientas": 487,
+      "pico_alto": 3,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 10,
+          "tokens": 15617668,
+          "salida": 148232,
+          "minutos": 54.9
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 2883593,
+          "salida": 36061,
+          "minutos": 5.6
+        },
+        "maqueta-constructor": {
+          "agentes": 5,
+          "tokens": 17411275,
+          "salida": 177763,
+          "minutos": 31.4
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2923250,
+          "salida": 40353,
+          "minutos": 12.2
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 18,
+          "tokens": 35952193,
+          "salida": 366348
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 2883593,
+          "salida": 36061
+        }
+      },
+      "minutos_producir": 23.1,
+      "entrega": "videos3d/2026-12-04-cayala-de-finca-a-ciudad",
+      "minutos_pieza": 261.2,
+      "registrado": "2026-12-04"
+    },
+    {
+      "pieza": "video3d-volcan-de-agua-lahar",
+      "flujo": "video3d",
+      "run": "wf_c825d88e-bed",
+      "workflow": "video3d",
+      "fecha": "2026-12-04",
+      "inicio": "2026-12-04T15:03:24.108000+00:00",
+      "fin": "2026-12-05T21:15:57.410000+00:00",
+      "minutos": 1812.6,
+      "minutos_activos": 60.4,
+      "agentes": 20,
+      "completados": 20,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 682,
+        "output": 312952,
+        "cache_read": 24507390,
+        "cache_create": 1731130,
+        "total": 26552154
+      },
+      "herramientas": 380,
+      "pico_alto": 2,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 10,
+          "tokens": 14323415,
+          "salida": 141395,
+          "minutos": 31.1
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 1668258,
+          "salida": 22725,
+          "minutos": 3.7
+        },
+        "maqueta-constructor": {
+          "agentes": 5,
+          "tokens": 8863493,
+          "salida": 111225,
+          "minutos": 21.4
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 1696988,
+          "salida": 37607,
+          "minutos": 5.9
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 18,
+          "tokens": 24883896,
+          "salida": 290227
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 1668258,
+          "salida": 22725
+        }
+      },
+      "minutos_producir": 17.7,
+      "entrega": "videos3d/2026-12-05-volcan-de-agua-lahar",
+      "minutos_pieza": 132.7,
+      "registrado": "2026-12-07"
+    },
+    {
+      "pieza": "video3d-cayala-de-finca-a-ciudad",
+      "flujo": "video3d",
+      "run": "wf_711ae301-a3f",
+      "workflow": "video3d",
+      "fecha": "2026-12-04",
+      "inicio": "2026-12-04T18:39:02.084000+00:00",
+      "fin": "2026-12-04T19:34:37.570000+00:00",
+      "minutos": 55.6,
+      "minutos_activos": 55.6,
+      "agentes": 11,
+      "completados": 11,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 532,
+        "output": 228390,
+        "cache_read": 19219761,
+        "cache_create": 1119991,
+        "total": 20568674
+      },
+      "herramientas": 284,
+      "pico_alto": 1,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 4,
+          "tokens": 4125279,
+          "salida": 32683,
+          "minutos": 30.9
+        },
+        "maqueta-constructor": {
+          "agentes": 5,
+          "tokens": 14999708,
+          "salida": 175514,
+          "minutos": 32.7
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 1443687,
+          "salida": 20193,
+          "minutos": 9.0
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 11,
+          "tokens": 20568674,
+          "salida": 228390
+        }
+      },
+      "minutos_producir": 23.1,
+      "entrega": "videos3d/2026-12-04-cayala-de-finca-a-ciudad",
+      "minutos_pieza": 261.2,
+      "registrado": "2026-12-04"
+    },
+    {
+      "pieza": "video3d-capital-1776-el-trazo",
+      "flujo": "video3d",
+      "run": "sesion-3b74e7d5-capital-1776-el-trazo",
+      "workflow": "sesion",
+      "fecha": "2026-12-05",
+      "inicio": "2026-12-05T21:23:24.681000+00:00",
+      "fin": "2026-12-05T21:36:40.964000+00:00",
+      "minutos": 13.3,
+      "minutos_activos": 13.3,
+      "agentes": 12,
+      "completados": 12,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 726,
+        "output": 406474,
+        "cache_read": 27851704,
+        "cache_create": 1391800,
+        "total": 29650704
+      },
+      "herramientas": 432,
+      "pico_alto": 2,
+      "por_rol": {
+        "historia-verificador": {
+          "agentes": 6,
+          "tokens": 18571012,
+          "salida": 240481,
+          "minutos": 35.7
+        },
+        "historia-investigador": {
+          "agentes": 6,
+          "tokens": 11079692,
+          "salida": 165993,
+          "minutos": 29.1
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 12,
+          "tokens": 29650704,
+          "salida": 406474
+        }
+      },
+      "minutos_producir": 117.4,
+      "entrega": "videos3d/2026-12-06-capital-1776-el-trazo",
+      "minutos_pieza": 838.0,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "video3d-capital-1776-el-trazo",
+      "flujo": "video3d",
+      "run": "wf_d77d986c-247",
+      "workflow": "video3d",
+      "fecha": "2026-12-05",
+      "inicio": "2026-12-05T21:35:54.908000+00:00",
+      "fin": "2026-12-06T03:05:40.976000+00:00",
+      "minutos": 329.8,
+      "minutos_activos": 254.6,
+      "agentes": 25,
+      "completados": 25,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1600,
+        "output": 1165528,
+        "cache_read": 103047045,
+        "cache_create": 3959762,
+        "total": 108173935
+      },
+      "herramientas": 878,
+      "pico_alto": 8,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 12,
+          "tokens": 61855212,
+          "salida": 511338,
+          "minutos": 170.9
+        },
+        "historia-verificador": {
+          "agentes": 6,
+          "tokens": 4375155,
+          "salida": 63417,
+          "minutos": 9.5
+        },
+        "maqueta-constructor": {
+          "agentes": 4,
+          "tokens": 29570457,
+          "salida": 425776,
+          "minutos": 67.6
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 12373111,
+          "salida": 164997,
+          "minutos": 38.1
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 19,
+          "tokens": 103798780,
+          "salida": 1102111
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 4375155,
+          "salida": 63417
+        }
+      },
+      "minutos_producir": 117.4,
+      "entrega": "videos3d/2026-12-06-capital-1776-el-trazo",
+      "minutos_pieza": 838.0,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "video3d-capital-zonas-en-espiral",
+      "flujo": "video3d",
+      "run": "wf_46ba5715-b6d",
+      "workflow": "video3d",
+      "fecha": "2026-12-05",
+      "inicio": "2026-12-06T02:21:06.374000+00:00",
+      "fin": "2026-12-06T17:33:06.506000+00:00",
+      "minutos": 912.0,
+      "minutos_activos": 333.9,
+      "agentes": 24,
+      "completados": 24,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 2394,
+        "output": 1699412,
+        "cache_read": 187781629,
+        "cache_create": 4565397,
+        "total": 194048832
+      },
+      "herramientas": 1268,
+      "pico_alto": 14,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 10,
+          "tokens": 114097866,
+          "salida": 857631,
+          "minutos": 228.8
+        },
+        "historia-verificador": {
+          "agentes": 5,
+          "tokens": 6158454,
+          "salida": 73631,
+          "minutos": 11.6
+        },
+        "maqueta-constructor": {
+          "agentes": 6,
+          "tokens": 57593277,
+          "salida": 602049,
+          "minutos": 99.0
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 16199235,
+          "salida": 166101,
+          "minutos": 40.0
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 19,
+          "tokens": 187890378,
+          "salida": 1625781
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 5,
+          "tokens": 6158454,
+          "salida": 73631
+        }
+      },
+      "minutos_producir": 79.9,
+      "entrega": "videos3d/2026-12-06-capital-zonas-en-espiral",
+      "minutos_pieza": 722.4,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "video3d-capital-mixco-villa-nueva",
+      "flujo": "video3d",
+      "run": "wf_01864e6a-967",
+      "workflow": "video3d",
+      "fecha": "2026-12-05",
+      "inicio": "2026-12-06T03:07:09.312000+00:00",
+      "fin": "2026-12-06T18:03:02.913000+00:00",
+      "minutos": 895.9,
+      "minutos_activos": 311.4,
+      "agentes": 24,
+      "completados": 24,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1966,
+        "output": 1635046,
+        "cache_read": 141874767,
+        "cache_create": 5158820,
+        "total": 148670599
+      },
+      "herramientas": 1058,
+      "pico_alto": 13,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 9,
+          "tokens": 64417790,
+          "salida": 585714,
+          "minutos": 170.0
+        },
+        "historia-verificador": {
+          "agentes": 5,
+          "tokens": 5657705,
+          "salida": 71696,
+          "minutos": 10.8
+        },
+        "maqueta-constructor": {
+          "agentes": 7,
+          "tokens": 66144390,
+          "salida": 838759,
+          "minutos": 151.9
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 12450714,
+          "salida": 138877,
+          "minutos": 39.7
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 19,
+          "tokens": 143012894,
+          "salida": 1563350
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 5,
+          "tokens": 5657705,
+          "salida": 71696
+        }
+      },
+      "minutos_producir": 153.5,
+      "entrega": "videos3d/2026-12-06-capital-mixco-villa-nueva",
+      "minutos_pieza": 711.3,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "video3d-alerta-ms13-bares-capital",
+      "flujo": "video3d",
+      "run": "wf_74163393-391",
+      "workflow": "express",
+      "fecha": "2026-12-05",
+      "inicio": "2026-12-06T04:08:08.081000+00:00",
+      "fin": "2026-12-06T04:24:56.604000+00:00",
+      "minutos": 16.8,
+      "minutos_activos": 15.3,
+      "agentes": 8,
+      "completados": 8,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 260,
+        "output": 97925,
+        "cache_read": 8727837,
+        "cache_create": 598728,
+        "total": 9424750
+      },
+      "herramientas": 140,
+      "pico_alto": 1,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 952219,
+          "salida": 14714,
+          "minutos": 2.5
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 289469,
+          "salida": 6339,
+          "minutos": 0.7
+        },
+        "video3d-director": {
+          "agentes": 4,
+          "tokens": 7356041,
+          "salida": 65544,
+          "minutos": 13.4
+        },
+        "video-critico": {
+          "agentes": 1,
+          "tokens": 827021,
+          "salida": 11328,
+          "minutos": 2.1
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 1241688,
+          "salida": 21053
+        },
+        "claude-opus-5-5": {
+          "agentes": 5,
+          "tokens": 8183062,
+          "salida": 76872
+        }
+      },
+      "entrega": "videos3d/2026-12-05-alerta-ms13-bares-capital",
+      "minutos_pieza": 35.1,
+      "registrado": "2026-12-05"
+    },
+    {
+      "pieza": "video3d-alerta-ms13-bares-capital",
+      "flujo": "video3d",
+      "run": "sesion-00e1f8c2-alerta-ms13-bares-capital",
+      "workflow": "sesion",
+      "fecha": "2026-12-05",
+      "inicio": "2026-12-06T04:26:12.895000+00:00",
+      "fin": "2026-12-06T04:35:42.621000+00:00",
+      "minutos": 9.3,
+      "minutos_activos": 9.3,
+      "agentes": 2,
+      "completados": 2,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 106,
+        "output": 37263,
+        "cache_read": 3586010,
+        "cache_create": 188514,
+        "total": 3811893
+      },
+      "herramientas": 51,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-critico": {
+          "agentes": 1,
+          "tokens": 800255,
+          "salida": 14213,
+          "minutos": 2.6
+        },
+        "video3d-director": {
+          "agentes": 1,
+          "tokens": 3011638,
+          "salida": 23050,
+          "minutos": 6.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 3811893,
+          "salida": 37263
+        }
+      },
+      "entrega": "videos3d/2026-12-05-alerta-ms13-bares-capital",
+      "minutos_pieza": 35.1,
+      "registrado": "2026-12-05"
+    },
+    {
+      "pieza": "video3d-pobreza-por-departamento",
+      "flujo": "video3d",
+      "run": "sesion-59a59835-pobreza-por-departamento",
+      "workflow": "sesion",
+      "fecha": "2026-12-06",
+      "inicio": "2026-12-06T17:28:45.001000+00:00",
+      "fin": "2026-12-06T17:51:04.351000+00:00",
+      "minutos": 5.5,
+      "minutos_activos": 5.5,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 118,
+        "output": 48695,
+        "cache_read": 3202096,
+        "cache_create": 226179,
+        "total": 3477088
+      },
+      "herramientas": 67,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 2457635,
+          "salida": 30974,
+          "minutos": 4.8
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 1019453,
+          "salida": 17721,
+          "minutos": 2.3
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 3477088,
+          "salida": 48695
+        }
+      },
+      "minutos_producir": 3.3,
+      "entrega": "videos3d/2026-12-06-pobreza-por-departamento",
+      "minutos_pieza": 61.9,
+      "registrado": "2026-12-06"
+    },
+    {
+      "pieza": "video3d-pobreza-por-departamento",
+      "flujo": "video3d",
+      "run": "wf_3424929d-0e3",
+      "workflow": "video3d",
+      "fecha": "2026-12-06",
+      "inicio": "2026-12-06T17:51:13.350000+00:00",
+      "fin": "2026-12-06T18:25:25.862000+00:00",
+      "minutos": 34.2,
+      "minutos_activos": 23.2,
+      "agentes": 12,
+      "completados": 12,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 302,
+        "output": 109949,
+        "cache_read": 7887174,
+        "cache_create": 851747,
+        "total": 8849172
+      },
+      "herramientas": 175,
+      "pico_alto": 0,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 8,
+          "tokens": 5640072,
+          "salida": 64992,
+          "minutos": 15.1
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 1754235,
+          "salida": 32998,
+          "minutos": 5.1
+        },
+        "maqueta-constructor": {
+          "agentes": 1,
+          "tokens": 1454865,
+          "salida": 11959,
+          "minutos": 2.9
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 12,
+          "tokens": 8849172,
+          "salida": 109949
+        }
+      },
+      "minutos_producir": 3.3,
+      "entrega": "videos3d/2026-12-06-pobreza-por-departamento",
+      "minutos_pieza": 61.9,
+      "registrado": "2026-12-06"
+    },
+    {
+      "pieza": "video3d-capital-1776-el-trazo",
+      "flujo": "video3d",
+      "run": "wf_d06429c9-155",
+      "workflow": "video3d",
+      "fecha": "2026-12-06",
+      "inicio": "2026-12-06T18:29:12.156000+00:00",
+      "fin": "2026-12-06T19:39:05.002000+00:00",
+      "minutos": 69.9,
+      "minutos_activos": 69.9,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 188,
+        "output": 72845,
+        "cache_read": 6712068,
+        "cache_create": 472358,
+        "total": 7257459
+      },
+      "herramientas": 108,
+      "pico_alto": 0,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 2,
+          "tokens": 3916069,
+          "salida": 23815,
+          "minutos": 32.8
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 3341390,
+          "salida": 49030,
+          "minutos": 37.0
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 4,
+          "tokens": 7257459,
+          "salida": 72845
+        }
+      },
+      "minutos_producir": 117.4,
+      "entrega": "videos3d/2026-12-06-capital-1776-el-trazo",
+      "minutos_pieza": 838.0,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "video3d-capital-zonas-en-espiral",
+      "flujo": "video3d",
+      "run": "wf_dec6ee8d-788",
+      "workflow": "video3d",
+      "fecha": "2026-12-06",
+      "inicio": "2026-12-06T18:29:17.236000+00:00",
+      "fin": "2026-12-06T21:08:17.245000+00:00",
+      "minutos": 159.0,
+      "minutos_activos": 114.7,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 488,
+        "output": 251569,
+        "cache_read": 23747015,
+        "cache_create": 1218945,
+        "total": 25218017
+      },
+      "herramientas": 265,
+      "pico_alto": 2,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 3,
+          "tokens": 16014364,
+          "salida": 127813,
+          "minutos": 126.1
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 4829202,
+          "salida": 74339,
+          "minutos": 19.9
+        },
+        "maqueta-constructor": {
+          "agentes": 1,
+          "tokens": 4374451,
+          "salida": 49417,
+          "minutos": 12.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 6,
+          "tokens": 25218017,
+          "salida": 251569
+        }
+      },
+      "minutos_producir": 79.9,
+      "entrega": "videos3d/2026-12-06-capital-zonas-en-espiral",
+      "minutos_pieza": 722.4,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "video3d-quetzal-ruta-bosque-nuboso",
+      "flujo": "video3d",
+      "run": "sesion-096efc71-quetzal-ruta-bosque-nuboso",
+      "workflow": "sesion",
+      "fecha": "2026-12-06",
+      "inicio": "2026-12-07T03:12:21.375000+00:00",
+      "fin": "2026-12-07T03:26:32.320000+00:00",
+      "minutos": 14.2,
+      "minutos_activos": 14.2,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 226,
+        "output": 124114,
+        "cache_read": 9060811,
+        "cache_create": 465838,
+        "total": 9650989
+      },
+      "herramientas": 141,
+      "pico_alto": 1,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 3484295,
+          "salida": 49255,
+          "minutos": 10.6
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 6166694,
+          "salida": 74859,
+          "minutos": 13.0
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 9650989,
+          "salida": 124114
+        }
+      },
+      "minutos_producir": 13.9,
+      "entrega": "videos3d/2026-12-06-quetzal-ruta-bosque-nuboso",
+      "minutos_pieza": 159.0,
+      "registrado": "2026-12-07"
+    },
+    {
+      "pieza": "video3d-homicidios-por-departamento",
+      "flujo": "video3d",
+      "run": "sesion-8de878cc-homicidios-por-departamento",
+      "workflow": "sesion",
+      "fecha": "2026-12-06",
+      "inicio": "2026-12-07T03:12:30.917000+00:00",
+      "fin": "2026-12-07T14:28:31.310000+00:00",
+      "minutos": 33.4,
+      "minutos_activos": 33.4,
+      "agentes": 11,
+      "completados": 11,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 440,
+        "output": 206273,
+        "cache_read": 14752975,
+        "cache_create": 986763,
+        "total": 15946451
+      },
+      "herramientas": 244,
+      "pico_alto": 0,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 3,
+          "tokens": 6844986,
+          "salida": 88223,
+          "minutos": 16.2
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 2702098,
+          "salida": 38822,
+          "minutos": 7.2
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 4189051,
+          "salida": 47269,
+          "minutos": 8.3
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 2210316,
+          "salida": 31959,
+          "minutos": 5.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 5,
+          "tokens": 9055302,
+          "salida": 120182
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 6891149,
+          "salida": 86091
+        }
+      },
+      "minutos_producir": 37.6,
+      "entrega": "videos3d/2026-12-06-homicidios-por-departamento",
+      "minutos_pieza": 173.2,
+      "registrado": "2026-12-07"
+    },
+    {
+      "pieza": "video3d-homicidios-por-departamento",
+      "flujo": "video3d",
+      "run": "wf_60d4dddf-ab6",
+      "workflow": "video3d",
+      "fecha": "2026-12-06",
+      "inicio": "2026-12-07T03:17:15.508000+00:00",
+      "fin": "2026-12-07T03:45:40.732000+00:00",
+      "minutos": 28.4,
+      "minutos_activos": 17.2,
+      "agentes": 8,
+      "completados": 8,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 184,
+        "output": 78645,
+        "cache_read": 4955228,
+        "cache_create": 615621,
+        "total": 5649678
+      },
+      "herramientas": 114,
+      "pico_alto": 0,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 6,
+          "tokens": 4322808,
+          "salida": 56450,
+          "minutos": 13.7
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 1326870,
+          "salida": 22195,
+          "minutos": 3.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 8,
+          "tokens": 5649678,
+          "salida": 78645
+        }
+      },
+      "minutos_producir": 37.6,
+      "entrega": "videos3d/2026-12-06-homicidios-por-departamento",
+      "minutos_pieza": 173.2,
+      "registrado": "2026-12-07"
+    },
+    {
+      "pieza": "video3d-quetzal-ruta-bosque-nuboso",
+      "flujo": "video3d",
+      "run": "wf_35cef9ae-999",
+      "workflow": "video3d",
+      "fecha": "2026-12-06",
+      "inicio": "2026-12-07T03:26:53.882000+00:00",
+      "fin": "2026-12-07T05:11:25.035000+00:00",
+      "minutos": 104.5,
+      "minutos_activos": 100.8,
+      "agentes": 18,
+      "completados": 18,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1032,
+        "output": 531921,
+        "cache_read": 48429004,
+        "cache_create": 2051722,
+        "total": 51013679
+      },
+      "herramientas": 553,
+      "pico_alto": 5,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 8,
+          "tokens": 33163618,
+          "salida": 262445,
+          "minutos": 67.4
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 4123917,
+          "salida": 46796,
+          "minutos": 12.6
+        },
+        "maqueta-constructor": {
+          "agentes": 5,
+          "tokens": 12643090,
+          "salida": 199354,
+          "minutos": 38.0
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 1083054,
+          "salida": 23326,
+          "minutos": 3.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 15,
+          "tokens": 46889762,
+          "salida": 485125
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 4123917,
+          "salida": 46796
+        }
+      },
+      "minutos_producir": 13.9,
+      "entrega": "videos3d/2026-12-06-quetzal-ruta-bosque-nuboso",
+      "minutos_pieza": 159.0,
+      "registrado": "2026-12-07"
+    },
+    {
+      "pieza": "video3d-quetzal-ruta-bosque-nuboso",
+      "flujo": "video3d",
+      "run": "wf_2850b843-784",
+      "workflow": "video3d",
+      "fecha": "2026-12-07",
+      "inicio": "2026-12-07T06:01:43.894000+00:00",
+      "fin": "2026-12-07T06:17:38.962000+00:00",
+      "minutos": 15.9,
+      "minutos_activos": 15.9,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 160,
+        "output": 49104,
+        "cache_read": 5672749,
+        "cache_create": 343129,
+        "total": 6065142
+      },
+      "herramientas": 91,
+      "pico_alto": 0,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 2,
+          "tokens": 4381977,
+          "salida": 25808,
+          "minutos": 11.3
+        },
+        "maqueta-constructor": {
+          "agentes": 1,
+          "tokens": 1240666,
+          "salida": 18285,
+          "minutos": 3.7
+        },
+        "video-critico": {
+          "agentes": 1,
+          "tokens": 442499,
+          "salida": 5011,
+          "minutos": 0.9
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 4,
+          "tokens": 6065142,
+          "salida": 49104
+        }
+      },
+      "minutos_producir": 13.9,
+      "entrega": "videos3d/2026-12-06-quetzal-ruta-bosque-nuboso",
+      "minutos_pieza": 159.0,
+      "registrado": "2026-12-07"
+    },
+    {
+      "pieza": "video3d-internet-del-cable-al-celular",
+      "flujo": "video3d",
+      "run": "sesion-c841dbbb-internet-del-cable-al-celular",
+      "workflow": "sesion",
+      "fecha": "2026-12-07",
+      "inicio": "2026-12-07T07:07:14.447000+00:00",
+      "fin": "2026-12-07T07:17:31.670000+00:00",
+      "minutos": 10.3,
+      "minutos_activos": 10.3,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 274,
+        "output": 129411,
+        "cache_read": 8655274,
+        "cache_create": 555683,
+        "total": 9340642
+      },
+      "herramientas": 174,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 4563890,
+          "salida": 55277,
+          "minutos": 14.9
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 4776752,
+          "salida": 74134,
+          "minutos": 11.0
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 9340642,
+          "salida": 129411
+        }
+      },
+      "minutos_producir": 19.9,
+      "entrega": "videos3d/2026-12-07-internet-del-cable-al-celular",
+      "minutos_pieza": 94.1,
+      "registrado": "2026-12-07"
+    },
+    {
+      "pieza": "video3d-internet-del-cable-al-celular",
+      "flujo": "video3d",
+      "run": "wf_64cdd13d-658",
+      "workflow": "video3d",
+      "fecha": "2026-12-07",
+      "inicio": "2026-12-07T07:17:41.582000+00:00",
+      "fin": "2026-12-07T14:51:06.787000+00:00",
+      "minutos": 453.4,
+      "minutos_activos": 56.7,
+      "agentes": 17,
+      "completados": 17,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 672,
+        "output": 350742,
+        "cache_read": 27088444,
+        "cache_create": 1660962,
+        "total": 29100820
+      },
+      "herramientas": 392,
+      "pico_alto": 4,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 8,
+          "tokens": 11859276,
+          "salida": 115282,
+          "minutos": 27.0
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 2226513,
+          "salida": 27906,
+          "minutos": 5.0
+        },
+        "maqueta-constructor": {
+          "agentes": 3,
+          "tokens": 13332973,
+          "salida": 172116,
+          "minutos": 31.2
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 1682058,
+          "salida": 35438,
+          "minutos": 5.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 14,
+          "tokens": 26874307,
+          "salida": 322836
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 2226513,
+          "salida": 27906
+        }
+      },
+      "minutos_producir": 19.9,
+      "entrega": "videos3d/2026-12-07-internet-del-cable-al-celular",
+      "minutos_pieza": 94.1,
+      "registrado": "2026-12-07"
+    },
+    {
+      "pieza": "video3d-peten-plano-huehue-montanas",
+      "flujo": "video3d",
+      "run": "sesion-ec62337a-peten-plano-huehue-montanas",
+      "workflow": "sesion",
+      "fecha": "2026-12-07",
+      "inicio": "2026-12-07T22:39:54.188000+00:00",
+      "fin": "2026-12-07T22:48:28.779000+00:00",
+      "minutos": 8.6,
+      "minutos_activos": 8.6,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 268,
+        "output": 114542,
+        "cache_read": 8075806,
+        "cache_create": 517450,
+        "total": 8708066
+      },
+      "herramientas": 159,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 3698182,
+          "salida": 56212,
+          "minutos": 9.1
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 5009884,
+          "salida": 58330,
+          "minutos": 11.9
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 8708066,
+          "salida": 114542
+        }
+      },
+      "minutos_producir": 27.3,
+      "entrega": "videos3d/2026-12-07-peten-plano-huehue-montanas",
+      "minutos_pieza": 89.4,
+      "registrado": "2026-12-07"
+    },
+    {
+      "pieza": "video3d-idiomas-mayas-occidente-oriente",
+      "flujo": "video3d",
+      "run": "sesion-05816f90-idiomas-mayas-occidente-oriente",
+      "workflow": "sesion",
+      "fecha": "2026-12-07",
+      "inicio": "2026-12-07T22:41:41.012000+00:00",
+      "fin": "2026-12-07T22:56:02.456000+00:00",
+      "minutos": 14.4,
+      "minutos_activos": 14.4,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 422,
+        "output": 203941,
+        "cache_read": 17715775,
+        "cache_create": 708276,
+        "total": 18628414
+      },
+      "herramientas": 239,
+      "pico_alto": 2,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 6700330,
+          "salida": 77335,
+          "minutos": 14.9
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 11928084,
+          "salida": 126606,
+          "minutos": 19.9
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 18628414,
+          "salida": 203941
+        }
+      },
+      "minutos_producir": 7.8,
+      "entrega": "videos3d/2026-12-07-idiomas-mayas-occidente-oriente",
+      "minutos_pieza": 239.4,
+      "registrado": "2026-12-07"
+    },
+    {
+      "pieza": "video3d-carros-motos-en-fila-periferico",
+      "flujo": "video3d",
+      "run": "sesion-0c01d7af-carros-motos-en-fila-periferico",
+      "workflow": "sesion",
+      "fecha": "2026-12-07",
+      "inicio": "2026-12-07T22:41:48.385000+00:00",
+      "fin": "2026-12-07T22:55:54.269000+00:00",
+      "minutos": 13.6,
+      "minutos_activos": 13.6,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 216,
+        "output": 101310,
+        "cache_read": 7776342,
+        "cache_create": 388163,
+        "total": 8266031
+      },
+      "herramientas": 128,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 2425375,
+          "salida": 38973,
+          "minutos": 5.1
+        },
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 5840656,
+          "salida": 62337,
+          "minutos": 18.4
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 8266031,
+          "salida": 101310
+        }
+      },
+      "minutos_producir": 21.2,
+      "entrega": "videos3d/2026-12-07-carros-motos-en-fila-periferico",
+      "minutos_pieza": 191.7,
+      "registrado": "2026-12-07"
+    },
+    {
+      "pieza": "video3d-tortillas-un-dia",
+      "flujo": "video3d",
+      "run": "sesion-bd5b1729-tortillas-un-dia",
+      "workflow": "sesion",
+      "fecha": "2026-12-07",
+      "inicio": "2026-12-07T22:42:05.247000+00:00",
+      "fin": "2026-12-07T22:52:39.067000+00:00",
+      "minutos": 10.4,
+      "minutos_activos": 10.4,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 216,
+        "output": 91182,
+        "cache_read": 6869461,
+        "cache_create": 366972,
+        "total": 7327831
+      },
+      "herramientas": 136,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 2970580,
+          "salida": 41499,
+          "minutos": 7.9
+        },
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 4357251,
+          "salida": 49683,
+          "minutos": 9.7
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 7327831,
+          "salida": 91182
+        }
+      },
+      "minutos_producir": 10.5,
+      "entrega": "videos3d/2026-12-07-tortillas-un-dia",
+      "minutos_pieza": 85.9,
+      "registrado": "2026-12-07"
+    },
+    {
+      "pieza": "video3d-peten-plano-huehue-montanas",
+      "flujo": "video3d",
+      "run": "wf_025c7079-27f",
+      "workflow": "video3d",
+      "fecha": "2026-12-07",
+      "inicio": "2026-12-07T22:48:39.636000+00:00",
+      "fin": "2026-12-07T23:36:34.958000+00:00",
+      "minutos": 47.9,
+      "minutos_activos": 46.1,
+      "agentes": 16,
+      "completados": 16,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 636,
+        "output": 365171,
+        "cache_read": 26419818,
+        "cache_create": 1578647,
+        "total": 28364272
+      },
+      "herramientas": 362,
+      "pico_alto": 4,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 7,
+          "tokens": 12301770,
+          "salida": 114532,
+          "minutos": 25.1
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 3166597,
+          "salida": 40876,
+          "minutos": 6.5
+        },
+        "maqueta-constructor": {
+          "agentes": 3,
+          "tokens": 8943944,
+          "salida": 165212,
+          "minutos": 26.7
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 3951961,
+          "salida": 44551,
+          "minutos": 8.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 13,
+          "tokens": 25197675,
+          "salida": 324295
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 3166597,
+          "salida": 40876
+        }
+      },
+      "minutos_producir": 27.3,
+      "entrega": "videos3d/2026-12-07-peten-plano-huehue-montanas",
+      "minutos_pieza": 89.4,
+      "registrado": "2026-12-07"
+    },
+    {
+      "pieza": "video3d-tortillas-un-dia",
+      "flujo": "video3d",
+      "run": "wf_5a662952-280",
+      "workflow": "video3d",
+      "fecha": "2026-12-07",
+      "inicio": "2026-12-07T22:52:51.333000+00:00",
+      "fin": "2026-12-08T01:05:59.566000+00:00",
+      "minutos": 133.1,
+      "minutos_activos": 52.8,
+      "agentes": 18,
+      "completados": 18,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 718,
+        "output": 333670,
+        "cache_read": 26693807,
+        "cache_create": 1687700,
+        "total": 28715895
+      },
+      "herramientas": 398,
+      "pico_alto": 2,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 8,
+          "tokens": 9682168,
+          "salida": 101824,
+          "minutos": 22.5
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 2751368,
+          "salida": 27893,
+          "minutos": 5.4
+        },
+        "maqueta-constructor": {
+          "agentes": 5,
+          "tokens": 13948207,
+          "salida": 174410,
+          "minutos": 34.1
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2334152,
+          "salida": 29543,
+          "minutos": 5.1
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 16,
+          "tokens": 25964527,
+          "salida": 305777
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 2751368,
+          "salida": 27893
+        }
+      },
+      "minutos_producir": 10.5,
+      "entrega": "videos3d/2026-12-07-tortillas-un-dia",
+      "minutos_pieza": 85.9,
+      "registrado": "2026-12-07"
+    },
+    {
+      "pieza": "video3d-carros-motos-en-fila-periferico",
+      "flujo": "video3d",
+      "run": "wf_a84602ec-c2f",
+      "workflow": "video3d",
+      "fecha": "2026-12-07",
+      "inicio": "2026-12-07T22:56:04.111000+00:00",
+      "fin": "2026-12-08T01:04:29.569000+00:00",
+      "minutos": 128.4,
+      "minutos_activos": 112.1,
+      "agentes": 13,
+      "completados": 13,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 508,
+        "output": 209107,
+        "cache_read": 22070234,
+        "cache_create": 1292612,
+        "total": 23572461
+      },
+      "herramientas": 281,
+      "pico_alto": 2,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 7,
+          "tokens": 15581820,
+          "salida": 121314,
+          "minutos": 84.3
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 1184720,
+          "salida": 16147,
+          "minutos": 2.4
+        },
+        "maqueta-constructor": {
+          "agentes": 1,
+          "tokens": 4820998,
+          "salida": 44698,
+          "minutos": 7.6
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 1984923,
+          "salida": 26948,
+          "minutos": 18.7
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 11,
+          "tokens": 22387741,
+          "salida": 192960
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 1184720,
+          "salida": 16147
+        }
+      },
+      "minutos_producir": 21.2,
+      "entrega": "videos3d/2026-12-07-carros-motos-en-fila-periferico",
+      "minutos_pieza": 191.7,
+      "registrado": "2026-12-07"
+    },
+    {
+      "pieza": "video3d-idiomas-mayas-occidente-oriente",
+      "flujo": "video3d",
+      "run": "wf_c7f78b25-236",
+      "workflow": "video3d",
+      "fecha": "2026-12-07",
+      "inicio": "2026-12-07T22:56:35.957000+00:00",
+      "fin": "2026-12-08T03:36:22.675000+00:00",
+      "minutos": 279.8,
+      "minutos_activos": 169.0,
+      "agentes": 19,
+      "completados": 19,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1422,
+        "output": 1227050,
+        "cache_read": 100457233,
+        "cache_create": 3678874,
+        "total": 105364579
+      },
+      "herramientas": 785,
+      "pico_alto": 10,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 8,
+          "tokens": 31605344,
+          "salida": 409309,
+          "minutos": 83.6
+        },
+        "historia-verificador": {
+          "agentes": 4,
+          "tokens": 5918229,
+          "salida": 63003,
+          "minutos": 11.2
+        },
+        "maqueta-constructor": {
+          "agentes": 4,
+          "tokens": 59491664,
+          "salida": 605620,
+          "minutos": 103.0
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 8349342,
+          "salida": 149118,
+          "minutos": 26.2
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 15,
+          "tokens": 99446350,
+          "salida": 1164047
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 5918229,
+          "salida": 63003
+        }
+      },
+      "minutos_producir": 7.8,
+      "entrega": "videos3d/2026-12-07-idiomas-mayas-occidente-oriente",
+      "minutos_pieza": 239.4,
+      "registrado": "2026-12-07"
+    },
+    {
+      "pieza": "video3d-carros-motos-en-fila-periferico",
+      "flujo": "video3d",
+      "run": "wf_52869f67-2fa",
+      "workflow": "video3d",
+      "fecha": "2026-12-07",
+      "inicio": "2026-12-08T01:25:09.568000+00:00",
+      "fin": "2026-12-08T01:46:09.169000+00:00",
+      "minutos": 21.0,
+      "minutos_activos": 21.0,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 74,
+        "output": 14156,
+        "cache_read": 1540140,
+        "cache_create": 233562,
+        "total": 1787932
+      },
+      "herramientas": 42,
+      "pico_alto": 0,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 2,
+          "tokens": 1231078,
+          "salida": 6800,
+          "minutos": 17.8
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 556854,
+          "salida": 7356,
+          "minutos": 3.2
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 4,
+          "tokens": 1787932,
+          "salida": 14156
+        }
+      },
+      "minutos_producir": 21.2,
+      "entrega": "videos3d/2026-12-07-carros-motos-en-fila-periferico",
+      "minutos_pieza": 191.7,
+      "registrado": "2026-12-07"
+    },
+    {
+      "pieza": "2026-12-08-presupuesto-2027-codedes-salud-educacion",
+      "flujo": "serie",
+      "run": "wf_b6aabdd2-7e1",
+      "workflow": "historia",
+      "fecha": "2026-12-08",
+      "inicio": "2026-12-08T15:50:25.284000+00:00",
+      "fin": "2026-12-08T15:55:29.911000+00:00",
+      "minutos": 5.1,
+      "minutos_activos": 5.1,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 56,
+        "output": 33569,
+        "cache_read": 1370652,
+        "cache_create": 230404,
+        "total": 1634681
+      },
+      "herramientas": 29,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 1,
+          "tokens": 634178,
+          "salida": 10149,
+          "minutos": 1.5
+        },
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 662273,
+          "salida": 13763,
+          "minutos": 2.1
+        },
+        "video-critico": {
+          "agentes": 1,
+          "tokens": 338230,
+          "salida": 9657,
+          "minutos": 1.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 3,
+          "tokens": 1634681,
+          "salida": 33569
+        }
+      },
+      "entrega": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion",
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "2026-12-08-presupuesto-2027-codedes-salud-educacion",
+      "flujo": "serie",
+      "run": "sesion-ff359d38-presupuesto-2027-codedes-salud-educacion",
+      "workflow": "sesion",
+      "fecha": "2026-12-08",
+      "inicio": "2026-12-08T15:58:38.381000+00:00",
+      "fin": "2026-12-08T19:02:15.896000+00:00",
+      "minutos": 7.7,
+      "minutos_activos": 7.7,
+      "agentes": 2,
+      "completados": 2,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 80,
+        "output": 52271,
+        "cache_read": 2912932,
+        "cache_create": 216400,
+        "total": 3181683
+      },
+      "herramientas": 40,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 1,
+          "tokens": 1919831,
+          "salida": 27261,
+          "minutos": 3.9
+        },
+        "video-critico": {
+          "agentes": 1,
+          "tokens": 1261852,
+          "salida": 25010,
+          "minutos": 3.7
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 3181683,
+          "salida": 52271
+        }
+      },
+      "entrega": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion",
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "2026-12-08-presupuesto-2027-codedes-salud-educacion-parte-1",
+      "flujo": "serie",
+      "run": "wf_f0b8a9ef-6df",
+      "workflow": "historia",
+      "fecha": "2026-12-08",
+      "inicio": "2026-12-08T16:03:33.039000+00:00",
+      "fin": "2026-12-08T16:39:59.344000+00:00",
+      "minutos": 36.4,
+      "minutos_activos": 36.0,
+      "agentes": 15,
+      "completados": 15,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 284,
+        "output": 176277,
+        "cache_read": 9737632,
+        "cache_create": 890264,
+        "total": 10804457
+      },
+      "herramientas": 151,
+      "pico_alto": 1,
+      "por_rol": {
+        "video-gancho": {
+          "agentes": 2,
+          "tokens": 701050,
+          "salida": 10565,
+          "minutos": 1.7
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2239212,
+          "salida": 48746,
+          "minutos": 7.0
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 5765783,
+          "salida": 79295,
+          "minutos": 11.8
+        },
+        "historia-oyente": {
+          "agentes": 4,
+          "tokens": 383563,
+          "salida": 18190,
+          "minutos": 2.0
+        },
+        "video-animador": {
+          "agentes": 1,
+          "tokens": 1714849,
+          "salida": 19481,
+          "minutos": 13.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 11,
+          "tokens": 10420894,
+          "salida": 158087
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 383563,
+          "salida": 18190
+        }
+      },
+      "minutos_producir": 11.2,
+      "entrega": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion/parte-1",
+      "minutos_pieza": 235.6,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "2026-12-08-presupuesto-2027-codedes-salud-educacion-parte-2",
+      "flujo": "serie",
+      "run": "wf_ffc1c3fb-754",
+      "workflow": "historia",
+      "fecha": "2026-12-08",
+      "inicio": "2026-12-08T17:32:16.496000+00:00",
+      "fin": "2026-12-08T17:57:39.995000+00:00",
+      "minutos": 25.4,
+      "minutos_activos": 24.2,
+      "agentes": 13,
+      "completados": 13,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 230,
+        "output": 172006,
+        "cache_read": 7810961,
+        "cache_create": 907774,
+        "total": 8890971
+      },
+      "herramientas": 127,
+      "pico_alto": 1,
+      "por_rol": {
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 840636,
+          "salida": 14299,
+          "minutos": 2.2
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 3970032,
+          "salida": 78183,
+          "minutos": 10.9
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 3757313,
+          "salida": 62773,
+          "minutos": 9.2
+        },
+        "historia-oyente": {
+          "agentes": 3,
+          "tokens": 322990,
+          "salida": 16751,
+          "minutos": 1.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 10,
+          "tokens": 8567981,
+          "salida": 155255
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 322990,
+          "salida": 16751
+        }
+      },
+      "minutos_producir": 11.0,
+      "entrega": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion/parte-2",
+      "minutos_pieza": 198.6,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "2026-12-08-presupuesto-2027-codedes-salud-educacion-parte-3",
+      "flujo": "serie",
+      "run": "wf_333b9c93-332",
+      "workflow": "historia",
+      "fecha": "2026-12-08",
+      "inicio": "2026-12-08T18:01:03.683000+00:00",
+      "fin": "2026-12-08T18:52:10.774000+00:00",
+      "minutos": 51.1,
+      "minutos_activos": 26.9,
+      "agentes": 14,
+      "completados": 14,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 250,
+        "output": 190677,
+        "cache_read": 8411322,
+        "cache_create": 981560,
+        "total": 9583809
+      },
+      "herramientas": 136,
+      "pico_alto": 1,
+      "por_rol": {
+        "video-gancho": {
+          "agentes": 2,
+          "tokens": 721486,
+          "salida": 16333,
+          "minutos": 2.5
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 4249167,
+          "salida": 101643,
+          "minutos": 14.2
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 4285218,
+          "salida": 53865,
+          "minutos": 8.2
+        },
+        "historia-oyente": {
+          "agentes": 3,
+          "tokens": 327938,
+          "salida": 18836,
+          "minutos": 2.0
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 11,
+          "tokens": 9255871,
+          "salida": 171841
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 327938,
+          "salida": 18836
+        }
+      },
+      "minutos_producir": 14.1,
+      "entrega": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion/parte-3",
+      "minutos_pieza": 169.9,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "2026-12-08-presupuesto-2027-codedes-salud-educacion-parte-3",
+      "flujo": "serie",
+      "run": "wf_25f0517e-4c9",
+      "workflow": "historia",
+      "fecha": "2026-12-08",
+      "inicio": "2026-12-08T18:53:33.160000+00:00",
+      "fin": "2026-12-08T18:57:45.777000+00:00",
+      "minutos": 4.2,
+      "minutos_activos": 4.2,
+      "agentes": 5,
+      "completados": 5,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 76,
+        "output": 30231,
+        "cache_read": 1526904,
+        "cache_create": 187873,
+        "total": 1745084
+      },
+      "herramientas": 40,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-guionista": {
+          "agentes": 2,
+          "tokens": 638207,
+          "salida": 8898,
+          "minutos": 1.4
+        },
+        "historia-oyente": {
+          "agentes": 2,
+          "tokens": 215777,
+          "salida": 10480,
+          "minutos": 1.2
+        },
+        "video-critico": {
+          "agentes": 1,
+          "tokens": 891100,
+          "salida": 10853,
+          "minutos": 1.7
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 3,
+          "tokens": 1529307,
+          "salida": 19751
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 215777,
+          "salida": 10480
+        }
+      },
+      "minutos_producir": 14.1,
+      "entrega": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion/parte-3",
+      "minutos_pieza": 169.9,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "express-cc-finca-el-nacimiento-giammattei",
+      "flujo": "express_historia",
+      "run": "wf_94b35d81-111",
+      "workflow": "express_historia",
+      "fecha": "2026-12-08",
+      "inicio": "2026-12-08T19:04:42.905000+00:00",
+      "fin": "2026-12-08T19:10:02.729000+00:00",
+      "minutos": 5.3,
+      "minutos_activos": 5.3,
+      "agentes": 8,
+      "completados": 8,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 146,
+        "output": 56966,
+        "cache_read": 2794934,
+        "cache_create": 418296,
+        "total": 3270342
+      },
+      "herramientas": 83,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 1017030,
+          "salida": 18656,
+          "minutos": 3.2
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 440719,
+          "salida": 6433,
+          "minutos": 0.8
+        },
+        "historia-guionista": {
+          "agentes": 4,
+          "tokens": 1304152,
+          "salida": 22721,
+          "minutos": 3.6
+        },
+        "video-critico": {
+          "agentes": 1,
+          "tokens": 508441,
+          "salida": 9156,
+          "minutos": 1.4
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 1457749,
+          "salida": 25089
+        },
+        "claude-opus-5-5": {
+          "agentes": 5,
+          "tokens": 1812593,
+          "salida": 31877
+        }
+      },
+      "minutos_producir": 7.3,
+      "entrega": "express-historia/2026-12-08-cc-finca-el-nacimiento-giammattei",
+      "minutos_pieza": 23.1,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "express-cc-finca-el-nacimiento-giammattei",
+      "flujo": "express_historia",
+      "run": "wf_5cc4fe69-012",
+      "workflow": "plano",
+      "fecha": "2026-12-08",
+      "inicio": "2026-12-08T19:14:40.062000+00:00",
+      "fin": "2026-12-08T19:18:41.684000+00:00",
+      "minutos": 4.0,
+      "minutos_activos": 4.0,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 66,
+        "output": 25825,
+        "cache_read": 1674993,
+        "cache_create": 169450,
+        "total": 1870334
+      },
+      "herramientas": 36,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 1775284,
+          "salida": 22007,
+          "minutos": 3.6
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 95050,
+          "salida": 3818,
+          "minutos": 0.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 1775284,
+          "salida": 22007
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 95050,
+          "salida": 3818
+        }
+      },
+      "minutos_producir": 7.3,
+      "entrega": "express-historia/2026-12-08-cc-finca-el-nacimiento-giammattei",
+      "minutos_pieza": 23.1,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "2026-12-08-presupuesto-2027-codedes-salud-educacion-parte-1",
+      "flujo": "serie",
+      "run": "wf_c9f665e6-541",
+      "workflow": "plano",
+      "fecha": "2026-12-08",
+      "inicio": "2026-12-08T19:18:11.778000+00:00",
+      "fin": "2026-12-08T19:29:21.118000+00:00",
+      "minutos": 11.2,
+      "minutos_activos": 11.2,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 64,
+        "output": 48440,
+        "cache_read": 2191095,
+        "cache_create": 235166,
+        "total": 2474765
+      },
+      "herramientas": 35,
+      "pico_alto": 1,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 2364424,
+          "salida": 43705,
+          "minutos": 10.7
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 110341,
+          "salida": 4735,
+          "minutos": 0.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 2364424,
+          "salida": 43705
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 110341,
+          "salida": 4735
+        }
+      },
+      "minutos_producir": 11.2,
+      "entrega": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion/parte-1",
+      "minutos_pieza": 235.6,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "2026-12-08-presupuesto-2027-codedes-salud-educacion-parte-2",
+      "flujo": "serie",
+      "run": "wf_5441d80a-15d",
+      "workflow": "plano",
+      "fecha": "2026-12-08",
+      "inicio": "2026-12-08T19:22:43.122000+00:00",
+      "fin": "2026-12-08T19:30:21.537000+00:00",
+      "minutos": 7.6,
+      "minutos_activos": 7.6,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 76,
+        "output": 50856,
+        "cache_read": 2987240,
+        "cache_create": 227418,
+        "total": 3265590
+      },
+      "herramientas": 41,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 3153670,
+          "salida": 45488,
+          "minutos": 7.0
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 111920,
+          "salida": 5368,
+          "minutos": 0.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 3153670,
+          "salida": 45488
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 111920,
+          "salida": 5368
+        }
+      },
+      "minutos_producir": 11.0,
+      "entrega": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion/parte-2",
+      "minutos_pieza": 198.6,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "express-cc-finca-el-nacimiento-giammattei",
+      "flujo": "express_historia",
+      "run": "wf_5ef82512-11b",
+      "workflow": "plano",
+      "fecha": "2026-12-08",
+      "inicio": "2026-12-08T19:23:01.356000+00:00",
+      "fin": "2026-12-08T19:24:02.129000+00:00",
+      "minutos": 1.0,
+      "minutos_activos": 1.0,
+      "agentes": 1,
+      "completados": 1,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 20,
+        "output": 5831,
+        "cache_read": 387151,
+        "cache_create": 49356,
+        "total": 442358
+      },
+      "herramientas": 11,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 1,
+          "tokens": 442358,
+          "salida": 5831,
+          "minutos": 1.0
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 1,
+          "tokens": 442358,
+          "salida": 5831
+        }
+      },
+      "minutos_producir": 7.3,
+      "entrega": "express-historia/2026-12-08-cc-finca-el-nacimiento-giammattei",
+      "minutos_pieza": 23.1,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "2026-12-08-presupuesto-2027-codedes-salud-educacion-parte-1",
+      "flujo": "serie",
+      "run": "wf_12ddd93c-4a3",
+      "workflow": "plano",
+      "fecha": "2026-12-08",
+      "inicio": "2026-12-09T01:44:51.912000+00:00",
+      "fin": "2026-12-09T01:48:31.773000+00:00",
+      "minutos": 3.7,
+      "minutos_activos": 3.7,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 64,
+        "output": 22463,
+        "cache_read": 1771494,
+        "cache_create": 214218,
+        "total": 2008239
+      },
+      "herramientas": 36,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 1898480,
+          "salida": 18273,
+          "minutos": 3.2
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 109759,
+          "salida": 4190,
+          "minutos": 0.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 1898480,
+          "salida": 18273
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 109759,
+          "salida": 4190
+        }
+      },
+      "minutos_producir": 11.2,
+      "entrega": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion/parte-1",
+      "minutos_pieza": 235.6,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "2026-12-08-presupuesto-2027-codedes-salud-educacion-parte-2",
+      "flujo": "serie",
+      "run": "wf_ce061842-35c",
+      "workflow": "plano",
+      "fecha": "2026-12-08",
+      "inicio": "2026-12-09T01:44:55.116000+00:00",
+      "fin": "2026-12-09T01:54:29.130000+00:00",
+      "minutos": 9.6,
+      "minutos_activos": 9.6,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 142,
+        "output": 57785,
+        "cache_read": 6998474,
+        "cache_create": 313334,
+        "total": 7369735
+      },
+      "herramientas": 78,
+      "pico_alto": 1,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 7260484,
+          "salida": 53892,
+          "minutos": 9.2
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 109251,
+          "salida": 3893,
+          "minutos": 0.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 7260484,
+          "salida": 53892
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 109251,
+          "salida": 3893
+        }
+      },
+      "minutos_producir": 11.0,
+      "entrega": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion/parte-2",
+      "minutos_pieza": 198.6,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "2026-12-08-presupuesto-2027-codedes-salud-educacion-parte-3",
+      "flujo": "serie",
+      "run": "wf_bfd17523-4e4",
+      "workflow": "plano",
+      "fecha": "2026-12-08",
+      "inicio": "2026-12-09T01:49:25.402000+00:00",
+      "fin": "2026-12-09T01:57:51.780000+00:00",
+      "minutos": 8.4,
+      "minutos_activos": 8.4,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 94,
+        "output": 56242,
+        "cache_read": 4260109,
+        "cache_create": 269895,
+        "total": 4586340
+      },
+      "herramientas": 50,
+      "pico_alto": 1,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 4473937,
+          "salida": 50916,
+          "minutos": 7.8
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 112403,
+          "salida": 5326,
+          "minutos": 0.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 4473937,
+          "salida": 50916
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 112403,
+          "salida": 5326
+        }
+      },
+      "minutos_producir": 14.1,
+      "entrega": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion/parte-3",
+      "minutos_pieza": 169.9,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "2026-12-08-presupuesto-2027-codedes-salud-educacion-parte-1",
+      "flujo": "serie",
+      "run": "wf_108c01f4-ae2",
+      "workflow": "plano",
+      "fecha": "2026-12-08",
+      "inicio": "2026-12-09T02:00:46.898000+00:00",
+      "fin": "2026-12-09T02:04:53.285000+00:00",
+      "minutos": 4.1,
+      "minutos_activos": 4.1,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 62,
+        "output": 25610,
+        "cache_read": 1298942,
+        "cache_create": 163424,
+        "total": 1488038
+      },
+      "herramientas": 32,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 1420810,
+          "salida": 21594,
+          "minutos": 3.7
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 67228,
+          "salida": 4016,
+          "minutos": 0.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 1420810,
+          "salida": 21594
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 67228,
+          "salida": 4016
+        }
+      },
+      "minutos_producir": 11.2,
+      "entrega": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion/parte-1",
+      "minutos_pieza": 235.6,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "2026-12-08-presupuesto-2027-codedes-salud-educacion-parte-2",
+      "flujo": "serie",
+      "run": "wf_24332bd7-b31",
+      "workflow": "plano",
+      "fecha": "2026-12-08",
+      "inicio": "2026-12-09T02:11:51.672000+00:00",
+      "fin": "2026-12-09T02:13:26.907000+00:00",
+      "minutos": 1.6,
+      "minutos_activos": 1.6,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 38,
+        "output": 9768,
+        "cache_read": 575569,
+        "cache_create": 117938,
+        "total": 703313
+      },
+      "herramientas": 21,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 594638,
+          "salida": 6374,
+          "minutos": 1.2
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 108675,
+          "salida": 3394,
+          "minutos": 0.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 594638,
+          "salida": 6374
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 108675,
+          "salida": 3394
+        }
+      },
+      "minutos_producir": 11.0,
+      "entrega": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion/parte-2",
+      "minutos_pieza": 198.6,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "2026-12-08-presupuesto-2027-codedes-salud-educacion-parte-3",
+      "flujo": "serie",
+      "run": "wf_16d77996-ae6",
+      "workflow": "plano",
+      "fecha": "2026-12-08",
+      "inicio": "2026-12-09T02:25:32.527000+00:00",
+      "fin": "2026-12-09T02:27:45.884000+00:00",
+      "minutos": 2.2,
+      "minutos_activos": 2.2,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 34,
+        "output": 14456,
+        "cache_read": 627413,
+        "cache_create": 143521,
+        "total": 785424
+      },
+      "herramientas": 20,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 672969,
+          "salida": 9041,
+          "minutos": 1.6
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 112455,
+          "salida": 5415,
+          "minutos": 0.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 672969,
+          "salida": 9041
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 112455,
+          "salida": 5415
+        }
+      },
+      "minutos_producir": 14.1,
+      "entrega": "series/2026-12-08-presupuesto-2027-codedes-salud-educacion/parte-3",
+      "minutos_pieza": 169.9,
+      "registrado": "2026-12-08"
+    },
+    {
+      "pieza": "video3d-barriletes-sumpango",
+      "flujo": "video3d",
+      "run": "sesion-30cbd455-barriletes-sumpango",
+      "workflow": "sesion",
+      "fecha": "2026-12-09",
+      "inicio": "2026-12-10T00:16:44.146000+00:00",
+      "fin": "2026-12-10T00:25:25.745000+00:00",
+      "minutos": 8.3,
+      "minutos_activos": 8.3,
+      "agentes": 2,
+      "completados": 2,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 96,
+        "output": 52742,
+        "cache_read": 3273525,
+        "cache_create": 209013,
+        "total": 3535376
+      },
+      "herramientas": 54,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 2392869,
+          "salida": 36228,
+          "minutos": 5.8
+        },
+        "historia-investigador": {
+          "agentes": 1,
+          "tokens": 1142507,
+          "salida": 16514,
+          "minutos": 2.6
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 3535376,
+          "salida": 52742
+        }
+      },
+      "minutos_producir": 27.4,
+      "entrega": "videos3d/2026-12-09-barriletes-sumpango",
+      "minutos_pieza": 201.4,
+      "registrado": "2026-12-09"
+    },
+    {
+      "pieza": "video3d-alfombras-semana-santa",
+      "flujo": "video3d",
+      "run": "sesion-30cbd455-alfombras-semana-santa",
+      "workflow": "sesion",
+      "fecha": "2026-12-09",
+      "inicio": "2026-12-10T00:16:53.948000+00:00",
+      "fin": "2026-12-10T00:26:52.135000+00:00",
+      "minutos": 9.8,
+      "minutos_activos": 9.8,
+      "agentes": 2,
+      "completados": 2,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 128,
+        "output": 58580,
+        "cache_read": 5112092,
+        "cache_create": 215553,
+        "total": 5386353
+      },
+      "herramientas": 70,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 1,
+          "tokens": 1401876,
+          "salida": 16651,
+          "minutos": 3.1
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 3984477,
+          "salida": 41929,
+          "minutos": 6.7
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 5386353,
+          "salida": 58580
+        }
+      },
+      "minutos_producir": 37.7,
+      "entrega": "videos3d/2026-12-09-alfombras-semana-santa",
+      "minutos_pieza": 313.3,
+      "registrado": "2026-12-10"
+    },
+    {
+      "pieza": "video3d-palo-volador-joyabaj",
+      "flujo": "video3d",
+      "run": "sesion-30cbd455-palo-volador-joyabaj",
+      "workflow": "sesion",
+      "fecha": "2026-12-09",
+      "inicio": "2026-12-10T00:17:03.413000+00:00",
+      "fin": "2026-12-10T00:24:10.916000+00:00",
+      "minutos": 6.9,
+      "minutos_activos": 6.9,
+      "agentes": 2,
+      "completados": 2,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 90,
+        "output": 47810,
+        "cache_read": 3025819,
+        "cache_create": 193802,
+        "total": 3267521
+      },
+      "herramientas": 52,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 2302769,
+          "salida": 34487,
+          "minutos": 4.7
+        },
+        "historia-investigador": {
+          "agentes": 1,
+          "tokens": 964752,
+          "salida": 13323,
+          "minutos": 2.2
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 3267521,
+          "salida": 47810
+        }
+      },
+      "minutos_producir": 24.9,
+      "entrega": "videos3d/2026-12-09-palo-volador-joyabaj",
+      "minutos_pieza": 269.8,
+      "registrado": "2026-12-09"
+    },
+    {
+      "pieza": "video3d-barriletes-sumpango",
+      "flujo": "video3d",
+      "run": "wf_61125b6a-803",
+      "workflow": "video3d",
+      "fecha": "2026-12-09",
+      "inicio": "2026-12-10T00:25:37.164000+00:00",
+      "fin": "2026-12-10T01:32:54.485000+00:00",
+      "minutos": 67.3,
+      "minutos_activos": 56.1,
+      "agentes": 26,
+      "completados": 26,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 928,
+        "output": 432788,
+        "cache_read": 33800045,
+        "cache_create": 2255107,
+        "total": 36488868
+      },
+      "herramientas": 530,
+      "pico_alto": 2,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 13,
+          "tokens": 11354047,
+          "salida": 121080,
+          "minutos": 29.2
+        },
+        "historia-verificador": {
+          "agentes": 5,
+          "tokens": 4518498,
+          "salida": 53739,
+          "minutos": 8.1
+        },
+        "maqueta-constructor": {
+          "agentes": 5,
+          "tokens": 16886737,
+          "salida": 215594,
+          "minutos": 36.7
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 3729586,
+          "salida": 42375,
+          "minutos": 7.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 21,
+          "tokens": 31970370,
+          "salida": 379049
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 5,
+          "tokens": 4518498,
+          "salida": 53739
+        }
+      },
+      "minutos_producir": 27.4,
+      "entrega": "videos3d/2026-12-09-barriletes-sumpango",
+      "minutos_pieza": 201.4,
+      "registrado": "2026-12-09"
+    },
+    {
+      "pieza": "video3d-petroleo-xan",
+      "flujo": "video3d",
+      "run": "sesion-2c99f492-petroleo-xan",
+      "workflow": "sesion",
+      "fecha": "2026-12-09",
+      "inicio": "2026-12-10T00:44:30.084000+00:00",
+      "fin": "2026-12-10T00:57:53.099000+00:00",
+      "minutos": 13.4,
+      "minutos_activos": 13.4,
+      "agentes": 8,
+      "completados": 8,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 570,
+        "output": 313941,
+        "cache_read": 24764316,
+        "cache_create": 1033498,
+        "total": 26112325
+      },
+      "herramientas": 342,
+      "pico_alto": 2,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 4,
+          "tokens": 8437514,
+          "salida": 110407,
+          "minutos": 18.8
+        },
+        "historia-verificador": {
+          "agentes": 4,
+          "tokens": 17674811,
+          "salida": 203534,
+          "minutos": 29.0
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 8,
+          "tokens": 26112325,
+          "salida": 313941
+        }
+      },
+      "minutos_producir": 21.1,
+      "entrega": "videos3d/2026-12-09-petroleo-xan",
+      "minutos_pieza": 264.5,
+      "registrado": "2026-12-09"
+    },
+    {
+      "pieza": "video3d-petroleo-xan",
+      "flujo": "video3d",
+      "run": "wf_00256784-c05",
+      "workflow": "video3d",
+      "fecha": "2026-12-09",
+      "inicio": "2026-12-10T00:58:02.946000+00:00",
+      "fin": "2026-12-10T02:12:03.843000+00:00",
+      "minutos": 74.0,
+      "minutos_activos": 71.8,
+      "agentes": 25,
+      "completados": 25,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 964,
+        "output": 445309,
+        "cache_read": 37596955,
+        "cache_create": 2443014,
+        "total": 40486242
+      },
+      "herramientas": 545,
+      "pico_alto": 3,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 11,
+          "tokens": 19055638,
+          "salida": 147472,
+          "minutos": 38.4
+        },
+        "historia-verificador": {
+          "agentes": 4,
+          "tokens": 3249214,
+          "salida": 43939,
+          "minutos": 6.9
+        },
+        "maqueta-constructor": {
+          "agentes": 6,
+          "tokens": 13150279,
+          "salida": 195134,
+          "minutos": 31.3
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 5031111,
+          "salida": 58764,
+          "minutos": 12.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 21,
+          "tokens": 37237028,
+          "salida": 401370
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 3249214,
+          "salida": 43939
+        }
+      },
+      "minutos_producir": 21.1,
+      "entrega": "videos3d/2026-12-09-petroleo-xan",
+      "minutos_pieza": 264.5,
+      "registrado": "2026-12-09"
+    },
+    {
+      "pieza": "video3d-alfombras-semana-santa",
+      "flujo": "video3d",
+      "run": "wf_4598a37d-608",
+      "workflow": "video3d",
+      "fecha": "2026-12-09",
+      "inicio": "2026-12-10T01:30:20.180000+00:00",
+      "fin": "2026-12-10T02:38:03.346000+00:00",
+      "minutos": 67.7,
+      "minutos_activos": 52.7,
+      "agentes": 17,
+      "completados": 17,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 608,
+        "output": 377089,
+        "cache_read": 24753887,
+        "cache_create": 1721585,
+        "total": 26853169
+      },
+      "herramientas": 357,
+      "pico_alto": 4,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 7,
+          "tokens": 10011463,
+          "salida": 106367,
+          "minutos": 23.2
+        },
+        "historia-verificador": {
+          "agentes": 4,
+          "tokens": 4616330,
+          "salida": 57036,
+          "minutos": 8.6
+        },
+        "maqueta-constructor": {
+          "agentes": 3,
+          "tokens": 9197987,
+          "salida": 176324,
+          "minutos": 27.3
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 3027389,
+          "salida": 37362,
+          "minutos": 6.1
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 13,
+          "tokens": 22236839,
+          "salida": 320053
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 4616330,
+          "salida": 57036
+        }
+      },
+      "minutos_producir": 37.7,
+      "entrega": "videos3d/2026-12-09-alfombras-semana-santa",
+      "minutos_pieza": 313.3,
+      "registrado": "2026-12-10"
+    },
+    {
+      "pieza": "video3d-petroleo-oleoducto",
+      "flujo": "video3d",
+      "run": "wf_17cad041-69b",
+      "workflow": "video3d",
+      "fecha": "2026-12-09",
+      "inicio": "2026-12-10T02:12:22.733000+00:00",
+      "fin": "2026-12-10T03:19:47.401000+00:00",
+      "minutos": 67.4,
+      "minutos_activos": 66.2,
+      "agentes": 24,
+      "completados": 24,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 974,
+        "output": 452234,
+        "cache_read": 41079873,
+        "cache_create": 2431086,
+        "total": 43964167
+      },
+      "herramientas": 548,
+      "pico_alto": 2,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 9,
+          "tokens": 23828999,
+          "salida": 168621,
+          "minutos": 36.8
+        },
+        "historia-verificador": {
+          "agentes": 5,
+          "tokens": 5630657,
+          "salida": 64703,
+          "minutos": 12.1
+        },
+        "maqueta-constructor": {
+          "agentes": 7,
+          "tokens": 11939579,
+          "salida": 183477,
+          "minutos": 30.5
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2564932,
+          "salida": 35433,
+          "minutos": 5.9
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 19,
+          "tokens": 38333510,
+          "salida": 387531
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 5,
+          "tokens": 5630657,
+          "salida": 64703
+        }
+      },
+      "minutos_producir": 17.4,
+      "entrega": "videos3d/2026-12-09-petroleo-oleoducto",
+      "minutos_pieza": 176.7,
+      "registrado": "2026-12-09"
+    },
+    {
+      "pieza": "video3d-palo-volador-joyabaj",
+      "flujo": "video3d",
+      "run": "wf_96627159-6f2",
+      "workflow": "video3d",
+      "fecha": "2026-12-09",
+      "inicio": "2026-12-10T02:18:25.849000+00:00",
+      "fin": "2026-12-10T03:22:43.081000+00:00",
+      "minutos": 64.3,
+      "minutos_activos": 62.9,
+      "agentes": 22,
+      "completados": 22,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 856,
+        "output": 401467,
+        "cache_read": 33718770,
+        "cache_create": 2063345,
+        "total": 36184438
+      },
+      "herramientas": 476,
+      "pico_alto": 1,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 9,
+          "tokens": 15867418,
+          "salida": 141456,
+          "minutos": 31.8
+        },
+        "historia-verificador": {
+          "agentes": 4,
+          "tokens": 4421399,
+          "salida": 51687,
+          "minutos": 7.3
+        },
+        "maqueta-constructor": {
+          "agentes": 5,
+          "tokens": 10977902,
+          "salida": 151456,
+          "minutos": 25.6
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 4917719,
+          "salida": 56868,
+          "minutos": 10.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 18,
+          "tokens": 31763039,
+          "salida": 349780
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 4421399,
+          "salida": 51687
+        }
+      },
+      "minutos_producir": 24.9,
+      "entrega": "videos3d/2026-12-09-palo-volador-joyabaj",
+      "minutos_pieza": 269.8,
+      "registrado": "2026-12-09"
+    },
+    {
+      "pieza": "video3d-petroleo-gasolina",
+      "flujo": "video3d",
+      "run": "wf_dadd04a1-443",
+      "workflow": "video3d",
+      "fecha": "2026-12-09",
+      "inicio": "2026-12-10T03:19:58.497000+00:00",
+      "fin": "2026-12-10T04:25:23.560000+00:00",
+      "minutos": 65.4,
+      "minutos_activos": 58.3,
+      "agentes": 20,
+      "completados": 20,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 872,
+        "output": 449769,
+        "cache_read": 36597940,
+        "cache_create": 2093338,
+        "total": 39141919
+      },
+      "herramientas": 496,
+      "pico_alto": 3,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 7,
+          "tokens": 17727969,
+          "salida": 126839,
+          "minutos": 30.7
+        },
+        "historia-verificador": {
+          "agentes": 6,
+          "tokens": 8083579,
+          "salida": 85347,
+          "minutos": 14.6
+        },
+        "maqueta-constructor": {
+          "agentes": 4,
+          "tokens": 10705941,
+          "salida": 199605,
+          "minutos": 31.4
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2624430,
+          "salida": 37978,
+          "minutos": 6.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 14,
+          "tokens": 31058340,
+          "salida": 364422
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 8083579,
+          "salida": 85347
+        }
+      },
+      "minutos_producir": 12.4,
+      "entrega": "videos3d/2026-12-09-petroleo-gasolina",
+      "minutos_pieza": 120.6,
+      "registrado": "2026-12-09"
     }
   ]
 }

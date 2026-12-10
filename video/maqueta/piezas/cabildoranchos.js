@@ -72,8 +72,14 @@
       const cZacate = tonos.campo.clone().lerp(lin(COL.tierra_alta), 0.38).multiplyScalar(oscuro ? 1.0 : 0.95);
       const cMata = tonos.verde.clone().lerp(tonos.campo2, 0.4).lerp(lin(COL.tierra_alta), 0.22).multiplyScalar(oscuro ? 1.1 : 0.78);
       const cCamino = tonos.calle.clone().lerp(cTierra, 0.45), cRodada = cCamino.clone().multiplyScalar(0.72);
-      const cPaja = lin(COL.tierra_alta).lerp(tonos.medio, 0.3).multiplyScalar(oscuro ? 0.92 : 0.86);
-      const cTeja = tonos.mal.clone().lerp(lin(COL.tierra_media), 0.5).multiplyScalar(oscuro ? 0.9 : 0.85);
+      // la paja: pajizo (ocre claro apagado: la tierra clara del estilo con su arena, un poco de ocre y de tinta), nunca el
+      // naranja de la teja; la teja: barro cocido (el rojo del estilo hacia su tierra). En contorno ya no salen del mismo naranja.
+      // (en `dia` la tierra clara es tierra_alta; en color, contorno y voxel, tierra_media; de noche, un gris tibio)
+      const cPaja = oscuro ? lin(COL.tierra_alta).lerp(tonos.medio, 0.42).multiplyScalar(0.9)
+        : (dia ? lin(COL.tierra_alta).lerp(tonos.arena, 0.3) : lin(COL.tierra_media).lerp(tonos.arena, 0.4))
+          .lerp(tonos.medio, 0.2).lerp(tonos.linea, 0.06).multiplyScalar(0.88);
+      const cTeja = oscuro ? tonos.mal.clone().lerp(lin(COL.tierra_media), 0.5).multiplyScalar(0.9)
+        : tonos.mal.clone().lerp(lin(COL.tierra_alta), 0.3).lerp(lin(COL.tierra_media), 0.12).multiplyScalar(0.85);
       const cCana = lin(COL.tierra_alta).lerp(tonos.arena, 0.4).multiplyScalar(oscuro ? 0.9 : 0.8);
       const cAdobe = tonos.muro.clone().lerp(lin(COL.tierra_media), 0.38).lerp(tonos.arena, 0.15);
       const cBajareque = cAdobe.clone().lerp(cTierra, 0.4).multiplyScalar(0.9);
@@ -167,6 +173,7 @@
         const mats = [];
         const poner = (acc, op, orden) => { if (!acc.idx.length) return null; const mat = malla.material(op || {}); mats.push(mat); malla.poner(acc, mat, orden); return mat; };
         const suelo = malla.nueva(), sendas = malla.nueva(), muros = malla.nueva(), techos = malla.nueva(), solido = malla.nueva();
+        const pajas = malla.nueva();                    // los techos de paja aparte: su material lleva el grano de la paja
         const veg = malla.nueva(), huecos = malla.nueva(), focos = malla.nueva(), papeles = malla.nueva();
         const brillos = [], humos = [];
         const nR = clamp(p.ranchos | 0, 1, RANCHOS.length);
@@ -226,27 +233,42 @@
         if (p.iglesia) franja(sendas, remuestra([[RC.W + 2.2, 0.6], [ERMITA[0] - eu * (LOMA_R - 0.5), ERMITA[1] - ev * (LOMA_R - 0.5)]], 1.6), 1.2, cCamino.clone().lerp(cApis, 0.3), 0.045, 41);
 
         // ================= techos de paja (tres hiladas con su labio, fleco en el alero) y de teja (canales a lo largo)
+        // la paja: cada hilada en gavillas (franjas a lo largo del alero, de tono desparejo y alguna más oscura) con su labio
+        // desparejo (cada gavilla baja distinto), y el fleco en dos filas de mechones largos que cuelgan del alero
         const techoPaja = (B, l, w, hw, ov, col, k, abierto) => {
           const F = B.F, pz = 0.68, tp = Math.tan(pz), dth = 0.34 / Math.cos(pz), Ls = l + 0.7, yR = hw + w * tp;
+          const nS = Math.max(8, Math.round(2 * Ls / 0.2));
           for (const sg of [1, -1]) {
-            const te = sg * (w + ov), ye = hw - ov * tp, fuera = sg > 0 ? B.T : neg(B.T);
+            const te = sg * (w + ov), ye = hw - ov * tp, fuera = sg > 0 ? B.T : neg(B.T), ks = k * 977 + (sg > 0 ? 4001 : 0);
             const at = (f, off) => [te * (1 - f), ye + (yR - ye) * f + off];
             [[0, 0.38, 0.55], [0.34, 0.7, 0.8], [0.66, 1.0, 1.0]].forEach(([f0, f1, o], q) => {
               const [t0, y0] = at(f0, dth * o), [t1, y1] = at(f1, dth * o), [tb, yb] = at(f0, dth * (o - 0.55));
-              cara(techos, [F(-Ls, t0, y0), F(Ls, t0, y0), F(Ls, t1, y1), F(-Ls, t1, y1)], col.clone().multiplyScalar(0.88 + 0.06 * q + 0.04 * hz(k, 50 + q)), null);
-              cara(techos, [F(-Ls, tb, yb), F(Ls, tb, yb), F(Ls, t0, y0), F(-Ls, t0, y0)], col.clone().multiplyScalar(0.6), fuera);
-              for (const ss of [Ls, -Ls]) cara(techos, [F(ss, tb, yb), F(ss, t0, y0), F(ss, t1, y1), F(ss, t1, y1 - dth * 0.55)], col.clone().multiplyScalar(0.58), ss > 0 ? B.S : neg(B.S));
+              const base = 0.88 + 0.06 * q + 0.04 * hz(k, 50 + q);
+              for (let i = 0; i < nS; i++) {
+                const s0 = -Ls + 2 * Ls * i / nS, s1 = -Ls + 2 * Ls * (i + 1) / nS, kk = ks + q * 131 + i;
+                const veta = hz(kk, 53) < 0.2 ? 0.8 : 0.93 + 0.13 * hz(kk, 54), cae = 0.08 * hz(kk, 55);
+                cara(pajas, [F(s0, t0, y0), F(s1, t0, y0), F(s1, t1, y1), F(s0, t1, y1)], col.clone().multiplyScalar(base * veta), null);
+                cara(pajas, [F(s0, tb, yb - cae), F(s1, tb, yb - cae), F(s1, t0, y0), F(s0, t0, y0)], col.clone().multiplyScalar(0.6 * veta), fuera);
+              }
+              for (const ss of [Ls, -Ls]) cara(pajas, [F(ss, tb, yb), F(ss, t0, y0), F(ss, t1, y1), F(ss, t1, y1 - dth * 0.55)], col.clone().multiplyScalar(0.58), ss > 0 ? B.S : neg(B.S));
             });
-            cara(techos, [F(-Ls, te, ye), F(Ls, te, ye), F(Ls, 0, yR), F(-Ls, 0, yR)], col.clone().multiplyScalar(abierto ? 0.4 : 0.5), [0, -1, 0]);
-            const nF = Math.round(2 * Ls / 0.24), [tA, yA] = at(0, dth * 0.05);
+            cara(pajas, [F(-Ls, te, ye), F(Ls, te, ye), F(Ls, 0, yR), F(-Ls, 0, yR)], col.clone().multiplyScalar(abierto ? 0.4 : 0.5), [0, -1, 0]);
+            // el fleco: la fila de afuera cuelga del labio (0.2–0.5 m), la de atrás, corrida medio mechón, sale de debajo del alero
+            const nF = Math.round(2 * Ls / 0.14), [tA, yA] = at(0, dth * 0.05), [tI, yI] = at(0.035, -0.01);
             for (let i = 0; i < nF; i++) {
-              const s0 = -Ls + 2 * Ls * i / nF, s1 = -Ls + 2 * Ls * (i + 1) / nF, ll = 0.12 + 0.2 * hz(k * 977 + i * 2 + (sg > 0 ? 1 : 0), 51);
-              cara(techos, [F(s0, tA, yA), F(s1, tA, yA), F((s0 + s1) / 2, tA + sg * 0.05, yA - ll), F((s0 + s1) / 2, tA + sg * 0.05, yA - ll)],
-                col.clone().multiplyScalar(0.66 + 0.16 * hz(k * 977 + i, 52)), fuera);
+              const s0 = -Ls + 2 * Ls * i / nF, s1 = -Ls + 2 * Ls * (i + 1) / nF, h1 = hz(ks + i * 2, 51), h2 = hz(ks + i, 52);
+              const ll = 0.2 + 0.3 * h1, sm = (s0 + s1) / 2 + (h2 - 0.5) * 0.06;
+              cara(pajas, [F(s0 - 0.02, tA, yA), F(s1 + 0.02, tA, yA), F(sm, tA + sg * 0.08, yA - ll), F(sm, tA + sg * 0.08, yA - ll)],
+                col.clone().multiplyScalar(0.66 + 0.18 * h2), fuera);
+              const sI = s1, lI = 0.16 + 0.22 * hz(ks + i * 2 + 1, 56);
+              cara(pajas, [F(sI - 0.09, tI, yI), F(sI + 0.09, tI, yI), F(sI, tI + sg * 0.05, yI - lI), F(sI, tI + sg * 0.05, yI - lI)],
+                col.clone().multiplyScalar(0.5 + 0.12 * h1), fuera);
             }
             if (abierto) for (let s = -Ls + 0.35; s < Ls; s += 0.85) tubo(solido, F(s, te * 0.97, ye - 0.08), F(s, 0, yR - 0.1), 0.05 * M, 5, cMadera);
           }
-          tubo(techos, F(-Ls - 0.1, 0, yR + dth * 0.95), F(Ls + 0.1, 0, yR + dth * 0.95), 0.26 * M, 8, col.clone().multiplyScalar(0.76));
+          const yC = yR + dth * 0.95;                            // la cumbrera de paja, amarrada cada 1.3 m
+          tubo(pajas, F(-Ls - 0.1, 0, yC), F(Ls + 0.1, 0, yC), 0.26 * M, 10, col.clone().multiplyScalar(0.76));
+          for (let s = -Ls + 0.55; s < Ls - 0.3; s += 1.3) tubo(pajas, F(s - 0.06, 0, yC), F(s + 0.06, 0, yC), 0.29 * M, 10, col.clone().multiplyScalar(0.48));
           return { yR, tp };
         };
         const techoTeja = (B, l, w, hw, ov, col, k) => {
@@ -340,14 +362,19 @@
           }
           if (q.corredor) {                                         // corredor de horcones con su alero de paja
             const tE = Wd + 2.1, yE = 1.95, dth = 0.3;
-            cara(techos, [F(-L - 0.4, Wd, hw - 0.05 + dth), F(L + 0.4, Wd, hw - 0.05 + dth), F(L + 0.4, tE, yE + dth), F(-L - 0.4, tE, yE + dth)], cPaja.clone().multiplyScalar(0.9), null);
-            cara(techos, [F(-L - 0.4, Wd, hw - 0.05), F(L + 0.4, Wd, hw - 0.05), F(L + 0.4, tE, yE), F(-L - 0.4, tE, yE)], cPaja.clone().multiplyScalar(0.42), [0, -1, 0]);
-            cara(techos, [F(-L - 0.4, tE, yE), F(L + 0.4, tE, yE), F(L + 0.4, tE, yE + dth), F(-L - 0.4, tE, yE + dth)], cPaja.clone().multiplyScalar(0.65), B.T);
+            const nC = Math.max(6, Math.round((2 * L + 0.8) / 0.2));   // el alero en gavillas, como el techo
+            for (let i = 0; i < nC; i++) {
+              const s0 = -L - 0.4 + (2 * L + 0.8) * i / nC, s1 = -L - 0.4 + (2 * L + 0.8) * (i + 1) / nC, kk = k * 977 + 7001 + i;
+              const veta = hz(kk, 53) < 0.2 ? 0.8 : 0.93 + 0.13 * hz(kk, 54), cae = 0.07 * hz(kk, 55);
+              cara(pajas, [F(s0, Wd, hw - 0.05 + dth), F(s1, Wd, hw - 0.05 + dth), F(s1, tE, yE + dth), F(s0, tE, yE + dth)], cPaja.clone().multiplyScalar(0.9 * veta), null);
+              cara(pajas, [F(s0, tE, yE - cae), F(s1, tE, yE - cae), F(s1, tE, yE + dth), F(s0, tE, yE + dth)], cPaja.clone().multiplyScalar(0.62 * veta), B.T);
+            }
+            cara(pajas, [F(-L - 0.4, Wd, hw - 0.05), F(L + 0.4, Wd, hw - 0.05), F(L + 0.4, tE, yE), F(-L - 0.4, tE, yE)], cPaja.clone().multiplyScalar(0.42), [0, -1, 0]);
             for (const ss of [-L + 0.1, L - 0.1]) tubo(solido, F(ss, tE - 0.2, -0.1), F(ss, tE - 0.2, yE + 0.05), 0.09 * M, 6, cMadera);
-            const nF = Math.round((2 * L + 0.8) / 0.24);
+            const nF = Math.round((2 * L + 0.8) / 0.15);
             for (let i = 0; i < nF; i++) {
-              const s0 = -L - 0.4 + (2 * L + 0.8) * i / nF, s1 = -L - 0.4 + (2 * L + 0.8) * (i + 1) / nF, ll = 0.1 + 0.16 * hz(k * 977 + i, 57);
-              cara(techos, [F(s0, tE, yE + 0.04), F(s1, tE, yE + 0.04), F((s0 + s1) / 2, tE + 0.04, yE - ll), F((s0 + s1) / 2, tE + 0.04, yE - ll)], cPaja.clone().multiplyScalar(0.62 + 0.14 * hz(k * 977 + i, 58)), B.T);
+              const s0 = -L - 0.4 + (2 * L + 0.8) * i / nF, s1 = -L - 0.4 + (2 * L + 0.8) * (i + 1) / nF, ll = 0.16 + 0.22 * hz(k * 977 + i, 57);
+              cara(pajas, [F(s0 - 0.02, tE, yE + 0.04), F(s1 + 0.02, tE, yE + 0.04), F((s0 + s1) / 2, tE + 0.06, yE - ll), F((s0 + s1) / 2, tE + 0.06, yE - ll)], cPaja.clone().multiplyScalar(0.62 + 0.16 * hz(k * 977 + i, 58)), B.T);
             }
           }
           // el fogón de tres piedras con su comal, ceniza y leña; el humo (de día) o la brasa (de noche)
@@ -525,6 +552,7 @@
         poner(sendas, { desfase: 3 }, 2);
         poner(muros, {}, 3);
         poner(techos, {}, 3);
+        poner(pajas, { textura: 0.5 }, 3);
         poner(solido, { desfase: 1 }, 3);
         poner(veg, {}, 3);
         poner(huecos, { desfase: 2 }, 3);

@@ -19,12 +19,12 @@ carga cada agente de cada corrida: aquí van solo las reglas, las decisiones del
 | `/investigacion <tema\|idea:<id>\|desde:<slug>>` | Informe PDF Letter de 14–30 páginas (estilo clásico) y el hilo cuyas tarjetas son sus figuras | `flujo-investigacion.md` | `investigacion/<fecha>-<slug>/` · `informes.json` |
 | `/video <slug\|ultimo> [corto\|medio\|largo]` | Un hilo entregado → video narrado (~2 min por defecto) | `flujo-video.md` | `hilos/<fecha>-<slug>/video/` · `videos.json` |
 | `/historia <tema>` | Un evento o una historia de principio a fin, 2–3 min, en tres actos | `flujo-historia.md` | `historias/<fecha>-<slug>/` · `historias.json` |
-| `/serie <tema> [2\|3] [explica\|caso]` | Un tema en 2–3 partes de hasta 6 min (nunca a YouTube) con investigación compartida y plan versionado | `flujo-serie.md` | `series/<fecha>-<slug>/parte-N` · `series.json` |
+| `/serie <tema> [2\|3] [explica\|caso]` | Un tema en 2–3 partes de hasta 3 min (nunca a YouTube) con investigación compartida y plan versionado | `flujo-serie.md` | `series/<fecha>-<slug>/parte-N` · `series.json` |
 | `/explica <tema> [corto\|medio\|largo]` | Un concepto, un proceso o una regla en ~2 min: la pregunta, el mecanismo, en tu vida | `flujo-explica.md` | `explicaciones/<fecha>-<slug>/` · `explicaciones.json` |
 | `/sabias <slug\|ultimo\|pista>` | «¿Sabías que en Guatemala…?» de 20–30 s desde un dato de `/dato` | `flujo-sabias.md` | `datos/<fecha>-<slug>/video/` · `sabias.json` |
 | `/departamento <nombre\|siguiente\|tablero>` | La serie de los 22: `/perfil` con el canon de dimensiones y luego `/video` en modo departamento | `flujo-departamento.md` | `videos.json` (`serie`, `sujeto`) |
 | `/congreso [<iniciativa N>\|<tema>]` | Una ley del Congreso en < 1 min: qué buscaba, los votos frente al umbral, diputados de cada lado | `flujo-congreso.md` | `congreso/<fecha>-<slug>/` · `congreso.json` |
-| `/video-3d <tema\|desde:<pieza>>` | La maqueta que vuela: de 45 s a 3 min (una parte de serie, hasta 6 min), 100 % en 3D, cuando el lugar o el mecanismo se entienden viéndolos moverse; tantos mundos (tramos), eventos y escenas como la historia necesite | `flujo-video3d.md` | `videos3d/<fecha>-<slug>/` · `videos3d.json` |
+| `/video-3d <tema\|desde:<pieza>>` | La maqueta que vuela: de 45 s a 3 min (una parte de serie, también hasta 3 min), 100 % en 3D, cuando el lugar o el mecanismo se entienden viéndolos moverse; tantos mundos (tramos), eventos y escenas como la historia necesite | `flujo-video3d.md` | `videos3d/<fecha>-<slug>/` · `videos3d.json` |
 | `/pueblo-100 [tema]` · `/relieve [tema]` | Las sagas de `/video-3d`: «si Guatemala fuera un pueblo de 100» y el mapa de un dato (22 departamentos o los municipios de UNO); sin tema buscan, verifican y producen; la escena la elige la forma del dato | `flujo-video3d.md` | `videos3d/<fecha>-<slug>/` · `videos3d.json` (`modo`) |
 | `/noticia-express <qué pasó>` · `/noticia-express-historia <qué pasó>` | Un hecho que acaba de pasar en ≤ 60 s, verificado y con la hora de corte de lo preliminar; una sola parada. El primero, 100 % 3D sobre una plantilla aprobada; el segundo, 2D en mesa de archivo, cualquier hecho | `flujo-express.md` · `flujo-express-historia.md` | `videos3d.json` (`modo`) · `express-historia/<fecha>-<slug>/` · `express_historia.json` |
 | `/youtube-long <serie\|ultima>` | Una serie entregada → UN video 16:9 de 8–20 min, lo único de la serie que va a YouTube: un montaje que reutiliza la voz grabada | `flujo-youtube.md` | `series/<fecha>-<slug>/youtube/` · `youtube.json` |
@@ -85,7 +85,8 @@ y `memoria/noticias.json`.
     usuario lo pida**. El crítico prueba cada arreglo de texto con `probar` antes de escribirlo.
 11. **El usuario elige el gancho y el cierre de cada video** entre 5 opciones distintas, o dicta el suyo. Los workflows
     se detienen tras la selección (`veredicto: "elegir_gancho"`) y devuelven 5 `cierres` antes de la voz; el crítico
-    solo recomienda (`args.auto` deja su recomendación).
+    solo recomienda (`args.auto` deja su recomendación). Toda decisión del usuario se pregunta con AskUserQuestion,
+    nunca en texto (`referencias/fragmentos/preguntas.md`, D8).
 
 ## Decisiones del usuario
 
@@ -137,17 +138,22 @@ Mandan sobre el criterio de cualquier agente. La fecha dice desde cuándo; la gu
   ante el usuario (C3D1). **Serie 3D de 2 o 3 partes solo si el usuario la pide**, dentro de `/video-3d` (S3D1–S3D7,
   `flujo-video3d.md`).
 
-- **2026-11-30 · en /video-3d el mapa es un momento**: lo que tiene cuerpo (una presa, una planta, unas torres) se ve
-  primero de cerca y en 3D, como es; el mapa del país con sus líneas entra ≤ 8 s para decir dónde y no abre el video,
-  salvo que lo contado sea el territorio (`mapa_razon`, que el usuario ve antes de la voz; C3D20, `flujo-video3d.md`).
+- **2026-11-30 · en /video-3d el mapa es un momento**: lo que tiene cuerpo (una presa, unas torres) se ve primero de
+  cerca y en 3D; el mapa del país entra ≤ 8 s para decir dónde y no abre el video, salvo que lo contado sea el territorio
+  (`mapa_razon`). **2026-12-09**: ese dónde va país → departamento → punto (pieza `ubicacion`; C3D20, `flujo-video3d.md`).
 
 - **2026-12-05 · series de 2–3 partes de hasta 6 min**, en `/serie` y en `/video-3d`: las partes van a TikTok, Instagram
   y Facebook, nunca a YouTube; a YouTube va solo el video completo (`/youtube-long`). Lo empezado antes conserva sus
-  reglas (`video.SERIE_LARGA_DESDE`; `flujo-serie.md`).
+  reglas (`video.SERIE_LARGA_DESDE`; `flujo-serie.md`). **2026-12-08: cada parte, hasta 3 min** (Instagram), también en 3D;
+  lo que le falte al video de YouTube para sus 8 min lo agrega `/youtube-long` con información nueva.
 
 - **2026-12-06 · el temario y el sello**: la parte 1 de una serie dice tras la intro qué cuenta cada parte (voz + lista);
   cada parte abre con «PARTE N DE M» grande 3 s (desde la 2, «Empieza por la Parte 1») y después una etiqueta chica
   (SE21–SE22, S3D2, S3D8; `flujo-serie.md`).
+
+- **2026-12-07 · /relieve dice por qué**: la voz nombra los 8 de arriba y los 8 de abajo y explica con hechos verificados
+  por qué cada extremo está ahí (una razón por lado basta); los 3 de cada punta dicen su valor y los demás lo llevan en el
+  mapa (RL5–RL7, `flujo-video3d.md`).
 
 - **2026-11-30 · /noticia-express**: un hecho, no un noticiero. Siempre 3D y bien detallado (plantillas de escenario
   que el usuario aprueba una vez); el hecho central con 1 fuente oficial o 2 medios de grupos distintos; lo de una sola

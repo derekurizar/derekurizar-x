@@ -1,0 +1,99 @@
+{
+ "tipo": "tratar",
+ "clase": "evento",
+ "sfx": "corriente",
+ "cuando": "el agua residual recorre una plantatratamiento por fases (entrada, pre, primario, aireación, secundario, salida) y cada una pone su unidad en el acento",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "plantatratamiento"
+   ],
+   "requerido": true,
+   "descripcion": "la plantatratamiento sobre la que corre (en estado lista o con la fase «lote» en 1). Cámara: mira «<pieza>.<lugar>» (entrada, rejas, desarenador, primario, aireacion-1, secundario, salida), azimut = rumbo + 90 ± 30, elevación 25–40°, dist_m 18–35 sobre una unidad (pre: mira «desarenador», dist_m 30–40; aireación: dist_m 35–45)"
+  },
+  "fase": {
+   "tipo": "texto",
+   "valores": [
+    "entrada",
+    "pre",
+    "primario",
+    "aireacion",
+    "secundario",
+    "salida"
+   ],
+   "requerido": true,
+   "descripcion": "la fase que la voz nombra: entrada (pulsos café que llegan por la calle y se agolpan en la caja de llegada, sin desborde); pre (lo grueso se queda en la reja, la arena se asienta en los dos canales del desarenador, la grasa sube y se junta en una orilla de la trampa); primario (los sólidos bajan girando al centro y el agua del borde sale más clara; el puente lo gira la pieza); aireacion (aire por los cabezales, burbujas finas que suben, el agua de los dos tanques se vuelve lodo pardo con espuma); secundario (el lodo baja y un pulso regresa por el tubo de la recirculación a la aireación); salida (el agua más clara, según el `efluente` de la pieza y nunca limpia, cae al río y abre un anillo pálido)"
+  },
+  "carga": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "cuánta agua y sólidos se ven (ilustrativo, no mide nada): densidad de partículas y lo rápido que crece la cola en la entrada"
+  },
+  "vel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.3,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "multiplica la velocidad de lo que corre por canales y tubos (didáctico)"
+  },
+  "previas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la fase sigue en marcha suave (menos partículas) cuando el evento termina; false: se apaga y lo que iba en camino se desvanece"
+  },
+  "resalta": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "un anillo en el acento en el suelo alrededor de la unidad de la fase mientras dura el evento"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "plantatratamiento"
+ ],
+ "adelanto": {
+  "s": 0.3
+ },
+ "camara_prueba": {
+  "mira": "aireacion-1",
+  "azimut": 90,
+  "elevacion": 36,
+  "dist": 58
+ },
+ "animado": "partículas con el color de cada fase, todas función de t: pulsos café que llegan por la calle y forman cola en la caja de llegada; lo grueso que se pega a la reja, granos de arena que frenan y se asientan, grasa clara que se junta en la orilla; sólidos que bajan girando al centro de los sedimentadores con un borde más claro que da la vuelta; aire que corre por los cabezales, burbujas finas que suben y revientan, el tinte pardo que cubre los tanques y la espuma que deriva; el pulso de lodo que vuelve por la recirculación y cae al canal de reparto; el agua más clara que corre por el tubo de salida, cae al río y abre anillos; un anillo de acento late en la unidad activa. Esquema: nada mide",
+ "contiene": [
+  "pulsos café por la calle y la cola en la caja de llegada",
+  "lo grueso retenido en la reja",
+  "arena que se asienta en los dos canales del desarenador",
+  "grasa que flota y se junta en la trampa",
+  "sólidos que bajan al centro de los sedimentadores primario y secundario, borde más claro",
+  "burbujas finas, aire en los cabezales, tinte pardo y espuma en los dos tanques de aireación",
+  "pulso de lodo por la recirculación de vuelta a la aireación",
+  "agua más clara que cae al río con anillos",
+  "anillo de acento en la unidad de la fase"
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 6.0,
+  "tipo": "tratar",
+  "pieza": "ptar",
+  "fase": "aireacion",
+  "carga": 0.6
+ }
+}

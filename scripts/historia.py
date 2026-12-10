@@ -112,7 +112,7 @@ RESUMEN_EXTRA_S = 30   # SE14: segundos de más que puede durar la última parte
 
 
 def parte_larga(st):
-    """¿Una parte de /serie con las reglas del 2026-12-05 (2–3 partes de hasta 6 min, sin Shorts)? Sus rangos salen de
+    """¿Una parte de /serie con las reglas del 2026-12-05 (2–3 partes de hasta 3 min, sin Shorts)? Sus rangos salen de
     video.json → objetivo_s (VD.rangos_parte) en lugar de los fijos de su formato."""
     return ((st or {}).get("formato") in ("historia-serie", "historia-caso") and bool((st or {}).get("objetivo_s"))
             and VD.serie_larga((st or {}).get("fecha")))
@@ -121,7 +121,7 @@ def parte_larga(st):
 def aplicar_formato(trabajo):
     """Los objetivos de duración y palabras del TRABAJO (video.json → formato): «historia» (150 s), «historia-serie» o
     «historia-caso» (una parte de /serie: ≈ 90 o 130 s en una serie anterior al 2026-12-05; desde entonces, su objetivo_s
-    de hasta 300 s con el tope de 360 s). Rebinda los globales que leen el gate, la narración y el digesto."""
+    de hasta 150 s con el tope de 180 s). Rebinda los globales que leen el gate, la narración y el digesto."""
     ruta = os.path.join(trabajo or "", "video.json")
     st = leer(ruta) if trabajo and os.path.exists(ruta) else {}
     formato = st.get("formato") or "historia"
@@ -138,7 +138,7 @@ def aplicar_formato(trabajo):
     ser = st.get("serie") if isinstance(st.get("serie"), dict) else {}
     if ser.get("de") and ser.get("parte") == ser.get("de"):
         # SE14 (decisión del usuario, 2026-11-07): la última parte de una serie lleva el resumen de toda la serie
-        # (20–30 s) y puede durar esos segundos de más, sin pasar del tope (180 s de Shorts; 360 s en una serie nueva)
+        # (20–30 s) y puede durar esos segundos de más, sin pasar del tope (180 s de Shorts y de Instagram en una serie nueva)
         extra, pal = RESUMEN_EXTRA_S, round(RESUMEN_EXTRA_S * 145 / 60)
         tope_pal = round((tope - 10) * VD.PALABRAS_POR_MIN / 60) if larga else 10 ** 6
         fo.update({"OBJETIVO_AVISO_S": min(tope, fo["OBJETIVO_AVISO_S"] + extra),
@@ -1273,6 +1273,7 @@ def revisar_eje(v, trabajo, propios):
             fallas.append("H1 %s: fecha YYYY[-MM[-DD]] y precision %s" % (hid, "|".join(PRECISIONES)))
         if not 10 <= len(h.get("texto") or "") <= HECHO_CARACTERES:
             fallas.append("H1 %s: texto de 10–%d caracteres (qué pasó, quién, dónde)" % (hid, HECHO_CARACTERES))
+        fallas += revisar_desenlace_hecho(h, hid)
         validas, _ = revisar_fuentes(h, propios, fallas, avisos, hid, geodatos=True)
         grupos = grupos_de(validas)
         nota = (h.get("nota") or "").strip()
@@ -3141,6 +3142,58 @@ def revisar_verdad(g, H, valores, sin_shorts=False):
         f.append("H3 caption: «%s» sin sentencia firme" % VETADAS.search(cap).group())
     f += revisar_hashtags(g.get("caption") or {}, sin_shorts)
     f += revisar_huecos(g)
+    f += revisar_desenlaces(g, hechos)
+    return f
+
+
+# H38 (capital-1776-el-trazo, 2026-12-08): la voz contó «el primer proyecto fue de Diez de Navarro… ese trazo sigue ahí»
+# y calló que el plano que se construyó fue el de Marcos Ibáñez (1778). Un plan, proyecto, plano, diseño o propuesta lleva
+# `desenlace` en su hecho: qué pasó con él (se ejecutó, se cambió, lo reemplazó otro) y, si cambió, `nombra` (lo que la
+# voz tiene que decir cuando cuenta el plan: el autor o el plan que lo reemplazó).
+RE_PLAN = re.compile(r"\b(?:primer(?:o|a)? (?:proyecto|plano|plan|dise[nñ]o|trazo|traza|propuesta)|anteproyecto|"
+                     r"(?:proyecto|plano|plan|dise[nñ]o|trazo|traza|propuesta) (?:de|para) (?:la|el|una|un) (?:nueva|nuevo|ciudad|capital|edificio|catedral|obra|construccion)|"
+                     r"(?:propuso|dise[nñ]o|proyecto) (?:la|el) (?:nueva|nuevo|ciudad|capital|edificio|catedral|plaza))\b")
+
+
+def es_plan(h):
+    """H38: el hecho cuenta un plan o un proyecto (algo que se propuso), no lo que se construyó o se hizo."""
+    return bool(RE_PLAN.search(VD._plano(h.get("texto") or "")))
+
+
+def revisar_desenlace_hecho(h, hid):
+    """H38 en hechos --check: un plan lleva `desenlace` {texto, cambio: true|false, nombra: [..] si cambió, fuente}."""
+    if not es_plan(h):
+        return []
+    d = h.get("desenlace")
+    if not isinstance(d, dict) or len((d.get("texto") or "").strip()) < 10 or not isinstance(d.get("cambio"), bool):
+        return ["H38 %s: cuenta un plan o un proyecto; lleva `desenlace` {texto: qué pasó con él (se ejecutó, se cambió, lo "
+                "reemplazó otro), cambio: true|false, nombra: [autor o plan que lo reemplazó] si cambió, fuente: url o id del "
+                "hecho que lo dice}: busca qué se construyó al final (capital-1776: el plano de Diez se rehízo y se construyó el "
+                "de Ibáñez)" % hid]
+    if d["cambio"] and not d.get("nombra"):
+        return ["H38 %s: desenlace con cambio pide `nombra`: lo que la voz tiene que decir si cuenta el plan" % hid]
+    if not (d.get("fuente") or "").strip():
+        return ["H38 %s: desenlace sin `fuente` (url leída o id del hecho que lo respalda)" % hid]
+    return []
+
+
+def revisar_desenlaces(g, hechos):
+    """H38 en guion --check: si una escena ancla un plan que cambió, la voz nombra lo que lo reemplazó (no se presenta un
+    plan como lo que se construyó). `hechos` = {id: hecho}."""
+    f = []
+    voz = " ".join(VD._plano(VD.sin_pausas(e.get("texto") or e.get("voz") or "")) for e in g.get("escenas") or [] if isinstance(e, dict))
+    vistos = set()
+    for i, e in enumerate(g.get("escenas") or [], 1):
+        for hid in (e.get("hechos") or []) if isinstance(e, dict) else []:
+            d = (hechos.get(hid) or {}).get("desenlace") or {}
+            if hid in vistos or not d.get("cambio"):
+                continue
+            vistos.add(hid)
+            nombra = d.get("nombra") or []
+            nombra = [nombra] if isinstance(nombra, str) else nombra
+            if nombra and not any(VD._plano(n) in voz for n in nombra):
+                f.append("H38 escena %d: cuenta %s, un plan que no se construyó así (%s), y la voz nunca nombra %s: dilo, o no "
+                         "lo presentes como lo que hoy existe" % (i, hid, d.get("texto"), " ni ".join("«%s»" % n for n in nombra)))
     return f
 
 
@@ -5716,6 +5769,10 @@ def lineas_hechos(H, con_citas=True):
                    " (" + h["nota"] + ")" if h["estado"] == "en_disputa" and h.get("nota") else "",
                    " · %s" % {"alegato": "ALEGATO", "estimacion": "ESTIMACIÓN", "opinion": "OPINIÓN"}[th] if th in ATRIBUIR_SIEMPRE else "",
                    h.get("texto"), fs))
+        d = h.get("desenlace") or {}
+        if d.get("texto"):   # H38: lo que pasó con un plan; si cambió, la voz nombra lo que lo reemplazó
+            out.append("  ↳ DESENLACE%s: %s" % (" (cambió: la voz nombra %s)" % " / ".join(
+                [d["nombra"]] if isinstance(d.get("nombra"), str) else d.get("nombra") or []) if d.get("cambio") else "", d["texto"]))
     return out
 
 

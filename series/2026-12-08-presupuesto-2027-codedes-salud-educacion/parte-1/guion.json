@@ -1,0 +1,392 @@
+{
+ "id": "2026-12-08-presupuesto-2027-codedes-salud-educacion-parte-1",
+ "tipo": "historia",
+ "slug": "presupuesto-2027-codedes-salud-educacion-parte-1",
+ "tema": "Presupuesto 2027: los Codedes suben y Salud y Educación bajan",
+ "fecha": "2026-12-08",
+ "pregunta": "Si el Congreso recortó el presupuesto 2027, ¿a quién le quitó y a quién le dio más?",
+ "arco": "contraste y decisión: quién pierde y quién gana cuando se reparte el dinero de todos",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "Nov 2026",
+   "titulo": "Unos pierden",
+   "escena": 7
+  },
+  {
+   "numero": 3,
+   "anio": "Nov 2026",
+   "titulo": "Otros ganan",
+   "escena": 12
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "Achicaron el presupuesto de Guatemala. Y aun así, a algunos les dieron más. Si había que gastar menos, ¿quién se quedó con más? La cuenta va en tres partes: hoy, la madrugada de las tijeras; en la segunda, los que ganaron; en la tercera, el veto y enero. Todo empezó el 24 de noviembre de 2026, cuando la Comisión de Finanzas del Congreso, el que aprueba el presupuesto, dictaminó en una reunión virtual el proyecto de 2027 que mandó el Ejecutivo. Entonces, con una moción de última hora, el presupuesto entró al pleno, donde votan todos los diputados, y tras más de 15 horas de sesión, de madrugada, el 25 de noviembre, salió de urgencia el Decreto 32-2026. Ese decreto recortó 19 mil {624:m} millones de quetzales al proyecto del Ejecutivo."
+  },
+  {
+   "acto": 2,
+   "texto": "Pero las tijeras no cortaron parejo. Al Ministerio de Salud, el de los hospitales públicos, le quitaron 2 mil 132.7 millones de quetzales del proyecto, y al Mineduc, el de las escuelas públicas, mil 760.5 millones. Peor le fue a Desarrollo Social, el de los programas sociales: perdió 46.4 % del proyecto. Y Comunicaciones, el de infraestructura, perdió 4 mil 749.4 millones: el mayor en monto. Al día siguiente, el Mineduc publicó en su cuenta oficial: El presupuesto 2027 aprobado por el Congreso pone en riesgo la recuperación de la educación. Pero no todo se recortó: una partida del mismo decreto quedó a salvo de las tijeras. El Congreso le reservó 4 mil {650:m} millones de quetzales a la Empresa Portuaria Quetzal, para ampliar el puerto, sin posibilidad de reducción y en un solo pago."
+  },
+  {
+   "acto": 3,
+   "texto": "Otros, en cambio, recibieron más: los Codedes, los consejos que reparten dinero para obras. El decreto les subió a 12 mil 31.4 millones de quetzales: un 94.5 % más que lo que proponía el Ejecutivo. Ese mismo 25 de noviembre, el presidente del Congreso defendió el decreto: dijo que era un presupuesto justo, porque al gastar menos se emiten Q10 mil millones menos en Bonos del Tesoro, deuda del Estado, y el déficit no pasa de 4.1 %. Salud, Educación y Desarrollo Social bajaron; los Codedes casi duplicaron lo que proponía el Ejecutivo. ¿Quién decide en qué obra termina ese dinero?"
+  }
+ ],
+ "hilos": [
+  {
+   "id": "p1h1",
+   "escena": 8
+  },
+  {
+   "id": "p1h2",
+   "escena": 11
+  },
+  {
+   "id": "p1h3",
+   "escena": 12
+  },
+  {
+   "id": "p1h4",
+   "escena": 13
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3
+  ],
+  [
+   4,
+   5,
+   6
+  ],
+  [
+   7,
+   8,
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12,
+   13
+  ]
+ ],
+ "paleta": "obsidiana",
+ "musica": "obsidiana-1",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 2693.73,
+ "duracion_s": 169.0,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 4,
+   "tension": 4,
+   "claridad": 3,
+   "flujo": 4,
+   "precision": 4,
+   "cierre": 4,
+   "recompensa": 4
+  }
+ },
+ "gancho": {
+  "familia": "paradoja",
+  "visual": "foto",
+  "pantalla": "Presupuesto más chico",
+  "linea": "y aun así, a algunos les dieron más",
+  "id": "g3",
+  "elegido_por": "usuario",
+  "recomendado": "g3"
+ },
+ "promesa": {
+  "texto": "Si había que gastar menos, ¿quién se quedó con más?",
+  "forma": "pregunta",
+  "en": 2,
+  "pago": 12,
+  "revela": 3,
+  "pregunta": "¿Quién ganó con el presupuesto recortado?"
+ },
+ "bisagra": {
+  "texto": "Pero no todo se recortó: una partida del mismo decreto quedó a salvo de las tijeras.",
+  "forma": "presagio",
+  "en": 10,
+  "pago": 11
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "Achicaron el presupuesto de Guatemala. Y aun así, a algunos les dieron más.",
+   "voz": "Achicaron el presupuesto de Guatemala. Y aun así, a algunos les dieron más.",
+   "dur": 5.857,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "golpe",
+   "pantalla": "Si había que gastar menos, ¿quién se quedó con más?",
+   "voz": "Si había que gastar menos, ¿quién se quedó con más?",
+   "dur": 3.379,
+   "hechos": [
+    "cod-h02"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "foto",
+   "pantalla": "La cuenta va en tres partes: hoy, la madrugada de las tijeras; en la segunda, los que ganaron; en la tercera, el veto y enero.",
+   "voz": "La cuenta va en tres partes: hoy, la madrugada de las tijeras; en la segunda, los que ganaron; en la tercera, el veto y enero.",
+   "dur": 9.33,
+   "hechos": [
+    "cod-h01"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Arielaasturias · CC BY-SA 3.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 3.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "foto",
+   "pantalla": "Todo empezó el 24 de noviembre de 2026, cuando la Comisión de Finanzas del Congreso, el que aprueba el presupuesto, dictaminó en una reunión virtual el proyecto de 2027 que mandó el Ejecutivo.",
+   "voz": "Todo empezó el veinticuatro de noviembre de dos mil veintiséis, cuando la Comisión de Finanzas del Congreso, el que aprueba el presupuesto, dictaminó en una reunión virtual el proyecto de dos mil veintisiete que mandó el Ejecutivo.",
+   "dur": 14.365,
+   "hechos": [
+    "vot-h02"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "foto",
+   "pantalla": "Entonces, con una moción de última hora, el presupuesto entró al pleno, donde votan todos los diputados, y tras más de 15 horas de sesión, de madrugada, el 25 de noviembre, salió de urgencia el Decreto 32-2026.",
+   "voz": "Entonces, con una moción de última hora, el presupuesto entró al pleno, donde votan todos los diputados, y tras más de quince horas de sesión, de madrugada, el veinticinco de noviembre, salió de urgencia el Decreto treinta y dos a dos mil veintiséis.",
+   "dur": 16.092,
+   "hechos": [
+    "vot-h02",
+    "cif-h01",
+    "vot-h01",
+    "cod-h01"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Arielaasturias · CC BY-SA 3.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 3.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "golpe",
+   "pantalla": "Ese decreto recortó 19 mil 624 millones de quetzales al proyecto del Ejecutivo.",
+   "voz": "Ese decreto recortó diecinueve mil seiscientos veinticuatro millones de quetzales al proyecto del Ejecutivo.",
+   "dur": 6.956,
+   "hechos": [
+    "cod-h02",
+    "cif-h02",
+    "vot-h03"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "foto",
+   "pantalla": "Pero las tijeras no cortaron parejo. Al Ministerio de Salud, el de los hospitales públicos, le quitaron 2 mil 132.7 millones de quetzales del proyecto, y al Mineduc, el de las escuelas públicas, mil 760.5 millones.",
+   "voz": "Pero las tijeras no cortaron parejo. Al Ministerio de Salud, el de los hospitales públicos, le quitaron dos mil ciento treinta y dos millones setecientos mil quetzales del proyecto, y al Mineduc, el de las escuelas públicas, mil setecientos sesenta millones quinientos mil.",
+   "dur": 17.664,
+   "hechos": [
+    "cod-h06",
+    "cif-h06",
+    "vot-h04",
+    "cod-h07",
+    "cif-h07",
+    "vot-h05"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Nerdoguate · CC BY-SA 4.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "explica",
+   "pantalla": "Peor le fue a Desarrollo Social, el de los programas sociales: perdió 46.4 % del proyecto. Y Comunicaciones, el de infraestructura, perdió 4 mil 749.4 millones: el mayor en monto.",
+   "voz": "Peor le fue a Desarrollo Social, el de los programas sociales: perdió cuarenta y seis punto cuatro por ciento del proyecto. Y Comunicaciones, el de infraestructura, perdió cuatro mil setecientos cuarenta y nueve millones cuatrocientos mil: el mayor en monto.",
+   "dur": 16.386,
+   "hechos": [
+    "cod-h08",
+    "cif-h08",
+    "vot-h07",
+    "cod-h10",
+    "vot-h08",
+    "cif-h10"
+   ],
+   "fotos": [],
+   "animacion": "recorte-columnas",
+   "mecanismo": "proporcion"
+  },
+  {
+   "n": 9,
+   "tipo": "cita",
+   "pantalla": "Al día siguiente, el Mineduc publicó en su cuenta oficial: El presupuesto 2027 aprobado por el Congreso pone en riesgo la recuperación de la educación.",
+   "voz": "Al día siguiente, el Mineduc publicó en su cuenta oficial: El presupuesto dos mil veintisiete aprobado por el Congreso pone en riesgo la recuperación de la educación.",
+   "dur": 11.003,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "golpe",
+   "pantalla": "Pero no todo se recortó: una partida del mismo decreto quedó a salvo de las tijeras.",
+   "voz": "Pero no todo se recortó: una partida del mismo decreto quedó a salvo de las tijeras.",
+   "dur": 5.79,
+   "hechos": [
+    "cod-h15"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "foto",
+   "pantalla": "El Congreso le reservó 4 mil 650 millones de quetzales a la Empresa Portuaria Quetzal, para ampliar el puerto, sin posibilidad de reducción y en un solo pago.",
+   "voz": "El Congreso le reservó cuatro mil seiscientos cincuenta millones de quetzales a la Empresa Portuaria Quetzal, para ampliar el puerto, sin posibilidad de reducción y en un solo pago.",
+   "dur": 11.437,
+   "hechos": [
+    "cod-h15",
+    "vot-h40"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 12,
+   "tipo": "foto",
+   "pantalla": "Otros, en cambio, recibieron más: los Codedes, los consejos que reparten dinero para obras. El decreto les subió a 12 mil 31.4 millones de quetzales: un 94.5 % más que lo que proponía el Ejecutivo.",
+   "voz": "Otros, en cambio, recibieron más: los Codedes, los consejos que reparten dinero para obras. El decreto les subió a doce mil treinta y un millones cuatrocientos mil quetzales: un noventa y cuatro punto cinco por ciento más que lo que proponía el Ejecutivo.",
+   "dur": 17.202,
+   "hechos": [
+    "cod-h03",
+    "cif-h04"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 13,
+   "tipo": "foto",
+   "pantalla": "Ese mismo 25 de noviembre, el presidente del Congreso defendió el decreto: dijo que era un presupuesto justo, porque al gastar menos se emiten Q10 mil millones menos en Bonos del Tesoro, deuda del Estado, y el déficit no pasa de 4.1 %.",
+   "voz": "Ese mismo veinticinco de noviembre, el presidente del Congreso defendió el decreto: dijo que era un presupuesto justo, porque al gastar menos se emiten diez mil millones de quetzales menos en Bonos del Tesoro, deuda del Estado, y el déficit no pasa de cuatro punto uno por ciento.",
+   "dur": 17.622,
+   "hechos": [
+    "cod-h16",
+    "cif-h20"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 14,
+   "tipo": "cierre",
+   "pantalla": "Salud, Educación y Desarrollo Social bajaron; los Codedes casi duplicaron lo que proponía el Ejecutivo. ¿Quién decide en qué obra termina ese dinero? Sígueme: en la segunda parte te cuento qué son los Codedes y por qué preocupan.",
+   "voz": "Salud, Educación y Desarrollo Social bajaron; los Codedes casi duplicaron lo que proponía el Ejecutivo. ¿Quién decide en qué obra termina ese dinero? Sígueme: en la segunda parte te cuento qué son los Codedes y por qué preocupan.",
+   "dur": 19.231,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Hasta la madrugada",
+  "resumen": [
+   "Un recorte de madrugada",
+   "Salud y Educación pierden",
+   "Los Codedes, 94.5 % más"
+  ],
+  "texto": "Salud, Educación y Desarrollo Social bajaron; los Codedes casi duplicaron lo que proponía el Ejecutivo. ¿Quién decide en qué obra termina ese dinero?",
+  "tipo": "pregunta",
+  "forma": "puente",
+  "final": "¿Quién decide en qué obra termina ese dinero?",
+  "invitacion": "Sígueme: en la segunda parte te cuento qué son los Codedes y por qué preocupan.",
+  "id": "c1",
+  "elegido_por": "usuario",
+  "recomendado": "c1"
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 1 de 3: La madrugada de las tijeras · Presupuesto 2027\nEl Congreso recortó Q19,624.2 millones al proyecto del Ejecutivo. Salud perdió Q2,132.7 millones y Educación Q1,760.5 millones; los Codedes subieron 94.5 % sobre lo que proponía el Ejecutivo. #Guatemala #Presupuesto2027 #Codedes #historia",
+  "instagram": "Serie · Parte 1 de 3: La madrugada de las tijeras · Presupuesto 2027\nDe madrugada y de urgencia, el Congreso aprobó Q19,624.2 millones menos que el proyecto. Salud, Educación y Desarrollo Social bajaron; los Codedes casi duplicaron lo que proponía el Ejecutivo. #Guatemala #Presupuesto2027 #Codedes #historia",
+  "facebook": "Serie · Parte 1 de 3: La madrugada de las tijeras · Presupuesto 2027\nEl Decreto 32-2026 quedó Q19,624.2 millones bajo el proyecto del Ejecutivo. A Salud le quitaron Q2,132.7 millones, a Educación Q1,760.5 millones y Desarrollo Social perdió 46.4 %; los Codedes subieron 94.5 % sobre lo propuesto. Fuentes en el primer comentario."
+ }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""/serie: un tema contado en 2–3 partes de hasta 6 min, una investigación compartida y un plan versionado. Solo stdlib.
+"""/serie: un tema contado en 2–3 partes de hasta 3 min, una investigación compartida y un plan versionado. Solo stdlib.
 
 Desde el 2026-12-05 (usuario, VD.SERIE_LARGA_DESDE) las partes NO van a YouTube: TikTok, Instagram y Facebook; a YouTube va
 solo el video completo (/youtube-long). Las series empezadas antes conservan sus reglas (3–5 partes de ≈ 90 s, caso 3–8 de
@@ -17,8 +17,8 @@ Estado de la serie (versionado): series/<fecha>-<slug>/serie.json + serie.md (or
 Subcomandos:
   preparar TEMA [--partes 2|3] [--duracion S] [--caso] [--motor historia|explica] [--slug S] [--paleta P] [--carpeta DIR] [--fixture]
       crea serie.json (estado plan) y el TRABAJO de la investigación compartida (sesiones/serie-<slug>) con el preparar del
-      motor; imprime SERIE y TRABAJO (la última línea). --duracion: el objetivo de cada parte (por defecto 240 s, 300 en
-      caso o con 2 partes; de ⌈600/M⌉ a 300 s: partes × objetivo ≥ 600 s para que el video completo llegue a 8 min).
+      motor; imprime SERIE y TRABAJO (la última línea). --duracion: el objetivo de cada parte (por defecto 150 s, de 90
+      a 150 s: una parte no pasa de 180 s, el tope de Instagram, 2026-12-08).
   plan TRABAJO --check [--aprobar]
       SE1 (2–3 partes, cada una con título, pregunta, periodo o mecanismo, actos y espina, hilos y revelaciones) y SE2 (la
       cadena de puentes: el puente de la parte N lo abre la pregunta de la N+1; ningún puente dice un número de una
@@ -60,7 +60,7 @@ Gates de cada parte (los llama historia.py / explica.py en guion --check):
   SE5 la paleta es la de la serie y la música, de su familia (una pista del tema por parte)
   SE6 cierre «puente» en las partes 1…M−1 (la pregunta que abre la siguiente, sin anunciarla); en la última, ningún
       hilo pasa_a y el cierre no es puente
-  SE7 de 0.8× a 1.2× el objetivo de la parte, nunca más de 360 s (la última suma 30 s de su resumen SE14, con el mismo
+  SE7 de 0.8× a 1.2× el objetivo de la parte, nunca más de 180 s (la última suma 30 s de su resumen SE14, con el mismo
       tope); < 61 s falla. Una serie anterior al 2026-12-05: 75–110 s (caso 115–150)
   SE8 captions de TikTok, Instagram y Facebook que abren con «Serie · Parte N de M: <título>»; en las partes 2…M dicen que
       la Parte 1 está fijada en el perfil. Las partes no van a Shorts (sin caption.shorts); una serie anterior al
@@ -88,17 +88,17 @@ sys.path.insert(0, os.path.join(RAIZ, "scripts"))
 import video as VD  # noqa: E402
 
 MOTORES = ("historia", "explica")
-# 2026-12-05 (usuario): toda serie va en 2–3 partes de hasta 6 min, y sus partes no van a YouTube (VD.SERIE_LARGA_DESDE);
+# 2026-12-05 (usuario): toda serie va en 2–3 partes (de hasta 3 min desde el 2026-12-08), y sus partes no van a YouTube (VD.SERIE_LARGA_DESDE);
 # las empezadas antes (La Línea 7 partes, Bancafé 5…) conservan su rango: rango_partes() elige por la fecha de la serie
 PARTES = PARTES_CASO = (2, 3)
 PARTES_ANTES, PARTES_CASO_ANTES = (3, 5), (3, 8)   # modo caso: un caso complejo contado por temas
 FORMATO_DE = {"historia": "historia-serie", "explica": "explica-serie"}
 OBJETIVO_S, DURACION = 90, (75, 110)              # una parte de una serie anterior al 2026-12-05
 OBJETIVO_CASO_S, DURACION_CASO = 130, (115, 150)
-# 2026-12-05: el objetivo de cada parte lo fija la serie (preparar --duracion S); por defecto 240 s (300 en caso), y la
-# serie entera junta ≥ VD.SERIE_TOTAL_MIN_S (600 s) para que el montaje de /youtube-long llegue a sus 8 min (YT7). Va de
-# ⌈600/M⌉ (300 con 2 partes, 200 con 3) a VD.PARTE_OBJETIVO_MAX_S (300: su 1.2× es el tope de 360 s)
-OBJETIVO_PARTE_DEF = {"serie": 240, "caso": 300}
+# 2026-12-05: el objetivo de cada parte lo fija la serie (preparar --duracion S). Desde el 2026-12-08 (Instagram: 3 min por
+# parte) va de VD.PARTE_OBJETIVO_MIN_S a VD.PARTE_OBJETIVO_MAX_S (90–150 s: su 1.2× es el tope de 180 s), 150 por defecto,
+# y la serie ya no junta un mínimo: lo que le falte al video de YouTube lo agrega /youtube-long
+OBJETIVO_PARTE_DEF = {"serie": 150, "caso": 150}
 FIXTURE_FECHA = "2026-12-04"   # las maquetas se congelaron con partes de ≈ 90 s: corren con las reglas de antes del 2026-12-05
 DURACION_DE = {"historia-serie": DURACION, "explica-serie": DURACION, "historia-caso": DURACION_CASO}
 INVENTARIO_MIN, HECHOS_CASO_MIN, DENSIDAD_MIN = 0.85, 8, 0.60   # SE10, SE12
@@ -155,8 +155,8 @@ def rango_partes(caso, fecha):
 
 
 def objetivo_rango(M):
-    """El objetivo de cada parte de una serie de M partes: de ⌈SERIE_TOTAL_MIN_S/M⌉ a PARTE_OBJETIVO_MAX_S."""
-    return -(-VD.SERIE_TOTAL_MIN_S // max(1, M)), VD.PARTE_OBJETIVO_MAX_S
+    """El objetivo de cada parte de una serie de M partes (2026-12-08: el mismo con 2 o 3): PARTE_OBJETIVO_MIN_S–MAX_S."""
+    return VD.PARTE_OBJETIVO_MIN_S, VD.PARTE_OBJETIVO_MAX_S
 
 
 def objetivo_defecto(M, caso):
@@ -295,7 +295,7 @@ def cmd_preparar(a):
     fecha = (leer(ruta_prev).get("fecha") if os.path.exists(ruta_prev) else None) or (FIXTURE_FECHA if a.fixture else hoy)
     rango = rango_partes(caso, fecha)
     if not rango[0] <= a.partes <= rango[1]:
-        print("--partes: %d–%d (desde el 2026-12-05 toda serie va en 2–3 partes de hasta 6 min)" % rango
+        print("--partes: %d–%d (desde el 2026-12-05 toda serie va en 2–3 partes de hasta 3 min)" % rango
               if VD.serie_larga(fecha) else "--partes: %d–%d" % rango, file=sys.stderr)
         return 2
     if caso and a.motor != "historia":
@@ -306,8 +306,7 @@ def cmd_preparar(a):
         lo, hi = objetivo_rango(a.partes)
         objetivo = getattr(a, "duracion", None) or objetivo_defecto(a.partes, caso)
         if not lo <= objetivo <= hi:
-            print("--duracion: %d–%d s por parte con %d partes (las partes juntan ≥ %d s para que el video completo de YouTube "
-                  "llegue a 8 min, y una parte no pasa de %d s)" % (lo, hi, a.partes, VD.SERIE_TOTAL_MIN_S, VD.PARTE_SERIE_MAX_S),
+            print("--duracion: %d–%d s por parte (una parte no pasa de %d s: el tope de Instagram)" % (lo, hi, VD.PARTE_SERIE_MAX_S),
                   file=sys.stderr)
             return 2
     elif getattr(a, "duracion", None):
@@ -375,19 +374,15 @@ def fecha_clave(x):
 def revisar_plan(enc, motor, M_esperado=None, caso=False, fecha=None, objetivo_s=None):
     """SE1 + SE2 sobre encuadre.json → serie.partes. → (fallas, partes normalizadas). En modo caso las partes van por
     tema: los periodos pueden pisarse (SE2 no lo mira) y el reparto lo revisan SE10–SE11 (revisar_inventario). `fecha`
-    es la de la serie: desde el 2026-12-05, 2–3 partes que juntan ≥ SERIE_TOTAL_MIN_S con su objetivo (sin fecha, las
-    reglas nuevas)."""
+    es la de la serie: desde el 2026-12-05, 2–3 partes (sin fecha, las reglas nuevas)."""
     f = []
     partes = ((enc.get("serie") or {}).get("partes")) or []
     rango = rango_partes(caso, fecha)
     if not rango[0] <= len(partes) <= rango[1]:
         return ["SE1 encuadre.serie.partes: %d partes (van %d–%d%s)" % (
-            len(partes), *rango, "; desde el 2026-12-05 una serie va en 2–3 partes de hasta 6 min" if VD.serie_larga(fecha) else "")], []
+            len(partes), *rango, "; desde el 2026-12-05 una serie va en 2–3 partes de hasta 3 min" if VD.serie_larga(fecha) else "")], []
     if M_esperado and len(partes) != M_esperado:
         f.append("SE1 el plan trae %d partes y la serie se preparó con %d (serie.py preparar --partes)" % (len(partes), M_esperado))
-    if VD.serie_larga(fecha) and objetivo_s and len(partes) * objetivo_s < VD.SERIE_TOTAL_MIN_S:
-        f.append("SE1 %d partes de ≈ %d s juntan %d s: van ≥ %d s para que el video completo de YouTube (/youtube-long) llegue a "
-                 "8 min (serie.py preparar --duracion)" % (len(partes), objetivo_s, len(partes) * objetivo_s, VD.SERIE_TOTAL_MIN_S))
     # la promesa de la serie ENTERA (2026-11-10): la pregunta que se responde al terminar las M partes. La parte 1 la
     # dice y la última la responde (SE18); en pantalla sale solo en ese pago (P6)
     prom = (enc.get("serie") or {}).get("promesa") or {}
@@ -1971,8 +1966,8 @@ def main():
     q = sub.add_parser("preparar")
     q.add_argument("tema")
     q.add_argument("--partes", type=int, default=3, help="2–3 (desde el 2026-12-05; antes 3–5, caso 3–8)")
-    q.add_argument("--duracion", type=int, help="el objetivo de cada parte en segundos (por defecto 240; 300 en caso o con 2 "
-                   "partes): de ⌈600/partes⌉ a 300, y nunca más de 360 s reales")
+    q.add_argument("--duracion", type=int, help="el objetivo de cada parte en segundos (por defecto 150): de 90 a 150, "
+                   "y nunca más de 180 s reales (Instagram)")
     q.add_argument("--caso", action="store_true", help="modo caso: un caso complejo repartido por temas (SE10–SE12), 2–3 partes")
     q.add_argument("--motor", choices=MOTORES, default="historia")
     q.add_argument("--slug")

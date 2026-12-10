@@ -1,0 +1,305 @@
+{
+ "tipo": "coloniainvasion",
+ "clase": "pieza",
+ "cuando": "orilla de ciudad con lotes: casas iguales de un proyecto, familias que levantan champas lote a lote, champas que pasan a block y familias que se van a una loma",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "giro del bloque (grados). Con 0, la ciudad queda al norte, el camino al oeste y la loma al noreste; para verlo todo con la ciudad y la loma al fondo: mira «<id>.conjunto», azimut ≈ rumbo − 50, elevación 25–35°, dist_m ≈ 1.25 × tamano_m; de cerca: mira «<id>.baldio» o «<id>.vereda», dist_m 25–80"
+  },
+  "tamano_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    150,
+    500
+   ],
+   "defecto": 240,
+   "descripcion": "el lado del bloque en metros (casas, lotes de 6 × 12 m y gente a medida real: con más lado caben más lotes; con 150 caben ≈ 50, con 240 ≈ 180, con 300 ≈ 330)"
+  },
+  "lotes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    40,
+    300
+   ],
+   "defecto": 150,
+   "descripcion": "cuántos lotes se trazan (por filas, desde la ciudad); si no caben en tamano_m, avisa y traza los que caben. Ilustrativo: no es un conteo"
+  },
+  "casas_proyecto": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    10,
+    80
+   ],
+   "defecto": 30,
+   "descripcion": "cuántos de esos lotes (los primeros, junto a la ciudad) son del proyecto: casas iguales genéricas de una planta, en hileras; los demás quedan baldíos. Ilustrativo"
+  },
+  "familias": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    6,
+    40
+   ],
+   "defecto": 14,
+   "descripcion": "familias (hombre, mujer y niños) que bajan por el camino mientras dura «invadir» y se meten por las calles hacia los lotes. Ilustrativo: no es un conteo"
+  },
+  "familias_salen": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    10
+   ],
+   "defecto": 5,
+   "descripcion": "familias que en «salen» se van por la vereda hacia la loma"
+  },
+  "salen_por": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "vereda",
+    "camino"
+   ],
+   "defecto": "vereda",
+   "descripcion": "por dónde se van en «salen»: vereda (sube hacia la loma) o camino (salen al sur por el camino de acceso, sin afirmar adónde van)"
+  },
+  "orden_invadir": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "desde_camino",
+    "azar"
+   ],
+   "defecto": "desde_camino",
+   "descripcion": "en qué orden se llenan los baldíos: desde_camino (de los más cercanos al camino y a la ciudad hacia adentro) o azar"
+  },
+  "cargan": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "las familias llevan bultos, palos y láminas (false: caminan sin carga, si la historia no puede afirmar cómo llegaron)"
+  },
+  "miden": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "antes de cada champa con vecino, dos miden el lote con un cordel (false: el vecino llega y clava los palos)"
+  },
+  "proyecto": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase «proyecto» fija (0: lotes vacíos; 1: las casas del proyecto hechas). La mueven `proyecto_s` o un evento `fase` {pieza, nombre: \"proyecto\"}"
+  },
+  "proyecto_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que empiezan a subir las casas del proyecto (ponlo en la frase que lo dice)"
+  },
+  "proyecto_dur": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    60
+   ],
+   "defecto": 5,
+   "descripcion": "cuánto tardan en subir todas, hilera por hilera"
+  },
+  "invadir": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase «invadir» fija (0: baldíos; 1: todos los baldíos con su champa). La mueven `invadir_s` o un evento `fase` {pieza, nombre: \"invadir\"}"
+  },
+  "invadir_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que llegan las familias y empiezan las champas"
+  },
+  "invadir_dur": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    60
+   ],
+   "defecto": 10,
+   "descripcion": "cuánto tarda el terreno en llenarse de champas"
+  },
+  "consolidar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase «consolidar» fija (1: ≈ la mitad de las champas ya son casitas de block). La mueven `consolidar_s` o un evento `fase`"
+  },
+  "consolidar_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que las champas empiezan a pasar a block"
+  },
+  "consolidar_dur": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    60
+   ],
+   "defecto": 6,
+   "descripcion": "cuánto tarda el cambio (es un proceso de años contado en segundos)"
+  },
+  "salen": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase «salen» fija. La mueven `salen_s` o un evento `fase` {pieza, nombre: \"salen\"}"
+  },
+  "salen_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que las familias salen por la vereda"
+  },
+  "salen_dur": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    90
+   ],
+   "defecto": 8,
+   "descripcion": "cuánto dura la salida (también si la mueve un evento: pon aquí su `dur`). Caminan a paso de gente: con 8 s avanzan ≈ 12 m por la vereda; con ≥ 60 s llegan a la loma"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el tono de cada lote, la forma y los materiales de cada champa y casita, quién vive en cada lote"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "mujer",
+  "carro",
+  "arbol"
+ ],
+ "ejemplo": {
+  "id": "colonia",
+  "tipo": "coloniainvasion",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano_m": 240,
+  "lotes": 150,
+  "casas_proyecto": 30,
+  "familias": 14,
+  "familias_salen": 5,
+  "orden_invadir": "desde_camino",
+  "proyecto_s": 0.0,
+  "proyecto_dur": 1.1,
+  "invadir_s": 1.1,
+  "invadir_dur": 2.1,
+  "consolidar_s": 3.3,
+  "consolidar_dur": 1.0,
+  "salen_s": 4.3,
+  "salen_dur": 8,
+  "semilla": 1
+ },
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "conjunto",
+  "azimut": -50,
+  "elevacion": 30,
+  "dist": 300
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "suelo de monte con la tierra de la lotificación: lotes de 6 × 12 m con su tono, rayas de cal en los linderos y estacas",
+  "calles de tierra con huellas, el camino de acceso y postes de luz de madera",
+  "el borde de la ciudad al fondo: edificios de 1–6 plantas con ventanas, cortinas de local, pretiles y tinacos; banqueta, avenida con raya, postes de metal y carros",
+  "casas iguales del proyecto (block pintado con zócalo, techo de lámina a dos aguas, puerta, ventanas con marco, grada) que suben en hileras",
+  "champas de palos con paredes de lámina, madera, nylon o cartón, techo de láminas con piedras, cortina, foco de noche",
+  "lo de afuera de cada champa: fogón de tres piedras con su humo, tonel, cerco de palos y alambre, tendedero con ropa",
+  "casitas de block (castillos, solera, hiladas, puerta de metal, ventana con barrotes, varillas que esperan otra planta, tinaco)",
+  "familias que llegan por el camino: hombres con bulto, palos o lámina, mujeres con su bulto (objeto mujer) y niños",
+  "vecinos que miden con cordel, clavan los palos en cuclillas, rastrillan, hablan en su patio; niños que juegan",
+  "la loma vacía de pasto seco con calvas y árboles, y la vereda de tierra que sube a ella",
+  "familias que se van por la vereda con sus bultos"
+ ],
+ "animado": "en «proyecto» las casas suben hilera por hilera; en «invadir» las familias bajan por el camino y se meten por las calles, en cada baldío dos miden con cordel, el vecino clava los palos en cuclillas y luego sube la champa, y se queda en su patio (habla, rastrilla, atiende el fogón con su humo; los niños juegan); en «consolidar» las champas se encogen y suben las casitas de block; en «salen» unas familias se juntan en la punta de la vereda y caminan hacia la loma; siempre pasan carros por la avenida y, ya poblado, gente camina por las calles; de noche ventanas, puertas, brasas y postes encendidos",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "rastrillar",
+  "cuclillas",
+  "hablar",
+  "de_pie"
+ ],
+ "distancia_m": [
+  25,
+  500
+ ],
+ "caja_m": [
+  240,
+  240,
+  17
+ ]
+}

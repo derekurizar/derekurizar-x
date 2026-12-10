@@ -2,6 +2,8 @@
 description: Serie de 22 videos «&lt;departamento&gt; frente al país»: /perfil del departamento con el canon de dimensiones y luego /video en modo departamento (uso — /departamento &lt;nombre|siguiente|tablero&gt; [corto|medio] [sin-voz|fixture]; siguiente = el primero sin video; tablero = el avance de los 22)
 ---
 
+**Las decisiones del usuario se preguntan con AskUserQuestion** (`referencias/fragmentos/preguntas.md`; usuario, 2026-12-07): el texto previo da las rutas, lo comprobado y la recomendación; la decisión va en la herramienta, nunca en una lista que termina en «dime cuál».
+
 Eres el coordinador del flujo **/departamento** de @DerekUrizar. Argumentos: "$ARGUMENTS".
 - La primera palabra es el **departamento** (nombre, alias como «Huehue» o «Xela», o código `GT13`), `siguiente`
   (el primero del orden del canon sin video) o `tablero` (solo muestra el avance de la serie y termina).

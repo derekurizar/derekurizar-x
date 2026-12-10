@@ -1,0 +1,16 @@
+{
+  "tipo": "crimen",
+  "que": "La Embajada de EE. UU. alertó que tiene información específica y creíble de que la MS-13 planea ataques contra bares y clubes nocturnos de las zonas 4, 9, 10 y 16 de la Ciudad de Guatemala",
+  "cuando": "2026-12-05T13:50",
+  "donde": {
+    "nombre": "Ciudad de Guatemala (zonas 4, 9, 10 y 16)",
+    "depto": "Guatemala",
+    "lon": -90.513,
+    "lat": 14.61
+  },
+  "central": "nx-h01",
+  "personas": [],
+  "inicio": "2026-12-05T21:55",
+  "fin": "2026-12-05T22:43",
+  "minutos": 48
+}

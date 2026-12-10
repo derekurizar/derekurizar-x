@@ -1,0 +1,1360 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "dia",
+  "paleta": "maiz",
+  "fps": 30,
+  "duracion_s": 58.2333,
+  "protagonista": "tortillas",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "PLAZA DE LA CONSTITUCIÓN",
+        "texto": "Las tortillas de un solo día",
+        "hasta": 4.5667
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "93.77 %",
+        "rotulo": "de los hogares come tortilla de maíz",
+        "fuente": "ENCOVI 2014 (INE)",
+        "t": 16.4333,
+        "hasta": 23.5667
+      },
+      {
+        "valor": "9.48",
+        "rotulo": "tortillas por persona al día",
+        "fuente": "ENCOVI 2014 (INE)",
+        "t": 25.0333,
+        "hasta": 28.4667
+      },
+      {
+        "valor": "10 cm",
+        "rotulo": "de diámetro",
+        "t": 29.2333,
+        "hasta": 34.0
+      },
+      {
+        "valor": "171 millones",
+        "rotulo": "de tortillas al día (estimación)",
+        "fuente": "ENCOVI 2014 × población 2025",
+        "t": 36.3,
+        "hasta": 39.5333
+      },
+      {
+        "valor": "≈ 50 veces",
+        "rotulo": "la fila de un día (estimación)",
+        "fuente": "ENCOVI 2014 × población 2025 · Caminos 2014",
+        "t": 41.6333,
+        "hasta": 45.7
+      },
+      {
+        "valor": "1,968,904",
+        "rotulo": "tortillas suman el área del piso",
+        "t": 46.9,
+        "hasta": 51.9667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.222
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.254,
+        "end": 0.886
+      },
+      {
+        "text": "las",
+        "start": 0.918,
+        "end": 1.045
+      },
+      {
+        "text": "tortillas",
+        "start": 1.097,
+        "end": 1.667
+      },
+      {
+        "text": "de",
+        "start": 1.72,
+        "end": 1.784
+      },
+      {
+        "text": "un",
+        "start": 1.857,
+        "end": 1.953
+      },
+      {
+        "text": "solo",
+        "start": 2.005,
+        "end": 2.259
+      },
+      {
+        "text": "día",
+        "start": 2.301,
+        "end": 2.523
+      },
+      {
+        "text": "cubren",
+        "start": 2.575,
+        "end": 2.871
+      },
+      {
+        "text": "la",
+        "start": 2.913,
+        "end": 2.976
+      },
+      {
+        "text": "Plaza",
+        "start": 3.029,
+        "end": 3.335
+      },
+      {
+        "text": "de",
+        "start": 3.377,
+        "end": 3.43
+      },
+      {
+        "text": "la",
+        "start": 3.473,
+        "end": 3.535
+      },
+      {
+        "text": "Constitución.",
+        "start": 3.588,
+        "end": 4.412
+      },
+      {
+        "text": "Y",
+        "start": 4.715,
+        "end": 4.799
+      },
+      {
+        "text": "no",
+        "start": 4.905,
+        "end": 5.084
+      },
+      {
+        "text": "una",
+        "start": 5.221,
+        "end": 5.422
+      },
+      {
+        "text": "sola",
+        "start": 5.496,
+        "end": 5.749
+      },
+      {
+        "text": "vez:",
+        "start": 5.791,
+        "end": 6.171
+      },
+      {
+        "text": "caen",
+        "start": 6.425,
+        "end": 6.741
+      },
+      {
+        "text": "capa",
+        "start": 6.858,
+        "end": 7.195
+      },
+      {
+        "text": "sobre",
+        "start": 7.248,
+        "end": 7.48
+      },
+      {
+        "text": "capa,",
+        "start": 7.522,
+        "end": 7.955
+      },
+      {
+        "text": "hasta",
+        "start": 8.092,
+        "end": 8.325
+      },
+      {
+        "text": "tapar",
+        "start": 8.367,
+        "end": 8.673
+      },
+      {
+        "text": "el",
+        "start": 8.715,
+        "end": 8.779
+      },
+      {
+        "text": "piso",
+        "start": 8.842,
+        "end": 9.116
+      },
+      {
+        "text": "entero.",
+        "start": 9.148,
+        "end": 10.056
+      },
+      {
+        "text": "Todo",
+        "start": 10.5,
+        "end": 10.743
+      },
+      {
+        "text": "empieza",
+        "start": 10.785,
+        "end": 11.228
+      },
+      {
+        "text": "en",
+        "start": 11.271,
+        "end": 11.334
+      },
+      {
+        "text": "un",
+        "start": 11.439,
+        "end": 11.503
+      },
+      {
+        "text": "comal.",
+        "start": 11.555,
+        "end": 12.146
+      },
+      {
+        "text": "Al",
+        "start": 12.547,
+        "end": 12.675
+      },
+      {
+        "text": "amanecer,",
+        "start": 12.716,
+        "end": 13.255
+      },
+      {
+        "text": "una",
+        "start": 13.275,
+        "end": 13.403
+      },
+      {
+        "text": "mujer",
+        "start": 13.435,
+        "end": 13.687
+      },
+      {
+        "text": "palmea",
+        "start": 13.761,
+        "end": 14.141
+      },
+      {
+        "text": "la",
+        "start": 14.194,
+        "end": 14.268
+      },
+      {
+        "text": "masa",
+        "start": 14.321,
+        "end": 14.605
+      },
+      {
+        "text": "y",
+        "start": 14.648,
+        "end": 14.669
+      },
+      {
+        "text": "la",
+        "start": 14.743,
+        "end": 14.838
+      },
+      {
+        "text": "echa",
+        "start": 14.923,
+        "end": 15.144
+      },
+      {
+        "text": "al",
+        "start": 15.165,
+        "end": 15.239
+      },
+      {
+        "text": "fuego.",
+        "start": 15.303,
+        "end": 15.788
+      },
+      {
+        "text": "Casi",
+        "start": 16.141,
+        "end": 16.51
+      },
+      {
+        "text": "el",
+        "start": 16.563,
+        "end": 16.606
+      },
+      {
+        "text": "94 %",
+        "start": 16.669,
+        "end": 17.914
+      },
+      {
+        "text": "de",
+        "start": 17.957,
+        "end": 18.009
+      },
+      {
+        "text": "los",
+        "start": 18.051,
+        "end": 18.157
+      },
+      {
+        "text": "hogares",
+        "start": 18.209,
+        "end": 18.569
+      },
+      {
+        "text": "come",
+        "start": 18.759,
+        "end": 18.98
+      },
+      {
+        "text": "tortilla",
+        "start": 19.022,
+        "end": 19.519
+      },
+      {
+        "text": "de",
+        "start": 19.56,
+        "end": 19.613
+      },
+      {
+        "text": "maíz,",
+        "start": 19.666,
+        "end": 20.226
+      },
+      {
+        "text": "y",
+        "start": 20.331,
+        "end": 20.405
+      },
+      {
+        "text": "muchos",
+        "start": 20.469,
+        "end": 20.838
+      },
+      {
+        "text": "la",
+        "start": 20.89,
+        "end": 20.975
+      },
+      {
+        "text": "hacen",
+        "start": 21.018,
+        "end": 21.218
+      },
+      {
+        "text": "en",
+        "start": 21.26,
+        "end": 21.313
+      },
+      {
+        "text": "casa,",
+        "start": 21.366,
+        "end": 21.829
+      },
+      {
+        "text": "en",
+        "start": 21.989,
+        "end": 22.126
+      },
+      {
+        "text": "su",
+        "start": 22.189,
+        "end": 22.294
+      },
+      {
+        "text": "propio",
+        "start": 22.399,
+        "end": 22.769
+      },
+      {
+        "text": "comal.",
+        "start": 22.822,
+        "end": 23.36
+      },
+      {
+        "text": "Cada",
+        "start": 23.768,
+        "end": 23.989
+      },
+      {
+        "text": "persona",
+        "start": 24.031,
+        "end": 24.433
+      },
+      {
+        "text": "se",
+        "start": 24.486,
+        "end": 24.559
+      },
+      {
+        "text": "come",
+        "start": 24.612,
+        "end": 24.812
+      },
+      {
+        "text": "cerca",
+        "start": 24.844,
+        "end": 25.129
+      },
+      {
+        "text": "de",
+        "start": 25.171,
+        "end": 25.234
+      },
+      {
+        "text": "9",
+        "start": 25.287,
+        "end": 25.551
+      },
+      {
+        "text": "tortillas",
+        "start": 25.593,
+        "end": 26.131
+      },
+      {
+        "text": "al",
+        "start": 26.206,
+        "end": 26.269
+      },
+      {
+        "text": "día:",
+        "start": 26.321,
+        "end": 26.786
+      },
+      {
+        "text": "un",
+        "start": 27.081,
+        "end": 27.198
+      },
+      {
+        "text": "canasto",
+        "start": 27.261,
+        "end": 27.747
+      },
+      {
+        "text": "lleno.",
+        "start": 27.768,
+        "end": 28.295
+      },
+      {
+        "text": "Cada",
+        "start": 28.615,
+        "end": 28.837
+      },
+      {
+        "text": "una",
+        "start": 28.921,
+        "end": 29.079
+      },
+      {
+        "text": "mide",
+        "start": 29.154,
+        "end": 29.407
+      },
+      {
+        "text": "10",
+        "start": 29.491,
+        "end": 29.808
+      },
+      {
+        "text": "centímetros",
+        "start": 29.829,
+        "end": 30.494
+      },
+      {
+        "text": "de",
+        "start": 30.536,
+        "end": 30.589
+      },
+      {
+        "text": "lado",
+        "start": 30.642,
+        "end": 30.874
+      },
+      {
+        "text": "a",
+        "start": 30.927,
+        "end": 30.959
+      },
+      {
+        "text": "lado,",
+        "start": 31.0,
+        "end": 31.433
+      },
+      {
+        "text": "y",
+        "start": 31.591,
+        "end": 31.676
+      },
+      {
+        "text": "se",
+        "start": 31.76,
+        "end": 31.845
+      },
+      {
+        "text": "voltea",
+        "start": 31.888,
+        "end": 32.341
+      },
+      {
+        "text": "hasta",
+        "start": 32.373,
+        "end": 32.605
+      },
+      {
+        "text": "que",
+        "start": 32.647,
+        "end": 32.731
+      },
+      {
+        "text": "se",
+        "start": 32.774,
+        "end": 32.869
+      },
+      {
+        "text": "infla.",
+        "start": 32.943,
+        "end": 33.544
+      },
+      {
+        "text": "Ahora",
+        "start": 34.0,
+        "end": 34.412
+      },
+      {
+        "text": "súmalas",
+        "start": 34.475,
+        "end": 34.886
+      },
+      {
+        "text": "por",
+        "start": 34.939,
+        "end": 35.045
+      },
+      {
+        "text": "todo",
+        "start": 35.119,
+        "end": 35.351
+      },
+      {
+        "text": "el",
+        "start": 35.394,
+        "end": 35.446
+      },
+      {
+        "text": "país:",
+        "start": 35.499,
+        "end": 36.047
+      },
+      {
+        "text": "son",
+        "start": 36.269,
+        "end": 36.459
+      },
+      {
+        "text": "unos",
+        "start": 36.544,
+        "end": 36.786
+      },
+      {
+        "text": "170",
+        "start": 36.807,
+        "end": 37.725
+      },
+      {
+        "text": "millones",
+        "start": 37.778,
+        "end": 38.19
+      },
+      {
+        "text": "de",
+        "start": 38.222,
+        "end": 38.275
+      },
+      {
+        "text": "tortillas",
+        "start": 38.316,
+        "end": 38.865
+      },
+      {
+        "text": "cada",
+        "start": 38.929,
+        "end": 39.14
+      },
+      {
+        "text": "día.",
+        "start": 39.182,
+        "end": 39.636
+      },
+      {
+        "text": "Puestas",
+        "start": 39.947,
+        "end": 40.295
+      },
+      {
+        "text": "en",
+        "start": 40.359,
+        "end": 40.412
+      },
+      {
+        "text": "fila,",
+        "start": 40.465,
+        "end": 40.823
+      },
+      {
+        "text": "las",
+        "start": 40.855,
+        "end": 40.96
+      },
+      {
+        "text": "de",
+        "start": 41.003,
+        "end": 41.065
+      },
+      {
+        "text": "un",
+        "start": 41.14,
+        "end": 41.214
+      },
+      {
+        "text": "día",
+        "start": 41.266,
+        "end": 41.467
+      },
+      {
+        "text": "cubren",
+        "start": 41.52,
+        "end": 41.815
+      },
+      {
+        "text": "unas",
+        "start": 41.889,
+        "end": 42.079
+      },
+      {
+        "text": "50",
+        "start": 42.1,
+        "end": 42.66
+      },
+      {
+        "text": "veces",
+        "start": 42.713,
+        "end": 43.029
+      },
+      {
+        "text": "el",
+        "start": 43.093,
+        "end": 43.145
+      },
+      {
+        "text": "camino",
+        "start": 43.198,
+        "end": 43.535
+      },
+      {
+        "text": "de",
+        "start": 43.588,
+        "end": 43.631
+      },
+      {
+        "text": "la",
+        "start": 43.673,
+        "end": 43.725
+      },
+      {
+        "text": "capital",
+        "start": 43.757,
+        "end": 44.254
+      },
+      {
+        "text": "a",
+        "start": 44.306,
+        "end": 44.327
+      },
+      {
+        "text": "La",
+        "start": 44.369,
+        "end": 44.412
+      },
+      {
+        "text": "Mesilla.",
+        "start": 44.465,
+        "end": 45.499
+      },
+      {
+        "text": "De",
+        "start": 45.967,
+        "end": 46.093
+      },
+      {
+        "text": "vuelta",
+        "start": 46.136,
+        "end": 46.41
+      },
+      {
+        "text": "en",
+        "start": 46.452,
+        "end": 46.505
+      },
+      {
+        "text": "la",
+        "start": 46.558,
+        "end": 46.621
+      },
+      {
+        "text": "Plaza,",
+        "start": 46.674,
+        "end": 47.128
+      },
+      {
+        "text": "casi",
+        "start": 47.159,
+        "end": 47.402
+      },
+      {
+        "text": "2",
+        "start": 47.476,
+        "end": 47.687
+      },
+      {
+        "text": "millones",
+        "start": 47.761,
+        "end": 48.236
+      },
+      {
+        "text": "ya",
+        "start": 48.299,
+        "end": 48.416
+      },
+      {
+        "text": "suman",
+        "start": 48.458,
+        "end": 48.774
+      },
+      {
+        "text": "el",
+        "start": 48.838,
+        "end": 48.901
+      },
+      {
+        "text": "área",
+        "start": 48.975,
+        "end": 49.175
+      },
+      {
+        "text": "de",
+        "start": 49.228,
+        "end": 49.291
+      },
+      {
+        "text": "todo",
+        "start": 49.376,
+        "end": 49.671
+      },
+      {
+        "text": "el",
+        "start": 49.724,
+        "end": 49.788
+      },
+      {
+        "text": "piso.",
+        "start": 49.85,
+        "end": 50.347
+      },
+      {
+        "text": "Las",
+        "start": 50.896,
+        "end": 51.065
+      },
+      {
+        "text": "de",
+        "start": 51.107,
+        "end": 51.149
+      },
+      {
+        "text": "un",
+        "start": 51.233,
+        "end": 51.318
+      },
+      {
+        "text": "día",
+        "start": 51.36,
+        "end": 51.56
+      },
+      {
+        "text": "la",
+        "start": 51.603,
+        "end": 51.677
+      },
+      {
+        "text": "tapan",
+        "start": 51.729,
+        "end": 52.025
+      },
+      {
+        "text": "capa",
+        "start": 52.13,
+        "end": 52.426
+      },
+      {
+        "text": "sobre",
+        "start": 52.469,
+        "end": 52.7
+      },
+      {
+        "text": "capa,",
+        "start": 52.743,
+        "end": 53.154
+      },
+      {
+        "text": "y",
+        "start": 53.259,
+        "end": 53.323
+      },
+      {
+        "text": "la",
+        "start": 53.397,
+        "end": 53.449
+      },
+      {
+        "text": "gente",
+        "start": 53.492,
+        "end": 53.809
+      },
+      {
+        "text": "la",
+        "start": 53.861,
+        "end": 53.936
+      },
+      {
+        "text": "cruza",
+        "start": 53.999,
+        "end": 54.294
+      },
+      {
+        "text": "entre",
+        "start": 54.326,
+        "end": 54.527
+      },
+      {
+        "text": "tortillas.",
+        "start": 54.569,
+        "end": 55.424
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        4.5667,
+        10.5,
+        39.8
+      ]
+    },
+    "seguir": {
+      "t": 29.1,
+      "dur": 3.0
+    },
+    "pie": "Fuente: ENCOVI 2014 (INE) · Calles y edificios: © OpenStreetMap (ODbL) · Relieve: Mapzen Terrain Tiles",
+    "handle": "@DerekUrizar",
+    "aviso": "Cuenta ilustrativa · cocina: esquema · tortillas no a escala",
+    "cierre": {
+      "t": 53.4,
+      "frase": "Mañana se vuelven a comer: otra Plaza entera, cada día.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "plaza": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-ciudad",
+      "protagonista": "tortillas",
+      "piezas": [
+        {
+          "id": "kmcero",
+          "tipo": "palaciokmcero",
+          "lugar": [
+            -90.513002,
+            14.64282
+          ],
+          "rumbo": 261,
+          "tamano": 1,
+          "plaza_m": 70,
+          "plaza_ancho_m": 116,
+          "plaza_desvio_m": -24,
+          "personas": 30,
+          "gente_tamano": 2,
+          "placa_km0": false,
+          "estrella": false,
+          "suelo_pieza": "tortillas",
+          "hundir_m": 0.5,
+          "paso": "caminar_alto",
+          "semilla": 1
+        },
+        {
+          "id": "tortillas",
+          "tipo": "pila",
+          "lugar": "kmcero.plaza",
+          "largo_m": 110,
+          "ancho_m": 95,
+          "rumbo": 171,
+          "alto_m": 0.174,
+          "piso_m": 0.15,
+          "inicio": 0,
+          "material": "tortilla",
+          "acento": true,
+          "semilla": 1,
+          "disco_x": 2.5,
+          "disco_lejos": 10
+        }
+      ],
+      "escena": {
+        "que_pasa": "un día cualquiera en la Plaza de la Constitución: la gente la cruza frente al Palacio Nacional; sobre el piso caen tortillas de maíz en capas que la cubren entera",
+        "quien": "peatones que cruzan la Plaza",
+        "con_que": "nada: caminan",
+        "se_mueve": "la gente que cruza; las tortillas que caen planas y se asientan capa por capa",
+        "sostiene": [
+          {
+            "que": "la Plaza de 132.85 × 116.40 m",
+            "hecho": "visual-plaza-h01"
+          },
+          {
+            "que": "una fuente pequeña y genérica al centro",
+            "hecho": "visual-plaza-h02"
+          },
+          {
+            "que": "la plaza abierta moderna, no la colonial",
+            "hecho": "visual-plaza-h03"
+          },
+          {
+            "que": "el Palacio Nacional de la Cultura, verde",
+            "hecho": "visual-plaza-h04"
+          },
+          {
+            "que": "capas de tortilla de 2 mm, cada una de casi 2 millones",
+            "hecho": "objeto-c05"
+          },
+          {
+            "que": "las de un día: unas 171 millones (estimación)",
+            "hecho": "consumo-c24"
+          },
+          {
+            "que": "la gente que cruza, su ropa y su paso",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "pila de tortillas (b2) sobre la explanada de palaciokmcero (b3: la gente camina hundida). Gancho: la primera capa (a = 1/87); escena 2 sube a un tercio; el cierre la lleva a las 87 capas (17.4 cm, visual-plaza-c01/c02, que la voz no dice). La placa del km 0 queda apagada. Discos a disco_x 2.5 (25 cm, no a escala en el disco) para que se lean como tortillas de 40 a 220 m; acento en la pila, protagonista del mundo."
+    },
+    "cocina": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "amanecer",
+      "hora_razon": "las mujeres echan las primeras tortillas al amanecer (visual-cocina-h06)",
+      "sonido": "amb-pueblo",
+      "protagonista": "cocina",
+      "piezas": [
+        {
+          "id": "cocina",
+          "tipo": "cocinacomal",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "canasto_n": 9.5,
+          "inflar": 0.7,
+          "personas": 3,
+          "aldea": true,
+          "semilla": 1
+        }
+      ],
+      "escena": {
+        "que_pasa": "en una cocina de casa una mujer tortea: palmea la masa con las dos manos, la echa al comal sobre el fuego de leña, la voltea hasta que se infla y la junta en una canastilla con servilleta",
+        "quien": "una mujer que tortea y otras dos que atienden el fuego y reciben las tortillas",
+        "con_que": "masa de maíz, comal de barro, fogón de leña, canastilla con servilleta",
+        "se_mueve": "las manos que palmean, la tortilla que vuela al comal, se voltea y se infla, el canasto que se llena una por una, el humo",
+        "sostiene": [
+          {
+            "que": "la mujer palmea la masa con las dos manos y la echa al comal",
+            "hecho": "visual-cocina-h01"
+          },
+          {
+            "que": "comal circular de barro sobre fuego de leños",
+            "hecho": "visual-cocina-h02"
+          },
+          {
+            "que": "la mujer aviva el fuego",
+            "hecho": "visual-cocina-h03"
+          },
+          {
+            "que": "la tortilla se voltea y se infla",
+            "hecho": "visual-cocina-h04"
+          },
+          {
+            "que": "las tortillas se apilan sobre una servilleta en una canastilla",
+            "hecho": "visual-cocina-h05"
+          },
+          {
+            "que": "la luz del amanecer",
+            "hecho": "visual-cocina-h06"
+          },
+          {
+            "que": "los muros, el techo y la segunda y tercera mujer",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "escenario cocinacomal (b1), una cocina cualquiera (esquema). Toma de frente: azimut = rumbo + 90. El canasto cuenta con la fase «canasto» (9.5 × fase)."
+    },
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "sonido": "ninguno",
+      "protagonista": "fila",
+      "piezas": [
+        {
+          "id": "carreteras",
+          "tipo": "carreteras",
+          "clase": "troncal",
+          "grosor": 0.8
+        },
+        {
+          "id": "fila",
+          "tipo": "ruta",
+          "lugares": [
+            "guatemala",
+            "chimaltenango",
+            "tecpan",
+            "san-cristobal-totonicapan",
+            "huehuetenango",
+            "la-mesilla"
+          ]
+        }
+      ],
+      "notas": "Un momento (≤ 8 s): la fila de tortillas se traza de la capital a La Mesilla (343 km por la CA-1 Occidente, objeto-c11/h06)."
+    }
+  },
+  "tramos": [
+    {
+      "id": "plaza-1",
+      "mundo": "plaza",
+      "desde": 0.0,
+      "hasta": 10.5,
+      "camara": [
+        {
+          "mira": "kmcero.plaza",
+          "azimut": 30,
+          "elevacion": 18,
+          "dist_m": 45,
+          "t": 0.0
+        },
+        {
+          "mira": "kmcero.plaza",
+          "azimut": 20,
+          "elevacion": 32,
+          "dist_m": 200,
+          "t": 4.4
+        },
+        {
+          "mira": "kmcero.plaza",
+          "azimut": 45,
+          "elevacion": 18,
+          "dist_m": 80,
+          "t": 6.8667
+        },
+        {
+          "mira": "kmcero.plaza",
+          "azimut": 70,
+          "elevacion": 30,
+          "dist_m": 160,
+          "t": 10.0667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.0,
+          "tipo": "crecer",
+          "pieza": "tortillas",
+          "de": 0,
+          "a": 0.0115,
+          "sfx": "roce"
+        },
+        {
+          "tipo": "crecer",
+          "pieza": "tortillas",
+          "de": 0.0115,
+          "a": 0.35,
+          "sfx": "roce",
+          "t": 6.8667,
+          "dur": 3.198
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "kmcero.plaza",
+          "texto": "Plaza de la Constitución",
+          "t": 2.7667,
+          "hasta": 4.7667
+        },
+        {
+          "lugar": "kmcero.plaza",
+          "texto": "Tortillas de maíz",
+          "t": 6.6,
+          "hasta": 9.1
+        }
+      ]
+    },
+    {
+      "id": "cocina-2",
+      "mundo": "cocina",
+      "desde": 10.5,
+      "hasta": 39.8,
+      "camara": [
+        {
+          "mira": "cocina.cocina",
+          "azimut": 90,
+          "elevacion": 22,
+          "dist_m": 16,
+          "t": 10.5
+        },
+        {
+          "mira": "cocina.comal",
+          "azimut": 90,
+          "elevacion": 16,
+          "dist_m": 7,
+          "t": 14.6
+        },
+        {
+          "mira": "cocina.mesa",
+          "azimut": 70,
+          "elevacion": 16,
+          "dist_m": 8,
+          "t": 15.9667
+        },
+        {
+          "mira": "cocina.fogon",
+          "azimut": 90,
+          "elevacion": 15,
+          "dist_m": 7,
+          "t": 22.0
+        },
+        {
+          "mira": "cocina.canasto",
+          "azimut": 90,
+          "elevacion": 18,
+          "dist_m": 7,
+          "t": 23.7667
+        },
+        {
+          "mira": "cocina.canasto",
+          "azimut": 100,
+          "elevacion": 16,
+          "dist_m": 6,
+          "t": 28.3
+        },
+        {
+          "mira": "cocina.comal",
+          "azimut": 85,
+          "elevacion": 18,
+          "dist_m": 6,
+          "t": 31.6
+        },
+        {
+          "mira": "cocina.cocina",
+          "azimut": 95,
+          "elevacion": 20,
+          "dist_m": 14,
+          "t": 34.0
+        },
+        {
+          "mira": "cocina.aldea",
+          "azimut": 120,
+          "elevacion": 40,
+          "dist_m": 45,
+          "t": 38.2
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "lugar": "cocina.comal",
+          "dur": 1.5,
+          "sfx": "whoosh",
+          "t": 10.5
+        },
+        {
+          "tipo": "fase",
+          "pieza": "cocina",
+          "nombre": "canasto",
+          "de": 0,
+          "a": 1,
+          "dur": 3,
+          "sfx": "disco",
+          "t": 24.8333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "cocina.comal",
+          "texto": "Una cocina, al amanecer",
+          "t": 10.5,
+          "hasta": 13.0
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "mapa-3",
+      "mundo": "mapa",
+      "desde": 39.8,
+      "hasta": 45.9667,
+      "camara": [
+        {
+          "mira": [
+            -91.2,
+            15.15
+          ],
+          "dist_km": 440,
+          "azimut": 10,
+          "elevacion": 52,
+          "t": 39.8
+        },
+        {
+          "mira": [
+            -91.3,
+            15.25
+          ],
+          "dist_km": 470,
+          "azimut": 20,
+          "elevacion": 50,
+          "t": 45.5
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "pieza": "fila",
+          "sfx": "pulso",
+          "t": 39.9333,
+          "dur": 5.552
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "guatemala",
+          "texto": "Ciudad de Guatemala",
+          "alto": 230,
+          "t": 43.4333,
+          "hasta": 45.7
+        },
+        {
+          "lugar": "la-mesilla",
+          "texto": "La Mesilla",
+          "sub": "CA-1 Occidente",
+          "t": 42.8333,
+          "hasta": 45.7
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "plaza-4",
+      "mundo": "plaza",
+      "desde": 45.9667,
+      "hasta": 58.2333,
+      "camara": [
+        {
+          "mira": "kmcero.plaza",
+          "azimut": 40,
+          "elevacion": 40,
+          "dist_m": 220,
+          "t": 45.9667
+        },
+        {
+          "mira": "kmcero.plaza",
+          "azimut": 30,
+          "elevacion": 14,
+          "dist_m": 45,
+          "mira_lev_m": 1,
+          "t": 53.4
+        },
+        {
+          "mira": "kmcero.plaza",
+          "azimut": 30,
+          "elevacion": 18,
+          "dist_m": 45,
+          "t": 55.4333
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "crecer",
+          "pieza": "tortillas",
+          "de": 0,
+          "a": 0.0115,
+          "dur": 1.2,
+          "sfx": "roce",
+          "t": 48.8333
+        },
+        {
+          "tipo": "crecer",
+          "pieza": "tortillas",
+          "a": 1,
+          "t": 52.1333,
+          "dur": 3.294
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "kmcero.plaza",
+          "texto": "Plaza de la Constitución",
+          "t": 46.2333,
+          "hasta": 48.4667
+        }
+      ],
+      "transicion": "fundido"
+    }
+  ]
+}

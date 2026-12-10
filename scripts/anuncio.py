@@ -3,7 +3,7 @@
 
 Un anuncio es UNA escena `anuncio` de 6 a 10 s a la mitad del video (45–55 %), con su tramo amarillo en la barra de
 progreso, el rótulo «Anuncio» siempre a la vista y una plantilla (design/anuncios/plantillas/) rellena con la ficha de
-una marca (design/anuncios/marcas/<id>/marca.json). Solo entra si el usuario lo pidió con `anuncio:<marca>` (o
+una marca (ads/<id>/marca.json; la información de la compañía en ads/<id>/empresa.md). Solo entra si el usuario lo pidió con `anuncio:<marca>` (o
 `anuncio:libre`, el «sin anunciante»): ningún agente lo añade (AD7). Nunca en videos de menos de 60 s.
 
 El anuncio se aplica SOBRE un video ya producido: `inyectar` guarda la versión sin anuncio (salida/sin_anuncio/ y
@@ -34,7 +34,7 @@ import sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(RAIZ, "design", "anuncios")
 PLANTILLAS_DIR = os.path.join(DIR, "plantillas")
-MARCAS_DIR = os.path.join(DIR, "marcas")
+MARCAS_DIR = os.path.join(RAIZ, "ads")   # un folder por anunciante: marca.json (el anuncio) + empresa.md (la compañía)
 
 MENSAJE = "Si quieres anunciarte con nosotros, mándanos mensaje."   # el mensaje fijo del cierre (todos los motores lo leen de aquí)
 TIPO = "anuncio"            # el tipo de la escena en escenas.json
@@ -51,6 +51,18 @@ LIBRE = "libre"
 VOZ = {"nombre": "El Faraon 4", "modelo": "eleven_multilingual_v2"}   # la voz que lee la frase (cambiable por marca: `voz`)
 VOZ_ENTRA_S, VOZ_AIRE_S = 0.9, 1.3
 LOGOS = (".svg", ".png", ".jpg", ".jpeg", ".webp")
+EMPRESA = """# %(nombre)s
+
+La información de la compañía (la lee quien arma o renueva el anuncio; no entra al video).
+
+- **Qué es**:
+- **A quién le habla**:
+- **Qué quiere que se sepa**:
+- **Lo que no se dice**:
+- **Web y redes**:
+- **Contacto**:
+- **Trato** (desde, hasta, videos, precio):
+"""
 PROHIBIDO = re.compile(r"https?://|#[0-9a-fA-F]{3,8}\b|rgb\(|Math\.random|setTimeout|setInterval")
 
 
@@ -790,6 +802,9 @@ def cmd_marca(a):
             os.makedirs(marca_dir(a.id), exist_ok=True)
             shutil.copy2(a.logo, os.path.join(marca_dir(a.id), m["logo"]))
         escribir(os.path.join(marca_dir(a.id), "marca.json"), m)
+        emp = os.path.join(marca_dir(a.id), "empresa.md")
+        if not os.path.exists(emp):
+            open(emp, "w", encoding="utf-8").write(EMPRESA % {"nombre": a.nombre})
         print("ficha: %s · sigue: anuncio.py previa %s" % (rel(os.path.join(marca_dir(a.id), "marca.json")), a.id))
         return 0
     f = revisar_marca(a.id)

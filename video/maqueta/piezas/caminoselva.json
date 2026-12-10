@@ -1,0 +1,218 @@
+{
+ "tipo": "caminoselva",
+ "clase": "pieza",
+ "cuando": "camino de terracería que cruza la selva baja: con fases se abre, caen lotes junto a él (cercos, ranchos, gente que mide), potreros con ganado y una quema",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del camino (un lugar del mundo o [x, y] en metros en un esquema). Va en un esquema de suelo liso de tamano_m ≥ largo_m + 200 (× tamano)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "hacia dónde corre el camino (grados; 0 = este, 90 = norte). Cámaras (rumbo 0): todo el corredor: mira «<id>.centro», azimut 15–35, elevación 30–45, dist_m 380–560; los potreros y las figuras que miden: mira «<id>.potreros», azimut 160–200 (desde el otro lado del camino) o 0–30, elevación 18–30, dist_m 60–140; la quema: mira «<id>.quema», azimut 0–30, elevación 18–28, dist_m 120–220; el rancho: mira «<id>.rancho», elevación 12–20, dist_m 25–50",
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "escala de todo (1 = lecho de 7 m con cunetas, corredor de 24 m, árboles de selva baja de 9–15 m y emergentes de 18–24 m, lotes de 55–85 m de frente, ranchos de ≈ 6.5 × 5 m). Maqueta, no a escala: ninguna medida es un dato",
+   "rango": [
+    0.5,
+    2
+   ],
+   "defecto": 1
+  },
+  "largo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "largo del camino que se ve (m × tamano). Genérico: no es el largo de ningún camino",
+   "rango": [
+    240,
+    900
+   ],
+   "defecto": 480
+  },
+  "ancho_selva_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuánta selva hay a cada lado del camino (m × tamano); el fondo de los lotes y la quema caben dentro",
+   "rango": [
+    80,
+    300
+   ],
+   "defecto": 150
+  },
+  "densidad": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuánto se desmonta junto al camino (0 = pocos lotes y poco hondos, 1 = casi todo el frente y hondo). Ilustra: no es un porcentaje ni una cifra de hectáreas",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.5
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "figuras genéricas sin rostro que miden lotes al llegar «potreros»: 1 en cuclillas junto a la estaca y 2 que tiende la cuerda a lo largo del frente (lote del centro), 3 señala y 4 conversa junto al camino, 5 y 6 otra pareja con su cuerda en el lote de enfrente. Se van con «ganado» (potrero sin gente a la vista). No son especuladores ni ganaderos concretos",
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 4
+  },
+  "ganado": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "reses genéricas en dos o tres potreros, pastando; entran con «ganado» cuando su lote ya es potrero. Pocas reses: su número no es un dato",
+   "rango": [
+    0,
+    30
+   ],
+   "defecto": 12
+  },
+  "ranchos": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "ranchos de tabla con techo de palma, en los lotes desmontados más cerca del centro; suben con «potreros» tras caer el frente de su lote",
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2
+  },
+  "camion": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "un camión genérico (sin rótulo, marca ni color de nadie) que va y viene despacio por el camino abierto; de noche con faros",
+   "defecto": true
+  },
+  "f_abrir": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "fase «abrir» sin evento (0–1): el corredor se abre por tramos a lo largo del camino y aparece el lecho de lodo. Con un evento `fase` {pieza, nombre: \"abrir\"} manda el evento (0 antes de él)",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1
+  },
+  "f_potreros": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "fase «potreros» sin evento (0–1): estacas y figuras que miden, luego cae el frente de cada lote, después su fondo, y suben los cercos y los ranchos (cada lote a su turno). Evento `fase` nombre «potreros»: dur 6–14 s",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1
+  },
+  "f_ganado": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "fase «ganado» sin evento (0–1): entran las reses y se van las figuras. Evento `fase` nombre «ganado»: dur 3–6 s",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1
+  },
+  "f_quema": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "fase «quema» sin evento (0–1): la franja del límite del monte detrás de dos potreros arde a lo largo, caen las copas, queda tierra negra con troncos quemados y humo. Evento `fase` nombre «quema»: dur 4–8 s",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "el azar fijo: el trazo de los lotes, cuáles caen, los árboles, las reses",
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "camion"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "caminoselva.potreros",
+  "azimut": 15,
+  "elevacion": 26,
+  "dist": 120
+ },
+ "ejemplo": {
+  "id": "caminoselva",
+  "tipo": "caminoselva",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "largo_m": 480,
+  "ancho_selva_m": 150,
+  "densidad": 0.5,
+  "personas": 4,
+  "ganado": 12,
+  "ranchos": 2,
+  "camion": true,
+  "f_abrir": 1,
+  "f_potreros": 0.6,
+  "f_ganado": 0,
+  "f_quema": 1,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "camino de terracería genérico enlodado: lecho de tierra con roderas, cunetas y charcos (sin asfalto, sin balasto, sin rótulos)",
+  "selva baja y plana: árboles de copa ancha, emergentes, palmas y arbustos sobre suelo de hojarasca, con faldón",
+  "lotes desmontados pegados al camino: pasto con tocones, troncos caídos y algún árbol suelto; caen primero el frente y luego el fondo",
+  "estacas en las esquinas y cercos de postes con tres hilos de alambre y su tranquera",
+  "ranchos de tabla con techo de palma a dos aguas, alero con horcones, puerta, ventana, leña y banco",
+  "figuras genéricas sin rostro que miden: una en cuclillas en la estaca, otra que tiende la cuerda, dos que señalan y conversan",
+  "potreros con reses genéricas que pastan",
+  "la quema en el límite del monte: tierra negra, troncos quemados, fuego que avanza a lo largo y humo",
+  "un camión genérico que va y viene por el camino",
+  "de día, zopilotes sobre la quema; de noche, puertas y ventanas de los ranchos encendidas, brasas, faros y luciérnagas en la orilla del monte"
+ ],
+ "animado": "el corredor se abre por tramos y los lotes caen a su turno (fases); las figuras se acercan con la cuerda y la tienden; las reses pastan y giran la cabeza; el camión va y viene; el fuego avanza a lo largo de la franja y el humo sube; los zopilotes planean; de noche titilan las luciérnagas (todo función de t)",
+ "gente": true,
+ "poses": [
+  "cuclillas",
+  "caminar",
+  "gesticular",
+  "hablar",
+  "de_pie"
+ ],
+ "distancia_m": [
+  25,
+  560
+ ],
+ "caja_m": [
+  480,
+  300,
+  26
+ ]
+}

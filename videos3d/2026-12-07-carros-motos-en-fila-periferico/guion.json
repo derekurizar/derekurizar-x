@@ -1,0 +1,873 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "periferico",
+      "secuencia": 1,
+      "protagonista": "periferico",
+      "texto": "En Guatemala, esta fila de faros no es un atasco: es lo que se inscribió en un año.",
+      "titular": {
+        "kicker": "ANILLO PERIFÉRICO · FILA ILUSTRATIVA",
+        "texto": "No es tráfico: es un año de altas"
+      },
+      "camara": [
+        {
+          "mira": "periferico.centro",
+          "dist_m": 240,
+          "azimut": 310,
+          "elevacion": 20
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 300,
+          "azimut": 320,
+          "elevacion": 24,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "periferico",
+          "sfx": "whoosh"
+        },
+        {
+          "t": 0,
+          "dur": 5.5,
+          "tipo": "fase",
+          "pieza": "periferico",
+          "nombre": "llenar",
+          "de": 0.85,
+          "a": 0.9
+        }
+      ],
+      "hechos_voz": [
+        "altas-h02"
+      ],
+      "marcas": [
+        {
+          "dice": "faros",
+          "lugar": "periferico.centro",
+          "texto": "Anillo Periférico",
+          "dura": 2.0
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho"
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "periferico",
+      "texto": "En 2025 se sumaron 456,331 motos y 193,014 carros, pick-ups y camionetas.",
+      "camara": [
+        {
+          "mira": "periferico.centro",
+          "dist_m": 200,
+          "azimut": 300,
+          "elevacion": 16,
+          "dice": "se sumaron"
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 320,
+          "azimut": 290,
+          "elevacion": 22,
+          "dice": "carros, pick-ups y camionetas",
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "periferico",
+          "nombre": "llenar",
+          "de": 0.9,
+          "a": 0.95,
+          "sfx": "ninguno",
+          "dice": "se sumaron",
+          "hasta_dice": "carros, pick-ups y camionetas"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "456,331 motos",
+          "valor": "456,331",
+          "rotulo": "motos inscritas por primera vez en 2025",
+          "cifra": "altas-c02",
+          "fuente": "SAT",
+          "dura": 4.4
+        },
+        {
+          "dice": "193,014 carros",
+          "valor": "193,014",
+          "rotulo": "carros, pick-ups y camionetas",
+          "cifra": "altas-c33",
+          "fuente": "SAT"
+        }
+      ],
+      "hechos": [
+        "altas-h02"
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "periferico",
+      "texto": "La cuenta es la mínima: defensa con defensa, cada moto de 2.016 metros y cada carro contado como uno chico, de 4.16.",
+      "titular": {
+        "kicker": "LA CUENTA",
+        "texto": "Defensa con defensa"
+      },
+      "camara": [
+        {
+          "mira": "periferico.centro",
+          "dist_m": 170,
+          "azimut": 295,
+          "elevacion": 16,
+          "dice": "defensa con defensa"
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 60,
+          "azimut": 290,
+          "elevacion": 28,
+          "dice": "cada carro",
+          "al": "fin"
+        }
+      ],
+      "eventos": [],
+      "cifras": [
+        {
+          "dice": "2.016 metros",
+          "valor": "2.016",
+          "rotulo": "metros · moto de referencia (Bajaj Boxer)",
+          "cifra": "fila-c12",
+          "fuente": "Bajaj Guatemala",
+          "dura": 4.2
+        },
+        {
+          "dice": "de 4.16",
+          "valor": "4.16",
+          "rotulo": "metros · carro chico de referencia (Toyota Yaris)",
+          "cifra": "fila-c13",
+          "fuente": "Toyota Guatemala",
+          "dura": 3.3
+        }
+      ],
+      "hechos": [
+        "visual-defensa-h05"
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 1,
+      "mundo": "periferico",
+      "texto": "Sin camiones ni buses, la fila de motos mide 920 kilómetros, y la de carros, 802.9.",
+      "camara": [
+        {
+          "mira": "periferico.centro",
+          "dist_m": 140,
+          "azimut": 280,
+          "elevacion": 18,
+          "dice": "la fila de motos"
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 240,
+          "azimut": 285,
+          "elevacion": 24,
+          "al": "fin"
+        }
+      ],
+      "eventos": [],
+      "cifras": [
+        {
+          "dice": "920 kilómetros",
+          "valor": "920 km",
+          "rotulo": "fila de motos",
+          "cifra": "fila-c15",
+          "fuente": "Cálculo con datos de SAT",
+          "dura": 2.9
+        },
+        {
+          "dice": "802.9",
+          "valor": "802.9 km",
+          "rotulo": "fila de carros",
+          "cifra": "fila-c16",
+          "fuente": "Cálculo con datos de SAT"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 1,
+      "mundo": "periferico",
+      "texto": "Puestas una detrás de otra, suman 1,722.9 kilómetros de fila.",
+      "camara": [
+        {
+          "mira": "periferico.centro",
+          "dist_m": 420,
+          "azimut": 300,
+          "elevacion": 34,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "periferico",
+          "nombre": "llenar",
+          "de": 0.95,
+          "a": 1.0,
+          "sfx": "pulso",
+          "dice": "una detrás de otra",
+          "hasta_dice": "kilómetros de fila"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "1,722.9 kilómetros",
+          "valor": "1,722.9 km",
+          "rotulo": "de motos y carros en fila",
+          "cifra": "fila-c17",
+          "fuente": "Cálculo con datos de SAT"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 1,
+      "mundo": "periferico",
+      "texto": "En 2025, lo inscrito en un solo día, en promedio, ya hacía 4.7 kilómetros de fila.",
+      "camara": [
+        {
+          "mira": "periferico.centro",
+          "dist_m": 300,
+          "azimut": 305,
+          "elevacion": 26,
+          "dice": "en un solo día"
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 460,
+          "azimut": 315,
+          "elevacion": 36,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 0.6,
+          "tipo": "fase",
+          "pieza": "periferico",
+          "nombre": "llenar",
+          "de": 1.0,
+          "a": 0,
+          "sfx": "ninguno"
+        },
+        {
+          "tipo": "fase",
+          "pieza": "periferico",
+          "nombre": "llenar",
+          "de": 0,
+          "a": 0.45,
+          "sfx": "tic",
+          "dice": "en un solo día",
+          "hasta_dice": "kilómetros de fila"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "4.7 kilómetros",
+          "valor": "4.7 km",
+          "rotulo": "de fila en un día",
+          "cifra": "fila-c24",
+          "fuente": "Cálculo con datos de SAT",
+          "dura": 3.4
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 1,
+      "mundo": "periferico",
+      "texto": "A ese paso, en 2.3 días, la fila cubre entero el Anillo Periférico, de unos 11 kilómetros construidos.",
+      "camara": [
+        {
+          "mira": "periferico.centro",
+          "dist_m": 480,
+          "azimut": 320,
+          "elevacion": 38,
+          "dice": "Anillo Periférico"
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 520,
+          "azimut": 330,
+          "elevacion": 42,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "cubre entero",
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "pieza": "periferico",
+          "sfx": "whoosh"
+        },
+        {
+          "tipo": "fase",
+          "pieza": "periferico",
+          "nombre": "llenar",
+          "de": 0.45,
+          "a": 1,
+          "sfx": "ninguno",
+          "dice": "en 2.3 días",
+          "hasta_dice": "cubre entero"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Anillo Periférico",
+          "lugar": "periferico.centro",
+          "texto": "Anillo Periférico"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2.3 días",
+          "valor": "2.3 días",
+          "rotulo": "de altas",
+          "cifra": "fila-c25",
+          "fuente": "Cálculo con datos de SAT y CEUR-USAC",
+          "dura": 3.0
+        },
+        {
+          "dice": "11 kilómetros",
+          "valor": "11 km",
+          "rotulo": "construidos del Anillo Periférico",
+          "cifra": "fila-c02",
+          "fuente": "CEUR-USAC",
+          "dura": 2.3
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "periferico",
+      "texto": "156.6 veces cubre la fila el Periférico en un año, de punta a punta, con las motos y carros inscritos por primera vez.",
+      "final": "Un año de altas cubre el Periférico 156.6 veces.",
+      "camara": [
+        {
+          "mira": "periferico.centro",
+          "dist_m": 450,
+          "azimut": 330,
+          "elevacion": 34
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 380,
+          "azimut": 325,
+          "elevacion": 28,
+          "dice": "el Periférico en un año"
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 340,
+          "azimut": 322,
+          "elevacion": 26,
+          "dice": "con las motos y carros inscritos por primera vez"
+        },
+        {
+          "mira": "periferico.centro",
+          "dist_m": 240,
+          "azimut": 310,
+          "elevacion": 20,
+          "al": "fin"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "156.6 veces",
+          "valor": "156.6",
+          "rotulo": "veces el Periférico de 11 km",
+          "cifra": "fila-c18",
+          "fuente": "Cálculo con datos de SAT y CEUR-USAC",
+          "dura": 3.0
+        }
+      ],
+      "velo_dice": "de punta a punta",
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "periferico"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "el Periférico en un año",
+          "lugar": "periferico.centro",
+          "texto": "Anillo Periférico",
+          "dura": 2.5
+        }
+      ],
+      "consecuencia": {
+        "mecanismo": "reloj",
+        "quien": "motos y carros",
+        "verbo": "cubre"
+      }
+    }
+  ],
+  "estilo": {
+    "id": "noche",
+    "razon": "La idea visual es una fila de faros: de noche la fila se lee como una línea de luz sobre la vía real y el resto de la ciudad se apaga, así el protagonista es lo único encendido. El segundo mejor es `dia`: deja ver los vehículos con su sombra, pero de lejos la fila se pierde entre el asfalto y los edificios y la escala de 4 km no se lee. El mundo `defensa` va en `plano` (una medición técnica: regla sobre azul) y no en `dia`, porque lo que cuenta es la medida, no el lugar.",
+    "confianza": "alta",
+    "candidatos": [
+      "noche",
+      "dia"
+    ],
+    "propuesta_por_mundo": {
+      "periferico": "noche",
+      "defensa": "plano"
+    }
+  },
+  "idea_visual": "El Anillo Periférico de noche lleno de faros quietos, motos y carros defensa con defensa, una fila que sigue entrando y no se acaba.",
+  "protagonista": "periferico",
+  "mundos": {
+    "periferico": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "noche",
+      "sonido": "amb-ciudad",
+      "piezas": [
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "autopista",
+            "primaria",
+            "secundaria",
+            "residencial"
+          ]
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "vestido": "bloque",
+          "tono_variado": 0.4
+        },
+        {
+          "id": "periferico",
+          "tipo": "filaperiferico",
+          "carriles_por_sentido": 2,
+          "sentidos": "ambos",
+          "prop_motos": 0.63,
+          "largo_moto_m": 2.016,
+          "largo_carro_m": 4.16,
+          "separacion_m": 0,
+          "llenar": 0.85,
+          "desde": "inicio",
+          "faros": true,
+          "semilla": 1
+        },
+        {
+          "id": "arbolado",
+          "tipo": "arboladotraficoosm",
+          "lugar": "bethania",
+          "radio_m": 900,
+          "carros_clases": [
+            "primaria",
+            "secundaria",
+            "terciaria"
+          ],
+          "carros_densidad": 0.6,
+          "vel_kmh": 35,
+          "semilla": 2
+        },
+        {
+          "id": "vida",
+          "tipo": "vidacallesosm",
+          "lugar": "periferico.centro",
+          "radio_m": 400,
+          "gente": 0,
+          "grupos": 0
+        }
+      ],
+      "protagonista": "periferico",
+      "escena": {
+        "que_pasa": "Ilustración de una cuenta: los vehículos inscritos por primera vez en 2025 puestos en fila, defensa con defensa, sobre el Anillo Periférico real de la capital.",
+        "quien": "nadie",
+        "con_que": "motos y carros genéricos (automóviles, pick-ups y camionetas contados con el largo de un carro chico) con los faros encendidos",
+        "se_mueve": "la fila que se alarga por los carriles con la voz; la cámara que sube para ver el tramo entero",
+        "sostiene": [
+          {
+            "que": "el Anillo Periférico como vía pavimentada con pasos a desnivel de OSM",
+            "hecho": "visual-periferico-h01"
+          },
+          {
+            "que": "puentes del anillo sobre otras calzadas",
+            "hecho": "visual-periferico-h02"
+          },
+          {
+            "que": "la fila como cuenta ilustrativa de noche",
+            "hecho": "visual-periferico-h04"
+          },
+          {
+            "que": "motos y carros inscritos por primera vez",
+            "hecho": "altas-h02"
+          },
+          {
+            "que": "2 carriles por sentido",
+            "generico": true
+          },
+          {
+            "que": "pavimento, señales, banquetas y edificios junto al tramo",
+            "generico": true
+          },
+          {
+            "que": "marca, modelo y color de cada vehículo",
+            "generico": true
+          },
+          {
+            "que": "moto genérica con la proporción de la Boxer (2.016 m, en la capa)",
+            "hecho": "visual-defensa-h01"
+          },
+          {
+            "que": "carro compacto genérico (4.16 m, en la capa)",
+            "hecho": "visual-defensa-h03"
+          },
+          {
+            "que": "una sola medida de carro para automóviles, pick-ups y camionetas",
+            "hecho": "visual-defensa-h05"
+          },
+          {
+            "que": "motos y carros defensa con defensa, sin separación",
+            "hecho": "fila-c15"
+          }
+        ],
+        "ilustrativa": "La fila es una cuenta puesta en un lugar real: no pasó; el tramo dibujado no es el Periférico entero ni el llenado está a escala."
+      },
+      "notas": "aviso: «Tramo del Anillo Periférico · fila ilustrativa». Pie: OpenStreetMap. La fila es la pieza filaperiferico (b1, construida): llenar 0 y la fase «llenar» manda."
+    }
+  },
+  "pie": "Fuente: SAT · Periférico: CEUR-USAC · Calles: OpenStreetMap · Relieve: Mapzen Terrain Tiles",
+  "aviso": "Tramo del Anillo Periférico · fila ilustrativa",
+  "gancho": {
+    "id": "g5",
+    "familia": "misterio",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, esta fila de faros no es un atasco: es lo que se inscribió en un año. En 2025 se sumaron 456,331 motos y 193,014 carros, pick-ups y camionetas. La cuenta es la mínima: defensa con defensa, cada moto de 2.016 metros y cada carro contado como uno chico, de 4.16. Sin camiones ni buses, la fila de motos mide 920 kilómetros, y la de carros, 802.9. Puestas una detrás de otra, suman 1,722.9 kilómetros de fila. En 2025, lo inscrito en un solo día, en promedio, ya hacía 4.7 kilómetros de fila. A ese paso, en 2.3 días, la fila cubre entero el Anillo Periférico, de unos 11 kilómetros construidos. 156.6 veces cubre la fila el Periférico en un año, de punta a punta, con las motos y carros inscritos por primera vez.",
+  "no_afirmar": [
+    "que los vehículos son «nuevos» de agencia: las altas incluyen importados usados (72 % de los importados de 2025); se dice «inscritos por primera vez»",
+    "que el Periférico es un anillo cerrado o que el tramo dibujado es el Periférico entero: el set trae 4.09 km de un tramo norte; los 11 km se dicen con la voz",
+    "que el llenado del tramo dibujado está a escala de los 4.7 km de un día",
+    "que la fila de carros usa el largo real de cada pick-up o camioneta: se cuenta cada uno como un Yaris (4.16 m) y la voz lo dice",
+    "que los 74,374 camiones, buses, trimotos, cuatrimotos y otros están en la fila: quedan fuera",
+    "que la moto y el carro dibujados son la Bajaj Boxer o el Yaris: son genéricos con su regla",
+    "«vueltas» como si el Periférico cerrara: se dice «lo cubren N veces»",
+    "que la moto dibujada es la Bajaj Boxer o el carro el Yaris, o que son los modelos más comunes de 2025",
+    "número de carriles por sentido, extremos o zonas del tramo dibujado; que el tramo es la primera fase de 1973",
+    "hora, tránsito real o congestión en el Periférico",
+    "que las filas de motos y de carros existieron juntas en una vía"
+  ],
+  "caption": {
+    "tiktok": "Periférico, en fila: en 2025 se inscribieron por primera vez en Guatemala 456,331 motos y 193,014 carros, pick-ups y camionetas. Defensa con defensa, hacían 1,722.9 km de fila; lo de un solo día, 4.7 km. El Periférico construido mide unos 11 km. Un año de altas cubre el Periférico 156.6 veces.\nFila ilustrativa. Fuente: SAT, CEUR-USAC.\n#Guatemala #Periférico #motos #tránsito",
+    "instagram": "En 2025 se inscribieron por primera vez en Guatemala 456,331 motos y 193,014 carros, pick-ups y camionetas. Puestos defensa con defensa (moto de 2.016 m, carro chico de 4.16 m, sin camiones ni buses), hacían una fila de 1,722.9 km. Lo de un solo día ya hacía 4.7 km, y en 2.3 días la fila cubría los 11 km del Periférico.\n\nUn año de altas cubre el Periférico 156.6 veces.\n\nFila ilustrativa. Fuente: SAT; largo del Periférico: CEUR-USAC.\n#Guatemala #Periférico #motos #carros #datos",
+    "facebook": "El Periférico construido mide unos 11 km. Lo que se inscribió por primera vez en 2025 en Guatemala (456,331 motos y 193,014 carros, pick-ups y camionetas), puesto en fila defensa con defensa, sumaba 1,722.9 km. Fila ilustrativa, sin camiones ni buses. Fuente: SAT; largo del Periférico: CEUR-USAC.\n\nUn año de altas cubre el Periférico 156.6 veces.",
+    "shorts": "Motos y carros inscritos en 2025, en fila por el Periférico\nEn 2025 se inscribieron por primera vez en Guatemala 456,331 motos y 193,014 carros, pick-ups y camionetas: en fila, 1,722.9 km. Fuente: SAT, CEUR-USAC. Un año de altas cubre el Periférico 156.6 veces.\n#Shorts #Guatemala #Periférico"
+  },
+  "palabra_clave": "Periférico",
+  "portada_t": 2.4,
+  "ajustes": [
+    {
+      "fecha": "2026-12-07",
+      "escena": 6,
+      "quita": [],
+      "por": "3C12: escena 6 y 8 dicen más que su fuente (crítico, probado)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Lo que se inscribe en un solo día ya hace 4.7 kilómetros de fila."
+      },
+      "cambios": {
+        "frase": "En 2025, lo inscrito en un solo día, en promedio, ya hacía 4.7 kilómetros de fila."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 8,
+      "quita": [],
+      "por": "3C12: escena 6 y 8 dicen más que su fuente (crítico, probado)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "con todo lo que se inscribió"
+      },
+      "cambios": {
+        "frase": "con las motos y carros inscritos por primera vez"
+      },
+      "anclas": [
+        "camara:2.dice"
+      ]
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 3,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C11, 3C14, 3C12 (probadas)",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 80,
+        "elevacion": 12
+      },
+      "cambios": {
+        "dist_m": 60,
+        "elevacion": 28
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 6,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C11, 3C14, 3C12 (probadas)",
+      "elemento": "eventos:1",
+      "antes": {
+        "sfx": "ninguno"
+      },
+      "cambios": {
+        "sfx": "tic"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 5,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C11, 3C14, 3C12 (probadas)",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": "ninguno"
+      },
+      "cambios": {
+        "sfx": "pulso"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C11, 3C14, 3C12 (probadas)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "que tiene 11 kilómetros construidos"
+      },
+      "cambios": {
+        "frase": "de unos 11 kilómetros construidos"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": null,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C11, 3C14, 3C12 (probadas)",
+      "elemento": "caption",
+      "antes": {
+        "shorts": "Un año de motos y carros nuevos en el Periférico: 156.6 veces\nEn 2025 se inscribieron por primera vez 456,331 motos y 193,014 carros, pick-ups y camionetas en Guatemala: en fila, 1,722.9 km. Fuente: SAT, CEUR-USAC.\n#Shorts #Guatemala #Periférico"
+      },
+      "cambios": {
+        "shorts": "Un año de motos y carros inscritos por primera vez, en el Periférico: 156.6 veces\nEn 2025 se inscribieron por primera vez 456,331 motos y 193,014 carros, pick-ups y camionetas en Guatemala: en fila, 1,722.9 km. Fuente: SAT, CEUR-USAC.\n#Shorts #Guatemala #Periférico"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 8,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "156.6 veces cubre la fila el Periférico en un año, de punta a punta, con las motos y carros inscritos por primera vez.",
+        "final": "Un año de altas cubre el Periférico 156.6 veces."
+      },
+      "cambios": {
+        "texto": "156.6 veces cubre la fila el Periférico en un año, de punta a punta, con las motos y carros inscritos por primera vez.",
+        "final": "Un año de altas cubre el Periférico 156.6 veces."
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 8,
+      "elemento": "camara:3",
+      "antes": {
+        "azimut": 320,
+        "elevacion": 24,
+        "dist_m": 300
+      },
+      "cambios": {
+        "azimut": 310,
+        "elevacion": 20,
+        "dist_m": 240
+      },
+      "quita": [],
+      "por": "C3D10: el cierre vuelve al encuadre del gancho"
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": null,
+      "quita": [],
+      "por": "captions desde el guion final con el cierre c1 (m495)",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Periférico: en 2025 se inscribieron por primera vez 456,331 motos y 193,014 carros, pick-ups y camionetas en Guatemala. Defensa con defensa, harían 1,722.9 km de fila: el Periférico de 11 km, 156.6 veces. Fila ilustrativa. Fuente: SAT, CEUR-USAC.\n#Guatemala #Periférico #motos #tránsito",
+        "instagram": "Periférico, 156.6 veces.\n\nEn 2025 se inscribieron por primera vez en Guatemala 456,331 motos y 193,014 carros, pick-ups y camionetas. Puestos defensa con defensa (moto de 2.016 m, carro chico de 4.16 m, sin camiones ni buses), harían una fila de 1,722.9 km. Lo de un solo día ya hace 4.7 km.\n\nFila ilustrativa. Fuente: SAT; largo del Periférico: CEUR-USAC.\n#Guatemala #Periférico #motos #carros #datos",
+        "facebook": "El Periférico mide 11 km. Lo que se inscribió por primera vez en 2025 en Guatemala (456,331 motos y 193,014 carros, pick-ups y camionetas), puesto en fila defensa con defensa, lo cubriría 156.6 veces.\n\nFila ilustrativa, sin camiones ni buses. Fuente: SAT; largo del Periférico: CEUR-USAC.",
+        "shorts": "Un año de motos y carros inscritos por primera vez, en el Periférico: 156.6 veces\nEn 2025 se inscribieron por primera vez 456,331 motos y 193,014 carros, pick-ups y camionetas en Guatemala: en fila, 1,722.9 km. Fuente: SAT, CEUR-USAC.\n#Shorts #Guatemala #Periférico"
+      },
+      "cambios": {
+        "tiktok": "Periférico, en fila: en 2025 se inscribieron por primera vez en Guatemala 456,331 motos y 193,014 carros, pick-ups y camionetas. Defensa con defensa, hacían 1,722.9 km de fila; lo de un solo día, 4.7 km. El Periférico construido mide unos 11 km. Un año de altas cubre el Periférico 156.6 veces.\nFila ilustrativa. Fuente: SAT, CEUR-USAC.\n#Guatemala #Periférico #motos #tránsito",
+        "instagram": "En 2025 se inscribieron por primera vez en Guatemala 456,331 motos y 193,014 carros, pick-ups y camionetas. Puestos defensa con defensa (moto de 2.016 m, carro chico de 4.16 m, sin camiones ni buses), hacían una fila de 1,722.9 km. Lo de un solo día ya hacía 4.7 km, y en 2.3 días la fila cubría los 11 km del Periférico.\n\nUn año de altas cubre el Periférico 156.6 veces.\n\nFila ilustrativa. Fuente: SAT; largo del Periférico: CEUR-USAC.\n#Guatemala #Periférico #motos #carros #datos",
+        "facebook": "El Periférico construido mide unos 11 km. Lo que se inscribió por primera vez en 2025 en Guatemala (456,331 motos y 193,014 carros, pick-ups y camionetas), puesto en fila defensa con defensa, sumaba 1,722.9 km. Fila ilustrativa, sin camiones ni buses. Fuente: SAT; largo del Periférico: CEUR-USAC.\n\nUn año de altas cubre el Periférico 156.6 veces.",
+        "shorts": "Motos y carros inscritos en 2025, en fila por el Periférico\nEn 2025 se inscribieron por primera vez en Guatemala 456,331 motos y 193,014 carros, pick-ups y camionetas: en fila, 1,722.9 km. Fuente: SAT, CEUR-USAC. Un año de altas cubre el Periférico 156.6 veces.\n#Shorts #Guatemala #Periférico"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 3,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 4.3
+      },
+      "cambios": {
+        "dura": 4.2
+      },
+      "quita": [],
+      "por": "M3D5 con la voz real: 2.016 y 4.16 a la vez en pantalla"
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": null,
+      "quita": [],
+      "por": "cuadro 0 con la fila ya llena de faros (nota del usuario): llenar inicial 0.85 y las fases solo completan",
+      "elemento": "mundos.periferico.periferico",
+      "antes": {
+        "llenar": 0
+      },
+      "cambios": {
+        "llenar": 0.85
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 1,
+      "quita": [],
+      "por": "cuadro 0 con la fila ya llena de faros (nota del usuario): llenar inicial 0.85 y las fases solo completan",
+      "elemento": "eventos:1",
+      "antes": {
+        "de": 0,
+        "a": 0.45
+      },
+      "cambios": {
+        "de": 0.85,
+        "a": 0.9
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 2,
+      "quita": [],
+      "por": "cuadro 0 con la fila ya llena de faros (nota del usuario): llenar inicial 0.85 y las fases solo completan",
+      "elemento": "eventos:0",
+      "antes": {
+        "de": 0.45,
+        "a": 0.7
+      },
+      "cambios": {
+        "de": 0.9,
+        "a": 0.95
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 5,
+      "quita": [],
+      "por": "cuadro 0 con la fila ya llena de faros (nota del usuario): llenar inicial 0.85 y las fases solo completan",
+      "elemento": "eventos:0",
+      "antes": {
+        "de": 0.7,
+        "a": 1.0
+      },
+      "cambios": {
+        "de": 0.95,
+        "a": 1.0
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 6,
+      "quita": [],
+      "por": "3C2: el llenado de la fila sigue a la voz (1 día vs 2.3 días)",
+      "elemento": "eventos:1",
+      "antes": {
+        "a": 1
+      },
+      "cambios": {
+        "a": 0.45
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 7,
+      "quita": [],
+      "por": "3C2: el llenado de la fila sigue a la voz (1 día vs 2.3 días)",
+      "elemento": "eventos:1",
+      "antes": null,
+      "cambios": {
+        "tipo": "fase",
+        "pieza": "periferico",
+        "nombre": "llenar",
+        "de": 0.45,
+        "a": 1,
+        "sfx": "ninguno",
+        "dice": "en 2.3 días",
+        "hasta_dice": "cubre entero"
+      }
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-carros-motos-en-fila-periferico",
+  "slug": "carros-motos-en-fila-periferico",
+  "tema": "Los carros y motos que se inscriben por primera vez en un año en Guatemala, puestos en fila por el Anillo Periférico de la capital: cuántas vueltas darían",
+  "fecha": "2026-12-07",
+  "paleta": "atitlan",
+  "musica": "atitlan-1",
+  "desde": "datos/2026-10-06-motos-nuevas-guatemala-2025",
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 68.0,
+  "creditos_voz": 992.91
+}

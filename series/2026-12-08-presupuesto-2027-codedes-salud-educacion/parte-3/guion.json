@@ -1,0 +1,390 @@
+{
+ "id": "2026-12-08-presupuesto-2027-codedes-salud-educacion-parte-3",
+ "tipo": "historia",
+ "slug": "presupuesto-2027-codedes-salud-educacion-parte-3",
+ "tema": "Presupuesto 2027: los Codedes suben y Salud y Educación bajan",
+ "fecha": "2026-12-08",
+ "pregunta": "¿Puede Arévalo frenar el presupuesto, y con qué dinero arranca el país en 2027?",
+ "arco": "contraste y decisión: quién pierde y quién gana cuando se reparte el dinero de todos",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "Nov 2026",
+   "titulo": "Lo que se pierde",
+   "escena": 6
+  },
+  {
+   "numero": 3,
+   "anio": "Dic 2026",
+   "titulo": "Enero con 2026",
+   "escena": 10
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "Giracca habla de más de trescientos institutos. El presupuesto de Guatemala los afecta. En 2027, el país arranca con el presupuesto nuevo o con el de 2026. Anabella Giracca, ministra de Educación, habla del nuevo, el que aprobó el Congreso. Pero los diputados no recortaron parejo: frente al proyecto del Ejecutivo, a Salud, la de los hospitales, Educación y Desarrollo Social les dieron juntos 12.4 % menos, y a los consejos Codedes les subieron 94.5 %. El 25 de noviembre, el presidente Bernardo Arévalo dijo que los diputados les subieron a los Codedes pensando en las elecciones de 2027. Al día siguiente, Arévalo dijo: tengo la responsabilidad de vetar este presupuesto vergonzoso que pretende destinar lo que es de todos, a los bolsillos de unos cuantos."
+  },
+  {
+   "acto": 2,
+   "texto": "Entonces los ministros sacaron la cuenta de lo que se pierde. Giracca sostiene que el recorte afecta la contratación de maestros y la apertura de más de 300 institutos, sobre todo rurales. Y el ministro Menkos dijo que los recortes alcanzan la atención del cáncer en niños. Y Arévalo dijo que el fondo de crédito para pueblos indígenas perdió 3 de cada 4 quetzales, y que la primera vivienda y las becas quedaron sin fondos. Lo resumió así: Que nadie se equivoque, esto no es un golpe a nuestro gobierno, es un golpe a la gente. Pero un veto se puede vencer con votos: el Congreso necesita 107, y el presupuesto había pasado con 117."
+  },
+  {
+   "acto": 3,
+   "texto": "El 3 de diciembre, el pleno rechazó en bloque las 34 objeciones planteadas contra el presupuesto, con 98 votos, y el decreto se mandó al Ejecutivo. Pero el veto no se votó ahí: llegará al pleno el 14 o el 15 de enero, sostiene el presidente del Congreso. Mientras tanto, según constitucionalistas, con el veto el presupuesto de 2026 se aplicaría desde el 1 de enero de 2027, hasta que el Congreso lo resuelva. La serie, desde el principio: el 25 de noviembre, el Congreso recortó el proyecto del Ejecutivo. Salud, Educación y Desarrollo Social recibieron juntos 12.4 % menos de lo que pedían. Los Codedes, en cambio, casi duplicaron lo propuesto. Arévalo anunció el veto; el 3 de diciembre el pleno rechazó 34 objeciones al presupuesto, y el veto se votaría en enero. Las objeciones ya se votaron; el veto, todavía no. Lo que tendrán los hospitales y las escuelas en 2027 lo decide el Congreso."
+  }
+ ],
+ "hilos": [
+  {
+   "id": "p3h1",
+   "escena": 6
+  },
+  {
+   "id": "p3h2",
+   "escena": 9
+  },
+  {
+   "id": "p3h3",
+   "escena": 12
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4,
+   5
+  ],
+  [
+   6,
+   7,
+   8
+  ],
+  [
+   10,
+   11,
+   12,
+   13
+  ]
+ ],
+ "paleta": "obsidiana",
+ "musica": "obsidiana-1",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 2752.73,
+ "duracion_s": 163.5,
+ "critica": {
+  "veredicto": "pasa",
+  "vuelta": 1,
+  "puntajes": {
+   "gancho": 3,
+   "tension": 4,
+   "claridad": 3,
+   "flujo": 4,
+   "precision": 5,
+   "cierre": 4,
+   "recompensa": 4
+  }
+ },
+ "gancho": {
+  "familia": "personaje",
+  "visual": "foto",
+  "pantalla": "Giracca: +300 institutos",
+  "linea": "dice que el presupuesto los afecta",
+  "id": "g3",
+  "elegido_por": "usuario",
+  "recomendado": "g3"
+ },
+ "promesa": {
+  "texto": "En 2027, el país arranca con el presupuesto nuevo o con el de 2026.",
+  "forma": "reloj",
+  "en": 2,
+  "pago": 12,
+  "revela": 2,
+  "pregunta": "¿Con qué presupuesto arranca Guatemala en 2027?"
+ },
+ "bisagra": {
+  "texto": "Pero un veto se puede vencer con votos",
+  "forma": "apuesta",
+  "en": 9,
+  "pago": 10
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "Giracca habla de más de trescientos institutos. El presupuesto de Guatemala los afecta.",
+   "voz": "Giracca habla de más de trescientos institutos. El presupuesto de Guatemala los afecta.",
+   "dur": 5.905,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "foto",
+   "pantalla": "En 2027, el país arranca con el presupuesto nuevo o con el de 2026. Anabella Giracca, ministra de Educación, habla del nuevo, el que aprobó el Congreso.",
+   "voz": "En dos mil veintisiete, el país arranca con el presupuesto nuevo o con el de dos mil veintiséis. Anabella Giracca, ministra de Educación, habla del nuevo, el que aprobó el Congreso.",
+   "dur": 11.62,
+   "hechos": [
+    "cif-h19"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Gobierno de Guatemala · CC0",
+     "origen": "commons",
+     "licencia": "CC0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "foto",
+   "pantalla": "Pero los diputados no recortaron parejo: frente al proyecto del Ejecutivo, a Salud, la de los hospitales, Educación y Desarrollo Social les dieron juntos 12.4 % menos, y a los consejos Codedes les subieron 94.5 %.",
+   "voz": "Pero los diputados no recortaron parejo: frente al proyecto del Ejecutivo, a Salud, la de los hospitales, Educación y Desarrollo Social les dieron juntos doce punto cuatro por ciento menos, y a los consejos Codedes les subieron noventa y cuatro punto cinco por ciento.",
+   "dur": 17.235,
+   "hechos": [
+    "cif-h09",
+    "cif-h04"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Gobierno de Guatemala from Guatemala,… ·",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "foto",
+   "pantalla": "El 25 de noviembre, el presidente Bernardo Arévalo dijo que los diputados les subieron a los Codedes pensando en las elecciones de 2027.",
+   "voz": "El veinticinco de noviembre, el presidente Bernardo Arévalo dijo que los diputados les subieron a los Codedes pensando en las elecciones de dos mil veintisiete.",
+   "dur": 9.696,
+   "hechos": [
+    "cod-h18",
+    "cif-h21"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: AGN",
+     "origen": "oficial",
+     "licencia": "© AGN (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "cita",
+   "pantalla": "Al día siguiente, Arévalo dijo: tengo la responsabilidad de vetar este presupuesto vergonzoso que pretende destinar lo que es de todos, a los bolsillos de unos cuantos.",
+   "voz": "Al día siguiente, Arévalo dijo: tengo la responsabilidad de vetar este presupuesto vergonzoso que pretende destinar lo que es de todos, a los bolsillos de unos cuantos.",
+   "dur": 10.947,
+   "hechos": [
+    "vot-h14",
+    "cif-h19"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "foto",
+   "pantalla": "Entonces los ministros sacaron la cuenta de lo que se pierde. Giracca sostiene que el recorte afecta la contratación de maestros y la apertura de más de 300 institutos, sobre todo rurales.",
+   "voz": "Entonces los ministros sacaron la cuenta de lo que se pierde. Giracca sostiene que el recorte afecta la contratación de maestros y la apertura de más de trescientos institutos, sobre todo rurales.",
+   "dur": 11.369,
+   "hechos": [
+    "cif-h16",
+    "vot-h06"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Presidencia de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "foto",
+   "pantalla": "Y el ministro Menkos dijo que los recortes alcanzan la atención del cáncer en niños.",
+   "voz": "Y el ministro Menkos dijo que los recortes alcanzan la atención del cáncer en niños.",
+   "dur": 5.291,
+   "hechos": [
+    "cif-h15",
+    "vot-h16"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "cita",
+   "pantalla": "Y Arévalo dijo que el fondo de crédito para pueblos indígenas perdió 3 de cada 4 quetzales, y que la primera vivienda y las becas quedaron sin fondos. Lo resumió así: Que nadie se equivoque, esto no es un golpe a nuestro gobierno, es un golpe a la gente.",
+   "voz": "Y Arévalo dijo que el fondo de crédito para pueblos indígenas perdió tres de cada cuatro quetzales, y que la primera vivienda y las becas quedaron sin fondos. Lo resumió así: Que nadie se equivoque, esto no es un golpe a nuestro gobierno, es un golpe a la gente.",
+   "dur": 17.655,
+   "hechos": [
+    "cif-h26"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Estrategia & Negocios",
+     "origen": "medio",
+     "licencia": "© Estrategia & Negocios (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "golpe",
+   "pantalla": "Pero un veto se puede vencer con votos: el Congreso necesita 107, y el presupuesto había pasado con 117.",
+   "voz": "Pero un veto se puede vencer con votos: el Congreso necesita ciento siete, y el presupuesto había pasado con ciento diecisiete.",
+   "dur": 8.431,
+   "hechos": [
+    "cif-h19",
+    "vot-h30"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "foto",
+   "pantalla": "El 3 de diciembre, el pleno rechazó en bloque las 34 objeciones planteadas contra el presupuesto, con 98 votos, y el decreto se mandó al Ejecutivo.",
+   "voz": "El tres de diciembre, el pleno rechazó en bloque las treinta y cuatro objeciones planteadas contra el presupuesto, con noventa y ocho votos, y el decreto se mandó al Ejecutivo.",
+   "dur": 10.48,
+   "hechos": [
+    "cif-h33",
+    "vot-h34"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "golpe",
+   "pantalla": "Pero el veto no se votó ahí: llegará al pleno el 14 o el 15 de enero, sostiene el presidente del Congreso.",
+   "voz": "Pero el veto no se votó ahí: llegará al pleno el catorce o el quince de enero, sostiene el presidente del Congreso.",
+   "dur": 8.169,
+   "hechos": [
+    "vot-h35"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 12,
+   "tipo": "foto",
+   "pantalla": "Mientras tanto, según constitucionalistas, con el veto el presupuesto de 2026 se aplicaría desde el 1 de enero de 2027, hasta que el Congreso lo resuelva.",
+   "voz": "Mientras tanto, según constitucionalistas, con el veto el presupuesto de dos mil veintiséis se aplicaría desde el primero de enero de dos mil veintisiete, hasta que el Congreso lo resuelva.",
+   "dur": 11.791,
+   "hechos": [
+    "cif-h34",
+    "vot-h36"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Nerdoguate · CC BY-SA 4.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 13,
+   "tipo": "explica",
+   "pantalla": "La serie, desde el principio: el 25 de noviembre, el Congreso recortó el proyecto del Ejecutivo. Salud, Educación y Desarrollo Social recibieron juntos 12.4 % menos de lo que pedían. Los Codedes, en cambio, casi duplicaron lo propuesto. Arévalo anunció el veto; el 3 de diciembre el pleno rechazó 34 objeciones al presupuesto, y el veto se votaría en enero.",
+   "voz": "La serie, desde el principio: el veinticinco de noviembre, el Congreso recortó el proyecto del Ejecutivo. Salud, Educación y Desarrollo Social recibieron juntos doce punto cuatro por ciento menos de lo que pedían. Los Codedes, en cambio, casi duplicaron lo propuesto. Arévalo anunció el veto; el tres de diciembre el pleno rechazó treinta y cuatro objeciones al presupuesto, y el veto se votaría en enero.",
+   "dur": 26.13,
+   "hechos": [
+    "cod-h02",
+    "cif-h09",
+    "cif-h04",
+    "cif-h19",
+    "cif-h33"
+   ],
+   "fotos": [],
+   "animacion": "cronologia",
+   "mecanismo": "cronologia"
+  },
+  {
+   "n": 14,
+   "tipo": "cierre",
+   "pantalla": "Las objeciones ya se votaron; el veto, todavía no. Lo que tendrán los hospitales y las escuelas en 2027 lo decide el Congreso.",
+   "voz": "Las objeciones ya se votaron; el veto, todavía no. Lo que tendrán los hospitales y las escuelas en dos mil veintisiete lo decide el Congreso.",
+   "dur": 12.044,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Lo que queda",
+  "resumen": [
+   "Salud y Educación, recortadas",
+   "Los Codedes, casi al doble",
+   "El veto llega en enero"
+  ],
+  "texto": "Las objeciones ya se votaron; el veto, todavía no. Lo que tendrán los hospitales y las escuelas en 2027 lo decide el Congreso.",
+  "tipo": "remate",
+  "forma": "quien_decide",
+  "final": "Lo que tendrán los hospitales y las escuelas en 2027 lo decide el Congreso.",
+  "id": "c1",
+  "elegido_por": "usuario",
+  "recomendado": "c1"
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 3 de 3: El veto y enero · Giracca, Arévalo y el presupuesto 2027\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\nFrente al proyecto del Ejecutivo, el Congreso subió 94.5 % a los Codedes y recortó Salud, Educación y Desarrollo Social. Arévalo anunció el veto; el pleno rechazó con 98 votos las 34 objeciones planteadas contra el presupuesto y el veto llegaría al pleno en enero, según el presidente del Congreso. #Guatemala #Presupuesto2027 #Codedes #historia",
+  "instagram": "Serie · Parte 3 de 3: El veto y enero · Giracca, Arévalo y el presupuesto 2027\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\nLo que los ministros dicen que se pierde, los 117 votos frente a los 107 que pide un veto y con qué presupuesto arranca enero, según constitucionalistas. #Guatemala #Presupuesto2027 #Codedes #historia",
+  "facebook": "Serie · Parte 3 de 3: El veto y enero · Giracca, Arévalo y el presupuesto 2027\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\nEl Congreso rechazó con 98 votos las 34 objeciones planteadas contra el presupuesto 2027 y mandó el decreto al Ejecutivo. El veto llegaría al pleno a mediados de enero, según el presidente del Congreso. Fuentes en el primer comentario."
+ }
+}

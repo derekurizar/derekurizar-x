@@ -1,10 +1,11 @@
 # Flujo · `/youtube-long` (una serie → un video largo de YouTube)
 
-Una serie de `/serie` entrega 2–3 partes verticales de hasta 6 min (antes del 2026-12-05, 3–8 de 90–150 s), cada una
+Una serie de `/serie` entrega 2–3 partes verticales de hasta 3 min (antes del 2026-12-05, 3–8 de 90–150 s), cada una
 hecha para entenderse **sola**. `/youtube-long` las convierte en **un video 16:9 de 8–20 min** que se oye como UN
 documental. **Es lo único de la serie que va a YouTube** (decisión del usuario, 2026-12-05): las partes van a TikTok,
-Instagram y Facebook, nunca a YouTube ni como Shorts; por eso una serie nueva junta ≥ 600 s (SE1) y el montaje llega a
-sus 8 min tras los cortes. No es un guion nuevo: es un **montaje** de
+Instagram y Facebook, nunca a YouTube ni como Shorts. Desde el 2026-12-08 las partes duran hasta 3 min (Instagram) y la
+serie ya no junta 600 s: lo que le falte al montaje para sus 8 min se agrega **con información nueva** de la investigación
+compartida (decisión del usuario; la pieza aún no existe en `youtube.py`: pendiente). No es un guion nuevo: es un **montaje** de
 escenas ya verificadas y grabadas, con cortes y unas pocas piezas de voz nueva.
 
 ## Por qué una serie pegada se siente repetitiva

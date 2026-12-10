@@ -2,6 +2,8 @@
 description: Un concepto, un proceso o una regla explicado en un video vertical de ~2 min (9:16 + 4:5) para que quien lo vea pueda explicárselo a otro: la pregunta, el mecanismo y en tu vida, con números de ejemplo calculados por el script (uso — /explica &lt;tema&gt; [corto|medio|largo] [sin-voz|fixture]; voz ≈ 1,700 créditos en medio; el hilo en modo explica es /hilo explica)
 ---
 
+**Las decisiones del usuario se preguntan con AskUserQuestion** (`referencias/fragmentos/preguntas.md`; usuario, 2026-12-07): el texto previo da las rutas, lo comprobado y la recomendación; la decisión va en la herramienta, nunca en una lista que termina en «dime cuál».
+
 Eres el coordinador del flujo **/explica** de @DerekUrizar. Sus argumentos son: "$ARGUMENTS".
 - `<tema>`: el concepto, el proceso o la regla que se explica (el interés compuesto, cómo se calcula la tarifa de luz,
   cómo se elige a un diputado…). Sin tema, pregúntalo.

@@ -1,0 +1,88 @@
+{
+ "version": 1,
+ "fecha": "2026-12-10T08:25:00",
+ "momento": "entrega",
+ "nucleo": {
+  "video/maqueta/motor.js": "ed178d33e499e1d7b1edfc675d0cac7cb9c177b2",
+  "video/maqueta/capa.js": "88ebedcb524d7b469822678c3f7f4178dac5e676"
+ },
+ "tipos": {
+  "actor": {
+   "video/maqueta/piezas/actor.js": "5e871e510384d9920d16592a0ad573a4b8dae7a8",
+   "video/maqueta/piezas/actor.json": "96c8cd17fcd9a47755bd7d2556cfb07959cd7ed2",
+   "scripts/maqueta_tipos/actor.py": "42c18f8efebd38db64c5964cae4256d104766ae9"
+  },
+  "ambiente": {
+   "video/maqueta/piezas/ambiente.js": "393c5fe3f4b7c9c3d7e896e6c7657c691f7bfe87",
+   "video/maqueta/piezas/ambiente.json": "672d292ec7ba1518773b62f2cab0de645b94fb68",
+   "scripts/maqueta_tipos/ambiente.py": "801244ff665fa50a4f4f2d76662e95454bbd42e6"
+  },
+  "bicicleta": {
+   "video/maqueta/objetos/bicicleta.js": "ede1bd68163588fc75bda16f34ac079e8ab7fa0d",
+   "video/maqueta/objetos/bicicleta.json": "bac72ce2a48c54fba9ceef8a0eda0d1f9308241b"
+  },
+  "callealfombra": {
+   "video/maqueta/piezas/callealfombra.js": "8e7fe494726aee8990de630cfdeb81eb4b6b0b54",
+   "video/maqueta/piezas/callealfombra.json": "3f17024156f4a76496934ef3da6380ee7c2f6b18",
+   "scripts/maqueta_tipos/callealfombra.py": "e57e261ab1a29ad56f621415d5a09b295aa7bc1d"
+  },
+  "esquema": {
+   "video/maqueta/mundos/esquema.js": "8ae6f20853c0f1f4a7c3b3e6d8f0c7074b8822ec",
+   "video/maqueta/mundos/esquema.json": "34fb2b376e374c75ac84a007d7947cfb429023b5",
+   "scripts/maqueta_tipos/esquema.py": "b191d4a386a54e4f49ac2e1f60313e012f228864"
+  },
+  "fase": {
+   "video/maqueta/eventos/fase.js": "1a3a5c693331d8a8b4c1226499127e5af50b94b0",
+   "video/maqueta/eventos/fase.json": "38ddf9623f5012d8bc030bdf0de2ee47705e03f8",
+   "scripts/maqueta_tipos/fase.py": "7974d3b9b491a4ebf24cf7c8fa60b551242969fa"
+  },
+  "frontera": {
+   "video/maqueta/piezas/frontera.js": "1953b583a7dbedbaa1428c55bdad64db8b244256",
+   "video/maqueta/piezas/frontera.json": "dbbcd29efdad08e4c316c6eb4f3f1aea4b0766ea",
+   "scripts/maqueta_tipos/frontera.py": "cdd0ed51320b63fd7f3188e28b581d56bfb092a8"
+  },
+  "mapadato": {
+   "video/maqueta/piezas/mapadato.js": "fbb916259f4a0eaffc1ae715459023e3043b5292",
+   "video/maqueta/piezas/mapadato.json": "476ef4a415fa3d6494922e0dc3a2850b56bdb0b3",
+   "scripts/maqueta_tipos/mapadato.py": "376d1af96eeedabeef2f365024686b6304401736"
+  },
+  "mapear": {
+   "video/maqueta/eventos/mapear.js": "0eda1b14c221b41eaabe3bc393a64102fac3893f",
+   "video/maqueta/eventos/mapear.json": "8940726e22f7f9db79e379893ca0f70cb49ab021",
+   "scripts/maqueta_tipos/mapear.py": "40577edc2d72bf7cc37de0cea12e16ace1b7815a"
+  },
+  "mujer": {
+   "video/maqueta/objetos/mujer.js": "2cff345bbce2555f6c9fd0c830327de213ffa7ac",
+   "video/maqueta/objetos/mujer.json": "a9d198f274606c9cf422556a1cd32aeab08febb8"
+  },
+  "pais": {
+   "video/maqueta/mundos/pais.js": "b32d6ba0a45aa1f7f00238215ab90bd23e884103",
+   "video/maqueta/mundos/pais.json": "8dc09d182a40c7abb85b5d620764397100787d2d",
+   "scripts/maqueta_tipos/pais.py": "3ce1fbc0cac2fbcb52dbcf14532a276854ef1a4e"
+  },
+  "persona": {
+   "video/maqueta/objetos/persona.js": "0818830f096d542d67db11b4c284d7c162961509",
+   "video/maqueta/objetos/persona.json": "0086c09c084af6bc31f63f947284deaae2e8c62e"
+  },
+  "procesion": {
+   "video/maqueta/eventos/procesion.js": "a1e109901656c110ca062cb0dfd9144917553135",
+   "video/maqueta/eventos/procesion.json": "d2aadea7291bcf3bd0d5ab278f9cf2e6403a9394",
+   "scripts/maqueta_tipos/procesion.py": "36151dee82f08b3c99aa5741170fe6a2b04141cf"
+  },
+  "resaltar": {
+   "video/maqueta/eventos/resaltar.js": "8bb2f24187931d9a05190e7f931762bbf5265c83",
+   "video/maqueta/eventos/resaltar.json": "50872c538c1a97c8f990b6bd838ae542e15b76c7",
+   "scripts/maqueta_tipos/resaltar.py": "3ae57d93ee7593b9ec9fe01f93df170665851d03"
+  },
+  "tallermoldes": {
+   "video/maqueta/piezas/tallermoldes.js": "11c7cd2fa5c0948f47a4425c53dba28276c1e75c",
+   "video/maqueta/piezas/tallermoldes.json": "d196a53261cab713ce2c40a9b69fe59e62c149cb",
+   "scripts/maqueta_tipos/tallermoldes.py": "018c5e86754feea66eaf9bdfe30889d884290e51"
+  },
+  "ubicacion": {
+   "video/maqueta/piezas/ubicacion.js": "a14ee2110ea10a342a7069325560b0475297a964",
+   "video/maqueta/piezas/ubicacion.json": "ae386bc162086f1236c34c392f8264461f85d9f9",
+   "scripts/maqueta_tipos/ubicacion.py": "7427238b02b3446e645b3402cfc4c4f2b2853b54"
+  }
+ }
+}

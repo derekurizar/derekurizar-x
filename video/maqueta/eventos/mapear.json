@@ -1,12 +1,13 @@
 {
  "tipo": "mapear",
  "clase": "evento",
- "cuando": "el mapa de un dato cambia con la voz: se pinta, se encienden las que nombra, se levantan, muestra si mejoró o empeoró",
+ "cuando": "el mapa de un dato cambia con la voz (se pinta, se encienden las que nombra, se levantan); en una ubicacion, enciende su departamento",
  "parametros": {
   "pieza": {
    "tipo": "pieza",
    "piezas": [
-    "mapadato"
+    "mapadato",
+    "ubicacion"
    ],
    "requerido": true,
    "descripcion": "el mapa"

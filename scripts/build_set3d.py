@@ -10,6 +10,7 @@ uso:
   python3 scripts/build_set3d.py capital              un set de ciudad (escala «ciudad»): design/sets3d/capital/
   python3 scripts/build_set3d.py capital --capa niveles     marca puentes y niveles (bridge/layer de OSM) en calles.json
   python3 scripts/build_set3d.py capital-norte        el norte de la capital (zonas 1, 2, 5, 6 y 17): los barrancos y el puente Belice
+  python3 scripts/build_set3d.py cayala               Ciudad Cayalá y su entorno (zonas 15 y 16, ≈ 3.8 × 3.7 km)
   python3 scripts/build_set3d.py --lista              los sets que sabe armar, con su escala
 
 Dos tipos de set (la ESCALA del mundo que los usa, `mundo.escala` del maqueta.json; fuente.json → escala):
@@ -169,6 +170,39 @@ SETS = {
         # calzadas de la Ruta al Atlántico (highway = trunk, ref = CA-9 Nor), bridge = yes, layer = 1, 248 m cada una
         "lugares_extra": [{"id": "puente-belice", "nombre": "Puente Belice", "clase": "puente", "osm_vias": [65624266, 65624269],
                            "etiqueta": ["bridge:name", "Puente Belice"]}],
+    },
+    # El SUR-ORIENTE de la capital (zonas 4, 9, 10, 13, 14, 15 y 16 enteras, ≈ 10.2 × 8.4 km): la plantilla express «alerta»
+    # (2026-12-05) enciende las zonas 4, 9, 10 y 16 y la 16 llega a lon −90.445, fuera de `capital` (termina en −90.49).
+    # Set aparte por la misma razón que capital-norte (ampliar `capital` movería las maquetas entregadas). Caja calculada
+    # de los límites admin_level 10 de OSM (sesiones/video3d-capital-zonas-en-espiral/osm_zonas_limites.json) con ≈ 500 m
+    # de margen. Es el doble de área que `capital`: celda de 20 m y edificios desde 40 m² para no pasar de ≈ 5 MB.
+    "capital-oriente": {
+        "escala": "ciudad",
+        "nombre": "Ciudad de Guatemala (sur-oriente: zonas 4, 9, 10, 14, 15 y 16)",
+        "caja": {"lon_min": -90.535, "lon_max": -90.440, "lat_min": 14.570, "lat_max": 14.646},
+        "celda_m": 20,
+        "zoom": 14,
+        "vias": "capital",
+        "altura_defecto_m": 6.0,
+        "m_por_nivel": 3.0,
+        "edificio_min_m2": 40,
+        "lugares_obligatorios": [],
+    },
+    # Ciudad Cayalá y su entorno (zonas 15 y 16, ≈ 3.8 × 3.7 km): el barrio de Cayalá (Nominatim, place=quarter, centro
+    # 14.6110, −90.4858; consultado el 2026-12-04), el bulevar Rafael Landívar, Vista Hermosa y los barrancos que lo rodean.
+    # Queda al este de `capital` (que termina en lon −90.49). Set aparte por la misma razón que capital-norte. Caja más chica
+    # que las otras dos: aquí se mira de cerca, calle por calle y edificio por edificio.
+    "cayala": {
+        "escala": "ciudad",
+        "nombre": "Ciudad Cayalá y su entorno (zonas 15 y 16)",
+        "caja": {"lon_min": -90.505, "lon_max": -90.467, "lat_min": 14.594, "lat_max": 14.628},
+        "celda_m": 15,
+        "zoom": 14,
+        "vias": "capital",
+        "altura_defecto_m": 6.0,
+        "m_por_nivel": 3.0,
+        "edificio_min_m2": 15,
+        "lugares_obligatorios": [],
     },
 }
 DESFASE_M = 8000      # la altura se guarda como metros + DESFASE (el fondo del mar llega a −8000: la fosa se ve)

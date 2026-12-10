@@ -1,0 +1,1968 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "sierra",
+      "secuencia": 1,
+      "protagonista": "ruta",
+      "texto": "En Guatemala, caminando un día por los Cuchumatanes cambias de idioma hasta cinco veces.",
+      "titular": {
+        "kicker": "CUCHUMATANES · ESQUEMA",
+        "texto": "Un día de camino, hasta 5 cambios de idioma"
+      },
+      "aviso": "Esquema · no a escala",
+      "camara": [
+        {
+          "mira": "sierra.aldea-1",
+          "dist_m": 370,
+          "azimut": -25,
+          "elevacion": 32
+        },
+        {
+          "mira": "sierra.madre",
+          "azimut": 20,
+          "elevacion": 38,
+          "dist_m": 980,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 5.4,
+          "tipo": "trazar",
+          "trazo": "ruta",
+          "sfx": "pulso"
+        },
+        {
+          "t": 0,
+          "dur": 0.5,
+          "tipo": "aparecer",
+          "pieza": "caminante"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "cambias de idioma hasta cinco veces",
+          "valor": "5",
+          "rotulo": "cambios de idioma en un día",
+          "cifra": "origen-c06",
+          "fuente": "Universidad del Valle de Guatemala",
+          "dura": 2.6
+        }
+      ],
+      "hechos_voz": [
+        "origen-h07"
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "transicion": "acercamiento",
+      "texto": "En Huehuetenango se hablan 9 de los 22 idiomas mayas. Y de occidente a oriente, la población maya cae: en Totonicapán es el 98 %; en Jutiapa, el 1 %.",
+      "camara": [
+        {
+          "mira": "huehuetenango",
+          "dist_km": 230,
+          "azimut": 0,
+          "elevacion": 55
+        },
+        {
+          "dice": "de occidente a oriente",
+          "mira": "jutiapa",
+          "dist_km": 930,
+          "azimut": 0,
+          "elevacion": 52,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "En Huehuetenango",
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "deptos",
+          "accion": "encender",
+          "unidades": [
+            "gt13"
+          ],
+          "sfx": "lampara"
+        },
+        {
+          "dice": "de occidente a oriente",
+          "dur": 3.5,
+          "tipo": "mapear",
+          "pieza": "deptos",
+          "accion": "pintar",
+          "orden": "oeste-este",
+          "sfx": "marcador"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "En Huehuetenango",
+          "lugar": "huehuetenango",
+          "texto": "Huehuetenango",
+          "hasta_dice": "de occidente a oriente"
+        },
+        {
+          "dice": "Totonicapán",
+          "lugar": "totonicapan",
+          "texto": "Totonicapán"
+        },
+        {
+          "dice": "Jutiapa",
+          "lugar": "jutiapa",
+          "texto": "Jutiapa"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "se hablan 9",
+          "valor": "9",
+          "rotulo": "de los 22 idiomas mayas",
+          "cifra": "mapa-c06",
+          "dura": 2.4
+        },
+        {
+          "dice": "es el 98 %",
+          "valor": "98 %",
+          "rotulo": "población maya de Totonicapán",
+          "cifra": "mapa-c81",
+          "fuente": "INE, Censo 2018",
+          "dura": 2.8
+        },
+        {
+          "dice": "el 1 %",
+          "valor": "1 %",
+          "rotulo": "población maya de Jutiapa",
+          "cifra": "mapa-c95",
+          "fuente": "INE, Censo 2018",
+          "dura": 2.6
+        }
+      ],
+      "hechos": [
+        "mapa-h05",
+        "mapa-h01",
+        "mapa-h16"
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "texto": "¿Por qué tantos idiomas de un lado y tan pocos del otro? Según el lingüista Terrence Kaufman, hace unos 4,000 años el idioma madre de los mayas se habló cerca de Soloma, en los Cuchumatanes.",
+      "camara": [
+        {
+          "dice": "tan pocos del otro",
+          "al": "fin",
+          "mira": "jutiapa",
+          "dist_km": 930,
+          "azimut": 0,
+          "elevacion": 52,
+          "para": true
+        },
+        {
+          "dice": "cerca de Soloma",
+          "mira": "san-pedro-soloma",
+          "dist_km": 140,
+          "azimut": 10,
+          "elevacion": 50
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Según el lingüista Terrence Kaufman",
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "deptos",
+          "accion": "encender",
+          "unidades": [
+            "gt13"
+          ],
+          "sfx": "foco"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "de un lado",
+          "dura": 1.6,
+          "tipo": "pulso",
+          "sobre": [
+            "huehuetenango"
+          ],
+          "radio_m": 30000,
+          "periodo_s": 1.2,
+          "anillos": 2
+        },
+        {
+          "dice": "tan pocos del otro",
+          "dura": 1.6,
+          "tipo": "pulso",
+          "sobre": [
+            "jutiapa"
+          ],
+          "radio_m": 30000,
+          "periodo_s": 1.2,
+          "anillos": 2
+        },
+        {
+          "dice": "cerca de Soloma",
+          "tipo": "pulso",
+          "sobre": [
+            "san-pedro-soloma"
+          ],
+          "radio_m": 12000,
+          "periodo_s": 1.4,
+          "anillos": 2
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "cerca de Soloma",
+          "lugar": "san-pedro-soloma",
+          "texto": "Soloma",
+          "sub": "La cuna, según Kaufman",
+          "dura": 2.0
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "hace unos 4,000 años",
+          "valor": "4,000",
+          "rotulo": "años: el idioma madre, según Kaufman",
+          "cifra": "origen-c01",
+          "disputa": true,
+          "fuente": "Kaufman (1976), en guía de la UVG",
+          "dura": 2.8
+        }
+      ],
+      "hechos": [
+        "origen-h01"
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "cuna",
+      "transicion": "acercamiento",
+      "texto": "De esa tierra alta bajan ríos al norte, al este y al oeste, y por esos valles se habrían separado los idiomas.",
+      "aviso": "Esquema · hipótesis de Kaufman",
+      "camara": [
+        {
+          "mira": "cuna.madre",
+          "azimut": 20,
+          "elevacion": 40,
+          "dist_m": 900
+        },
+        {
+          "dice": "por esos valles",
+          "mira": "cuna.madre",
+          "dist_m": 1150,
+          "azimut": 35,
+          "elevacion": 44,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "bajan ríos",
+          "dur": 5.5,
+          "tipo": "fase",
+          "pieza": "cuna",
+          "nombre": "bajar",
+          "de": 0,
+          "a": 1,
+          "sfx": "hojas"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "De esa tierra alta",
+          "lugar": "cuna.tierra-alta",
+          "texto": "Tierra alta",
+          "sub": "Esquema",
+          "hasta_dice": "al norte"
+        },
+        {
+          "dice": "al norte",
+          "lugar": "cuna.valle-norte",
+          "texto": "Norte",
+          "dura": 3
+        },
+        {
+          "dice": "al este",
+          "lugar": "cuna.valle-este",
+          "texto": "Este",
+          "dura": 3
+        },
+        {
+          "dice": "al oeste",
+          "lugar": "cuna.valle-oeste",
+          "texto": "Oeste",
+          "dura": 3
+        }
+      ],
+      "hechos": [
+        "origen-h03",
+        "origen-h04"
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "cuna",
+      "texto": "Con más de 700 años aparte, dos hablas por lo general ya son idiomas distintos. Y las que se separaron primero suelen ser hoy las más diferentes.",
+      "aviso": "Esquema · hipótesis de Kaufman",
+      "camara": [
+        {
+          "dice": "dos hablas",
+          "mira": [
+            -135.0,
+            19.3
+          ],
+          "dist_m": 650,
+          "azimut": 30,
+          "elevacion": 38
+        },
+        {
+          "dice": "las que se separaron primero",
+          "mira": "cuna.madre",
+          "azimut": 45,
+          "elevacion": 46,
+          "dist_m": 1050,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "700 años aparte",
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "cuna",
+          "nombre": "separar",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dice": "las que se separaron primero",
+          "dur": 2.6,
+          "tipo": "fase",
+          "pieza": "cuna",
+          "nombre": "partir",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "más de 700 años",
+          "valor": "700",
+          "rotulo": "años aparte: por lo general, idiomas distintos",
+          "cifra": "origen-c05",
+          "fuente": "UVG",
+          "hasta_dice": "ya son"
+        }
+      ],
+      "hechos": [
+        "origen-h05",
+        "origen-h10"
+      ],
+      "marcas": [
+        {
+          "dice": "dos hablas",
+          "lugar": "cuna.aldea-1",
+          "texto": "Cada color, un idioma"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "cuna",
+      "texto": "Para la Universidad del Valle, eso explicaría tanta variedad en la sierra.",
+      "aviso": "Esquema · hipótesis de Kaufman",
+      "camara": [
+        {
+          "mira": "cuna.madre",
+          "azimut": 60,
+          "elevacion": 52,
+          "dist_m": 1200,
+          "al": "fin"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "tanta variedad",
+          "dura": 2.0,
+          "tipo": "pulso",
+          "sobre": [
+            "cuna.aldea-1",
+            "cuna.aldea-3",
+            "cuna.aldea-5"
+          ],
+          "radio_m": 60,
+          "periodo_s": 1.2,
+          "anillos": 2
+        }
+      ],
+      "hechos": [
+        "origen-h06"
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "valle",
+      "transicion": "oscuro",
+      "texto": "En el oriente, la colonia trajo encomiendas y epidemias que devastaron a los ch'orti'.",
+      "aviso": "Esquema",
+      "camara": [
+        {
+          "mira": "valle.valle",
+          "azimut": 15,
+          "elevacion": 32,
+          "dist_m": 600
+        },
+        {
+          "dice": "epidemias",
+          "mira": [
+            -7.5,
+            36.0
+          ],
+          "azimut": 30,
+          "elevacion": 36,
+          "dist_m": 140,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "En el oriente",
+          "dur": 0.6,
+          "tipo": "fase",
+          "pieza": "valle",
+          "nombre": "cargadores",
+          "de": 0,
+          "a": 0.05,
+          "sfx": "grave"
+        },
+        {
+          "dice": "epidemias",
+          "dur": 4.0,
+          "tipo": "fase",
+          "pieza": "valle",
+          "nombre": "vaciar",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "En el oriente",
+          "lugar": "valle.valle",
+          "texto": "Un valle del oriente",
+          "sub": "La colonia · esquema",
+          "dura": 3
+        }
+      ],
+      "hechos": [
+        "oriente-h07"
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "valle",
+      "texto": "Crecieron las haciendas de ganado y de añil, y los ch'orti' fueron obligados a trabajar de cargadores y peones.",
+      "aviso": "Esquema",
+      "camara": [
+        {
+          "dice": "Crecieron las haciendas",
+          "mira": [
+            -30.0,
+            -12.0
+          ],
+          "dist_m": 150,
+          "azimut": 10,
+          "elevacion": 42
+        },
+        {
+          "dice": "de añil",
+          "mira": "valle.obraje",
+          "azimut": 25,
+          "elevacion": 32,
+          "dist_m": 130
+        },
+        {
+          "dice": "fueron obligados",
+          "mira": "valle.obraje",
+          "azimut": 40,
+          "elevacion": 24,
+          "dist_m": 75,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Crecieron las haciendas",
+          "dur": 2.0,
+          "tipo": "fase",
+          "pieza": "valle",
+          "nombre": "haciendas",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "hechos": [
+        "oriente-h12",
+        "oriente-h28"
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "camino",
+      "transicion": "fundido",
+      "texto": "Por los caminos reales pasaban recuas hacia el Golfo Dulce. Como escribió el historiador Jorge Luján Muñoz, los pueblos del camino recibían ladinos y perdían rápido su idioma.",
+      "aviso": "Esquema",
+      "camara": [
+        {
+          "mira": "pueblo.meson",
+          "azimut": -35,
+          "elevacion": 20,
+          "dist_m": 72
+        },
+        {
+          "dice": "pasaban recuas",
+          "mira": "pueblo.camino-real",
+          "azimut": -62,
+          "elevacion": 24,
+          "dist_m": 130
+        },
+        {
+          "dice": "Como escribió el historiador",
+          "mira": [
+            88.3,
+            -14.2
+          ],
+          "dist_m": 345,
+          "azimut": -75,
+          "elevacion": 30,
+          "mira_lev_m": 1.5
+        },
+        {
+          "dice": "perdían rápido su idioma",
+          "mira": [
+            88.3,
+            -14.2
+          ],
+          "dist_m": 380,
+          "azimut": -60,
+          "elevacion": 34,
+          "mira_lev_m": 1.5,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Como escribió el historiador",
+          "dur": 7.0,
+          "tipo": "fase",
+          "pieza": "pueblo",
+          "nombre": "llegan",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Por los caminos reales",
+          "lugar": "pueblo.camino-real",
+          "texto": "Camino real",
+          "sub": "Pueblo de indios · esquema",
+          "dura": 3.5
+        },
+        {
+          "dice": "pasaban recuas",
+          "lugar": "pueblo.meson",
+          "texto": "Mesón",
+          "dura": 3
+        }
+      ],
+      "hechos": [
+        "oriente-h16",
+        "oriente-h27",
+        "oriente-h13"
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "orientehoy",
+      "transicion": "acercamiento",
+      "texto": "En 1750, en Ipala ya no hacía falta intérprete: los indígenas hablaban castellano como si fuera su lengua materna.",
+      "camara": [
+        {
+          "mira": "ipala",
+          "dist_km": 95,
+          "azimut": 0,
+          "elevacion": 52
+        },
+        {
+          "dice": "su lengua materna",
+          "mira": "ipala",
+          "dist_km": 80,
+          "azimut": 5,
+          "elevacion": 52,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "en Ipala",
+          "dur": 1.5,
+          "tipo": "encender",
+          "lugares": [
+            "ipala"
+          ],
+          "sfx": "alfiler"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "en Ipala",
+          "lugar": "ipala",
+          "texto": "Ipala",
+          "sub": "Chiquimula",
+          "hasta": 11
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "En 1750",
+          "valor": "1750",
+          "rotulo": "ya no hacía falta intérprete",
+          "cifra": "anio-1750",
+          "fuente": "Castro Ramos (2023)"
+        }
+      ],
+      "hechos": [
+        "oriente-h14"
+      ],
+      "anotaciones": [
+        {
+          "dice": "en Ipala",
+          "dura": 2.6,
+          "tipo": "pulso",
+          "sobre": [
+            "ipala"
+          ],
+          "radio_m": 7000,
+          "periodo_s": 1.3,
+          "anillos": 2
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "orientehoy",
+      "texto": "En el censo de 2018, de 22,413 habitantes de Ipala, 21 personas se cuentan ch'orti' o poqomam.",
+      "camara": [
+        {
+          "mira": "ipala",
+          "dist_km": 50,
+          "azimut": 5,
+          "elevacion": 52,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "21 personas se cuentan",
+          "dur": 2.0,
+          "tipo": "apagar",
+          "lugares": [
+            "ipala"
+          ]
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "de 22,413 habitantes",
+          "valor": "22,413",
+          "rotulo": "habitantes de Ipala",
+          "cifra": "oriente-c18",
+          "fuente": "Castro Ramos (2023), Censo 2018",
+          "dura": 3.3
+        },
+        {
+          "dice": "21 personas se cuentan",
+          "valor": "21",
+          "rotulo": "se cuentan ch'orti' o poqomam",
+          "cifra": "oriente-c09",
+          "fuente": "Castro Ramos (2023), Censo 2018"
+        }
+      ],
+      "hechos": [
+        "oriente-h18"
+      ],
+      "anotaciones": [
+        {
+          "dice": "21 personas se cuentan",
+          "dura": 1.8,
+          "tipo": "pulso",
+          "sobre": [
+            "ipala"
+          ],
+          "radio_m": 4000,
+          "periodo_s": 1.6,
+          "anillos": 1
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "orientehoy",
+      "texto": "Pero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa.",
+      "final": "16,663 personas aprendieron a hablar en ch'orti', no en castellano.",
+      "camara": [
+        {
+          "dice": "sigue vivo",
+          "mira": [
+            -89.45,
+            14.84
+          ],
+          "dist_km": 110,
+          "azimut": 5,
+          "elevacion": 52
+        },
+        {
+          "dice": "Olopa",
+          "mira": "sierra.aldea-1",
+          "dist_m": 370,
+          "azimut": -25,
+          "elevacion": 32,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "sigue vivo",
+          "dur": 1.8,
+          "tipo": "encender",
+          "lugares": [
+            "jocotan",
+            "camotan",
+            "olopa"
+          ],
+          "sfx": "lampara"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "sigue vivo",
+          "lugar": "jocotan",
+          "texto": "Jocotán"
+        },
+        {
+          "dice": "sigue vivo",
+          "lugar": "camotan",
+          "texto": "Camotán",
+          "alto": 190
+        },
+        {
+          "dice": "sigue vivo",
+          "lugar": "olopa",
+          "texto": "Olopa",
+          "alto": 120
+        }
+      ],
+      "hechos": [
+        "mapa-h10",
+        "oriente-h18",
+        "oriente-h15"
+      ],
+      "anotaciones": [
+        {
+          "dice": "sigue vivo",
+          "dura": 2.0,
+          "tipo": "pulso",
+          "sobre": [
+            "jocotan",
+            "camotan",
+            "olopa"
+          ],
+          "radio_m": 5000,
+          "periodo_s": 1.2,
+          "anillos": 2
+        }
+      ],
+      "velo_desde_s": 3.4,
+      "consecuencia": {
+        "mecanismo": "quien",
+        "quien": "personas",
+        "verbo": "aprendieron"
+      },
+      "cambios": [
+        {
+          "dice": "Olopa",
+          "mundo": "sierra",
+          "transicion": "fundido"
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "noche",
+    "razon": "La idea visual es que cada idioma es una luz de pueblo: noche es el único estilo que hace del encender y el apagar al protagonista (el racimo del occidente encendido, el oriente casi a oscuras, Ipala que se apaga). El segundo mejor, papel, luciría la sierra en capas de cartulina, pero sus colores apagados le quitan a las luces el contraste que es la idea, y en Blender cuesta 12–16× más; color, de día, no deja leer las luces. Por mundo: la sierra de hoy de cerca va en dia y el pasado (la cuna, el valle colonial, el pueblo del camino real) en contorno, porque es reconstrucción.",
+    "confianza": "alta",
+    "candidatos": [
+      "noche",
+      "papel",
+      "color"
+    ],
+    "propuesta_por_mundo": {
+      "sierra": "dia",
+      "mapa": "noche",
+      "cuna": "contorno",
+      "valle": "contorno",
+      "camino": "contorno",
+      "orientehoy": "noche"
+    }
+  },
+  "idea_visual": "Guatemala a oscuras con el occidente encendido, donde el pueblo maya es mayoría y en Huehuetenango se hablan 9 idiomas, y un oriente que se apaga; de cerca, la sierra donde Kaufman pone la cuna y donde los idiomas se apartan valle por valle, y el valle y el camino real del oriente colonial; al final la luz de Ipala se apaga y las de los pueblos ch'orti' se encienden.",
+  "protagonista": "idiomas",
+  "mundos": {
+    "sierra": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-campo",
+      "piezas": [
+        {
+          "id": "sierra",
+          "tipo": "sierravalles",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "epoca": "hoy",
+          "valles": 3,
+          "aldeas_por_valle": 2,
+          "personas": 6,
+          "vereda": true,
+          "tonos": true,
+          "pulsos": 5,
+          "caminante": "caminante",
+          "arboles": 170,
+          "ovejas": 12,
+          "molino": true,
+          "semilla": 1,
+          "suelo_propio": true
+        },
+        {
+          "id": "ruta",
+          "tipo": "trazo",
+          "camino": "sierra.vereda",
+          "color": "acento",
+          "ancho_px": 6,
+          "brillo": true
+        },
+        {
+          "id": "caminante",
+          "tipo": "actor",
+          "objeto": "persona",
+          "camino": "sierra.vereda",
+          "pose": "caminar",
+          "tamano": 3,
+          "claves": [
+            {
+              "t": 0,
+              "s": "0%"
+            },
+            {
+              "t": 5.4,
+              "s": "100%",
+              "dice": "hasta cinco veces"
+            }
+          ]
+        }
+      ],
+      "protagonista": "ruta",
+      "escena": {
+        "que_pasa": "Un caminante cruza la sierra por una vereda, de cresta en cresta, y en cada valle hay una aldea donde se habla otro idioma: en un día puede cambiar de idioma hasta cinco veces.",
+        "quien": "el caminante y la gente de cada aldea, que trabaja la milpa, parte leña, cuida las ovejas o platica en el patio",
+        "con_que": "vereda de tierra, milpas en ladera, casas de aldea, ovejas, molino",
+        "se_mueve": "el caminante que sigue la vereda mientras la línea de su camino se dibuja; al llegar a cada valle su aldea late; la gente trabaja en cada aldea; las ovejas pastan",
+        "sostiene": [
+          {
+            "que": "cambiar de idioma hasta cinco veces en un día de camino por la sierra",
+            "hecho": "origen-h07"
+          },
+          {
+            "que": "la tierra alta: picos y planicies, suelo rocoso con pasto, sin maíz",
+            "hecho": "visual-sierra-h01"
+          },
+          {
+            "que": "rebaño de ovejas con pastores, de día",
+            "hecho": "visual-sierra-h03"
+          },
+          {
+            "que": "aldeas en los valles de la zona media",
+            "hecho": "visual-sierra-h04"
+          },
+          {
+            "que": "milpa en laderas medias",
+            "hecho": "visual-sierra-h05"
+          },
+          {
+            "que": "casas de aldea mezcladas",
+            "hecho": "visual-sierra-h06"
+          },
+          {
+            "que": "vereda angosta y empinada que se recorre a pie",
+            "hecho": "visual-sierra-h08"
+          },
+          {
+            "que": "de día y en verano seco",
+            "hecho": "visual-sierra-h09"
+          },
+          {
+            "que": "grandes montañas y valles profundos, sin medidas",
+            "hecho": "visual-sierra-h10"
+          },
+          {
+            "que": "valle con río y molino",
+            "hecho": "visual-sierra-h11"
+          },
+          {
+            "que": "quién parte leña y los trajes",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "sierravalles (b1) en su época de hoy: el caminante sigue la vereda de aldea-1 a aldea-6 (oeste → norte → este) y cada aldea late al llegar él (5 pulsos: los cinco cambios de idioma). Es un esquema: ninguna aldea lleva nombre ni idioma; el caminante no se acerca a ningún borde. Entra a mapa por acercamiento sobre la sierra.",
+      "tamano_m": 3600,
+      "ambiente": false
+    },
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "noche",
+      "exageracion": 5,
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "deptos",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "mas_es_peor",
+          "inicio": "neutro",
+          "valores": {
+            "gt01": 13.3,
+            "gt02": 1.5,
+            "gt03": 40.2,
+            "gt04": 78.2,
+            "gt05": 5.1,
+            "gt06": 2.0,
+            "gt07": 96.4,
+            "gt08": 98.0,
+            "gt09": 50.9,
+            "gt10": 38.1,
+            "gt11": 15.0,
+            "gt12": 30.8,
+            "gt13": 65.0,
+            "gt14": 89.2,
+            "gt15": 60.0,
+            "gt16": 92.9,
+            "gt17": 30.2,
+            "gt18": 28.2,
+            "gt19": 1.9,
+            "gt20": 26.8,
+            "gt21": 7.3,
+            "gt22": 1.0
+          }
+        }
+      ],
+      "protagonista": "deptos",
+      "mapa_razon": "Lo contado es el territorio: cómo se reparte el pueblo maya de occidente a oriente en los 22 departamentos (Censo 2018); solo desde arriba se ve el mapa que se apaga hacia el oriente, Huehuetenango y dónde queda Soloma.",
+      "notas": "mapadato con el % de población maya por departamento (INE, Censo 2018, Cuadro A4.1; serie censo2018_maya_pct, mapa-c74 a c95, en el orden de códigos del INE gt01–gt22). Es pueblo de pertenencia, no idioma hablado: la voz dice «la población maya». Huehuetenango se enciende con sus 9 idiomas; luego se pinta todo de oeste a este; pulso en Soloma para la hipótesis de Kaufman. Sale a cuna por acercamiento sobre Soloma."
+    },
+    "cuna": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "contorno",
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "cuna",
+          "tipo": "sierravalles",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "epoca": "origen",
+          "valles": 3,
+          "aldeas_por_valle": 2,
+          "personas": 8,
+          "tonos": true,
+          "parte_aldea": 2,
+          "semilla": 3,
+          "suelo_propio": true,
+          "vereda": true,
+          "arboles": 150
+        }
+      ],
+      "protagonista": "cuna",
+      "escena": {
+        "que_pasa": "Desde una tierra alta de la que bajan ríos al norte, al este y al oeste, grupos de familias bajan por los valles y fundan aldeas; con los siglos el habla de cada aldea se aparta de la de su vecina, y las que se separaron primero quedan más distintas.",
+        "quien": "familias que bajan con su carga y fundan aldeas en cada valle",
+        "con_que": "veredas por los valles, ranchos, cargas a la espalda",
+        "se_mueve": "las columnas de gente que bajan; las aldeas que nacen; el tono de cada aldea que se aparta del de su vecina; una aldea que se vuelve a partir en su valle",
+        "sostiene": [
+          {
+            "que": "meseta alta de roca y pasto con pinos, genérica",
+            "hecho": "visual-cuna-h01"
+          },
+          {
+            "que": "aldeas en los valles bajo la meseta",
+            "hecho": "visual-cuna-h02"
+          },
+          {
+            "que": "roca caliza genérica",
+            "hecho": "visual-cuna-h03"
+          },
+          {
+            "que": "milpa como cultivo genérico",
+            "hecho": "visual-cuna-h04"
+          },
+          {
+            "que": "ríos que bajan de la tierra alta en tres direcciones (hipótesis de Kaufman)",
+            "hecho": "visual-cuna-h05"
+          },
+          {
+            "que": "por esos valles se habrían separado los idiomas",
+            "hecho": "origen-h03"
+          },
+          {
+            "que": "grupos que bajan y se apartan: migración",
+            "hecho": "origen-h04"
+          },
+          {
+            "que": "los que se separaron primero son más diferentes",
+            "hecho": "origen-h05"
+          },
+          {
+            "que": "divisiones en dos, sucesivas",
+            "hecho": "origen-h10"
+          },
+          {
+            "que": "ranchos, ropa y cargas de la gente",
+            "generico": true
+          },
+          {
+            "que": "el tono de cada aldea como su habla",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Es un mecanismo (cómo un idioma se parte con el tiempo), no la sierra real: aviso «Esquema», nombres genéricos (tierra alta, valle norte, valle este, valle oeste)."
+      },
+      "notas": "sierravalles (b1) en su época de origen: la aldea madre en la hondonada de la tierra alta; fases bajar (las columnas bajan por los tres valles y fundan aldeas), separar (cada aldea se tiñe hacia su tono) y partir (una aldea se vuelve a partir en su valle). Ningún nombre de idioma ni de rama; nombres genéricos (tierra alta, valle norte…).",
+      "tamano_m": 3600,
+      "ambiente": false
+    },
+    "valle": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "colinas",
+      "estilo": "contorno",
+      "sonido": "amb-campo",
+      "piezas": [
+        {
+          "id": "valle",
+          "tipo": "valleanil",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "ranchos": 10,
+          "cargadores": 6,
+          "ganado": 18,
+          "peones": 6,
+          "vaqueros": 2,
+          "vaciado": 0,
+          "hacendado": 0,
+          "tamano_gente": 1.6,
+          "rio": false,
+          "semilla": 1
+        },
+        {
+          "id": "cargador-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "camino": "valle.vereda",
+          "pose": "cargar",
+          "tamano": 3,
+          "claves": [
+            {
+              "t": 0,
+              "s": "5%"
+            },
+            {
+              "t": 12,
+              "s": "55%",
+              "dice": "cargadores y peones"
+            }
+          ]
+        },
+        {
+          "id": "cargador-2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "camino": "valle.vereda",
+          "pose": "cargar",
+          "tamano": 3,
+          "claves": [
+            {
+              "t": 0,
+              "s": "0%"
+            },
+            {
+              "t": 12,
+              "s": "48%",
+              "dice": "cargadores y peones"
+            }
+          ]
+        }
+      ],
+      "protagonista": "valle",
+      "escena": {
+        "que_pasa": "En un valle seco del oriente colonial, la gente ch'orti' del fondo se va quedando sin gente; crecen las haciendas de ganado y de añil, y los ch'orti' trabajan de cargadores y de peones que baten el añil en las pilas.",
+        "quien": "cargadores y peones ch'orti', vaqueros de la hacienda",
+        "con_que": "bultos a la espalda, pilas de añil con palas, corrales, ganado",
+        "se_mueve": "la fila de cargadores que sale por la vereda; la gente del fondo que se va; las cercas, la casa y el obraje que suben; los peones que baten el añil; el ganado",
+        "sostiene": [
+          {
+            "que": "encomiendas y epidemias que devastaron a los ch'orti' (sin cuerpos)",
+            "hecho": "oriente-h07"
+          },
+          {
+            "que": "ch'orti' obligados a trabajar de cargadores y peones de añil",
+            "hecho": "oriente-h28"
+          },
+          {
+            "que": "cargadores con bulto a la espalda",
+            "hecho": "visual-valle-h06"
+          },
+          {
+            "que": "haciendas con ganado y añil",
+            "hecho": "visual-valle-h07"
+          },
+          {
+            "que": "haciendas que crecen en Chiquimula y Jutiapa",
+            "hecho": "oriente-h12"
+          },
+          {
+            "que": "obraje de añil con pilas en grada",
+            "hecho": "visual-valle-h01"
+          },
+          {
+            "que": "dos peones baten el añil con palas",
+            "hecho": "visual-valle-h04"
+          },
+          {
+            "que": "valle seco de vegetación baja",
+            "hecho": "visual-valle-h08"
+          },
+          {
+            "que": "casa de hacienda, corrales y ranchos pequeños",
+            "hecho": "visual-valle-h10"
+          }
+        ]
+      },
+      "notas": "valleanil (b2) sin río (ninguna fuente colonial del oriente lo dice). Fases con la voz: vaciar (las epidemias: la gente del fondo se va, nadie cae) y haciendas (suben cercas, casa, corrales y obraje). Sin la fase laderas: el desplazamiento a las montañas es la lectura de González-Izás y la voz no la dice."
+    },
+    "camino": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "colinas",
+      "estilo": "contorno",
+      "sonido": "amb-pueblo",
+      "piezas": [
+        {
+          "id": "pueblo",
+          "tipo": "pueblovecino",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "lado_ciudad": "oriente",
+          "tamano": 1,
+          "manzanas": 6,
+          "epoca": 1763,
+          "ciudad": false,
+          "personas": 16,
+          "mulas": 4,
+          "carreta": false,
+          "familias": 8,
+          "lotes": 120,
+          "orden": "desde_ciudad",
+          "buses": 0,
+          "carros": 0,
+          "trazado": 1,
+          "llegado": 0,
+          "colonizado": 0,
+          "tamano_gente": 1.6,
+          "meson": true,
+          "recua": 6,
+          "recua_s": 1.2,
+          "cultivo": "milpa",
+          "semilla": 5
+        }
+      ],
+      "protagonista": "pueblo",
+      "escena": {
+        "que_pasa": "Por el camino real pasa una recua de mulas con sus arrieros; en el pueblo de indios junto al camino hay un mesón para arrieros, y familias ladinas llegan y se quedan.",
+        "quien": "arrieros, familias ladinas que llegan, la gente del pueblo en la plaza",
+        "con_que": "mulas con carga, mesón, plaza, iglesia, cabildo",
+        "se_mueve": "la recua que pasa de largo; la columna de familias que entra por el camino y dobla a la plaza",
+        "sostiene": [
+          {
+            "que": "caravanas por los caminos reales hacia el Golfo Dulce",
+            "hecho": "oriente-h16"
+          },
+          {
+            "que": "plaza del pueblo de indios con cabildo, cruz, iglesia y ranchos genéricos",
+            "hecho": "visual-camino-h01"
+          },
+          {
+            "que": "mesón a la entrada del pueblo",
+            "hecho": "visual-camino-h02"
+          },
+          {
+            "que": "forma del mesón, genérica",
+            "hecho": "visual-camino-h03"
+          },
+          {
+            "que": "recua de mulas con arrieros",
+            "hecho": "visual-camino-h04"
+          },
+          {
+            "que": "milpa alrededor del pueblo",
+            "hecho": "visual-camino-h06"
+          },
+          {
+            "que": "familias ladinas que llegan y se establecen",
+            "hecho": "oriente-h13"
+          },
+          {
+            "que": "los pueblos del camino recibían ladinos y perdían su idioma (Luján-Muñoz, atribuido)",
+            "hecho": "oriente-h27"
+          },
+          {
+            "que": "cuántas mulas, arrieros y familias",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "pueblovecino (b3) en 1763 con mesón, recua y milpa: la recua pasa frente al mesón y sigue de largo (recua_s = segundo de la frase de las recuas; en el guion se ancla a su frase); fase «llegan»: las familias entran por el camino real y doblan a la plaza. Pueblo genérico, no Ipala. Las mulas y las familias ilustran, no cuentan."
+    },
+    "orientehoy": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "noche",
+      "exageracion": 5,
+      "lugares": {
+        "olopa": {
+          "lon": -89.3162,
+          "lat": 14.6992,
+          "nombre": "Olopa"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "deptos-oriente",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "mas_es_peor",
+          "inicio": "pintado",
+          "valores": {
+            "gt01": 13.3,
+            "gt02": 1.5,
+            "gt03": 40.2,
+            "gt04": 78.2,
+            "gt05": 5.1,
+            "gt06": 2.0,
+            "gt07": 96.4,
+            "gt08": 98.0,
+            "gt09": 50.9,
+            "gt10": 38.1,
+            "gt11": 15.0,
+            "gt12": 30.8,
+            "gt13": 65.0,
+            "gt14": 89.2,
+            "gt15": 60.0,
+            "gt16": 92.9,
+            "gt17": 30.2,
+            "gt18": 28.2,
+            "gt19": 1.9,
+            "gt20": 26.8,
+            "gt21": 7.3,
+            "gt22": 1.0
+          }
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "grosor": 0.8
+        },
+        {
+          "id": "oriente",
+          "tipo": "luces",
+          "encendidas": false,
+          "lugares": [
+            "ipala",
+            "jocotan",
+            "camotan",
+            "olopa"
+          ]
+        }
+      ],
+      "protagonista": "oriente",
+      "mapa_razon": "Lo contado es el territorio del oriente: Ipala, que ya hablaba castellano en 1750, y los pueblos ch'orti' de Jocotán, Camotán y Olopa; desde arriba se ve qué luz se apaga y cuáles siguen en el mismo oriente.",
+      "notas": "Entra desde camino por acercamiento sobre Ipala. Se enciende Ipala (1750), se apaga (21 de 22,413) y en el cierre se encienden Jocotán, Camotán y Olopa. Olopa va en lugares con las coordenadas de oriente-lugar-olopa. Lleva pintado el % de población maya por departamento (la misma serie mapa-c74 a c95 del mundo mapa, INE Censo 2018) para ubicar a Ipala en el oriente, y los ríos de fondo."
+    }
+  },
+  "pie": "Datos: INE, ALMG, UVG, Castro Ramos · Relieve: Mapzen · Límites: geoBoundaries · Frontera: Natural Earth · Lugares: © OpenStreetMap",
+  "gancho": {
+    "id": "g1",
+    "familia": "recorrido",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, caminando un día por los Cuchumatanes cambias de idioma hasta cinco veces. En Huehuetenango se hablan 9 de los 22 idiomas mayas. Y de occidente a oriente, la población maya cae: en Totonicapán es el 98 %; en Jutiapa, el 1 %. ¿Por qué tantos idiomas de un lado y tan pocos del otro? Según el lingüista Terrence Kaufman, hace unos 4,000 años el idioma madre de los mayas se habló cerca de Soloma, en los Cuchumatanes. De esa tierra alta bajan ríos al norte, al este y al oeste, y por esos valles se habrían separado los idiomas. Con más de 700 años aparte, dos hablas por lo general ya son idiomas distintos. Y las que se separaron primero suelen ser hoy las más diferentes. Para la Universidad del Valle, eso explicaría tanta variedad en la sierra. En el oriente, la colonia trajo encomiendas y epidemias que devastaron a los ch'orti'. Crecieron las haciendas de ganado y de añil, y los ch'orti' fueron obligados a trabajar de cargadores y peones. Por los caminos reales pasaban recuas hacia el Golfo Dulce. Como escribió el historiador Jorge Luján Muñoz, los pueblos del camino recibían ladinos y perdían rápido su idioma. En 1750, en Ipala ya no hacía falta intérprete: los indígenas hablaban castellano como si fuera su lengua materna. En el censo de 2018, de 22,413 habitantes de Ipala, 21 personas se cuentan ch'orti' o poqomam. Pero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa.",
+  "no_afirmar": [
+    "Que el relieve de los Cuchumatanes aisló a cada valle y por eso hay más idiomas (sin segunda fuente); ninguna cresta «encierra» un idioma, ni que cada valle o aldea tenga un solo idioma.",
+    "Rutas concretas de la dispersión desde Soloma (qué idioma bajó por qué valle) ni ninguna hacia el sur; que los ríos fueran la ruta real de la dispersión.",
+    "Que Soloma sea con certeza la cuna: es la hipótesis de Kaufman (1976), dominante pero no probada; la voz la atribuye.",
+    "El árbol de ramas de Campbell (origen-h12, en disputa): ninguna rama ni aldea lleva nombre de idioma en la cuna.",
+    "Que los Cuchumatanes sean la sierra no volcánica más alta de Centroamérica, ni su altura exacta.",
+    "Que en el oriente hay «solo dos» idiomas mayas, ni que Zacapa u otro departamento del oriente no tenga ninguno: el contraste se dice con el % de población maya del Censo 2018.",
+    "Que el % de población maya es el % que habla un idioma maya: es pueblo de pertenencia (autoidentificación).",
+    "Quiché con seis idiomas (mapa-h06, en disputa) y que los idiomas de Huehuetenango solo se hablan ahí (mapa-h19, en disputa).",
+    "Mezclar o dividir 112,432 (se identifican ch'orti') y 16,663 (aprendieron a hablar ch'orti'): son medidas distintas.",
+    "Que las 21 personas de Ipala hablan el idioma: la fuente no precisa la medida («se cuentan»).",
+    "Cifras de muertos de las epidemias, cuerpos o gente que cae: nada de eso se dibuja.",
+    "Que el xinka es maya.",
+    "Que las haciendas desalojaron a los ch'orti' hacia las montañas (lectura de González-Izás, oriente-h25): no se dice ni se dibuja la fase de laderas.",
+    "Que el valle colonial tenga río, mecapal o cacaxte en los cargadores, o que el obraje sea el de una hacienda concreta.",
+    "Que el pueblo del camino real es Ipala u otro concreto, o que el mesón sea de Guatemala: es genérico.",
+    "Mercancías, cantidades de mulas o de familias ladinas: la recua y las familias ilustran, no cuentan.",
+    "El trazo del camino real o del valle del Motagua sobre el mapa: no hay geodatos verificados de la ruta.",
+    "La cara de Kaufman o de cualquier persona real: muñecos sin rostro."
+  ],
+  "caption": {
+    "tiktok": "Idiomas mayas: en Huehuetenango se hablan 9 de los 22 que reconoce Guatemala. ¿Por qué tantos en el occidente y tan pocos en el oriente? El lingüista Terrence Kaufman propuso que el idioma madre de los mayas se habló cerca de Soloma. En el oriente, la colonia trajo encomiendas, epidemias y haciendas, y en 1750 Ipala ya no necesitaba intérprete. Pero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa. En el Censo 2018, 16,663 personas aprendieron a hablar en ch'orti', no en castellano. #Guatemala #idiomasmayas #historia #Huehuetenango #chorti",
+    "instagram": "Idiomas mayas: en Huehuetenango se hablan 9 de los 22 que reconoce Guatemala.\n\n¿Por qué tantos en el occidente y tan pocos en el oriente? El lingüista Terrence Kaufman propuso que el idioma madre de los mayas se habló cerca de Soloma, y que por los valles de esa sierra se fueron separando.\n\nEn el oriente, la colonia trajo encomiendas, epidemias y haciendas de ganado y añil. En 1750, en Ipala ya no hacía falta intérprete.\n\nPero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa. En el Censo 2018, 16,663 personas aprendieron a hablar en ch'orti', no en castellano.\n\n#Guatemala #idiomasmayas #historia #Huehuetenango #chorti #Cuchumatanes",
+    "facebook": "¿Por qué hay más idiomas mayas en el occidente de Guatemala que en el oriente?\n\nEn Huehuetenango se hablan 9 de los 22 idiomas mayas. El lingüista Terrence Kaufman propuso que el idioma madre de los mayas se habló cerca de Soloma, en los Cuchumatanes, y que por los valles que bajan de esa tierra alta se fueron separando.\n\nEn el oriente, la colonia trajo encomiendas y epidemias que devastaron a los ch'orti', y crecieron las haciendas de ganado y de añil. En 1750, en Ipala ya no hacía falta intérprete: los indígenas hablaban castellano como si fuera su lengua materna.\n\nPero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa. En el Censo 2018, 16,663 personas de 4 años o más aprendieron a hablar en ch'orti', no en castellano.\n\nFuentes: INE (Censo 2018), ALMG, Universidad del Valle de Guatemala, Castro Ramos (2023).",
+    "shorts": "¿Por qué hay más idiomas mayas en el occidente de Guatemala?\nEn Huehuetenango se hablan 9 de los 22 idiomas mayas. El lingüista Terrence Kaufman propuso que el idioma madre se habló cerca de Soloma; en el oriente, la colonia trajo encomiendas, epidemias y haciendas. Pero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa. En el Censo 2018, 16,663 personas aprendieron a hablar en ch'orti', no en castellano. #Shorts #Guatemala #idiomasmayas"
+  },
+  "palabra_clave": "idiomas mayas",
+  "portada_t": "evento",
+  "ajustes": [
+    {
+      "fecha": "2026-12-07",
+      "escena": 5,
+      "quita": [],
+      "por": "crítico: 3C12 escenas 5, 10, 11 (voz fiel a la fuente) y 3C14 escena 12 (pueblos tapados por la frase final)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "dos hablas ya cuentan como idiomas distintos"
+      },
+      "cambios": {
+        "frase": "dos hablas por lo general ya son idiomas distintos"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 10,
+      "quita": [],
+      "por": "crítico: 3C12 escenas 5, 10, 11 (voz fiel a la fuente) y 3C14 escena 12 (pueblos tapados por la frase final)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "los indígenas tenían el castellano como lengua materna"
+      },
+      "cambios": {
+        "frase": "los indígenas hablaban castellano como si fuera su lengua materna"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 10,
+      "quita": [],
+      "por": "crítico: 3C12 escenas 5, 10, 11 (voz fiel a la fuente) y 3C14 escena 12 (pueblos tapados por la frase final)",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": "como lengua materna"
+      },
+      "cambios": {
+        "dice": "su lengua materna"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": null,
+      "quita": [],
+      "por": "crítico: 3C12 escenas 5, 10, 11 (voz fiel a la fuente) y 3C14 escena 12 (pueblos tapados por la frase final)",
+      "elemento": "caption",
+      "antes": {
+        "facebook": "¿Por qué hay más idiomas mayas en el occidente de Guatemala que en el oriente?\n\nEn Huehuetenango se hablan 9 de los 22 idiomas mayas. El lingüista Terrence Kaufman propuso que el idioma madre de los mayas se habló cerca de Soloma, en los Cuchumatanes, y que por los valles que bajan de esa tierra alta se fueron separando.\n\nEn el oriente, la colonia trajo encomiendas y epidemias que devastaron a los ch'orti', y crecieron las haciendas de ganado y de añil. En 1750, en Ipala ya no hacía falta intérprete: los indígenas tenían el castellano como lengua materna. Pero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa.\n\nFuentes: INE (Censo 2018), ALMG, Universidad del Valle de Guatemala, Castro Ramos (2023)."
+      },
+      "cambios": {
+        "facebook": "¿Por qué hay más idiomas mayas en el occidente de Guatemala que en el oriente?\n\nEn Huehuetenango se hablan 9 de los 22 idiomas mayas. El lingüista Terrence Kaufman propuso que el idioma madre de los mayas se habló cerca de Soloma, en los Cuchumatanes, y que por los valles que bajan de esa tierra alta se fueron separando.\n\nEn el oriente, la colonia trajo encomiendas y epidemias que devastaron a los ch'orti', y crecieron las haciendas de ganado y de añil. En 1750, en Ipala ya no hacía falta intérprete: los indígenas hablaban castellano como si fuera su lengua materna. Pero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa.\n\nFuentes: INE (Censo 2018), ALMG, Universidad del Valle de Guatemala, Castro Ramos (2023)."
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 11,
+      "quita": [],
+      "por": "crítico: 3C12 escenas 5, 10, 11 (voz fiel a la fuente) y 3C14 escena 12 (pueblos tapados por la frase final)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Hoy, de 22,413 habitantes"
+      },
+      "cambios": {
+        "frase": "En el censo de 2018, de 22,413 habitantes"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 12,
+      "quita": [],
+      "por": "crítico: 3C12 escenas 5, 10, 11 (voz fiel a la fuente) y 3C14 escena 12 (pueblos tapados por la frase final)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -89.45,
+          14.72
+        ]
+      },
+      "cambios": {
+        "mira": [
+          -89.45,
+          14.84
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 5,
+      "quita": [],
+      "por": "3C12 escena 5: el rótulo de la cifra repetía como regla lo que origen-c05 da como tendencia (mismo arreglo que la voz)",
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "años aparte: ya son idiomas distintos"
+      },
+      "cambios": {
+        "rotulo": "años aparte: por lo general, idiomas distintos"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 2,
+      "quita": [],
+      "por": "corrección del crítico: 3C8 esc.2, 3C14 esc.5, 3C2 esc.8, 3C3 esc.11, 3C14 esc.12 (velo y sfx), 3C12 caption tiktok",
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "idiomas mayas en Huehuetenango"
+      },
+      "cambios": {
+        "rotulo": "de los 22 idiomas mayas"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 5,
+      "quita": [],
+      "por": "corrección del crítico: 3C8 esc.2, 3C14 esc.5, 3C2 esc.8, 3C3 esc.11, 3C14 esc.12 (velo y sfx), 3C12 caption tiktok",
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": null
+      },
+      "cambios": {
+        "dura": 4.5
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 8,
+      "quita": [],
+      "por": "corrección del crítico: 3C8 esc.2, 3C14 esc.5, 3C2 esc.8, 3C3 esc.11, 3C14 esc.12 (velo y sfx), 3C12 caption tiktok",
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 5.0
+      },
+      "cambios": {
+        "dur": 2.0
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 12,
+      "quita": [],
+      "por": "corrección del crítico: 3C8 esc.2, 3C14 esc.5, 3C2 esc.8, 3C3 esc.11, 3C14 esc.12 (velo y sfx), 3C12 caption tiktok",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Pero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa.",
+        "final": "El ch'orti' que Ipala perdió todavía se habla en Jocotán."
+      },
+      "cambios": {
+        "texto": "Pero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa.",
+        "final": "El ch'orti' que Ipala perdió todavía se habla en Jocotán."
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 11,
+      "quita": [],
+      "por": "corrección del crítico: 3C8 esc.2, 3C14 esc.5, 3C2 esc.8, 3C3 esc.11, 3C14 esc.12 (velo y sfx), 3C12 caption tiktok",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -89.52,
+          14.68
+        ],
+        "dist_km": 95
+      },
+      "cambios": {
+        "mira": "ipala",
+        "dist_km": 50
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 12,
+      "quita": [],
+      "por": "corrección del crítico: 3C8 esc.2, 3C14 esc.5, 3C2 esc.8, 3C3 esc.11, 3C14 esc.12 (velo y sfx), 3C12 caption tiktok",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "lampara"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": null,
+      "quita": [],
+      "por": "corrección del crítico: 3C8 esc.2, 3C14 esc.5, 3C2 esc.8, 3C3 esc.11, 3C14 esc.12 (velo y sfx), 3C12 caption tiktok",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Idiomas mayas: en Huehuetenango se hablan 9 de los 22 que reconoce Guatemala. ¿Por qué tantos en el occidente y tan pocos en el oriente? El lingüista Terrence Kaufman propuso que el idioma madre de los mayas se habló cerca de Soloma. En el oriente, la colonia trajo encomiendas, epidemias y haciendas, y en 1750 Ipala ya no necesitaba intérprete. #Guatemala #idiomasmayas #historia #Huehuetenango #chorti"
+      },
+      "cambios": {
+        "tiktok": "Idiomas mayas: en Huehuetenango se hablan 9 de los 22 que reconoce Guatemala. ¿Por qué tantos en el occidente y tan pocos en el oriente? El lingüista Terrence Kaufman propuso que el idioma madre de los mayas se habló cerca de Soloma. En el oriente, la colonia trajo encomiendas, epidemias y haciendas, y en 1750 Ipala ya no necesitaba intérprete. El ch'orti' sigue vivo en Jocotán, Camotán y Olopa. #Guatemala #idiomasmayas #historia #Huehuetenango #chorti"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 12,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Pero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa.",
+        "final": "El ch'orti' que Ipala perdió todavía se habla en Jocotán."
+      },
+      "cambios": {
+        "texto": "Pero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa.",
+        "final": "16,663 personas aprendieron a hablar en ch'orti', no en castellano."
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 1,
+      "quita": [],
+      "por": "correcciones del usuario: (b) la cifra 5 sale antes de la escena 2 y la 700 antes de «Y las que…»; (a) marca «Cada color, un idioma» en la cuna; (c) cámara más cerca de los ranchos y de la hacienda en el valle (56–62 s)",
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "hasta cinco veces",
+        "dura": 2.6
+      },
+      "cambios": {
+        "dice": "cambias de idioma hasta cinco veces",
+        "dura": 2.6
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 5,
+      "quita": [
+        "dura"
+      ],
+      "por": "correcciones del usuario: (b) la cifra 5 sale antes de la escena 2 y la 700 antes de «Y las que…»; (a) marca «Cada color, un idioma» en la cuna; (c) cámara más cerca de los ranchos y de la hacienda en el valle (56–62 s)",
+      "elemento": "cifras:0",
+      "antes": {
+        "hasta_dice": null,
+        "dura": 4.5
+      },
+      "cambios": {
+        "hasta_dice": "Y las que"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 5,
+      "quita": [],
+      "por": "correcciones del usuario: (b) la cifra 5 sale antes de la escena 2 y la 700 antes de «Y las que…»; (a) marca «Cada color, un idioma» en la cuna; (c) cámara más cerca de los ranchos y de la hacienda en el valle (56–62 s)",
+      "elemento": "marcas:0",
+      "antes": null,
+      "cambios": {
+        "dice": "dos hablas",
+        "lugar": "cuna.aldea-1",
+        "texto": "Cada color, un idioma"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 7,
+      "quita": [],
+      "por": "correcciones del usuario: (b) la cifra 5 sale antes de la escena 2 y la 700 antes de «Y las que…»; (a) marca «Cada color, un idioma» en la cuna; (c) cámara más cerca de los ranchos y de la hacienda en el valle (56–62 s)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "valle.ranchos",
+        "dist_m": 220,
+        "azimut": 30,
+        "elevacion": 28,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          -30.0,
+          40.0
+        ],
+        "dist_m": 150,
+        "azimut": 30,
+        "elevacion": 28,
+        "mira_lev_m": 2.0
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 8,
+      "quita": [],
+      "por": "correcciones del usuario: (b) la cifra 5 sale antes de la escena 2 y la 700 antes de «Y las que…»; (a) marca «Cada color, un idioma» en la cuna; (c) cámara más cerca de los ranchos y de la hacienda en el valle (56–62 s)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "valle.casa-hacienda",
+        "dist_m": 320,
+        "azimut": 10,
+        "elevacion": 26
+      },
+      "cambios": {
+        "mira": [
+          -35,
+          -44
+        ],
+        "dist_m": 200,
+        "azimut": 10,
+        "elevacion": 26
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 12,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Pero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa.",
+        "final": "16,663 personas aprendieron a hablar en ch'orti', no en castellano."
+      },
+      "cambios": {
+        "texto": "Pero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa.",
+        "final": "16,663 personas aprendieron a hablar en ch'orti', no en castellano."
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 5,
+      "elemento": "cifras:0",
+      "antes": {
+        "hasta_dice": "Y las que"
+      },
+      "cambios": {
+        "hasta_dice": "ya son idiomas distintos"
+      },
+      "quita": [],
+      "por": "corrección (b) del usuario: la cifra 700 sale antes de «Y las que se separaron primero», con margen también con la voz real"
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": null,
+      "quita": [],
+      "por": "m495: captions rehechos desde el guion final; terminan con el cierre elegido c2 (16,663, Censo 2018)",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Idiomas mayas: en Huehuetenango se hablan 9 de los 22 que reconoce Guatemala. ¿Por qué tantos en el occidente y tan pocos en el oriente? El lingüista Terrence Kaufman propuso que el idioma madre de los mayas se habló cerca de Soloma. En el oriente, la colonia trajo encomiendas, epidemias y haciendas, y en 1750 Ipala ya no necesitaba intérprete. El ch'orti' sigue vivo en Jocotán, Camotán y Olopa. #Guatemala #idiomasmayas #historia #Huehuetenango #chorti",
+        "instagram": "Idiomas mayas: en Huehuetenango se hablan 9 de los 22 que reconoce Guatemala.\n\n¿Por qué tantos en el occidente y tan pocos en el oriente? El lingüista Terrence Kaufman propuso que el idioma madre de los mayas se habló cerca de Soloma, y que por los valles de esa sierra se fueron separando.\n\nEn el oriente, la colonia trajo encomiendas, epidemias y haciendas de ganado y añil. En 1750, en Ipala ya no hacía falta intérprete. El ch'orti' sigue vivo en Jocotán, Camotán y Olopa.\n\n#Guatemala #idiomasmayas #historia #Huehuetenango #chorti #Cuchumatanes",
+        "facebook": "¿Por qué hay más idiomas mayas en el occidente de Guatemala que en el oriente?\n\nEn Huehuetenango se hablan 9 de los 22 idiomas mayas. El lingüista Terrence Kaufman propuso que el idioma madre de los mayas se habló cerca de Soloma, en los Cuchumatanes, y que por los valles que bajan de esa tierra alta se fueron separando.\n\nEn el oriente, la colonia trajo encomiendas y epidemias que devastaron a los ch'orti', y crecieron las haciendas de ganado y de añil. En 1750, en Ipala ya no hacía falta intérprete: los indígenas hablaban castellano como si fuera su lengua materna. Pero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa.\n\nFuentes: INE (Censo 2018), ALMG, Universidad del Valle de Guatemala, Castro Ramos (2023).",
+        "shorts": "¿Por qué hay más idiomas mayas en el occidente de Guatemala?\nEn Huehuetenango se hablan 9 de los 22 idiomas mayas. El lingüista Terrence Kaufman propuso que el idioma madre se habló cerca de Soloma; en el oriente, la colonia trajo encomiendas, epidemias y haciendas. #Shorts #Guatemala #idiomasmayas"
+      },
+      "cambios": {
+        "tiktok": "Idiomas mayas: en Huehuetenango se hablan 9 de los 22 que reconoce Guatemala. ¿Por qué tantos en el occidente y tan pocos en el oriente? El lingüista Terrence Kaufman propuso que el idioma madre de los mayas se habló cerca de Soloma. En el oriente, la colonia trajo encomiendas, epidemias y haciendas, y en 1750 Ipala ya no necesitaba intérprete. Pero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa. En el Censo 2018, 16,663 personas aprendieron a hablar en ch'orti', no en castellano. #Guatemala #idiomasmayas #historia #Huehuetenango #chorti",
+        "instagram": "Idiomas mayas: en Huehuetenango se hablan 9 de los 22 que reconoce Guatemala.\n\n¿Por qué tantos en el occidente y tan pocos en el oriente? El lingüista Terrence Kaufman propuso que el idioma madre de los mayas se habló cerca de Soloma, y que por los valles de esa sierra se fueron separando.\n\nEn el oriente, la colonia trajo encomiendas, epidemias y haciendas de ganado y añil. En 1750, en Ipala ya no hacía falta intérprete.\n\nPero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa. En el Censo 2018, 16,663 personas aprendieron a hablar en ch'orti', no en castellano.\n\n#Guatemala #idiomasmayas #historia #Huehuetenango #chorti #Cuchumatanes",
+        "facebook": "¿Por qué hay más idiomas mayas en el occidente de Guatemala que en el oriente?\n\nEn Huehuetenango se hablan 9 de los 22 idiomas mayas. El lingüista Terrence Kaufman propuso que el idioma madre de los mayas se habló cerca de Soloma, en los Cuchumatanes, y que por los valles que bajan de esa tierra alta se fueron separando.\n\nEn el oriente, la colonia trajo encomiendas y epidemias que devastaron a los ch'orti', y crecieron las haciendas de ganado y de añil. En 1750, en Ipala ya no hacía falta intérprete: los indígenas hablaban castellano como si fuera su lengua materna.\n\nPero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa. En el Censo 2018, 16,663 personas de 4 años o más aprendieron a hablar en ch'orti', no en castellano.\n\nFuentes: INE (Censo 2018), ALMG, Universidad del Valle de Guatemala, Castro Ramos (2023).",
+        "shorts": "¿Por qué hay más idiomas mayas en el occidente de Guatemala?\nEn Huehuetenango se hablan 9 de los 22 idiomas mayas. El lingüista Terrence Kaufman propuso que el idioma madre se habló cerca de Soloma; en el oriente, la colonia trajo encomiendas, epidemias y haciendas. Pero el ch'orti' sigue vivo en Jocotán, Camotán y Olopa. En el Censo 2018, 16,663 personas aprendieron a hablar en ch'orti', no en castellano. #Shorts #Guatemala #idiomasmayas"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 7,
+      "quita": [
+        "mira_lev_m"
+      ],
+      "por": "corrección (c) del usuario: valle colonial 56–62 s, la cámara se acerca a los ranchos y a la hacienda (ganado → añil → peones) para que no quede media pantalla de llano",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -30.0,
+          40.0
+        ],
+        "dist_m": 150,
+        "azimut": 30,
+        "elevacion": 28,
+        "mira_lev_m": 2.0
+      },
+      "cambios": {
+        "mira": [
+          -15.0,
+          72.0
+        ],
+        "dist_m": 140,
+        "azimut": 30,
+        "elevacion": 36
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 8,
+      "quita": [],
+      "por": "corrección (c) del usuario: valle colonial 56–62 s, la cámara se acerca a los ranchos y a la hacienda (ganado → añil → peones) para que no quede media pantalla de llano",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -35,
+          -44
+        ],
+        "dist_m": 200,
+        "azimut": 10,
+        "elevacion": 26
+      },
+      "cambios": {
+        "mira": [
+          -40.0,
+          -5.0
+        ],
+        "dist_m": 180,
+        "azimut": 10,
+        "elevacion": 40
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 8,
+      "quita": [
+        "al"
+      ],
+      "por": "corrección (c) del usuario: valle colonial 56–62 s, la cámara se acerca a los ranchos y a la hacienda (ganado → añil → peones) para que no quede media pantalla de llano",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": "fueron obligados",
+        "mira": "valle.obraje",
+        "dist_m": 75,
+        "azimut": 40,
+        "elevacion": 24,
+        "al": "fin"
+      },
+      "cambios": {
+        "dice": "de añil",
+        "mira": "valle.obraje",
+        "dist_m": 130,
+        "azimut": 25,
+        "elevacion": 32
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 8,
+      "quita": [],
+      "por": "corrección (c) del usuario: valle colonial 56–62 s, la cámara se acerca a los ranchos y a la hacienda (ganado → añil → peones) para que no quede media pantalla de llano",
+      "elemento": "camara:2",
+      "antes": null,
+      "cambios": {
+        "dice": "fueron obligados",
+        "mira": "valle.obraje",
+        "azimut": 40,
+        "elevacion": 24,
+        "dist_m": 75,
+        "al": "fin"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 8,
+      "quita": [],
+      "por": "corrección (c) del usuario: la hacienda más cerca al crecer (potreros con ganado y obraje en cuadro)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -40.0,
+          -5.0
+        ],
+        "dist_m": 180,
+        "azimut": 10,
+        "elevacion": 40
+      },
+      "cambios": {
+        "mira": [
+          -30.0,
+          -12.0
+        ],
+        "dist_m": 150,
+        "azimut": 10,
+        "elevacion": 42
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 5,
+      "elemento": "cifras:0",
+      "antes": {
+        "hasta_dice": "ya son idiomas distintos"
+      },
+      "cambios": {
+        "hasta_dice": "ya son"
+      },
+      "quita": [],
+      "por": "corrección (b) del usuario: la 700 se va antes de «Y las que se separaron primero» (con hasta_dice en «idiomas distintos» todavía tocaba la oración siguiente)"
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 7,
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -15.0,
+          72.0
+        ],
+        "dist_m": 140,
+        "azimut": 30,
+        "elevacion": 36
+      },
+      "cambios": {
+        "mira": [
+          -7.5,
+          36.0
+        ],
+        "dist_m": 140,
+        "azimut": 30,
+        "elevacion": 36
+      },
+      "quita": [],
+      "por": "M3D6 en la previa: la fase vaciar (epidemias) en cámara; encuadre #1, misma distancia"
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 11,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 3.6
+      },
+      "cambios": {
+        "dura": 3.5
+      },
+      "quita": [],
+      "por": "M3D5 en la previa: 22,413 sale antes de que entre 21 (una cifra por vez)"
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 11,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 3.5
+      },
+      "cambios": {
+        "dura": 3.3
+      },
+      "quita": [],
+      "por": "M3D5 con la voz real: 22,413 sale antes de que entre 21 (entra 3.4 s después)"
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c2",
+    "por": "usuario"
+  },
+  "id": "video3d-idiomas-mayas-occidente-oriente",
+  "slug": "idiomas-mayas-occidente-oriente",
+  "tema": "¿Por qué hay más idiomas mayas en el occidente que en el oriente?",
+  "fecha": "2026-12-07",
+  "paleta": "maiz",
+  "musica": "corrupcion-desenlace",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 98.5,
+  "creditos_voz": 1522.85
+}

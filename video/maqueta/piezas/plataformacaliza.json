@@ -1,0 +1,132 @@
+{
+ "tipo": "plataformacaliza",
+ "clase": "pieza",
+ "cuando": "corte genérico: capas de caliza de un mar que emergen, una falla de rumbo y un bloque que sube como meseta frente a una llanura baja",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en un esquema liso y sin ambiente en 1 km × tamano a la redonda. Publica los lugares falla, bloque, escalon, llanura, mar, caverna y centro (con su lev en el estado de hoy: «bloque» y «escalon» quedan arriba, con el bloque alzado)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 90,
+   "descripcion": "hacia dónde va el corte, del sur (la falla) al norte (la llanura), en grados (0 = este, 90 = norte). La cara del frente (las capas, la caverna, las grietas) se ve con azimut = rumbo (el sur a la izquierda); de tres cuartos, azimut = rumbo + 20; elevación 15–30°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = bloque de 1.9 km de largo, 0.76 km de ancho; la pila de capas 220 m sobre un basamento de 260 m: una maqueta, no a escala). Todo el bloque en 9:16: mira «<id>.centro», dist_m ≈ 4300 × tamano, elevación ≈ 20°; la fase «mar» de cerca: mira «<id>.mar», dist_m ≈ 2600 × tamano; la caverna y las grietas: mira «<id>.caverna», dist_m ≈ 900 × tamano, elevación ≈ 8°"
+  },
+  "capas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    3,
+    8
+   ],
+   "defecto": 5,
+   "descripcion": "cuántas capas de caliza se dibujan en la pila (genéricas: ni el número ni el grosor son un dato); con la fase «mar» se apilan una a una"
+  },
+  "alto_bloque": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.3,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "cuánto sube el bloque con la fase «levantar» (1 = 620 m de maqueta; ilustrativo, sin cifra en pantalla)"
+  },
+  "selva": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.85,
+   "descripcion": "cuánta selva genérica de hoja ancha (con algunas palmas) cubre la llanura, el sur y el bloque antes de subir (0 = el suelo pelado)"
+  },
+  "vegetacion_meseta": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "cuántos manchones de pino hay en el bloque alzado, entre el pasto bajo y las rocas claras (0 = solo pasto y rocas)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: las lomas, la selva, los pinos, las rocas, el sedimento y las gotas"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "ejemplo": {
+  "id": "plataforma",
+  "tipo": "plataformacaliza",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 90,
+  "tamano": 1,
+  "capas": 5,
+  "alto_bloque": 0.8,
+  "selva": 0.85,
+  "vegetacion_meseta": 0.6,
+  "semilla": 1
+ },
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "centro",
+  "azimut": 110,
+  "elevacion": 18,
+  "dist": 3700
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la pila de capas de caliza horizontales en el canto (dos tonos que alternan) sobre un basamento oscuro, con un suelo delgado y pedregoso arriba",
+  "la falla de rumbo al sur: su traza oscura en la tapa y el escalón que dejan sus dos lados al correr",
+  "el bloque al norte de la falla que sube rígido con las mismas capas: arriba pasto bajo, rocas claras y manchones de pino",
+  "la llanura baja con lomas suaves y selva genérica de hoja ancha con algunas palmas, y dos o tres dolinas sin ríos",
+  "en la cara del frente, una caverna en corte con su techo hundido (la dolina), bloques caídos y agua en el fondo",
+  "grietas en el canto por donde baja el agua",
+  "el mar poco hondo translúcido sobre la pila mientras se depositan las capas, con el sedimento que cae",
+  "flechas de convención: los dos lados de la falla en sentidos opuestos y el bloque que sube"
+ ],
+ "animado": "fases que mueve el evento `fase` (la fase manda; sin ninguna, el estado de hoy; una fase antes de la primera con evento arranca hecha, una después de la última queda sin hacer): mar (las capas se apilan una a una bajo el agua y el sedimento cae), emerger (el agua baja a pasos, intermitente, y aparecen el suelo, las lomas, las dolinas, la caverna y la selva), deslizar (el sur corre hacia el frente y el norte hacia el fondo, paralelos a la falla, con flechas mientras corren) y levantar (el bloque sube con sus capas, el basamento se estira, la llanura queda abajo y su cubierta pasa de selva a pasto con pinos; flechas hacia arriba mientras sube). Siempre: las gotas bajan por las grietas y caen del techo hundido al agua de la caverna; el mar ondula (todo función de t). Sin luces: de noche se lee por la hora del estilo",
+ "gente": false,
+ "distancia_m": [
+  700,
+  5200
+ ],
+ "caja_m": [
+  1900,
+  760,
+  1150
+ ]
+}

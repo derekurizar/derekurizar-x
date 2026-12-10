@@ -1,7 +1,7 @@
 {
  "tipo": "edificios",
  "clase": "pieza",
- "cuando": "los edificios extruidos con su altura (una ciudad de bloques); uno se puede destacar o resaltar",
+ "cuando": "los edificios de OSM: en bloques o, con `vestido`, con oficio (núcleo blanco de teja, portales y torres; afuera tonos y techos con equipos)",
  "parametros": {
   "altura_min_m": {
    "tipo": "numero",
@@ -28,11 +28,143 @@
    "tipo": "lista_objetos",
    "requerido": false,
    "campos": {
-    "lugar": {"tipo": "lugar", "requerido": false, "descripcion": "el centro de la zona redonda: un lugar del set o [lon, lat] (con radio_m)"},
-    "radio_m": {"tipo": "numero", "requerido": false, "rango": [1, 5000], "descripcion": "radio de la zona redonda en metros (por defecto 25)"},
-    "poligono": {"tipo": "lugares", "requerido": false, "min": 3, "descripcion": "o la zona como polígono: ≥ 3 lugares o [lon, lat]"}
+    "lugar": {
+     "tipo": "lugar",
+     "requerido": false,
+     "descripcion": "el centro de la zona redonda: un lugar del set o [lon, lat] (con radio_m)"
+    },
+    "radio_m": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      1,
+      5000
+     ],
+     "descripcion": "radio de la zona redonda en metros (por defecto 25)"
+    },
+    "poligono": {
+     "tipo": "lugares",
+     "requerido": false,
+     "min": 3,
+     "descripcion": "o la zona como polígono: ≥ 3 lugares o [lon, lat]"
+    }
    },
    "descripcion": "zonas de las que se sacan los edificios (otra pieza ocupa ese lugar: un cristal, una plaza): [{\"lugar\": …, \"radio_m\": 40} | {\"poligono\": [lugar o [lon, lat], …]}]; sale el que tiene un vértice o su centro adentro"
+  },
+  "vestido": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "bloque",
+    "vernaculo",
+    "mixto"
+   ],
+   "defecto": "bloque",
+   "descripcion": "cómo se visten las huellas de OSM (las mismas, sin quitar ni inventar): «bloque» = prismas de techo plano (lo de siempre); «vernaculo» = todas con muros blanco lechoso, teja a dos o cuatro aguas, ventanas sueltas con marco y puertas; «mixto» = vernáculo dentro de `nucleo` y, afuera, teja en los chicos y techo plano con parapeto en los grandes (se llama `vestido` y no `estilo`: `estilo` es el del video, M3D8)"
+  },
+  "nucleo": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "el centro del núcleo vernáculo (con `vestido: mixto`, obligatorio)"
+  },
+  "nucleo_radio_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    50,
+    600
+   ],
+   "defecto": 220,
+   "descripcion": "radio del núcleo en metros (el edificio entra si su centro cae adentro)"
+  },
+  "techos_teja_area_max_m2": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    5000
+   ],
+   "defecto": 400,
+   "descripcion": "fuera del núcleo (vestido mixto), lleva techo de teja el edificio de planta menor a esto; los mayores, techo plano con parapeto"
+  },
+  "tono_variado": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto varía el tono de muros y techos planos de un edificio a otro (fuera del núcleo; 0 = todos el mismo)"
+  },
+  "portales": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "en el núcleo, los lados de ≥ 5 m que dan a una vía peatonal de OSM (a ≤ 15 m, sin otro edificio en medio) llevan portal: columnas a 2.6 m, viga, tejadillo y vitrinas; de noche, sus lámparas"
+  },
+  "torres": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    0.3
+   ],
+   "defecto": 0,
+   "descripcion": "fracción de los edificios del núcleo (de ≥ 80 m²) con una torre (campanario con chapitel de teja) o un cupulín que sobresale del perfil de techos"
+  },
+  "equipos_techo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "los techos planos de ≥ 250 m² llevan tanques, equipos y una caseta"
+  },
+  "niveles_visuales": {
+   "tipo": "lista_numeros",
+   "requerido": false,
+   "rango": [
+    1,
+    8
+   ],
+   "min": 2,
+   "descripcion": "[mín, máx] niveles a ojo para los edificios del núcleo que en OSM no traen altura (la de defecto); sin rótulo ni cifra: es aspecto, no dato"
+  },
+  "sin_subir": {
+   "tipo": "lista_objetos",
+   "requerido": false,
+   "campos": {
+    "lugar": {
+     "tipo": "lugar",
+     "requerido": false,
+     "descripcion": "el centro de la zona redonda: un lugar del set o [lon, lat] (con radio_m)"
+    },
+    "radio_m": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      1,
+      5000
+     ],
+     "descripcion": "radio de la zona redonda en metros (por defecto 25)"
+    },
+    "poligono": {
+     "tipo": "lugares",
+     "requerido": false,
+     "min": 3,
+     "descripcion": "o la zona como polígono: ≥ 3 lugares o [lon, lat]"
+    }
+   },
+   "descripcion": "zonas donde `niveles_visuales` NO sube los edificios (quedan con la altura de OSM): el que hace de primer plano en una toma de cerca y tapa lo que se mira (M3D18); [{\"lugar\": …, \"radio_m\": 30} | {\"poligono\": […]}]; sale el que tiene un vértice o su centro adentro"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    9999
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo del oficio (tonos, aguas, torres, equipos)"
   }
  },
  "escalas": [
@@ -47,19 +179,41 @@
  ],
  "ejemplo": {
   "id": "edificios",
-  "tipo": "edificios"
+  "tipo": "edificios",
+  "vestido": "vernaculo",
+  "portales": true,
+  "torres": 0.15,
+  "tono_variado": 0.5,
+  "equipos_techo": true,
+  "niveles_visuales": [
+   2,
+   4
+  ],
+  "semilla": 3
  },
  "nivel": "fondo",
  "contiene": [
   "los edificios de OSM extruidos con su altura",
   "fachadas con filas de ventanas por piso y antepecho (≥ 7 m o ≥ 400 m²)",
   "parapeto alrededor del techo",
-  "ventanas encendidas de noche"
+  "ventanas encendidas de noche",
+  "con vestido vernaculo|mixto: techos de teja a dos o cuatro aguas según la forma de la huella",
+  "muros blanco lechoso con zócalo de piedra, sombra del alero, ventanas sueltas con marco y dintel, puertas de madera",
+  "portales con columnas, viga y tejadillo en los lados que dan a vías peatonales; vitrinas",
+  "torres con campanario y chapitel, y cupulines con linternilla",
+  "fuera del núcleo: un tono por edificio, techos planos de concreto con parapeto, tanques, equipos y casetas",
+  "de noche: ventanas, vitrinas y lámparas de los portales encendidas"
  ],
  "animado": false,
  "gente": false,
  "distancia_m": [
   40,
-  1500
- ]
+  2600
+ ],
+ "camara_prueba": {
+  "mira": "torre",
+  "azimut": 30,
+  "elevacion": 28,
+  "dist": 420
+ }
 }

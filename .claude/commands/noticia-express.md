@@ -4,6 +4,8 @@ description: Un hecho que acaba de pasar (un temblor, una ley recién aprobada, 
 
 # /noticia-express $ARGUMENTS
 
+**Las decisiones del usuario se preguntan con AskUserQuestion** (`referencias/fragmentos/preguntas.md`; usuario, 2026-12-07): el texto previo da las rutas, lo comprobado y la recomendación; la decisión va en la herramienta, nunca en una lista que termina en «dime cuál».
+
 - `anuncio:…`: este flujo **nunca** lleva anuncio (videos de menos de 60 s); si lo piden, dilo y sigue sin él.
 
 Guía completa: `referencias/flujo-express.md` (léela antes de empezar). Es el modo `express` de `/video-3d`

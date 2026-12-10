@@ -14,8 +14,9 @@ centro que la pieza.
 - `ancho_m` (metros reales): el ancho del frente cuando llega al pueblo; en la ladera va de 0.35 a 0.65 de eso.
 - `cubre` (0–1): qué tanto del pueblo tapa el lóbulo: 0 = solo la franja de `ancho_m`; 1 = hasta LOBULO m del eje.
 - `frente(x)` (la MISMA cuenta en alud.js): dónde va el frente (m locales desde el inicio) en la fracción x de `dur`.
+- `bloques` y `deposito` (2026-12-05): los bloques y troncos que quedan sobre el depósito y su tono (café o arena).
 Resuelto: {pieza, fx, fy, rumbo, tamano, semilla, k, camino [[u, v, s]], s_pie, s_hacia, s_fin, s_tope, hw0, lobulo,
-lr, arboles}."""
+lr, arboles, casas, bloques, deposito}."""
 import math
 
 LOBULO = 175.0      # m locales: con cubre = 1, el lodo llega hasta aquí a cada lado del eje (el pueblo entero)
@@ -111,7 +112,8 @@ def resolver(e, X, que):
             "camino": [[round(u, 2), round(v, 2), round(s, 2)] for (u, v), s in zip(pts, S)],
             "s_pie": round(s_pie, 2), "s_hacia": round(s_hacia, 2), "s_fin": round(s_fin, 2), "s_tope": round(s_tope, 2),
             "hw0": round(ancho_l / 2, 2), "lobulo": round(lob, 2), "lr": round(lr, 2),
-            "arboles": int(e.get("arboles", 12)), "casas": e.get("casas") is True}
+            "arboles": int(e.get("arboles", 12)), "casas": e.get("casas") is True,
+            "bloques": int(e.get("bloques", 36)), "deposito": str(e.get("deposito", "cafe"))}
 
 
 def _mundo(e, u, v):

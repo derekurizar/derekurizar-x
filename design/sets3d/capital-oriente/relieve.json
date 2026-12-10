@@ -1,0 +1,52 @@
+{
+ "set": "capital-oriente",
+ "archivo": "relieve.png",
+ "ancho": 512,
+ "alto": 420,
+ "caja": {
+  "lon_min": -90.535,
+  "lon_max": -90.44,
+  "lat_min": 14.57,
+  "lat_max": 14.646
+ },
+ "desfase_m": 8000,
+ "codificacion": "altura_m = R*256 + G - desfase_m; fila 0 = norte; la celda es el centro de su casilla",
+ "min_m": 1334,
+ "max_m": 1947,
+ "proyeccion": {
+  "lon0": -90.4875,
+  "lat0": 14.608,
+  "km_lon": 107.7215,
+  "km_lat": 110.574,
+  "m_lon": 107721.47,
+  "m_lat": 110574.0
+ },
+ "muestras": [
+  [
+   73,
+   84,
+   1510
+  ],
+  [
+   256,
+   210,
+   1500
+  ],
+  [
+   384,
+   140,
+   1536
+  ],
+  [
+   170,
+   336,
+   1517
+  ],
+  [
+   507,
+   4,
+   1438
+  ]
+ ],
+ "base_m": 1334
+}

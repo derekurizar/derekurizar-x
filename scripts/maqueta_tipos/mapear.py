@@ -1,12 +1,14 @@
-"""Evento «mapear»: lo que le pasa al mapa de un dato (pieza mapadato). Resuelto: {pieza, accion, unidades: [ids en el
+"""Evento «mapear»: lo que le pasa al mapa de un dato (pieza mapadato) o al de una ubicación (pieza ubicacion: solo encender). Resuelto: {pieza, accion, unidades: [ids en el
 orden en que entran], orden, km}. `peores: N` / `mejores: N` se vuelven la lista de esas unidades por puesto."""
 from maqueta_tipos import mapadato as MD
 
 
 def _pieza(e, X, que):
     pz = X.por_id.get(e["pieza"]) or next((p for p in X.piezas if p["id"] == e["pieza"]), None)
-    if not pz or pz.get("tipo") != "mapadato":
-        raise X.m3.Falla("M3D2", "%s: «%s» no es una pieza mapadato" % (que, e["pieza"]))
+    if not pz or pz.get("tipo") not in ("mapadato", "ubicacion"):
+        raise X.m3.Falla("M3D2", "%s: «%s» no es una pieza mapadato ni ubicacion" % (que, e["pieza"]))
+    if pz["tipo"] == "ubicacion" and e.get("accion") not in ("encender", "restaurar"):
+        raise X.m3.Falla("M3D2", "%s: en una pieza ubicacion, mapear solo enciende su departamento (accion encender) o restaura" % que)
     return pz
 
 

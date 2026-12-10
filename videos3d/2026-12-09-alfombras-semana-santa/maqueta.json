@@ -1,0 +1,3239 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "color",
+  "paleta": "jacaranda",
+  "fps": 30,
+  "duracion_s": 141.5667,
+  "protagonista": "alfombra",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "",
+        "texto": "12 horas de trabajo, deshechas al paso",
+        "hasta": 4.6667,
+        "sello": {
+          "texto": "Parte 2 de 3",
+          "nota": "Empieza por la Parte 1 · fijada en mi perfil",
+          "hasta": 3.3
+        }
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "12",
+        "rotulo": "horas de trabajo",
+        "fuente": "Prensa Libre",
+        "t": 3.3333,
+        "hasta": 5.9333
+      },
+      {
+        "valor": "2022",
+        "rotulo": "patrimonio inmaterial de la humanidad",
+        "fuente": "Unesco",
+        "t": 10.7,
+        "hasta": 20.1
+      },
+      {
+        "valor": "4",
+        "rotulo": "horas de boceto",
+        "fuente": "AGN",
+        "t": 28.9,
+        "hasta": 30.7
+      },
+      {
+        "valor": "2",
+        "rotulo": "horas más de calado",
+        "fuente": "AGN",
+        "t": 31.2667,
+        "hasta": 34.4667
+      },
+      {
+        "valor": "Q60",
+        "rotulo": "un molde de centro",
+        "fuente": "Prensa Libre",
+        "t": 34.6667,
+        "hasta": 37.2667
+      },
+      {
+        "valor": "7",
+        "rotulo": "horas, un molde complicado",
+        "fuente": "Prensa Libre",
+        "t": 37.6,
+        "hasta": 40.7
+      },
+      {
+        "valor": "10",
+        "rotulo": "meses al año, dicen dos molderos",
+        "fuente": "AGN · Prensa Libre",
+        "t": 41.3333,
+        "hasta": 44.3333
+      },
+      {
+        "valor": "32",
+        "rotulo": "metros de largo por cuatro de ancho",
+        "fuente": "Prensa Libre",
+        "t": 53.6667,
+        "hasta": 56.6667
+      },
+      {
+        "valor": "25",
+        "rotulo": "sacos de aserrín, y diez de arena",
+        "fuente": "Prensa Libre",
+        "t": 57.2667,
+        "hasta": 60.2667
+      },
+      {
+        "valor": "3.5 km",
+        "rotulo": "por dos metros de ancho",
+        "t": 106.3333,
+        "hasta": 109.1333
+      },
+      {
+        "valor": "10:00",
+        "rotulo": "empieza el trabajo",
+        "t": 110.4667,
+        "hasta": 113.8333
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.105
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.148,
+        "end": 0.771
+      },
+      {
+        "text": "una",
+        "start": 0.824,
+        "end": 0.982
+      },
+      {
+        "text": "procesión",
+        "start": 1.024,
+        "end": 1.605
+      },
+      {
+        "text": "deshace",
+        "start": 1.657,
+        "end": 2.058
+      },
+      {
+        "text": "a",
+        "start": 2.09,
+        "end": 2.111
+      },
+      {
+        "text": "su",
+        "start": 2.153,
+        "end": 2.269
+      },
+      {
+        "text": "paso",
+        "start": 2.343,
+        "end": 2.638
+      },
+      {
+        "text": "una",
+        "start": 2.723,
+        "end": 2.892
+      },
+      {
+        "text": "alfombra",
+        "start": 2.913,
+        "end": 3.388
+      },
+      {
+        "text": "de",
+        "start": 3.441,
+        "end": 3.515
+      },
+      {
+        "text": "doce",
+        "start": 3.599,
+        "end": 3.937
+      },
+      {
+        "text": "horas.",
+        "start": 3.979,
+        "end": 4.506
+      },
+      {
+        "text": "Esa",
+        "start": 4.815,
+        "end": 5.079
+      },
+      {
+        "text": "alfombra",
+        "start": 5.099,
+        "end": 5.521
+      },
+      {
+        "text": "de",
+        "start": 5.564,
+        "end": 5.617
+      },
+      {
+        "text": "aserrín",
+        "start": 5.659,
+        "end": 6.113
+      },
+      {
+        "text": "se",
+        "start": 6.197,
+        "end": 6.313
+      },
+      {
+        "text": "tiende",
+        "start": 6.387,
+        "end": 6.714
+      },
+      {
+        "text": "para",
+        "start": 6.767,
+        "end": 6.936
+      },
+      {
+        "text": "que",
+        "start": 6.989,
+        "end": 7.062
+      },
+      {
+        "text": "la",
+        "start": 7.105,
+        "end": 7.169
+      },
+      {
+        "text": "pisen.",
+        "start": 7.221,
+        "end": 7.78
+      },
+      {
+        "text": "¿Para",
+        "start": 8.129,
+        "end": 8.445
+      },
+      {
+        "text": "qué",
+        "start": 8.488,
+        "end": 8.572
+      },
+      {
+        "text": "tanto",
+        "start": 8.635,
+        "end": 8.868
+      },
+      {
+        "text": "trabajo,",
+        "start": 8.909,
+        "end": 9.342
+      },
+      {
+        "text": "entonces?",
+        "start": 9.363,
+        "end": 10.102
+      },
+      {
+        "text": "Desde",
+        "start": 10.641,
+        "end": 10.905
+      },
+      {
+        "text": "dos",
+        "start": 10.948,
+        "end": 11.074
+      },
+      {
+        "text": "mil",
+        "start": 11.138,
+        "end": 11.274
+      },
+      {
+        "text": "veintidós,",
+        "start": 11.317,
+        "end": 11.971
+      },
+      {
+        "text": "la",
+        "start": 12.034,
+        "end": 12.119
+      },
+      {
+        "text": "Semana",
+        "start": 12.171,
+        "end": 12.467
+      },
+      {
+        "text": "Santa",
+        "start": 12.519,
+        "end": 12.816
+      },
+      {
+        "text": "de",
+        "start": 12.858,
+        "end": 12.921
+      },
+      {
+        "text": "Guatemala",
+        "start": 12.963,
+        "end": 13.565
+      },
+      {
+        "text": "es",
+        "start": 13.618,
+        "end": 13.691
+      },
+      {
+        "text": "patrimonio",
+        "start": 13.744,
+        "end": 14.293
+      },
+      {
+        "text": "cultural",
+        "start": 14.335,
+        "end": 14.82
+      },
+      {
+        "text": "inmaterial",
+        "start": 14.884,
+        "end": 15.443
+      },
+      {
+        "text": "de",
+        "start": 15.496,
+        "end": 15.549
+      },
+      {
+        "text": "la",
+        "start": 15.591,
+        "end": 15.633
+      },
+      {
+        "text": "humanidad,",
+        "start": 15.665,
+        "end": 16.319
+      },
+      {
+        "text": "y",
+        "start": 16.478,
+        "end": 16.541
+      },
+      {
+        "text": "la",
+        "start": 16.604,
+        "end": 16.657
+      },
+      {
+        "text": "Unesco",
+        "start": 16.699,
+        "end": 17.027
+      },
+      {
+        "text": "nombra",
+        "start": 17.11,
+        "end": 17.407
+      },
+      {
+        "text": "entre",
+        "start": 17.438,
+        "end": 17.618
+      },
+      {
+        "text": "sus",
+        "start": 17.649,
+        "end": 17.787
+      },
+      {
+        "text": "prácticas",
+        "start": 17.829,
+        "end": 18.346
+      },
+      {
+        "text": "los",
+        "start": 18.419,
+        "end": 18.578
+      },
+      {
+        "text": "tapices",
+        "start": 18.63,
+        "end": 19.095
+      },
+      {
+        "text": "de",
+        "start": 19.138,
+        "end": 19.2
+      },
+      {
+        "text": "flores.",
+        "start": 19.243,
+        "end": 19.929
+      },
+      {
+        "text": "Esta",
+        "start": 20.367,
+        "end": 20.599
+      },
+      {
+        "text": "tradición",
+        "start": 20.641,
+        "end": 21.169
+      },
+      {
+        "text": "se",
+        "start": 21.232,
+        "end": 21.306
+      },
+      {
+        "text": "ve",
+        "start": 21.359,
+        "end": 21.443
+      },
+      {
+        "text": "en",
+        "start": 21.464,
+        "end": 21.507
+      },
+      {
+        "text": "las",
+        "start": 21.559,
+        "end": 21.665
+      },
+      {
+        "text": "calles",
+        "start": 21.718,
+        "end": 22.024
+      },
+      {
+        "text": "de",
+        "start": 22.066,
+        "end": 22.119
+      },
+      {
+        "text": "Antigua",
+        "start": 22.15,
+        "end": 22.583
+      },
+      {
+        "text": "Guatemala",
+        "start": 22.615,
+        "end": 23.142
+      },
+      {
+        "text": "y",
+        "start": 23.185,
+        "end": 23.206
+      },
+      {
+        "text": "de",
+        "start": 23.269,
+        "end": 23.322
+      },
+      {
+        "text": "la",
+        "start": 23.364,
+        "end": 23.417
+      },
+      {
+        "text": "capital.",
+        "start": 23.459,
+        "end": 24.114
+      },
+      {
+        "text": "Todo",
+        "start": 24.475,
+        "end": 24.706
+      },
+      {
+        "text": "empieza",
+        "start": 24.749,
+        "end": 25.255
+      },
+      {
+        "text": "en",
+        "start": 25.297,
+        "end": 25.35
+      },
+      {
+        "text": "un",
+        "start": 25.414,
+        "end": 25.477
+      },
+      {
+        "text": "taller.",
+        "start": 25.53,
+        "end": 26.057
+      },
+      {
+        "text": "Un",
+        "start": 26.279,
+        "end": 26.427
+      },
+      {
+        "text": "moldero",
+        "start": 26.469,
+        "end": 26.902
+      },
+      {
+        "text": "cuenta",
+        "start": 26.965,
+        "end": 27.25
+      },
+      {
+        "text": "que",
+        "start": 27.293,
+        "end": 27.355
+      },
+      {
+        "text": "dibuja",
+        "start": 27.398,
+        "end": 27.767
+      },
+      {
+        "text": "el",
+        "start": 27.788,
+        "end": 27.831
+      },
+      {
+        "text": "boceto",
+        "start": 27.873,
+        "end": 28.274
+      },
+      {
+        "text": "en",
+        "start": 28.326,
+        "end": 28.369
+      },
+      {
+        "text": "cartón",
+        "start": 28.422,
+        "end": 28.781
+      },
+      {
+        "text": "en",
+        "start": 28.823,
+        "end": 28.865
+      },
+      {
+        "text": "unas",
+        "start": 28.928,
+        "end": 29.097
+      },
+      {
+        "text": "cuatro",
+        "start": 29.161,
+        "end": 29.572
+      },
+      {
+        "text": "horas.",
+        "start": 29.594,
+        "end": 30.047
+      },
+      {
+        "text": "Después,",
+        "start": 30.395,
+        "end": 30.986
+      },
+      {
+        "text": "tarda",
+        "start": 31.145,
+        "end": 31.451
+      },
+      {
+        "text": "dos",
+        "start": 31.504,
+        "end": 31.725
+      },
+      {
+        "text": "más",
+        "start": 31.831,
+        "end": 32.063
+      },
+      {
+        "text": "en",
+        "start": 32.115,
+        "end": 32.168
+      },
+      {
+        "text": "calarlo.",
+        "start": 32.221,
+        "end": 32.834
+      },
+      {
+        "text": "Un",
+        "start": 33.207,
+        "end": 33.365
+      },
+      {
+        "text": "molde",
+        "start": 33.397,
+        "end": 33.661
+      },
+      {
+        "text": "de",
+        "start": 33.703,
+        "end": 33.777
+      },
+      {
+        "text": "centro",
+        "start": 33.819,
+        "end": 34.231
+      },
+      {
+        "text": "puede",
+        "start": 34.272,
+        "end": 34.473
+      },
+      {
+        "text": "costar",
+        "start": 34.516,
+        "end": 34.842
+      },
+      {
+        "text": "sesenta",
+        "start": 34.906,
+        "end": 35.487
+      },
+      {
+        "text": "quetzales,",
+        "start": 35.54,
+        "end": 36.225
+      },
+      {
+        "text": "y",
+        "start": 36.447,
+        "end": 36.5
+      },
+      {
+        "text": "uno",
+        "start": 36.552,
+        "end": 36.669
+      },
+      {
+        "text": "complicado",
+        "start": 36.711,
+        "end": 37.26
+      },
+      {
+        "text": "puede",
+        "start": 37.312,
+        "end": 37.513
+      },
+      {
+        "text": "llevar",
+        "start": 37.534,
+        "end": 37.777
+      },
+      {
+        "text": "siete",
+        "start": 37.841,
+        "end": 38.104
+      },
+      {
+        "text": "horas.",
+        "start": 38.146,
+        "end": 38.621
+      },
+      {
+        "text": "Quienes",
+        "start": 39.086,
+        "end": 39.35
+      },
+      {
+        "text": "los",
+        "start": 39.381,
+        "end": 39.497
+      },
+      {
+        "text": "hacen",
+        "start": 39.561,
+        "end": 39.846
+      },
+      {
+        "text": "dicen",
+        "start": 39.909,
+        "end": 40.172
+      },
+      {
+        "text": "que",
+        "start": 40.226,
+        "end": 40.289
+      },
+      {
+        "text": "trabajan",
+        "start": 40.331,
+        "end": 40.774
+      },
+      {
+        "text": "en",
+        "start": 40.827,
+        "end": 40.891
+      },
+      {
+        "text": "ellos",
+        "start": 40.975,
+        "end": 41.228
+      },
+      {
+        "text": "unos",
+        "start": 41.334,
+        "end": 41.534
+      },
+      {
+        "text": "diez",
+        "start": 41.598,
+        "end": 41.861
+      },
+      {
+        "text": "meses",
+        "start": 41.967,
+        "end": 42.305
+      },
+      {
+        "text": "al",
+        "start": 42.368,
+        "end": 42.442
+      },
+      {
+        "text": "año.",
+        "start": 42.473,
+        "end": 42.885
+      },
+      {
+        "text": "El",
+        "start": 43.3,
+        "end": 43.416
+      },
+      {
+        "text": "aserrín",
+        "start": 43.48,
+        "end": 43.817
+      },
+      {
+        "text": "se",
+        "start": 43.87,
+        "end": 43.955
+      },
+      {
+        "text": "cierne",
+        "start": 43.997,
+        "end": 44.44
+      },
+      {
+        "text": "y",
+        "start": 44.483,
+        "end": 44.515
+      },
+      {
+        "text": "se",
+        "start": 44.588,
+        "end": 44.683
+      },
+      {
+        "text": "tiñe",
+        "start": 44.746,
+        "end": 45.074
+      },
+      {
+        "text": "con",
+        "start": 45.115,
+        "end": 45.243
+      },
+      {
+        "text": "anilina,",
+        "start": 45.295,
+        "end": 45.918
+      },
+      {
+        "text": "agua",
+        "start": 46.214,
+        "end": 46.477
+      },
+      {
+        "text": "caliente",
+        "start": 46.519,
+        "end": 47.068
+      },
+      {
+        "text": "y",
+        "start": 47.121,
+        "end": 47.142
+      },
+      {
+        "text": "sal,",
+        "start": 47.226,
+        "end": 47.691
+      },
+      {
+        "text": "que",
+        "start": 47.723,
+        "end": 47.807
+      },
+      {
+        "text": "fija",
+        "start": 47.881,
+        "end": 48.124
+      },
+      {
+        "text": "el",
+        "start": 48.145,
+        "end": 48.197
+      },
+      {
+        "text": "color.",
+        "start": 48.25,
+        "end": 48.789
+      },
+      {
+        "text": "La",
+        "start": 49.233,
+        "end": 49.455
+      },
+      {
+        "text": "familia",
+        "start": 49.497,
+        "end": 49.803
+      },
+      {
+        "text": "Montiel",
+        "start": 49.845,
+        "end": 50.215
+      },
+      {
+        "text": "tiende",
+        "start": 50.3,
+        "end": 50.584
+      },
+      {
+        "text": "la",
+        "start": 50.627,
+        "end": 50.69
+      },
+      {
+        "text": "suya",
+        "start": 50.732,
+        "end": 50.996
+      },
+      {
+        "text": "en",
+        "start": 51.028,
+        "end": 51.081
+      },
+      {
+        "text": "la",
+        "start": 51.143,
+        "end": 51.207
+      },
+      {
+        "text": "Calle",
+        "start": 51.26,
+        "end": 51.534
+      },
+      {
+        "text": "Ancha",
+        "start": 51.598,
+        "end": 51.925
+      },
+      {
+        "text": "de",
+        "start": 51.967,
+        "end": 52.02
+      },
+      {
+        "text": "los",
+        "start": 52.061,
+        "end": 52.178
+      },
+      {
+        "text": "Herreros,",
+        "start": 52.241,
+        "end": 52.843
+      },
+      {
+        "text": "en",
+        "start": 52.917,
+        "end": 53.022
+      },
+      {
+        "text": "Antigua:",
+        "start": 53.075,
+        "end": 53.709
+      },
+      {
+        "text": "treinta",
+        "start": 53.93,
+        "end": 54.247
+      },
+      {
+        "text": "y",
+        "start": 54.279,
+        "end": 54.3
+      },
+      {
+        "text": "dos",
+        "start": 54.352,
+        "end": 54.5
+      },
+      {
+        "text": "metros",
+        "start": 54.563,
+        "end": 54.87
+      },
+      {
+        "text": "de",
+        "start": 54.911,
+        "end": 54.964
+      },
+      {
+        "text": "largo",
+        "start": 55.007,
+        "end": 55.291
+      },
+      {
+        "text": "por",
+        "start": 55.355,
+        "end": 55.481
+      },
+      {
+        "text": "cuatro",
+        "start": 55.545,
+        "end": 55.882
+      },
+      {
+        "text": "de",
+        "start": 55.935,
+        "end": 56.01
+      },
+      {
+        "text": "ancho.",
+        "start": 56.062,
+        "end": 56.548
+      },
+      {
+        "text": "Usa",
+        "start": 56.949,
+        "end": 57.181
+      },
+      {
+        "text": "unos",
+        "start": 57.286,
+        "end": 57.466
+      },
+      {
+        "text": "veinticinco",
+        "start": 57.519,
+        "end": 58.078
+      },
+      {
+        "text": "sacos",
+        "start": 58.141,
+        "end": 58.416
+      },
+      {
+        "text": "de",
+        "start": 58.448,
+        "end": 58.49
+      },
+      {
+        "text": "aserrín",
+        "start": 58.521,
+        "end": 58.859
+      },
+      {
+        "text": "de",
+        "start": 58.891,
+        "end": 58.964
+      },
+      {
+        "text": "pino",
+        "start": 59.007,
+        "end": 59.355
+      },
+      {
+        "text": "y",
+        "start": 59.651,
+        "end": 59.714
+      },
+      {
+        "text": "unos",
+        "start": 59.788,
+        "end": 59.957
+      },
+      {
+        "text": "diez",
+        "start": 60.01,
+        "end": 60.294
+      },
+      {
+        "text": "de",
+        "start": 60.358,
+        "end": 60.421
+      },
+      {
+        "text": "arena",
+        "start": 60.463,
+        "end": 60.695
+      },
+      {
+        "text": "blanca,",
+        "start": 60.738,
+        "end": 61.255
+      },
+      {
+        "text": "cernida",
+        "start": 61.297,
+        "end": 61.835
+      },
+      {
+        "text": "y",
+        "start": 61.878,
+        "end": 61.91
+      },
+      {
+        "text": "pintada.",
+        "start": 61.962,
+        "end": 62.648
+      },
+      {
+        "text": "El",
+        "start": 63.133,
+        "end": 63.259
+      },
+      {
+        "text": "método",
+        "start": 63.312,
+        "end": 63.597
+      },
+      {
+        "text": "se",
+        "start": 63.65,
+        "end": 63.714
+      },
+      {
+        "text": "repite",
+        "start": 63.766,
+        "end": 64.115
+      },
+      {
+        "text": "en",
+        "start": 64.156,
+        "end": 64.22
+      },
+      {
+        "text": "muchas",
+        "start": 64.284,
+        "end": 64.6
+      },
+      {
+        "text": "calles:",
+        "start": 64.653,
+        "end": 65.17
+      },
+      {
+        "text": "se",
+        "start": 65.392,
+        "end": 65.476
+      },
+      {
+        "text": "marca",
+        "start": 65.529,
+        "end": 65.814
+      },
+      {
+        "text": "el",
+        "start": 65.866,
+        "end": 65.94
+      },
+      {
+        "text": "área",
+        "start": 66.015,
+        "end": 66.257
+      },
+      {
+        "text": "con",
+        "start": 66.31,
+        "end": 66.457
+      },
+      {
+        "text": "tiza",
+        "start": 66.521,
+        "end": 66.869
+      },
+      {
+        "text": "y",
+        "start": 67.091,
+        "end": 67.165
+      },
+      {
+        "text": "se",
+        "start": 67.249,
+        "end": 67.334
+      },
+      {
+        "text": "cierra",
+        "start": 67.365,
+        "end": 67.629
+      },
+      {
+        "text": "con",
+        "start": 67.682,
+        "end": 67.798
+      },
+      {
+        "text": "tablones",
+        "start": 67.851,
+        "end": 68.336
+      },
+      {
+        "text": "e",
+        "start": 68.421,
+        "end": 68.442
+      },
+      {
+        "text": "hilo.",
+        "start": 68.474,
+        "end": 68.927
+      },
+      {
+        "text": "Luego",
+        "start": 69.328,
+        "end": 69.635
+      },
+      {
+        "text": "se",
+        "start": 69.698,
+        "end": 69.793
+      },
+      {
+        "text": "extiende",
+        "start": 69.835,
+        "end": 70.205
+      },
+      {
+        "text": "una",
+        "start": 70.257,
+        "end": 70.384
+      },
+      {
+        "text": "capa",
+        "start": 70.426,
+        "end": 70.626
+      },
+      {
+        "text": "pareja",
+        "start": 70.669,
+        "end": 71.038
+      },
+      {
+        "text": "de",
+        "start": 71.091,
+        "end": 71.155
+      },
+      {
+        "text": "aserrín,",
+        "start": 71.196,
+        "end": 71.872
+      },
+      {
+        "text": "se",
+        "start": 72.062,
+        "end": 72.188
+      },
+      {
+        "text": "alisa",
+        "start": 72.242,
+        "end": 72.695
+      },
+      {
+        "text": "y",
+        "start": 72.917,
+        "end": 72.991
+      },
+      {
+        "text": "se",
+        "start": 73.075,
+        "end": 73.16
+      },
+      {
+        "text": "rocía",
+        "start": 73.213,
+        "end": 73.624
+      },
+      {
+        "text": "con",
+        "start": 73.676,
+        "end": 73.825
+      },
+      {
+        "text": "agua",
+        "start": 73.888,
+        "end": 74.163
+      },
+      {
+        "text": "para",
+        "start": 74.215,
+        "end": 74.374
+      },
+      {
+        "text": "que",
+        "start": 74.426,
+        "end": 74.5
+      },
+      {
+        "text": "se",
+        "start": 74.543,
+        "end": 74.616
+      },
+      {
+        "text": "compacte",
+        "start": 74.658,
+        "end": 75.292
+      },
+      {
+        "text": "y",
+        "start": 75.482,
+        "end": 75.555
+      },
+      {
+        "text": "el",
+        "start": 75.608,
+        "end": 75.661
+      },
+      {
+        "text": "viento",
+        "start": 75.714,
+        "end": 76.094
+      },
+      {
+        "text": "no",
+        "start": 76.231,
+        "end": 76.347
+      },
+      {
+        "text": "se",
+        "start": 76.41,
+        "end": 76.495
+      },
+      {
+        "text": "la",
+        "start": 76.547,
+        "end": 76.622
+      },
+      {
+        "text": "lleve.",
+        "start": 76.653,
+        "end": 77.192
+      },
+      {
+        "text": "Encima",
+        "start": 77.665,
+        "end": 78.13
+      },
+      {
+        "text": "va",
+        "start": 78.172,
+        "end": 78.288
+      },
+      {
+        "text": "el",
+        "start": 78.331,
+        "end": 78.394
+      },
+      {
+        "text": "molde:",
+        "start": 78.468,
+        "end": 78.942
+      },
+      {
+        "text": "se",
+        "start": 79.101,
+        "end": 79.207
+      },
+      {
+        "text": "rellena",
+        "start": 79.281,
+        "end": 79.671
+      },
+      {
+        "text": "de",
+        "start": 79.745,
+        "end": 79.819
+      },
+      {
+        "text": "aserrín",
+        "start": 79.871,
+        "end": 80.336
+      },
+      {
+        "text": "de",
+        "start": 80.389,
+        "end": 80.451
+      },
+      {
+        "text": "colores",
+        "start": 80.505,
+        "end": 80.969
+      },
+      {
+        "text": "y,",
+        "start": 81.074,
+        "end": 81.159
+      },
+      {
+        "text": "al",
+        "start": 81.191,
+        "end": 81.318
+      },
+      {
+        "text": "levantarlo,",
+        "start": 81.349,
+        "end": 82.035
+      },
+      {
+        "text": "aparece",
+        "start": 82.067,
+        "end": 82.457
+      },
+      {
+        "text": "la",
+        "start": 82.5,
+        "end": 82.562
+      },
+      {
+        "text": "figura.",
+        "start": 82.605,
+        "end": 83.175
+      },
+      {
+        "text": "Al",
+        "start": 83.724,
+        "end": 83.892
+      },
+      {
+        "text": "centro",
+        "start": 83.935,
+        "end": 84.294
+      },
+      {
+        "text": "van",
+        "start": 84.347,
+        "end": 84.483
+      },
+      {
+        "text": "los",
+        "start": 84.526,
+        "end": 84.642
+      },
+      {
+        "text": "moldes",
+        "start": 84.705,
+        "end": 85.053
+      },
+      {
+        "text": "grandes;",
+        "start": 85.096,
+        "end": 85.708
+      },
+      {
+        "text": "a",
+        "start": 85.898,
+        "end": 85.951
+      },
+      {
+        "text": "los",
+        "start": 86.003,
+        "end": 86.12
+      },
+      {
+        "text": "lados,",
+        "start": 86.193,
+        "end": 86.594
+      },
+      {
+        "text": "las",
+        "start": 86.679,
+        "end": 86.806
+      },
+      {
+        "text": "guardas",
+        "start": 86.848,
+        "end": 87.228
+      },
+      {
+        "text": "y",
+        "start": 87.271,
+        "end": 87.291
+      },
+      {
+        "text": "las",
+        "start": 87.333,
+        "end": 87.429
+      },
+      {
+        "text": "esquineras.",
+        "start": 87.481,
+        "end": 88.167
+      },
+      {
+        "text": "Los",
+        "start": 88.601,
+        "end": 88.737
+      },
+      {
+        "text": "Montiel",
+        "start": 88.791,
+        "end": 89.16
+      },
+      {
+        "text": "lo",
+        "start": 89.224,
+        "end": 89.297
+      },
+      {
+        "text": "pagan",
+        "start": 89.35,
+        "end": 89.614
+      },
+      {
+        "text": "todo",
+        "start": 89.677,
+        "end": 89.973
+      },
+      {
+        "text": "y",
+        "start": 90.195,
+        "end": 90.3
+      },
+      {
+        "text": "rechazan",
+        "start": 90.385,
+        "end": 90.785
+      },
+      {
+        "text": "patrocinios",
+        "start": 90.827,
+        "end": 91.44
+      },
+      {
+        "text": "con",
+        "start": 91.493,
+        "end": 91.587
+      },
+      {
+        "text": "logotipo.",
+        "start": 91.64,
+        "end": 92.326
+      },
+      {
+        "text": "«Lo",
+        "start": 92.791,
+        "end": 92.906
+      },
+      {
+        "text": "nuestro",
+        "start": 92.948,
+        "end": 93.36
+      },
+      {
+        "text": "es",
+        "start": 93.434,
+        "end": 93.518
+      },
+      {
+        "text": "un",
+        "start": 93.603,
+        "end": 93.666
+      },
+      {
+        "text": "acto",
+        "start": 93.708,
+        "end": 93.909
+      },
+      {
+        "text": "de",
+        "start": 93.962,
+        "end": 94.025
+      },
+      {
+        "text": "fe,",
+        "start": 94.078,
+        "end": 94.353
+      },
+      {
+        "text": "no",
+        "start": 94.489,
+        "end": 94.605
+      },
+      {
+        "text": "un",
+        "start": 94.658,
+        "end": 94.743
+      },
+      {
+        "text": "espectáculo»,",
+        "start": 94.785,
+        "end": 95.566
+      },
+      {
+        "text": "dice",
+        "start": 95.967,
+        "end": 96.199
+      },
+      {
+        "text": "Luis",
+        "start": 96.263,
+        "end": 96.453
+      },
+      {
+        "text": "Alberto",
+        "start": 96.516,
+        "end": 96.875
+      },
+      {
+        "text": "Montiel.",
+        "start": 96.917,
+        "end": 97.593
+      },
+      {
+        "text": "En",
+        "start": 98.067,
+        "end": 98.193
+      },
+      {
+        "text": "la",
+        "start": 98.246,
+        "end": 98.299
+      },
+      {
+        "text": "capital,",
+        "start": 98.341,
+        "end": 98.911
+      },
+      {
+        "text": "la",
+        "start": 98.964,
+        "end": 99.038
+      },
+      {
+        "text": "escala",
+        "start": 99.08,
+        "end": 99.47
+      },
+      {
+        "text": "es",
+        "start": 99.544,
+        "end": 99.608
+      },
+      {
+        "text": "otra.",
+        "start": 99.713,
+        "end": 100.178
+      },
+      {
+        "text": "Para",
+        "start": 100.473,
+        "end": 100.663
+      },
+      {
+        "text": "un",
+        "start": 100.716,
+        "end": 100.789
+      },
+      {
+        "text": "Viernes",
+        "start": 100.842,
+        "end": 101.222
+      },
+      {
+        "text": "Santo,",
+        "start": 101.244,
+        "end": 101.708
+      },
+      {
+        "text": "la",
+        "start": 101.739,
+        "end": 101.814
+      },
+      {
+        "text": "Municipalidad,",
+        "start": 101.845,
+        "end": 102.732
+      },
+      {
+        "text": "la",
+        "start": 102.869,
+        "end": 102.985
+      },
+      {
+        "text": "Arquidiócesis",
+        "start": 103.006,
+        "end": 103.925
+      },
+      {
+        "text": "y",
+        "start": 103.999,
+        "end": 104.061
+      },
+      {
+        "text": "la",
+        "start": 104.146,
+        "end": 104.199
+      },
+      {
+        "text": "iglesia",
+        "start": 104.22,
+        "end": 104.631
+      },
+      {
+        "text": "El",
+        "start": 104.663,
+        "end": 104.716
+      },
+      {
+        "text": "Calvario",
+        "start": 104.769,
+        "end": 105.297
+      },
+      {
+        "text": "anunciaron",
+        "start": 105.592,
+        "end": 106.089
+      },
+      {
+        "text": "una",
+        "start": 106.194,
+        "end": 106.373
+      },
+      {
+        "text": "de",
+        "start": 106.426,
+        "end": 106.499
+      },
+      {
+        "text": "tres",
+        "start": 106.574,
+        "end": 106.817
+      },
+      {
+        "text": "punto",
+        "start": 106.89,
+        "end": 107.186
+      },
+      {
+        "text": "cinco",
+        "start": 107.239,
+        "end": 107.577
+      },
+      {
+        "text": "kilómetros",
+        "start": 107.629,
+        "end": 108.189
+      },
+      {
+        "text": "por",
+        "start": 108.252,
+        "end": 108.42
+      },
+      {
+        "text": "dos",
+        "start": 108.505,
+        "end": 108.685
+      },
+      {
+        "text": "metros.",
+        "start": 108.769,
+        "end": 109.402
+      },
+      {
+        "text": "El",
+        "start": 109.801,
+        "end": 109.917
+      },
+      {
+        "text": "trabajo",
+        "start": 109.949,
+        "end": 110.276
+      },
+      {
+        "text": "empezó",
+        "start": 110.308,
+        "end": 110.625
+      },
+      {
+        "text": "a",
+        "start": 110.656,
+        "end": 110.677
+      },
+      {
+        "text": "las",
+        "start": 110.709,
+        "end": 110.825
+      },
+      {
+        "text": "diez",
+        "start": 110.878,
+        "end": 111.067
+      },
+      {
+        "text": "de",
+        "start": 111.11,
+        "end": 111.152
+      },
+      {
+        "text": "la",
+        "start": 111.195,
+        "end": 111.247
+      },
+      {
+        "text": "mañana,",
+        "start": 111.289,
+        "end": 111.733
+      },
+      {
+        "text": "para",
+        "start": 111.775,
+        "end": 111.933
+      },
+      {
+        "text": "la",
+        "start": 111.975,
+        "end": 112.028
+      },
+      {
+        "text": "procesión",
+        "start": 112.07,
+        "end": 112.598
+      },
+      {
+        "text": "de",
+        "start": 112.651,
+        "end": 112.745
+      },
+      {
+        "text": "esa",
+        "start": 112.82,
+        "end": 112.967
+      },
+      {
+        "text": "tarde.",
+        "start": 113.031,
+        "end": 113.643
+      },
+      {
+        "text": "La",
+        "start": 114.1,
+        "end": 114.237
+      },
+      {
+        "text": "de",
+        "start": 114.269,
+        "end": 114.322
+      },
+      {
+        "text": "los",
+        "start": 114.354,
+        "end": 114.469
+      },
+      {
+        "text": "Montiel",
+        "start": 114.522,
+        "end": 114.976
+      },
+      {
+        "text": "es",
+        "start": 115.039,
+        "end": 115.166
+      },
+      {
+        "text": "para",
+        "start": 115.229,
+        "end": 115.377
+      },
+      {
+        "text": "el",
+        "start": 115.398,
+        "end": 115.462
+      },
+      {
+        "text": "paso",
+        "start": 115.546,
+        "end": 115.831
+      },
+      {
+        "text": "de",
+        "start": 115.873,
+        "end": 115.936
+      },
+      {
+        "text": "Jesús",
+        "start": 115.979,
+        "end": 116.327
+      },
+      {
+        "text": "Nazareno",
+        "start": 116.38,
+        "end": 116.855
+      },
+      {
+        "text": "de",
+        "start": 116.897,
+        "end": 116.95
+      },
+      {
+        "text": "La",
+        "start": 116.992,
+        "end": 117.045
+      },
+      {
+        "text": "Merced.",
+        "start": 117.097,
+        "end": 117.72
+      },
+      {
+        "text": "Los",
+        "start": 118.269,
+        "end": 118.427
+      },
+      {
+        "text": "cargadores",
+        "start": 118.48,
+        "end": 118.945
+      },
+      {
+        "text": "caminan",
+        "start": 118.986,
+        "end": 119.325
+      },
+      {
+        "text": "encima,",
+        "start": 119.388,
+        "end": 120.021
+      },
+      {
+        "text": "y",
+        "start": 120.126,
+        "end": 120.19
+      },
+      {
+        "text": "lo",
+        "start": 120.295,
+        "end": 120.38
+      },
+      {
+        "text": "que",
+        "start": 120.433,
+        "end": 120.506
+      },
+      {
+        "text": "tomó",
+        "start": 120.559,
+        "end": 120.897
+      },
+      {
+        "text": "horas",
+        "start": 121.087,
+        "end": 121.415
+      },
+      {
+        "text": "queda",
+        "start": 121.477,
+        "end": 121.678
+      },
+      {
+        "text": "deshecho",
+        "start": 121.731,
+        "end": 122.195
+      },
+      {
+        "text": "bajo",
+        "start": 122.237,
+        "end": 122.438
+      },
+      {
+        "text": "sus",
+        "start": 122.47,
+        "end": 122.607
+      },
+      {
+        "text": "pasos.",
+        "start": 122.67,
+        "end": 123.272
+      },
+      {
+        "text": "Detrás",
+        "start": 123.736,
+        "end": 124.158
+      },
+      {
+        "text": "viene",
+        "start": 124.233,
+        "end": 124.465
+      },
+      {
+        "text": "una",
+        "start": 124.517,
+        "end": 124.675
+      },
+      {
+        "text": "cuadrilla",
+        "start": 124.718,
+        "end": 125.214
+      },
+      {
+        "text": "que",
+        "start": 125.277,
+        "end": 125.362
+      },
+      {
+        "text": "barre",
+        "start": 125.415,
+        "end": 125.636
+      },
+      {
+        "text": "los",
+        "start": 125.678,
+        "end": 125.815
+      },
+      {
+        "text": "restos",
+        "start": 125.9,
+        "end": 126.237
+      },
+      {
+        "text": "enseguida.",
+        "start": 126.301,
+        "end": 126.987
+      },
+      {
+        "text": "Un",
+        "start": 127.466,
+        "end": 127.624
+      },
+      {
+        "text": "alfombrero",
+        "start": 127.666,
+        "end": 128.236
+      },
+      {
+        "text": "lo",
+        "start": 128.289,
+        "end": 128.362
+      },
+      {
+        "text": "explica:",
+        "start": 128.394,
+        "end": 129.112
+      },
+      {
+        "text": "se",
+        "start": 129.408,
+        "end": 129.502
+      },
+      {
+        "text": "hace",
+        "start": 129.545,
+        "end": 129.735
+      },
+      {
+        "text": "para",
+        "start": 129.788,
+        "end": 129.946
+      },
+      {
+        "text": "agradecer",
+        "start": 129.967,
+        "end": 130.495
+      },
+      {
+        "text": "a",
+        "start": 130.537,
+        "end": 130.558
+      },
+      {
+        "text": "la",
+        "start": 130.59,
+        "end": 130.632
+      },
+      {
+        "text": "imagen",
+        "start": 130.674,
+        "end": 131.065
+      },
+      {
+        "text": "que",
+        "start": 131.118,
+        "end": 131.191
+      },
+      {
+        "text": "pasa",
+        "start": 131.244,
+        "end": 131.498
+      },
+      {
+        "text": "frente",
+        "start": 131.54,
+        "end": 131.825
+      },
+      {
+        "text": "a",
+        "start": 131.846,
+        "end": 131.867
+      },
+      {
+        "text": "la",
+        "start": 131.899,
+        "end": 131.961
+      },
+      {
+        "text": "casa.",
+        "start": 132.014,
+        "end": 132.627
+      },
+      {
+        "text": "Sígueme:",
+        "start": 133.028,
+        "end": 133.609
+      },
+      {
+        "text": "en",
+        "start": 133.861,
+        "end": 133.978
+      },
+      {
+        "text": "la",
+        "start": 134.051,
+        "end": 134.104
+      },
+      {
+        "text": "tercera",
+        "start": 134.157,
+        "end": 134.516
+      },
+      {
+        "text": "parte,",
+        "start": 134.569,
+        "end": 135.033
+      },
+      {
+        "text": "los",
+        "start": 135.171,
+        "end": 135.318
+      },
+      {
+        "text": "hombres",
+        "start": 135.371,
+        "end": 135.624
+      },
+      {
+        "text": "que",
+        "start": 135.667,
+        "end": 135.73
+      },
+      {
+        "text": "bajan",
+        "start": 135.782,
+        "end": 136.089
+      },
+      {
+        "text": "girando",
+        "start": 136.152,
+        "end": 136.574
+      },
+      {
+        "text": "desde",
+        "start": 136.627,
+        "end": 136.838
+      },
+      {
+        "text": "lo",
+        "start": 136.881,
+        "end": 136.975
+      },
+      {
+        "text": "alto",
+        "start": 137.028,
+        "end": 137.239
+      },
+      {
+        "text": "de",
+        "start": 137.281,
+        "end": 137.323
+      },
+      {
+        "text": "un",
+        "start": 137.387,
+        "end": 137.461
+      },
+      {
+        "text": "palo",
+        "start": 137.545,
+        "end": 137.809
+      },
+      {
+        "text": "en",
+        "start": 137.851,
+        "end": 137.904
+      },
+      {
+        "text": "Joyabaj.",
+        "start": 137.968,
+        "end": 138.77
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        24.3,
+        114.1
+      ]
+    },
+    "seguir": {
+      "t": 70.8,
+      "dur": 3.0
+    },
+    "pie": "Fuentes: Prensa Libre, AGN, Unesco, Emisoras Unidas, The World · Mapas: Mapzen, Natural Earth, geoBoundaries y © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 128.4333,
+      "frase": "Doce horas de aserrín para dar las gracias al paso.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ],
+      "nota": "Empieza por la Parte 1 · fijada en mi perfil"
+    },
+    "etiqueta": {
+      "texto": "Parte 2/3",
+      "t": 3.3,
+      "hasta": 128.4333
+    }
+  },
+  "oficio": 2,
+  "mundos": {
+    "paso": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "semilla": 12,
+      "tamano_m": 600,
+      "manzana_m": 60,
+      "altura_max_m": 8,
+      "horizonte": "montanas",
+      "estilo": "color",
+      "sonido": "amb-noche",
+      "piezas": [
+        {
+          "id": "alfombra-paso",
+          "tipo": "callealfombra",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "fondo": "colonial",
+          "largo_m": 32,
+          "ancho_m": 4,
+          "personas": 0,
+          "mujeres": 0.4,
+          "agentes": 0,
+          "limpieza": false,
+          "faroles": false,
+          "colores": 6,
+          "fase_inicial": "terminada",
+          "avance": 1,
+          "semilla": 3
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.5,
+          "radio_m": 200,
+          "semilla": 4
+        },
+        {
+          "id": "fiel1",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "pose": "de_pie",
+          "lugar": "alfombra-paso.fin",
+          "lado_m": 3.4,
+          "rumbo": 180,
+          "variante": 1
+        },
+        {
+          "id": "fiel2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "alfombra-paso.fin",
+          "lado_m": -3.4,
+          "rumbo": 180,
+          "variante": 2
+        }
+      ],
+      "protagonista": "alfombra-paso",
+      "escena": {
+        "que_pasa": "una procesión avanza por una calle empedrada sobre una alfombra de aserrín terminada; a su paso la alfombra queda deshecha y una cuadrilla barre los restos enseguida",
+        "quien": "cargadores con túnica que llevan las andas, fieles que miran a los lados, la cuadrilla de limpieza",
+        "con_que": "andas con una imagen en silueta, escobas y palas, la alfombra de aserrín de colores",
+        "se_mueve": "el cortejo avanza sobre la alfombra, el aserrín queda revuelto bajo los pies, la cuadrilla barre detrás",
+        "sostiene": [
+          {
+            "que": "la procesión pasa sobre la alfombra terminada; la alfombra se hizo para que pasen las andas",
+            "hecho": "visual-paso-h03"
+          },
+          {
+            "que": "cargadores con túnica que llevan una gran anda con una imagen sin rostro",
+            "hecho": "visual-paso-h01"
+          },
+          {
+            "que": "cuadrilla pegada al cortejo que barre los restos con escobas y palas",
+            "hecho": "visual-paso-h02"
+          },
+          {
+            "que": "calle empedrada de paredes de colores, volcanes y cerros al fondo",
+            "hecho": "visual-paso-h04"
+          },
+          {
+            "que": "calle sin tráfico, solo gente a pie",
+            "hecho": "visual-paso-h05"
+          },
+          {
+            "que": "al pasar la procesión la alfombra queda destruida y la barren enseguida",
+            "hecho": "alfombras-h22"
+          },
+          {
+            "que": "la alfombra de los Montiel es para el paso de Jesús Nazareno de La Merced",
+            "hecho": "alfombras-h07"
+          },
+          {
+            "que": "la forma de las andas, el color de las túnicas, el número de cargadores y la luz de la calle",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Mundo del gancho y del cierre. Sin hora: la del paso por la Calle Ancha no está respaldada (visual-calle-h11) y el estilo color no la dibuja. Nadie con rostro; la imagen de las andas es una silueta."
+    },
+    "pais": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "ubic",
+          "tipo": "ubicacion",
+          "departamento": "GT03",
+          "tambien": [
+            "GT01"
+          ]
+        }
+      ],
+      "protagonista": "frontera",
+      "notas": "El mismo mundo pais de la parte 1 (set guatemala, frontera, estilo color). Un momento: dice dónde (Antigua Guatemala y la capital)."
+    },
+    "taller": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "semilla": 31,
+      "tamano_m": 300,
+      "horizonte": "montanas",
+      "estilo": "color",
+      "sonido": "amb-pueblo",
+      "piezas": [
+        {
+          "id": "taller",
+          "tipo": "tallermoldes",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "boceto": 0,
+          "calado": 0,
+          "tenido": 0,
+          "colores": 5,
+          "personas": 4,
+          "mujeres": 2,
+          "material": "carton",
+          "moldes": "recostados",
+          "semilla": 1
+        }
+      ],
+      "protagonista": "taller",
+      "escena": {
+        "que_pasa": "en el cuarto de un taller se dibuja el boceto de un molde en cartón y se cala; al lado se cierne el aserrín y se tiñe en varios colores antes de llevarlo a la calle",
+        "quien": "el moldero que dibuja y cala, otra persona que cierne y tiñe",
+        "con_que": "pliegos de cartón, lápiz, sierra, cernidor, recipientes genéricos de tinte, montones de aserrín de colores, moldes de varios tamaños recostados",
+        "se_mueve": "el lápiz traza el boceto, la sierra recorre la línea, el cernidor va y viene, el aserrín toma color",
+        "sostiene": [
+          {
+            "que": "cuarto pequeño donde el moldero corta diseños en pliegos de cartón",
+            "hecho": "visual-taller-h01"
+          },
+          {
+            "que": "moldes hechos meses antes",
+            "hecho": "visual-taller-h03"
+          },
+          {
+            "que": "primero se cierne el aserrín y luego se tiñe en varios colores",
+            "hecho": "visual-taller-h04"
+          },
+          {
+            "que": "moldes de distintos tamaños, grande de centro y chicos de orilla",
+            "hecho": "visual-taller-h05"
+          },
+          {
+            "que": "boceto 4 horas y calado 2 horas",
+            "hecho": "alfombras-h05"
+          },
+          {
+            "que": "sierra caladora eléctrica",
+            "hecho": "alfombras-h09"
+          },
+          {
+            "que": "tinte con agua caliente y sal",
+            "hecho": "alfombras-h03"
+          },
+          {
+            "que": "anilina",
+            "hecho": "alfombras-h19"
+          },
+          {
+            "que": "los recipientes del tinte, la forma del cuarto y cuántos trabajan",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Esquema: taller genérico, sin nombre. Sin hora (estilo color). Los recipientes no se afirman como toneles; los moldes van recostados."
+    },
+    "calle": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "semilla": 7,
+      "tamano_m": 600,
+      "manzana_m": 60,
+      "altura_max_m": 8,
+      "horizonte": "montanas",
+      "estilo": "color",
+      "sonido": "amb-pueblo",
+      "piezas": [
+        {
+          "id": "alfombra",
+          "tipo": "callealfombra",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "fondo": "colonial",
+          "largo_m": 32,
+          "ancho_m": 4,
+          "personas": 7,
+          "mujeres": 0.4,
+          "agentes": 0,
+          "limpieza": false,
+          "faroles": false,
+          "colores": 6,
+          "fase_inicial": "marcar",
+          "avance": 0,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.4,
+          "radio_m": 200,
+          "semilla": 9
+        }
+      ],
+      "protagonista": "alfombra",
+      "escena": {
+        "que_pasa": "una familia tiende su alfombra en una calle empedrada: marca el área y la cierra con tablones e hilo, extiende y alisa la capa de aserrín, la rocía, pone los moldes, los rellena y al levantarlos aparece la figura",
+        "quien": "familiares y vecinos de varias edades, en cuclillas y de pie",
+        "con_que": "tiza, tablones, hilo, sacos de aserrín y de arena, rociador, moldes de cartón",
+        "se_mueve": "el área se marca, la capa de aserrín cae y se alisa, el rocío la oscurece, los moldes bajan, se rellenan y suben dejando la figura",
+        "sostiene": [
+          {
+            "que": "calle colonial empedrada genérica",
+            "hecho": "visual-calle-h01"
+          },
+          {
+            "que": "marcar con tiza y delimitar con tablones e hilo",
+            "hecho": "alfombras-h02"
+          },
+          {
+            "que": "capa uniforme alisada y rociada, luego plantillas",
+            "hecho": "visual-calle-h04"
+          },
+          {
+            "que": "se rocía para que no se lo lleve el viento",
+            "hecho": "alfombras-h21"
+          },
+          {
+            "que": "aserrín teñido en azules, morados, rojos, naranjas y verdes",
+            "hecho": "visual-calle-h07"
+          },
+          {
+            "que": "grupo de familiares y vecinos de varias edades",
+            "hecho": "visual-calle-h09"
+          },
+          {
+            "que": "molde puesto, relleno y levantado deja la figura",
+            "hecho": "alfombras-h20"
+          },
+          {
+            "que": "32 por 4 m, centro, guardas y esquineras",
+            "hecho": "visual-calle-h05"
+          },
+          {
+            "que": "25 sacos de aserrín y 10 de arena",
+            "hecho": "alfombras-h08"
+          },
+          {
+            "que": "el diseño de la figura, sus colores, las fachadas y cuántas personas trabajan",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Esquema de calle colonial genérica; la voz nombra la Calle Ancha de los Herreros, la pantalla no (M3D12). Sin hora: ninguna fuente da cuándo la tienden los Montiel."
+    },
+    "capital": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "semilla": 21,
+      "tamano_m": 4000,
+      "manzana_m": 110,
+      "altura_max_m": 40,
+      "horizonte": "montanas",
+      "estilo": "color",
+      "sonido": "amb-ciudad",
+      "piezas": [
+        {
+          "id": "alfombra-larga",
+          "tipo": "callealfombra",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "fondo": "avenida",
+          "largo_m": 3500,
+          "ancho_m": 2,
+          "personas": 160,
+          "mujeres": 0.4,
+          "agentes": 4,
+          "limpieza": false,
+          "faroles": false,
+          "colores": 6,
+          "fase_inicial": "moldes",
+          "avance": 0.3,
+          "semilla": 5
+        }
+      ],
+      "protagonista": "alfombra-larga",
+      "escena": {
+        "que_pasa": "en una avenida del Centro Histórico, muchos grupos tienden a la vez una franja de aserrín y flores angosta y muy larga, cada uno en su tramo, para la procesión de la tarde",
+        "quien": "familias, amigos, instituciones y empresas, cada grupo en su tramo; agentes de tránsito",
+        "con_que": "cernidores, moldes, palanganas, flores y aserrín de colores",
+        "se_mueve": "cada tramo se llena de figuras; la cámara recorre la franja hasta que se pierde",
+        "sostiene": [
+          {
+            "que": "franja de aserrín y flores de 2 m de ancho en el Centro Histórico, avenida genérica",
+            "hecho": "visual-capital-h01"
+          },
+          {
+            "que": "muchos grupos a la vez, cada uno en su tramo con figuras distintas",
+            "hecho": "visual-capital-h02"
+          },
+          {
+            "que": "gente con cernidores, moldes, palanganas y flores",
+            "hecho": "visual-capital-h04"
+          },
+          {
+            "que": "cruces, palomas y flores de colores",
+            "hecho": "visual-capital-h05"
+          },
+          {
+            "que": "agentes de tránsito, calles cerradas a los carros",
+            "hecho": "visual-capital-h06"
+          },
+          {
+            "que": "de día: empezó a las 10:00 para el cortejo de la tarde",
+            "hecho": "visual-capital-h07"
+          },
+          {
+            "que": "3.5 km por 2 m anunciados por la Municipalidad, la Arquidiócesis y El Calvario",
+            "hecho": "alfombras-h14"
+          },
+          {
+            "que": "la avenida, sus edificios y cuánta gente trabaja",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Esquema: no se afirma qué avenida. La multitud ilustra; no se lee un número de voluntarios ni se dice que midió 3.5 km (anunciado)."
+    },
+    "merced": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "semilla": 15,
+      "tamano_m": 600,
+      "manzana_m": 60,
+      "altura_max_m": 8,
+      "horizonte": "montanas",
+      "estilo": "color",
+      "sonido": "amb-noche",
+      "piezas": [
+        {
+          "id": "alfombra-merced",
+          "tipo": "callealfombra",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "fondo": "colonial",
+          "largo_m": 32,
+          "ancho_m": 4,
+          "personas": 0,
+          "mujeres": 0.4,
+          "agentes": 0,
+          "limpieza": false,
+          "faroles": false,
+          "colores": 6,
+          "fase_inicial": "terminada",
+          "avance": 1,
+          "semilla": 4
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.6,
+          "radio_m": 200,
+          "semilla": 11
+        },
+        {
+          "id": "fiel3",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "pose": "hablar",
+          "lugar": "alfombra-merced.fin",
+          "lado_m": 3.6,
+          "rumbo": 180,
+          "variante": 3
+        },
+        {
+          "id": "fiel4",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "de_pie",
+          "lugar": "alfombra-merced.fin",
+          "lado_m": -3.6,
+          "rumbo": 180,
+          "variante": 4
+        }
+      ],
+      "protagonista": "alfombra-merced",
+      "escena": {
+        "que_pasa": "una procesión avanza por una calle empedrada sobre una alfombra de aserrín terminada; a su paso la alfombra queda deshecha y una cuadrilla barre los restos enseguida",
+        "quien": "cargadores con túnica que llevan las andas, fieles que miran a los lados, la cuadrilla de limpieza",
+        "con_que": "andas con una imagen en silueta, escobas y palas, la alfombra de aserrín de colores",
+        "se_mueve": "el cortejo avanza sobre la alfombra, el aserrín queda revuelto bajo los pies, la cuadrilla barre detrás",
+        "sostiene": [
+          {
+            "que": "la procesión pasa sobre la alfombra terminada; la alfombra se hizo para que pasen las andas",
+            "hecho": "visual-paso-h03"
+          },
+          {
+            "que": "cargadores con túnica que llevan una gran anda con una imagen sin rostro",
+            "hecho": "visual-paso-h01"
+          },
+          {
+            "que": "cuadrilla pegada al cortejo que barre los restos con escobas y palas",
+            "hecho": "visual-paso-h02"
+          },
+          {
+            "que": "calle empedrada de paredes de colores, volcanes y cerros al fondo",
+            "hecho": "visual-paso-h04"
+          },
+          {
+            "que": "calle sin tráfico, solo gente a pie",
+            "hecho": "visual-paso-h05"
+          },
+          {
+            "que": "al pasar la procesión la alfombra queda destruida y la barren enseguida",
+            "hecho": "alfombras-h22"
+          },
+          {
+            "que": "la alfombra de los Montiel es para el paso de Jesús Nazareno de La Merced",
+            "hecho": "alfombras-h07"
+          },
+          {
+            "que": "la forma de las andas, el color de las túnicas, el número de cargadores y la luz de la calle",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "El paso de la procesión sobre la alfombra de los Montiel (genérica): otra calle, otro ángulo. Sin hora (visual-calle-h11)."
+    }
+  },
+  "tramos": [
+    {
+      "id": "paso-1",
+      "mundo": "paso",
+      "desde": 0.0,
+      "hasta": 20.3667,
+      "camara": [
+        {
+          "mira": [
+            8.0,
+            0.0
+          ],
+          "dist_m": 25,
+          "azimut": -60,
+          "elevacion": 38,
+          "t": 0.0
+        },
+        {
+          "mira": [
+            12.0,
+            0.0
+          ],
+          "dist_m": 24,
+          "azimut": -52,
+          "elevacion": 42,
+          "t": 4.5
+        },
+        {
+          "mira": [
+            16.0,
+            0.0
+          ],
+          "dist_m": 20,
+          "azimut": -72,
+          "elevacion": 30,
+          "t": 6.2
+        },
+        {
+          "mira": [
+            20.0,
+            0.0
+          ],
+          "dist_m": 22,
+          "azimut": -90,
+          "elevacion": 32,
+          "t": 10.1
+        },
+        {
+          "mira": [
+            22.0,
+            0.0
+          ],
+          "dist_m": 28,
+          "azimut": -90,
+          "elevacion": 58,
+          "t": 12.0333
+        },
+        {
+          "mira": "alfombra-paso.fin",
+          "dist_m": 30,
+          "azimut": -85,
+          "elevacion": 84,
+          "t": 18.4333
+        },
+        {
+          "mira": [
+            24.0,
+            0.0
+          ],
+          "dist_m": 34,
+          "azimut": -80,
+          "elevacion": 70,
+          "t": 19.9333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 20.366,
+          "tipo": "procesion",
+          "pieza": "alfombra-paso",
+          "desde": "alfombra-paso.inicio",
+          "hacia": "alfombra-paso.fin",
+          "cargadores": 20,
+          "acompanantes": 10,
+          "publico": 24,
+          "mujeres": 0.4,
+          "con_limpieza": true,
+          "semilla": 1,
+          "sfx": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "pais-2",
+      "mundo": "pais",
+      "desde": 20.3667,
+      "hasta": 24.3,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 20.3667
+        },
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "para": true,
+          "t": 21.5667
+        },
+        {
+          "mira": [
+            -90.62,
+            14.4
+          ],
+          "dist_km": 260,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 24.1
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "lugar": "antigua-guatemala",
+          "dur": 2,
+          "sfx": "whoosh",
+          "t": 22.1667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "ubic",
+          "accion": "encender",
+          "unidades": [
+            "gt03"
+          ],
+          "dur": 0.6,
+          "t": 22.1667
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "guatemala",
+          "dur": 0.933,
+          "t": 23.3667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "ubic",
+          "accion": "encender",
+          "unidades": [
+            "gt03",
+            "gt01"
+          ],
+          "dur": 0.4,
+          "t": 23.4667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "antigua-guatemala",
+          "texto": "Antigua Guatemala",
+          "sub": "Sacatepéquez",
+          "alto": 60,
+          "t": 21.9,
+          "hasta": 24.0333
+        },
+        {
+          "lugar": "guatemala",
+          "texto": "Ciudad de Guatemala",
+          "alto": 200,
+          "t": 21.9,
+          "hasta": 24.0333
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "taller-3",
+      "mundo": "taller",
+      "desde": 24.3,
+      "hasta": 49.2333,
+      "camara": [
+        {
+          "mira": "taller.mesa",
+          "dist_m": 17,
+          "azimut": -15,
+          "elevacion": 36,
+          "t": 24.3
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 13,
+          "azimut": -5,
+          "elevacion": 36,
+          "para": true,
+          "t": 27.4
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 12,
+          "azimut": 10,
+          "elevacion": 34,
+          "t": 30.4
+        },
+        {
+          "mira": "taller.molde-centro",
+          "dist_m": 9,
+          "azimut": 15,
+          "elevacion": 30,
+          "t": 33.0333
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 14,
+          "azimut": 25,
+          "elevacion": 26,
+          "t": 39.1
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 12,
+          "azimut": 30,
+          "elevacion": 32,
+          "t": 43.1
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 11,
+          "azimut": 35,
+          "elevacion": 40,
+          "t": 48.8
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "taller",
+          "nombre": "boceto",
+          "de": 0,
+          "a": 1,
+          "dur": 3,
+          "sfx": "papel",
+          "t": 27.4
+        },
+        {
+          "tipo": "fase",
+          "pieza": "taller",
+          "nombre": "calado",
+          "de": 0,
+          "a": 1,
+          "dur": 3,
+          "t": 30.4
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "taller.molde-centro",
+          "dur": 2.5,
+          "t": 33.2
+        },
+        {
+          "tipo": "fase",
+          "pieza": "taller",
+          "nombre": "tenido",
+          "de": 0,
+          "a": 1,
+          "dur": 4,
+          "t": 44.6
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "taller.mesa",
+          "texto": "Un taller de moldes",
+          "t": 24.5667,
+          "hasta": 26.3
+        },
+        {
+          "lugar": "taller.molde-centro",
+          "texto": "Molde de centro",
+          "t": 33.0333,
+          "hasta": 40.2333
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "calle-4",
+      "mundo": "calle",
+      "desde": 49.2333,
+      "hasta": 98.0667,
+      "camara": [
+        {
+          "mira": "alfombra.centro",
+          "dist_m": 24,
+          "azimut": -70,
+          "elevacion": 40,
+          "t": 49.2333
+        },
+        {
+          "mira": "alfombra.sacos",
+          "dist_m": 8,
+          "azimut": -40,
+          "elevacion": 28,
+          "t": 57.5333
+        },
+        {
+          "mira": "alfombra.inicio",
+          "dist_m": 12,
+          "azimut": -60,
+          "elevacion": 34,
+          "t": 62.9
+        },
+        {
+          "mira": "alfombra.centro",
+          "dist_m": 10,
+          "azimut": -80,
+          "elevacion": 30,
+          "t": 69.3333
+        },
+        {
+          "mira": "alfombra.centro",
+          "dist_m": 9,
+          "azimut": -100,
+          "elevacion": 28,
+          "t": 73.0667
+        },
+        {
+          "mira": "alfombra.centro",
+          "dist_m": 7,
+          "azimut": -70,
+          "elevacion": 40,
+          "t": 77.4333
+        },
+        {
+          "mira": "alfombra.centro",
+          "dist_m": 18,
+          "azimut": -90,
+          "elevacion": 80,
+          "t": 83.7333
+        },
+        {
+          "mira": "alfombra.esquinera",
+          "dist_m": 22,
+          "azimut": -130,
+          "elevacion": 30,
+          "t": 88.4
+        },
+        {
+          "mira": "alfombra.centro",
+          "dist_m": 12,
+          "azimut": -150,
+          "elevacion": 34,
+          "t": 90.4
+        },
+        {
+          "mira": "alfombra.centro",
+          "dist_m": 22,
+          "azimut": -160,
+          "elevacion": 44,
+          "t": 97.6
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "alfombra",
+          "nombre": "marcar",
+          "de": 0,
+          "a": 1,
+          "dur": 4,
+          "t": 65.4
+        },
+        {
+          "tipo": "fase",
+          "pieza": "alfombra",
+          "nombre": "base",
+          "de": 0,
+          "a": 1,
+          "dur": 4,
+          "t": 69.3333
+        },
+        {
+          "tipo": "fase",
+          "pieza": "alfombra",
+          "nombre": "rociar",
+          "de": 0,
+          "a": 1,
+          "dur": 3,
+          "t": 73.0667
+        },
+        {
+          "tipo": "fase",
+          "pieza": "alfombra",
+          "nombre": "moldes",
+          "de": 0,
+          "a": 1,
+          "dur": 6,
+          "sfx": "roce",
+          "t": 77.6667
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "alfombra.centro",
+          "dur": 2,
+          "t": 83.7333
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "alfombra.guarda",
+          "dur": 1.5,
+          "t": 86.6667
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "alfombra.esquinera",
+          "dur": 1.5,
+          "t": 87.3333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "alfombra.centro",
+          "texto": "Una calle empedrada",
+          "t": 49.5,
+          "hasta": 51.6333
+        },
+        {
+          "lugar": "alfombra.centro",
+          "texto": "Centro",
+          "t": 83.4667,
+          "hasta": 85.2667
+        },
+        {
+          "lugar": "alfombra.guarda",
+          "texto": "Guardas y esquineras",
+          "t": 86.4333,
+          "hasta": 88.4
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "capital-5",
+      "mundo": "capital",
+      "desde": 98.0667,
+      "hasta": 114.1,
+      "camara": [
+        {
+          "mira": "alfombra-larga.inicio",
+          "dist_m": 30,
+          "azimut": -60,
+          "elevacion": 30,
+          "t": 98.0667
+        },
+        {
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "dist_m": 120,
+          "azimut": -80,
+          "elevacion": 26,
+          "mira_lev_m": 3,
+          "t": 106.5667
+        },
+        {
+          "mira": "alfombra-larga.centro",
+          "dist_m": 40,
+          "azimut": -80,
+          "elevacion": 34,
+          "t": 109.6
+        },
+        {
+          "mira": "alfombra-larga.centro",
+          "dist_m": 25,
+          "azimut": -110,
+          "elevacion": 30,
+          "t": 113.6333
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "alfombra-larga",
+          "nombre": "moldes",
+          "de": 0.3,
+          "a": 0.8,
+          "dur": 4,
+          "t": 109.8
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "alfombra-larga.inicio",
+          "texto": "Una avenida del centro",
+          "t": 98.3333,
+          "hasta": 106.5
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "merced-6",
+      "mundo": "merced",
+      "desde": 114.1,
+      "hasta": 127.2333,
+      "camara": [
+        {
+          "mira": "alfombra-merced.centro",
+          "dist_m": 22,
+          "azimut": -60,
+          "elevacion": 30,
+          "t": 114.1
+        },
+        {
+          "mira": "alfombra-merced.centro",
+          "dist_m": 16,
+          "azimut": -65,
+          "elevacion": 26,
+          "t": 118.2667
+        },
+        {
+          "mira": "alfombra-merced.fin",
+          "dist_m": 16,
+          "azimut": -110,
+          "elevacion": 30,
+          "t": 123.7333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 114.1,
+          "tipo": "procesion",
+          "pieza": "alfombra-merced",
+          "desde": "alfombra-merced.inicio",
+          "hacia": "alfombra-merced.fin",
+          "cargadores": 20,
+          "acompanantes": 10,
+          "publico": 24,
+          "mujeres": 0.4,
+          "con_limpieza": true,
+          "semilla": 2,
+          "sfx": "grave",
+          "dur": 12.887
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "alfombra-merced.centro",
+          "texto": "El paso de la procesión",
+          "t": 114.3667,
+          "hasta": 116.7
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "paso-7",
+      "mundo": "paso",
+      "desde": 127.2333,
+      "hasta": 141.5667,
+      "camara": [
+        {
+          "mira": [
+            16.0,
+            0.0
+          ],
+          "dist_m": 16,
+          "azimut": -80,
+          "elevacion": 30,
+          "t": 127.2333
+        },
+        {
+          "mira": [
+            12.0,
+            0.0
+          ],
+          "dist_m": 20,
+          "azimut": -66,
+          "elevacion": 36,
+          "t": 129.4
+        },
+        {
+          "mira": [
+            8.0,
+            0.0
+          ],
+          "dist_m": 25,
+          "azimut": -60,
+          "elevacion": 38,
+          "t": 138.7667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "lugar": "alfombra-paso.centro",
+          "dur": 2,
+          "t": 129.9667
+        }
+      ],
+      "transicion": "fundido"
+    }
+  ]
+}

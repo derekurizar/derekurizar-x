@@ -23,8 +23,7 @@ def resolver(p, X, que):
     if len(pts) < 2:
         raise X.m3.Falla("M3D2", "%s: una línea lleva al menos dos puntos" % que)
     color = p.get("color", "frontera")
-    if color == "acento" and not p.get("protagonista"):
-        raise X.m3.Falla("M3D2", "pieza «%s»: el acento es solo del `protagonista` (esta línea no lo es): usa frontera, ruta, secundario o linea" % p["id"])
+    # el acento se revisa en con_eventos: el `protagonista` del mundo se marca DESPUÉS de resolver las piezas
     loc, acc = [], 0.0
     for i, q in enumerate(pts):
         if i:
@@ -36,6 +35,13 @@ def resolver(p, X, que):
     X.__dict__.setdefault("trazos", {})[p["id"]] = {"cad": [q + [0] for q in loc], "a": 0.0, "b": acc, "sentido": 1, "largo": acc, "loc": loc}
     return {"puntos": loc, "largo": round(acc, 3), "color": color, "ancho": float(p.get("ancho_px", 2.4)),
             "raya": round(float(p.get("raya_m", 0)) / um, 4), "lev": round(float(p.get("lev_m", 0)) / um, 4), "brillo": p.get("brillo", False) is True}
+
+
+def con_eventos(lista, eventos, X):
+    """El acento es solo del `protagonista` (el del mundo o el global): aquí ya está marcado en cada pieza."""
+    for pz in lista:
+        if pz["color"] == "acento" and not (pz.get("protagonista") or pz["id"] == getattr(X, "protagonista", None)):
+            raise X.m3.Falla("M3D2", "pieza «%s»: el acento es solo del `protagonista` (esta línea no lo es): usa frontera, ruta, secundario o linea; o pon `protagonista: %s` en el mundo" % (pz["id"], pz["id"]))
 
 
 def tramos(pz):

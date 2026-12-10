@@ -1,0 +1,36 @@
+{
+ "version": 1,
+ "fecha": "2026-12-07T10:12:20",
+ "momento": "entrega",
+ "nucleo": {
+  "video/maqueta/motor.js": "8997aafe4bc5700bedf5e399c3291da0a873fed8",
+  "video/maqueta/capa.js": "88ebedcb524d7b469822678c3f7f4178dac5e676"
+ },
+ "tipos": {
+  "etiqueta": {
+   "video/maqueta/anotaciones/etiqueta.js": "e3919db68a3b6bcb6ef574e8bcd1326f2917e715",
+   "video/maqueta/anotaciones/etiqueta.json": "44d4e7fa6e9dd012e9a39ea0ff53ed8f39ed9877",
+   "scripts/maqueta_tipos/etiqueta.py": "984f0f3f5ef45ce56c46a16acd87f8ebe244b9db"
+  },
+  "frontera": {
+   "video/maqueta/piezas/frontera.js": "1953b583a7dbedbaa1428c55bdad64db8b244256",
+   "video/maqueta/piezas/frontera.json": "dbbcd29efdad08e4c316c6eb4f3f1aea4b0766ea",
+   "scripts/maqueta_tipos/frontera.py": "cdd0ed51320b63fd7f3188e28b581d56bfb092a8"
+  },
+  "mapadato": {
+   "video/maqueta/piezas/mapadato.js": "fbb916259f4a0eaffc1ae715459023e3043b5292",
+   "video/maqueta/piezas/mapadato.json": "476ef4a415fa3d6494922e0dc3a2850b56bdb0b3",
+   "scripts/maqueta_tipos/mapadato.py": "376d1af96eeedabeef2f365024686b6304401736"
+  },
+  "mapear": {
+   "video/maqueta/eventos/mapear.js": "0eda1b14c221b41eaabe3bc393a64102fac3893f",
+   "video/maqueta/eventos/mapear.json": "fa44d94b7a3a436817a963053c833c860a77a806",
+   "scripts/maqueta_tipos/mapear.py": "b18c12baa3eedd90d7b6b79ca9adafbc1dd96640"
+  },
+  "pais": {
+   "video/maqueta/mundos/pais.js": "b32d6ba0a45aa1f7f00238215ab90bd23e884103",
+   "video/maqueta/mundos/pais.json": "8dc09d182a40c7abb85b5d620764397100787d2d",
+   "scripts/maqueta_tipos/pais.py": "3ce1fbc0cac2fbcb52dbcf14532a276854ef1a4e"
+  }
+ }
+}

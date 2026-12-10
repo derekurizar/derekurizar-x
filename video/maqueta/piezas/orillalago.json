@@ -1,7 +1,7 @@
 {
  "tipo": "orillalago",
  "clase": "pieza",
- "cuando": "orilla de lago de montaña de cerca: tular, muelle, hoteles y casas (en fila o dispersas), camino, pueblito, cargadores y vendedoras; antes u hoy",
+ "cuando": "orilla de lago de montaña: tular, muelle, lanchas, hoteles y casas, camino, pueblito y gente; antes u hoy; volcanes al otro lado del agua",
  "parametros": {
   "lugar": {
    "tipo": "lugar",
@@ -156,6 +156,27 @@
    ],
    "defecto": 0
   },
+  "volcanes_fondo": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 0,
+   "descripcion": "conos volcánicos grandes y genéricos al OTRO lado del agua (0 = ninguno, como siempre): el lago sigue hasta la otra orilla a ≈ 1.3 km y los conos se alzan ≈ 1.5 km detrás, de 520–770 m de alto, verde oscuro abajo y gris arriba, con barrancas, quietos, sin humo ni lava (maqueta, no a escala). Se leen desde la orilla mirando al lago y en una toma abierta; se publican «<id>.volcanes» y «<id>.otra-orilla»"
+  },
+  "volcanes_lado": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "izq",
+    "centro",
+    "der"
+   ],
+   "defecto": "centro",
+   "descripcion": "hacia dónde quedan los conos del otro lado, visto desde la orilla mirando al lago: izq, centro o der (≈ 900 m corridos)"
+  },
   "semilla": {
    "tipo": "entero",
    "requerido": false,
@@ -201,7 +222,9 @@
   "cayucos": 2,
   "lanchas": 3,
   "aves": 2,
-  "semilla": 1
+  "semilla": 1,
+  "volcanes_fondo": 3,
+  "volcanes_lado": "centro"
  },
  "nivel": "escenario",
  "contiene": [
@@ -218,6 +241,7 @@
   "casas de adobe encalado con teja y ventanas con reja junto al camino, con su adoquín",
   "ranchos de caña y adobe con techo de paja entre cafetales, con humo de fogón",
   "tres volcanes genéricos al fondo, tierra adentro",
+  "con volcanes_fondo: el lago hasta la otra orilla y de 1 a 3 conos genéricos al otro lado del agua (verde oscuro abajo, gris arriba, barrancas, bosque en la falda), quietos",
   "gente: vendedoras con su bulto y su petate de cebolla, ajo y fruta en la playa, cargadores con mecapal en grupo por el camino, quien corta tul, paseantes y un huésped",
   "un camión-bus, un carro y un camión genéricos por el camino",
   "aves zambullidoras junto al tul",
@@ -238,5 +262,14 @@
   1000,
   1400,
   60
- ]
+ ],
+ "camara_prueba": {
+  "mira": [
+   0,
+   120
+  ],
+  "azimut": 0,
+  "elevacion": 7,
+  "dist": 320
+ }
 }

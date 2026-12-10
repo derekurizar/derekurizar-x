@@ -1,0 +1,1318 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "cerro2000",
+      "secuencia": 1,
+      "texto": "Donde hoy está Cayalá, en Guatemala, el satélite veía árboles.",
+      "titular": {
+        "kicker": "ZONA 16 · GUATEMALA · 2000",
+        "texto": "Cayalá, antes de Cayalá",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": [
+            -90.4855,
+            14.6105
+          ],
+          "azimut": 20,
+          "elevacion": 80,
+          "dist_m": 2600
+        },
+        {
+          "mira": [
+            -90.4855,
+            14.6105
+          ],
+          "azimut": 26,
+          "elevacion": 30,
+          "dist_m": 760,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 4,
+          "tipo": "resaltar",
+          "pieza": "cobertura",
+          "sfx": "foco"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "el satélite veía árboles",
+          "valor": "65.8 %",
+          "rotulo": "de este terreno con copa en 2000",
+          "cifra": "terreno-c03",
+          "fuente": "Hansen/UMD, Global Forest Change",
+          "dura": 3.7
+        }
+      ],
+      "hechos_voz": [
+        "finca-h12"
+      ],
+      "n": 1,
+      "tipo": "gancho"
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "cerro2000",
+      "texto": "Este recuadro de la zona 16 mide 307 hectáreas. En el año 2000, 202 hectáreas tenían copa de árboles.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.4855,
+            14.6105
+          ],
+          "dist_m": 950,
+          "azimut": -20,
+          "elevacion": 42
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "202 hectáreas tenían copa de árboles",
+          "dur": 3,
+          "tipo": "resaltar",
+          "pieza": "cobertura"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "mide 307 hectáreas",
+          "valor": "307 ha",
+          "rotulo": "el recuadro",
+          "cifra": "terreno-c01",
+          "fuente": "Hansen/UMD, Global Forest Change",
+          "dura": 2.4
+        },
+        {
+          "dice": "202 hectáreas tenían copa de árboles",
+          "valor": "202 ha",
+          "rotulo": "con copa en 2000",
+          "cifra": "terreno-c02",
+          "fuente": "Hansen/UMD, Global Forest Change"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "cerro2000",
+      "texto": "Entre sus quebradas, el suelo sube 147 metros de lo más bajo a lo más alto.",
+      "camara": [
+        {
+          "dice": "el suelo sube",
+          "mira": [
+            -90.4875,
+            14.6085
+          ],
+          "dist_m": 560,
+          "azimut": -50,
+          "elevacion": 20
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.4835,
+            14.6125
+          ],
+          "dist_m": 600,
+          "azimut": -30,
+          "elevacion": 24
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "147 metros",
+          "valor": "147",
+          "rotulo": "metros de desnivel dentro del recuadro",
+          "cifra": "terreno-c13",
+          "fuente": "Mapzen Terrain Tiles"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "cerro2000",
+      "texto": "En 2003, el arquitecto Léon Krier y Estudio Urbano dibujaron ahí el plan de una ciudad nueva.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.485806,
+            14.611042
+          ],
+          "dist_m": 900,
+          "azimut": 20,
+          "elevacion": 42
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "dibujaron ahí el plan",
+          "dur": 3,
+          "tipo": "resaltar",
+          "lugar": "ciudad-cayala",
+          "sfx": "alfiler"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "dibujaron ahí el plan",
+          "lugar": "ciudad-cayala",
+          "texto": "Plan maestro",
+          "sub": "Léon Krier y Estudio Urbano"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "En 2003",
+          "valor": "2003",
+          "rotulo": "el plan de una ciudad nueva",
+          "cifra": "anio-2003"
+        }
+      ],
+      "hechos": [
+        "finca-h04"
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "cerro2000",
+      "texto": "Año con año, el satélite marcó cuadros sin copa. En 2004 fueron 13 hectáreas. Y en 2007, otras 9.",
+      "camara": [
+        {
+          "dice": "el satélite marcó cuadros sin copa",
+          "mira": [
+            -90.4855,
+            14.6105
+          ],
+          "dist_m": 800,
+          "azimut": 35,
+          "elevacion": 34
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.4855,
+            14.6105
+          ],
+          "dist_m": 720,
+          "azimut": 60,
+          "elevacion": 30
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "En 2004 fueron 13 hectáreas",
+          "valor": "13 ha",
+          "rotulo": "sin copa en 2004",
+          "cifra": "terreno-c06",
+          "fuente": "Hansen/UMD, Global Forest Change",
+          "dura": 2.4
+        },
+        {
+          "dice": "otras 9",
+          "valor": "9 ha",
+          "rotulo": "sin copa en 2007",
+          "cifra": "terreno-c07",
+          "fuente": "Hansen/UMD, Global Forest Change",
+          "dura": 2.6
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "paseo",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Sobre ese terreno, en noviembre de 2011, abrió su primera fase. Su idea: calles y plazas para caminar, con viviendas, oficinas, comercios y hoteles.",
+      "titular": {
+        "kicker": "CIUDAD CAYALÁ · HOY",
+        "texto": "Calles y plazas para caminar"
+      },
+      "camara": [
+        {
+          "mira": "vida.peatonal",
+          "dist_m": 160,
+          "azimut": 200,
+          "elevacion": 46
+        },
+        {
+          "dice": "calles y plazas para caminar",
+          "mira": "vida.peatonal",
+          "dist_m": 140,
+          "azimut": 210,
+          "elevacion": 44
+        },
+        {
+          "dice": "con viviendas, oficinas, comercios y hoteles",
+          "mira": "vida.peatonal",
+          "dist_m": 140,
+          "azimut": 225,
+          "elevacion": 40
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "calles y plazas para caminar",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "vida.peatonal",
+          "sfx": "lampara"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "abrió su primera fase",
+          "valor": "2011",
+          "rotulo": "abre la primera fase",
+          "cifra": "anio-2011"
+        }
+      ],
+      "hechos": [
+        "ciudad-h19",
+        "ciudad-h02"
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "paseo",
+      "texto": "Su corazón son 63 manzanas, y la ciudad se reparte en plazas con nombre propio.",
+      "camara": [
+        {
+          "mira": "vida.peatonal-1",
+          "dist_m": 140,
+          "azimut": 240,
+          "elevacion": 50
+        },
+        {
+          "al": "fin",
+          "mira": "vida.peatonal-1",
+          "dist_m": 150,
+          "azimut": 270,
+          "elevacion": 50
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "plazas con nombre propio",
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "vida.peatonal-2"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "63 manzanas",
+          "valor": "63",
+          "rotulo": "manzanas en su corazón (2014)",
+          "cifra": "ciudad-c09",
+          "fuente": "Prensa Libre"
+        }
+      ],
+      "hechos": [
+        "ciudad-h04",
+        "ciudad-h21"
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "paseo",
+      "texto": "Según el grupo que la construye, hoy viven ahí más de 2,300 familias. Y suma casi un millón de metros cuadrados construidos.",
+      "camara": [
+        {
+          "dice": "hoy viven ahí",
+          "mira": "vida.peatonal",
+          "dist_m": 150,
+          "azimut": 215,
+          "elevacion": 48
+        },
+        {
+          "al": "fin",
+          "mira": "vida.peatonal",
+          "dist_m": 180,
+          "azimut": 195,
+          "elevacion": 52
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "más de 2,300 familias",
+          "dur": 3,
+          "tipo": "resaltar",
+          "lugar": "vida.peatonal"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "más de 2,300 familias",
+          "valor": "+2,300",
+          "rotulo": "familias viven ahí (2026)",
+          "cifra": "ciudad-c02",
+          "fuente": "Grupo Cayalá",
+          "dura": 2.5
+        },
+        {
+          "dice": "casi un millón de metros cuadrados",
+          "valor": "1,000,000 m²",
+          "rotulo": "construidos, casi (2026)",
+          "cifra": "ciudad-c01",
+          "fuente": "Grupo Cayalá"
+        }
+      ],
+      "hechos": [
+        "terreno-h04"
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "ciudad-hoy",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Desde arriba, estas son las calles y los edificios de hoy. Y el satélite siguió contando: 15 hectáreas menos de copa en 2012.",
+      "camara": [
+        {
+          "mira": [
+            -90.4855,
+            14.6105
+          ],
+          "dist_m": 1500,
+          "azimut": 20,
+          "elevacion": 55
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.4855,
+            14.6105
+          ],
+          "dist_m": 950,
+          "azimut": 30,
+          "elevacion": 36
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ciudad-cayala",
+          "texto": "Ciudad Cayalá",
+          "sub": "Calles y edificios: OpenStreetMap",
+          "hasta": 10
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "15 hectáreas menos de copa",
+          "valor": "15 ha",
+          "rotulo": "menos de copa en 2012",
+          "cifra": "terreno-c08",
+          "fuente": "Hansen/UMD, Global Forest Change"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "ciudad-hoy",
+      "texto": "Hasta 2024 se perdieron 59 hectáreas de copa. Es el 29.2 % de la que había en el año 2000.",
+      "camara": [
+        {
+          "mira": [
+            -90.4855,
+            14.6105
+          ],
+          "dist_m": 850,
+          "azimut": 60,
+          "elevacion": 34,
+          "al": "fin"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "59 hectáreas de copa",
+          "valor": "59 ha",
+          "rotulo": "copa perdida, 2001-2024",
+          "cifra": "terreno-c04",
+          "fuente": "Hansen/UMD, Global Forest Change",
+          "dura": 2.4
+        },
+        {
+          "dice": "Es el 29.2 %",
+          "valor": "29.2 %",
+          "rotulo": "de la copa del 2000",
+          "cifra": "terreno-c05",
+          "fuente": "Hansen/UMD, Global Forest Change"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "ciudad-hoy",
+      "texto": "Lo que sigue verde entre los edificios es la copa que el satélite todavía cuenta en este terreno.",
+      "final": "Lo que sigue verde es la copa que el satélite todavía cuenta.",
+      "camara": [
+        {
+          "dice": "es la copa",
+          "mira": [
+            -90.4855,
+            14.6105
+          ],
+          "dist_m": 860,
+          "azimut": 15,
+          "elevacion": 36
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.4855,
+            14.6105
+          ],
+          "dist_m": 2600,
+          "azimut": 20,
+          "elevacion": 80
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Lo que sigue verde",
+          "dur": 3.5,
+          "tipo": "resaltar",
+          "pieza": "cobertura"
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "dia",
+    "razon": "Global dia: el usuario pide que la ciudad quede EXACTAMENTE como es, y dia es el que asienta los edificios de OSM y la gente en el suelo con su sombra y su luz real (Paseo y ciudad-hoy). Segundo mejor, color: lee bien el relieve con tinta por altura, pero aplana la escena de cerca y la vuelve mapa. El terreno de 2000 (cerro2000) va en contorno: es una reconstrucción hecha con celdas de satélite, no una foto, y la tinta lo dice; su segundo mejor era color, que lo haría pasar por el presente.",
+    "confianza": "alta",
+    "candidatos": [
+      "dia",
+      "color",
+      "contorno"
+    ],
+    "propuesta_por_mundo": {
+      "cerro2000": "contorno",
+      "paseo": "dia",
+      "ciudad-hoy": "dia"
+    }
+  },
+  "idea_visual": "El mismo terreno de la zona 16 sobre su relieve real: en 2000 cubierto de árboles cuadro por cuadro, como lo midió el satélite, que se apagan año por año mientras sobre esa tierra se levanta, calle por calle, la ciudad de plazas de Cayalá.",
+  "protagonista": "cobertura",
+  "mundos": {
+    "cerro2000": {
+      "escala": "ciudad",
+      "set": "cayala",
+      "exageracion": 1.5,
+      "estilo": "contorno",
+      "sonido": "amb-viento",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "cobertura",
+          "tipo": "coberturaceldas",
+          "datos": "design/sets3d/cayala/hansen.json",
+          "contorno": "sesiones/video3d-cayala-de-finca-a-ciudad/geodatos/cayala_caja.geojson",
+          "anio_base": 2000,
+          "anio": 2000,
+          "anio_fin": 2010,
+          "corre_desde": 25.5,
+          "corre_hasta": 34.2,
+          "tono": "verde",
+          "apagado": 0.15,
+          "destello": true,
+          "arboles": true,
+          "arboles_por_celda": 16,
+          "evitar_edificios": false
+        },
+        {
+          "id": "agua",
+          "tipo": "agua",
+          "rios": true
+        }
+      ],
+      "protagonista": "cobertura",
+      "notas": "Sin calles ni edificios de OSM: son de hoy y no se sabe cuáles existían en 2000. Contorno va siempre de día (sin hora). La cámara no termina en el borde del set. corre_desde/corre_hasta van provisionales (≈ la frase de 2004 y 2007): el gancho muestra la copa de 2000 quieta; el guion los ancla a la voz.",
+      "escena": {
+        "que_pasa": "el terreno donde hoy está Ciudad Cayalá en el año 2000: relieve con quebradas y copa de árboles por celdas; desde 2001 la copa se pierde por cuadros",
+        "quien": "nadie",
+        "con_que": "nada: solo el suelo, los cauces y la copa",
+        "se_mueve": "las copas se mecen; los árboles de las celdas perdidas caen y dejan tierra el año que se perdieron; el contador de año sube",
+        "sostiene": [
+          {
+            "que": "relieve real con quebradas",
+            "hecho": "visual-cerro2000-h01"
+          },
+          {
+            "que": "copa de árboles de 2000 por celdas",
+            "hecho": "visual-cerro2000-h02"
+          },
+          {
+            "que": "tierra sin copa en color genérico",
+            "hecho": "visual-cerro2000-h03"
+          },
+          {
+            "que": "celdas que pasan a tierra el año de la pérdida",
+            "hecho": "visual-cerro2000-h04"
+          },
+          {
+            "que": "copa ≥ 30 % en 2000",
+            "hecho": "terreno-c02"
+          },
+          {
+            "que": "la forma de cada árbol",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "paseo": {
+      "escala": "ciudad",
+      "set": "cayala",
+      "exageracion": 1.5,
+      "hora": "dia",
+      "sonido": "amb-pueblo",
+      "piezas": [
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "autopista",
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial",
+            "peatonal"
+          ]
+        },
+        {
+          "id": "suelo",
+          "tipo": "sueloosm",
+          "lugar": "ciudad-cayala",
+          "radio_m": 1200,
+          "clases": [
+            "todas"
+          ],
+          "cesped_variacion": 1,
+          "setos": true,
+          "losa_nucleo_radio_m": 180,
+          "semilla": 1
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "fachadas": true,
+          "nucleo": "ciudad-cayala",
+          "nucleo_radio_m": 220,
+          "portales": true,
+          "torres": 0.18,
+          "tono_variado": 0.5,
+          "equipos_techo": true,
+          "niveles_visuales": [
+            2,
+            4
+          ],
+          "techos_teja_area_max_m2": 400,
+          "semilla": 3,
+          "vestido": "mixto",
+          "sin_subir": [
+            {
+              "lugar": [
+                -90.486753,
+                14.609919
+              ],
+              "radio_m": 30
+            }
+          ]
+        },
+        {
+          "id": "arbolado",
+          "tipo": "arboladotraficoosm",
+          "lugar": "ciudad-cayala",
+          "radio_m": 400,
+          "arboles_clases": [
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial",
+            "peatonal"
+          ],
+          "arboles_sep_m": 10,
+          "jardineras": true,
+          "luminarias": true,
+          "carros_clases": [
+            "primaria",
+            "secundaria"
+          ],
+          "carros_densidad": 0.5,
+          "vel_kmh": 30,
+          "evitar_nucleo_radio_m": 220,
+          "tamano": 1,
+          "semilla": 1
+        },
+        {
+          "id": "vida",
+          "tipo": "vidacallesosm",
+          "lugar": "ciudad-cayala",
+          "radio_m": 220,
+          "clases": [
+            "peatonal",
+            "residencial"
+          ],
+          "gente": 80,
+          "grupos": 8,
+          "bancas": true,
+          "faroles": true,
+          "pavimento": true,
+          "tamano_gente": 2.2,
+          "semilla": 3,
+          "plazas": true,
+          "plazas_area_max_m2": 2500
+        },
+        {
+          "id": "vecino",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": "vida.peatonal-1",
+          "rumbo": 90,
+          "pose": "hablar",
+          "tamano": 1.8
+        },
+        {
+          "id": "vecina",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "junto_a": "vecino",
+          "lado_m": 1.2,
+          "rumbo": 270,
+          "pose": "gesticular",
+          "tamano": 1.8
+        }
+      ],
+      "protagonista": "vida",
+      "notas": "Decisión del usuario (2026-12-04): el HOY va con el trazo REAL de OpenStreetMap (calles y huellas de edificios del set, sin quitar ni sumar) y sin la pieza paseocayala; la vida es vidacallesosm sobre las vías peatonales de OSM. No se ubica ni se rotula el salón cívico, el mercado, la iglesia ni las plazas. Retoque visual 2026-12-04: edificios con estilo vernaculo (muros claros, teja a dos/cuatro aguas, portales hacia las peatonales, torres y cupulines, niveles_visuales 2–4 a ojo, sin rótulo ni cifra), suelo con losa en el núcleo y césped con variación y setos, arbolado de calle con jardineras y luminarias; carros solo fuera del núcleo (evitar_nucleo_radio_m 220). Nada de esto se dice en la voz ni en pantalla. PENDIENTE: el parámetro `estilo` de la pieza edificios (vernaculo|mixto) choca con el gate M3D8 (ningún `estilo` fuera del de primer nivel), así que hoy va sin él y los techos siguen planos; en cuanto el constructor lo renombre, poner estilo vernaculo (paseo) y mixto (ciudad-hoy).",
+      "escena": {
+        "que_pasa": "Ciudad Cayalá hoy sobre su trazo real de OpenStreetMap: calles y plazas para caminar con viviendas, oficinas, comercios y hoteles",
+        "quien": "vecinos y visitantes que caminan y conversan",
+        "con_que": "bancas, faroles, losa y piedra en las vías peatonales, portales en las fachadas, árboles de calle y jardineras",
+        "se_mueve": "la gente va y viene por las vías peatonales de OSM y los grupos conversan",
+        "sostiene": [
+          {
+            "que": "calles y plazas para caminar con usos mezclados",
+            "hecho": "ciudad-h02"
+          },
+          {
+            "que": "calles compartidas y bulevares peatonales",
+            "hecho": "visual-paseo-h02"
+          },
+          {
+            "que": "faroles",
+            "hecho": "visual-paseo-h14"
+          },
+          {
+            "que": "cuánta gente hay y dónde camina",
+            "generico": true
+          },
+          {
+            "que": "bancas",
+            "generico": true
+          },
+          {
+            "que": "huellas de edificios de OSM (sin quitar ni sumar)",
+            "hecho": "visual-ciudad-hoy-c01"
+          },
+          {
+            "que": "portales o columnatas en las fachadas de calles y plazas",
+            "hecho": "visual-paseo-h04"
+          },
+          {
+            "que": "muros claros y techos de teja (aspecto, sin rótulo)",
+            "generico": true
+          },
+          {
+            "que": "torres y cupulines en el perfil de techos",
+            "generico": true
+          },
+          {
+            "que": "alturas de 2 a 4 niveles a ojo, sin cifra",
+            "generico": true
+          },
+          {
+            "que": "losa y adoquín en calles compartidas y plazas",
+            "generico": true
+          },
+          {
+            "que": "árboles de calle, jardineras, césped y setos",
+            "generico": true
+          },
+          {
+            "que": "carros fuera del núcleo, ilustrativos",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "ciudad-hoy": {
+      "escala": "ciudad",
+      "set": "cayala",
+      "exageracion": 1.5,
+      "hora": "dia",
+      "sonido": "amb-ciudad",
+      "piezas": [
+        {
+          "id": "suelo",
+          "tipo": "sueloosm",
+          "lugar": "ciudad-cayala",
+          "radio_m": 2000,
+          "clases": [
+            "todas"
+          ],
+          "cesped_variacion": 0.5,
+          "setos": false,
+          "losa_nucleo_radio_m": 0,
+          "semilla": 1
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "fachadas": true,
+          "nucleo": "ciudad-cayala",
+          "nucleo_radio_m": 220,
+          "portales": true,
+          "torres": 0.18,
+          "tono_variado": 0.7,
+          "equipos_techo": true,
+          "niveles_visuales": [
+            2,
+            4
+          ],
+          "techos_teja_area_max_m2": 150,
+          "semilla": 3,
+          "vestido": "mixto",
+          "sin_subir": [
+            {
+              "lugar": [
+                -90.486753,
+                14.609919
+              ],
+              "radio_m": 30
+            }
+          ]
+        },
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "autopista",
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial",
+            "peatonal"
+          ]
+        },
+        {
+          "id": "arbolado",
+          "tipo": "arboladotraficoosm",
+          "lugar": "ciudad-cayala",
+          "radio_m": 1500,
+          "arboles_clases": [
+            "primaria"
+          ],
+          "arboles_sep_m": 14,
+          "jardineras": true,
+          "luminarias": true,
+          "carros_clases": [
+            "primaria",
+            "secundaria"
+          ],
+          "carros_densidad": 1,
+          "vel_kmh": 35,
+          "evitar_nucleo_radio_m": 0,
+          "tamano": 4,
+          "semilla": 1,
+          "carros_max": 400,
+          "carros_color": "auto",
+          "arboles_tono": "auto"
+        },
+        {
+          "id": "agua",
+          "tipo": "agua",
+          "rios": true
+        },
+        {
+          "id": "cobertura",
+          "tipo": "coberturaceldas",
+          "datos": "design/sets3d/cayala/hansen.json",
+          "contorno": "sesiones/video3d-cayala-de-finca-a-ciudad/geodatos/cayala_caja.geojson",
+          "anio_base": 2000,
+          "anio": 2011,
+          "anio_fin": 2024,
+          "corre_desde": 6.5,
+          "corre_hasta": 12.5,
+          "tono": "verde",
+          "apagado": 0.15,
+          "destello": true,
+          "arboles": true,
+          "arboles_por_celda": 16,
+          "evitar_edificios": true
+        }
+      ],
+      "protagonista": "cobertura",
+      "notas": "La mayoría de alturas OSM son por defecto (6 m): no se rotula ninguna altura ni piso, ni se dice qué edificios son de Cayalá. corre_desde/corre_hasta anclados a la voz de las escenas 9 y 10. Retoque visual 2026-12-04: edificios estilo mixto (núcleo de teja alrededor de ciudad-cayala con el mismo radio que el Paseo, tonos variados y techos planos con equipos y parapeto afuera), suelo con textura (parques y canchas de OSM en lugar de la zona plana), árboles de calle sobre las calles de OSM y carros ilustrativos en los bulevares, sin cifra. La copa de Hansen y su animación quedan igual. PENDIENTE: el parámetro `estilo` de la pieza edificios (vernaculo|mixto) choca con el gate M3D8 (ningún `estilo` fuera del de primer nivel), así que hoy va sin él y los techos siguen planos; en cuanto el constructor lo renombre, poner estilo vernaculo (paseo) y mixto (ciudad-hoy).",
+      "escena": {
+        "que_pasa": "la ciudad de hoy en sus calles y edificios reales, con la copa que queda dibujada encima por celdas",
+        "quien": "nadie",
+        "con_que": "las calles con sus árboles y carros, los edificios y la copa",
+        "se_mueve": "los árboles de las celdas que pierden copa de 2012 a 2024 caen entre los edificios; al final se avivan las celdas que siguen con copa; los carros circulan por los bulevares (ilustrativo)",
+        "sostiene": [
+          {
+            "que": "1,503 edificios y calles de OSM",
+            "hecho": "terreno-c15"
+          },
+          {
+            "que": "23 zonas de parque",
+            "hecho": "terreno-c17"
+          },
+          {
+            "que": "pérdida 2012 y total 2001–2024",
+            "hecho": "terreno-c04"
+          },
+          {
+            "que": "copa por celdas sin especie",
+            "hecho": "visual-ciudad-hoy-h01"
+          },
+          {
+            "que": "celdas apagadas como copa perdida sin causa",
+            "hecho": "visual-ciudad-hoy-h02"
+          },
+          {
+            "que": "techos de teja en el núcleo y techos planos con equipos afuera (aspecto)",
+            "generico": true
+          },
+          {
+            "que": "árboles de calle y carros en los bulevares, ilustrativos y sin cifra",
+            "generico": true
+          }
+        ]
+      }
+    }
+  },
+  "pie": "Relieve: Mapzen Terrain Tiles · Calles, edificios y lugares: © OpenStreetMap (ODbL) · Cobertura de copa: Hansen/UMD/Google/USGS/NASA",
+  "gancho": {
+    "id": "g1",
+    "familia": "caida",
+    "elegido_por": "usuario"
+  },
+  "narracion": "Donde hoy está Cayalá, en Guatemala, el satélite veía árboles. Este recuadro de la zona 16 mide 307 hectáreas. En el año 2000, 202 hectáreas tenían copa de árboles. Entre sus quebradas, el suelo sube 147 metros de lo más bajo a lo más alto. En 2003, el arquitecto Léon Krier y Estudio Urbano dibujaron ahí el plan de una ciudad nueva. Año con año, el satélite marcó cuadros sin copa. En 2004 fueron 13 hectáreas. Y en 2007, otras 9. Sobre ese terreno, en noviembre de 2011, abrió su primera fase. Su idea: calles y plazas para caminar, con viviendas, oficinas, comercios y hoteles. Su corazón son 63 manzanas, y la ciudad se reparte en plazas con nombre propio. Según el grupo que la construye, hoy viven ahí más de 2,300 familias. Y suma casi un millón de metros cuadrados construidos. Desde arriba, estas son las calles y los edificios de hoy. Y el satélite siguió contando: 15 hectáreas menos de copa en 2012. Hasta 2024 se perdieron 59 hectáreas de copa. Es el 29.2 % de la que había en el año 2000. Lo que sigue verde entre los edificios es la copa que el satélite todavía cuenta en este terreno.",
+  "no_afirmar": [
+    "que fue una finca, bosque natural, cafetal o potreros; la compra de 1913 ni «casi un siglo sin construir»",
+    "la causa de la pérdida de copa (Cayalá u otra): Hansen mide copa sin causa",
+    "que el recuadro de 307 ha es el perímetro de Ciudad Cayalá: es una caja de medición",
+    "qué calles y edificios existían en 2000 o en 2011",
+    "dónde quedan el salón cívico, el mercado, la iglesia y las plazas en la traza de OSM (no se dibujan ni rotulan)",
+    "nombres de ríos o quebradas",
+    "alturas o pisos de los edificios de OSM (la mayoría a 6 m por defecto)",
+    "21 ha, 3 a 6 pisos, 100 acres de reserva, la Corniche, la meseta, 350 tiendas, 650 viviendas",
+    "las 12 millones de visitas (en disputa) y el Marriott o Arena Gallo como existentes",
+    "la hora del día y la cantidad de gente"
+  ],
+  "caption": {
+    "tiktok": "Cayalá antes de Cayalá: en 2000, 202 de las 307 ha de este recuadro de la zona 16 tenían copa de árboles (Hansen/UMD). Hasta 2024 se perdieron 59 ha, el 29.2 % de esa copa. Hoy: calles y edificios reales de OpenStreetMap.\n#Guatemala #Cayalá #zona16 #mapas3d\n\nLo que sigue verde es la copa que el satélite todavía cuenta.",
+    "instagram": "Cayalá, antes y ahora, sobre su relieve real.\n\nEn 2000, 202 de las 307 ha de este recuadro de la zona 16 tenían copa de árboles (Hansen/UMD). En 2003 se dibujó el plan de la ciudad con Léon Krier y Estudio Urbano; la primera fase abrió en noviembre de 2011. Hasta 2024, el satélite cuenta 59 ha menos de copa: el 29.2 % de la que había en 2000.\n\nFuentes: Hansen/UMD Global Forest Change · Mapzen · OpenStreetMap · Prensa Libre · Grupo Cayalá (balance 2026).\n#Guatemala #Cayalá #zona16 #urbanismo #mapas\n\nLo que sigue verde es la copa que el satélite todavía cuenta.",
+    "facebook": "¿Cómo era el terreno de Cayalá antes de la ciudad? En 2000, el satélite veía copa de árboles en 202 de las 307 hectáreas de este recuadro de la zona 16. Hasta 2024 se perdieron 59 hectáreas de esa copa (29.2 %). Hoy, según el grupo que la construye, viven ahí más de 2,300 familias (2026). Calles y edificios: OpenStreetMap. Copa: Hansen/UMD.\n\nLo que sigue verde es la copa que el satélite todavía cuenta.",
+    "shorts": "Cayalá antes de Cayalá: 59 ha de copa menos desde 2000\nEn 2000, 202 de 307 ha de este recuadro de la zona 16 tenían copa de árboles; hasta 2024 se perdieron 59 ha (29.2 %). Hansen/UMD · OpenStreetMap. #Shorts #Guatemala #Cayalá\n\nLo que sigue verde es la copa que el satélite todavía cuenta."
+  },
+  "palabra_clave": "Cayalá",
+  "ajustes": [
+    {
+      "fecha": "2026-12-04",
+      "escena": 1,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 4.0
+      },
+      "cambios": {
+        "dura": 3.7
+      },
+      "quita": [],
+      "por": "M3D5"
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 6,
+      "quita": [],
+      "por": "crítico 3C5 (escenas 6 y 9)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Sobre ese terreno, en noviembre de 2011, abrió su primera fase: calles y plazas para caminar, con viviendas, oficinas, comercios y hoteles."
+      },
+      "cambios": {
+        "frase": "Sobre ese terreno, en noviembre de 2011, abrió su primera fase. Su idea: calles y plazas para caminar, con viviendas, oficinas, comercios y hoteles."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 9,
+      "quita": [],
+      "por": "crítico 3C5 (escenas 6 y 9)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Desde arriba, estas son sus calles y sus edificios reales."
+      },
+      "cambios": {
+        "frase": "Desde arriba, estas son las calles y los edificios de hoy."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 4,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C14, 3C2, 3C5, 3C6",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "alfiler"
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 6,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C14, 3C2, 3C5, 3C6",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "lampara"
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C14, 3C2, 3C5, 3C6",
+      "elemento": "mundos.cerro2000.cobertura",
+      "antes": {
+        "corre_hasta": 32.5
+      },
+      "cambios": {
+        "corre_hasta": 34.2
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C14, 3C2, 3C5, 3C6",
+      "elemento": "mundos.ciudad-hoy.parques",
+      "antes": {
+        "tono": "verde"
+      },
+      "cambios": {
+        "tono": "secundario"
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 11,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C14, 3C2, 3C5, 3C6",
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": 26,
+        "elevacion": 30,
+        "dist_m": 760
+      },
+      "cambios": {
+        "azimut": 20,
+        "elevacion": 80,
+        "dist_m": 2600
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 11,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Lo que sigue verde entre los edificios es la copa que el satélite todavía cuenta en este terreno.",
+        "final": "Lo que sigue verde es la copa que el satélite todavía cuenta."
+      },
+      "cambios": {
+        "texto": "Lo que sigue verde entre los edificios es la copa que el satélite todavía cuenta en este terreno.",
+        "final": "Lo que sigue verde es la copa que el satélite todavía cuenta."
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "captions desde el guion final con el cierre c1 (m495)",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Cayalá antes de Cayalá: en 2000, 202 de las 307 ha de este recuadro de la zona 16 tenían copa de árboles. Hasta 2024 se perdieron 59 ha (29.2 %), según los datos de satélite de Hansen/UMD. Hoy: calles y edificios reales de OpenStreetMap. #Guatemala #Cayalá #zona16 #mapas3d",
+        "instagram": "Cayalá, antes y ahora, sobre su relieve real.\n\nEn 2000, 202 de las 307 ha de este recuadro tenían copa de árboles (Hansen/UMD). En 2003 se dibujó el plan maestro con Léon Krier y Estudio Urbano; la primera fase abrió en noviembre de 2011. Hasta 2024, el satélite cuenta 59 ha menos de copa: el 29.2 %.\n\nFuentes: Hansen/UMD Global Forest Change · Mapzen · OpenStreetMap · Prensa Libre · Grupo Cayalá (balance 2026).\n\n#Guatemala #Cayalá #zona16 #urbanismo #mapas",
+        "facebook": "¿Cómo era el terreno de Cayalá antes de la ciudad? En 2000, el satélite veía copa de árboles en 202 de las 307 hectáreas de este recuadro de la zona 16. Hasta 2024 se perdieron 59 hectáreas de esa copa (29.2 %). Hoy, según el grupo que la construye, viven ahí más de 2,300 familias. Calles y edificios: OpenStreetMap. Copa: Hansen/UMD.",
+        "shorts": "Cayalá antes de Cayalá: 59 ha de copa menos desde 2000\nEn 2000, 202 de 307 ha de este recuadro de la zona 16 tenían copa de árboles; hasta 2024 se perdieron 59 ha (29.2 %). Hansen/UMD · OpenStreetMap. #Shorts #Guatemala #Cayalá"
+      },
+      "cambios": {
+        "tiktok": "Cayalá antes de Cayalá: en 2000, 202 de las 307 ha de este recuadro de la zona 16 tenían copa de árboles (Hansen/UMD). Hasta 2024 se perdieron 59 ha, el 29.2 % de esa copa. Hoy: calles y edificios reales de OpenStreetMap.\n#Guatemala #Cayalá #zona16 #mapas3d\n\nLo que sigue verde es la copa que el satélite todavía cuenta.",
+        "instagram": "Cayalá, antes y ahora, sobre su relieve real.\n\nEn 2000, 202 de las 307 ha de este recuadro de la zona 16 tenían copa de árboles (Hansen/UMD). En 2003 se dibujó el plan de la ciudad con Léon Krier y Estudio Urbano; la primera fase abrió en noviembre de 2011. Hasta 2024, el satélite cuenta 59 ha menos de copa: el 29.2 % de la que había en 2000.\n\nFuentes: Hansen/UMD Global Forest Change · Mapzen · OpenStreetMap · Prensa Libre · Grupo Cayalá (balance 2026).\n#Guatemala #Cayalá #zona16 #urbanismo #mapas\n\nLo que sigue verde es la copa que el satélite todavía cuenta.",
+        "facebook": "¿Cómo era el terreno de Cayalá antes de la ciudad? En 2000, el satélite veía copa de árboles en 202 de las 307 hectáreas de este recuadro de la zona 16. Hasta 2024 se perdieron 59 hectáreas de esa copa (29.2 %). Hoy, según el grupo que la construye, viven ahí más de 2,300 familias (2026). Calles y edificios: OpenStreetMap. Copa: Hansen/UMD.\n\nLo que sigue verde es la copa que el satélite todavía cuenta.",
+        "shorts": "Cayalá antes de Cayalá: 59 ha de copa menos desde 2000\nEn 2000, 202 de 307 ha de este recuadro de la zona 16 tenían copa de árboles; hasta 2024 se perdieron 59 ha (29.2 %). Hansen/UMD · OpenStreetMap. #Shorts #Guatemala #Cayalá\n\nLo que sigue verde es la copa que el satélite todavía cuenta."
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 11,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Lo que sigue verde entre los edificios es la copa que el satélite todavía cuenta en este terreno.",
+        "final": "Lo que sigue verde es la copa que el satélite todavía cuenta."
+      },
+      "cambios": {
+        "texto": "Lo que sigue verde entre los edificios es la copa que el satélite todavía cuenta en este terreno.",
+        "final": "Lo que sigue verde es la copa que el satélite todavía cuenta."
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "3C11: plazas pavimentadas (mejora aprobada, escena 7)",
+      "elemento": "mundos.paseo.vida",
+      "antes": {
+        "plazas": null,
+        "plazas_area_max_m2": null
+      },
+      "cambios": {
+        "plazas": true,
+        "plazas_area_max_m2": 2500
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": 1,
+      "elemento": "titular",
+      "antes": {
+        "hasta": null
+      },
+      "cambios": {
+        "hasta": 2
+      },
+      "quita": [],
+      "por": "AVISO M3D5: titular del gancho con margen < 15 % de lectura"
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "retoque visual: árboles de calle también en las peatonales del núcleo",
+      "elemento": "mundos.paseo.arbolado",
+      "antes": {
+        "arboles_clases": [
+          "primaria",
+          "secundaria",
+          "terciaria",
+          "residencial"
+        ],
+        "arboles_sep_m": 14,
+        "radio_m": 600
+      },
+      "cambios": {
+        "arboles_clases": [
+          "primaria",
+          "secundaria",
+          "terciaria",
+          "residencial",
+          "peatonal"
+        ],
+        "arboles_sep_m": 10,
+        "radio_m": 400
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "retoque: crítico 3C5 disco de losa (probado), 3C11 carros legibles y 3C5 arbolado solo en primarias en ciudad-hoy, 3C14 césped con más variación en paseo",
+      "elemento": "mundos.ciudad-hoy.suelo",
+      "antes": {
+        "losa_nucleo_radio_m": 150
+      },
+      "cambios": {
+        "losa_nucleo_radio_m": 0
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "retoque: crítico 3C5 disco de losa (probado), 3C11 carros legibles y 3C5 arbolado solo en primarias en ciudad-hoy, 3C14 césped con más variación en paseo",
+      "elemento": "mundos.ciudad-hoy.arbolado",
+      "antes": {
+        "tamano": 3,
+        "carros_densidad": 0.6,
+        "carros_max": null,
+        "arboles_clases": [
+          "primaria",
+          "secundaria",
+          "terciaria",
+          "residencial"
+        ]
+      },
+      "cambios": {
+        "tamano": 4,
+        "carros_densidad": 1,
+        "carros_max": 400,
+        "arboles_clases": [
+          "primaria"
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "retoque: crítico 3C5 disco de losa (probado), 3C11 carros legibles y 3C5 arbolado solo en primarias en ciudad-hoy, 3C14 césped con más variación en paseo",
+      "elemento": "mundos.paseo.suelo",
+      "antes": {
+        "cesped_variacion": 0.6
+      },
+      "cambios": {
+        "cesped_variacion": 1
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "briefs b1 y b2: vestido mixto de los edificios y tráfico/arbolado claros en el mapa final",
+      "elemento": "mundos.paseo.edificios",
+      "antes": {
+        "vestido": null,
+        "sin_subir": null
+      },
+      "cambios": {
+        "vestido": "mixto",
+        "sin_subir": [
+          {
+            "lugar": [
+              -90.486753,
+              14.609919
+            ],
+            "radio_m": 30
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "briefs b1 y b2: vestido mixto de los edificios y tráfico/arbolado claros en el mapa final",
+      "elemento": "mundos.ciudad-hoy.edificios",
+      "antes": {
+        "vestido": null,
+        "sin_subir": null
+      },
+      "cambios": {
+        "vestido": "mixto",
+        "sin_subir": [
+          {
+            "lugar": [
+              -90.486753,
+              14.609919
+            ],
+            "radio_m": 30
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "briefs b1 y b2: vestido mixto de los edificios y tráfico/arbolado claros en el mapa final",
+      "elemento": "mundos.ciudad-hoy.arbolado",
+      "antes": {
+        "carros_color": null,
+        "arboles_tono": null
+      },
+      "cambios": {
+        "carros_color": "auto",
+        "arboles_tono": "auto"
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "escena": null,
+      "quita": [],
+      "por": "mejora probada del crítico (3C5): fuera del núcleo solo los edificios chicos llevan teja, para que la mancha no se lea entera como Cayalá (no_afirmar)",
+      "elemento": "mundos.ciudad-hoy.edificios",
+      "antes": {
+        "techos_teja_area_max_m2": 400
+      },
+      "cambios": {
+        "techos_teja_area_max_m2": 150
+      }
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-cayala-de-finca-a-ciudad",
+  "slug": "cayala-de-finca-a-ciudad",
+  "tema": "Cayalá: de finca a ciudad. Cómo era exactamente el terreno (bosque, barrancos, tierra de finca) y cómo es exactamente hoy la ciudad, en 3D detallado a partir de mapas",
+  "fecha": "2026-12-04",
+  "paleta": "jade",
+  "musica": "jade-1",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 88.6,
+  "creditos_voz": 1292.87
+}

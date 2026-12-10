@@ -1,0 +1,157 @@
+{
+ "tipo": "filaperiferico",
+ "clase": "pieza",
+ "cuando": "el Anillo Periférico como autopista real con una fila de motos y carros quietos, defensa con defensa, que se llena con la voz (fase «llenar»)",
+ "parametros": {
+  "carriles_por_sentido": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "carriles de cada calzada (genérico, sin rótulo: la referencia no confirma cuántos tiene el tramo). La fila ocupa todos"
+  },
+  "sentidos": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "uno",
+    "ambos"
+   ],
+   "defecto": "ambos",
+   "descripcion": "ambos = las dos calzadas del set (la de enfrente, la vía de OSM que corre al lado en sentido contrario) con su mediana; uno = solo la calzada más larga (de «inicio» a «fin»)"
+  },
+  "prop_motos": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.63,
+   "descripcion": "la parte de la fila que son motos (el resto, carros); cada vehículo se elige con la semilla, mezclados a lo largo de cada carril"
+  },
+  "largo_moto_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1.2,
+    3.5
+   ],
+   "defecto": 2.016,
+   "descripcion": "el largo de cada moto en la fila (la regla de la cuenta: la moto dibujada es genérica y se escala a este largo)"
+  },
+  "largo_carro_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    2.5,
+    7
+   ],
+   "defecto": 4.16,
+   "descripcion": "el largo de cada carro en la fila (la regla de la cuenta: el carro dibujado es genérico y se escala a este largo)"
+  },
+  "separacion_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    2
+   ],
+   "defecto": 0,
+   "descripcion": "metros entre una defensa y la siguiente (0 = defensa con defensa)"
+  },
+  "llenar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto de la fila está puesto sin evento (0 = la vía vacía, 1 = de un extremo al otro). Con la voz se mueve con el evento `fase` {pieza: <id>, nombre: «llenar», de: 0, a: 1}: la fase manda (si llega a > 0, vale ella)"
+  },
+  "desde": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "inicio",
+    "fin"
+   ],
+   "defecto": "inicio",
+   "descripcion": "de qué extremo del tramo crece la fila (los lugares «<id>.inicio» y «<id>.fin»): en las dos calzadas crece hacia el mismo lado"
+  },
+  "faros": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "de noche, faros encendidos (puntos cálidos y su cono en el asfalto) y pilotos en rojo"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: qué vehículo va en cada lugar de la fila (moto o carro), su color y su forma, el tono de la mediana"
+  }
+ },
+ "escalas": [
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "capas": [
+  "calles"
+ ],
+ "usa": [
+  "moto",
+  "carro"
+ ],
+ "ejemplo": {
+  "id": "periferico",
+  "tipo": "filaperiferico",
+  "carriles_por_sentido": 2,
+  "sentidos": "ambos",
+  "prop_motos": 0.63,
+  "largo_moto_m": 2.016,
+  "largo_carro_m": 4.16,
+  "separacion_m": 0,
+  "llenar": 0.62,
+  "desde": "inicio",
+  "faros": true,
+  "semilla": 1
+ },
+ "camara_prueba": {
+  "mira": "centro",
+  "azimut": -50,
+  "elevacion": 20,
+  "dist": 240
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "las dos calzadas del Anillo Periférico sobre su trazo de OpenStreetMap, con sus carriles (2 por sentido, genéricos), acotamientos, orillas y rayas",
+  "el bordillo y la berma de concreto a la orilla de afuera",
+  "la mediana con su bordillo y una barrera de concreto al centro, donde las dos calzadas corren juntas",
+  "farolas de doble brazo sobre la mediana, con su charco de luz de noche",
+  "los puentes que OSM marca: los carriles suben al tablero (el tablero, las pilas y el barandal los pone `calles`)",
+  "una fila de motos y carros genéricos, quietos, defensa con defensa en todos los carriles, cada uno escalado a su largo",
+  "de lejos, la fila como una línea de luz continua por carril"
+ ],
+ "animado": "la fila se llena con la fase «llenar» de un extremo del tramo al otro (cada vehículo aparece en su sitio cuando el frente pasa; nadie se mueve); de noche faros y pilotos encendidos y las farolas con su charco de luz; la línea de luz se enciende cuando la cámara se aleja (≥ ≈ 1.5 km); «resaltar» aviva la vía",
+ "gente": false,
+ "distancia_m": [
+  60,
+  4000
+ ],
+ "caja_m": [
+  3300,
+  40,
+  12
+ ]
+}

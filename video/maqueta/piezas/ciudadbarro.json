@@ -1,0 +1,185 @@
+{
+ "tipo": "ciudadbarro",
+ "clase": "pieza",
+ "cuando": "ciudad maya preclásica de tierras altas en su época: montículos de barro en herradura alrededor de un lago, juegos de pelota, canal a una barranca",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en la base de esquema liso, sin otra pieza encima"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "giro del bloque (grados; 0 = la herradura abre hacia el este, por donde sale el canal hacia la barranca, y el montículo mayor queda al oeste del lago). La ciudad vista desde la boca, con el mayor al fondo: azimut ≈ rumbo + 90, elevación 15–25°, dist 0.8–1.1 × tamano_m"
+  },
+  "tamano_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    600,
+    2500
+   ],
+   "defecto": 1200,
+   "descripcion": "el lado del bloque (m). El lago mide ≈ 0.32 × 0.21 del lado; los montículos guardan su tamaño (en 600 m caben ≈ 13)"
+  },
+  "monticulos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    6,
+    80
+   ],
+   "defecto": 36,
+   "descripcion": "cuántos montículos (con el mayor; los que quepan sin encimarse). Ilustrativo: no es el conteo de ningún sitio; nunca va como cifra en pantalla"
+  },
+  "alto_max_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    6,
+    20
+   ],
+   "defecto": 20,
+   "descripcion": "el alto del montículo mayor (m); los demás, entre un cuarto y tres cuartos de él"
+  },
+  "juegos_pelota": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 3,
+   "descripcion": "juegos de pelota: patio apisonado entre dos montículos largos y bajos, repartidos en la herradura (genéricos, sin forma en I ni cifra)"
+  },
+  "canal": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el canal excavado en la tierra (bordos, zanja, agua) de la orilla del lago a la barranca"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    40
+   ],
+   "defecto": 24,
+   "descripcion": "gente genérica: una cuarta parte sube y baja escalinatas, una décima parte platica de pie en pareja y el resto camina por las plazas; se ve desde ≈ 300 m o más cerca"
+  },
+  "levantado": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto de la ciudad está en pie sin evento (1 = toda). Para que brote con un evento `fase` «levantar» 0→1, ponla en 0"
+  },
+  "canal_lleno": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto del canal tiene agua sin evento. Para llenarlo con un evento `fase` «canal» 0→1, ponla en 0"
+  },
+  "seco": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto se ha secado el lago sin evento (1 = un charco sobre el fondo pardo, el canal vacío, la gente quieta). Un evento `fase` «secar» 0→1 lo lleva"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: dónde caen los montículos y sus tamaños, la orilla del lago, la curva del canal, los árboles y la gente"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "arbol"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "azimut": 90,
+  "elevacion": 26,
+  "dist": 1050
+ },
+ "ejemplo": {
+  "id": "ciudad",
+  "tipo": "ciudadbarro",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano_m": 1200,
+  "monticulos": 36,
+  "alto_max_m": 20,
+  "juegos_pelota": 3,
+  "canal": true,
+  "personas": 24,
+  "levantado": 1,
+  "canal_lleno": 1,
+  "seco": 0,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "valle abierto con pasto en dos tonos y montañas alrededor, con su canto de maqueta",
+  "lago central con orilla irregular y fondo de lodo pardo",
+  "montículos de barro de un solo tono, lisos, de planta rectangular redondeada, dispuestos en herradura alrededor del lago",
+  "escalinata simple de barro en la cara que mira al lago",
+  "casitas genéricas de madera y paja en la cima: muro, postes, techo de cuatro aguas y puerta",
+  "el montículo mayor al fondo de la herradura con tres casitas y dos antorchas",
+  "juegos de pelota: patio apisonado entre dos montículos largos y bajos",
+  "plazas apisonadas frente a los montículos",
+  "canal excavado con bordos de tierra, zanja y agua, del lago a la barranca",
+  "barranca que corta el valle, con su hilo de agua en el fondo",
+  "árboles dispersos en el valle y coníferas en las montañas",
+  "gente que camina por las plazas, sube y baja escalinatas y platica",
+  "humo de algunas casitas; de noche, puertas encendidas, antorchas y fogatas"
+ ],
+ "animado": "la gente camina, sube y baja escalinatas y platica (posición = función de t), el humo sube, el agua brilla; fase «levantar»: los montículos brotan del suelo uno tras otro, del fondo de la herradura hacia la boca, y los juegos al final; fase «canal»: el agua avanza por el canal desde el lago, cae por la pared de la barranca y corre por su fondo; fase «secar»: el lago baja y se encoge sobre su fondo pardo hasta un charco, el canal se vacía y la gente se detiene. Se mueven con el evento genérico `fase` ({pieza, nombre, de, a, dur})",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "de_pie",
+  "hablar"
+ ],
+ "distancia_m": [
+  150,
+  2400
+ ],
+ "caja_m": [
+  1200,
+  1200,
+  130
+ ]
+}

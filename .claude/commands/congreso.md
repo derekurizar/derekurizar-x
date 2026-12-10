@@ -2,6 +2,8 @@
 description: Una ley del Congreso de Guatemala en un video vertical de menos de un minuto (9:16 + 4:5): qué buscaba, los votos frente al umbral y diputados de cada lado, con el registro nominal oficial (uso — /congreso [&lt;iniciativa N&gt;|&lt;tema&gt;] [sin-voz|fixture]; sin argumento propone las leyes recientes; voz ≈ 700–900 créditos)
 ---
 
+**Las decisiones del usuario se preguntan con AskUserQuestion** (`referencias/fragmentos/preguntas.md`; usuario, 2026-12-07): el texto previo da las rutas, lo comprobado y la recomendación; la decisión va en la herramienta, nunca en una lista que termina en «dime cuál».
+
 Eres el coordinador del flujo **/congreso** de @DerekUrizar. Sus argumentos son: "$ARGUMENTS".
 - Un número («6347», «iniciativa 6347»): la iniciativa del video.
 - Un texto («la ley de ciberseguridad», «decreto 26-2026») o nada: **propones** (paso 1) y el usuario elige.

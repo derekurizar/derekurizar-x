@@ -1,0 +1,166 @@
+{
+ "tipo": "palovolador",
+ "clase": "pieza",
+ "cuando": "plaza de pueblo en feria con UN palo volador (escalera opcional, carrete y marco que giran), marimba y público: se planta, suben, se ata y bajan girando",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el pie del palo (un lugar del mundo, o [x, y] en metros en un esquema). La plaza ocupa ±36 m alrededor, con la calle y las casas hasta ±58 m; el templo queda a −36 m (u) del palo. Va mejor en una receta llana sin `ambiente` en 65 m a la redonda"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda el frente de la plaza y la marimba (grados; 0 = este, 90 = norte); el templo, del lado contrario, y el palo tendido (plantar) apunta hacia el templo. Toda la plaza: mira «<id>.plaza», azimut = rumbo + 90 ± 30, elevación 10–25°, dist_m 55–80; la punta: mira «<id>.punta» o «<id>.marco», elevación 5–20°, dist_m 5–12; la vista «punta» (la plaza abajo y lejos): mira «<id>.base» con la cámara sobre la punta, elevación 55–80°, dist_m 26–34"
+  },
+  "vista": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "plaza",
+    "punta"
+   ],
+   "defecto": "plaza",
+   "descripcion": "plaza: el escenario completo; punta: lo mismo con más detalle en lo alto (más lados en el carrete, sus duelas y más vueltas de mecate), para verlo de cerca"
+  },
+  "voladores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "cuántas figuras suben y bajan (el número real a la vez está en disputa: no se rotula)"
+  },
+  "vueltas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    60
+   ],
+   "defecto": 27,
+   "descripcion": "cuántas vueltas da el marco (y cada volador alrededor del palo) en todo el descenso; ilustrativo, sin número en pantalla salvo en la capa con su fuente"
+  },
+  "publico": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    200
+   ],
+   "defecto": 90,
+   "descripcion": "cuántas personas en corro alrededor del palo, a 12–23 m (con un paso libre hacia el templo y lejos de la marimba); ilustrativo, no cuenta a nadie. Aparte, quien atiende cada puesto y unos que pasean entre los puestos"
+  },
+  "marimba": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la marimba con sus tres marimbistas a un lado de la plaza (no al pie del palo)"
+  },
+  "templo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el templo genérico al fondo (nave, fachada con frontón y espadaña, atrio): sin fachada concreta"
+  },
+  "escalera": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la escalera de madera amarrada al palo; false: sin escalera, los voladores suben abrazados al tronco hasta la punta (para un pueblo donde la escalera no está verificada)"
+  },
+  "descenso": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.35,
+   "descripcion": "la fase descenso cuando ningún evento la nombra (0 = arriba, atados; 1 = en el suelo). Con un evento `fase` (pieza: <id>, nombre: plantar|subir|atar|descenso, de 0 a 1) cada momento se anima; la fase manda"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: casas, colores de las lonas, dónde se para cada quien"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "plaza",
+  "azimut": 115,
+  "elevacion": 14,
+  "dist": 62
+ },
+ "ejemplo": {
+  "id": "volador",
+  "tipo": "palovolador",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "vista": "plaza",
+  "voladores": 2,
+  "vueltas": 27,
+  "publico": 90,
+  "marimba": true,
+  "templo": true,
+  "escalera": true,
+  "descenso": 0.35,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la plaza: piso de tierra apisonada con andadores de losa y sus juntas, bordillo, la calle alrededor y árboles en las esquinas",
+  "casas bajas de teja a dos aguas en tres lados, con zócalo, puerta y ventanas con su marco",
+  "un templo genérico al fondo: atrio con escalón, nave con contrafuertes y techo de teja, fachada con pilastras, cornisas, frontón y una espadaña con dos campanas (sin fachada concreta)",
+  "puestos de feria en tres hileras: cuatro palos, lona inclinada con faldón, mostrador con bultos de colores genéricos y un foco",
+  "EL palo: tronco con anillos de corteza que se adelgaza, asentado en una excavación con la tierra apisonada y seis estacas; una escalera de madera amarrada a él (`escalera`; se puede quitar)",
+  "la punta: el carrete (tecomate) de madera con sus rebordes y el mecate de ixte enrollado, el marco cuadrado de cuatro maderas sujeto con cuatro barras rígidas, que giran juntos sobre un aro fijo",
+  "voladores sin rostro (ropa en tres colores genéricos, sin máscara ni tocado) que suben por la escalera (o abrazados al tronco, sin ella), quedan junto a la punta y bajan girando colgados del lazo",
+  "la marimba: armazón con patas y largueros, teclado de 30 tablitas que se acortan y tecomates debajo; tres marimbistas que la tocan",
+  "el público en corro a distancia, quien atiende los puestos y gente que pasea entre ellos",
+  "de noche: ventanas de las casas, puerta y ventanas del templo y los focos de los puestos encendidos"
+ ],
+ "animado": "fases: plantar (el palo de tendido a erguido y luego la tierra y las estacas cierran la excavación; sin sogas ni quién lo levante), subir (los voladores suben por la escalera uno tras otro, o abrazados al tronco con `escalera: false`), atar (el carrete gira y el mecate se enrolla; las puntas llegan a cada volador), descenso (el marco gira `vueltas` veces con el carrete, el mecate se desenrolla y cada volador baja girando con un radio que crece hasta tocar el suelo); siempre: los marimbistas tocan, el público conversa y gesticula, quien atiende se mueve, gente que pasea entre los puestos",
+ "gente": true,
+ "distancia_m": [
+  5,
+  120
+ ],
+ "caja_m": [
+  122,
+  116,
+  27
+ ],
+ "poses": [
+  "de_pie",
+  "hablar",
+  "gesticular",
+  "clasificar",
+  "atender",
+  "caminar"
+ ]
+}

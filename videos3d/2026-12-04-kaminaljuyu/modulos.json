@@ -1,0 +1,82 @@
+{
+ "version": 1,
+ "fecha": "2026-12-04T10:34:22",
+ "momento": "entrega",
+ "nucleo": {
+  "video/maqueta/motor.js": "8997aafe4bc5700bedf5e399c3291da0a873fed8",
+  "video/maqueta/capa.js": "5b177e1c740710c8f6a8c892a3aded0645a73811"
+ },
+ "tipos": {
+  "actor": {
+   "video/maqueta/piezas/actor.js": "5e871e510384d9920d16592a0ad573a4b8dae7a8",
+   "video/maqueta/piezas/actor.json": "a52aa4ec7a1f4e97504caf10432cdf3426aed1c8",
+   "scripts/maqueta_tipos/actor.py": "8c171bccc99cc4cb0427f66b84fbdcd3685ae850"
+  },
+  "ambiente": {
+   "video/maqueta/piezas/ambiente.js": "393c5fe3f4b7c9c3d7e896e6c7657c691f7bfe87",
+   "video/maqueta/piezas/ambiente.json": "672d292ec7ba1518773b62f2cab0de645b94fb68",
+   "scripts/maqueta_tipos/ambiente.py": "801244ff665fa50a4f4f2d76662e95454bbd42e6"
+  },
+  "arbol": {
+   "video/maqueta/objetos/arbol.js": "004743e1b779c3bc60eb41398e140ad6a9c969d3",
+   "video/maqueta/objetos/arbol.json": "c5c1ab9bf85ca20790026e9030584fb817859e3b"
+  },
+  "bicicleta": {
+   "video/maqueta/objetos/bicicleta.js": "ede1bd68163588fc75bda16f34ac079e8ab7fa0d",
+   "video/maqueta/objetos/bicicleta.json": "bac72ce2a48c54fba9ceef8a0eda0d1f9308241b"
+  },
+  "calles": {
+   "video/maqueta/piezas/calles.js": "bb638ad53db30bdb2da6a322ced46363b461e1db",
+   "video/maqueta/piezas/calles.json": "42da456792761af61b8af8d187b53ec8ed25a2c4",
+   "scripts/maqueta_tipos/calles.py": "aca300acc7f33f11d36d3ad010eda367f6764602"
+  },
+  "ciudad": {
+   "video/maqueta/mundos/ciudad.js": "5823cd78ee23a8b1fc1e9960376a3b7fac7408cd",
+   "video/maqueta/mundos/ciudad.json": "cba2c01feae007035c7f080e1574b8f7cc492342",
+   "scripts/maqueta_tipos/ciudad.py": "2e715bed3b83b65b8670e91b380615b08e57edd5"
+  },
+  "ciudadbarro": {
+   "video/maqueta/piezas/ciudadbarro.js": "81caa2349a1b7764217593bbf244b6b516d31325",
+   "video/maqueta/piezas/ciudadbarro.json": "df9b98cc4c57968dad4ce56c211e565e718fbc5e",
+   "scripts/maqueta_tipos/ciudadbarro.py": "29717869a0e34f49c7980badf2b6f58b76a0b91d"
+  },
+  "edificios": {
+   "video/maqueta/piezas/edificios.js": "3cf58cb6df4bf775c8a529b7dc3dcb9a0e44b961",
+   "video/maqueta/piezas/edificios.json": "7f16b2f577794950c82531a688b362187b063d21",
+   "scripts/maqueta_tipos/edificios.py": "07063eec18d81ecc0ba12790b07daac1fbbc7106"
+  },
+  "esquema": {
+   "video/maqueta/mundos/esquema.js": "8ae6f20853c0f1f4a7c3b3e6d8f0c7074b8822ec",
+   "video/maqueta/mundos/esquema.json": "34fb2b376e374c75ac84a007d7947cfb429023b5",
+   "scripts/maqueta_tipos/esquema.py": "b191d4a386a54e4f49ac2e1f60313e012f228864"
+  },
+  "fase": {
+   "video/maqueta/eventos/fase.js": "1a3a5c693331d8a8b4c1226499127e5af50b94b0",
+   "video/maqueta/eventos/fase.json": "38ddf9623f5012d8bc030bdf0de2ee47705e03f8",
+   "scripts/maqueta_tipos/fase.py": "7974d3b9b491a4ebf24cf7c8fa60b551242969fa"
+  },
+  "monticuloarrasado": {
+   "video/maqueta/piezas/monticuloarrasado.js": "11f64fc85425e1cf64f16f13ff8b13ad064720cf",
+   "video/maqueta/piezas/monticuloarrasado.json": "2a665f43b0dc2b3a8de12aef5c5e521535b8e12c",
+   "scripts/maqueta_tipos/monticuloarrasado.py": "62abc706bf0b7aba239f8785fabc7afe6ce8bf86"
+  },
+  "monticulosparque": {
+   "video/maqueta/piezas/monticulosparque.js": "3d227fe7552293409f5a5f187b9be43c623b3c30",
+   "video/maqueta/piezas/monticulosparque.json": "9d98d519529132e0a2d46a3b1a9919db04a82318",
+   "scripts/maqueta_tipos/monticulosparque.py": "cc5309187668b1967e2d9149d56931cbf27da806"
+  },
+  "mujer": {
+   "video/maqueta/objetos/mujer.js": "2cff345bbce2555f6c9fd0c830327de213ffa7ac",
+   "video/maqueta/objetos/mujer.json": "a9d198f274606c9cf422556a1cd32aeab08febb8"
+  },
+  "persona": {
+   "video/maqueta/objetos/persona.js": "0818830f096d542d67db11b4c284d7c162961509",
+   "video/maqueta/objetos/persona.json": "0086c09c084af6bc31f63f947284deaae2e8c62e"
+  },
+  "resaltar": {
+   "video/maqueta/eventos/resaltar.js": "8bb2f24187931d9a05190e7f931762bbf5265c83",
+   "video/maqueta/eventos/resaltar.json": "50872c538c1a97c8f990b6bd838ae542e15b76c7",
+   "scripts/maqueta_tipos/resaltar.py": "3ae57d93ee7593b9ec9fe01f93df170665851d03"
+  }
+ }
+}

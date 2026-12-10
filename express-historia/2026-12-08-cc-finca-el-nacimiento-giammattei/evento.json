@@ -1,0 +1,20 @@
+{
+ "tipo": "justicia",
+ "que": "La Corte de Constitucionalidad revocó la resolución que levantaba el embargo de la finca El Nacimiento, vinculada al expresidente Alejandro Giammattei, y el embargo sigue",
+ "cuando": "2026-12-08T10:39",
+ "donde": {
+  "nombre": "Santa María de Jesús, Sacatepéquez",
+  "depto": "Sacatepéquez"
+ },
+ "central": "nx-h01",
+ "personas": [
+  {
+   "nombre": "Alejandro Giammattei",
+   "rol": "expresidente; el MP pidió su antejuicio",
+   "papel": "senalado"
+  }
+ ],
+ "inicio": "2026-12-08T13:04",
+ "fin": "2026-12-08T13:27",
+ "minutos": 23
+}

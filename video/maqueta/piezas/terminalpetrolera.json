@@ -1,0 +1,190 @@
+{
+ "tipo": "terminalpetrolera",
+ "clase": "pieza",
+ "cuando": "terminal petrolera genérica en la costa: el buque tanque carga y zarpa, o al revés llega, descarga, llena los tanques y salen pipas",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "la orilla (un lugar del mundo, o [x, y] en metros en un esquema): la tierra va de 230 m tierra adentro a la playa y el mar 400 m mar adentro, en un bloque de 300 m de ancho (× tamano); el puente de tuberías sale de este punto"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda el mar (grados; 0 = este, 90 = norte). El barco atraca a la DERECHA del puente (mirando al mar) y los tanques quedan a su izquierda. Para verlo entero en 9:16: mira «<id>.orilla», dist_m 500–650 × tamano, elevación 32–42°, azimut ≈ rumbo − 70 (desde tierra y un poco del lado del barco); el barco y los brazos de cerca: mira «<id>.barco», dist_m 140–220, azimut ≈ rumbo − 20"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = tanques de 18–21 m de diámetro, buque de ≈ 130 m, puente de tuberías de 134 m: una maqueta, no a escala; la gente va ×1.35 para leerse de lejos)"
+  },
+  "tanques": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    10
+   ],
+   "defecto": 6,
+   "descripcion": "cuántos tanques genéricos (techo cónico, anillos, escalera, baliza) hay en el patio, en dos filas dentro del dique: número ilustrativo, no un dato"
+  },
+  "barco": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el buque tanque genérico amarrado (sin nombre, bandera ni marca). false = muelle vacío desde el principio (los brazos recogidos)"
+  },
+  "cargando": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "sin la fase «cargar» escrita, ¿corren los pulsos (de tierra adentro a los tanques y de los tanques al barco)? Con la fase escrita, manda la fase"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 3,
+   "descripcion": "operarios genéricos sin rótulo ni uniforme: 1 = uno atiende el primer brazo de carga; 2 = y otro de pie en la plataforma; 3 = y alguien camina por el camino; 4 = y otro atiende las bombas"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el tamaño de cada tanque, dónde arranca su escalera, las palmeras, los destellos del agua y el color de la ropa"
+  },
+  "sentido": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "cargar",
+    "descargar"
+   ],
+   "defecto": "cargar",
+   "descripcion": "cargar = la de siempre (los pulsos de los tanques al barco; el barco con la proa al mar y puede zarpar). descargar = al revés: el buque tanque llega de proa (fase `llegar`), atraca y descarga; los pulsos van del barco a los tanques, que se llenan uno tras otro (fase `descargar`), y salen por tierra a una salida con pipas esperando. Para verlo todo: mira «<id>.orilla», dist_m 560–650, azimut ≈ rumbo − 70; la salida y las pipas de cerca: mira «<id>.salida», dist_m 90–150"
+  },
+  "llegar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "sin la fase «llegar» escrita, dónde va el barco: 0 = esperando 180 m mar adentro (en fondeo, quieto), 1 = atracado. Con la fase (evento `fase`, 0→1): hasta 0.85 llega frenando con su estela; 0.86–0.98 se conectan los brazos; desde 0.9, los cabos. Pensada para sentido descargar (en cargar llegaría de popa)"
+  },
+  "descargar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "solo con sentido descargar: sin la fase «descargar» escrita, cuánto va del llenado (0 = los tanques en `nivel`, 1 = todos llenos; se llenan uno tras otro, primero el más cercano al mar). Con la fase escrita (0→1) manda la fase: los pulsos del barco corren mientras 0 < f < 1 y los de la salida de tierra desde f ≈ 0.15"
+  },
+  "nivel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "el nivel visible de los tanques (una banda del color del producto que sube por el casco): con descargar, con cuánto empiezan (sin él, 0.15); con cargar, una banda fija (sin él, ninguna, como antes). Ilustra, no es un dato"
+  },
+  "pipas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 0,
+   "descripcion": "solo con sentido descargar: cuántas pipas genéricas (objeto `pipa`, sin marca) esperan quietas en la salida de tierra, una por puesto. Número ilustrativo, no un dato"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "pipa"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "terminal.orilla",
+  "azimut": -70,
+  "elevacion": 36,
+  "dist": 560
+ },
+ "ejemplo": {
+  "id": "terminal",
+  "tipo": "terminalpetrolera",
+  "lugar": [
+   0,
+   -200
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "tanques": 6,
+  "barco": true,
+  "cargando": true,
+  "personas": 4,
+  "semilla": 1,
+  "sentido": "descargar",
+  "llegar": 1,
+  "descargar": 0.45,
+  "nivel": 0.15,
+  "pipas": 3
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "bloque-diagrama de costa: tierra con pasto y grava, playa de arena, mar con destellos que titilan y espuma en la orilla; costados de tierra y de agua honda",
+  "patio de tanques genéricos (2–10) de techo cónico, con anillos, escalera que sube rodeando el casco, baranda y baliza, en dos filas dentro de su dique de concreto con muros bajos y escalones",
+  "tubería de tierra adentro sobre apoyos de concreto que entra por el borde, con su válvula de compuerta de volante y un ramal a cada tanque; salidas de los tanques al colector",
+  "casa de bombas con ventanas y puerta, tres bombas genéricas sobre la línea (patín, cuerpo y motor)",
+  "línea de exportación y una segunda línea por el puente de tuberías sobre pilotes, con apoyos y barandas",
+  "plataforma de carga con defensas de hule, bitas, caseta y dos brazos de carga genéricos (columna, contrapeso, brazo, antebrazo y acople); duques de alba con su pasarela",
+  "buque tanque genérico: casco con franja de flotación, cubierta con tuberías, tapas, pasarela elevada, múltiple con válvulas y grúa de mangueras, mástil, castillo de popa de cuatro pisos con ventanas, alas del puente, chimenea, radar y botes; cabos a duques y bitas",
+  "estela y bigotes de proa al zarpar",
+  "camino de acceso con raya, oficina de dos pisos con estacionamiento, cerco con portón, postes de luz y palmeras en la playa",
+  "operarios genéricos",
+  "al revés (descargar): bandas de nivel que suben por los tanques uno tras otro; la salida de tierra: patio de concreto con bordillo y rayas de puesto, su acceso al camino, ramal y cabezal sobre apoyos, una toma genérica con válvula y bolardos por puesto, dos postes; 0–3 pipas genéricas esperando"
+ ],
+ "animado": "el crudo corre en pulsos (el acento, abstracto) por la tubería de tierra adentro a los tanques y de los tanques por el puente a los brazos; el barco se mece; el agua titila y la espuma va y viene en la orilla; las copas de las palmeras se mecen; un operario atiende el brazo, otro está de pie, alguien camina por el camino y otro atiende las bombas. Fases (con el evento `fase`; «la fase manda»): `cargar` (escrita: intensidad de los pulsos 0–1; sin escribir, `cargando`), `zarpar` (0–0.12: los brazos se recogen y se sueltan los cabos; 0.12–1: el barco se va 170 m mar adentro, acelerando, con su estela), `vacio` (> 0: muelle sin barco, brazos recogidos, pulsos apagados). De noche: postes con su charco de luz, ventanas de la oficina, la casa de bombas, la caseta y el barco, balizas de los tanques, luces del mástil y de popa. Al revés (`sentido: descargar`): fase `llegar` (el barco viene de proa desde 180 m mar adentro, frenando, con estela y bigotes; se conectan los brazos y los cabos) y fase `descargar` (los pulsos corren del barco por los brazos y el puente a los tanques, las bandas de nivel suben uno tras otro y, desde que el primero tiene, los pulsos salen por los ramales a la línea de tierra adentro y al cabezal de la salida, donde esperan las pipas con su escape encendido)",
+ "gente": true,
+ "poses": [
+  "atender",
+  "de_pie",
+  "caminar"
+ ],
+ "distancia_m": [
+  120,
+  750
+ ],
+ "caja_m": [
+  630,
+  300,
+  40
+ ]
+}

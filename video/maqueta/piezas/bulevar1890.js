@@ -326,6 +326,7 @@
           }
         };
         let palMats = [];
+        const escombro = [];
         if (p.palacio) {
           const q = p.palacio, B = marco(q[0], q[1], q[2], q[3], [27, 15]), F = B.F;
           const W = 25, D = 13, H1 = 6, H2 = 13, HC = 16.5;
@@ -385,9 +386,9 @@
             const PP = [], CC = [];
             for (let i = 0; i <= n; i++) { const fila = [], fc = []; for (let j = 0; j <= n; j++) { const s = -30 + 60 * j / n, t = -18 + 36 * i / n, [x, , zz] = Ff(s, t, 0); fila.push(P3(x, -zz, 0.7)); fc.push(cAcera.clone().multiplyScalar(0.97 + 0.05 * hz(i * 11 + j, 71))); } PP.push(fila); CC.push(fc); }
             lamina(ex, PP, CC); poner(ex, { desfase: 3 }, 2); }
-          const mo = p.monumento, Bm = marco(mo[0], mo[1], mo[2], mo[3], [3, 1.8]);
-          caja(pal, Bm, -3.2, 3.2, -2.0, 2.0, -0.5, 0.6, cMarmolS); caja(pal, Bm, -2.6, 2.6, -1.45, 1.45, 0.6, 3.6, cMarmol); caja(pal, Bm, -2.9, 2.9, -1.7, 1.7, 3.6, 3.95, cMarmolS);
-          { const O = Bm.F(0, 0, 3.95); const g = nueva(); caballoGeo(g, [0, 0, 0], 1.55, cBronce, true, cBronce);
+          const mo = p.monumento, Bm = mo ? marco(mo[0], mo[1], mo[2], mo[3], [3, 1.8]) : null;     // `estatua_ecuestre: false` lo quita
+          if (Bm) { caja(pal, Bm, -3.2, 3.2, -2.0, 2.0, -0.5, 0.6, cMarmolS); caja(pal, Bm, -2.6, 2.6, -1.45, 1.45, 0.6, 3.6, cMarmol); caja(pal, Bm, -2.9, 2.9, -1.7, 1.7, 3.6, 3.95, cMarmolS); }
+          if (Bm) { const O = Bm.F(0, 0, 3.95); const g = nueva(); caballoGeo(g, [0, 0, 0], 1.55, cBronce, true, cBronce);
             // a su marco: x local del caballo → la dirección del monumento (mira al paseo)
             const ax = Bm.T, az = Bm.S;
             for (let i = 0; i < g.pos.length; i += 3) { const x = g.pos[i], y = g.pos[i + 1], z = g.pos[i + 2]; g.pos[i] = O[0] + (ax[0] * x + az[0] * z) * M; g.pos[i + 1] = O[1] + y * M; g.pos[i + 2] = O[2] + (ax[2] * x + az[2] * z) * M; }
@@ -395,6 +396,43 @@
             const b0 = pal.pos.length / 3 - g.pos.length / 3; for (const ix of g.idx) pal.idx.push(ix + b0); }
           palMats.push(poner(pal, {}, 3).mat);
           const mL = poner(palL, { desfase: 1 }, 4).mat; mL.uniforms.uBrillo.value = noche ? 1.7 : 1; palMats.push(mL);
+          // EL ESCOMBRO del palacio (genérico: adobe, ladrillo, repello y teja): montones al pie de sus muros, en mallas propias que
+          // el terremoto no rompe; crecen cuando un `terremoto` sobre esta pieza alcanza al palacio (ctx.cuadro.sismo[id], que es
+          // función de t) y se quedan. Con un lugar del palacio en sus `lugares`, todos; si no, la parte que dice su `danos`.
+          const cAdobe = cTierra.clone().lerp(tonos.techo, 0.18).multiplyScalar(0.82), cLadr = tonos.techo.clone().lerp(tonos.mal, 0.4).multiplyScalar(0.95);
+          const cRepello = cEstuco.clone().multiplyScalar(0.96), MAT4 = [cAdobe, cLadr, cTeja, cRepello];
+          const matE = malla.material({}); mats.push(matE); palMats.push(matE);
+          const IL = { F: (s, t, y) => [s, y, t], S: [1, 0, 0], T: [0, 0, 1] };
+          [[-21, D + 3.6], [-12.5, D + 3.4], [12.5, D + 3.4], [21, D + 3.6], [0, D + 5.4], [-5.5, D + 7.0], [6, D + 6.4],
+            [-W - 3, -6], [-W - 3, 6], [W + 3, -6], [W + 3, 6], [-14, -D - 3], [1, -D - 3.5], [14, -D - 3]].forEach(([ss, tt], i) => {
+            const acc = nueva(), h0 = i + 1, R = 1.8 + 1.6 * hz(h0, 151), Hh = 0.8 + 1.1 * hz(h0, 152), Rz = R * (0.65 + 0.4 * hz(h0, 153));
+            { // el montón: una lámina polar con lomos y hundidos fijos, de los cuatro materiales mezclados
+              const P = [], C = [], NA = 12;
+              for (let r = 0; r <= 4; r++) { const fila = [], fc = [];
+                for (let j = 0; j <= NA; j++) { const a = TAU * (j % NA) / NA, u = r / 4, hj = hz(h0 * 131 + r * 17 + (j % NA), 162);
+                  const rr = u * (0.85 + 0.3 * hz(h0 * 7 + (j % NA), 163)), y = r === 4 ? -0.05 : Hh * (1 - u * u) * (0.7 + 0.6 * hj);
+                  fila.push([R * rr * Math.cos(a), y, Rz * rr * Math.sin(a)]);
+                  fc.push(MAT4[Math.floor(hz(h0 * 53 + r * 11 + (j % NA), 164) * 4)].clone().lerp(cAdobe, 0.45).multiplyScalar(0.72 + 0.25 * hj)); }
+                P.push(fila); C.push(fc); }
+              lamina(acc, P, C);
+            }
+            for (let k = 0; k < 22; k++) {                                   // los trozos sobre el montón
+              const hk = (n) => hz(h0 * 37 + k, 154 + n), a = TAU * hk(0), r = Math.sqrt(hk(1)) * 0.92;
+              const col = MAT4[Math.floor(hk(2) * 4)].clone().multiplyScalar(0.85 + 0.25 * hk(3));
+              gema(acc, [R * r * Math.cos(a), Hh * (1 - r * r) * 0.85, Rz * r * Math.sin(a)], 0.22 + 0.45 * hk(4), 0.15 + 0.3 * hk(5), 0.2 + 0.4 * hk(6), TAU * hk(7), col);
+            }
+            for (let k = 0; k < 6; k++) {                                    // tejas y ladrillos sueltos alrededor
+              const hk = (n) => hz(h0 * 41 + k, 170 + n), a = TAU * hk(0), r = 1.0 + 0.4 * hk(1), x = R * r * Math.cos(a), z = Rz * r * Math.sin(a), teja = hk(2) < 0.55;
+              const a2 = teja ? 0.24 : 0.14, b2 = teja ? 0.17 : 0.07;
+              caja(acc, IL, x - a2, x + a2, z - b2, z + b2, 0, teja ? 0.05 : 0.08, teja ? cTeja : cLadr);
+            }
+            const m = new THREE.Mesh(malla.geometria(acc), matE); m.frustumCulled = false; m.renderOrder = 4;
+            const P = B.F(ss, tt, 0.62), y0 = Math.max(P[1], suelo(P[0], -P[2]) + 0.62 * M);
+            m.position.set(P[0], y0, P[2]); m.rotation.y = TAU * hz(h0, 159); m.scale.set(M, 1e-3 * M, M); m.visible = false;
+            if (ctx.firme) ctx.firme(m);
+            scene.add(m);
+            escombro.push({ m, a: 0.08 + 0.4 * hz(h0, 160), h: hz(h0, 161) });
+          });
         }
 
         // ================= LAS QUINTAS (genéricas): casa de teja con corredor, tapia, huerto, galera
@@ -436,6 +474,205 @@
         poner(qu, {}, 3);
         const mQL = poner(quL, { desfase: 1 }, 4).mat; mQL.uniforms.uBrillo.value = noche ? 1.7 : 1;
 
+        // ================= LOS EDIFICIOS PÚBLICOS DEL EXTREMO (`edificios_publicos`; genéricos: la forma de ninguno se afirma): el
+        // CUARTEL (manzana de dos pisos con patio de armas, pabellones de esquina y portada), el HOSPITAL MILITAR (bloque de
+        // entrada con pórtico, pabellones de un piso detrás unidos por una galería, jardines, dentro de su tapia) y el INSTITUTO
+        // AGRÍCOLA (casa de dos pisos con corredor de pilares, galera, huerto y campos de ensayo en surcos, con su seto). Cada uno
+        // sobre su zócalo, con el piso en el punto más alto de su huella (nada queda enterrado); de noche, ventanas encendidas.
+        const ed = nueva(), edL = nueva(), arbE = [], gentE = [];
+        const PUB = p.publicos || [], QS = p.quintas.slice(p.quintas.length - (p.quintas_sur || 0));
+        const atras = (B) => ({ F: (s, t, y) => B.F(-s, -t, y), S: neg(B.S), T: neg(B.T) });
+        const derecha = (B) => ({ F: (s, t, y) => B.F(t, -s, y), S: neg(B.T), T: B.S });       // su cara t = a es la s = +a de B
+        const marcoAlto = (cx, cy, fx, fy, ext) => {
+          const sx = fy, sy = -fx; let hi = -Infinity, lo = Infinity;
+          for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) { const g = suelo(cx + (sx * a * ext[0] + fx * b * ext[1]) * M, cy + (sy * a * ext[0] + fy * b * ext[1]) * M); hi = Math.max(hi, g); lo = Math.min(lo, g); }
+          return { F: (s, t, y) => [cx + (sx * s + fx * t) * M, hi + y * M, -(cy + (sy * s + fy * t) * M)], S: [sx, 0, -sy], T: [fx, 0, -fy], bajo: (lo - hi) / M,
+            en: (s, t) => [cx + (sx * s + fx * t) * M, cy + (sy * s + fy * t) * M] };
+        };
+        const sub = (B0, fx, fy, s, t, ext) => { const [x, y] = B0.en(s, t); return marcoAlto(x, y, fx, fy, ext); };
+        // ventanas a lo largo de la cara t = tf de B (mira a +T), de s0 a s1, en cada piso [y0, y1, arco]; con su repisa
+        const ventanas2 = (B, tf, s0, s1, paso, pisos, sem, salta) => {
+          for (let s = s0 + paso / 2; s < s1 - paso / 2 + 0.01; s += paso) {
+            if (salta && salta(s)) continue;
+            pisos.forEach(([y0, y1, ar], k) => {
+              const pr = noche && hz(Math.round(s * 10) * 7 + Math.round(tf * 10) * 13 + k * 101 + sem * 977, 141) < 0.42;
+              vano(ed, edL, B, tf, 1, s - 0.62, s + 0.62, y0, y1, pr, ar);
+              caja(ed, B, s - 0.85, s + 0.85, tf, tf + 0.22, y0 - 0.22, y0, cPiedraL);
+            });
+          }
+        };
+        // techo de teja a cuatro aguas sobre un rectángulo de B (la cumbrera a lo largo del lado mayor)
+        const techo4 = (acc, B, s0, s1, t0, t1, y0, alto, col) => {
+          const F = B.F, sc = (s0 + s1) / 2, tc = (t0 + t1) / 2, a = (s1 - s0) / 2, b = (t1 - t0) / 2, y1 = y0 + alto;
+          if (a >= b) { const c = Math.max(0.3, a - b);
+            cara(acc, [F(s0, t1, y0), F(s1, t1, y0), F(sc + c, tc, y1), F(sc - c, tc, y1)], col, B.T);
+            cara(acc, [F(s0, t0, y0), F(s1, t0, y0), F(sc + c, tc, y1), F(sc - c, tc, y1)], col.clone().multiplyScalar(0.9), neg(B.T));
+            tri(acc, [F(s1, t1, y0), F(s1, t0, y0), F(sc + c, tc, y1)], col.clone().multiplyScalar(0.95), B.S);
+            tri(acc, [F(s0, t1, y0), F(s0, t0, y0), F(sc - c, tc, y1)], col.clone().multiplyScalar(0.97), neg(B.S));
+          } else { const d = Math.max(0.3, b - a);
+            cara(acc, [F(s1, t0, y0), F(s1, t1, y0), F(sc, tc + d, y1), F(sc, tc - d, y1)], col, B.S);
+            cara(acc, [F(s0, t0, y0), F(s0, t1, y0), F(sc, tc + d, y1), F(sc, tc - d, y1)], col.clone().multiplyScalar(0.9), neg(B.S));
+            tri(acc, [F(s0, t1, y0), F(s1, t1, y0), F(sc, tc + d, y1)], col.clone().multiplyScalar(0.95), B.T);
+            tri(acc, [F(s0, t0, y0), F(s1, t0, y0), F(sc, tc - d, y1)], col.clone().multiplyScalar(0.97), neg(B.T));
+          }
+        };
+        const cMuroC = cEstuco.clone().lerp(tonos.muro, 0.3).multiplyScalar(0.96), cMuroC2 = cMuroC.clone().multiplyScalar(1.05);
+        const cAzotea = cPiedra.clone().lerp(tonos.asfalto, 0.2).multiplyScalar(0.95), cPatio = cTierra.clone().multiplyScalar(0.97);
+        const cMuroH = tonos.muro.clone().lerp(lin(COL.luz), 0.3), cMuroI = cEstuco.clone().lerp(lin(COL.tierra_alta), 0.22), cMuroI2 = cMuroI.clone().multiplyScalar(0.92);
+        const cHeno = tonos.campo2.clone().lerp(tonos.arena, 0.55).multiplyScalar(1.05), cSurco = cTierra.clone().multiplyScalar(0.8), cMata = tonos.verde.clone().lerp(tonos.campo, 0.35);
+        PUB.forEach((b, nb) => {
+          const [cx, cy, fx, fy, clase, hs, ht] = b, B = marcoAlto(cx, cy, fx, fy, [hs, ht]), F = B.F;
+          if (clase === 0) {
+            // ---- EL CUARTEL: crujías de 11 m alrededor del patio de armas, dos pisos, azotea con pretil, pabellones de esquina
+            const AL = 11, H1 = 4.9, H = 9.6;
+            caja(ed, B, -hs - 0.8, hs + 0.8, -ht - 0.8, ht + 0.8, B.bajo - 0.6, 0.6, cPiedra);
+            caja(ed, B, -hs + AL, hs - AL, -ht + AL, ht - AL, 0.6, 0.74, cPatio);
+            for (const [s0, s1, t0, t1] of [[-hs, hs, ht - AL, ht], [-hs, hs, -ht, -ht + AL], [-hs, -hs + AL, -ht + AL, ht - AL], [hs - AL, hs, -ht + AL, ht - AL]]) {
+              caja(ed, B, s0, s1, t0, t1, 0.6, H, cMuroC, true);
+              caja(ed, B, s0, s1, t0, t1, H - 0.12, H - 0.02, cAzotea);
+              caja(ed, B, s0 - 0.18, s1 + 0.18, t0 - 0.18, t1 + 0.18, H1, H1 + 0.32, cPiedraL, true);     // imposta
+              caja(ed, B, s0 - 0.42, s1 + 0.42, t0 - 0.42, t1 + 0.42, H - 0.55, H, cPiedraL, true);       // cornisa
+            }
+            for (const [s0, s1, t0, t1] of [[-hs - 0.4, hs + 0.4, ht, ht + 0.4], [-hs - 0.4, hs + 0.4, -ht - 0.4, -ht], [-hs - 0.4, -hs, -ht, ht], [hs, hs + 0.4, -ht, ht]])
+              caja(ed, B, s0, s1, t0, t1, H, H + 1.0, cMuroC2);                                            // pretil
+            for (const sa of [-1, 1]) for (const sb of [-1, 1]) {                                            // pabellones de esquina
+              const s0 = sa > 0 ? hs - AL - 0.6 : -hs - 0.6, s1 = sa > 0 ? hs + 0.6 : -hs + AL + 0.6, t0 = sb > 0 ? ht - AL - 0.6 : -ht - 0.6, t1 = sb > 0 ? ht + 0.6 : -ht + AL + 0.6;
+              caja(ed, B, s0, s1, t0, t1, 0.6, H + 2.3, cMuroC2);
+              caja(ed, B, s0 + 0.5, s1 - 0.5, t0 + 0.5, t1 - 0.5, H + 2.3, H + 2.42, cAzotea);
+              caja(ed, B, s0 - 0.35, s1 + 0.35, t0 - 0.35, t1 + 0.35, H + 1.7, H + 2.3, cPiedraL, true);
+              caja(ed, B, s0 - 0.12, s1 + 0.12, t0 - 0.12, t1 + 0.12, 0.6, 1.4, cPiedra, true);
+              if (sb > 0) for (const s of [(s0 + s1) / 2 - 2.6, (s0 + s1) / 2 + 2.6]) for (const [y0, y1] of [[1.9, 3.9], [6.1, 8.4]]) {
+                vano(ed, edL, B, t1, 1, s - 0.6, s + 0.6, y0, y1, noche && hz(nb * 31 + Math.round(s) + y0, 142) < 0.4, false); }
+            }
+            // la portada: cuerpo más alto con frontón y el portón en arco
+            const tP = ht + 1.6;
+            caja(ed, B, -7, 7, ht - 0.4, tP, 0.6, H + 2.4, cMuroC2);
+            caja(ed, B, -7.5, 7.5, ht - 0.6, tP + 0.4, H + 2.4, H + 3.0, cPiedraL);
+            cara(ed, [F(-7.5, tP + 0.4, H + 3), F(7.5, tP + 0.4, H + 3), F(0, tP + 0.4, H + 5.2), F(0, tP + 0.4, H + 5.2)], cMuroC2, B.T);
+            cara(ed, [F(-7.6, tP + 0.5, H + 3), F(0, tP + 0.5, H + 5.3), F(0, ht - 0.6, H + 5.3), F(-7.6, ht - 0.6, H + 3)], cTeja, neg(B.S));
+            cara(ed, [F(7.6, tP + 0.5, H + 3), F(0, tP + 0.5, H + 5.3), F(0, ht - 0.6, H + 5.3), F(7.6, ht - 0.6, H + 3)], cTeja.clone().multiplyScalar(0.94), B.S);
+            for (const sg of [-1, 1]) caja(ed, B, sg * 4.6 - 0.5, sg * 4.6 + 0.5, tP, tP + 0.4, 0.6, H + 2.4, cPiedraL);
+            vano(ed, edL, B, tP, 1, -2.4, 2.4, 0.6, 4.4, noche, true);
+            caja(ed, B, -3.2, 3.2, tP, tP + 1.6, 0.0, 0.6, cPiedraL);
+            ventanas2(B, ht, -hs + AL + 0.6, hs - AL - 0.6, 4.0, [[1.9, 3.9, false], [6.1, 8.4, false]], nb * 10 + 1, (s) => Math.abs(s) < 8.6);
+            ventanas2(atras(B), ht, -hs + AL + 0.6, hs - AL - 0.6, 4.0, [[1.9, 3.9, false], [6.1, 8.4, false]], nb * 10 + 2);
+            ventanas2(girar(B), hs, -ht + AL + 0.6, ht - AL - 0.6, 4.0, [[1.9, 3.9, false], [6.1, 8.4, false]], nb * 10 + 3);
+            ventanas2(derecha(B), hs, -ht + AL + 0.6, ht - AL - 0.6, 4.0, [[1.9, 3.9, false], [6.1, 8.4, false]], nb * 10 + 4);
+            ventanas2(atras(B), -(ht - AL), -hs + AL, hs - AL, 3.6, [[1.0, 3.6, true], [6.1, 8.2, false]], nb * 10 + 5);   // al patio
+            ventanas2(B, -(ht - AL), -hs + AL, hs - AL, 3.6, [[1.0, 3.6, true], [6.1, 8.2, false]], nb * 10 + 6);
+            for (let s = -hs + 6; s <= hs - 6 + 0.01; s += 12) { const [x, y] = B.en(s, ht + 7.5); arbE.push([x, y, 0.95 + 0.25 * hz(nb * 50 + s, 143)]); }
+          } else if (clase === 1) {
+            // ---- EL HOSPITAL MILITAR: tapia con portón, bloque de entrada de dos pisos con pórtico, cuatro pabellones de un piso
+            // detrás, la galería cubierta que los une y los jardines entre ellos
+            caja(ed, B, -hs - 0.4, hs + 0.4, -ht - 0.4, ht + 0.4, B.bajo - 0.6, 0.55, cPiedra);
+            caja(ed, B, -hs + 0.5, hs - 0.5, -ht + 0.5, ht - 0.5, 0.55, 0.62, cPasto);
+            for (const [s0, s1, t0, t1] of [[-hs, hs, -ht, -ht + 0.45], [-hs, -hs + 0.45, -ht, ht], [hs - 0.45, hs, -ht, ht], [-hs, -4, ht - 0.45, ht], [4, hs, ht - 0.45, ht]]) {
+              caja(ed, B, s0, s1, t0, t1, 0.55, 2.6, cMuroC2); caja(ed, B, s0 - 0.1, s1 + 0.1, t0 - 0.1, t1 + 0.1, 2.6, 2.8, cTeja); }
+            for (const sg of [-1, 1]) { caja(ed, B, sg * 4.3 - 0.55, sg * 4.3 + 0.55, ht - 0.8, ht + 0.35, 0.55, 3.7, cPiedraL); caja(ed, B, sg * 4.3 - 0.7, sg * 4.3 + 0.7, ht - 0.95, ht + 0.5, 3.7, 3.95, cPiedraL); }
+            for (let s = -3.6; s <= 3.61; s += 0.45) tubo(ed, F(s, ht - 0.2, 0.6), F(s, ht - 0.2, 2.9), 0.035 * M, 4, cHierro);   // la reja del portón
+            caja(ed, B, -3.8, 3.8, ht - 0.28, ht - 0.12, 2.75, 2.9, cHierro);
+            const tb0 = ht - 16, tb1 = ht - 4, Hh = 9.2;
+            caja(ed, B, -2, 2, tb1, ht - 0.5, 0.62, 0.68, cSendero);
+            caja(ed, B, -30, 30, tb0, tb1, 0.6, Hh, cMuroH, true);
+            caja(ed, B, -30.2, 30.2, tb0 - 0.2, tb1 + 0.2, 0.55, 1.3, cPiedra, true);
+            caja(ed, B, -30.2, 30.2, tb0 - 0.2, tb1 + 0.2, 4.6, 4.9, cPiedraL, true);
+            caja(ed, B, -30.5, 30.5, tb0 - 0.5, tb1 + 0.5, Hh - 0.45, Hh, cPiedraL);
+            techo4(ed, B, -30.7, 30.7, tb0 - 0.7, tb1 + 0.7, Hh, 3.4, cTeja);
+            caja(ed, B, -6.2, 6.2, tb1, tb1 + 3.4, 0.55, 1.0, cPiedraL);                                     // el pórtico
+            for (const s of [-4.8, -1.6, 1.6, 4.8]) tubo(ed, F(s, tb1 + 2.7, 1.0), F(s, tb1 + 2.7, 6.2), 0.3 * M, 12, cMarmolS, 0.26 * M);
+            caja(ed, B, -6.2, 6.2, tb1, tb1 + 3.3, 6.2, 7.0, cPiedraL);
+            cara(ed, [F(-6.4, tb1 + 3.3, 7.0), F(6.4, tb1 + 3.3, 7.0), F(0, tb1 + 3.3, 8.9), F(0, tb1 + 3.3, 8.9)], cMuroH, B.T);
+            cara(ed, [F(-6.5, tb1 + 3.4, 7.0), F(0, tb1 + 3.4, 9.0), F(0, tb1, 9.0), F(-6.5, tb1, 7.0)], cTeja, neg(B.S));
+            cara(ed, [F(6.5, tb1 + 3.4, 7.0), F(0, tb1 + 3.4, 9.0), F(0, tb1, 9.0), F(6.5, tb1, 7.0)], cTeja.clone().multiplyScalar(0.94), B.S);
+            vano(ed, edL, B, tb1, 1, -1.3, 1.3, 1.0, 4.0, noche, true);
+            ventanas2(B, tb1, -30, 30, 3.6, [[1.8, 3.7, true], [5.7, 7.9, false]], nb * 10 + 1, (s) => Math.abs(s) < 7);
+            ventanas2(atras(B), -tb0, -30, 30, 3.6, [[1.8, 3.7, false], [5.7, 7.9, false]], nb * 10 + 2);
+            ventanas2(girar(B), 30, tb0, tb1, 3.4, [[1.8, 3.7, false], [5.7, 7.9, false]], nb * 10 + 3);
+            ventanas2(derecha(B), 30, -tb1, -tb0, 3.4, [[1.8, 3.7, false], [5.7, 7.9, false]], nb * 10 + 4);
+            const p0 = -ht + 6, p1 = ht - 26;
+            for (const sc of [-45, -15, 15, 45]) {                                                             // los pabellones
+              caja(ed, B, sc - 4.5, sc + 4.5, p0, p1, 0.6, 5.2, cMuroH, true);
+              caja(ed, B, sc - 4.75, sc + 4.75, p0 - 0.25, p1 + 0.25, 0.55, 1.15, cPiedra, true);
+              caja(ed, B, sc - 4.75, sc + 4.75, p0 - 0.25, p1 + 0.25, 4.9, 5.2, cPiedraL);
+              techo4(ed, B, sc - 5.4, sc + 5.4, p0 - 0.6, p1 + 0.6, 5.2, 2.6, cTeja);
+              ventanas2(girar(B), 4.5 - sc, p0, p1, 3.6, [[1.6, 3.9, false]], nb * 10 + 5 + sc);
+              ventanas2(derecha(B), sc + 4.5, -p1, -p0, 3.6, [[1.6, 3.9, false]], nb * 10 + 6 + sc);
+              vano(ed, edL, atras(B), -p0, 1, -sc - 1.0, -sc + 1.0, 0.6, 3.2, false, false);
+              if (Math.abs(sc) < 30) for (const t of [p0 + 8, p0 + 22, p0 + 36]) { const [x, y] = B.en(sc > 0 ? 30 : -30, t); arbE.push([x, y, 0.85 + 0.3 * hz(nb * 70 + t, 144)]); }
+            }
+            { const [x, y] = B.en(0, p0 + 14); arbE.push([x, y, 1.0]); }
+            caja(ed, B, -49.5, 49.5, p1 + 0.4, p1 + 3.4, 0.55, 0.85, cPiedraL);                               // la galería
+            for (let s = -49; s <= 49.01; s += 3.5) for (const t of [p1 + 0.6, p1 + 3.2]) tubo(ed, F(s, t, 0.85), F(s, t, 3.4), 0.12 * M, 8, cMadera);
+            cara(ed, [F(-49.8, p1 + 0.1, 3.9), F(49.8, p1 + 0.1, 3.9), F(49.8, p1 + 3.7, 3.4), F(-49.8, p1 + 3.7, 3.4)], cTeja, UP);
+            caja(ed, B, -1.6, 1.6, p1 + 3.4, tb0, 0.55, 0.85, cPiedraL);
+            for (const t of [p1 + 4.6, p1 + 7.4]) for (const s of [-1.4, 1.4]) tubo(ed, F(s, t, 0.85), F(s, t, 3.4), 0.12 * M, 8, cMadera);
+            cara(ed, [F(-1.9, p1 + 3.4, 3.6), F(1.9, p1 + 3.4, 3.6), F(1.9, tb0, 3.6), F(-1.9, tb0, 3.6)], cTeja, UP);
+            // su gente (genérica): por la galería y a la puerta
+            const zG = F(0, 0, 0.85)[1];
+            for (let k = 0; k < 3; k++) { const [ax, ay] = B.en(-47, p1 + 1.9), [bx, by] = B.en(47, p1 + 1.9);
+              gentE.push({ ida: true, a: [ax, ay], b: [bx, by], z: zG, vm: 0.8 + 0.25 * hz(nb * 9 + k, 145), f0: hz(nb * 9 + k, 146), pose: "caminar" }); }
+            for (const sg of [-1, 1]) { const [x, y] = B.en(sg * 2.6, tb1 + 4.4), [mx, my] = B.en(-sg * 2.6, tb1 + 4.4);
+              gentE.push({ x, y, dx: mx - x, dy: my - y, z: F(0, 0, 0.62)[1], pose: sg > 0 ? "hablar" : "de_pie" }); }
+          } else {
+            // ---- EL INSTITUTO AGRÍCOLA: la casa de dos pisos con su corredor de pilares al frente, una galera con heno, el huerto
+            // y los campos de ensayo en surcos (siguen el suelo), con un seto alrededor y gente trabajando la tierra
+            const Bm = sub(B, fx, fy, 0, ht - 12, [25, 10]), Fm = Bm.F, Hi = 8.6;
+            caja(ed, Bm, -24.4, 24.4, -6.4, 9.6, Bm.bajo - 0.6, 0.6, cPiedra);
+            caja(ed, Bm, -24, 24, -6, 6, 0.6, Hi, cMuroI, true);
+            caja(ed, Bm, -24.2, 24.2, -6.2, 6.2, 4.5, 4.8, cPiedraL, true);
+            caja(ed, Bm, -24.5, 24.5, -6.5, 6.5, Hi - 0.4, Hi, cPiedraL);
+            techo4(ed, Bm, -24.7, 24.7, -6.7, 6.7, Hi, 3.0, cTeja);
+            caja(ed, Bm, -3.2, 3.2, -3.2, 3.2, Hi + 1.0, Hi + 3.6, cMuroI2);                                   // el mirador
+            techo4(ed, Bm, -3.7, 3.7, -3.7, 3.7, Hi + 3.6, 1.6, cTeja);
+            for (const s of [-1.6, 1.6]) vano(ed, edL, Bm, 3.2, 1, s - 0.5, s + 0.5, Hi + 1.6, Hi + 3.0, noche && s > 0, true);
+            caja(ed, Bm, -24, 24, 6, 9.2, 0.6, 0.8, cPiedraL);                                                 // el corredor
+            for (let s = -23.4; s <= 23.41; s += 46.8 / 12) caja(ed, Bm, s - 0.35, s + 0.35, 8.5, 9.2, 0.8, 4.2, cMuroI2);
+            caja(ed, Bm, -24.2, 24.2, 8.4, 9.4, 4.2, 4.6, cPiedraL);
+            cara(ed, [Fm(-24.4, 6, 4.95), Fm(24.4, 6, 4.95), Fm(24.4, 9.7, 4.6), Fm(-24.4, 9.7, 4.6)], cTeja, UP);
+            ventanas2(Bm, 6, -24, 24, 46.8 / 12, [[1.3, 3.6, false]], nb * 10 + 1);
+            ventanas2(Bm, 6, -24, 24, 46.8 / 12, [[5.6, 7.6, false]], nb * 10 + 2);
+            ventanas2(atras(Bm), 6, -24, 24, 3.9, [[1.6, 3.6, false], [5.6, 7.6, false]], nb * 10 + 3);
+            ventanas2(girar(Bm), 24, -6, 6, 3.4, [[1.6, 3.6, false], [5.6, 7.6, false]], nb * 10 + 4);
+            ventanas2(derecha(Bm), 24, -6, 6, 3.4, [[1.6, 3.6, false], [5.6, 7.6, false]], nb * 10 + 5);
+            const Bg = sub(B, fx, fy, -36, -22, [11, 8]), Fg = Bg.F;                                           // la galera
+            caja(ed, Bg, -10.4, 10.4, -7.4, 7.4, Bg.bajo - 0.5, 0.45, cPiedra);
+            caja(ed, Bg, -10, 10, -7, -6.5, 0.45, 4.2, cMuroI2);
+            for (const s of [-10, -10 + 20 / 3, 10 - 20 / 3, 10]) for (const t of [-6.7, 0.2, 6.8]) tubo(ed, Fg(s, t, 0.45), Fg(s, t, 4.3), 0.16 * M, 8, cMadera);
+            techo4(ed, Bg, -10.8, 10.8, -7.8, 7.8, 4.3, 2.6, cTeja);
+            ovoide(ed, Fg(-4, -2.5, 0.9), 3.4 * M, 1.5 * M, 2.6 * M, cHeno, 5, 12);
+            ovoide(ed, Fg(3.5, -3.2, 0.7), 2.6 * M, 1.1 * M, 2.2 * M, cHeno.clone().multiplyScalar(0.92), 5, 12);
+            for (let k = 0; k < 4; k++) caja(ed, Bg, 5.5 + k * 0.9 - 0.38, 5.5 + k * 0.9 + 0.38, 3.0, 3.8, 0.45, 1.05, cTierra.clone().lerp(tonos.campo2, 0.3));
+            // los campos de ensayo: tres parcelas de surcos (lomo y zanja) que siguen el suelo, con sus sendas
+            const parc = [[-22, -1, cMata], [2, 23, null], [26, 47, cMata.clone().lerp(tonos.campo2, 0.5)]];
+            parc.forEach(([s0, s1, cv], kp) => {
+              const P = [], C = [];
+              for (let i = 0; i <= Math.round((s1 - s0) / 0.55); i++) {
+                const s = s0 + i * 0.55, lomo = i % 2 === 1, fila = [], fc = [];
+                for (let j = 0; j <= 8; j++) { const t = -33 + 44 * j / 8, [x, y] = B.en(s, t); fila.push(P3(x, y, lomo ? 0.92 : 0.62));
+                  fc.push((lomo && cv ? cv : lomo ? cTierra : cSurco).clone().multiplyScalar(0.94 + 0.1 * hz(kp * 977 + i * 13 + j, 147))); }
+                P.push(fila); C.push(fc);
+              }
+              lamina(ed, P, C);
+            });
+            for (const s of [0.5, 24.5]) { const P = [], C = []; for (const ds of [-1, 1]) { const fila = [], fc = []; for (let j = 0; j <= 8; j++) { const [x, y] = B.en(s + ds, -33 + 44 * j / 8); fila.push(P3(x, y, 0.6)); fc.push(cSendero); } P.push(fila); C.push(fc); } lamina(ed, P, C); }
+            const seto = [[-hs, ht], [-hs, -ht], [hs, -ht], [hs, ht], [4, ht]].map(([s, t]) => B.en(s, t));
+            malla.pared(ed, seto, 0.45 * M, 1.5 * M, cSeto, { grosor: 0.9 * M, paso: 4 * M });
+            malla.pared(ed, [B.en(-4, ht), B.en(-hs, ht)], 0.45 * M, 1.5 * M, cSeto, { grosor: 0.9 * M, paso: 4 * M });
+            for (const s of [-46, -40, -34, -28]) for (const t of [-8, 0, 8]) { const [x, y] = B.en(s, t); arbE.push([x, y, 0.65 + 0.25 * hz(nb * 90 + s + t, 148)]); }   // el huerto
+            for (let s = -hs + 5; s <= hs - 5 + 0.01; s += 11) { const [x, y] = B.en(s, ht + 6); arbE.push([x, y, 0.9 + 0.25 * hz(nb * 95 + s, 149)]); }
+            // la gente que trabaja los campos (poses del oficio, quietas en su sitio) y quien va por la senda
+            [[-15, -20], [-6, -4], [8, -26], [14, 2], [34, -12]].forEach(([s, t], k) => {
+              const [x, y] = B.en(s, t), [ax, ay] = B.en(s, t + 1);
+              gentE.push({ x, y, dx: ax - x, dy: ay - y, z: suelo(x, y) + 0.7 * M, pose: k % 2 ? "cosechar" : "rastrillar" }); });
+            { const [ax, ay] = B.en(0.5, -31), [bx, by] = B.en(0.5, 9); gentE.push({ ida: true, a: [ax, ay], b: [bx, by], z: null, lev: 0.62, vm: 0.9, f0: hz(nb, 150), pose: "caminar" }); }
+          }
+        });
+        const edMats = PUB.length ? [poner(ed, {}, 3).mat] : [];
+        if (PUB.length) { const mEL = poner(edL, { desfase: 1 }, 4).mat; mEL.uniforms.uBrillo.value = noche ? 1.7 : 1; edMats.push(mEL); }
+        // lo que no cabe donde hay un edificio público o una quinta del extremo (los árboles sueltos del campo)
+        const ocupado = (x, y) => PUB.some((b) => { const ddx = (x - b[0]) / M, ddy = (y - b[1]) / M;
+          return Math.abs(ddx * b[3] - ddy * b[2]) < b[5] + 8 && Math.abs(ddx * b[2] + ddy * b[3]) < b[6] + 8; }) || QS.some((q) => Math.hypot(q[0] - x, q[1] - y) < 30 * M);
+
         // ================= las mallas fijas del paseo
         const pisM = poner(pis, { desfase: 3 }, 2).mat;
         const jardM = poner(jard, { desfase: 3 }, 2).mat;
@@ -457,9 +694,11 @@
           const s = -100 * M + (LT + 200 * M) * hz(k, 92), sg = hz(k, 93) < 0.5 ? 1 : -1, [x, y, dx, dy, h] = enS(s), ext = s < 0 ? s : s > LT ? s - LT : 0;
           const v = sg * (h + (20 + 200 * hz(k, 94)) * M);
           if (p.palacio && Math.hypot(x + dx * ext - dy * v - p.palacio[0], y + dy * ext + dx * v - p.palacio[1]) < 45 * M) continue;
+          if ((PUB.length || QS.length) && ocupado(x + dx * ext - dy * v, y + dy * ext + dx * v)) continue;
           arb.push([x + dx * ext - dy * v, y + dy * ext + dx * v, 0.8 + 0.6 * hz(k, 95)]);
         }
         for (const a of arbolesQ) arb.push(a);
+        for (const a of arbE) arb.push(a);
         const flA = arb.length ? ctx.flota("arbol", arb.length, { tamano: 1.05, orden: 4, lev: 0.45, semilla: 5 }) : null;
         if (flA) { arb.forEach((a, i) => { const g = TAU * hz(i, 96); flA.poner(i, a[0], a[1], Math.cos(g), Math.sin(g), a[2], 0); }); flA.listo(); }
 
@@ -543,13 +782,32 @@
         const cMed = (B1 + B2) / 2;
         const carriles = [sendero(-cMed, -0.9, false), sendero(cMed, 0.9, true)];
         const coches = [];
-        for (let c = 0; c < p.carruajes; c++) {
-          const g = new THREE.Group(), col = CABALLOS[(c + p.semilla) % CABALLOS.length];
+        const armarCoche = (col) => {
+          const g = new THREE.Group();
           g.add(mesh(coche(), matMov)); g.add(mesh(farol(), matFarol)); g.add(mesh(caballo(col), matMov));
           const ruedas = [[-0.95, 0.62, 0.86], [-0.95, 0.62, -0.86], [0.5, 0.45, 0.84], [0.5, 0.45, -0.84]].map(([x, R, z]) => { const w = mesh(ruedaGeo(R), matMov); w.position.set(x, R, z); w.userData.R = R; g.add(w); return w; });
           const patas = [[3.72, 0.17, 0], [3.72, -0.17, PI], [2.48, 0.17, PI], [2.48, -0.17, 0]].map(([x, z, f]) => { const l = mesh(pataGeo(col), matMov); l.position.set(x, 1.18, z); l.userData.f = f; g.add(l); return l; });
           g.scale.setScalar(M); scene.add(g);
+          return { g, ruedas, patas };
+        };
+        for (let c = 0; c < p.carruajes; c++) {
+          const { g, ruedas, patas } = armarCoche(CABALLOS[(c + p.semilla) % CABALLOS.length]);
           coches.push({ g, ruedas, patas, ru: carriles[c % 2], s0: hz(c, 101), v: VCARRO * (0.85 + 0.3 * hz(c, 102)) });
+        }
+        // ================= LOS CARRUAJES QUE LLEGAN A LA EXPLANADA (`carruajes_explanada`): bajan por su calzada, frenan, se
+        // detienen frente a la estatua, esperan y se van por la otra calzada tras la media vuelta. La misma ruta para todos,
+        // desfasados un periodo entre n (nunca se alcanzan); la posición es función de t (velocidad constante, frenada y
+        // arrancada uniformes)
+        let cExp = null;
+        if (p.coches_exp) {
+          const X = p.coches_exp, ru = rutaL(X.ru), v = 3.0, Td = 3.2, W = 12;
+          const Lm = ru.L / M, L1 = ru.S[X.parada] / M, Tc1 = Math.max(0, (L1 - v * Td / 2) / v), T1 = Tc1 + Td, T2 = Td + Math.max(0, (Lm - L1 - v * Td / 2) / v), P = T1 + W + T2;
+          cExp = { ru, v, Td, W, Lm, L1, Tc1, T1, P, coches: [] };
+          for (let c = 0; c < X.n; c++) {
+            const o = armarCoche(CABALLOS[(c + p.semilla + 2) % CABALLOS.length]);
+            o.f0 = (T1 + 2) / P + c / X.n + 0.05 * hz(c, 161) / X.n;          // el primero acaba de llegar en t = 0
+            cExp.coches.push(o);
+          }
         }
 
         // ================= LOS PASEANTES (genéricos): aceras, ida y vuelta, y el sendero del jardín central
@@ -584,10 +842,29 @@
             const off = anda ? [-(j >> 1) * 1.05 * EG, ((j % 2) - 0.5) * (n - (j >> 1) * 2 === 1 ? 0 : 0.66) * EG]
               : [Math.cos(TAU * j / n + hz(g, 138)) * 0.55 * EG, Math.sin(TAU * j / n + hz(g, 138)) * 0.55 * EG];
             G.m.push({ dama, idx: miembros[dama].length, off });
-            miembros[dama].push({ anda, v: anda ? G.v : 0 });
+            miembros[dama].push({ anda, v: anda ? G.v : 0, pose: () => (anda ? "caminar" : "de_pie") });
           }
           grupos.push(G);
         }
+        // ================= LA GENTE DE LA EXPLANADA (`paseantes_explanada`; genérica, con la ropa de los grupos): corros que
+        // conversan de pie, parejas que dan la vuelta a la estatua y grupos que llegan por su acera, se detienen en la
+        // explanada mirando la estatua y se vuelven (posición y pose = función de t)
+        (p.explanada || []).forEach((X, g) => {
+          const G = { modo: X.modo, m: [], lev: X.lev || 0 };
+          if (X.modo === "corro") Object.assign(G, { c: X.c, corro: true });
+          else if (X.modo === "vuelta") Object.assign(G, { c: X.c, u: X.u, l: X.l, ra: X.ra, rb: X.rb, w: X.v * M / ((X.ra + X.rb) / 2), f0: X.f0, v: X.v });
+          else { const ru = rutaL(X.ru); Object.assign(G, { ru, mira: X.mira, W: X.W, T: ru.L / (X.v * M), v: X.v, f0: X.f0 }); G.P = 2 * G.T + G.W; }
+          for (let j = 0; j < X.n; j++) {
+            const dama = hz(g * 11 + j + 500, 137) < 0.5 ? 1 : 0, n = X.n, a0 = hz(g + 500, 139) * TAU;
+            const off = G.corro ? [Math.cos(TAU * j / n + a0) * 0.6 * EG, Math.sin(TAU * j / n + a0) * 0.6 * EG]
+              : [-(j >> 1) * 1.05 * EG, ((j % 2) - 0.5) * (n - (j >> 1) * 2 === 1 ? 0 : 0.66) * EG];
+            const quieto = ["hablar", "de_pie", "gesticular"][Math.floor(hz(g * 13 + j + 500, 140) * 2.999)];
+            const pose = G.corro ? () => quieto : X.modo === "vuelta" ? () => "caminar" : (tt) => (estadoLlega(G, tt).mov ? "caminar" : j === 0 ? "hablar" : "de_pie");
+            G.m.push({ dama, idx: miembros[dama].length, off });
+            miembros[dama].push({ anda: !G.corro, v: G.corro ? 0 : X.v, pose });
+          }
+          grupos.push(G);
+        });
         const cSaco = tonos.linea.clone().lerp(tonos.muro, oscuro ? 0.38 : 0.12), cSombrero = cSaco.clone().multiplyScalar(0.8);
         const cFalda = [tonos.muro.clone().lerp(tonos.medio, 0.3), lin(COL.costa).lerp(tonos.muro, 0.4), tonos.mal.clone().lerp(tonos.muro, 0.45)];
         const ala = (r, y) => new THREE.CylinderGeometry(r, r, 0.018, 16).translate(0, y, 0);
@@ -597,7 +874,7 @@
           // saco largo hasta medio muslo (sobre el torso) y sombrero de copa baja
           const saco = new THREE.CylinderGeometry(0.2, 0.23, 0.5, 12).translate(0, CAD_PERS + 0.08, 0);
           flG[0] = ctx.flota("persona", miembros[0].length, { tamano: EG, orden: 6, lev: 0.32, semilla: (p.semilla * 17 + np * 3 + 5) % 991,
-            color: () => cSaco, pose: (i) => (miembros[0][i].anda ? "caminar" : "de_pie"),
+            color: () => cSaco, pose: (i, tt) => miembros[0][i].pose(tt),
             adjuntos: [{ geo: saco, color: cSaco, grupo: "torso" }, { geo: ala(0.16, 1.7), color: cSombrero, grupo: "cabeza" },
               { geo: copa(0.1, 0.105, 0.15, 1.7), color: cSombrero, grupo: "cabeza" }] });
         }
@@ -606,10 +883,15 @@
           const falda = new THREE.CylinderGeometry(0.16, 0.36, 0.84, 16).translate(0, 0.07 + 0.42, 0);
           const ruedo = new THREE.CylinderGeometry(0.37, 0.37, 0.05, 16).translate(0, 0.095, 0);
           flG[1] = ctx.flota("persona", miembros[1].length, { tamano: EG, orden: 6, lev: 0.32, semilla: (p.semilla * 19 + np * 5 + 9) % 991,
-            color: (i) => cFalda[(i + p.semilla) % cFalda.length], pose: (i) => (miembros[1][i].anda ? "caminar" : "de_pie"),
+            color: (i) => cFalda[(i + p.semilla) % cFalda.length], pose: (i, tt) => miembros[1][i].pose(tt),
             adjuntos: [{ geo: falda, color: cFalda[0], grupo: "cuerpo" }, { geo: ruedo, color: cFalda[0].clone().multiplyScalar(0.85), grupo: "cuerpo" },
               { geo: ala(0.14, 1.71), color: cFalda[2], grupo: "cabeza" }, { geo: copa(0.08, 0.09, 0.07, 1.71), color: cFalda[2], grupo: "cabeza" }] });
         }
+
+        // ================= LA GENTE DE LOS EDIFICIOS PÚBLICOS (genérica): trabaja los campos del instituto, va por la galería del
+        // hospital y conversa a su puerta
+        const flE = gentE.length ? ctx.flota("persona", gentE.length, { tamano: EG, orden: 6, lev: 0, semilla: (p.semilla * 23 + np * 11 + 3) % 991,
+          color: (i) => ROPA[(i * 5 + p.semilla + 1) % ROPA.length], pose: (i) => gentE[i].pose }) : null;
 
         // ================= los brillos de las ventanas encendidas (de noche)
         if (brillos.length) {
@@ -624,7 +906,8 @@
 
         // los resaltados de las estatuas en orden (índice 2): sus tiempos, del maqueta resuelto
         const ordenes = ((ctx.M && ctx.M.eventos) || []).filter((e) => e.tipo === "resaltar" && e.pieza === p.id && e.indice === 2).map((e) => [e.t, e.dur]);
-        return { id: p.id, M, mats, uPx, uT, estatuas, palMats, jardines, iniR, coches, gente, flP, grupos, flG, miembros, ordenes, LT };
+        return { id: p.id, M, mats, uPx, uT, estatuas, palMats, jardines, iniR, coches, gente, flP, grupos, flG, miembros, ordenes, LT,
+          edMats, cExp, gentE, flE, escombro, palC: p.palacio ? [p.palacio[0], p.palacio[1]] : null };
       });
     },
     en(t, lista, ctx) {
@@ -636,10 +919,11 @@
         s.uT.value = t;
         // ---- los elementos resaltados (todo desde cero en cada cuadro)
         const kE = new Array(s.estatuas.length).fill(0);
-        let kP = 0, kJ = 0, kI = 0;
+        let kP = 0, kJ = 0, kI = 0, kB = 0;
         for (const el of ctx.cuadro.elementos[s.id] || []) {
           const k = Math.min(1, el.k);
           if (el.i === 0) kP = Math.max(kP, k);
+          else if (el.i === 4) kB = Math.max(kB, k);
           else if (el.i === 1) kJ = Math.max(kJ, k);
           else if (el.i === 3) kI = Math.max(kI, k);
           else if (el.i >= 100 && el.i - 100 < kE.length) kE[el.i - 100] = Math.max(kE[el.i - 100], k);
@@ -653,6 +937,7 @@
         s.estatuas.forEach((m, j) => tinta(m, kE[j], true));
         for (const m of s.palMats) tinta(m, kP, false);
         for (const m of s.jardines) tinta(m, kJ, false);
+        for (const m of s.edMats) tinta(m, kB, false);
         s.iniR.mat.uniforms.uAlfa.value = 0.5 * kI; s.iniR.m.visible = kI > 0.001;
         // ---- los carruajes: van y vienen por su calzada (posición = función de t), entran y salen por las puntas
         for (const c of s.coches) {
@@ -669,6 +954,55 @@
           const fase = d / 1.15 * Math.PI;
           for (const l of c.patas) l.rotation.z = 0.42 * Math.sin(fase + l.userData.f);
         }
+        // ---- los carruajes de la explanada: llegan, frenan, esperan frente a la estatua y se van (función de t)
+        if (s.cExp) {
+          const X = s.cExp;
+          for (const c of X.coches) {
+            const u = ((((t / X.P + c.f0) % 1) + 1) % 1) * X.P;
+            let q, vn;
+            if (u < X.Tc1) { q = X.v * u; vn = X.v; }
+            else if (u < X.T1) { const a = u - X.Tc1; q = X.v * X.Tc1 + X.v * a - X.v * a * a / (2 * X.Td); vn = X.v * (1 - a / X.Td); }
+            else if (u < X.T1 + X.W) { q = X.L1; vn = 0; }
+            else { const a = u - X.T1 - X.W; if (a < X.Td) { q = X.L1 + X.v * a * a / (2 * X.Td); vn = X.v * a / X.Td; } else { q = X.L1 + X.v * X.Td / 2 + X.v * (a - X.Td); vn = X.v; } }
+            q = clamp(q, 0, X.Lm);
+            const vis = clamp(Math.min(q, X.Lm - q) / 6, 0, 1);
+            if (vis <= 0) { c.g.visible = false; continue; }
+            c.g.visible = true;
+            const [x, y, dx, dy, lev] = enRutaL(X.ru, q * s.M);
+            c.g.position.set(x, ctx.altura(x, y) + lev * s.M, -y);
+            c.g.rotation.set(0, Math.atan2(dy, dx), 0);
+            c.g.scale.setScalar(s.M * vis);
+            for (const w of c.ruedas) w.rotation.z = -q / w.userData.R;
+            const amp = 0.42 * clamp(vn / X.v, 0, 1), fase = q / 1.15 * Math.PI;
+            for (const l of c.patas) l.rotation.z = amp * Math.sin(fase + l.userData.f);
+          }
+        }
+        // ---- el escombro del palacio: crece cuando un terremoto sobre esta pieza lo alcanza, y se queda
+        if (s.escombro.length) {
+          const sis = ctx.cuadro.sismo && ctx.cuadro.sismo[s.id];
+          let A = 0, dn = 0, forz = false, dentro = false;
+          if (sis && s.palC) {
+            dentro = Math.hypot(s.palC[0] - sis.cx, s.palC[1] - sis.cy) < sis.radio + 20 * s.M;
+            forz = (sis.caen || []).some((q) => Math.hypot(q[0] - s.palC[0], q[1] - s.palC[1]) < 32 * s.M);
+            A = sis.avance || 0; dn = sis.danos === undefined ? 0.6 : sis.danos;
+          }
+          for (const e of s.escombro) {
+            const k = dentro && (forz || e.h < dn) ? ctx.suave(e.a, e.a + 0.3, A) : 0;
+            e.m.visible = k > 0.002;
+            e.m.scale.set(s.M, s.M * Math.max(k, 1e-3), s.M);
+          }
+        }
+        // ---- la gente de los edificios públicos: en su sitio con la pose de su oficio, o de ida y vuelta por su senda
+        if (s.flE) {
+          s.gentE.forEach((g, i) => {
+            if (g.ida) {
+              const L = Math.hypot(g.b[0] - g.a[0], g.b[1] - g.a[1]) || 1, q0 = g.f0 * 2 * L + g.vm * s.M * t, m = ((q0 % (2 * L)) + 2 * L) % (2 * L), q = m > L ? 2 * L - m : m, sg = m > L ? -1 : 1;
+              const ux = (g.b[0] - g.a[0]) / L, uy = (g.b[1] - g.a[1]) / L, x = g.a[0] + ux * q, y = g.a[1] + uy * q;
+              s.flE.poner(i, x, y, ux * sg, uy * sg, 1, 0, g.vm, { z: g.z !== null ? g.z : ctx.suelo(x, y) + g.lev * s.M });
+            } else s.flE.poner(i, g.x, g.y, g.dx, g.dy, 1, 0, 0, { z: g.z });
+          });
+          s.flE.listo();
+        }
         // ---- los paseantes: ida y vuelta por su senda
         if (s.flP) {
           s.gente.forEach((g, i) => {
@@ -681,17 +1015,34 @@
         // ---- los grupos: pasean juntos ida y vuelta por su trecho de acera (onda triangular de t) o conversan de pie
         if (s.grupos.length) {
           for (const G of s.grupos) {
-            let q = G.c, sg = 1;
-            if (G.anda) {
-              const P = 4 * G.A / (G.v * s.M), u = (((t / P + G.f0) % 1) + 1) % 1;
-              q = G.c + G.A * (u < 0.5 ? 4 * u - 1 : 3 - 4 * u); sg = u < 0.5 ? 1 : -1;
+            let x, y, fx, fy, v = 0, lev = G.lev || 0;
+            const corro = G.modo ? !!G.corro : !G.anda;
+            if (G.modo === "vuelta") {                     // la vuelta a la estatua (una elipse a su alrededor)
+              const th = TAU * G.f0 + G.w * t, c = Math.cos(th), sn = Math.sin(th);
+              x = G.c[0] + G.u[0] * G.ra * c + G.l[0] * G.rb * sn; y = G.c[1] + G.u[1] * G.ra * c + G.l[1] * G.rb * sn;
+              const tx = -G.u[0] * G.ra * sn + G.l[0] * G.rb * c, ty = -G.u[1] * G.ra * sn + G.l[1] * G.rb * c, L = Math.hypot(tx, ty) || 1;
+              fx = tx / L; fy = ty / L; v = G.v;
+            } else if (G.modo === "llega") {               // por su acera hasta la explanada, se detiene, se vuelve
+              const E = estadoLlega(G, t), R = enRutaL(G.ru, E.q);
+              x = R[0]; y = R[1]; lev = R[4];
+              if (E.mov) { fx = R[2] * E.sg; fy = R[3] * E.sg; v = G.v; }
+              else { const ox = G.mira[0] - x, oy = G.mira[1] - y, L = Math.hypot(ox, oy) || 1; fx = ox / L; fy = oy / L; }
+            } else if (G.modo === "corro") { x = G.c[0]; y = G.c[1]; fx = 1; fy = 0; }
+            else {
+              let q = G.c, sg = 1;
+              if (G.anda) {
+                const P = 4 * G.A / (G.v * s.M), u = (((t / P + G.f0) % 1) + 1) % 1;
+                q = G.c + G.A * (u < 0.5 ? 4 * u - 1 : 3 - 4 * u); sg = u < 0.5 ? 1 : -1;
+              }
+              const R = enRuta(G.ru, clamp(q, 0, G.ru.L));
+              x = R[0]; y = R[1]; fx = R[2] * sg; fy = R[3] * sg; v = G.v;
             }
-            const [x, y, dx, dy] = enRuta(G.ru, clamp(q, 0, G.ru.L)), fx = dx * sg, fy = dy * sg;
+            const o = lev ? { lev } : null;
             for (const mb of G.m) {
               const [a, b] = mb.off, px = x + (fx * a - fy * b) * s.M, py = y + (fy * a + fx * b) * s.M;
               const fl = s.flG[mb.dama];
-              if (G.anda) fl.poner(mb.idx, px, py, fx, fy, 1, 0, G.v);
-              else { const ox = x - px, oy = y - py, L = Math.hypot(ox, oy) || 1; fl.poner(mb.idx, px, py, ox / L, oy / L, 1, 0, 0); }
+              if (!corro) fl.poner(mb.idx, px, py, fx, fy, 1, 0, v, o);
+              else { const ox = x - px, oy = y - py, L = Math.hypot(ox, oy) || 1; fl.poner(mb.idx, px, py, ox / L, oy / L, 1, 0, 0, o); }
             }
           }
           for (const fl of s.flG) if (fl) fl.listo();
@@ -699,6 +1050,25 @@
       }
     },
   };
+  // una ruta [[x, y, lev (m)], …] con su largo acumulado (unidades de la escena)
+  function rutaL(pts3) {
+    const pts = pts3.map((q) => [q[0], q[1]]), lev = pts3.map((q) => q[2] || 0), S = [0];
+    for (let i = 1; i < pts.length; i++) S.push(S[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    return { pts, lev, S, L: S[S.length - 1] };
+  }
+  // [x, y, dx, dy, lev] a la distancia q de su inicio
+  function enRutaL(ru, q) {
+    let k = 1; while (k < ru.S.length - 1 && ru.S[k] < q) k++;
+    const a = ru.pts[k - 1], b = ru.pts[k], f = Math.min(1, Math.max(0, (q - ru.S[k - 1]) / Math.max(1e-6, ru.S[k] - ru.S[k - 1]))), L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, (b[0] - a[0]) / L, (b[1] - a[1]) / L, ru.lev[k - 1] + (ru.lev[k] - ru.lev[k - 1]) * f];
+  }
+  // un grupo que llega por su acera: camina T s hasta la explanada, se detiene W s y vuelve en T s (puro de t)
+  function estadoLlega(G, t) {
+    const u = ((((t / G.P + G.f0) % 1) + 1) % 1) * G.P;
+    if (u < G.T) return { q: G.ru.L * u / G.T, sg: 1, mov: true };
+    if (u < G.T + G.W) return { q: G.ru.L, sg: 1, mov: false };
+    return { q: G.ru.L * Math.max(0, 1 - (u - G.T - G.W) / G.T), sg: -1, mov: true };
+  }
   // la posición sobre una senda (misma cuenta que en armar; fuera del cierre para `en`)
   function enRuta(ru, q) {
     let k = 1; while (k < ru.S.length - 1 && ru.S[k] < q) k++;

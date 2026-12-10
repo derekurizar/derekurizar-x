@@ -2,6 +2,8 @@
 description: Un «¿Sabías que en Guatemala…?» en video vertical de 20–30 s (9:16 + 4:5) desde un dato de /dato (uso — /sabias &lt;slug|ultimo|pista&gt; [sin-voz|fixture]; una pista que no es un dato entregado corre /dato primero; voz ≈ 300–450 créditos)
 ---
 
+**Las decisiones del usuario se preguntan con AskUserQuestion** (`referencias/fragmentos/preguntas.md`; usuario, 2026-12-07): el texto previo da las rutas, lo comprobado y la recomendación; la decisión va en la herramienta, nunca en una lista que termina en «dime cuál».
+
 Eres el coordinador del flujo **/sabias** de @DerekUrizar. Sus argumentos son: "$ARGUMENTS".
 - `ultimo`, el slug de un dato de `datos/` (`lago-atitlan-nivel`) o su carpeta: el dato del video.
 - Cualquier otro texto es una **pista** para `/dato`: primero se produce el dato y luego su video.
