@@ -60,12 +60,14 @@
           piel([{ c: [CD[0], CD[1] + 0.02, zh], rz: d.r2, rx: [d.r2 * 1.1, d.r2 * 1.1] }, { c: [CD[0] + 0.005, (CD[1] + plan.mano) / 2, zh], rz: d.r3, rx: [d.r3, d.r3 * 1.05] }, { c: [CD[0] + 0.01, plan.mano + 0.02, zh], rz: d.r3 * 0.95, rx: [d.r3, d.r3] }],
             "mano_d" + s, pj.patas, { frente: [1, 0, 0], tapa0: true, tapa1: true });
           pon(Fm.esfera(T, [g.largo, g.alto, g.ancho], [CD[0] + 0.01 + g.largo * 0.42, g.alto * 0.62, zh], { seg: [10, 7], deforma: (q) => [q[0], Math.max(q[1], -g.alto * 0.62), q[2]] }), pj.garra || pj.liso, "mano_d" + s);
+          if (g.dedos) for (let k = 0; k < 4; k++) pon(Fm.esfera(T, [g.largo * 0.3, g.alto * 0.62, g.ancho * 0.27], [CD[0] + 0.01 + g.largo * 1.2, g.alto * 0.5, zh + (k - 1.5) * g.ancho * 0.44], { seg: [6, 5] }), pj.garra || pj.liso, "mano_d" + s);
           piel([{ c: [CA[0], CA[1] + tr.r1 * 0.35, zc * 0.85], rz: tr.r1 * 0.85, rx: [tr.r1 * 1.5, tr.r1 * 1.3] }, { c: [(CA[0] + CV[0]) / 2 + 0.03, (CA[1] + CV[1]) / 2 + 0.03, zc], rz: tr.r1, rx: [tr.r1 * 1.5, tr.r1 * 1.25] },
             { c: [CV[0], CV[1] - 0.01, zc], rz: tr.r2, rx: [tr.r2 * 1.15, tr.r2 * 1.15] }], "pata_t" + s, pj.patas, { frente: [1, 0, 0], tapa0: true, tapa1: true });
           const px = plan.pie_x === undefined ? CV[0] - 0.05 : plan.pie_x;
           piel([{ c: [CV[0], CV[1] + 0.02, zc], rz: tr.r2, rx: [tr.r2 * 1.15, tr.r2 * 1.15] }, { c: [(CV[0] + px) / 2 - 0.015, (CV[1] + plan.mano) / 2, zc], rz: tr.r3, rx: [tr.r3, tr.r3 * 1.1] }, { c: [px, plan.mano + 0.02, zc], rz: tr.r3 * 0.95, rx: [tr.r3, tr.r3] }],
             "pie_t" + s, pj.patas, { frente: [1, 0, 0], tapa0: true, tapa1: true });
           pon(Fm.esfera(T, [g.largo, g.alto, g.ancho], [px + g.largo * 0.42, g.alto * 0.62, zc], { seg: [10, 7], deforma: (q) => [q[0], Math.max(q[1], -g.alto * 0.62), q[2]] }), pj.garra || pj.liso, "pie_t" + s);
+          if (g.dedos) for (let k = 0; k < 4; k++) pon(Fm.esfera(T, [g.largo * 0.3, g.alto * 0.62, g.ancho * 0.27], [px + g.largo * 1.2, g.alto * 0.5, zc + (k - 1.5) * g.ancho * 0.44], { seg: [6, 5] }), pj.garra || pj.liso, "pie_t" + s);
         }
         // la cola: tres tramos
         for (let k = 0; k < 3; k++) { const a = CL[k], b = CL[k + 1], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
@@ -92,11 +94,11 @@
           return G;
         }
         if (nom === "echado") {
-          const b = plan.echado || {}, dy = b.baja === undefined ? -(plan.mano + (CD[1] - plan.mano) * 0.82) : b.baja;
+          const b = plan.echado || {}, dy = b.baja === undefined ? -(plan.mano + (CD[1] - plan.mano) * 0.9) : b.baja;
           G.lomo[4] = dy + 0.004 * resp;
           // las delanteras tendidas al frente y las traseras recogidas bajo la grupa
-          for (const s of ["d", "i"]) { G["pata_d" + s][2] = 1.25; G["mano_d" + s][2] = 0.3; G["pata_t" + s][2] = 1.15; G["pie_t" + s][2] = -2.35; }
-          G.cuello[2] = 0.18; G.cuello[1] = 0.2 * mira; G.cabeza[1] = 0.28 * mira; G.cola1[2] = 0.5; G.cola2[2] = 0.3;
+          for (const s of ["d", "i"]) { G["pata_d" + s][2] = 0.2; G["mano_d" + s][2] = 1.3; G["pata_t" + s][2] = 1.0; G["pie_t" + s][2] = -2.3; }
+          G.cuello[2] = 0.12; G.cuello[1] = 0.2 * mira; G.cabeza[1] = 0.28 * mira; G.cola1[2] = 0.5; G.cola2[2] = 0.3;
           return G;
         }
         // caminar (cuatro tiempos: trasera, delantera del mismo lado, la otra trasera, la otra delantera) y trotar (diagonales)

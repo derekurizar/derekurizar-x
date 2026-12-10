@@ -1,0 +1,19 @@
+{
+  "titulo": "Personajes 3D · piloto v2",
+  "sub": "Segunda pasada a los seis: rostro mínimo (ojos con su blanco, cejas, nariz, labios), manos con dedos, pies con dedos y cordones, pelo con volumen, ribetes y bolsas, canasto tejido; el perraje de Nebaj, el cuello grande de Todos Santos y la cara y las garras del jaguar.",
+  "columnas": 2,
+  "tiras": [
+    {"rotulo": "De frente", "figuras": ["vecino_urbano", "vendedora_mercado", "nebaj_mujer", "todos_santos_hombre"], "vista": "frente"},
+    {"rotulo": "De cerca · gente de hoy", "figuras": ["vecino_urbano", "vendedora_mercado"], "vista": "frente", "paso": 0.85, "cerca": {"centro": 1.28, "ext": 0.95}},
+    {"rotulo": "De cerca · Nebaj y Todos Santos", "figuras": ["nebaj_mujer", "todos_santos_hombre"], "vista": "frente", "paso": 0.85, "cerca": {"centro": 1.3, "ext": 0.95}},
+    {"rotulo": "De espalda", "figuras": ["vecino_urbano", "vendedora_mercado", "nebaj_mujer", "todos_santos_hombre"], "vista": "espalda"},
+    {"rotulo": "Caminando", "figuras": ["vecino_urbano", "vendedora_mercado", "nebaj_mujer", "todos_santos_hombre"], "vista": "camina"},
+    {"rotulo": "Manos y pies de cerca", "figuras": ["vecino_urbano", "vendedora_mercado", "nebaj_mujer"], "vista": "frente", "paso": 0.8, "cerca": {"centro": 0.42, "ext": 0.95}},
+    {"rotulo": "Gobernante maya del Clásico", "figuras": ["maya_gobernante", "maya_gobernante@perfil", "maya_gobernante@espalda"], "vista": "frente", "paso": 1.5},
+    {"rotulo": "Gobernante maya · de cerca", "figuras": ["maya_gobernante", "maya_gobernante@perfil"], "vista": "frente", "paso": 1.0, "cerca": {"centro": 1.55, "ext": 1.15}},
+    {"rotulo": "Jaguar · quieto, bebiendo y caminando", "figuras": ["jaguar", "jaguar@perfil:comer", "jaguar@camina"], "vista": "frente"},
+    {"rotulo": "Jaguar · de cerca y echado", "figuras": ["jaguar", "jaguar@frente:echado"], "vista": "frente", "paso": 2.0, "cerca": {"centro": 0.45, "ext": 1.3}},
+    {"rotulo": "Otras poses · sentado, habla, atiende, carga", "figuras": ["vecino_urbano@frente:sentado", "nebaj_mujer@frente:hablar", "vendedora_mercado@frente:atender", "todos_santos_hombre@frente:cargar"], "vista": "frente", "paso": 1.3},
+    {"rotulo": "En el estilo contorno", "figuras": ["vecino_urbano", "vendedora_mercado", "nebaj_mujer", "todos_santos_hombre"], "vista": "frente", "estilo": "contorno"}
+  ]
+}

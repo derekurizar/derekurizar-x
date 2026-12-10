@@ -18,7 +18,7 @@
     hombro: [0.3, 0.47, 0.13], codo: [0.3, 0.26], mano: 0.03,
     cadera: [-0.36, 0.49, 0.125], corva: [-0.3, 0.27], pie_x: -0.37,
     pata_del: { r1: 0.085, r2: 0.068, r3: 0.058 }, pata_tra: { r1: 0.092, r2: 0.064, r3: 0.054 },
-    garra: { largo: 0.1, alto: 0.05, ancho: 0.08 },
+    garra: { largo: 0.1, alto: 0.05, ancho: 0.08, dedos: true },
     cola: [[-0.5, 0.6, 0.05], [-0.68, 0.5, 0.044], [-0.85, 0.38, 0.039], [-1.02, 0.36, 0.03]],
     comer: [-1.0, -0.3],
     pelaje(C, TL) {
@@ -43,6 +43,11 @@
       pon(Fm.malla(T, [an(0.52, 0.69, 0.08, 0.08, 0.08), an(0.61, 0.705, 0.142, 0.122, 0.118), an(0.7, 0.71, 0.152, 0.118, 0.128), an(0.78, 0.692, 0.122, 0.088, 0.112), an(0.85, 0.672, 0.092, 0.062, 0.082), an(0.895, 0.666, 0.064, 0.042, 0.056)],
         { seg: 64, sub: 7, frente: [0, 1, 0], tapa0: true, tapa1: true, motivo: pj.cabeza }), "blanco");
       pon(Fm.esfera(T, [0.024, 0.026, 0.034], [0.898, 0.682, 0], { seg: [8, 6] }), "nariz");
+      // las almohadillas del hocico, claras, con sus puntos; la barbilla blanca y la línea de la boca
+      for (const sg of [1, -1]) { pon(Fm.esfera(T, [0.04, 0.034, 0.038], [0.872, 0.652, sg * 0.03], { seg: [10, 7] }), "jaguar_vientre");
+        for (let k = 0; k < 3; k++) pon(Fm.esfera(T, 0.0045, [0.9 - 0.012 * k, 0.652 + 0.008 * (k % 2), sg * (0.052 + 0.006 * k)], { seg: [5, 4] }), "jaguar_mancha"); }
+      pon(Fm.esfera(T, [0.045, 0.026, 0.05], [0.845, 0.618, 0], { seg: [10, 7] }), "jaguar_vientre");
+      pon(Fm.caja(T, [0.05, 0.004, 0.07], [0.862, 0.632, 0]), "jaguar_mancha");
       for (const sg of [1, -1]) {
         pon(Fm.esfera(T, [0.022, 0.048, 0.046], [0.625, 0.83, sg * 0.105], { seg: [8, 6] }), "jaguar_mancha");
         pon(Fm.esfera(T, [0.013, 0.034, 0.032], [0.641, 0.828, sg * 0.105], { seg: [8, 6] }), "jaguar_vientre");

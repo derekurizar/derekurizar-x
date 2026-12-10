@@ -73,7 +73,7 @@ def partir_figura(txt):
     return txt.strip(), vista, pose, piel
 
 
-def maqueta_galeria(figuras, vista, estilo, hora, rostro, paso=None):
+def maqueta_galeria(figuras, vista, estilo, hora, rostro, paso=None, cerca=None):
     """Una fila de figuras frente a la cámara → (maqueta.json, datos de la tira). La cámara mira de frente a media altura
     de la figura más alta: el punto que mira queda DETRÁS de la fila, así el cuadro se centra en el cuerpo y no en los pies."""
     V = M3.vocabulario()
@@ -103,16 +103,20 @@ def maqueta_galeria(figuras, vista, estilo, hora, rostro, paso=None):
         piezas.append(p)
     # el encuadre: que quepa la fila a lo ancho y la figura más alta a lo alto
     ancho_m = n * paso + 0.5
+    d_cam, centro = D_CAM, alto / 2
     ext = max(ancho_m / (16 / 9), alto * 1.16 + 0.12)                 # metros de alto que ve el cuadro a la distancia de la fila
-    fov = max(20.0, min(75.0, math.degrees(2 * math.atan(ext / (2 * D_CAM)))))
-    ext = 2 * D_CAM * math.tan(math.radians(fov) / 2)
-    b = (alto / 2) / math.tan(math.radians(EL_CAM))               # cuánto detrás de la fila mira, para centrar a media altura
+    if cerca:                                                        # de cerca: {"centro": m de alto, "ext": m que se ven}: la cámara se acerca
+        centro, ext = float(cerca.get("centro", alto * 0.8)), max(float(cerca.get("ext", 1.0)), ancho_m / (16 / 9))
+        d_cam = max(2.6, ext / (2 * math.tan(math.radians(11))))
+    fov = max(20.0, min(75.0, math.degrees(2 * math.atan(ext / (2 * d_cam)))))
+    ext = 2 * d_cam * math.tan(math.radians(fov) / 2)
+    b = centro / math.tan(math.radians(EL_CAM))                   # cuánto detrás de la fila mira, para centrar a esa altura
     m = {
         "version": 1, "_comentario": "Hoja de personajes (scripts/personajes.py hoja): %s" % vista,
         "estilo": estilo, "paleta": "obsidiana", "fps": 30, "duracion_s": 3.0, "oficio": 2,
         "mundo": {"escala": "esquema", "receta": "plaza", "semilla": 3, "tamano_m": 300, "suelo": "liso", "horizonte": "llano", "ambiente": False,
                   "lugares": lugares, "piezas": piezas},
-        "camara": [{"t": 0.0, "mira": [0, round(b, 3)], "dist_m": round(D_CAM + b, 3), "azimut": 0, "elevacion": EL_CAM, "fov": round(fov, 2)}],
+        "camara": [{"t": 0.0, "mira": [0, round(b, 3)], "dist_m": round(d_cam + b, 3), "azimut": 0, "elevacion": EL_CAM, "fov": round(fov, 2)}],
         "eventos": [], "marcas": [],
         "capa": {"titulares": [], "cifras": [], "palabras": [], "pie": "", "handle": ""},
     }
@@ -121,7 +125,7 @@ def maqueta_galeria(figuras, vista, estilo, hora, rostro, paso=None):
     if rostro is not None:
         m["personajes"] = {"rostro": int(rostro)}
     ppm = 1080 / ext                                               # píxeles por metro a la distancia de la fila
-    banda = min(1080 - 2 * 72, int((alto * 1.1 + 0.3) * ppm))       # la franja de las figuras, centrada en el cuadro (sin la barra de arriba)
+    banda = 1080 - 2 * 72 if cerca else min(1080 - 2 * 72, int((alto * 1.1 + 0.3) * ppm))   # la franja de las figuras, centrada en el cuadro (sin la barra de arriba)
     return m, {"ppm": ppm, "banda": banda, "paso": paso, "figuras": [f[0] + ("" if f[2] in (None, "de_pie") else " · " + f[2].replace("_", " ")) + ("" if f[3] is None else " · piel %d" % f[3]) for f in F]}
 
 
@@ -230,7 +234,7 @@ def cmd_hoja(a):
         if malos or vista not in VISTAS:
             print("hoja: la tira %d pide %s" % (k + 1, "objetos que no están en el catálogo: " + ", ".join(malos) if malos else "una vista que no existe (%s)" % vista))
             return 2
-        maq, d = maqueta_galeria(tr["figuras"], vista, estilo, hora, ro, tr.get("paso"))
+        maq, d = maqueta_galeria(tr["figuras"], vista, estilo, hora, ro, tr.get("paso"), tr.get("cerca"))
         png = cuadro(maq, os.path.join(base, "tira_%02d" % k), tr.get("t", 1.4 if vista == "camina" else 0.5))
         if not png:
             print("hoja: falló el cuadro de la tira %d" % (k + 1)); return 1

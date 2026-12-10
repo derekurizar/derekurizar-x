@@ -4,8 +4,8 @@ Personajes reutilizables para `/video-3d` y para la maqueta dentro de la mesa: g
 un pueblo, mayas del periodo Clásico y animales. Cada uno es un **objeto de la maqueta** (lo ponen `actor`, `flujo` y
 cualquier pieza con `ctx.flota`), con las mismas poses de `persona`, y se dibuja con el motor de siempre: lo que se
 aprueba en una hoja es lo que sale en un video. Decisiones del usuario (2026-12-10): se construyen **en el motor**
-(nada de `.glb` ni Blender), los trajes indígenas son de **pueblos concretos y verificados** antes de dibujarse, y el
-rostro se decide viendo el piloto.
+(nada de `.glb` ni Blender), los trajes indígenas son de **pueblos concretos y verificados** antes de dibujarse, y los
+personajes llevan **rostro mínimo** (lo eligió con la hoja piloto).
 
 ## Dónde vive cada cosa
 
@@ -45,8 +45,8 @@ más animales.
   pueblo (`personaje.solo_si`): se trata como un geodato. Para gente sin pueblo dicho, los personajes por papel.
 - **P5 · De diario, no de fiesta**, salvo que el personaje diga otra cosa en su nombre: lo ceremonial se verifica y se
   dibuja aparte.
-- **P6 · Nunca una persona real.** Con o sin rostro, ningún personaje se parece a nadie. El rostro (`rostro` en la
-  paleta: 0 sin, 1 mínimo) son ojos, cejas y nariz simples; lo decide el usuario con la hoja piloto.
+- **P6 · Rostro mínimo, nunca una persona real.** Los personajes llevan ojos, cejas, nariz y labios simples (`rostro: 1`
+  en la paleta; usuario, 2026-12-10) y ninguno se parece a nadie. `persona` y `mujer` siguen sin rostro.
 - **P7 · Ningún color escrito.** Los módulos y los kits nombran colores de la paleta (`MAQ.FORMA.color(ctx, "rojo")`);
   en `dia`, `color`, `contorno` y `voxel` salen reales y en `noche` y `plano` se llevan a los tonos del estilo.
 
@@ -82,7 +82,7 @@ más animales.
 
 ## Pendiente (iteraciones)
 
-Manos con dedos y pliegues de la ropa; poses nuevas (correr, tejer, tortear, cargar con mecapal; m809); la pose
-`echado` del jaguar; una versión ligera para multitudes y abrir la pieza `pueblo` a estos personajes (hoy solo admite
+Pliegues de la ropa; poses nuevas (correr, tejer, tortear, cargar con mecapal; m809); la pose
+una versión ligera para multitudes y abrir la pieza `pueblo` a estos personajes (hoy solo admite
 `persona` y `casa`); el respaldo de plumas, la capa y el cetro del gobernante (verificados como pieza, sin color
-documentado); el perraje de Nebaj y el morral de Todos Santos (sin verificar).
+documentado); el morral de Todos Santos (sin verificar).

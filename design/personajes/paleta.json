@@ -1,7 +1,7 @@
 {
   "version": 1,
   "_comentario": "La paleta de la biblioteca de personajes (referencias/diseno/personajes.md). El motor la recibe en estilo_cfg.personajes solo en la maqueta que dibuja un personaje; los kits la leen con MAQ.FORMA.color(ctx, nombre) y la llevan al estilo (real en dia, color, contorno y voxel; hacia los tonos del estilo en noche y plano). Ningún módulo escribe un color: todos se nombran aquí.",
-  "rostro": 0,
+  "rostro": 1,
   "piel": {
     "clara": "#E3B899", "trigo": "#D2A07A", "canela": "#BC8660", "morena": "#A36E4B", "tostada": "#8A5A3C", "oscura": "#6B432C"
   },

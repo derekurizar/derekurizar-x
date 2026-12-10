@@ -11,7 +11,7 @@
 (function (MAQ) {
   const brocado = (C, TL) => {
     const f = C("corinto"), cs = ["verde", "morado", "magenta", "turquesa"].map(C);
-    return TL.porAltura([[1.33, 1.352, TL.zigzag(f, C("verde"), 20, 1.33, 0.022, 0.38)], [1.352, 1.4, TL.rombos(f, cs, 16, 0.048, 0.42)],
+    return TL.porAltura([[1.3, 1.322, TL.zigzag(f, C("turquesa"), 20, 1.3, 0.022, 0.38)], [1.322, 1.352, TL.rombos(f, cs, 22, 0.03, 0.4)], [1.33, 1.352, TL.zigzag(f, C("verde"), 20, 1.33, 0.022, 0.38)], [1.352, 1.4, TL.rombos(f, cs, 16, 0.048, 0.42)],
       [1.4, 1.42, TL.zigzag(f, C("magenta"), 20, 1.4, 0.02, 0.38)], [1.42, 1.46, TL.rombos(f, cs, 12, 0.04, 0.42)]], f);
   };
   MAQ.OBJETOS.todos_santos_hombre = MAQ.FIGURA.crear({
@@ -31,8 +31,8 @@
     extra(ctx, pon, C, K) {
       const { T, Fm, TL, cu, tela } = K, F = MAQ.FIGURA, h = 0.02;
       // el cuello grande: cae sobre los hombros, abierto al frente
-      tela({ motivo: brocado, celda: 0.006 }, [[1.33, cu.hombro + 0.04, [cu.fondo + 0.03, cu.fondo + 0.036]], [1.4, cu.hombro * 0.92 + 0.02, [0.108, 0.112]], [1.452, 0.088, [0.08, 0.084]], [1.486, 0.064, [0.064, 0.068]]],
-        "torso", { arco: [0.545, 1.455], doble: true });
+      tela({ motivo: brocado, celda: 0.006 }, [[1.3, cu.hombro + 0.056, [cu.fondo + 0.044, cu.fondo + 0.046]], [1.39, cu.hombro * 0.95 + 0.026, [0.114, 0.118]], [1.452, 0.09, [0.082, 0.086]], [1.488, 0.064, [0.064, 0.068]]],
+        "torso", { arco: [0.535, 1.465], doble: true });
       // las tapas de las bolsas del pecho, de la tela roja de las bandas
       for (const a of [[0.55, 0.64], [0.36, 0.45]]) pon(Fm.malla(T, F.entre(F.aTorso(cu, 0.017), 1.225, 1.262), { seg: 4, arco: a, doble: true }), "rojo", "torso");
       // los puños brocados

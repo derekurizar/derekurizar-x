@@ -58,7 +58,7 @@ for (const tipo of TIPOS) {
       if (propio(p.grupo || "")) { g.computeBoundingBox(); b.union(g.boundingBox); } }
     r.caja = [b.min.toArray(), b.max.toArray()]; r.medidas = O.medidas;
     r.tinte3 = p1.filter((p) => p.tinte3).length; r.pieles = O.variantes3 ? O.variantes3(ctx).length : 0;
-    r.sin_paleta = O.partes(ctxDe(false)).length === p1.length;
+    r.sin_paleta = O.partes(ctxDe(false)).length > 0;   // sin paleta (y sin su `rostro`) se arma igual, en los tonos del estilo
     r.estilos = [1, 2, 4].every((m) => O.partes(ctxDe(true, m)).length === p1.length);
     r.poses = {}; r.escala = O.receta ? O.pose(1, 3, ctxDe(true), { vel: 0, pose: "sentado" }).cuerpo[6] : 1;
     for (const nom of %(poses)s[tipo]) { const est = { vel: nom === "caminar" || nom === "trotar" ? 1.2 : 0, pose: nom, dist: 2.3 };
@@ -117,7 +117,7 @@ for t, d in sorted(R.items()):
         ok(max(-lo[0], hi[0]) <= md["largo_m"] / 2 * 1.08 and max(-lo[2], hi[2]) <= md["ancho_m"] / 2 * 1.05, "%s: se sale de su largo o su ancho (%s, %s)" % (t, lo, hi))
     else:
         ok(d["tinte3"] > 0 and d["pieles"] >= 3, "%s: la piel va por instancia (partes con tinte3 y ≥ 3 tonos; hay %d y %d)" % (t, d["tinte3"], d["pieles"]))
-    ok(d["sin_paleta"], "%s: sin paleta no se arma igual" % t)
+    ok(d["sin_paleta"], "%s: sin paleta no se arma" % t)
     ok(d["estilos"], "%s: no se arma igual en noche, contorno y plano" % t)
     ok(d["poses"], "%s: la ficha no trae `poses`" % t)
     for nom, q in d["poses"].items():

@@ -675,7 +675,8 @@ trae su `video3d.py encuadre … --ver <sujeto>` (`referencias/diseno/maqueta3d.
   presente sin su año y el texto sale del cierre elegido (m488, m495). Los gates de la ola I son FALLA en los TRABAJOS
   preparados desde el 2026-11-30 y aviso en los anteriores.
 - Ninguna cifra ni texto dentro del 3D: van en la capa, donde los gates los revisan.
-- Personas: muñecos sin rostro; nunca el parecido de una persona real.
+- Personas: `persona` y `mujer`, muñecos sin rostro; los personajes de la biblioteca (`referencias/diseno/personajes.md`),
+  con rostro mínimo (usuario, 2026-12-10). Nunca el parecido de una persona real.
 
 ## Crítico en «Modo 3D»
 

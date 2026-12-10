@@ -5,7 +5,8 @@
 // hasta el tobillo con grupos de rayas finas (dos amarillas que flanquean una de jaspe) y su banda inferior cosida,
 // cuyas rayas no coinciden con las de arriba; la faja ceñida de rayas rojas, blancas y negras con rombos; y la cinta
 // enrollada con el pelo como corona, de rayas de colores, con sus dos racimos de tres pompones. Zapato bajo negro.
-// NO se dibuja lo que quedó sin verificar (el perraje va aparte; ni collar ni aretes) ni lo ceremonial. Solo aparece
+// El perraje (verificado, opcional): el chal rojo de rayas, doblado sobre el hombro izquierdo, con su fleco.
+// NO se dibuja lo que quedó sin verificar (ni collar ni aretes ni tzute) ni lo ceremonial. Solo aparece
 // cuando la voz o el lugar son Nebaj (referencias/diseno/personajes.md). Sin rostro de nadie; la piel, la de la instancia.
 (function (MAQ) {
   const brocado = (C, TL) => {
@@ -42,5 +43,14 @@
           { x: 0.06, y: 0.075, z: -0.045, r: 0.028, color: "naranja" }, { x: 0.085, y: 0.05, z: -0.07, r: 0.026, color: "azul" }, { x: 0.035, y: 0.08, z: -0.075, r: 0.026, color: "rojo_vivo" }] },
       { tipo: "calzado", estilo: "zapatos", color: "negro" },
     ],
+    extra(ctx, pon, C, K) {
+      // el perraje: una banda doblada que sube por el pecho, pasa sobre el hombro izquierdo y cae por la espalda
+      const { cu, tela, Fm, T } = K, z = -0.135, f = cu.fondo + cu.busto;
+      const rayas = (C2, TL2) => TL2.rayas([[5, C2("rojo")], [1, C2("blanco")], [1, C2("negro")], [3, C2("rojo")], [1, C2("verde")], [1, C2("corinto")], [3, C2("rojo")], [1, C2("azul")], [1, C2("naranja")], [2, C2("rojo")]], 2);
+      const an = (x, y, w) => ({ c: [x, y, z], rz: w, rx: 0.013 });
+      tela({ motivo: rayas, celda: [0.004, 0.03] }, [an(f + 0.05, 1.0, 0.075), an(f + 0.056, 1.2, 0.08), an(f + 0.03, 1.37, 0.082), an(0.03, 1.462, 0.08), an(-0.06, 1.44, 0.08), an(-(cu.fondo + 0.045), 1.28, 0.08), an(-(cu.fondo + 0.05), 1.02, 0.075)],
+        "torso", { tapa0: true, tapa1: true, frente: [1, 0, 0] });
+      for (const [x, y] of [[f + 0.05, 1.0], [-(cu.fondo + 0.05), 1.02]]) for (let k = 0; k < 9; k++) pon(Fm.caja(T, [0.006, 0.05, 0.006], [x, y - 0.03, z - 0.068 + 0.017 * k]), k % 3 === 1 ? "blanco" : "rojo", "torso");   // el fleco
+    },
   });
 })(window.MAQ = window.MAQ || { PIEZAS: {}, EVENTOS: {}, OBJETOS: {}, MUNDOS: {} });

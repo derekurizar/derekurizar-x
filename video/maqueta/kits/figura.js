@@ -84,6 +84,7 @@
           const x = {}; let c;
           if (geo.attributes && geo.attributes.color) c = blanco;
           else if (col === "tinte") { c = blanco; x.tinte = true; } else if (col === "tinte2") { c = blanco; x.tinte2 = true; } else if (col === "piel") { c = blanco; x.tinte3 = true; } else c = col && col.isColor ? col : C(col);
+          if (mas && mas.k) { c = c.clone().multiplyScalar(mas.k); mas = Object.assign({}, mas); delete mas.k; }   // k: un tono más oscuro (un ribete, una bolsa)
           out.push(Fm.parte(geo, c, grupo, Object.assign(x, mas)));
         };
         // una malla con el color de la prenda: liso, del tinte de la instancia o un motivo de MAQ.TELA
@@ -114,13 +115,16 @@
           return [x, y, z]; } }), "piel", "cabeza");
         for (const [, sg] of LADOS) pon(Fm.esfera(T, [0.013, 0.03, 0.011], [hx - 0.006, hy - 0.004, sg * 0.091], { seg: [8, 6] }), "piel", "cabeza");
         if (rostro) {
-          const ojo = C("ojo"), ceja = C((R.pelo && R.pelo.color) || "negro");
+          const ojo = C("ojo"), claro = C("concha"), ceja = C((R.pelo && R.pelo.color) || "negro"), labio = C("labio");
           for (const [, sg] of LADOS) {
-            pon(Fm.esfera(T, [0.005, 0.0085, 0.0095], [hx + 0.0895, hy + 0.018, sg * 0.036], { seg: [8, 6] }), ojo, "cabeza");
-            pon(new T.BoxGeometry(0.006, 0.0035, 0.027).rotateX(sg * -0.12).translate(hx + 0.091, hy + 0.041, sg * 0.037), ceja, "cabeza");
+            pon(Fm.esfera(T, [0.0052, 0.0082, 0.0128], [hx + 0.0882, hy + 0.018, sg * 0.036], { seg: [8, 6] }), claro, "cabeza");
+            pon(Fm.esfera(T, [0.0042, 0.0066, 0.0066], [hx + 0.0912, hy + 0.0172, sg * 0.0352], { seg: [8, 6] }), ojo, "cabeza");
+            pon(Fm.esfera(T, [0.004, 0.0024, 0.0138], [hx + 0.0902, hy + 0.0262, sg * 0.0362], { seg: [8, 4] }), ojo, "cabeza");
+            pon(new T.TorusGeometry(0.02, 0.0026, 4, 8, 1.7).rotateZ((Math.PI - 1.7) / 2).scale(1, 0.55, 1).rotateY(Math.PI / 2).rotateX(sg * -0.1).translate(hx + 0.0905, hy + 0.0305, sg * 0.037), ceja, "cabeza", { suave: true });
           }
-          pon(Fm.esfera(T, [0.017, 0.026, 0.013], [hx + 0.094, hy - 0.006, 0], { seg: [8, 6], deforma: (p) => [p[0] * (p[1] < 0 ? 1.25 : 0.7), p[1], p[2] * (p[1] < 0 ? 1.15 : 0.7)] }), "piel", "cabeza");
-          pon(Fm.caja(T, [0.006, 0.0035, 0.026], [hx + 0.0795, hy - 0.052, 0]), C("labio"), "cabeza");
+          pon(Fm.esfera(T, [0.017, 0.026, 0.013], [hx + 0.094, hy - 0.006, 0], { seg: [8, 6], deforma: (q) => [q[0] * (q[1] < 0 ? 1.25 : 0.7), q[1], q[2] * (q[1] < 0 ? 1.2 : 0.7)] }), "piel", "cabeza");
+          pon(Fm.esfera(T, [0.0062, 0.0034, 0.02], [hx + 0.0815, hy - 0.049, 0], { seg: [8, 4] }), labio, "cabeza");
+          pon(Fm.esfera(T, [0.0062, 0.004, 0.0155], [hx + 0.0792, hy - 0.0565, 0], { seg: [8, 4] }), labio.clone().lerp(new T.Color(1, 1, 1), 0.12), "cabeza");
         }
         // el pelo
         pelo(ctx, R.pelo || { estilo: "corto" }, pon, C, Fm, T, hx, hy);
@@ -130,9 +134,12 @@
           pon(Fm.malla(T, aBrazo(cu, z), { seg: 12, tapa0: true, tapa1: true }), "piel", "brazo_" + s);
           pon(Fm.esfera(T, cu.brazo * 0.86, [0, CODO, z], { seg: [8, 6] }), "piel", "antebrazo_" + s);
           pon(Fm.malla(T, aAnte(cu, z), { seg: 12 }), "piel", "antebrazo_" + s);
-          // la mano: la palma hacia el cuerpo, los dedos juntos y el pulgar adelante
-          pon(Fm.esfera(T, [0.04, 0.058, 0.021], [0.006, MUNECA - 0.05, z], { seg: [10, 8], deforma: (p) => [p[0] * (p[1] < 0 ? 1 - 0.25 * (-p[1] / 0.054) : 1), p[1], p[2]] }), "piel", "antebrazo_" + s);
-          pon(Fm.esfera(T, [0.011, 0.026, 0.011], [0.04, MUNECA - 0.035, z - sg * 0.004], { seg: [6, 5], gira: -0.35 }), "piel", "antebrazo_" + s);
+          // la mano: la palma hacia el cuerpo, cuatro dedos que cuelgan apenas doblados y el pulgar adelante
+          pon(Fm.esfera(T, [0.036, 0.036, 0.0185], [0.004, MUNECA - 0.03, z], { seg: [10, 8] }), "piel", "antebrazo_" + s);
+          for (let k = 0; k < 4; k++) { const x = -0.022 + 0.0152 * k, l = k === 1 || k === 2 ? 1 : 0.88;
+            pon(Fm.malla(T, [[MUNECA - 0.048, 0.0086, 0.0086, x, z], [MUNECA - 0.048 - 0.036 * l, 0.008, 0.008, x + 0.003, z - sg * 0.005], [MUNECA - 0.048 - 0.058 * l, 0.0068, 0.0068, x + 0.007, z - sg * 0.012], [MUNECA - 0.048 - 0.066 * l, 0.003, 0.003, x + 0.008, z - sg * 0.014]],
+              { seg: 6, sub: 2 }), "piel", "antebrazo_" + s); }
+          pon(Fm.malla(T, [[MUNECA - 0.018, 0.0105, 0.0105, 0.03, z - sg * 0.003], [MUNECA - 0.045, 0.0098, 0.0098, 0.044, z - sg * 0.006], [MUNECA - 0.066, 0.0075, 0.0075, 0.05, z - sg * 0.01], [MUNECA - 0.073, 0.003, 0.003, 0.051, z - sg * 0.011]], { seg: 6, sub: 2 }), "piel", "antebrazo_" + s);
           pon(Fm.malla(T, aMuslo(cu, zp), { seg: 14 }), "piel", "pierna_" + s);
           pon(Fm.esfera(T, cu.pierna * 0.74, [0.004, RODILLA, zp], { seg: [8, 6] }), "piel", "espinilla_" + s);
           pon(Fm.malla(T, aEspinilla(cu, zp), { seg: 14 }), "piel", "espinilla_" + s);
@@ -164,8 +171,13 @@
     const casquete = (frente, nuca, mas = 0) => Fm.esfera(T, [0.112 + mas, 0.132 + mas, 0.1 + mas], [hx - 0.004, hy + 0.004, 0], { seg: [20, 14], deforma: (q) => {
       const linea = nuca + (frente - nuca) * Math.max(0, Math.min(1, (q[0] + 0.112) / 0.224));
       return q[1] < linea ? [q[0] * 0.94, linea - 0.004, q[2] * 0.94] : q; } });
-    if (est === "corto" || est === "rapado") { pon(casquete(est === "rapado" ? 0.07 : 0.058, -0.06, est === "rapado" ? -0.004 : 0), col, "cabeza"); return; }
+    if (est === "corto" || est === "rapado") { pon(casquete(est === "rapado" ? 0.07 : 0.058, -0.06, est === "rapado" ? -0.004 : 0), col, "cabeza");
+      // el copete peinado a un lado y el volumen de arriba
+      if (est === "corto") { pon(Fm.esfera(T, [0.07, 0.03, 0.088], [hx + 0.018, hy + 0.112, 0.006], { seg: [12, 8], gira: 0.16 }), col, "cabeza");
+        pon(Fm.esfera(T, [0.04, 0.022, 0.05], [hx + 0.07, hy + 0.088, 0.03], { seg: [10, 6], gira: -0.35 }), col, "cabeza"); }
+      return; }
     pon(casquete(0.06, -0.085, 0.002), col, "cabeza");
+    if (est !== "recogido") for (const sg of [1, -1]) pon(Fm.esfera(T, [0.085, 0.034, 0.052], [hx - 0.004, hy + 0.092, sg * 0.046], { seg: [12, 8] }), col, "cabeza");   // el pelo partido al medio, con volumen
     if (est === "recogido") return;                        // el pelo va dentro del tocado
     if (est === "largo" || est === "suelto") {
       // la melena: un paño que baja por la nuca hasta los omóplatos
@@ -200,6 +212,8 @@
         const hm = h + 0.003, yM = manga === "corta" ? 1.2 : CODO - 0.01;
         tela(Object.assign({}, p, { motivo: p.motivo_manga || p.motivo }), entre(aBrazo(cu, z, hm), yM, 1.443), "brazo_" + s, { tapa1: true });
         if (manga === "larga") tela(Object.assign({}, p, { motivo: p.motivo_manga || p.motivo }), entre(aAnte(cu, z, hm), MUNECA + 0.03, CODO + 0.012), "antebrazo_" + s);
+        if (!p.motivo) { const yR = manga === "corta" ? yM : MUNECA + 0.03, A2 = manga === "corta" ? aBrazo(cu, z, hm + 0.004) : aAnte(cu, z, hm + 0.004);   // el ribete de la manga
+          pon(Fm.malla(T, entre(A2, yR, yR + 0.022), { seg: 12, lineal: true }), col, (manga === "corta" ? "brazo_" : "antebrazo_") + s, { k: 0.86 }); }
         if (manga === "larga") pon(Fm.esfera(T, cu.brazo * 0.86 + hm, [0, CODO, z], { seg: [8, 6] }), p.motivo ? p.color_manga || p.fondo || "blanco" : col, "antebrazo_" + s);
       }
       const cc = p.cuello || "camisa", ccol = p.color_cuello || (p.motivo ? p.fondo || "blanco" : col);
@@ -220,6 +234,10 @@
       const q = Object.assign({ color: col }, p);
       const pel = aPelvis(cu, h); pel.push([p.talle || 0.955, cu.cintura + 0.012 + h * 0.5, [cu.fondo - 0.01 + cu.panza + h, cu.fondo - 0.008 + h]]);
       tela(q, pel, "cuerpo", { tapa0: true });
+      if (!p.motivo && p.bolsas !== false) {                   // la pretina y las dos bolsas de atrás
+        pon(Fm.malla(T, [[(p.talle || 0.955) - 0.03, cu.cintura + 0.016 + h * 0.5, [cu.fondo - 0.006 + cu.panza + h, cu.fondo - 0.004 + h]], [(p.talle || 0.955) + 0.004, cu.cintura + 0.015 + h * 0.5, [cu.fondo - 0.008 + cu.panza + h, cu.fondo - 0.006 + h]]], { seg: 18, lineal: true }), col, "cuerpo", { k: 0.88 });
+        for (const a of [[0.045, 0.2], [0.8, 0.955]]) pon(Fm.malla(T, entre(aPelvis(cu, h + 0.005), 0.79, 0.87), { seg: 5, arco: a, doble: true }), col, "cuerpo", { k: 0.84 });
+      }
       for (const [s, sg] of LADOS) {
         const z = sg * PZ, m = aMuslo(cu, z, h + 0.004), e = aEspinilla(cu, z, h + 0.004), yF = largo === "corto" ? 0.52 : RODILLA - 0.01;
         tela(q, entre(m, yF, 0.9), "pierna_" + s);
@@ -228,6 +246,7 @@
         const yB = largo === "pescador" ? 0.26 : 0.075, pierna = entre(e, yB, RODILLA + 0.012);
         if (largo === "largo") { pierna[0][1] = cu.pierna * 0.62 + ab; pierna[0][2] = [cu.pierna * 0.66 + ab, cu.pierna * 0.62 + ab]; if (pierna[1]) { pierna[1][1] = Math.max(pierna[1][1], cu.pierna * 0.6 + ab); } }
         tela(q, pierna, "espinilla_" + s);
+        if (largo === "largo" && !p.motivo) pon(Fm.malla(T, [[yB, pierna[0][1] + 0.004, pierna[0][2].map((r) => r + 0.004), 0, z], [yB + 0.03, pierna[0][1] + 0.004, pierna[0][2].map((r) => r + 0.004), 0, z]], { seg: 14, lineal: true }), col, "espinilla_" + s, { k: 0.86 });   // el ruedo
       }
     },
     // falda / corte: del talle al ruedo (`largo`: la altura del ruedo sobre el suelo), con `vuelo` (cuánto abre) y
@@ -273,6 +292,9 @@
         const arco = sg > 0 ? [0.22, 0.66] : [0.34, 0.78];
         tela(q, [anillo(Math.max(RODILLA - 0.012, yR)), anillo(0.64), anillo(0.8), anillo(0.88)], "pierna_" + s, { arco, doble: true });
         if (yR < RODILLA - 0.02) tela(q, [anillo(yR), anillo((yR + RODILLA) / 2), anillo(RODILLA + 0.012)], "espinilla_" + s, { arco, doble: true });
+        if (p.vuelito !== false) { const g = yR < RODILLA - 0.02 ? "espinilla_" + s : "pierna_" + s, a0 = anillo(yR), a1 = anillo(yR - 0.04);   // el vuelito del ruedo
+          a1[1] += 0.014; a1[2] = [a1[2][0] + 0.016, 0.1];
+          pon(Fm.malla(T, [a1, a0], { seg: 26, arco, doble: true, lineal: true, onda: (u, v) => 1 + 0.035 * Math.sin(u * 6.283 * 34) * (1 - v) }), p.color_cinta || "blanco", g); }
       }
       if (p.peto !== false) tela(q, entre(aTorso(cu, h * 0.75), 0.97, 1.31), "torso", { arco: [0.39, 0.61], doble: true });
       pon(Fm.malla(T, [[0.955, cu.cintura + 0.03, [cu.fondo + cu.panza + 0.026, cu.fondo + 0.02]], [0.985, cu.cintura + 0.028, [cu.fondo + cu.panza + 0.024, cu.fondo + 0.018]]], { seg: 18, lineal: true }), p.color_cinta || p.color || "celeste", "cuerpo");
@@ -291,6 +313,8 @@
         if (est === "descalzo" || est === "sandalias" || est === "caites") {
           const y0 = est === "descalzo" ? 0 : 0.016;
           pon(Fm.malla(T, horma(y0, 0.9, 0.062), { seg: 14, tapa0: true }), "piel", g);
+          for (let k = 0; k < 5; k++) { const zk = (k - 2) * 0.0165 * -sg, gordo = k === 0 ? 1.35 : 1 - 0.07 * k;   // los dedos: el gordo por dentro
+            pon(Fm.esfera(T, [0.016 * gordo, 0.0095 * gordo, 0.0088 * gordo], [0.155 - 0.007 * k, y0 + 0.011, z + zk + sg * 0.003], { seg: [6, 5] }), "piel", g); }
           if (est !== "descalzo") {
             const cuero = C(p.color || (est === "caites" ? "cuero" : "cuero_oscuro"));
             suela(0.016, 0.95, est === "caites" ? C("hule") : cuero.clone().multiplyScalar(0.7));
@@ -303,6 +327,7 @@
         const col = C(p.color || (est === "tenis" ? "blanco" : "cuero_oscuro"));
         suela(0.02, 1, est === "tenis" ? C("blanco") : col.clone().multiplyScalar(0.55));
         pon(Fm.malla(T, horma(0.018, 0.97, est === "botas" ? 0.095 : 0.082), { seg: 14 }), col, g);
+        if (est !== "botas") for (let k = 0; k < 3; k++) pon(Fm.caja(T, [0.01, 0.005, 0.046 - 0.004 * k], [0.068 + 0.024 * k, 0.094 - 0.014 * k, z], -0.5), est === "tenis" ? C("gris") : col.clone().lerp(new T.Color(1, 1, 1), 0.35), g);   // los cordones
         if (est === "botas") pon(Fm.malla(T, [[0.06, cu.pierna * 0.56, cu.pierna * 0.6, 0, z], [0.3, cu.pierna * 0.7, [cu.pierna * 0.64, cu.pierna * 0.82], 0, z]], { seg: 12, lineal: true }), col, g);
         if (est === "tenis") pon(Fm.malla(T, [[0.03, 0.047, [0.15, 0.076], 0.03, z], [0.045, 0.046, [0.148, 0.075], 0.03, z]], { seg: 14, lineal: true }), C(p.color2 || "gris"), g);
       }
@@ -325,7 +350,9 @@
     canasto(p, K) {
       const { T, Fm, C, pon } = K, y = 1.752 + (p.y || 0), r = p.radio || 0.21, col = p.color || "mimbre";
       pon(new T.TorusGeometry(0.075, 0.024, 6, 14).rotateX(Math.PI / 2).translate(0.006, y - 0.012, 0), p.rodete || "crudo", "cabeza", { suave: true });
-      pon(Fm.malla(T, [[y, r * 0.55, r * 0.55, 0.006], [y + 0.015, r * 0.62, r * 0.62, 0.006], [y + 0.12, r, r, 0.006], [y + 0.135, r * 1.03, r * 1.03, 0.006], [y + 0.12, r * 0.93, r * 0.93, 0.006], [y + 0.05, r * 0.6, r * 0.6, 0.006]], { seg: 20, lineal: true, tapa0: true, tapa1: "dentro" }), col, "cabeza");
+      K.tela({ celda: 0.012, motivo: (C2, TL2) => { const a = C2(col), b = C2(col).multiplyScalar(0.72); return (u, v, q) => ((Math.floor(u * 44) + Math.floor(q[1] / 0.014)) % 2 ? a : b); } },
+        [[y, r * 0.55, r * 0.55, 0.006], [y + 0.015, r * 0.62, r * 0.62, 0.006], [y + 0.12, r, r, 0.006], [y + 0.135, r * 1.03, r * 1.03, 0.006], [y + 0.12, r * 0.93, r * 0.93, 0.006], [y + 0.05, r * 0.6, r * 0.6, 0.006]], "cabeza", { lineal: true, tapa0: true, tapa1: "dentro" });
+      pon(new T.TorusGeometry(r * 1.03, 0.011, 6, 24).rotateX(Math.PI / 2).translate(0.006, y + 0.135, 0), col, "cabeza", { suave: true, k: 0.8 });
       const carga = p.carga || ["tomate", "aguacate", "maiz", "banano"];
       for (let k = 0; k < 11; k++) { const a = k * 2.4, rr = (k < 7 ? 0.62 : 0.26) * r;
         pon(Fm.esfera(T, 0.046 + 0.008 * ((k * 7) % 3), [0.006 + Math.cos(a) * rr, y + 0.125 + (k < 7 ? 0 : 0.045), Math.sin(a) * rr], { seg: [8, 6] }), C(carga[k % carga.length]), "cabeza"); }

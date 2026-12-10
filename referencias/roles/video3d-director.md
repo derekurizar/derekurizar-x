@@ -120,7 +120,7 @@ cierre: la última oración de la voz, tras la frase final («Sígueme: en la se
 - **El pie nombra las fuentes de los geodatos** (las licencias lo piden); los geodatos se verifican como las cifras
   (qué tramo, de dónde a dónde, hacia dónde). El `aviso` del guion es opcional: úsalo cuando el dibujo simplifica algo
   que se podría tomar al pie de la letra («Traza esquemática», «Maqueta · no a escala»), no por costumbre.
-- Ninguna cifra ni texto dentro del 3D: van en la capa, donde los gates los revisan. Personas: muñecos sin rostro;
+- Ninguna cifra ni texto dentro del 3D: van en la capa, donde los gates los revisan. Personas: muñecos sin rostro (los personajes de la biblioteca, con rostro mínimo);
   nunca el parecido de una persona real.
 
 ## Retorno

@@ -1,6 +1,6 @@
 {
   "titulo": "Personajes 3D · piloto",
-  "sub": "Seis personajes, uno por familia. Los trajes y el jaguar salen de sus fichas verificadas (design/personajes/trajes/). Elige: sin rostro o con rostro mínimo · el nivel de detalle · qué corregir.",
+  "sub": "Seis personajes, uno por familia. Los trajes y el jaguar salen de sus fichas verificadas (design/personajes/trajes/). Primera hoja: sin rostro frente a rostro mínimo.",
   "columnas": 2,
   "tiras": [
     {"rotulo": "De frente · SIN rostro", "figuras": ["vecino_urbano", "vendedora_mercado", "nebaj_mujer", "todos_santos_hombre"], "vista": "frente", "rostro": 0},
