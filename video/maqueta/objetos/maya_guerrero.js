@@ -30,9 +30,9 @@
       for (const sg of [1, -1]) { pon(Fm.esfera(T, [0.018, 0.04, 0.036], [-0.02, 1.855, sg * 0.09], { seg: [8, 6] }), "jaguar_mancha", "cabeza"); pon(Fm.esfera(T, [0.01, 0.012, 0.014], [0.12, 1.76, sg * 0.06], { seg: [6, 5] }), "jaguar_ojo", "cabeza"); }
       pon(Fm.esfera(T, [0.016, 0.016, 0.022], [0.2, 1.708, 0], { seg: [6, 5] }), "nariz", "cabeza");
       // la lanza: el asta de madera, más alta que él, con su punta de pedernal
-      pon(new T.CylinderGeometry(0.013, 0.015, 2.1, 8).translate(0.045, 1.02, Z + 0.03), "madera", "lanza");
-      pon(Fm.malla(T, [[2.07, 0.03, 0.008, 0.045, Z + 0.03], [2.16, 0.022, 0.008, 0.045, Z + 0.03], [2.25, 0.003, 0.003, 0.045, Z + 0.03]], { seg: 6, lineal: true, tapa0: true }), "gris", "lanza");
-      pon(Fm.malla(T, [[2.04, 0.02, 0.02, 0.045, Z + 0.03], [2.075, 0.02, 0.02, 0.045, Z + 0.03]], { seg: 8, lineal: true }), "cuero", "lanza");
+      pon(new T.CylinderGeometry(0.013, 0.015, 2.08, 8).translate(0.045, 1.05, Z + 0.03), "madera", "lanza");
+      pon(Fm.malla(T, [[2.08, 0.03, 0.008, 0.045, Z + 0.03], [2.17, 0.022, 0.008, 0.045, Z + 0.03], [2.26, 0.003, 0.003, 0.045, Z + 0.03]], { seg: 6, lineal: true, tapa0: true }), "gris", "lanza");
+      pon(Fm.malla(T, [[2.05, 0.02, 0.02, 0.045, Z + 0.03], [2.085, 0.02, 0.02, 0.045, Z + 0.03]], { seg: 8, lineal: true }), "cuero", "lanza");
       // el escudo: rectangular y flexible, más alto que ancho, con su reborde de tiras
       pon(Fm.caja(T, [0.4, 0.62, 0.02], [0.03, 0.98, -(Z + 0.07)]), "cuero", "escudo");
       pon(Fm.caja(T, [0.33, 0.55, 0.024], [0.03, 0.98, -(Z + 0.07)]), "yute", "escudo");
