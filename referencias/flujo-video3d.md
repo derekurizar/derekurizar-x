@@ -626,6 +626,16 @@ la misma escala y un `arboladotraficoosm` de `tamano` ≥ 3 con la cámara a men
 es clave del mundo sin aviso (m749); M3D15 avisa si pasa a menos de 3 puntos del mínimo (m661). Prueba:
 `scripts/pruebas/video3d_voz_real.py`.
 
+**Ola 5 (2026-12-10; `scripts/pruebas/video3d_ola5.py`).** `preparar --musica-tema` elige la pista que menos sonó en los
+últimos videos 3D, la misma cuenta del aviso de rotación, y sin `--paleta` una que traiga la suya (m654, m725). Un
+`aplicar` que no entra deja `locucion.json`, `tiempos.json`, `maqueta.json` y `modulos.json` como estaban (m779).
+`datos --sumar` avisa y anota cuando una cifra mide lo mismo que otra que quedó en disputa (m732). R5 de /relieve pide
+`comparable_con` (m695). La previa dice sus minutos según la duración y el motor de cada mundo (m708). Un mundo de
+`direccion.json` que el guion no usa avisa (m762). En el Workflow: un agente que falla por la red se repite una vez
+(m645), la corrección ya no sigue de largo con `faltan_datos` (m625) y el digesto del director va por modo en
+`<TRABAJO>/_tmp/` (m829). Los investigadores y verificadores en paralelo trabajan cada uno en `<TRABAJO>/_tmp/<eje>/`
+(m642, m682, m777).
+
 | Gate | Qué revisa |
 |---|---|
 | C3D1 | Un estilo con su razón (y nadie más declara estilo), la idea visual, el protagonista, 4 escenas o más (tope: ≈ una cada 7 s del objetivo, y nunca menos de 9: 9 hasta 69 s, 10 a 75 s, 12 a 90 s, 25 a 180 s; el `9` de `ESCENAS` y de `ESCENAS_MAX` en `video3d.js` es ese piso, no el tope: los 32 trabajos de `sesiones/video3d-*` al 2026-12-01 llevan una mediana de 10 escenas, 22 pasan de 9 y ninguno pasa de su tope), gancho primero y cierre al final |
@@ -728,6 +738,14 @@ El esquema de la crítica de `video3d.js` admite `3C1`–`3C14` y `C1`–`C12`; 
   cámara o la duración de un titular, sin tocar la voz: con `video3d.py aplicar` (m303).
 
 ## Serie 3D (2 o 3 partes; solo si el usuario la pide)
+
+**El plan antes de preparar** (m720, 2026-12-10): `python3 scripts/video3d.py serie <slug> --plan plan.json` escribe el
+plan entero (`{de, titulo?, paleta?, musica_tema?, partes: [{n, titulo, nuevo?, puente?}]}`) en
+`sesiones/video3d-serie-<slug>/serie.json`: el temario de la parte 1 (S3D8) ya tiene el título de las M partes sin
+haberlas preparado. `preparar --serie` solo llena después el TRABAJO de cada parte y no pisa su título ni su puente.
+`datos --sumar <parte 1>/verificacion_<eje>.json` lleva también los hechos al TRABAJO de la parte (m705). La invitación
+del cierre se corrige con `aplicar <TRABAJO> --elemento invitacion --set texto="…"` (m808). El título de la parte lo lee
+el director del digesto (m706: en la directiva rompía la caché del Workflow al cambiarlo).
 
 No es un comando nuevo: es `/video-3d` con una serie declarada. **Se activa solo si el usuario lo dice** («serie», «en
 3 partes», «parte 2 de 3», o una serie del § 11 de `ideas/video-3d.md`); nunca se infiere del tema. Ninguna serie pasa de

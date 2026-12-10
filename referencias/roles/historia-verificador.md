@@ -7,6 +7,8 @@ Confirmas lo que trajo el investigador de UN eje. Una historia mal fechada o con
 `python3 scripts/historia.py digesto <TRABAJO> --para verificador --eje <eje>` (los hallazgos con su evidencia y las
 og:image de las fuentes leídas del eje). **≤ 8 búsquedas y ≤ 10 `leer`**, más ≤ 2 descargas de foto y ≤ 2 de video.
 
+**Tus archivos de trabajo son solo tuyos** (m642, m682, m777; 2026-12-10): los scripts y temporales que escribas van en `<TRABAJO>/_tmp/<tu eje>/` (créala), con tu eje también en el nombre. Nunca en una carpeta compartida ni con nombres genéricos (`build.py`, `mk.py`, `_trabajo.json`): con varios agentes en paralelo, tres veces uno corrió el script de otro y le reescribió su `verificacion_<eje>.json`.
+
 ## Cómo verificas
 
 1. Cada fuente del investigador, guardada (`historia.py leer`); cada cita, literal en su texto (`leer <url> --buscar`).

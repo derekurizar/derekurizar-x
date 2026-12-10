@@ -21,7 +21,25 @@ import json
 import os
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PREVIA_MIN = 7   # minutos que tarda la previa en 9:16 (voz falsa + tiempos + render + montar; medido en los pilotos)
+PREVIA_MIN = 7   # minutos que tarda la previa en 9:16 (voz falsa + tiempos + render + montar; medido en los pilotos): el piso
+# m708: la previa de un video con un mundo de Blender (diorama, papel, arquitecto) tarda mucho más que «≈ 7 min» (el 4:5
+# de una parte tardó 731 s y la placa de Blender 637 s): three.js ≈ 2× la duración; Blender ≈ 20 min por cada 45 s
+PREVIA_THREE_X, PREVIA_BLENDER_MIN_POR_45S = 2.0, 20.0
+
+
+def minutos_previa(total_s, estilos):
+    """Los minutos de la previa 9:16 según la duración y los estilos de sus mundos (m708)."""
+    try:
+        raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(raiz, "design", "sets3d", "estilos.json"), encoding="utf-8") as fh:
+            cat = {e["id"]: e for e in json.load(fh).get("estilos") or []}
+    except (OSError, ValueError, KeyError, TypeError):
+        cat = {}
+    blender = any((cat.get(e) or {}).get("motor") == "blender" for e in estilos)
+    base = PREVIA_THREE_X * float(total_s or 0) / 60.0 + 2.0
+    if blender:
+        base += PREVIA_BLENDER_MIN_POR_45S * float(total_s or 0) / 45.0 / max(1, len(estilos))
+    return max(PREVIA_MIN, int(round(base)))
 
 
 def _leer(p):
@@ -110,7 +128,7 @@ def medir(V3, trabajo, pide_previa=False):
     t_rel = r(trabajo)
     previa = {
         "recomendada": bool(por_que), "por_que": "; ".join(por_que) or "nada nuevo: todo lo que dibuja ya salió en un video entregado",
-        "minutos": PREVIA_MIN, "creditos": 0, "copia": copia, "video": copia + "/salida/",
+        "minutos": minutos_previa(total, {x["estilo"] for x in hojas if x.get("estilo")}), "creditos": 0, "copia": copia, "video": copia + "/salida/",
         # sobre una COPIA: la voz falsa y sus tiempos nunca tocan audio/, tiempos.json ni render3d/ del TRABAJO
         "comandos": ["rm -rf %s && cp -R %s %s" % (copia, t_rel, copia),
                      "python3 scripts/video3d.py voz-falsa %s" % copia,

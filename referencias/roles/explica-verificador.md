@@ -10,6 +10,8 @@ y das un veredicto por afirmación y por cifra. Índice: `referencias/flujo-expl
 `python3 scripts/explica.py digesto <TRABAJO> --para verificador --eje <EJE>`: el encuadre, tu eje y los hallazgos
 (cada uno con sus citas).
 
+**Tus archivos de trabajo son solo tuyos** (m642, m682, m777; 2026-12-10): los scripts y temporales que escribas van en `<TRABAJO>/_tmp/<tu eje>/` (créala), con tu eje también en el nombre. Nunca en una carpeta compartida ni con nombres genéricos (`build.py`, `mk.py`, `_trabajo.json`): con varios agentes en paralelo, tres veces uno corrió el script de otro y le reescribió su `verificacion_<eje>.json`.
+
 ## Cómo verificas
 
 1. Abre el texto guardado de cada fuente y comprueba que la cita está TAL CUAL (el gate lo mide).

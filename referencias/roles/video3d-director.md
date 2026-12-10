@@ -35,7 +35,7 @@ los pedidos del usuario son solo los que la directiva rotula así.
   las cifras verificadas y, a la medida de tu paso, los estilos, los lugares, la rotación del gancho, el rendimiento
   real y **el catálogo del vocabulario** (la ficha completa de lo que el trabajo ya usa; lo demás, en una línea o solo
   por su nombre). Córrelo UNA vez, al empezar, guardado en un archivo y leído de una vez:
-  `python3 scripts/video3d.py digesto <TRABAJO> --para director --modo <modo> > /tmp/v3d-digesto-<slug>.md` y luego
+  `mkdir -p <TRABAJO>/_tmp && python3 scripts/video3d.py digesto <TRABAJO> --para director --modo <modo> > <TRABAJO>/_tmp/digesto-<modo>.md` y luego
   Read de ese archivo (la directiva trae la ruta). No lo recorras con grep ni pidas el digesto entero (sin `--modo` pesa ≈ 20,000 palabras).
 - **La ficha entera de un tipo** (parámetros, ejemplo, poses, lugares que publica, qué contiene):
   `python3 scripts/video3d.py digesto <TRABAJO> --ficha <tipo> [<tipo>…]`. Pide en UNA llamada todos los que vayas a usar.

@@ -64,7 +64,7 @@ const ESCENAS_TOPE_EF = Math.max(ESCENAS_MAX, Math.floor(DURACION_TOPE / 7))   /
 // con plantillas anidadas y `…` dentro de cadenas: node la acepta, pero el parser del runtime del Workflow fallaba al cargarla
 // («Unexpected token (63:560)»). check_workflows.py W18 lo vigila en todos los workflows
 const TIC = String.fromCharCode(96)
-const SERIE = SE ? ' SERIE 3D «' + SE.slug + '»: ESTA ES LA PARTE ' + SE.parte + ' DE ' + SE.de + (SE.titulo ? (' («' + SE.titulo + '»)') : '') + ' (referencias/flujo-video3d.md § «Serie 3D»; el digesto trae lo que ya contaron las otras partes). La parte va a TikTok, Instagram y Facebook, NUNCA a YouTube: caption sin ' + TIC + 'shorts' + TIC + ' y hasta ' + DURACION_MAX_PARTE_S + ' s (la duración es la de video3d.json). Se entiende sola y trae lo nuevo (≤ 2 hechos ya contados, en una frase; nunca «como vimos»); guion.serie = {slug, parte, de, titulo}; el titular del gancho entra en el cuadro 0 (sin ' + TIC + 'dice' + TIC + ') y su kicker NO dice la parte: el script le pone el sello «PARTE ' + SE.parte + ' DE ' + SE.de + '»' + (SE.parte > 1 ? ' con «Empieza por la Parte 1 · fijada en mi perfil»' : '') + ' y luego la etiqueta chica (S3D2; en una serie anterior al 2026-12-05 el digesto pide el kicker «Parte N de M»)' + (SE.parte === 1 ? ('; la escena 2 (o la 3, si la 2 abre la promesa) es el TEMARIO: ' + TIC + 'temario_serie: true' + TIC + ', su voz dice en ≤ 28 palabras cuántas partes son y qué cuenta cada una («Hoy, …; en la segunda, …»), sin cifras ni años, en el mundo del gancho, sin titular, marcas, cifras ni eventos (la lista de las partes la pone el script; reglas en el digesto, S3D8)') : '') + '; cada caption (tiktok, instagram, facebook) dice «Parte ' + SE.parte + ' de ' + SE.de + '»' + (SE.parte > 1 ? (' y «Empieza por la Parte 1, fijada en mi perfil»; el estilo global, la paleta y, si se puede, el mundo ' + TIC + 'pais' + TIC + ' son los de la parte 1 (no elijas otro estilo: confianza alta)') : '') + '; ' + (SE.parte < SE.de ? ('el cierre lleva ' + TIC + 'invitacion' + TIC + ', la última oración de la voz tras la frase final («Sígueme: en la … parte, …», ≤ 18 palabras, sin adelantar una cifra)' + (SE.puente ? (': el puente acordado es «' + SE.puente + '»') : '')) : ('es la última: sin ' + TIC + 'invitacion' + TIC + ', paga lo que las partes anteriores dejaron abierto')) + '. Gates S3D1–S3D6 y S3D8 en ' + TIC + 'guion --check' + TIC + '.' : ''
+const SERIE = SE ? ' SERIE 3D «' + SE.slug + '»: ESTA ES LA PARTE ' + SE.parte + ' DE ' + SE.de + ' (su título está en video3d.json → serie.titulo: léelo del digesto; m706)' + ' (referencias/flujo-video3d.md § «Serie 3D»; el digesto trae lo que ya contaron las otras partes). La parte va a TikTok, Instagram y Facebook, NUNCA a YouTube: caption sin ' + TIC + 'shorts' + TIC + ' y hasta ' + DURACION_MAX_PARTE_S + ' s (la duración es la de video3d.json). Se entiende sola y trae lo nuevo (≤ 2 hechos ya contados, en una frase; nunca «como vimos»); guion.serie = {slug, parte, de, titulo}; el titular del gancho entra en el cuadro 0 (sin ' + TIC + 'dice' + TIC + ') y su kicker NO dice la parte: el script le pone el sello «PARTE ' + SE.parte + ' DE ' + SE.de + '»' + (SE.parte > 1 ? ' con «Empieza por la Parte 1 · fijada en mi perfil»' : '') + ' y luego la etiqueta chica (S3D2; en una serie anterior al 2026-12-05 el digesto pide el kicker «Parte N de M»)' + (SE.parte === 1 ? ('; la escena 2 (o la 3, si la 2 abre la promesa) es el TEMARIO: ' + TIC + 'temario_serie: true' + TIC + ', su voz dice en ≤ 28 palabras cuántas partes son y qué cuenta cada una («Hoy, …; en la segunda, …»), sin cifras ni años, en el mundo del gancho, sin titular, marcas, cifras ni eventos (la lista de las partes la pone el script; reglas en el digesto, S3D8)') : '') + '; cada caption (tiktok, instagram, facebook) dice «Parte ' + SE.parte + ' de ' + SE.de + '»' + (SE.parte > 1 ? (' y «Empieza por la Parte 1, fijada en mi perfil»; el estilo global, la paleta y, si se puede, el mundo ' + TIC + 'pais' + TIC + ' son los de la parte 1 (no elijas otro estilo: confianza alta)') : '') + '; ' + (SE.parte < SE.de ? ('el cierre lleva ' + TIC + 'invitacion' + TIC + ', la última oración de la voz tras la frase final («Sígueme: en la … parte, …», ≤ 18 palabras, sin adelantar una cifra)' + (SE.puente ? (': el puente acordado es «' + SE.puente + '»') : '')) : ('es la última: sin ' + TIC + 'invitacion' + TIC + ', paga lo que las partes anteriores dejaron abierto')) + '. Gates S3D1–S3D6 y S3D8 en ' + TIC + 'guion --check' + TIC + '.' : ''
 const ELIGE_USUARIO = !(A.auto || !!A.fixture)   // regla de oro 11: el usuario elige estilo dudoso, gancho y cierre
 // m584 · UNA SOLA PARADA (opción, apagada por defecto; el usuario sigue eligiendo gancho y cierre entre 5, regla 11): el
 // guion se escribe con el gancho que recomienda el crítico y el Workflow para UNA vez, tras los cierres, con los 5 ganchos,
@@ -150,12 +150,21 @@ const conReintento = (etiqueta) => ({ ...ARGS, reintento: { ...REINTENTOS, [llan
 // ETIQUETA_VIVA se leen en el mismo tick en que conRep llama a `invocar`, que llama a rol() sin esperar nada antes.
 let FASE_VIVA = '', ETIQUETA_VIVA = ''
 const REINTENTOS_USADOS = new Set()
+// m645 · una caída de RED (ENOTFOUND, «Can't reach the API», ECONNRESET, 5xx del proveedor) tumbaba el Workflow tras dos horas y
+// había que relanzarlo a mano con `reintento`: un agente que falla por red se repite UNA vez aquí mismo, con la misma
+// directiva más una marca (la marca cambia el prompt, así que no devuelve el error desde la caché).
+const ES_DE_RED = /ENOTFOUND|ECONNRESET|ETIMEDOUT|EAI_AGAIN|socket hang up|Can.t reach the API|network error|fetch failed|overloaded|\b50[234]\b/i
+const conRed = (prompt, opts) => agentRol(prompt, opts).catch((e) => {
+  if (!ES_DE_RED.test(String((e && e.message) || e))) throw e
+  avisar(`AVISO: «${(opts && opts.label) || 'agente'}» falló por la red (${String((e && e.message) || e).split('\n')[0].slice(0, 120)}): se repite una vez (m645).`)
+  return agentRol(`${prompt} (segundo intento: el primero se cortó por la red; trabaja como la primera vez.)`, opts)
+})
 const rol = (prompt, opts) => {
   ETIQUETA_VIVA = (opts && opts.label) || ''
   const clave = [llano(ETIQUETA_VIVA), llano(FASE_VIVA)].find((k) => k && REINTENTOS[k])
-  if (!clave) return agentRol(prompt, opts)
+  if (!clave) return conRed(prompt, opts)
   REINTENTOS_USADOS.add(clave)
-  return agentRol(`${prompt} REINTENTO ${REINTENTOS[clave]}: una corrida anterior de esta fase falló y su causa ya se arregló fuera del Workflow; trabaja como la primera vez y vuelve a correr tus gates antes de devolver.`, opts)
+  return conRed(`${prompt} REINTENTO ${REINTENTOS[clave]}: una corrida anterior de esta fase falló y su causa ya se arregló fuera del Workflow; trabaja como la primera vez y vuelve a correr tus gates antes de devolver.`, opts)
 }
 // conRep() = conReparacion() que, si la fase se rechaza, dice en el error cómo forzar SOLO esa fase al reanudar.
 const conRep = (etiqueta, invocar, validar, max) => {
@@ -285,9 +294,9 @@ const GUIA_DIRECTOR = {
 }
 const DIGESTO_DIRECTOR = { direccion: 'direccion', ganchos: 'ganchos', guion: 'guion', correccion: 'correccion', visual: 'correccion', cierres: 'cierres' }
 const GUIA_SAGA = SAGA ? ` y, por la saga, ${SAGA}.md. GUÍA DE SAGA «${SAGA}» (el modo de video3d.json: es tu guía, no un pedido del usuario)` : '; si tu digesto dice «MODO DE SAGA», lee además el archivo que nombra'
-const DIGESTO_TMP = `/tmp/v3d-digesto-${trabajo.split('/').pop()}.md`
+const digestoTmp = (modo) => `${trabajo}/_tmp/digesto-${DIGESTO_DIRECTOR[modo]}.md`   // m829, m625: por modo y dentro del TRABAJO (antes, uno solo en /tmp para todos)
 const director = (modo) => `Eres el DIRECTOR de /video-3d: ${GUIA_DIRECTOR[modo]}${GUIA_SAGA}. No leas referencias/flujo-video3d.md ni los archivos de los otros modos. TRABAJO = ${trabajo} · tema: «${tema}».${ANGULO}${SERIE} ` +
-  `Insumo, UNA vez y guardado: python3 scripts/video3d.py digesto ${trabajo} --para director --modo ${DIGESTO_DIRECTOR[modo]} > ${DIGESTO_TMP} y léelo con Read (trae lo de este paso: las cifras y, del catálogo, la ficha completa de lo que el trabajo ya usa). La ficha entera de otro tipo: python3 scripts/video3d.py digesto ${trabajo} --ficha <tipo> [<tipo>…] (todos en una llamada); un lugar: … --lugares <set> [filtro]. Nunca inventes un tipo: lo que falte va en briefs. `
+  `Insumo, UNA vez y guardado: mkdir -p ${trabajo}/_tmp && python3 scripts/video3d.py digesto ${trabajo} --para director --modo ${DIGESTO_DIRECTOR[modo]} > ${digestoTmp(modo)} y léelo con Read (trae lo de este paso: las cifras y, del catálogo, la ficha completa de lo que el trabajo ya usa). La ficha entera de otro tipo: python3 scripts/video3d.py digesto ${trabajo} --ficha <tipo> [<tipo>…] (todos en una llamada); un lugar: … --lugares <set> [filtro]. Nunca inventes un tipo: lo que falte va en briefs. `
 
 // ── Constructor: un maqueta-constructor por brief, ≤ CONSTRUCTORES_MAX a la vez ─────────────────────────────────────
 const resumenConstruidos = (hs) => hs.filter((r) => r.check === 'ok' && (r.registrado || r.reutilizado))
@@ -773,6 +782,7 @@ for (let vuelta = 1; vuelta <= VUELTAS_CRITICA; vuelta++) {
     'Retorno: {archivo, gate, fallas[], escenas, estimado_s, tipos_usados[], storyboard, briefs[], aplicadas[] (escenas cambiadas)}.' +
     (fallos.length ? ` REPARACIÓN: ${fallos.join('; ')}.` : ''),
   { agentType: 'video3d-director', schema: S.guion, phase: 'Crítica', label: `correccion-${vuelta}` }), validarGuion, 1)
+  if (FALTAN) return faltanDatos(FALTAN, `correccion-${vuelta}`)   // m625: antes el guion seguía de largo con gate «falla» y faltan_datos
   if (G.briefs.length) {   // lo que el crítico pidió y el catálogo no tiene: el constructor lo hace y el director lo usa
     const H3 = await construir(G.briefs, `crítica ${vuelta}`, REFERENCIA_TXT)
     if (resumenConstruidos(H3)) {
@@ -849,6 +859,11 @@ if (probadas.length) {
     (fallos.length ? ` REPARACIÓN: ${fallos.join('; ')}.` : ''),
   { agentType: 'video3d-director', schema: S.guion, phase: 'Crítica', label: 'mejoras-probadas' }), validarGuion, 1)
     .catch((e) => { avisar(`AVISO: las mejoras probadas no se pudieron aplicar (${String(e.message).split('\n')[0]}): quedan en el reporte.`); return antes })
+  if (FALTAN) {   // m625: una mejora probada que pide un dato que no está: no se aplica (el guion aprobado sigue) y se dice
+    avisar(`AVISO: las mejoras probadas pedían ${FALTAN.faltan_datos.length} dato(s) que no están en base/datos.json (${FALTAN.faltan_datos.join('; ')}): no se aplicaron; quedan en el reporte.`)
+    FALTAN = null
+    G = antes
+  }
 }
 
 // ── 7. Cierres: 5 opciones para el usuario (regla de oro 11) ─────────────────
@@ -890,7 +905,7 @@ const previaVer = VER && VER.previa ? VER.previa : null
 const previa = previaVer ? { ...previaVer, recomendada: !!previaVer.recomendada || PREVIA_PEDIDA, por_que: PREVIA_PEDIDA && !previaVer.recomendada ? 'la pidió el usuario' : previaVer.por_que }
   : PREVIA_PEDIDA ? { recomendada: true, por_que: 'la pidió el usuario', comandos: null, nota: `los comandos: python3 scripts/video3d.py ver ${trabajo} --previa` } : null
 const REANUDAR_OPCIONAL = { mejoras_aprobadas: 'true, o la lista de los números de `mejoras` que aprobó el usuario (1 = la primera)', correcciones_texto: 'lo que el usuario quiera cambiar del texto',
-  previa: 'true si el usuario quiere ver el video con voz falsa antes de grabar la voz (0 créditos, ≈ 7 min; se corre tras «Antes de la voz»)' }
+  previa: 'true si el usuario quiere ver el video con voz falsa antes de grabar la voz (0 créditos; los minutos que dice previa.minutos, de ≈ 7 a más de 30 si un mundo va en Blender; se corre tras «Antes de la voz»)' }
 
 // ── 7b. m584 · La parada única: gancho y cierre a la vez (solo con args.una_parada) ───────────────────────────────────
 if (UNA_PARADA && !(A.gancho && CIERRE_ARG)) {

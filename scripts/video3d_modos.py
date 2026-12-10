@@ -162,6 +162,7 @@ def forma_relieve(trabajo):
         mapas.append({"serie": sid, "nivel": nivel, "departamento": dep, "anio": anios.pop() if len(anios) == 1 else None,
                       "valores": {k: valor(vals[k]) for k in ids}, "cifras": {k: vals[k]["id"] for k in ids},
                       "unidad": cs0[0].get("unidad"), "concepto": cs0[0].get("concepto"), "fuera": fuera,
+                      "comparable_con": sorted({str(c["comparable_con"]) for c in cs0 if c.get("comparable_con")}),
                       "nacional": {"cifra": nacional[sid]["id"], "valor": valor(nacional[sid])} if sid in nacional else None})
     if not mapas:
         return None, ["ninguna serie trae las 22 unidades (o todos los municipios de UN departamento) con `serie` y `clave`"]
@@ -172,9 +173,16 @@ def forma_relieve(trabajo):
         escenas.append({"id": "R2", "nombre": "Peor que el país", "serie": principal["serie"], "umbral": principal["nacional"]["valor"]})
     escenas.append({"id": "R3", "nombre": "Se encienden uno por uno", "serie": principal["serie"]})
     escenas.append({"id": "R4", "nombre": "Gancho: el peor se levanta", "serie": principal["serie"]})
+    sin_r5 = None
     for m in mapas:
         if m is not principal and m["nivel"] == principal["nivel"] and m["departamento"] == principal["departamento"] \
                 and set(m["valores"]) == set(principal["valores"]) and m["anio"] and principal["anio"] and m["anio"] != principal["anio"]:
+            # m695: dos años de la misma tabla no siempre se pueden comparar (ENCOVI 2014, una línea nacional, frente a
+            # 2023, líneas urbana y rural). En un TRABAJO desde COMPARABLE_DESDE, R5 solo se propone si una de las dos
+            # series lo declara en sus cifras (`comparable_con`: la otra serie, con la cita de la fuente)
+            if _fecha_trabajo(trabajo) >= COMPARABLE_DESDE and not (m["serie"] in principal.get("comparable_con", []) or principal["serie"] in m.get("comparable_con", [])):
+                sin_r5 = "R5 (mejoró o empeoró) no se propone: las series «%s» y «%s» no declaran `comparable_con` (la fuente tiene que decir que se pueden comparar)" % (principal["serie"], m["serie"])
+                continue
             antes, ahora = sorted([m, principal], key=lambda x: x["anio"])
             escenas.append({"id": "R5", "nombre": "Mejoró o empeoró", "serie": ahora["serie"], "antes": antes["serie"]})
             break
@@ -188,7 +196,18 @@ def forma_relieve(trabajo):
     escenas.append({"id": "R7", "nombre": "Los extremos y sus razones", "serie": principal["serie"],
                     "arriba": [r["nombre"] for r in principal["extremos"]["arriba"]],
                     "abajo": [r["nombre"] for r in principal["extremos"]["abajo"]], "razones_min": RAZONES_MIN})
-    return {"modo": "relieve", "mapas": mapas, "escenas": escenas}, []
+    return {"modo": "relieve", "mapas": mapas, "escenas": escenas, **({"avisos": [sin_r5]} if sin_r5 and not any(e["id"] == "R5" for e in escenas) else {})}, []
+
+
+COMPARABLE_DESDE = "2026-12-10"   # m695
+
+
+def _fecha_trabajo(trabajo):
+    try:
+        with open(os.path.join(trabajo, "video3d.json"), encoding="utf-8") as fh:
+            return str(json.load(fh).get("fecha") or "")
+    except (OSError, ValueError):
+        return ""
 
 
 def extremos(m):
@@ -491,6 +510,8 @@ def cmd_forma(a):
     with open(os.path.join(trabajo, "forma.json"), "w", encoding="utf-8") as f:
         json.dump(F, f, ensure_ascii=False, indent=1)
     print(resumen(F))
+    for x in F.get("avisos") or []:
+        print("AVISO", x)
     print("→ %s" % os.path.relpath(os.path.join(trabajo, "forma.json"), RAIZ))
     return 0
 

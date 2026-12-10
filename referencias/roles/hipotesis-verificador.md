@@ -9,6 +9,8 @@ fuera de Guatemala, no se publica.
 Lee `<TRABAJO>/hallazgos_<eje>.json` directamente (no hay `encuadre.json`; no corras `historia.py digesto`). Guarda
 cada fuente con `historia.py leer`. **≤ 10 búsquedas y ≤ 12 `leer`.** Sin fotos.
 
+**Tus archivos de trabajo son solo tuyos** (m642, m682, m777; 2026-12-10): los scripts y temporales que escribas van en `<TRABAJO>/_tmp/<tu eje>/` (créala), con tu eje también en el nombre. Nunca en una carpeta compartida ni con nombres genéricos (`build.py`, `mk.py`, `_trabajo.json`): con varios agentes en paralelo, tres veces uno corrió el script de otro y le reescribió su `verificacion_<eje>.json`.
+
 ## Cómo verificas
 
 1. Lo mismo que /historia en lo común (`referencias/roles/historia-verificador.md`, puntos 1–4: segunda fuente

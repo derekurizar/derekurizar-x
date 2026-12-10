@@ -31,6 +31,8 @@ Cada hecho lleva `escenario.papel`, uno de cinco:
   consecuencia la arma el guion uniendo dependencia + escenario, y el verificador revisa que la unión sea literal.
 - Nada se extrapola: si la fuente dice «las radiobases tienen baterías» sin horas, no hay horas.
 
+**Tus archivos de trabajo son solo tuyos** (m642, m682, m777; 2026-12-10): los scripts y temporales que escribas van en `<TRABAJO>/_tmp/<tu eje>/` (créala), con tu eje también en el nombre. Nunca en una carpeta compartida ni con nombres genéricos (`build.py`, `mk.py`, `_trabajo.json`): con varios agentes en paralelo, tres veces uno corrió el script de otro y le reescribió su `verificacion_<eje>.json`.
+
 ## Salida
 
 `<TRABAJO>/hallazgos_<eje>.json`, con la forma de los hallazgos de /historia (ids `<eje>-hNN` y `<eje>-cNN`, `fuentes

@@ -31,7 +31,10 @@ su valor dicho y en pantalla**; los demás del extremo, el dato en su etiqueta d
    municipio (todos los del departamento), de la MISMA tabla, edición y año; cada una con `serie` (id de la tabla y el
    año), `clave` (el código GT01–GT22, el nombre del departamento, o «Municipio, Departamento») y la cita de su fila
    guardada con `historia.py leer`; más la del país con `clave: nacional`. Tasa por habitante con su denominador INE del
-   mismo año (`calculo`); un absoluto solo si la voz lo pide. Sin las 22 no hay mapa.» Suma con `datos --sumar`.
+   mismo año (`calculo`); un absoluto solo si la voz lo pide. Sin las 22 no hay mapa. Si el informe técnico y la
+   presentación del mismo día difieren, manda el informe técnico: anota el otro valor en `nota` (m696). Para comparar
+   dos años (R5), la cifra lleva `comparable_con` (la serie con que la fuente declara comparabilidad, con su cita): sin
+   ella no hay antes y después (m695).» Suma con `datos --sumar`.
    **Y un eje `razones`** (RL6), con este brief: «Por qué los más altos están arriba y los más bajos abajo: hechos con
    fuente (estudios, informes del observatorio o la institución que publica la tabla, academia, prensa de investigación)
    que expliquen el patrón de cada extremo: geografía, rutas, economía, estructura de la población, cómo se registra el

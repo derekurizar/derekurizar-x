@@ -6883,7 +6883,8 @@
       "archivo": ".claude/workflows/video3d.js",
       "problema": "Corrección y «Mejoras probadas» no revisan faltan_datos; `/tmp/v3d-cierre` es ruta fija; el digesto de CIERRES/CORRECCIÓN trae todas las cifras; express no tiene verificador de faltan_datos dentro.",
       "propuesta": "Revisar faltan_datos en esas fases, ruta por slug, digesto con solo las cifras usadas, verificador en express.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m626",
@@ -7015,7 +7016,8 @@
       "archivo": "referencias/roles/video-realizador.md",
       "problema": "Los briefs de maqueta del video-realizador (plano.js) no traen `similares` (m587).",
       "propuesta": "El mismo aviso y una línea en su guía.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m638",
@@ -7027,7 +7029,8 @@
       "problema": "`guion --check` no compara `guion.narracion` con el texto de las escenas: una narración vieja pasa. Y en express, si la corrección reescribe la escena 1 mientras otro director escribió g1, g1 queda viejo sin gate.",
       "propuesta": "Comparar narración y escenas; gate g1 == escena 1 en express.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "63c2410"
     },
     {
       "id": "m639",
@@ -7064,7 +7067,8 @@
       "propuesta": "En `guion --check`, medir M3D5 también con un ±15 % del tiempo estimado por palabra (o avisar cuando dos cifras de la misma escena quedan a < 1 s de solaparse) para que lleguen arregladas antes de gastar voz.",
       "estado": "hecha",
       "fecha_hecha": "2026-12-10",
-      "clase": "voz-real-sorprende"
+      "clase": "voz-real-sorprende",
+      "commit": "63c2410"
     },
     {
       "id": "m642",
@@ -7075,7 +7079,9 @@
       "archivo": "referencias/flujo-video3d.md",
       "problema": "Dos historia-verificador en paralelo escribieron build.py/patch.py en la misma carpeta temporal; uno corrió el script del otro y regeneró su verificacion_<eje>.json.",
       "propuesta": "En el brief de la investigación: cada agente trabaja en `<TRABAJO>/_tmp/<eje>/` (o el scratchpad con el eje en la ruta), nunca en una carpeta compartida.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "clase": "agentes-pisan-temporales"
     },
     {
       "id": "m643",
@@ -7108,7 +7114,8 @@
       "archivo": ".claude/workflows/video3d.js",
       "problema": "Una caída de red (ENOTFOUND) en la corrección tumbó el Workflow tras 2 h; el `reintento` de m589 lo reanudó bien desde la caché, pero hubo que relanzar a mano.",
       "propuesta": "Reintentar una vez dentro del Workflow un agente que falla por error de red (ENOTFOUND / Can't reach the API) antes de cortar la corrida.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m646",
@@ -7210,7 +7217,8 @@
       "archivo": "scripts/video3d.py (preparar --musica-tema)",
       "problema": "preparar eligió obsidiana-2 y en el mismo aviso dijo que dentro de «desastre» rota a obsidiana-1 (la menos usada); hubo que corregir video3d.json → musica a mano",
       "propuesta": "Que preparar --musica-tema elija de verdad la pista menos usada del tema (la que nombra su propio aviso de rotación)",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m655",
@@ -7294,7 +7302,8 @@
       "propuesta": "Que guion --check avise cuando una cifra y la siguiente quedan a < 0.5 s de solaparse y cuando M3D15 queda a ≤ 3 puntos del mínimo, para que el director deje margen antes de la voz.",
       "estado": "hecha",
       "fecha_hecha": "2026-12-10",
-      "clase": "voz-real-sorprende"
+      "clase": "voz-real-sorprende",
+      "commit": "63c2410"
     },
     {
       "id": "m662",
@@ -7465,7 +7474,8 @@
       "archivo": "scripts/video3d.py",
       "problema": "Tras el retoque visual, la mejora probada del crítico sobre una pieza de mundo (techos_teja_area_max_m2) solo se pudo aplicar con aplicar --lote [{elemento: mundos.<id>.<pieza>, set}], que --help no documenta (la ayuda de --elemento habla solo de escenas).",
       "propuesta": "Documentar en --help y en flujo-video3d.md que --lote acepta elementos mundos.<mundo>.<pieza>, o un --elemento mundos.<mundo>.<pieza> directo.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m677",
@@ -7531,7 +7541,9 @@
       "archivo": "referencias/roles/",
       "problema": "Los verificadores en paralelo comparten el scratchpad de la sesión: el de p1541 corrió el mk.py del de amenaza y reescribió verificacion_amenaza.json.",
       "propuesta": "Directiva: cada agente escribe sus scripts en un subdirectorio propio (<scratchpad>/<rol>-<eje>/).",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "clase": "agentes-pisan-temporales"
     },
     {
       "id": "m683",
@@ -7544,7 +7556,8 @@
       "propuesta": "Correr M3D6 sobre los tiempos estimados dentro de guion --check, como aviso.",
       "estado": "hecha",
       "fecha_hecha": "2026-12-10",
-      "clase": "voz-real-sorprende"
+      "clase": "voz-real-sorprende",
+      "commit": "63c2410"
     },
     {
       "id": "m684",
@@ -7566,7 +7579,8 @@
       "archivo": "scripts/video3d.py",
       "problema": "preparar dijo que rotaba a obsidiana-1 pero dejó obsidiana-2, y luego obsidiana-1 salió como sobreusada.",
       "propuesta": "Que el mensaje de rotación lea la pista que de verdad queda en video3d.json.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m686",
@@ -7681,7 +7695,8 @@
       "archivo": "scripts/video3d_modos.py",
       "problema": "forma_relieve ofrece R5 en cuanto hay dos series de años distintos con las mismas unidades, sin mirar si el método es comparable: ENCOVI 2014 (una línea nacional) contra 2023 (líneas urbana y rural) habría salido como «mejoró o empeoró» con saltos de hasta 19 puntos por departamento que pueden ser del método.",
       "propuesta": "Pedir en la cifra un campo `comparable_con` (la serie con que el INE declara comparabilidad, con su cita) y que forma solo proponga R5 si una de las dos lo declara; si no, RL3 falla con «series de métodos distintos». Sumarlo al brief del paso 3 de /relieve.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m696",
@@ -7692,7 +7707,8 @@
       "archivo": ".claude/commands/relieve.md",
       "problema": "El brief de la investigación no avisa que dos documentos oficiales del mismo día pueden diferir (presentación vs informe técnico del INE: 0.1 en 10 departamentos); el investigador eligió uno y la decisión tuvo que subir al usuario.",
       "propuesta": "Añadir al brief: «Si el informe técnico y la presentación difieren, manda el informe técnico; anota el otro valor en `nota`».",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m697",
@@ -7741,7 +7757,8 @@
       "propuesta": "En relieve.md: con dos cifras en el gancho, la primera dura ≤ 1.9 s o la segunda entra en otra escena.",
       "estado": "hecha",
       "fecha_hecha": "2026-12-10",
-      "clase": "voz-real-sorprende"
+      "clase": "voz-real-sorprende",
+      "commit": "63c2410"
     },
     {
       "id": "m701",
@@ -7796,7 +7813,8 @@
       "archivo": "scripts/video3d.py",
       "problema": "`datos --sumar` lleva a cada parte solo las cifras; los hechos verificados (verificacion_<eje>.json) se quedan en el TRABAJO de la parte 1, así que las partes 2 y 3 no podían citar en `hechos` lo que sostiene su voz (el crítico lo marcó en las dos; se copiaron a mano). Además el puente «faltan tres» de la parte 1 necesitaba una cifra del eje de la parte 2 y se sumó a mano.",
       "propuesta": "`datos --sumar <verificacion>` en una parte de serie copia también el verificacion_<eje>.json al TRABAJO; y el digesto de una parte avisa si el puente acordado lleva una cifra que su base/datos.json no tiene.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m706",
@@ -7807,7 +7825,8 @@
       "archivo": ".claude/workflows/video3d.js",
       "problema": "args.serie.titulo entra en el prompt del director (SERIE): cambiar el título de la parte 3 a mitad de corrida («…cuando la ciudad se desbordó», no_afirmar) habría roto la caché de todo el Workflow; se cambió en video3d.json y serie.json y se pasó por `pistas`.",
       "propuesta": "Que el título lo lea el director de video3d.json (digesto) y no de args, o que el Workflow no meta el título en la directiva.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m707",
@@ -7819,7 +7838,8 @@
       "problema": "El director puso `mapa_razon` en el mundo pais y el gate avisa «no es parámetro de pais: se ignora» (partes 1 y 2); C3D20 pasó igual por porcentaje.",
       "propuesta": "Decir en guion.md dónde va `mapa_razon` (o aceptarlo en el mundo y leerlo de ahí en C3D20).",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "63c2410"
     },
     {
       "id": "m708",
@@ -7830,7 +7850,8 @@
       "archivo": ".claude/workflows/video3d.js",
       "problema": "La previa dice «≈ 7 min» aunque la parte lleve un mundo en papel (Blender): solo el 4:5 de la parte 3 tardó 731 s y la placa de Blender 637 s.",
       "propuesta": "Calcular previa.minutos con el estilo de cada mundo (Blender ≈ 16–22 min por 45 s; three.js ≈ 1.7–2.2× la duración).",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m709",
@@ -7967,7 +7988,8 @@
       "archivo": "scripts/video3d.py",
       "problema": "El temario de la parte 1 (S3D8) necesita los títulos de las M partes en serie.json, que solo se escribe al preparar cada parte: hay que preparar las tres antes del Workflow de la parte 1 (el digesto lo avisa), y el `puente` acordado no queda en serie.json.",
       "propuesta": "Un `video3d.py serie <slug> --plan plan.json` (título de la serie y, por parte, título, lo nuevo y el puente) que deje el plan entero antes de preparar; `preparar --serie` solo llena trabajo y slug.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m721",
@@ -8025,7 +8047,8 @@
       "archivo": "scripts/video3d.py",
       "problema": "--musica-tema crimen no trae paleta: preparar falla con «falta la paleta» aunque la guía dice que --musica-tema trae la suya",
       "propuesta": "Dar paleta a crimen en el mapa de temas (p. ej. terracota u obsidiana) o decir en el error qué temas no la traen",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m726",
@@ -8107,7 +8130,8 @@
       "archivo": "referencias/flujo-video3d.md",
       "problema": "Una cifra que una fuente da como una_fuente (1,153 ha, informe USAC 2010) entró en datos.json aunque el otro eje tenía la misma magnitud en_disputa (1,017 · 1,044 · 1,173 ha); la voz la decía exacta hasta que la sesión lo vio en el storyboard.",
       "propuesta": "Que `datos --sumar` avise cuando una cifra que entra mide lo mismo (concepto y unidad) que otra que quedó fuera por en_disputa, y que el director la reciba marcada como «en disputa en otro eje».",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m733",
@@ -8273,7 +8297,8 @@
       "propuesta": "Que producir aplique solo los arreglos de dura que el propio aviso ya calcula (cifras:0 dura=X) antes de fallar, con su rastro en guion.ajustes",
       "estado": "hecha",
       "fecha_hecha": "2026-12-10",
-      "clase": "voz-real-sorprende"
+      "clase": "voz-real-sorprende",
+      "commit": "63c2410"
     },
     {
       "id": "m747",
@@ -8307,7 +8332,8 @@
       "problema": "El director pone `mapa_razon` en el mundo `pais` (lo pide C3D20) y `tiempos` avisa en cada tramo «`mapa_razon` no es parámetro de «pais»: se ignora»: el guion y el motor no están de acuerdo sobre dónde vive.",
       "propuesta": "Que maqueta3d.py acepte `mapa_razon` como clave de mundo sin aviso (o que video3d.py la quite al escribir maqueta.json), y que la guía diga un solo lugar.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "63c2410"
     },
     {
       "id": "m750",
@@ -8320,7 +8346,8 @@
       "propuesta": "Que `guion --check` corra M3D4/M3D5 con un margen sobre los tiempos estimados (±15 %) y que el director deje `dura` de cifras seguidas que no se pisen; o que `producir` pruebe `aplicar --sugerir` solo y lo aplique si un único ajuste pasa.",
       "estado": "hecha",
       "fecha_hecha": "2026-12-10",
-      "clase": "voz-real-sorprende"
+      "clase": "voz-real-sorprende",
+      "commit": "63c2410"
     },
     {
       "id": "m751",
@@ -8342,7 +8369,8 @@
       "archivo": "scripts/maqueta3d.py",
       "problema": "En dos mundos esquema (meseta-alta, fondo-mar) el ambiente automático «no cupo nada»: esos mundos salieron sin ambiente y el crítico pidió más vida.",
       "propuesta": "Que el director reciba ese aviso antes de la voz (en `storyboard` o `guion --check`) y declare la pieza `ambiente` con su centro y radio, en vez de enterarse en `tiempos`.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m753",
@@ -8460,7 +8488,8 @@
       "archivo": ".claude/workflows/video3d.js (retorno elegir_cierre)",
       "problema": "El director planeó dos mundos (periferico y defensa: la moto y el Yaris lado a lado con su regla), pero el guion salió con un solo tramo; el retorno seguía listando «defensa» en mundos sin decir que se cayó.",
       "propuesta": "En el retorno, marcar los mundos sin tramo en el guion (mundos_sin_usar) para que la sesión se lo diga al usuario antes de elegir el cierre.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m763",
@@ -8495,7 +8524,8 @@
       "propuesta": "Que el director reciba un aviso cuando el estimado pase en más de 15 % el objetivo, y que guion --check pruebe M3D5 con el estimado más un margen de ±10 % para que la colisión de cifras salga antes de la voz.",
       "estado": "hecha",
       "fecha_hecha": "2026-12-10",
-      "clase": "voz-real-sorprende"
+      "clase": "voz-real-sorprende",
+      "commit": "63c2410"
     },
     {
       "id": "m766",
@@ -8532,7 +8562,8 @@
       "propuesta": "Que la fase corra los gates de la maqueta también con tiempos de voz falsa (o con ±10 % sobre los estimados) antes de devolver listo_para_voz, y que una cifra use la `dura` que sugiere el AVISO con margen (la siguiente entra − 0.1 s).",
       "estado": "hecha",
       "fecha_hecha": "2026-12-10",
-      "clase": "voz-real-sorprende"
+      "clase": "voz-real-sorprende",
+      "commit": "63c2410"
     },
     {
       "id": "m769",
@@ -8602,7 +8633,8 @@
       "problema": "Cada `tiempos` avisa «`mapa_razon` no es parámetro de «pais»: se ignora» en los dos tramos de mapa, aunque mapa_razon es lo que lee C3D20.",
       "propuesta": "Que el catálogo del mundo pais acepte `mapa_razon` como dato de guion (sin efecto en el render) y no avise.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "63c2410"
     },
     {
       "id": "m775",
@@ -8614,7 +8646,8 @@
       "problema": "Con la mejora del bucle aplicada (tramo 7 «sierra-7» al final), guion --check sigue avisando «el gancho abre en sierra y el cierre está en orientehoy».",
       "propuesta": "Que C3D10 mire el mundo del último tramo, no el de la escena de cierre.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "63c2410"
     },
     {
       "id": "m776",
@@ -8625,7 +8658,8 @@
       "archivo": "scripts/video3d.py",
       "problema": "`preparar --musica-tema sociedad` falló con «falta la paleta»: el tema sociedad no trae paleta propia, a diferencia de otros temas.",
       "propuesta": "Darle a «sociedad» una paleta por defecto en MUSICA_TEMAS, o que el error nombre las paletas sugeridas para ese tema.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m777",
@@ -8636,7 +8670,9 @@
       "archivo": "referencias/roles/historia-verificador.md",
       "problema": "Con tres verificadores en paralelo, el archivo de trabajo compartido en el scratchpad de uno se sobrescribió con el de otro.",
       "propuesta": "Que cada verificador nombre sus archivos de trabajo con su eje (p. ej. _trabajo_<eje>.json).",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "clase": "agentes-pisan-temporales"
     },
     {
       "id": "m778",
@@ -8660,7 +8696,8 @@
       "archivo": "scripts/video3d.py",
       "problema": "El deshacer de aplicar (elemento, --borrar, --sugerir bucle, --insertar) restaura locucion.json, tiempos.json y maqueta.json volviendo a correr los gates; si el guion de antes ya fallaba un gate (C3D9 tras bajar el tope a 180 s), guion --check no reescribe locucion.json y el TRABAJO queda desalineado (le pasó a la parte 2 de la capital con el primer --eliminar).",
       "propuesta": "Que todos los caminos de aplicar guarden copia de locucion/tiempos/maqueta/modulos antes de escribir y la restauren al deshacer, como ya hace aplicar_eliminar.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m780",
@@ -8672,7 +8709,8 @@
       "problema": "cmd_tiempos sale con return 1 en C3D9 antes de correr revisar_maqueta: una falla M3D (la marca de la calzada en el fundido, M3D13, latente por un cambio de recortar_cruces) quedó oculta hasta que el recorte bajó la duración.",
       "propuesta": "Correr revisar_maqueta aunque C3D9 falle y listar todas las fallas juntas (exit 1 igual).",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "63c2410"
     },
     {
       "id": "m781",
@@ -8684,7 +8722,8 @@
       "problema": "Al quitar el mundo del mapa (altiplano), la traza conservó `transicion: acercamiento`, pensada para lugar↔mapa; ningún gate avisa de un acercamiento entre dos mundos de la misma escala (aquí se vio bien porque la traza abre con el valle vacío).",
       "propuesta": "Aviso en C3D12 cuando un acercamiento une dos mundos de la misma escala, sugiriendo fundido.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "63c2410"
     },
     {
       "id": "m782",
@@ -8818,7 +8857,8 @@
       "problema": "El director puso arboladotraficoosm con tamano 3 (el del mapa visto de lejos) en un mundo cuya cámara va a 230–320 m: carros y árboles al triple de tamaño en primer plano, sin aviso de ningún gate.",
       "propuesta": "Un aviso en guion --check: arboladotraficoosm con tamano ≥ 3 en un tramo cuya cámara baja de ≈ 500 m (sugiere 1–1.6).",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "63c2410"
     },
     {
       "id": "m793",
@@ -8829,7 +8869,8 @@
       "archivo": "referencias/roles/video3d-director.md",
       "problema": "El trébol en época hoy sale por defecto con el manto de pasto que tapa las calles de OSM, la forma que dejaba parches y serrucho.",
       "propuesta": "Que el director use recorte_vias: true (y carros_tamano ≈ 1.6 si la cámara va a más de 200 m) en todo trébol de época hoy, o que recorte_vias pase a ser el defecto.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m794",
@@ -8983,7 +9024,8 @@
       "propuesta": "guion --check avisa (o falla) cuando dos cifras de una escena caen en la misma oración; el director pone la segunda en el rótulo de la primera.",
       "estado": "hecha",
       "fecha_hecha": "2026-12-10",
-      "clase": "voz-real-sorprende"
+      "clase": "voz-real-sorprende",
+      "commit": "63c2410"
     },
     {
       "id": "m807",
@@ -8995,7 +9037,8 @@
       "problema": "con varias fallas M3D5 a la vez, cada `aplicar` suelto se deshace porque las otras siguen fallando; hubo que aplicar dos veces.",
       "propuesta": "el mensaje de M3D5 sugiere `aplicar --lote` con todos los arreglos cuando hay más de una falla, o `aplicar` acepta que el ajuste reduzca las fallas sin dejarlas en 0.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "63c2410"
     },
     {
       "id": "m808",
@@ -9006,7 +9049,8 @@
       "archivo": "scripts/video3d.py",
       "problema": "`aplicar --voz` no puede editar el texto de la invitación del cierre (SE9/S3D); hubo que reanudar el Workflow con correcciones_texto para cambiar una palabra no verificada.",
       "propuesta": "aplicar --elemento invitacion --set texto=… con los mismos gates.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m809",
@@ -9040,7 +9084,8 @@
       "problema": "3C13 dio falso positivo con «sin que lo viera ninguna mujer» (pide objeto mujer cuando la voz habla de su ausencia); C3D4 avisa aunque la nota del hecho ya pide atribuir.",
       "propuesta": "3C13 ignora «ninguna/sin mujer(es)»; C3D4 calla si el hecho trae atribución en la voz.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "63c2410"
     },
     {
       "id": "m812",
@@ -9077,7 +9122,8 @@
       "problema": "Las cifras «US$50 millones» y «Q148.5 millones» se salían del borde derecho en 9:16 y ningún gate lo detectó antes del render (pasaron M3D1–M3D21).",
       "propuesta": "Un gate M3D que mida el ancho del `valor` de cada cifra con la fuente de la capa y falle si pasa de la zona segura; o que el formato acorte «millones» a «M» por defecto cuando el valor pase de N caracteres.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "63c2410"
     },
     {
       "id": "m815",
@@ -9090,7 +9136,8 @@
       "propuesta": "Que `aplicar --lote` resuelva varias `dura` juntas antes de correr los gates, o que `tiempos` recorte solo la `dura` de una cifra cuando la siguiente entra (con rastro en guion.ajustes).",
       "estado": "hecha",
       "fecha_hecha": "2026-12-10",
-      "clase": "voz-real-sorprende"
+      "clase": "voz-real-sorprende",
+      "commit": "63c2410"
     },
     {
       "id": "m816",
@@ -9200,7 +9247,8 @@
       "problema": "El estimador de tiempos va sesgado: la voz real corre 3.7 % más rápido que el estimado (mediana 0.964 en 23 videos, 292 escenas; p5 0.87, p95 1.09).",
       "propuesta": "Calibrar el estimador solo para 3D con un factor, sin tocar video.segundos_voz.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "63c2410"
     },
     {
       "id": "m825",
@@ -9212,7 +9260,8 @@
       "problema": "Tres `except` que tragan fallas: maqueta_marcada vuelve en silencio a los tiempos estimados, pistas_cierre esconde cualquier excepción y maqueta_tramos apaga la revisión del estilo de cada mundo.",
       "propuesta": "Avisar en lugar de tragar.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "63c2410"
     },
     {
       "id": "m826",
@@ -9256,7 +9305,8 @@
       "archivo": ".claude/workflows/video3d.js",
       "problema": "/tmp/v3d-digesto-<slug>.md es uno solo para todos los modos del digesto.",
       "propuesta": "El modo en el nombre y dentro del TRABAJO.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m830",

@@ -108,12 +108,21 @@ const conReintento = (etiqueta) => ({ ...ARGS, reintento: { ...REINTENTOS, [llan
 // ETIQUETA_VIVA se leen en el mismo tick en que conRep llama a `invocar`, que llama a rol() sin esperar nada antes.
 let FASE_VIVA = '', ETIQUETA_VIVA = ''
 const REINTENTOS_USADOS = new Set()
+// m645 · una caída de RED (ENOTFOUND, «Can't reach the API», ECONNRESET, 5xx del proveedor) tumbaba el Workflow tras dos horas y
+// había que relanzarlo a mano con `reintento`: un agente que falla por red se repite UNA vez aquí mismo, con la misma
+// directiva más una marca (la marca cambia el prompt, así que no devuelve el error desde la caché).
+const ES_DE_RED = /ENOTFOUND|ECONNRESET|ETIMEDOUT|EAI_AGAIN|socket hang up|Can.t reach the API|network error|fetch failed|overloaded|\b50[234]\b/i
+const conRed = (prompt, opts) => agentRol(prompt, opts).catch((e) => {
+  if (!ES_DE_RED.test(String((e && e.message) || e))) throw e
+  avisar(`AVISO: «${(opts && opts.label) || 'agente'}» falló por la red (${String((e && e.message) || e).split('\n')[0].slice(0, 120)}): se repite una vez (m645).`)
+  return agentRol(`${prompt} (segundo intento: el primero se cortó por la red; trabaja como la primera vez.)`, opts)
+})
 const rol = (prompt, opts) => {
   ETIQUETA_VIVA = (opts && opts.label) || ''
   const clave = [llano(ETIQUETA_VIVA), llano(FASE_VIVA)].find((k) => k && REINTENTOS[k])
-  if (!clave) return agentRol(prompt, opts)
+  if (!clave) return conRed(prompt, opts)
   REINTENTOS_USADOS.add(clave)
-  return agentRol(`${prompt} REINTENTO ${REINTENTOS[clave]}: una corrida anterior de esta fase falló y su causa ya se arregló fuera del Workflow; trabaja como la primera vez y vuelve a correr tus gates antes de devolver.`, opts)
+  return conRed(`${prompt} REINTENTO ${REINTENTOS[clave]}: una corrida anterior de esta fase falló y su causa ya se arregló fuera del Workflow; trabaja como la primera vez y vuelve a correr tus gates antes de devolver.`, opts)
 }
 // conRep() = conReparacion() que, si la fase se rechaza, dice en el error cómo forzar SOLO esa fase al reanudar.
 const conRep = (etiqueta, invocar, validar, max) => {

@@ -218,7 +218,7 @@ Cómo se escribe:
   (cada tipo con para qué sirve, sus parámetros y un ejemplo; a mano: `python3 scripts/maqueta3d.py catalogo --para
   realizador`). Lo habitual: `resaltar` un lugar o la pieza protagonista cuando la voz llega a él. Si la historia pide
   algo que no está, no lo inventes: cuenta esa oración con piezas (el plano pasa el gate sin la maqueta nueva) y deja en
-  tu retorno `briefs[]` (≤ 2 por video, entre mesa y maqueta): `{"motor": "maqueta", tipo_sugerido, clase (pieza|evento|objeto), escala, que_se_ve, parametros,
+  tu retorno `briefs[]` (≤ 2 por video, entre mesa y maqueta; antes de pedir una pieza nueva corre `python3 scripts/maqueta_modulo.py similares "<lo que tiene que verse>"` y pon en el brief `similares: [...]` con lo que salió, o usa uno y no pidas brief: m587, m637): `{"motor": "maqueta", tipo_sugerido, clase (pieza|evento|objeto), escala, que_se_ve, parametros,
   frase}` — qué tiene que verse, en qué escala, con qué parámetros y a qué frase literal de la voz responde. El Workflow
   `plano` se lo pasa UNA vez al `maqueta-constructor`; si lo registra, te devuelve el plano para que lo uses en esa mesa.
 - **Golpes encima**: ≤ 3, uno a la vez, abajo a la izquierda del marco: la `cifra` o la `fecha` que la voz dice (MV1 las

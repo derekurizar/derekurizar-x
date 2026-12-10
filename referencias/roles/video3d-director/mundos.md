@@ -78,6 +78,10 @@ ventanas, faros y farolas: aprovéchalo, no lo uses por adorno.
 - Cada esquema trae su `ambiente` (vegetación, cercas, postes, farolas) y su `horizonte` (colinas, montañas, ciudad);
   elige el horizonte que corresponde al lugar real (`"horizonte": "montanas"` en una finca de la sierra). En el mapa,
   suma las capas de agua y de caminos del catálogo cuando ayuden a ubicar (y dilo en el pie: «OpenStreetMap»).
+- En un esquema donde el ambiente automático «no cupo» (el gate lo avisa en `guion --check --avisos`: m752), declara tú la
+  pieza `ambiente` con su centro y su radio: un mundo sin ambiente sale vacío y el crítico pedirá más vida.
+- Un `trebol` de época hoy va con `recorte_vias: true` (sin él, el manto de pasto tapa las calles de OpenStreetMap y deja
+  parches y serrucho) y, con la cámara a más de 200 m, `carros_tamano` ≈ 1.6 (m793).
 - La cámara puede bajar a 6 m y mirar a una altura (`mira_lev_m`): acércate a la gente.
 - Una pieza con relieve propio (un camino que sube, una ladera: su ficha lo dice) ya sube lo que le pongas encima: lo
   que siga sus caminos con nombre, la gente de pie o caminando sobre ella, y `mira_lev_m` medido desde ese suelo. Si el

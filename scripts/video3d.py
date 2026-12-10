@@ -1479,11 +1479,26 @@ def revisar_guion(g, st, trabajo):
     if narr.strip():
         de_narr = VD.texto_llano(narr).split()
         de_esc = VD.texto_llano(" ".join(((e.get("texto") or "") + " " + (e.get("invitacion") or "")) for e in escenas)).split()
-        if de_narr != de_esc:
+        sin_inv = VD.texto_llano(" ".join((e.get("texto") or "") for e in escenas)).split()   # la invitación de una serie puede ir o no en la narración
+        if de_narr != de_esc and de_narr != sin_inv:
+            if len(de_narr) <= len(sin_inv):
+                de_esc = sin_inv
             k = next((i for i, (x, y) in enumerate(zip(de_narr, de_esc)) if x != y), min(len(de_narr), len(de_esc)))
             avisos.append("C3D la narración (guion.narracion) y la voz de las escenas ya no dicen lo mismo desde la palabra %d: la narración sigue «…%s» y "
                           "las escenas «…%s». Deja las dos iguales (aplicar --voz cambia las dos a la vez; m638)"
                           % (k + 1, " ".join(de_narr[max(0, k - 2):k + 5]), " ".join(de_esc[max(0, k - 2):k + 5])))
+    # m762: el director planeó un mundo (direccion.json) y el guion no lo usa: que la sesión se lo diga al usuario
+    ruta_dir = os.path.join(trabajo, "direccion.json")
+    if os.path.exists(ruta_dir):
+        try:
+            planeados = [str(x.get("id")) for x in leer(ruta_dir).get("mundos") or [] if isinstance(x, dict) and x.get("id")]
+        except (OSError, ValueError, AttributeError):
+            planeados = []
+        usados = {mundo_de_escena(g, e) for e in escenas} | {cb.get("mundo") for e in escenas for cb in e.get("cambios") or []}
+        sin_usar = [m_ for m_ in planeados if m_ not in usados]
+        if sin_usar and usados:
+            avisos.append("C3D12 la dirección planeó %s y el guion no %s usa en ninguna escena: dilo al usuario antes de que elija el cierre (m762)"
+                          % (", ".join("«%s»" % m_ for m_ in sin_usar), "lo" if len(sin_usar) == 1 else "los"))
     # m781: un `acercamiento` es para pasar del mapa al lugar (o al revés): entre dos mundos de la misma escala es un fundido
     # m792: `arboladotraficoosm` con `tamano` ≥ 3 (el del mapa visto de lejos) y la cámara a menos de 500 m: carros y árboles al triple
     for a_e, b_e in zip(escenas, escenas[1:]):
@@ -2007,6 +2022,26 @@ def revisar_maqueta(ruta, formato="ambos"):
 
 
 # ---------- comandos ----------
+def pista_del_tema_3d(tema, slug, con_paleta=False, hechos=None):
+    """La pista de un tema para un video 3D (m654, m685, m725, m776): la que MENOS sonó en los últimos videos 3D (la misma
+    cuenta con que `sonido3d.avisos_rotacion` avisa: antes `preparar` elegía por la fecha del último uso en cualquier
+    flujo y el aviso decía otra cosa) y, en el empate, la usada hace más tiempo en cualquier flujo. `con_paleta`: no se
+    dio --paleta, así que se prefieren las pistas del tema que traen la suya (crimen y sociedad tienen pistas sin paleta:
+    elegir una dejaba el `preparar` en «falta la paleta» según el día). None si el tema no tiene pistas."""
+    import sonido3d as SO
+    cat = [x for x in leer(os.path.join(RAIZ, "design", "musica", "catalogo.json"))["pistas"] if tema in (x.get("temas") or [])]
+    if not cat:
+        return None
+    if con_paleta and any(x.get("paleta") for x in cat):
+        cat = [x for x in cat if x.get("paleta")]
+    if hechos is None:
+        hechos = (leer(REGISTRO).get("videos3d") or []) if os.path.exists(REGISTRO) else []
+    previos = [v for v in hechos if v.get("slug") != slug][-SO.ROTACION_N:]
+    veces = {x["id"]: sum(1 for v in previos if v.get("musica") == x["id"]) for x in cat}
+    ultimo = VD.usos_musica(slug)
+    return sorted(cat, key=lambda x: (veces[x["id"]], ultimo.get(x["id"], ""), x["id"]))[0]
+
+
 def cmd_preparar(a):
     # una serie 3D (solo si el usuario la pidió): 2 o 3 partes que comparten investigación, paleta, música y estilo
     serie = plan = None
@@ -2031,7 +2066,7 @@ def cmd_preparar(a):
             print("ERROR: --serie no va con --modo: las sagas (pueblo, relieve) ya son su propia serie y una noticia express es un solo video", file=sys.stderr)
             return 2
         plan = plan_serie(a.serie)
-        if a.parte > 1 and not (plan and parte_serie(plan, 1)):
+        if a.parte > 1 and not (plan and (parte_serie(plan, 1) or {}).get("trabajo")):   # m720: con el plan escrito antes, la parte 1 existe sin TRABAJO
             return falla("S3D5 la serie «%s» no tiene parte 1: prepárala primero (--serie %s --parte 1 --de %d)" % (a.serie, a.serie, a.de))
         if plan and plan.get("de") != a.de:
             return falla("la serie «%s» se planeó en %d partes (%s); --de %d no coincide" % (a.serie, plan.get("de"), rel(ruta_plan_serie(a.serie)), a.de))
@@ -2041,15 +2076,18 @@ def cmd_preparar(a):
             a.musica_tema = a.musica_tema or plan.get("musica_tema")
             if not a.desde and p1.get("trabajo"):
                 a.desde = os.path.join(RAIZ, p1["trabajo"])
-        serie = {"slug": a.serie, "parte": a.parte, "de": a.de, "titulo": a.titulo or a.tema}
+        plan_parte = parte_serie(plan, a.parte) if plan else None
+        serie = {"slug": a.serie, "parte": a.parte, "de": a.de, "titulo": a.titulo or (plan_parte or {}).get("titulo") or a.tema}   # m720: el título del plan manda sobre el tema
     # m246: la música, la paleta y el origen se validan ANTES de crear nada (antes quedaban audio/ y base/ a medias)
-    pista = VD.elegir_musica_tema(a.musica_tema, a.slug) if a.musica_tema else None
+    pista = pista_del_tema_3d(a.musica_tema, a.slug, con_paleta=not a.paleta) if a.musica_tema else None
     if a.musica_tema and not pista:
         return falla("no hay música del tema «%s» (%s)" % (a.musica_tema, ", ".join(VD.MUSICA_TEMAS)))
     paletas = leer(os.path.join(RAIZ, "design", "tokens.json"))["noche"]["paletas"]
     paleta = a.paleta or (pista or {}).get("paleta")
     if paleta is None:
-        return falla("falta la paleta: --paleta P (la del tinte del tema, H8p: %s) o --musica-tema T, que trae la suya" % ", ".join(paletas))
+        return falla("falta la paleta: --paleta P (la del tinte del tema, H8p: %s)%s" % (
+            ", ".join(paletas), "; la pista «%s» del tema «%s» no trae paleta propia" % (pista["id"], a.musica_tema) if pista else
+            " o --musica-tema T, que trae la suya"))
     if paleta not in paletas:
         return falla("paleta «%s» no existe (%s)" % (paleta, ", ".join(paletas)))
     origen = None
@@ -2106,8 +2144,9 @@ def cmd_preparar(a):
     if serie:   # el plan de la serie: sesiones/video3d-serie-<slug>/serie.json (qué parte es cada TRABAJO)
         plan = plan or {"version": 1, "slug": a.serie, "de": a.de, "paleta": paleta, "musica_tema": a.musica_tema,
                         "fecha": datetime.date.today().isoformat(), "partes": []}
+        previa_p = next((x for x in plan["partes"] if x.get("n") == a.parte), {})   # m720: lo que el plan ya decía de la parte (nuevo, puente) se conserva
         plan["partes"] = sorted([x for x in plan["partes"] if x.get("n") != a.parte] +
-                                [{"n": a.parte, "slug": a.slug, "titulo": serie["titulo"], "tema": a.tema, "trabajo": rel(trabajo)}],
+                                [dict(previa_p, n=a.parte, slug=a.slug, titulo=serie["titulo"], tema=a.tema, trabajo=rel(trabajo))],
                                 key=lambda x: x["n"])
         escribir(ruta_plan_serie(a.serie), plan)
         print("SERIE %s · parte %d de %d · plan %s" % (a.serie, a.parte, a.de, rel(ruta_plan_serie(a.serie))))
@@ -2139,18 +2178,50 @@ def cmd_estilo(a):
     return 1 if fallas else 0
 
 
+def serie_plan(a):
+    """m720 · serie SLUG --plan plan.json: deja el plan ENTERO de la serie antes de preparar sus partes (el temario de la
+    parte 1, S3D8, necesita el título de las M partes y antes había que preparar las tres primero). plan.json:
+    {"de": 3, "titulo": "…", "paleta": "…", "musica_tema": "…", "partes": [{"n": 1, "titulo": "…", "nuevo": "…", "puente": "…"}, …]}.
+    `preparar --serie` solo llena después el `trabajo`, el `slug` y el `tema` de cada parte: no pisa el título ni lo demás."""
+    try:
+        P = leer(a.plan)
+    except (OSError, ValueError) as ex:
+        return falla("--plan: no se pudo leer %s (%s)" % (a.plan, ex))
+    partes = P.get("partes") if isinstance(P, dict) else None
+    de = P.get("de") if isinstance(P, dict) else None
+    if not (isinstance(de, int) and 2 <= de <= SERIE_MAX and isinstance(partes, list) and sorted(x.get("n") for x in partes if isinstance(x, dict)) == list(range(1, de + 1))):
+        return falla("--plan: {de: 2…%d, partes: [{n: 1…de, titulo, nuevo?, puente?}]} con una entrada por parte" % SERIE_MAX)
+    if any(not str(x.get("titulo") or "").strip() for x in partes):
+        return falla("--plan: cada parte lleva su `titulo` (es lo que dice el temario de la parte 1 y el sello)")
+    previo = plan_serie(a.slug) or {}
+    if previo and previo.get("de") != de:
+        return falla("la serie «%s» ya se planeó en %d partes; --plan trae %d" % (a.slug, previo.get("de"), de))
+    por_n = {x.get("n"): x for x in previo.get("partes") or []}
+    plan = dict(previo or {"version": 1, "slug": a.slug, "fecha": datetime.date.today().isoformat()}, de=de,
+                **{k: P[k] for k in ("titulo", "paleta", "musica_tema") if P.get(k)})
+    plan["partes"] = [dict(por_n.get(x["n"], {}), **{k: x[k] for k in ("n", "titulo", "nuevo", "puente", "tema") if x.get(k) is not None})
+                      for x in sorted(partes, key=lambda x: x["n"])]
+    escribir(ruta_plan_serie(a.slug), plan)
+    print("SERIE %s · %d partes · plan %s" % (a.slug, de, rel(ruta_plan_serie(a.slug))))
+    for x in plan["partes"]:
+        print("parte %d · «%s»%s%s" % (x["n"], x["titulo"], " · %s" % x["trabajo"] if x.get("trabajo") else " · sin preparar", " · puente: %s" % x["puente"] if x.get("puente") else ""))
+    return 0
+
+
 def cmd_serie(a):
     """serie SLUG [--check]: el estado de una serie 3D. Con --check, S3D7: la serie entera se revisa antes de la voz
     (todas las partes preparadas y con su guion pasando `guion --check`). → 0 ok · 1 falta algo."""
+    if getattr(a, "plan", None):
+        return serie_plan(a)
     plan = plan_serie(a.slug)
     if not plan:
-        return falla("no hay serie «%s» (%s): se crea con preparar --serie" % (a.slug, rel(ruta_plan_serie(a.slug))))
+        return falla("no hay serie «%s» (%s): se crea con preparar --serie (o con serie SLUG --plan plan.json)" % (a.slug, rel(ruta_plan_serie(a.slug))))
     faltan = []
     print("SERIE %s · %d partes · paleta %s" % (plan["slug"], plan["de"], plan.get("paleta")))
     for n in range(1, plan["de"] + 1):
         x = parte_serie(plan, n)
-        if not x:
-            print("parte %d · sin preparar" % n)
+        if not x or not x.get("trabajo"):
+            print("parte %d · sin preparar%s" % (n, " («%s»)" % x["titulo"] if x and x.get("titulo") else ""))
             faltan.append("S3D7 la parte %d no está preparada" % n)
             continue
         t = os.path.join(RAIZ, x["trabajo"])
@@ -2285,6 +2356,17 @@ def cifra_de_historia(c):
     return out, None
 
 
+def glob_verificaciones(trabajo):
+    return [os.path.join(trabajo, f) for f in sorted(os.listdir(trabajo)) if re.fullmatch(r"verificacion_[\w-]+\.json", f)] if os.path.isdir(trabajo) else []
+
+
+def misma_medida(a, b):
+    """¿Dos conceptos de cifra hablan de lo mismo? (la mitad o más de sus palabras de contenido coinciden; m732)"""
+    pa = {w for w in VD.texto_llano(a or "").split() if len(w) > 3}
+    pb = {w for w in VD.texto_llano(b or "").split() if len(w) > 3}
+    return bool(pa and pb) and len(pa & pb) >= 0.5 * min(len(pa), len(pb))
+
+
 def cmd_datos(a):
     trabajo = os.path.abspath(a.trabajo)
     ruta = os.path.join(trabajo, "base", "datos.json")
@@ -2294,6 +2376,12 @@ def cmd_datos(a):
         datos["cifras"] = [c for c in datos["cifras"] if c.get("id") not in suyos]
     ids, n = {c["id"] for c in datos["cifras"]}, 0
     anios = [c for c in anios_de_hechos(nuevo) if c["id"] not in ids]
+    fuera_disputa = []   # m732: lo que quedó fuera por estar en disputa (aquí o en otro eje ya sumado)
+    for otro in sorted(glob_verificaciones(trabajo) + [os.path.abspath(a.sumar)]):
+        try:
+            fuera_disputa += [x for x in (leer(otro).get("cifras") or []) if str(x.get("estado") or x.get("veredicto") or "") == "en_disputa"]
+        except (OSError, ValueError, AttributeError):
+            pass
     for c in (nuevo.get("cifras") or []) + anios:
         if not c.get("id") or c["id"] in ids:
             continue
@@ -2308,9 +2396,26 @@ def cmd_datos(a):
         if not (c.get("url") and c.get("cita")):
             print("AVISO: %s sin url o cita: no entra" % c["id"])
             continue
+        for d in fuera_disputa:   # m732: mide lo mismo que algo que otro eje dejó en disputa
+            if d.get("id") != c["id"] and str(d.get("unidad") or "") == str(c.get("unidad") or "") and misma_medida(d.get("concepto"), c.get("concepto")):
+                print("AVISO: %s («%s», %s %s) mide lo mismo que %s, que quedó EN DISPUTA (%s %s): no la des por exacta; el director la recibe con "
+                      "esta nota (atribúyela o di el rango)" % (c["id"], str(c.get("concepto"))[:50], c.get("valor_final", c.get("valor")), c.get("unidad") or "",
+                                                              d.get("id"), d.get("valor_final", d.get("valor")), d.get("unidad") or ""))
+                c["nota"] = ((c.get("nota") + " · ") if c.get("nota") else "") + "en disputa en otro eje (%s): atribuir o dar el rango" % d.get("id")
+                break
         datos["cifras"].append(c)
         ids.add(c["id"])
         n += 1
+    # m705: los HECHOS de esa verificación también llegan al TRABAJO (una parte 2 o 3 de serie no podía citar en `hechos` lo que
+    # verificó la parte 1): si el archivo es una verificacion_<eje>.json de otra carpeta, se copia (sin pisar una que ya esté)
+    base_v = os.path.basename(a.sumar)
+    if re.fullmatch(r"verificacion_[\w-]+\.json", base_v) and os.path.dirname(os.path.abspath(a.sumar)) != trabajo:
+        dst = os.path.join(trabajo, base_v)
+        if not os.path.exists(dst):
+            shutil.copyfile(a.sumar, dst)
+            print("copiada %s al TRABAJO: el guion puede citar sus hechos" % base_v)
+        elif open(dst, encoding="utf-8").read() != open(a.sumar, encoding="utf-8").read():
+            print("AVISO: el TRABAJO ya tiene una %s distinta: no se pisó (sus hechos son los que el guion puede citar)" % base_v)
     escribir(ruta, datos)
     print("%d cifra(s) añadidas a %s (%d en total)%s" % (n, rel(ruta), len(datos["cifras"]),
                                                         " · años de las fechas: %s" % ", ".join(c["texto"] for c in anios) if anios else ""))
@@ -4372,6 +4477,46 @@ def aplicar_caption(a, trabajo, ruta, original, g):
     return 0
 
 
+def aplicar_invitacion(a, trabajo, ruta, original, g):
+    """m808: la invitación del cierre de una parte de serie (SE9/S3D3: «Sígueme: en la segunda parte, …») se corrige con
+    --elemento invitacion --set texto="…" sin reanudar el Workflow. Cambia `invitacion` en la escena de cierre y, si la
+    narración la traía, también ahí; rastro en guion.ajustes; corre guion --check (S3D3 mide sus palabras; H37, lo no
+    verificado) y lo deshace si falla. Con la voz ya grabada hay que regrabar el cierre (el gate lo dice)."""
+    cam = dict(par.partition("=")[::2] for par in a.set or [])
+    if set(cam) != {"texto"} or not cam["texto"].strip():
+        return falla("--elemento invitacion va con --set texto=\"…\" (la oración entera de la invitación)")
+    cierre = next((e for e in reversed(escenas_de(g)) if e.get("tipo") == "cierre"), None)
+    if cierre is None or not (cierre.get("invitacion") or "").strip():
+        return falla("el cierre de este guion no lleva `invitacion` (solo la parte de una serie que no es la última)")
+    vieja, nueva = cierre["invitacion"].strip(), cam["texto"].strip()
+
+    def narr(o):
+        if isinstance(o, str):
+            return o.replace(vieja, nueva)
+        if isinstance(o, dict):
+            return {k: narr(v) for k, v in o.items()}
+        if isinstance(o, list):
+            return [narr(v) for v in o]
+        return o
+    cierre["invitacion"] = nueva
+    if g.get("narracion"):
+        g["narracion"] = narr(g["narracion"])
+    g.setdefault("ajustes", []).append({"fecha": datetime.date.today().isoformat(), "escena": cierre.get("n"), "elemento": "invitacion",
+                                        "antes": {"texto": vieja}, "cambios": {"texto": nueva}, "quita": [], "por": a.por or ""})
+    escribir(ruta, g)
+    paso, fallas = gates_aplicar([["guion", trabajo, "--check"]], False)
+    if paso:
+        print("\n".join(fallas)[:3000])
+        with open(ruta, "w", encoding="utf-8") as f:
+            f.write(original)
+        subprocess.run([sys.executable, os.path.abspath(__file__), "guion", trabajo, "--check"], cwd=RAIZ, capture_output=True, env=dict(os.environ, V3D_SIN_MARGEN="1"))
+        return falla("`guion --check` falla con esa invitación: deshecho (guion.json como estaba)")
+    print("ajuste aplicado · invitación del cierre (escena %s) · guion --check ok%s" % (
+        cierre.get("n"), " · la voz del cierre cambió: regrábala (`voz --sueltas %s`) y corre `tiempos`" % cierre.get("n")
+        if os.path.exists(os.path.join(trabajo, "audio", "voz_%s.mp3" % cierre.get("n"))) else ""))
+    return 0
+
+
 def aplicar_borrar(a, trabajo, ruta, original, g):
     """m559: quita un elemento ENTERO de una escena (la marca que sobra), el espejo de --agregar: --escena N --elemento
     CLASE:I --borrar. Rastro en guion.ajustes (`antes` guarda el elemento, `borrado: true`) y los mismos gates; si fallan,
@@ -4414,7 +4559,36 @@ def aplicar_borrar(a, trabajo, ruta, original, g):
     return 0
 
 
+DERIVADOS_APLICAR = ("locucion.json", "tiempos.json", "maqueta.json", "modulos.json")
+
+
 def cmd_aplicar(a):
+    """`aplicar` con el deshacer completo (m779): si el ajuste no entra (cualquier camino: elemento, --borrar, --voz, --insertar,
+    --eliminar, --sugerir, --lote), además de guion.json vuelven a quedar COMO ESTABAN locucion.json, tiempos.json, maqueta.json
+    y modulos.json. Antes se rehacían volviendo a correr los gates, y si el guion de antes ya fallaba uno quedaban a medias."""
+    trabajo = os.path.abspath(a.trabajo)
+    antes = {}
+    for f in DERIVADOS_APLICAR:
+        ruta_f = os.path.join(trabajo, f)
+        if os.path.isfile(ruta_f):
+            with open(ruta_f, "rb") as fh:
+                antes[f] = fh.read()
+    rc = _aplicar(a)
+    if rc:
+        for f, datos in antes.items():
+            ruta_f = os.path.join(trabajo, f)
+            try:
+                with open(ruta_f, "rb") as fh:
+                    igual = fh.read() == datos
+            except OSError:
+                igual = False
+            if not igual:
+                with open(ruta_f, "wb") as fh:
+                    fh.write(datos)
+    return rc
+
+
+def _aplicar(a):
     """m303: un ajuste de lo que se VE en un guion que ya tiene voz (la ventana de una marca, una clave de cámara, la
     duración de un titular) sin editar guion.json a mano ni lanzar un retoque del Workflow por un campo. Solo toca los
     elementos de una escena (nunca su voz), deja el rastro en guion.ajustes y vuelve a correr los gates (guion --check y,
@@ -4458,6 +4632,8 @@ def cmd_aplicar(a):
         return falla("falta --elemento CLASE:I (o --agregar CLASE, --voz N, --sugerir bucle)")
     if a.elemento == "caption":
         return aplicar_caption(a, trabajo, ruta, original, g)
+    if getattr(a, "elemento", None) == "invitacion":
+        return aplicar_invitacion(a, trabajo, ruta, original, g)
     if a.elemento.split(".")[0] in ("mundo", "mundos"):
         return aplicar_pieza(a, trabajo, ruta, original, g)
     if a.elemento == "portada_encuadre":
@@ -4646,6 +4822,8 @@ def main():
     s = sub.add_parser("serie", help="una serie 3D: sus partes; --check: S3D7, la serie entera antes de la voz")
     s.add_argument("slug")
     s.add_argument("--check", action="store_true")
+    s.add_argument("--plan", metavar="ARCHIVO", help="m720: escribe el plan entero de la serie antes de preparar sus partes: {de, titulo?, paleta?, musica_tema?, "
+                   "partes: [{n, titulo, nuevo?, puente?}]}")
     s = sub.add_parser("forma", help="modos pueblo y relieve: la forma del dato verificado elige la escena (TRABAJO/forma.json)")
     s.add_argument("trabajo")
     s = sub.add_parser("datos")
@@ -4724,7 +4902,8 @@ def main():
     s = sub.add_parser("aplicar", help="ajusta un elemento visual de una escena (no la voz) y vuelve a correr los gates")
     s.add_argument("trabajo")
     s.add_argument("--escena", type=int, help="la escena del elemento (no va con portada_t)")
-    s.add_argument("--elemento", help="CLASE:I (camara:1, marcas:0, cifras:0, eventos:2, anotaciones:0), titular, portada_t (m415: --set valor=S) o caption (m467: --set tiktok=\"…\")")
+    s.add_argument("--elemento", help="CLASE:I (camara:1, marcas:0, cifras:0, eventos:2, anotaciones:0), titular, portada_t (m415: --set valor=S), caption (m467: --set tiktok=\"…\"), invitacion (m808: --set texto=\"…\", la del cierre de una parte de serie) "
+                   "o una pieza de un mundo: mundos.<mundo>.<pieza> (m676: --set clave=valor cambia sus parámetros; también vale como `elemento` dentro de --lote)")
     s.add_argument("--agregar", metavar="CLASE", help="m514: crea un elemento nuevo de esa clase en la escena (marcas, cifras, anotaciones, eventos, camara) con los --set; `pieza` con --elemento mundos.<mundo>.<id>: una pieza nueva del mundo (--set tipo=…)")
     s.add_argument("--borrar", action="store_true", help="m559: quita el elemento entero (--escena N --elemento CLASE:I), con rastro y los mismos gates")
     s.add_argument("--voz", type=int, metavar="N", help="m531: cambia una frase de la VOZ de la escena N (con --cambia y --por-texto) y sus anclas; después se regraba esa escena")

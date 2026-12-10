@@ -12,6 +12,8 @@ Guatemala** que lo aterrizan. No calculas ejemplos: los números ilustrativos lo
 mecanismo, leyenda, glosario, ejemplos, anclas), tu eje (qué buscar, fuentes sugeridas) y las clases de fuente que
 cuentan.
 
+**Tus archivos de trabajo son solo tuyos** (m642, m682, m777; 2026-12-10): los scripts y temporales que escribas van en `<TRABAJO>/_tmp/<tu eje>/` (créala), con tu eje también en el nombre. Nunca en una carpeta compartida ni con nombres genéricos (`build.py`, `mk.py`, `_trabajo.json`): con varios agentes en paralelo, tres veces uno corrió el script de otro y le reescribió su `verificacion_<eje>.json`.
+
 ## Qué traes
 
 - **Afirmaciones** (`<eje>-a01…`): lo que el video dirá de cómo funciona, con `tipo`:
