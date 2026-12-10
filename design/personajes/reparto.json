@@ -220,6 +220,23 @@
    "solo_si": "la voz o el lugar son Santa María Nebaj o el área ixil"
   },
   {
+   "tipo": "santiago_atitlan_mujer",
+   "grupo": "pueblo",
+   "cuando": "una mujer tz'utujil de Santiago Atitlán con su traje de diario; solo cuando la voz o el lugar son Santiago Atitlán",
+   "alto_m": 1.55,
+   "contiene": [
+    "huipil lila de cuadrícula morada con un pájaro bordado por casilla",
+    "flores grandes alrededor del cuello",
+    "corte enrollado de franjas lisas y de jaspe hasta el tobillo",
+    "faja angosta oscura",
+    "sandalias"
+   ],
+   "traje": "santiago_atitlan_mujer",
+   "titulo": "Mujer tz'utujil de Santiago Atitlán (Sololá)",
+   "estado": "verificada",
+   "solo_si": "la voz o el lugar son Santiago Atitlán"
+  },
+  {
    "tipo": "todos_santos_hombre",
    "grupo": "pueblo",
    "cuando": "un hombre mam de Todos Santos Cuchumatán con su traje de diario; solo cuando la voz o el lugar son Todos Santos",

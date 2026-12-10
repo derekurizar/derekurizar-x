@@ -1,0 +1,73 @@
+{
+  "tipo": "santiago_atitlan_mujer",
+  "clase": "objeto",
+  "cuando": "una mujer tz'utujil de Santiago Atitlán con su traje de diario; solo cuando la voz o el lugar son Santiago Atitlán",
+  "parametros": {},
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.55
+  },
+  "ejemplo": {
+    "objeto": "santiago_atitlan_mujer"
+  },
+  "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Lo que lleva sale de su traje verificado, design/personajes/trajes/santiago_atitlan_mujer.json (cada pieza con dos fuentes). Va sin tocoyal: hoy solo lo llevan ancianas y cofradías. No dibuja el perraje (opcional) ni lo ceremonial; sandalias comunes (ningún calzado quedó verificado). Cuerpo y poses del kit figura; la piel, el tercer color de la instancia.",
+  "nivel": "objeto",
+  "contiene": [
+    "huipil lila de cuadrícula morada con un pájaro bordado por casilla",
+    "flores grandes alrededor del cuello",
+    "corte enrollado de franjas lisas y de jaspe hasta el tobillo",
+    "faja angosta oscura",
+    "sandalias"
+  ],
+  "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+  "gente": true,
+  "distancia_m": [
+    3,
+    40
+  ],
+  "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+  ],
+  "usa": [
+    "persona",
+    "bicicleta"
+  ],
+  "kits": [
+    "forma",
+    "tela",
+    "figura"
+  ],
+  "personaje": {
+    "grupo": "pueblo",
+    "traje": "santiago_atitlan_mujer",
+    "solo_si": "la voz o el lugar son Santiago Atitlán"
+  }
+}
