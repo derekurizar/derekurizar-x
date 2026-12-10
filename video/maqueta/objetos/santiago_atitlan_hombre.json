@@ -1,0 +1,72 @@
+{
+  "tipo": "santiago_atitlan_hombre",
+  "clase": "objeto",
+  "cuando": "un hombre tz'utujil de Santiago Atitlán con su traje de diario; solo cuando la voz o el lugar son Santiago Atitlán",
+  "parametros": {},
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.75
+  },
+  "ejemplo": {
+    "objeto": "santiago_atitlan_hombre"
+  },
+  "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Lo que lleva sale de su traje verificado, design/personajes/trajes/santiago_atitlan_hombre.json (cada pieza con dos fuentes). No dibuja lo de cofradía ni lo que quedó sin verificar; el sombrero y los zapatos son comunes (comerciales). Cuerpo y poses del kit figura; la piel, el tercer color de la instancia.",
+  "nivel": "objeto",
+  "contiene": [
+    "pantalón corto y ancho blanco de rayas finas oscuras, a la rodilla",
+    "faja ancha anudada al frente con las puntas colgando",
+    "camisa de corte occidental",
+    "sombrero de paja y zapatos comunes"
+  ],
+  "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+  "gente": true,
+  "distancia_m": [
+    3,
+    40
+  ],
+  "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+  ],
+  "usa": [
+    "persona",
+    "bicicleta"
+  ],
+  "kits": [
+    "forma",
+    "tela",
+    "figura"
+  ],
+  "personaje": {
+    "grupo": "pueblo",
+    "traje": "santiago_atitlan_hombre",
+    "solo_si": "la voz o el lugar son Santiago Atitlán"
+  }
+}

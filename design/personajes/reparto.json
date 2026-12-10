@@ -472,6 +472,22 @@
    "solo_si": "la voz o el lugar son Santa Catarina Palopó (Sololá)"
   },
   {
+   "tipo": "santiago_atitlan_hombre",
+   "grupo": "pueblo",
+   "cuando": "un hombre tz'utujil de Santiago Atitlán con su traje de diario; solo cuando la voz o el lugar son Santiago Atitlán",
+   "alto_m": 1.75,
+   "contiene": [
+    "pantalón corto y ancho blanco de rayas finas oscuras, a la rodilla",
+    "faja ancha anudada al frente con las puntas colgando",
+    "camisa de corte occidental",
+    "sombrero de paja y zapatos comunes"
+   ],
+   "traje": "santiago_atitlan_hombre",
+   "titulo": "Hombre tz'utujil de Santiago Atitlán (Sololá)",
+   "estado": "verificada",
+   "solo_si": "la voz o el lugar son Santiago Atitlán"
+  },
+  {
    "tipo": "santiago_atitlan_mujer",
    "grupo": "pueblo",
    "cuando": "una mujer tz'utujil de Santiago Atitlán con su traje de diario; solo cuando la voz o el lugar son Santiago Atitlán",
@@ -487,6 +503,23 @@
    "titulo": "Mujer tz'utujil de Santiago Atitlán (Sololá)",
    "estado": "verificada",
    "solo_si": "la voz o el lugar son Santiago Atitlán"
+  },
+  {
+   "tipo": "solola_hombre",
+   "grupo": "pueblo",
+   "cuando": "un hombre kaqchikel de Sololá con su traje de diario; solo cuando la voz o el lugar son Sololá",
+   "alto_m": 1.75,
+   "contiene": [
+    "camisa azul marino de bandas brocadas con el murciélago de trencilla blanca en la espalda",
+    "pantalón corinto de rayas finas con figuras brocadas",
+    "rodillera de lana café de puntos blancos, con fleco",
+    "morral de lana blanco y negro",
+    "sombrero y zapatos comunes"
+   ],
+   "traje": "solola_hombre",
+   "titulo": "Hombre kaqchikel de Sololá (cabecera, Sololá)",
+   "estado": "verificada",
+   "solo_si": "la voz o el lugar son Sololá"
   },
   {
    "tipo": "solola_mujer",

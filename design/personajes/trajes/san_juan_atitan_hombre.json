@@ -1,0 +1,152 @@
+{
+  "id": "san_juan_atitan_hombre",
+  "titulo": "Hombre mam de San Juan Atitán (Huehuetenango)",
+  "grupo": "pueblo",
+  "pueblo": "San Juan Atitán",
+  "departamento": "Huehuetenango",
+  "comunidad_linguistica": "mam",
+  "quien": "hombre",
+  "uso": "diario",
+  "vigencia": "El catálogo «Galas del Varón Maya» del MUSAC (2017) lo presenta como traje de uso diario, «usado por niños, adultos y ancianos» (e7). El Sam Noble Museum cuenta a San Juan Atitán entre los pocos pueblos donde hombres y mujeres siguen vistiendo el traje (e6), y el Museo Ixkik' pone al noroeste de Huehuetenango entre las zonas donde los hombres más lo han conservado (e20). La revista ReVista de Harvard anota en 2010 que el pueblo está cambiando los colores de su traje, sin decir cuáles (e21). La única foto con licencia libre que lo muestra puesto es de 1984 (e22): esta ficha no tiene evidencia visual libre del uso actual.",
+  "piezas": [
+    {
+      "pieza": "camisa",
+      "nombre_local": "",
+      "descripcion": "Camisa roja de manga larga, de algodón tejido en telar de cintura. No abre al frente como una camisa occidental: el cuerpo es de una pieza, con escote en V, y va abierto bajo los brazos (e4); el Penn Museum describe mangas montadas, fruncidas en la muñeca, y una banda ancha en el cuello (e1). Los ejemplares del Penn miden de 59 a 75 cm de largo y unos 160 cm de puño a puño. El cuello y los puños llevan diseños geométricos (e7); el ejemplar de los años 1970-1980 tiene bandas de otros colores en los codos y el cuello (e3). En la foto de 1984 se ve roja, con rayas finas claras y brocado de colores en el pecho y los puños. Cuando se lleva el capixay, va debajo.",
+      "colores": [
+        {"donde": "fondo", "color": "rojo"},
+        {"donde": "rayas finas", "color": "blancas"},
+        {"donde": "brocado de las mangas (Penn 85-2-246)", "color": "verde, amarillo, rosa y morado"},
+        {"donde": "bandas cerca de los costados y a lo largo de las mangas (ejemplar anterior a 1929)", "color": "azul, anaranjado y verde"},
+        {"donde": "banda del cuello (ejemplar anterior a 1929)", "color": "celeste y azul oscuro"}
+      ],
+      "motivos": [
+        "Rayas blancas delgadas sobre el fondo rojo (e1, e2); la foto de 1984 no permite medir su ancho ni su separación.",
+        "Brocado geométrico en bandas en las mangas, a la altura del codo y del puño, y en el cuello: «los diseños geométricos de las cuatro esquinas y cuatro rincones del universo» (e7).",
+        "Fleco en la orilla del cuello y en el bajo: solo en el ejemplar anterior a 1929 (e2)."
+      ],
+      "evidencia": ["e1", "e2", "e3", "e4", "e7", "e22"]
+    },
+    {
+      "pieza": "pantalón",
+      "nombre_local": "",
+      "descripcion": "Pantalón blanco de algodón, holgado y recto («loose white pants», e5), de 84 a 89 cm de largo en los ejemplares del Penn Museum; en la foto de 1984 llega a media pantorrilla. El ejemplar que el Penn rotula «Old style» lleva las costuras de los lados y los bajos bordados en azul marino (e9); en la foto de 1984 se ve una línea oscura en el bajo.",
+      "colores": [
+        {"donde": "fondo", "color": "blanco o crema (algodón natural)"},
+        {"donde": "costuras de los lados y bajos (ejemplar «old style»)", "color": "azul marino"}
+      ],
+      "motivos": [
+        "Liso, sin rayas ni brocado."
+      ],
+      "evidencia": ["e9", "e10", "e5", "e22"]
+    },
+    {
+      "pieza": "capixay",
+      "nombre_local": "capixay",
+      "descripcion": "Sobretúnica larga de lana, tejida en telar de cintura, que se pone por la cabeza encima de la camisa: abierta por los costados (e11), con fleco en el bajo, de 96.5 cm de largo y 108 cm de ancho en el ejemplar del Penn Museum (años 1970-1980). Tiene dos mangas largas y muy estrechas que son falsas: no se usan; se echan sobre los hombros o se dejan colgando a los lados (e12). El Museo Ixchel la presenta ceñida con la faja (e13). Es la pieza que distingue al pueblo, pero ninguna foto con licencia libre la muestra: tiene dos fuentes de museo y ninguna evidencia visual libre.",
+      "colores": [
+        {"donde": "lana", "color": "café («brown woolen», Penn Museum); en la foto del Museo Ixchel, con derechos reservados, se ve café muy oscuro, casi negro"}
+      ],
+      "motivos": [
+        "Lisa, sin rayas ni bordado; fleco de la misma lana en el bajo."
+      ],
+      "evidencia": ["e11", "e12"]
+    },
+    {
+      "pieza": "faja",
+      "nombre_local": "",
+      "descripcion": "Banda tejida de algodón, larga y ancha, con fleco en las dos puntas: 254 × 23.5 cm (años 1970-1980), 222 × 20 cm y 238 × 18 cm los ejemplares del Penn Museum. El Museo Ixchel la presenta junto con el capixay, al que ciñe por la cintura (e13). En la foto libre de 1984 no se distingue con seguridad: tiene dos fuentes de museo y ninguna evidencia visual libre.",
+      "colores": [
+        {"donde": "fondo", "color": "rojo"},
+        {"donde": "rayas a lo largo (ejemplares anteriores a 1985)", "color": "anaranjado o amarillo, y verde"},
+        {"donde": "bandas rectangulares en cada punta (ejemplar de 1970-1980)", "color": "«additional color», sin detallar"}
+      ],
+      "motivos": [
+        "Rayas a lo largo de la banda en los ejemplares antiguos (e15, e16).",
+        "Bandas rectangulares de otro color en cada punta, y fleco (e14)."
+      ],
+      "evidencia": ["e14", "e15", "e16", "e13"]
+    },
+    {
+      "pieza": "sombrero",
+      "nombre_local": "pasb'al (catálogo del MUSAC)",
+      "descripcion": "Sombrero de paja trenzada, de copa baja y plana y ala plana (10 cm de alto y 33 cm de diámetro el del Penn Museum). Lleva una cinta negra ancha alrededor de la copa: de gro en el ejemplar del Penn, con puntas cortas que cuelgan, sujeta con presillas de algodón cosidas a la copa (e17). El MUSAC dice que «los adornos combinan el negro con el fucsia» (e7), y en la foto de 1984 la cinta negra se ve ribeteada de rosa.",
+      "colores": [
+        {"donde": "paja", "color": "natural, color paja"},
+        {"donde": "cinta de la copa", "color": "negra"},
+        {"donde": "ribete o adorno de la cinta", "color": "fucsia o rosa"}
+      ],
+      "motivos": [
+        "Cinta negra ancha que cubre casi toda la altura de la copa, con ribete rosa (foto de 1984) y puntas cortas colgando (e17)."
+      ],
+      "evidencia": ["e17", "e7", "e5", "e22"]
+    },
+    {
+      "pieza": "morral",
+      "nombre_local": "pa' (catálogo del MUSAC)",
+      "descripcion": "Bolsa de hombro de algodón con correa, que se lleva cruzada al pecho y cae a la cadera. Los hombres del pueblo las tejen a ganchillo: la foto de 1984 muestra a uno haciéndolo, con otra bolsa colgada a la cadera. Lleva diseños geométricos de colores, los mismos de los puños y el cuello de la camisa según el MUSAC (e7).",
+      "colores": [
+        {"donde": "diseños geométricos (Penn 2024-11-6)", "color": "verde, rosa, azul y blanco"},
+        {"donde": "correa (Penn 2024-11-6)", "color": "rayas a lo largo en tonos de rojo"},
+        {"donde": "bolsa que lleva puesta el hombre de 1984", "color": "bandas amarillas y moradas, apenas distinguibles"}
+      ],
+      "motivos": [
+        "Diseños geométricos en bandas sobre el cuerpo de la bolsa; correa de rayas (e18)."
+      ],
+      "evidencia": ["e18", "e7", "e22"]
+    },
+    {
+      "pieza": "sandalias",
+      "nombre_local": "watz' (catálogo del MUSAC)",
+      "descripcion": "Sandalias de cuero con talonera atrás y correa entre los dedos (e8). En la foto de 1984 se ven sandalias de cuero con el talón cubierto; el tamaño de la foto no deja ver las correas.",
+      "colores": [
+        {"donde": "cuero", "color": "café"}
+      ],
+      "motivos": [
+        "Sin motivos."
+      ],
+      "evidencia": ["e8", "e22"]
+    }
+  ],
+  "evidencia": [
+    {"id": "e1", "fuente": "Penn Museum (University of Pennsylvania), camisa 85-2-246, San Juan Atitán, colección Osborne (donada en 1985)", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/185715", "cita": "Man's shirt. Red with white stripes. Sewn together at side seams. Set in sleeves with gathered wrist ending in large loose tab. Sleeve has some geometric brocading in bands of green, yellow, pink and purple. Wide neck band.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-35df288492.txt"},
+    {"id": "e2", "fuente": "Penn Museum, camisa 29-219-2, San Juan Atitán, anterior a 1929", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/84770", "cita": "Man's shirt. Red ground with thin, white stripes. Two bands of blue, orange and green stripes close to the sides of the shirt. Sleeves are inset and have the same bands running down. Cuffs pinched in. Collar attached with band of light and dark blue. Fringe along the collar edge and the bottom of the shirt.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-c997ae58e7.txt"},
+    {"id": "e3", "fuente": "Penn Museum, camisa 2024-11-2, San Juan Atitán, años 1970-1980 (donada por Krystyna Deuss en 2024)", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/878507", "cita": "Man's longsleeve shirt; red with bands of additional color at the elbows and collar.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-c1f1df4c0d.txt"},
+    {"id": "e4", "fuente": "Sam Noble Oklahoma Museum of Natural History (University of Oklahoma), colección Pitzer de textiles mayas: «Gender and the Division of Labor»", "tipo": "texto", "url": "https://samnoblemuseum.ou.edu/collections-and-research/ethnology/mayan-textiles/pitzer-collection-of-mayan-textiles/gender-and-the-sexual-division-of-labor", "cita": "This man’s shirt is from the Mam-speaking community of San Juan Atitan. Colorful embroidery and brocade on homemade fabric make this shirt particularly distinctive. Also, the body of the shirt is made of one piece of fabric, with a V-neck, and is open under the arms rather than down the front like Western-style shirts.", "archivo": "sesiones/_descargas/historia/samnoblemuseum-ou-edu-848ace3542.txt"},
+    {"id": "e5", "fuente": "Sam Noble Oklahoma Museum of Natural History (University of Oklahoma), colección Pitzer de textiles mayas: «Gender and the Division of Labor»", "tipo": "texto", "url": "https://samnoblemuseum.ou.edu/collections-and-research/ethnology/mayan-textiles/pitzer-collection-of-mayan-textiles/gender-and-the-sexual-division-of-labor", "cita": "Men of this village typically wear loose white pants and straw hats with these shirts.", "archivo": "sesiones/_descargas/historia/samnoblemuseum-ou-edu-848ace3542.txt"},
+    {"id": "e6", "fuente": "Sam Noble Oklahoma Museum of Natural History (University of Oklahoma), colección Pitzer de textiles mayas: «Gender and the Division of Labor»", "tipo": "texto", "url": "https://samnoblemuseum.ou.edu/collections-and-research/ethnology/mayan-textiles/pitzer-collection-of-mayan-textiles/gender-and-the-sexual-division-of-labor", "cita": "By far, villages where men and women both continue to wear traditional styles of clothing, such as Todos Santos Cuchumatan, San Juan Atitan, and Santiago Atitlan, are exceptions to the rule. Men of these villages are instantly recognizable because of their distinctive clothing styles.", "archivo": "sesiones/_descargas/historia/samnoblemuseum-ou-edu-848ace3542.txt"},
+    {"id": "e7", "fuente": "Museo de la Universidad de San Carlos (MUSAC), catálogo de la exposición «Galas del Varón Maya» (2017)", "tipo": "texto", "url": "https://musac.usac.edu.gt/wp-content/uploads/woocommerce_uploads/2021/06/Catalogo-Web-Galas-del-Varon-Maya-noxtjq.pdf", "cita": "Traje usado por niños, adultos y ancianos. El pasb’al (sombrero), es característico, los adornos combinan el negro con el fucsia. La camisa en fondo rojo tiene en sus puños y cuello los diseños geométricos de las cuatro esquinas y cuatro rincones del universo, que también se repite en el pa’ (morral).", "archivo": "sesiones/_descargas/historia/musac-usac-edu-gt-2b9e9aca18.txt"},
+    {"id": "e8", "fuente": "Museo de la Universidad de San Carlos (MUSAC), catálogo de la exposición «Galas del Varón Maya» (2017)", "tipo": "texto", "url": "https://musac.usac.edu.gt/wp-content/uploads/woocommerce_uploads/2021/06/Catalogo-Web-Galas-del-Varon-Maya-noxtjq.pdf", "cita": "Las watz’ (sandalias) tienen talonera atrás y correa entre los dedos, encontrado así en 8 ocasiones en el Códice.", "archivo": "sesiones/_descargas/historia/musac-usac-edu-gt-2b9e9aca18.txt"},
+    {"id": "e9", "fuente": "Penn Museum, pantalón 85-2-245, San Juan Atitán, colección Osborne (donado en 1985)", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/132005", "cita": "Trousers made of natural, handwoven cotton. Side seams and hems embroidered in navy. Old style.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-3d74b2ea4d.txt"},
+    {"id": "e10", "fuente": "Penn Museum, pantalón 2024-11-3, San Juan Atitán, años 1970-1980 (donado en 2024)", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/878509", "cita": "Man's trousers; cream-colored.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-41569e621c.txt"},
+    {"id": "e11", "fuente": "Penn Museum, capixay 2024-11-1, San Juan Atitán, años 1970-1980 (donado en 2024)", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/877242", "cita": "Man's capixay (tunic), a brown woolen open-sided tunic with long sleeves and fringe at the bottom.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-8ff5c924e4.txt"},
+    {"id": "e12", "fuente": "Museo Ixchel del Traje Indígena, archivo fotográfico, en Google Arts & Culture: «Capixay y faja», San Juan Atitán, 1960 (texto de la ficha; la imagen tiene derechos reservados y no se descargó al repositorio)", "tipo": "texto", "url": "https://artsandculture.google.com/asset/capixay-y-faja/xwFS7UKNsmQD5w", "cita": "Esta túnica larga tejida en telar de cintura, con lana, es conocida como capixay, vocablo que probablemente se deriva de capusayo o kapusay en vasco; lo utilizan los hombres de San Juan Atitán, Huehuetenango. La confección de esta prenda es trabajo, tanto de hombres como de mujeres mames de la localidad. El capixay tiene dos mangas falsas largas, muy estrechas, que no tienen uso; las echan sobre los hombros o simplemente las dejan colgando a los lados, tal como se puede observar en la imagen.", "archivo": "sesiones/_descargas/historia/artsandculture-google-com-5e34b72ced.txt"},
+    {"id": "e13", "fuente": "Museo Ixchel del Traje Indígena, archivo fotográfico, en Google Arts & Culture: «Capixay y faja», San Juan Atitán, 1960 (texto de la ficha; la imagen tiene derechos reservados y no se descargó al repositorio)", "tipo": "texto", "url": "https://artsandculture.google.com/asset/capixay-y-faja/xwFS7UKNsmQD5w", "cita": "Título: Capixay y faja Fecha de creación: 1960 Ubicación de creación: San Juan Atitán, Huehuetenango / Idioma maya hablado en la región: Mam Tipo: Capixay y faja", "archivo": "sesiones/_descargas/historia/artsandculture-google-com-5e34b72ced.txt"},
+    {"id": "e14", "fuente": "Penn Museum, faja 2024-11-5, San Juan Atitán, años 1970-1980 (donada en 2024)", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/878511", "cita": "Man's sash; red in color with rectangular bands of additional color at each end, and fringe.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-8381e4cce6.txt"},
+    {"id": "e15", "fuente": "Penn Museum, faja 85-2-247, San Juan Atitán, colección Osborne (donada en 1985)", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/175174", "cita": "Man's belt. Hand woven. Red cotton ground with orange and green stripes, Both ends fringed.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-3e8713d27f.txt"},
+    {"id": "e16", "fuente": "Penn Museum, faja 29-219-3, San Juan Atitán, anterior a 1929", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/342497", "cita": "Man's belt. Red ground with yellow and green stripes. Red weft with yellow, shadow stripes. Twisted fringe at both ends.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-b7af0a3a64.txt"},
+    {"id": "e17", "fuente": "Penn Museum, sombrero 85-2-244, San Juan Atitán, colección Osborne (donado en 1985)", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/147987", "cita": "Man's, braided straw, black grosgrain band with short streamers held to hat by cotton loops sewn to crown.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-c10383c145.txt"},
+    {"id": "e18", "fuente": "Penn Museum, bolsa 2024-11-6, San Juan Atitán, años 1970-1980 (donada en 2024)", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/878512", "cita": "Man's bag; geometric designs in shades of green, pink, blue, and white; vertical stripes on the handle in shades of red.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-b377d4b236.txt"},
+    {"id": "e19", "fuente": "Penn Museum, su't 2024-11-4, San Juan Atitán, años 1970-1980 (donado en 2024)", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/878510", "cita": "Man's su't; red in color with a central rectangular block of designs. Men wore their su'tes either on their heads or slung over one shoulder.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-0d04d9154d.txt"},
+    {"id": "e20", "fuente": "Museo Ixkik' del Traje Maya y Ministerio de Cultura y Deportes, «Indumentaria Maya Milenaria», de Lina Barrios, Miriam Nimatuj, Raquel García y Yamanik Pablo (2.ª edición, 2016)", "tipo": "texto", "url": "https://mcd.gob.gt/wp-content/uploads/2017/02/Indumentaria-Maya-Milenaria.pdf", "cita": "Los hombres de los municipios alrededor y norte del Lago de Atitlán (departamentos de Sololá, Quiché), el noroeste de Huehuetenango y los altos de Chiapas, México, son los que más han conservado el traje maya.", "archivo": "sesiones/_descargas/historia/mcd-gob-gt-2caa1ab3f2.txt"},
+    {"id": "e21", "fuente": "ReVista, Harvard Review of Latin America (David Rockefeller Center for Latin American Studies), «Maya Weaving Heritage», de Holly Nottebohm (otoño de 2010 / invierno de 2011)", "tipo": "texto", "url": "https://revista.drclas.harvard.edu/?p=28241", "cita": "San Juan Atitán is changing the colors of its traditional dress as well.", "archivo": "sesiones/_descargas/historia/revista-drclas-harvard-edu-8a3daeff25.txt"},
+    {"id": "e22", "fuente": "Wikimedia Commons", "tipo": "foto", "url": "https://commons.wikimedia.org/wiki/File:MayaManTapestryCrocheter.jpg", "autor": "ArtProf", "licencia": "CC BY-SA 3.0", "archivo": "sesiones/_descargas/personajes/san_juan_atitan_hombre/01_tejedor_morral_1984.jpg", "se_ve": "Descripción en Commons: «This Maya man from San Juan Atitan, Guatemala, is tapestry crocheting a shoulder bag with single crochet stitches, inserting the hook under both top loops»; fechada en 1984. Foto muy pequeña (216 × 324 px), tomada desde arriba: un hombre sentado en una banca teje a ganchillo una bolsa oscura; a su lado, una mujer. Sombrero de paja de copa baja y plana y ala plana, con cinta ancha negra ribeteada de rosa. Camisa roja de manga larga con rayas finas más claras, con brocado de colores en el pecho y en los puños. Pantalón blanco y holgado que llega a media pantorrilla, con una línea oscura en el bajo. Una correa le cruza el pecho y, en la cadera izquierda, lleva una bolsa de bandas de colores (amarillo y morado). Sobre las piernas cuelga un paño rojo de cuadros. Sandalias de cuero con talonera. No lleva capixay. Por el tamaño de la foto no se distinguen los motivos ni el ancho de las rayas."}
+  ],
+  "no_verificado": [
+    "Falta una foto con licencia libre del capixay puesto: Wikimedia Commons solo tiene, de San Juan Atitán, dos vistas aéreas del pueblo (2025), su bandera y la foto de 1984, en la que el hombre no lo lleva. Por eso la ficha queda «parcial».",
+    "Toda la evidencia visual libre es UNA foto de 1984 de 216 × 324 px (e22): confirma las piezas y los colores de fondo de la camisa, el pantalón, el sombrero, el morral y las sandalias, pero no los motivos ni las medidas. No hay foto libre reciente.",
+    "El color del capixay: «brown» según el Penn Museum; casi negro en la foto del Museo Ixchel (1960, derechos reservados). No se sabe cuál domina hoy.",
+    "Cómo se pone la faja sobre el capixay: en la foto del Museo Ixchel (no libre) la faja roja, con rayas amarillas finas y una banda angosta de colores cerca de la punta, da vuelta a la cintura por encima de la túnica y una punta con fleco cuelga al frente; ninguna foto libre lo muestra.",
+    "Qué colores están cambiando: ReVista dice que San Juan Atitán «is changing the colors of its traditional dress» (e21) sin detallar; el MUSAC describe la camisa «en fondo rojo» en 2017.",
+    "La forma y el tamaño del cuello de la camisa hoy (banda ancha, cuello volteado sobre los hombros): el Penn dice «Wide neck band» y «Collar attached with band»; la foto de 1984 no lo deja ver.",
+    "La dirección, el ancho y la separación de las rayas blancas de la camisa.",
+    "El largo del pantalón hoy: a media pantorrilla en la foto de 1984; las fichas de museo dan de 84 a 89 cm de largo total.",
+    "Su't o paño de hombre: el Penn Museum guarda uno rojo con un bloque rectangular de diseños al centro y anota que se llevaba en la cabeza o sobre un hombro (e19); una sola fuente. El paño rojo de cuadros que cuelga sobre las piernas del hombre de 1984 no se pudo identificar.",
+    "Los motivos exactos del morral y de los puños y el cuello de la camisa: el MUSAC los nombra («las cuatro esquinas y cuatro rincones del universo») sin dibujarlos en el texto.",
+    "Las correas de las sandalias y si hoy se usa calzado comercial: sin foto.",
+    "Cuántos hombres lo usan a diario hoy y de qué edades: el MUSAC dice «niños, adultos y ancianos»; no hay foto libre fechada después de 1984 que lo muestre.",
+    "Los nombres en mam: el catálogo del MUSAC rotula «pasb'al», «pa'» y «watz'» junto a San Juan Atitán, pero el catálogo usa nombres k'iche' para las piezas de otros pueblos; no se confirmó que estos sean mam.",
+    "El traje de las autoridades y de cofradía (vara, paños): no se investigó."
+  ],
+  "estado": "parcial"
+}

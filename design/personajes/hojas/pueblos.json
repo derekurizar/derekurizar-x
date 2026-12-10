@@ -1,13 +1,17 @@
 {
-  "titulo": "Personajes 3D · pueblos con su traje verificado",
-  "sub": "Cada traje sale de su ficha (museo o fuente académica con cita, y fotos con licencia donde la pieza se ve) y es el de DIARIO de hoy. Un personaje con el traje de un pueblo aparece solo cuando la voz o el lugar son ese pueblo. Sololá y Quetzaltenango no se dibujaron: sus fichas quedaron «parcial».",
+  "titulo": "Personajes 3D · pueblos con su traje",
+  "sub": "Trece personajes de once pueblos. Cada traje sale de su ficha (museo o fuente académica con cita, y fotos con licencia donde la pieza se ve) y es el de DIARIO de hoy. Sololá (mujer) y Quetzaltenango se dibujan con ficha «parcial» por decisión del usuario. Un personaje con el traje de un pueblo aparece solo cuando la voz o el lugar son ese pueblo.",
   "columnas": 2,
   "tiras": [
-    {"rotulo": "De frente · Nebaj, Santiago Atitlán, Chichicastenango", "figuras": ["nebaj_mujer", "santiago_atitlan_mujer", "chichicastenango_mujer"], "vista": "frente"},
-    {"rotulo": "De espalda", "figuras": ["nebaj_mujer", "santiago_atitlan_mujer", "chichicastenango_mujer"], "vista": "espalda"},
-    {"rotulo": "De cerca", "figuras": ["santiago_atitlan_mujer", "chichicastenango_mujer"], "vista": "frente", "paso": 0.85, "cerca": {"centro": 1.22, "ext": 1.0}},
-    {"rotulo": "De frente · Cobán, San Juan Sacatepéquez, Todos Santos", "figuras": ["coban_mujer", "san_juan_sacatepequez_mujer", "todos_santos_hombre"], "vista": "frente"},
-    {"rotulo": "De espalda", "figuras": ["coban_mujer", "san_juan_sacatepequez_mujer", "todos_santos_hombre"], "vista": "espalda"},
-    {"rotulo": "De cerca", "figuras": ["coban_mujer", "san_juan_sacatepequez_mujer"], "vista": "frente", "paso": 0.85, "cerca": {"centro": 1.22, "ext": 1.0}}
+    {"rotulo": "Mujeres · Nebaj, Chichicastenango, Cobán, San Juan Sacatepéquez", "figuras": ["nebaj_mujer", "chichicastenango_mujer", "coban_mujer", "san_juan_sacatepequez_mujer"], "vista": "frente"},
+    {"rotulo": "De espalda", "figuras": ["nebaj_mujer", "chichicastenango_mujer", "coban_mujer", "san_juan_sacatepequez_mujer"], "vista": "espalda"},
+    {"rotulo": "Mujeres · Sololá, Santiago Atitlán, Santa Catarina Palopó", "figuras": ["solola_mujer", "santiago_atitlan_mujer", "santa_catarina_palopo_mujer"], "vista": "frente"},
+    {"rotulo": "De espalda", "figuras": ["solola_mujer", "santiago_atitlan_mujer", "santa_catarina_palopo_mujer"], "vista": "espalda"},
+    {"rotulo": "Mujeres · Quetzaltenango y San Antonio Aguas Calientes · de frente y de espalda", "figuras": ["quetzaltenango_mujer", "quetzaltenango_mujer@espalda", "san_antonio_aguas_calientes_mujer", "san_antonio_aguas_calientes_mujer@espalda"], "vista": "frente"},
+    {"rotulo": "Hombres · Todos Santos, Sololá, Santiago Atitlán", "figuras": ["todos_santos_hombre", "solola_hombre", "santiago_atitlan_hombre"], "vista": "frente"},
+    {"rotulo": "De espalda", "figuras": ["todos_santos_hombre", "solola_hombre", "santiago_atitlan_hombre"], "vista": "espalda"},
+    {"rotulo": "De cerca · Sololá y Santiago Atitlán, mujer y hombre", "figuras": ["solola_mujer", "solola_hombre@espalda", "santiago_atitlan_mujer", "santiago_atitlan_hombre"], "vista": "frente", "paso": 0.8, "cerca": {"centro": 1.2, "ext": 1.15}},
+    {"rotulo": "Caminando", "figuras": ["solola_hombre", "solola_mujer", "santiago_atitlan_hombre", "santa_catarina_palopo_mujer"], "vista": "camina"},
+    {"rotulo": "De cerca · Santa Catarina Palopó, San Antonio, Quetzaltenango", "figuras": ["santa_catarina_palopo_mujer", "san_antonio_aguas_calientes_mujer", "quetzaltenango_mujer"], "vista": "frente", "paso": 0.8, "cerca": {"centro": 1.2, "ext": 1.1}}
   ]
 }

@@ -28,14 +28,16 @@ tiene su hoja en `design/personajes/hojas/`. Hechos (2026-12-10):
 
 - **Gente de hoy por papel (27):** oficina y empresa, escuela y universidad, salud, campo, pesca, obra, taller,
   transporte, mercado, tienda, venta ambulante, tortillería, calle, niñez y vejez; mujeres y hombres.
-- **Pueblos con su traje de diario verificado:** Nebaj, Santiago Atitlán, Chichicastenango, Cobán y San Juan
-  Sacatepéquez (mujer) y Todos Santos Cuchumatán (hombre). Con traje «parcial» por decisión del usuario (P3): las mujeres de
-  Sololá y de Quetzaltenango.
+- **Pueblos con su traje de diario verificado (13 personajes de 11 pueblos):** mujeres de Nebaj, Santiago Atitlán,
+  Chichicastenango, Cobán, San Juan Sacatepéquez, Santa Catarina Palopó y San Antonio Aguas Calientes (una anciana: hoy
+  a diario solo lo usan ellas); hombres de Todos Santos Cuchumatán, Sololá y Santiago Atitlán. Con traje «parcial» por
+  decisión del usuario (P3): las mujeres de Sololá y de Quetzaltenango.
 - **Mayas del Clásico:** gobernante, escriba, guerrero, jugador de pelota, tejedora y cargador.
 - **Animales:** domésticos genéricos (perro, vaca, caballo, mula, cerdo, gallina) y silvestres con ficha (jaguar, tapir,
   guacamaya roja, tucán real, pavo ocelado).
 
-**Investigados y NO dibujados** (su ficha quedó «parcial»; está en `trajes/` con lo que falta): el milpero maya (su herramienta no tiene evidencia del Clásico) y el venado cola blanca (sin altura a la
+**Investigados y NO dibujados** (su ficha quedó «parcial»; está en `trajes/` con lo que falta): la mujer de Patzún (sin
+foto libre de la faja), el hombre de San Juan Atitán (sin foto libre del capixay), el milpero maya (su herramienta no tiene evidencia del Clásico) y el venado cola blanca (sin altura a la
 cruz confiable para Mesoamérica). Por hacer: garífuna y xinka, hombres de otros pueblos, históricos.
 
 Las hojas vigentes son las más recientes de cada ola (usuario, 2026-12-10); del piloto, la v2.
