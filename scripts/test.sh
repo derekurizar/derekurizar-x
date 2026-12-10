@@ -2715,6 +2715,7 @@ if [[ "$RAPIDO" == "1" ]]; then echo "SKIP   maqueta_modulo.py check en paralelo
 fi
 paso "video 3D: la voz real no sorprende (ola 4: una cifra sale cuando entra la siguiente, el ritmo medido, VOZ± con --margen, y los gates sueltos m638 m661 m765 m775 m781 m792 m811)" python3 scripts/pruebas/video3d_voz_real.py
 paso "video 3D: ola 5 (la musica de preparar, aplicar invitacion y su deshacer completo, datos --sumar con hechos y disputas, serie --plan, R5 comparable, minutos de la previa, y el Workflow: reintento por red, faltan_datos, digesto por modo)" python3 scripts/pruebas/video3d_ola5.py
+paso "maqueta 3D: el nucleo con oficio 3 (ola 7: lo hundido tambien se hunde en el pase de sombras; avisos NUCLEO del check del constructor m636 m831; el tope de 0.6 s por cuadro m830)" python3 scripts/pruebas/nucleo_ola7.py
 paso "registro de mejoras y lo chico de la ola 3 (m767 flujo valido, m836 clase/veces/commit/reincide, m837 area canonica, m555 metros frente a millones, m784 modo hipotesis)" python3 scripts/pruebas/registro_mejoras.py
 paso "make relieve-fixture (m834: el guion entregado de los homicidios por departamento pasa RL1-RL7 y los gates con voz falsa; sin render)" make relieve-fixture
 paso "make express-fixture (m782: la alerta del 2026-12-05 pasa NX1-NX10 con el reloj fijo y voz falsa; sin render)" make express-fixture

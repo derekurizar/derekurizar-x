@@ -68,6 +68,7 @@ import maqueta_escena as ESC  # noqa: E402
 SALIDA = os.path.join(RAIZ, "sesiones", "_modulos")
 PSNR_MIN = 45.0          # dB: por encima, el mismo cuadro (el rasterizado de la GPU puede mover ±1 nivel algún píxel)
 S_POR_CUADRO_AVISO = 3.0
+S_POR_CUADRO_TOPE = 0.6   # m830: el tope del constructor (referencias/roles/maqueta-constructor.md) vivía solo en la prosa: se avisa y queda en check.json
 SINGULAR = {v: k for k, v in M3.CLASES.items()}   # piezas → pieza
 # lo que el lint añade a maqueta3d.revisar_ficha (que ya mira #hex, red, Math.random, Date.now, performance.now, new Date)
 LINT = [
@@ -154,6 +155,32 @@ def sintaxis(js, nombre):
     donde = next((l.rsplit(":", 1)[-1] for l in lineas if "modulo.mjs:" in l), "?")
     que = next((l for l in lineas if "Error" in l), "error de sintaxis")
     return ["%s: no es JavaScript válido (línea %s: %s)" % (nombre, donde, que.strip())]
+
+
+RE_PUBLICA = re.compile(r"\bMAQ\.[A-Z_]+\s*=|\bMAQ\[|publicar[A-Z]\w*\(")
+RE_LEE_FASE = re.compile(r"\bctx\.(?:fase|faseEscrita|reloj|relojEscrito)\(")
+
+
+def avisos_nucleo(clase, carpeta, tipo):
+    """m636, m831 · lo que el contrato pide (referencias/diseno/maqueta3d.md) y el lint no hacía cumplir. Son AVISOS (hay
+    módulos entregados que lo hacen así): una PIEZA que no publica su estado (MAQ.<TIPO>) ni lee una fase (el evento que la
+    gobierne tendrá que copiar sus cuentas: el aviso NÚCLEO más repetido); leer `ctx.cuadro.fases[...]` con `in` (es
+    ctx.faseEscrita) y leer `ctx.M.eventos` directamente («la fase manda»)."""
+    try:
+        src = sin_comentarios(M3.cargar_texto(os.path.join(M3.MOTOR, carpeta, tipo + ".js")))
+    except OSError:
+        return []
+    out = []
+    # solo las piezas que ALGÚN evento del catálogo gobierna (su ficha la `necesita`): una ruta o una frontera no tienen fase
+    gobernadas = {t for f_ in M3.vocabulario().values() if f_.get("clase") == "evento" for t, _ in necesita_de(f_)}
+    if clase == "pieza" and tipo in gobernadas and not RE_PUBLICA.search(src) and not RE_LEE_FASE.search(src):
+        out.append("NÚCLEO: la pieza no publica su estado (MAQ.%s = {…}) ni lee ctx.fase: un evento que la gobierne tendrá que copiar sus cuentas "
+                   "(m636). Publica lo que otro necesita (alturas, rutas, casas con ctx.publicarCasas) o lee su fase" % tipo.upper())
+    if re.search(r"\bin\s+(?:ctx\.)?cuadro\.fases\b|\bcuadro\.fases\[[^\]]+\]", src):
+        out.append("NÚCLEO: lee ctx.cuadro.fases directamente: usa ctx.fase(id, nombre) y ctx.faseEscrita(id, nombre) (m831)")
+    if re.search(r"\bctx\.M\.eventos\b", src) and clase != "evento":
+        out.append("NÚCLEO: lee ctx.M.eventos: una pieza obedece a su fase (ctx.fase / ctx.faseEscrita), no busca su evento en la maqueta (m831)")
+    return out
 
 
 def lint(clase, carpeta, tipo):
@@ -733,6 +760,7 @@ def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=N
         return 2, {"fallas": ["--estilo «%s» no existe (hay: %s)" % (estilo, ", ".join(M3.catalogo_estilos()))]}
     fi, f = lint(clase, carpeta, tipo)
     R["fallas"] += f
+    R["avisos"] += avisos_nucleo(clase, carpeta, tipo)   # m636, m831
     if f or sin_render:
         if sin_render and not f:
             R["avisos"].append("--sin-render: no se probó la pureza ni se dibujó la hoja")
@@ -883,6 +911,9 @@ def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=N
     R["s_por_cuadro"] = round(max(por, 0.0), 2)
     if por > S_POR_CUADRO_AVISO:
         R["avisos"].append("lento: ≈ %.1f s por cuadro (aviso desde %.0f s): un video de 45 s son 1,350 cuadros" % (por, S_POR_CUADRO_AVISO))
+    elif por > S_POR_CUADRO_TOPE:
+        R["avisos"].append("pasa el tope del constructor: ≈ %.2f s por cuadro (tope %.1f s; medido sobre su maqueta de prueba): aligera la pieza "
+                           "(menos instancias a lo lejos, geometría fundida) o dilo en la nota NÚCLEO" % (por, S_POR_CUADRO_TOPE))
     rc3, s3, _, out3 = B["4x5"]
     if rc3:
         R["fallas"].append("4:5: maqueta3d.py cuadro falló: %s" % (" | ".join(x for x in out3.splitlines() if "FALLA" in x) or out3.strip()[-300:]))

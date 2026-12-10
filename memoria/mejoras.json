@@ -6277,7 +6277,8 @@
       "problema": "Una escena corta (estimada ≈ 6 s) con titular y tres marcas pasó el gate con tiempos estimados y falló con la voz real (M3D4, M3D13): hubo que acortar el titular y quitar una marca después de grabar.",
       "propuesta": "Regla del modo express: en una escena de menos de 8 s estimados, a lo más un titular y dos marcas, y ningún evento con `dur` mayor que el 70 % de la escena.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "48eb42d"
     },
     {
       "id": "m571",
@@ -6300,7 +6301,8 @@
       "problema": "Al ampliar el hecho de un sismo a dos, `evento.cuando` seguía en el segundo y un dato del primero no podía llevar `corte` (NX3 lo veía anterior al hecho); se corrigió a mano.",
       "propuesta": "`express.py evento <TRABAJO> --cuando …` que actualice solo ese campo sin pedir los demás, y decir en la guía que `cuando` es la hora del primer hecho.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "48eb42d"
     },
     {
       "id": "m573",
@@ -7008,7 +7010,8 @@
       "archivo": "scripts/maqueta_modulo.py",
       "problema": "El aviso del núcleo más repetido (≈ 82 de 286): piezas que no publican su estado ni leen ctx.fase, y el evento copia sus cuentas. Las notas `nucleo` solo quedan en ~/.claude.",
       "propuesta": "`check` avisa si una pieza no publica MAQ.<TIPO> ni lee ctx.fase; registrar las notas nucleo vía memoria.py.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m637",
@@ -7168,7 +7171,7 @@
       "archivo": "scripts/mesa.py (MV22)",
       "problema": "Queda el aviso MV22: la portada aterriza en inm-f09 a los 3.2 s y la mesa la repliega en el mismo instante. El realizador no lo resolvió porque es solo un aviso.",
       "propuesta": "Que el realizador lo trate como falla en el gancho (los primeros 6 s retienen) o que plano --check sugiera mover la primera pieza a la palabra siguiente.",
-      "estado": "pendiente"
+      "estado": "descartada"
     },
     {
       "id": "m650",
@@ -7285,7 +7288,9 @@
       "archivo": "video/maqueta/motor.js (pasarSombras)",
       "problema": "malla.hundir no se aplica en el pase de sombras (overrideMaterial MeshDepthMaterial no lee uHund): lo hundido sigue proyectando sombra completa; el constructor tuvo que poner cada casa en su propia malla (NÚCLEO).",
       "propuesta": "customDepthMaterial con el mismo vertex shader (aGrupo/uHund) en el pase de profundidad, o avisarlo en referencias/diseno/maqueta3d.md.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "clase": "sombras-ignoran-hundir"
     },
     {
       "id": "m660",
@@ -7506,7 +7511,8 @@
       "problema": "El informe de JICA sobre el flujo de 2002 en Ciudad Vieja (openjicareport.jica.go.jp) quedó fuera porque el dominio no está en OTROS_OFICIALES.",
       "propuesta": "Sumar openjicareport.jica.go.jp a OTROS_OFICIALES.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "48eb42d"
     },
     {
       "id": "m679",
@@ -7614,7 +7620,8 @@
       "problema": "El usuario pidió «en menos de un minuto» con /historia (2–3 min, 320–400 palabras); no hay forma corta y hubo que preguntar para desviar a /noticia-express.",
       "propuesta": "Que /historia detecte «menos de un minuto»/«< 60 s» en los argumentos y ofrezca /noticia-express (hecho reciente) o /sabias de entrada.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "48eb42d"
     },
     {
       "id": "m688",
@@ -8041,7 +8048,8 @@
       "problema": "dialogos.org.gt (Observatorio de la Violencia, la única tabla de tasas de homicidio por departamento) sale «NO CUENTA» en historia.py leer; se declaró como dominio propio del trabajo para poder usarla",
       "propuesta": "Añadir Diálogos a la lista de observatorios/centros de datos que cuentan como fuente primaria de sus propias tablas",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "48eb42d"
     },
     {
       "id": "m724",
@@ -8268,7 +8276,8 @@
       "problema": "itu.int (la UIT, agencia de la ONU) salía «NO CUENTA» en historia.py leer; hubo que declararla como dominio propio del TRABAJO para que respaldara el «99 %» de los cables submarinos",
       "propuesta": "Sumar itu.int (y datahub.itu.int) a la lista de organismos oficiales de historia.py; evaluar gsma.com como fuente de la industria móvil (sus estimaciones, atribuidas)",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "48eb42d"
     },
     {
       "id": "m743",
@@ -8280,7 +8289,8 @@
       "problema": "TeleGeography (submarinecablemap.com, la referencia mundial de cables submarinos) no cuenta como fuente: se declaró como dominio propio aunque no es la empresa del video",
       "propuesta": "Una clase «referencia técnica» para bases como TeleGeography, PeeringDB o PCH, que cuente como fuente primaria de su dato (aterrizajes, años, largos)",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "48eb42d"
     },
     {
       "id": "m744",
@@ -8613,7 +8623,8 @@
       "archivo": "video/maqueta/motor.js",
       "problema": "NÚCLEO b1 (sierravalles): el contrato no dice que las piezas resueltas están en ctx.M.piezas (no en ctx.M.mundo.piezas); el constructor leyó la ruta equivocada y los pulsos no salían.",
       "propuesta": "Una línea en referencias/diseno/maqueta3d.md, o mejor ctx.piezas y ctx.quienSigue(camino) → ids de los actores que siguen ese camino.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m771",
@@ -8635,7 +8646,9 @@
       "archivo": "video/maqueta/motor.js",
       "problema": "NÚCLEO b2 (valleanil): pasarSombras pone scene.overrideMaterial = MeshDepthMaterial y no aplica malla.hundir (uHund): lo hundido sigue proyectando sombra (también en pueblovecino y milpaseca).",
       "propuesta": "Un customDepthMaterial que aplique uHund, o que la pasada se salte los grupos hundidos del todo.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "clase": "sombras-ignoran-hundir"
     },
     {
       "id": "m773",
@@ -8815,7 +8828,8 @@
       "problema": "`leer` guarda el titular con el sufijo del sitio («Suspenden la devolución de finca a Giammattei | Diario de Centro América»); MV4 exige que el recorte use ese titular literal, así que el recorte sale con el sufijo o el realizador tiene que pasarlo a extracto entre comillas.",
       "propuesta": "Al guardar el titular en `leer`, quitar el sufijo « | <nombre del medio>» o « - <medio>» cuando coincide con el nombre del sitio (og:site_name), y que MV4 compare contra el titular limpio.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "48eb42d"
     },
     {
       "id": "m787",
@@ -8962,7 +8976,8 @@
       "archivo": "scripts/mesa.py (fecha, máquina de escribir)",
       "problema": "una fecha con «grande» largo («25 de noviembre», «Noviembre de 2025», «14 o 15 de enero») se sale del papel; pasó en las tres partes y obligó a tres retoques del plano y tres renders extra.",
       "propuesta": "que plano --check rechace un «grande» de fecha de más de 5 caracteres sin estilo calendario, o que la medida de la pieza reduzca el tamaño de letra.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m799",
@@ -9128,7 +9143,8 @@
       "problema": "AP (apnews.com) y Star Tribune no están en la lista de medios: el verificador no pudo usarlos como segundo grupo.",
       "propuesta": "sumarlos con su grupo.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "48eb42d"
     },
     {
       "id": "m813",
@@ -9350,7 +9366,8 @@
       "archivo": "scripts/maqueta_modulo.py",
       "problema": "El tope de 0.6 s por cuadro solo está en la prosa del rol: check avisa desde 3.0 s y no guarda la medida.",
       "propuesta": "Avisar desde 0.6 s y guardar s_por_cuadro en check.json.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m831",
@@ -9361,7 +9378,8 @@
       "archivo": "scripts/maqueta_modulo.py (lint)",
       "problema": "El lint no detecta las lecturas de cuadro.fases[id] con `in` (7 módulos) ni los 31 módulos que leen ctx.M.eventos directamente.",
       "propuesta": "Avisos en lint().",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m832",

@@ -1188,6 +1188,26 @@ function proyectaSombra(o) {   // ¿este objeto tapa la luz? mallas opacas con v
   const m = o.material;
   return o.isMesh && m && !m.transparent && m.depthWrite !== false && m.depthTest !== false && !(m.uniforms && m.uniforms.uAncho) && !o.userData.sinSombra;
 }
+// m659, m772, m713 (OFICIO ≥ 3) · lo que una malla HUNDE (malla.hundir: uHund por grupo) también se hunde en el pase de sombras.
+// Con `scene.overrideMaterial` el pase dibujaba la malla con un MeshDepthMaterial, que no corre su vertex shader: lo hundido
+// seguía proyectando la sombra entera (los constructores ponían cada casa en su propia malla o la marcaban `sinSombra`). Con
+// oficio 3 cada malla con grupos lleva un GEMELO de profundidad con el mismo desplazamiento y los MISMOS uniformes (sigue el
+// cuadro, sin copiar nada); las demás usan el material de profundidad de siempre.
+const GEMELOS_SOMBRA = new WeakMap();
+function gemeloSombra(mat) {
+  let g = GEMELOS_SOMBRA.get(mat);
+  if (g) return g;
+  const NG = mat.uniforms.uHund.value.length - 1;
+  g = new THREE.ShaderMaterial({ uniforms: { uHund: mat.uniforms.uHund }, side: THREE.DoubleSide,
+    polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 4,
+    vertexShader: `attribute float aGrupo; uniform float uHund[${NG + 1}];
+      void main(){ int g = int(aGrupo + 0.5); float h = 0.0;
+        for (int i = 1; i <= ${NG}; i++) if (i == g) { h = uHund[i]; }
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position - vec3(0.0, h, 0.0), 1.0); }`,
+    fragmentShader: "void main(){ gl_FragColor = vec4(1.0); }" });
+  GEMELOS_SOMBRA.set(mat, g);
+  return g;
+}
 function pasarSombras() {
   if (!SOMBRAS) return;
   const S = SOMBRAS, c = CAM, R = Math.max(c.dist * 1.7, 45 / MU.unidad_m), L = U_SOMBRA.uLuzW.value;
@@ -1202,8 +1222,13 @@ function pasarSombras() {
   S.cam.position.copy(obj).addScaledVector(L, R * 4); S.cam.up.copy(up); S.cam.lookAt(obj); S.cam.updateProjectionMatrix(); S.cam.updateMatrixWorld(true);
   S.ocultos.length = 0;
   scene.traverse((o) => { if ((o.isMesh || o.isPoints || o.isLine) && o.visible && !proyectaSombra(o)) { o.visible = false; S.ocultos.push(o); } });
-  const fondo0 = scene.background; scene.overrideMaterial = S.mat;
+  const fondo0 = scene.background;
+  const cambiados = [];
+  if ((M.oficio || 1) >= 3) {   // cada malla con su material de profundidad: el gemelo si hunde grupos, el común si no
+    scene.traverse((o) => { if (o.isMesh && o.visible) { cambiados.push([o, o.material]); o.material = (o.material.uniforms && o.material.uniforms.uHund) ? gemeloSombra(o.material) : S.mat; } });
+  } else scene.overrideMaterial = S.mat;
   renderer.setRenderTarget(S.rt); renderer.clear(); renderer.render(scene, S.cam); renderer.setRenderTarget(null);
+  for (const [o, mat0] of cambiados) o.material = mat0;
   scene.overrideMaterial = null; scene.background = fondo0;
   for (const o of S.ocultos) o.visible = true;
   U_SOMBRA.tSombra.value = S.rt.depthTexture;

@@ -104,7 +104,7 @@ Un módulo que pasa el check pero se ve pobre NO está terminado. Antes de regis
   giran, agua que corre, humo, luces. `animado` en la ficha lo dice.
 - **Detalle que se lee.** Piezas con varias partes y proporciones reales (medidas en metros), variación por semilla
   (tamaño, giro, tono de cada cara), bordes y uniones (zócalos, marcos, costillas), nada de cajas lisas. Lo curvo, con
-  segmentos suficientes (≥ 12 en un cilindro que se ve de cerca). Tope orientativo: ≈ 60 mil triángulos y ≤ 0.6 s por cuadro.
+  segmentos suficientes (≥ 12 en un cilindro que se ve de cerca). Tope orientativo: ≈ 60 mil triángulos y ≤ 0.6 s por cuadro (`check` lo mide y avisa si lo pasas; m830). `check` también avisa «NÚCLEO: …» cuando una pieza que un evento gobierna no publica su estado (`MAQ.<TIPO>`) ni lee su fase, o cuando un módulo lee `ctx.cuadro.fases` o `ctx.M.eventos` directamente (m636, m831): resuélvelo en el módulo (ctx.fase, ctx.faseEscrita, publicar), no lo dejes como nota.
 - **De día y de noche.** `ctx.ES.noche` enciende ventanas, faros y lámparas (partes con `luz`). `check` dibuja la hoja de la
   otra hora: las dos tienen que leerse. Las sombras reales y la de contacto las pone el núcleo.
 - **A su distancia.** La ficha declara `distancia_m` (a qué distancia se lee) y `caja_m`; pruébalo ahí, con la cámara a

@@ -1477,6 +1477,9 @@ def odometro_cabe(v):
     return bool(re.match(r"^[^0-9]{0,3}[0-9][0-9,.]*[^0-9]{0,4}$", str(v or ""))) and sum(c in "0123456789" for c in str(v)) <= 7
 
 
+FECHA_B_PX, FECHA_B_MIN_PX, FECHA_CAR, FECHA_BORDE_PX = 170, 64, 0.5, 82   # m798: la letra del `grande` de una fecha, lo mínimo, el ancho de una letra (em) y lo que no es texto
+
+
 def tecleado(pid, txt):
     """El texto letra por letra (la máquina de escribir): cada letra es un span que se enciende en su tiempo → (html, letras)."""
     return "".join('<span id="%s-t%d" class="tec">%s</span>' % (pid, j, esc(c) if c != " " else "&nbsp;") for j, c in enumerate(str(txt or ""))), len(str(txt or ""))
@@ -1883,7 +1886,11 @@ def dibujar(ctx, m, g, x, y, w, h, ex, k, F, usados):
                             % (pid, j, m.loc(T + 0.55 + j * max(0.09, min(0.2, 1.6 / len(hojas))))))
         else:   # la máquina de escribir: el año o el día se teclea letra a letra
             tx, nl = tecleado(pid, str(g.get("grande")))
-            dentro = '<div class="fecha"><div class="in"><div class="s mono">%s</div><div class="b cond">%s</div></div></div>' % (esc(g.get("chico") or "año"), tx)
+            # m798: `.fecha .b` va en un renglón (nowrap) a FECHA_B_PX: «25 de noviembre» o «Noviembre de 2025» se salían del
+            # papel (tres retoques del plano y tres renders en una serie). Solo si no cabe, la letra baja hasta caber
+            cabe = (w - FECHA_BORDE_PX) / (FECHA_CAR * max(1, nl))
+            chica = ' style="font-size:%dpx"' % max(FECHA_B_MIN_PX, int(cabe)) if cabe < FECHA_B_PX else ""
+            dentro = '<div class="fecha"><div class="in"><div class="s mono">%s</div><div class="b cond"%s>%s</div></div></div>' % (esc(g.get("chico") or "año"), chica, tx)
             m.pieza(T, x, y, w, -5 if k % 2 else 4, dentro, sfx=None, ya=ya)
             teclear(m, pid, nl, T + 0.12, ya=ya)
     elif t == "cifra":

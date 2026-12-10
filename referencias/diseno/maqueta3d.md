@@ -463,7 +463,9 @@ Todo es opcional salvo `aplicar` en un evento. Un cuadro es: cámara → `inicio
 `en` de todos → render → capa 2D. **Seek puro**: lo que se ve en `t` se calcula de `t` (nada de acumular entre cuadros,
 ni `Math.random`, ni reloj: `ctx.hash(i, k)` da el azar fijo). Sin colores escritos (`ctx.COL` y `ctx.lin`), sin red.
 
-`ctx` (lo que comparte el núcleo): `THREE`, `M` (el maqueta.json resuelto), `W`, `H`, `COL`, `CFG` (el estilo),
+`ctx` (lo que comparte el núcleo): `THREE`, `M` (el maqueta.json resuelto: sus piezas YA resueltas están en
+`ctx.M.piezas`, no en `ctx.M.mundo.piezas`; `ctx.M.eventos`, `ctx.M.oficio`, `ctx.M.duracion_s`. Una pieza no busca su
+evento en `ctx.M.eventos`: obedece a su fase; m770, m831), `W`, `H`, `COL`, `CFG` (el estilo),
 `ES` (`aditivo`, `cubos`), `EXAG`, `scene`, `renderer`, `camera`, `lin`, `clamp`, `suave`, `hash`; el MUNDO (§ «Mundos»):
 `escala`, `unidad_m`, `metros(v)`, `caja`, `altura(x, y)`, `V3(x, y, lev)`, `geo(lon, lat)` (= `km`), `caminos`,
 `camino(nombre)`, `enCamino(nombre, s)`, `lugares`, `puntoEnS`, `distCadena`, `proyectar(x, y, z)`; superficies de mundo:
@@ -946,7 +948,11 @@ estilo que declare `horas` en `design/sets3d/estilos.json` (hoy, `dia`). Sin `ho
 desde la luz (2048², ortográfico, centrado en lo que mira la cámara y alineado a su rejilla) que **todas** las superficies
 leen en `niebla()` (`enSombra(pos)` en `GLSL_COMUN`): ningún módulo cambia. La normal de la cara sale de las derivadas, así
 solo se oscurecen las caras que miran a la luz. Proyectan sombra las mallas opacas (ni líneas, ni puntos, ni lo
-transparente; `userData.sinSombra` la quita). Es una función pura del cuadro. Con sombras reales, la de contacto baja de
+transparente; `userData.sinSombra` la quita). Es una función pura del cuadro. **Con `oficio` ≥ 3 (m659, m772, m713; 2026-12-10) lo que
+una malla hunde (`malla.hundir`, `uHund` por grupo) también se hunde en el pase de sombras**: cada malla con grupos lleva un
+gemelo de profundidad con sus mismos uniformes (`gemeloSombra`). Con oficio 1 y 2 el pase es el de siempre
+(`scene.overrideMaterial`: lo hundido sigue proyectando la sombra entera, y los módulos de esos videos lo rodean con
+una malla por casa o `sinSombra`); un módulo nuevo ya no necesita el rodeo. Con sombras reales, la de contacto baja de
 fuerza. Costo medido (24 cuadros sueltos, cafetal y beneficio): ≈ +0.01 s por cuadro; en el render completo del
 café (112 s, 9 tramos) el video entero tardó ≈ +20–40 % frente a la versión sin sombras (`flujo-video3d.md` → Costos).
 
