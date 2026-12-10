@@ -7537,7 +7537,8 @@
       "problema": "El aviso «aldea trae personas: N; siguen en sus calles» sigue saliendo en el render aunque desde m520 los vecinos de aldeabarranca huyen solos con un lahar; la ficha lahar.json dice lo mismo.",
       "propuesta": "Avisar solo si personas > 0 y gente > 0 a la vez (gente repetida) y actualizar la ficha.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "070cfc1"
     },
     {
       "id": "m681",
@@ -8640,7 +8641,8 @@
       "problema": "NÚCLEO b1: `check --maqueta` no respeta `_prueba.tiempos` de una maqueta propia (pidió 5.3 s y el último cuadro salió a 4.12 s); las fases tardías no se vieron en la hoja.",
       "propuesta": "Respetar `_prueba.tiempos` cuando la maqueta propia los trae.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "070cfc1"
     },
     {
       "id": "m772",
@@ -9204,7 +9206,8 @@
       "problema": "NÚCLEO (constructor, campopetrolero): el evento genérico `fase` no escribe ctx.reloj, así que una pieza no puede congelar su movimiento donde iba al pararse.",
       "propuesta": "Que `fase` escriba ctx.reloj(pieza, nombre) como lo hace geotermizar.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "070cfc1"
     },
     {
       "id": "m817",
