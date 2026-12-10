@@ -1,0 +1,397 @@
+{
+  "id": "san_antonio_aguas_calientes_mujer",
+  "titulo": "Mujer kaqchikel de San Antonio Aguas Calientes (Sacatepéquez)",
+  "grupo": "pueblo",
+  "pueblo": "San Antonio Aguas Calientes",
+  "departamento": "Sacatepéquez",
+  "comunidad_linguistica": "kaqchikel",
+  "quien": "mujer",
+  "uso": "diario",
+  "vigencia": "Una tesis de doctorado de la UNAM con trabajo de campo en el pueblo entre 2014 y 2017 llama a este conjunto el «traje propio tradicional de hoy en día» y dice que a diario lo usan solo las ancianas; las jóvenes visten ropa occidental o blusas y cortes de otros pueblos (e1, e3, e13). Un huipil de mediados de la década de 1980 está descrito en Commons como «a piece for everyday use» (e29), y el Hearst Museum compró en el pueblo lienzos de huipil con doble cara en 2005 (e14, e15).",
+  "piezas": [
+    {
+      "pieza": "huipil",
+      "nombre_local": "",
+      "descripcion": "Blusa rectangular de dos lienzos tejidos en telar de cintura y unidos al centro, con los costados cosidos. Mide de 56 a 72 cm de largo por 70 a 86 cm de ancho (piezas del Penn Museum y del Hearst): la tela sobresale del hombro como una manga corta. Se lleva metido dentro del corte: la parte de abajo es lisa, del color del fondo, a veces con puntos blancos («moscas» o mosquito). CONFIRMADO el huipil de dos técnicas: todo el pecho, la espalda y los hombros van en franjas horizontales; las angostas son «guardas» geométricas brocadas a una cara, y las anchas, en hombros y pecho, van en «doble cara» (también «cruceta» o «marcador»): el dibujo se ve igual por el derecho y por el revés, y son pájaros y flores. No es que todo el huipil sea de dos caras: lo son las franjas de figuras. El cuello original es una abertura en V; también hay cuello rectangular y curvo, y desde la segunda mitad de la década de 1980 el cuello y las bocamangas pueden ir ribeteados de terciopelo («pana»).",
+      "colores": [
+        {
+          "donde": "fondo (piezas de museo y fotos)",
+          "color": "azul oscuro en las más antiguas; rojo, corinto o morado en las de 1980 en adelante"
+        },
+        {
+          "donde": "pájaros de las franjas de doble cara",
+          "color": "amarillo, naranja y azul"
+        },
+        {
+          "donde": "flores de las franjas de doble cara",
+          "color": "amarillo, naranja y verde según la tesis; en las fotos, rosas rosadas, rojas y amarillas con hojas verdes"
+        },
+        {
+          "donde": "guardas geométricas",
+          "color": "multicolor: rojo, verde, amarillo, azul, rosado, morado, naranja, blanco y negro"
+        },
+        {
+          "donde": "ribete de cuello y bocamangas",
+          "color": "terciopelo verde (Penn Museum 99-23-146) o una banda azul sedosa (2014-19-43)"
+        }
+      ],
+      "motivos": [
+        "franjas anchas de doble cara en hombros y pecho: pájaros grandes enfrentados, rosas y otras flores, hojas; también frutas (uvas), peces y otros animales",
+        "guardas a una cara entre las franjas anchas: zigzag grande («arco» o arco de espina), «bandera», «peine», «pie de chucho», rombos y «ojos»",
+        "franjitas angostas de separación («pepenado»)",
+        "abajo, área de «mosquito»: puntos blancos sobre el fondo liso",
+        "abertura del cuello en V al centro, donde se unen los dos lienzos"
+      ],
+      "evidencia": [
+        "e1",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e14",
+        "e15",
+        "e16",
+        "e19",
+        "e20",
+        "e21",
+        "e27",
+        "e28",
+        "e29",
+        "e30"
+      ]
+    },
+    {
+      "pieza": "corte",
+      "nombre_local": "corte",
+      "descripcion": "Falda envolvente de tela de telar de pie, de rayas, que se enrolla en el cuerpo y se sujeta con la faja. El del Penn Museum mide 92 cm de alto por 189 cm de largo; en el conjunto del Textile Museum of Canada llega al tobillo y el borde del traslape queda al frente. Las rayas son de trama: puestas se ven verticales.",
+      "colores": [
+        {
+          "donde": "fondo (pieza del Penn Museum)",
+          "color": "verde sobre urdimbre añil"
+        },
+        {
+          "donde": "rayas (conjunto del Textile Museum of Canada)",
+          "color": "verde limón, verde esmeralda, morado, azul rey y negro"
+        },
+        {
+          "donde": "rayas de jaspe",
+          "color": "añil o negro con blanco; en el conjunto del museo también amarillo"
+        }
+      ],
+      "motivos": [
+        "rayas verticales angostas y parejas, de pocos centímetros, que llenan toda la tela",
+        "intercaladas, más o menos cada cuatro a seis rayas lisas en la foto del conjunto, rayas de jaspe (blanco y oscuro, o amarillo) con dibujo menudo: arbolito, cadena, triángulos y rombos",
+        "verdes y morados desde las piezas de la década de 1930",
+        "sin figuras brocadas ni bordadas"
+      ],
+      "evidencia": [
+        "e4",
+        "e22",
+        "e23",
+        "e28"
+      ]
+    },
+    {
+      "pieza": "faja",
+      "nombre_local": "faja",
+      "descripcion": "Banda tejida en telar de cintura que sostiene el corte, sobre el huipil metido. La que acompaña al huipil propio se teje en doble cara, llena de pájaros y flores como el huipil; en el conjunto del Textile Museum of Canada es ancha, cerca de un palmo, y da la vuelta a la cintura. Es la faja «más angosta» que hace unos sesenta años sustituyó a la «banda», la faja ancha y suave de rayas (22 cm de ancho la del Penn Museum, de rayas moradas, verdes, añil, rojas y amarillas), que no se dibuja. Hay también fajas más angostas en museos: 5.25 cm de ancho por 274 cm de largo, de fondo blanco con orilla azul y fresas (Penn Museum).",
+      "colores": [
+        {
+          "donde": "fondo (conjunto del Textile Museum of Canada)",
+          "color": "verde"
+        },
+        {
+          "donde": "flores",
+          "color": "rosas rosadas y rojas, flores moradas"
+        },
+        {
+          "donde": "pájaros",
+          "color": "alas azules, cabeza y pecho amarillos y naranja"
+        }
+      ],
+      "motivos": [
+        "pájaros y flores en doble cara, seguidos, a todo lo largo de lo que se ve",
+        "sin franjas geométricas en el tramo visible"
+      ],
+      "evidencia": [
+        "e2",
+        "e9",
+        "e24",
+        "e31",
+        "e28"
+      ]
+    }
+  ],
+  "evidencia": [
+    {
+      "id": "e1",
+      "fuente": "Universidad Nacional Autónoma de México, tesis de doctorado en Estudios Mesoamericanos «Comunidad sensorial: los tejidos entre los pobladores en San Antonio Aguas Calientes y Sololá, Guatemala» (Yuko Okura, 2019; en el comité tutor, Barbara Knoke de Arathoon, de la Universidad del Valle de Guatemala)",
+      "tipo": "texto",
+      "url": "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000785462/3/0785462.pdf",
+      "cita": "El huipil que se reconoce como tradicional por los pobladores hoy en día tiene los colores muy intensos y diseños con pájaros y flores (en la parte de los pájaros se usa el color amarillo, naranja y azul; en la parte de las flores se utiliza el color amarillo, naranja y verde) tejidos con la técnica de \"doble cara\"",
+      "archivo": "sesiones/_descargas/historia/ru-dgb-unam-mx-1413da6982.txt"
+    },
+    {
+      "id": "e2",
+      "fuente": "Universidad Nacional Autónoma de México, tesis de doctorado en Estudios Mesoamericanos «Comunidad sensorial: los tejidos entre los pobladores en San Antonio Aguas Calientes y Sololá, Guatemala» (Yuko Okura, 2019; en el comité tutor, Barbara Knoke de Arathoon, de la Universidad del Valle de Guatemala)",
+      "tipo": "texto",
+      "url": "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000785462/3/0785462.pdf",
+      "cita": "Asimismo, la faja de esta comunidad también se teje con la técnica de \"doble cara\": igual que el huipil, está lleno de diseños de pájaros y flores.",
+      "archivo": "sesiones/_descargas/historia/ru-dgb-unam-mx-1413da6982.txt"
+    },
+    {
+      "id": "e3",
+      "fuente": "Universidad Nacional Autónoma de México, tesis de doctorado en Estudios Mesoamericanos «Comunidad sensorial: los tejidos entre los pobladores en San Antonio Aguas Calientes y Sololá, Guatemala» (Yuko Okura, 2019; en el comité tutor, Barbara Knoke de Arathoon, de la Universidad del Valle de Guatemala)",
+      "tipo": "texto",
+      "url": "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000785462/3/0785462.pdf",
+      "cita": "Solamente las ancianas usan el traje hecho con la técnica de doble cara con los diseños de pájaros y flores diariamente.",
+      "archivo": "sesiones/_descargas/historia/ru-dgb-unam-mx-1413da6982.txt"
+    },
+    {
+      "id": "e4",
+      "fuente": "Universidad Nacional Autónoma de México, tesis de doctorado en Estudios Mesoamericanos «Comunidad sensorial: los tejidos entre los pobladores en San Antonio Aguas Calientes y Sololá, Guatemala» (Yuko Okura, 2019; en el comité tutor, Barbara Knoke de Arathoon, de la Universidad del Valle de Guatemala)",
+      "tipo": "texto",
+      "url": "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000785462/3/0785462.pdf",
+      "cita": "con los diseños geométricos, de pájaros y de flores en la parte del huipil, y las rayas en el corte; el huipil y el corte son muy coloridos",
+      "archivo": "sesiones/_descargas/historia/ru-dgb-unam-mx-1413da6982.txt"
+    },
+    {
+      "id": "e5",
+      "fuente": "Universidad Nacional Autónoma de México, tesis de doctorado en Estudios Mesoamericanos «Comunidad sensorial: los tejidos entre los pobladores en San Antonio Aguas Calientes y Sololá, Guatemala» (Yuko Okura, 2019; en el comité tutor, Barbara Knoke de Arathoon, de la Universidad del Valle de Guatemala)",
+      "tipo": "texto",
+      "url": "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000785462/3/0785462.pdf",
+      "cita": "la emplearon en las partes principales del huipil, que son hombros y pecho",
+      "archivo": "sesiones/_descargas/historia/ru-dgb-unam-mx-1413da6982.txt"
+    },
+    {
+      "id": "e6",
+      "fuente": "Universidad Nacional Autónoma de México, tesis de doctorado en Estudios Mesoamericanos «Comunidad sensorial: los tejidos entre los pobladores en San Antonio Aguas Calientes y Sololá, Guatemala» (Yuko Okura, 2019; en el comité tutor, Barbara Knoke de Arathoon, de la Universidad del Valle de Guatemala)",
+      "tipo": "texto",
+      "url": "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000785462/3/0785462.pdf",
+      "cita": "En vez de usar la forma original de letra V, introdujeron la rectangular y la curva (se parece a la letra M)",
+      "archivo": "sesiones/_descargas/historia/ru-dgb-unam-mx-1413da6982.txt"
+    },
+    {
+      "id": "e7",
+      "fuente": "Universidad Nacional Autónoma de México, tesis de doctorado en Estudios Mesoamericanos «Comunidad sensorial: los tejidos entre los pobladores en San Antonio Aguas Calientes y Sololá, Guatemala» (Yuko Okura, 2019; en el comité tutor, Barbara Knoke de Arathoon, de la Universidad del Valle de Guatemala)",
+      "tipo": "texto",
+      "url": "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000785462/3/0785462.pdf",
+      "cita": "introdujeron la tela pana, como le llaman en San Antonio: la tela de terciopelo, en la parte de cuello y brazos, especialmente en la segunda mitad de los años 80",
+      "archivo": "sesiones/_descargas/historia/ru-dgb-unam-mx-1413da6982.txt"
+    },
+    {
+      "id": "e8",
+      "fuente": "Universidad Nacional Autónoma de México, tesis de doctorado en Estudios Mesoamericanos «Comunidad sensorial: los tejidos entre los pobladores en San Antonio Aguas Calientes y Sololá, Guatemala» (Yuko Okura, 2019; en el comité tutor, Barbara Knoke de Arathoon, de la Universidad del Valle de Guatemala)",
+      "tipo": "texto",
+      "url": "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000785462/3/0785462.pdf",
+      "cita": "El primer tipo debe tejerse con \"guardas\", que es el nombre general de los diseños geométricos de la técnica de una cara.",
+      "archivo": "sesiones/_descargas/historia/ru-dgb-unam-mx-1413da6982.txt"
+    },
+    {
+      "id": "e9",
+      "fuente": "Universidad Nacional Autónoma de México, tesis de doctorado en Estudios Mesoamericanos «Comunidad sensorial: los tejidos entre los pobladores en San Antonio Aguas Calientes y Sololá, Guatemala» (Yuko Okura, 2019; en el comité tutor, Barbara Knoke de Arathoon, de la Universidad del Valle de Guatemala)",
+      "tipo": "texto",
+      "url": "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000785462/3/0785462.pdf",
+      "cita": "Esta pieza desapareció hace 60 años porque las sanantonieras adoptaron una faja más angosta que sostiene mejor el corte.",
+      "archivo": "sesiones/_descargas/historia/ru-dgb-unam-mx-1413da6982.txt"
+    },
+    {
+      "id": "e10",
+      "fuente": "Universidad Nacional Autónoma de México, tesis de doctorado en Estudios Mesoamericanos «Comunidad sensorial: los tejidos entre los pobladores en San Antonio Aguas Calientes y Sololá, Guatemala» (Yuko Okura, 2019; en el comité tutor, Barbara Knoke de Arathoon, de la Universidad del Valle de Guatemala)",
+      "tipo": "texto",
+      "url": "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000785462/3/0785462.pdf",
+      "cita": "a ningún poblador masculino con el traje, asimismo es difícil encontrar mujeres con el traje que tiene rasgos particulares de San Antonio.",
+      "archivo": "sesiones/_descargas/historia/ru-dgb-unam-mx-1413da6982.txt"
+    },
+    {
+      "id": "e11",
+      "fuente": "Universidad Nacional Autónoma de México, tesis de doctorado en Estudios Mesoamericanos «Comunidad sensorial: los tejidos entre los pobladores en San Antonio Aguas Calientes y Sololá, Guatemala» (Yuko Okura, 2019; en el comité tutor, Barbara Knoke de Arathoon, de la Universidad del Valle de Guatemala)",
+      "tipo": "texto",
+      "url": "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000785462/3/0785462.pdf",
+      "cita": "En el caso del traje de hombre, que consta de sombrero, capixay, banda (faja ancha) y calzón blanco, son piezas que ya no existen",
+      "archivo": "sesiones/_descargas/historia/ru-dgb-unam-mx-1413da6982.txt"
+    },
+    {
+      "id": "e12",
+      "fuente": "Universidad Nacional Autónoma de México, tesis de doctorado en Estudios Mesoamericanos «Comunidad sensorial: los tejidos entre los pobladores en San Antonio Aguas Calientes y Sololá, Guatemala» (Yuko Okura, 2019; en el comité tutor, Barbara Knoke de Arathoon, de la Universidad del Valle de Guatemala)",
+      "tipo": "texto",
+      "url": "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000785462/3/0785462.pdf",
+      "cita": "éste tiene que combinar con sandalias",
+      "archivo": "sesiones/_descargas/historia/ru-dgb-unam-mx-1413da6982.txt"
+    },
+    {
+      "id": "e13",
+      "fuente": "Universidad Nacional Autónoma de México, tesis de doctorado en Estudios Mesoamericanos «Comunidad sensorial: los tejidos entre los pobladores en San Antonio Aguas Calientes y Sololá, Guatemala» (Yuko Okura, 2019; en el comité tutor, Barbara Knoke de Arathoon, de la Universidad del Valle de Guatemala)",
+      "tipo": "texto",
+      "url": "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000785462/3/0785462.pdf",
+      "cita": "Las jóvenes de la mayor parte de San Antonio se ponen ropa occidental en la vida cotidiana.",
+      "archivo": "sesiones/_descargas/historia/ru-dgb-unam-mx-1413da6982.txt"
+    },
+    {
+      "id": "e14",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: lienzo de huipil (2005) 3-32162",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/30375ef4-4c48-4e1e-a074-0cb7b6a41358",
+      "cita": "54.8cm central panel is woven in double sided (or marcador) supplementary weft typical of San Antonio Aguas Calientes. The marcador designs include children, flowers, birds and what appear to be bunches of grapes as well as other animals.",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-f7bd73190d.txt"
+    },
+    {
+      "id": "e15",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: lienzo (2005) 3-32167",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/1d027ae0-1d25-43ca-906d-e75772892e64",
+      "cita": "Typical San Antonio Aguas Calientes style, back strap woven cotton panel of dark blue warp and ground cloth. The majority of the piece is woven in single sided supplementary weft geometric pattern in multiple colors. Central panel 17cm woven in typical double faced (marcador) pattern with flowers and birds in multiple colors.",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-22b4f262b9.txt"
+    },
+    {
+      "id": "e16",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: huipil 3-29957",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/16b0e0a0-e7a0-45e9-b3d0-f02b7beefbd5",
+      "cita": "Done in characteristic San Antonio style with horizontal bands of supp. weft brocading, separated by narrow bands called \"pepenado\"; the motifs are known as \"arco\", \"banderas\", \"jaspe\", \"pie de chucho\", \"ojos\" and \"moscas\" (Schevill). One side is open, head hole is a slit. Lower area has white \"moscas\" on a solid red background on one side only.",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-6eb1f0f746.txt"
+    },
+    {
+      "id": "e17",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: faja (2009) 3-32183",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/fc4523ef-d89c-473e-b92b-f87be5c783c4",
+      "cita": "Faja (cinta?), handwoven, cotton, mostly warp faced with stars and geometric designs.",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-a9e1129321.txt"
+    },
+    {
+      "id": "e18",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: tzute (2005) 3-32163",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/b7a57203-ccf6-4365-9534-29db56949cda",
+      "cita": "Entire piece, excluding selvage stripes, is marcador double sided supplementary weft. Designs include Quetzales, birds, other animals and multiple types of flowers and fruit.",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-f12e2fc10c.txt"
+    },
+    {
+      "id": "e19",
+      "fuente": "Penn Museum, colección en línea: huipil 2014-19-43",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/481809",
+      "cita": "Blouse on two panels of purple cotton groundcloth, sides sewn. Multicolored supplementary weft of diamond, zigzag, floral, and large dominant fruit designs. Silky blue band sewn around arm holes and neck hole.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-603e6d9b6a.txt"
+    },
+    {
+      "id": "e20",
+      "fuente": "Penn Museum, colección en línea: huipil 99-23-146",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/562344",
+      "cita": "Red ground, 2 panels hemmed. Weft brocading of geometric stripes in multicolors. Neck and arm holes finished with green velvet. Commercial trim around arm holes. Shoulders have floral design brocading.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-fb818b6e8d.txt"
+    },
+    {
+      "id": "e21",
+      "fuente": "Penn Museum, colección en línea: huipil (fragmento) 91-36-28",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/161902",
+      "cita": "Plain blue ground with supplementary brocading of flowers, birds, diamonds, S-shapes.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-690005e1b8.txt"
+    },
+    {
+      "id": "e22",
+      "fuente": "Penn Museum, colección en línea: corte 69-23-18",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/248563",
+      "cita": "Cotton, plain weave. Green on indigo warp with random weft stripes of indigo-white jaspe. Bush plant, chain, triangle, diamond and other motifs.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-c2d5329c4d.txt"
+    },
+    {
+      "id": "e23",
+      "fuente": "Penn Museum, colección en línea: corte (década de 1930) 91-36-30",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/235293",
+      "cita": "Blue and white S-shaped, diamond, and chevron patterns. Purple and green verical stripes.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-f6eb193435.txt"
+    },
+    {
+      "id": "e24",
+      "fuente": "Penn Museum, colección en línea: faja 99-23-91",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/390468",
+      "cita": "Sash with white ground and blue edging and braided fringe. Twelve repeated strawberry designs on one end followed by a white space, then nineteen repeated pink and purple berry designs on the other end.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-49bb4f9f18.txt"
+    },
+    {
+      "id": "e25",
+      "fuente": "Penn Museum, colección en línea: cinta de pelo 70-13-77",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/228285",
+      "cita": "Hair band made of store bought rayon taffeta, hemmed by machine. Yellow. Worn braided into hair.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-aa8f82150b.txt"
+    },
+    {
+      "id": "e26",
+      "fuente": "Prensa Libre, «La esencia del café en el tejido está en exposición», piezas del Museo Ixchel del Traje Indígena (16 de octubre de 2015)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/la-esencia-del-cafe-en-el-tejido/",
+      "cita": "Su’t de dos lienzos tejido en telar de cintura, con diseños geométricos, antropomorfos y zoomorfos. Fue elaborado alrededor del año 1940.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-0edbd8f5bd.txt"
+    },
+    {
+      "id": "e27",
+      "fuente": "Pitt Rivers Museum (Universidad de Oxford), blog de colecciones: «The Huipil of San Antonio Aguas Calientes», Dai Williams (2 de octubre de 2014)",
+      "tipo": "texto",
+      "url": "https://pittrivers-object.blogspot.com/2014/10/the-huipil-of-san-antonio-aguas.html",
+      "cita": "the velvet trim that was once applied to the neck and arm openings has been removed",
+      "archivo": "sesiones/_descargas/historia/pittrivers-object-blogspot-com-5600a2990f.txt"
+    },
+    {
+      "id": "e31",
+      "fuente": "Penn Museum, colección en línea: banda 70-13-74",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/331493",
+      "cita": "Cotton belt, warp faced. Stripes of purple, green, indigo, red and yellow with loose fringe.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-6694ed21e6.txt"
+    },
+    {
+      "id": "e28",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Huipil,_skirt,_and_belt,_Kaqchikel_Maya,_San_Antonio_Aguas_Calientes,_late_20th_century,_cotton_and_synthetic_-_Textile_Museum_of_Canada_-_DSC01279.JPG",
+      "autor": "Daderot",
+      "licencia": "CC0",
+      "archivo": "sesiones/_descargas/personajes/san_antonio_aguas_calientes_mujer/01_conjunto_tmc.jpg",
+      "se_ve": "Título en Commons: «Huipil, skirt, and belt, Kaqchikel Maya, San Antonio Aguas Calientes, late 20th century, cotton and synthetic - Textile Museum of Canada»; foto del 4 de julio de 2013. Maniquí sin cabeza con el conjunto completo, de frente. Huipil de dos lienzos con abertura en V al frente, cubierto por completo de franjas horizontales: arriba, en los hombros, una franja de flores; una franja angosta de zigzag menudo verde y rosado; una franja ancha de zigzag grande («llamas») en rosado, amarillo, azul, morado, naranja y negro; y en el pecho la franja más ancha, de doble cara, con dos pájaros azules grandes enfrentados, rosas amarillas y rosadas, flores moradas y hojas verdes sobre fondo rojo rosado. Es ancho: se abre hacia los lados hasta la altura del codo. Va metido en el corte. Faja ancha (cerca de un palmo) de fondo verde con rosas rosadas y rojas, flores moradas y pájaros de alas azules y cabeza amarilla y naranja, del mismo tejido de doble cara. Corte hasta el tobillo, de rayas verticales angostas y parejas en verde limón, verde esmeralda, morado, azul rey y negro, con rayas de jaspe blanco y negro y de jaspe amarillo intercaladas; envuelto, con el borde del traslape al frente, del lado izquierdo de quien lo lleva."
+    },
+    {
+      "id": "e29",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Huipil_San_Antonio_Aguas_Calientes_Front_3.JPG",
+      "autor": "Hubertl",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/san_antonio_aguas_calientes_mujer/03_huipil_frente.jpg",
+      "se_ve": "Descripción en Commons: «Huipil from San Antonio Aguas Calintes, Sacatepéquez, Guatemala. [...] This huipil is a piece for everyday use. [...] floral and fish motifs. This huipil has a size of 72 x 124 cm, consisting of two, each 36 cm wide pieces. [...] A high quality piece emerged in mid 1980th». Huipil sin cortar, extendido y colgado de una vara: dos lienzos de fondo morado unidos al centro. Las dos puntas (lo que queda abajo, metido en el corte) son lisas, moradas. Todo lo demás son franjas horizontales: franjas angostas geométricas (rombos, barras de colores, zigzag menudo) y franjas anchas de zigzag grande en rojo, azul, verde, amarillo, rosado y negro, que enmarcan tres franjas anchas de doble cara con peces rojos y amarillos, pájaros azules, rosas rojas, racimos de uvas lilas y hojas sobre fondo verde."
+    },
+    {
+      "id": "e30",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Huipil_San_Antonio_Aguas_Calientes_Backside.JPG",
+      "autor": "Hubertl",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/san_antonio_aguas_calientes_mujer/04_huipil_reverso.jpg",
+      "se_ve": "Descripción en Commons: la misma pieza de uso diario (mediados de la década de 1980) vista por el revés: «The particularity of the weaving technique can be seen from the backside, which is identical to the front». Por el revés, las tres franjas de peces, pájaros, flores y uvas se ven iguales que por el derecho (doble cara), mientras que las franjas geométricas casi no se ven sobre el fondo morado (una cara)."
+    }
+  ],
+  "no_verificado": [
+    "Cuántas mujeres lo llevan a diario: la tesis de la UNAM (trabajo de campo de 2014 a 2017) dice que solo las ancianas usan todos los días el traje de doble cara con pájaros y flores (e3), que las jóvenes visten ropa occidental (e13) y que muchas de las que usan traje llevan blusas de Nebaj o de fábrica y cortes de otros pueblos. El personaje representa el traje propio, que hoy es sobre todo de mujeres mayores y de fiesta.",
+    "Una foto con licencia libre de una mujer de San Antonio con el traje puesto: no hay ninguna en Commons. Las tres fotos son de piezas de museo o de colección (un maniquí y un huipil extendido); cómo cae sobre el cuerpo se deduce del maniquí.",
+    "Los nombres en kaqchikel de las piezas: la tesis solo da el de la banda antigua (k'am o k'atri', con grafía dudosa en el texto).",
+    "El ancho en centímetros de la faja de doble cara: «cerca de un palmo» sale de la foto del maniquí; las fajas medidas en museos son de otro tipo (5.25 cm la del Penn Museum; 3.8 cm la del Hearst 3-32183, que la propia ficha duda si es faja o cinta: e17).",
+    "El color del fondo más común hoy: los museos tienen azul oscuro, rojo, corinto y morado; la tesis solo dice «colores muy intensos».",
+    "Cómo se envuelve el corte (cuántas vueltas, hacia qué lado): solo se ve un borde vertical al frente en el maniquí (e28).",
+    "El su't o tzute: existe como pieza (Museo Ixchel, «Pieza del mes» de mayo de 2025, MI-02250; un su't de 1940 de dos lienzos con diseños geométricos, antropomorfos y zoomorfos, e26; un tzute de 2005 todo en doble cara, de 109.5 por 89 cm, e18), pero ninguna fuente consultada dice si la mujer lo lleva a diario ni cómo (en la cabeza, al hombro o para cargar). No se dibuja.",
+    "Dos fotos de Commons del Textile Museum of Canada con los títulos «Huipil, Kaqchikel Maya, San Antonio Aguas Calientes, mid 20th century» (DSC01282) y «Headcloth, su't, [...] mid 20th century» (DSC01284) no se usaron: por lo que muestran, los títulos parecen estar cruzados (la primera es un paño oscuro de rayas rojas con figuritas sueltas; la segunda, una prenda de franjas con las puntas lisas como un huipil).",
+    "La cinta del pelo: el Penn Museum tiene una cinta amarilla de tafetán comprado, «worn braided into hair» (70-13-77, e25), y otra tejida de 275 cm (70-13-76); son piezas de hacia 1970, sin foto ni fuente actual. No se dibuja.",
+    "El calzado: la tesis dice que el traje «tiene que combinar con sandalias» (e12); no hay foto ni segunda fuente que diga cómo son.",
+    "El huipil «original» solo de guardas (sin franjas de doble cara), que los pobladores también reconocen como propio (e8): queda documentado, pero el personaje lleva el de pájaros y flores.",
+    "Lo ceremonial o de cofradía (sobrehuipil, su't de ceremonia): la tesis lo describe para Sololá, no para San Antonio; queda fuera de esta ficha.",
+    "El traje del hombre: ya no existe en uso; la tesis no encontró a ningún hombre con él y dice que sus piezas (sombrero, capixay, banda y calzón blanco) «ya no existen» (e10, e11)."
+  ],
+  "estado": "verificada"
+}

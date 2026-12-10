@@ -1,0 +1,338 @@
+{
+  "id": "patzun_mujer",
+  "titulo": "Mujer kaqchikel de Patzún (Chimaltenango)",
+  "grupo": "pueblo",
+  "pueblo": "Patzún",
+  "departamento": "Chimaltenango",
+  "comunidad_linguistica": "kaqchikel",
+  "quien": "mujer",
+  "uso": "diario",
+  "vigencia": "El Museo Ixchel lo presenta en 2025 como «Traje de uso diario» y dice que hoy el bordado del cuello es más grande y se ve «en la cotidianidad» (e4, e6). Fotos del 13 de abril de 2020 tomadas en Patzún muestran a una mujer joven con huipil rojo de listas, delantal y corte negro (e21), y una de 2018 en la municipalidad, a una mujer con el huipil rojo de flores grandes (e23).",
+  "piezas": [
+    {
+      "pieza": "huipil",
+      "nombre_local": "",
+      "descripcion": "Blusa rectangular de dos lienzos tejidos en telar de cintura y unidos al centro, delante y detrás, por una randa bordada a mano que se ve como una línea vertical de colores del cuello al ruedo. Es mucho más ancho que largo: de 57 a 62 cm de largo por 96 a 118 cm de ancho en casi todas las piezas del Penn Museum (una mide 74 cm de ancho), así que la tela cae sobre los brazos hasta cerca del codo y las listas quedan horizontales sobre el brazo (foto de 2020). Se lleva metido dentro del corte. CONFIRMADO: fondo rojo con grupos de listas finas de colores hechas desde la urdimbre (verticales en el cuerpo) y cuello redondo rodeado de bordado a mano. El bordado del cuello cambió: el tradicional es una media luna o collar de bandas concéntricas con puntas en forma de hoja o pluma hacia fuera («sol»); hoy es más grande y sobre todo de flores, y se usa a diario y en lo ceremonial. No confundir con el sobrehuipil ni con el velo de cofradía, que son otras prendas.",
+      "colores": [
+        {
+          "donde": "fondo",
+          "color": "rojo (de rojo vivo a corinto)"
+        },
+        {
+          "donde": "listas de urdimbre",
+          "color": "azul, verde, amarillo y blanco; también naranja y morado"
+        },
+        {
+          "donde": "randa central y de los costados",
+          "color": "multicolor: morado, amarillo y rosado, o azul, verde y amarillo"
+        },
+        {
+          "donde": "bordado del cuello",
+          "color": "multicolor: rosado, fucsia, morado, azul en varios tonos, amarillo, naranja, verde y blanco"
+        },
+        {
+          "donde": "aplicación al borde del cuello (piezas de museo)",
+          "color": "tela verde o añil"
+        }
+      ],
+      "motivos": [
+        "grupos de listas finas repartidos a todo lo ancho, separados por tramos de rojo liso: de doce a veinte grupos según la pieza",
+        "cuello redondo; en algunas piezas con una abertura corta al frente",
+        "bordado tradicional del cuello: bandas concéntricas de rombos, triángulos, flores y aves, con una orla de puntas triangulares (hojas o plumas) hacia fuera y una media luna de tela al centro, delante y detrás",
+        "bordado de hoy: flores grandes y hojas alrededor del cuello, que llenan el pecho y siguen sobre los hombros",
+        "randa vertical bordada al centro del pecho y de la espalda, y en los costados"
+      ],
+      "evidencia": [
+        "e1",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e16",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e23"
+      ]
+    },
+    {
+      "pieza": "corte",
+      "nombre_local": "corte",
+      "descripcion": "Falda envolvente tejida en telar de pie que se enrolla en el cuerpo y se sujeta con la faja. El Museo Ixchel describe el del traje de uso diario como de fondo negro con una cuadrícula de hilos blancos; el del Penn Museum (116 cm de alto por 336 cm de largo) es de jaspe doble en añil, blanco, verde y amarillo. En las fotos de 2020 es negro o azul muy oscuro y llega al menos a media pantorrilla (la foto corta ahí); en la de 1963, de jaspe azul oscuro, verde y blanco.",
+      "colores": [
+        {
+          "donde": "fondo (Museo Ixchel y fotos de 2020)",
+          "color": "negro o azul muy oscuro"
+        },
+        {
+          "donde": "cuadrícula (Museo Ixchel)",
+          "color": "blanco"
+        },
+        {
+          "donde": "corte de jaspe (Penn Museum y foto de 1963)",
+          "color": "añil, blanco, verde y amarillo"
+        }
+      ],
+      "motivos": [
+        "cuadrícula de líneas blancas finas sobre el fondo negro, en trama y urdimbre",
+        "en las fotos de 2020 la cuadrícula no se distingue: el corte se ve negro, en una con una randa horizontal roja que une los lienzos",
+        "variante de jaspe doble: dibujo menudo en añil, blanco y verde"
+      ],
+      "evidencia": [
+        "e2",
+        "e11",
+        "e20",
+        "e21",
+        "e22"
+      ]
+    },
+    {
+      "pieza": "faja",
+      "nombre_local": "faja",
+      "descripcion": "Banda roja tejida en telar de cintura, con listas finas de urdimbre amarillas y negras en las orillas y al centro, y tramos de brocado geométrico de colores; las puntas terminan en flecos. Mide de 5.6 a 9 cm de ancho por 142 a 170 cm de largo en las piezas del Penn Museum (11 cm por 184 cm la de 1936 del Hearst). Dos museos la describen igual (Museo Ixchel y Penn Museum), pero NO hay foto con licencia libre donde se vea: en las fotos de uso la tapan el delantal o un suéter.",
+      "colores": [
+        {
+          "donde": "fondo",
+          "color": "rojo"
+        },
+        {
+          "donde": "listas de urdimbre",
+          "color": "amarillo y negro"
+        },
+        {
+          "donde": "brocado",
+          "color": "multicolor («rainbow colors»)"
+        }
+      ],
+      "motivos": [
+        "franjas de brocado de 2.5 a 3.5 cm con zigzag, triángulos y rectángulos",
+        "el brocado cubre un extremo (77 cm en una pieza) o cerca de dos tercios del largo; en algunas, figuras de animales"
+      ],
+      "evidencia": [
+        "e6",
+        "e12",
+        "e13",
+        "e14",
+        "e17"
+      ]
+    }
+  ],
+  "evidencia": [
+    {
+      "id": "e1",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (26 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-patzun-chimaltenango/",
+      "cita": "El huipil de este traje está formado por dos lienzos tejidos en telar de cintura que se unen por medio de una colorida randa bordada a mano. El diseño intercala líneas rojas con franjas de colores, logradas desde el urdido. El cuello redondo está decorado con bordados de flores multicolores.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-fa3c9d0977.txt"
+    },
+    {
+      "id": "e2",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (26 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-patzun-chimaltenango/",
+      "cita": "El corte se teje en telar de pie, mediante el cual con hilos blancos en trama y urdimbre se crea un patrón de cuadrícula sobre el fondo negro.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-fa3c9d0977.txt"
+    },
+    {
+      "id": "e3",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (26 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-patzun-chimaltenango/",
+      "cita": "El su’t está elaborado de dos lienzos de similar patrón que el huipil, unido por una randa bordada a mano. El cabello se trenza con una cinta de tela comercial.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-fa3c9d0977.txt"
+    },
+    {
+      "id": "e4",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (26 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-patzun-chimaltenango/",
+      "cita": "Comunidad lingüística: kaqchikel Traje de uso diario El huipil de fondo rojo tiene líneas que combinan varios colores, y alrededor del cuello redondo tiene bordados hechos a mano con figuras geométricas y, sobre todo, florales.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-fa3c9d0977.txt"
+    },
+    {
+      "id": "e5",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (26 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-patzun-chimaltenango/",
+      "cita": "Tradicionalmente, tiene motivos en forma de hoja, que podrían tener un vínculo con los adornos de hoja de pacaya que se utilizan para adornar los arcos por los que pasa el Corpus Christi en procesión, que es una de las festividades más importantes del poblado.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-fa3c9d0977.txt"
+    },
+    {
+      "id": "e6",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (26 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-patzun-chimaltenango/",
+      "cita": "En la actualidad, los tamaños de los diseños alrededor del cuello han aumentado y no solo se aprecian en la cotidianidad sino también en usos ceremoniales. La faja también es roja con diseños geométricos en diversos colores.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-fa3c9d0977.txt"
+    },
+    {
+      "id": "e7",
+      "fuente": "Penn Museum, colección en línea: huipil 99-23-8",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/390385",
+      "cita": "Huipil of two panels joined with a purple, yellow and pink randa. Red background with blue, green, white and yellow stripes. Round neck with green applique and embroidery in three shades of blue, pink, yellow and white.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-b6fe207499.txt"
+    },
+    {
+      "id": "e8",
+      "fuente": "Penn Museum, colección en línea: huipil 2014-19-27",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/481793",
+      "cita": "Blouse on red cotton groundcloth with vertical stripes of predominantly blue and green. Side and central seams embroidered. Neck area embellished with multicolored floral and animlal embroidery, with feather designs pointing outwards from neck.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-c5c27f18a8.txt"
+    },
+    {
+      "id": "e9",
+      "fuente": "Penn Museum, colección en línea: huipil 69-23-1",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/171260",
+      "cita": "Red cotton with narrow stripes of green, blue, white and orange, warp faced weave, two breadths, narrow multicolored randa, concentric bands of embroidery around neck 28cm deep, rainbow colors, diamond, triangle, flower and bird motifs, narrow band of green applique around neck and 5cm pendants front and back both embroidered.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-339cdb34af.txt"
+    },
+    {
+      "id": "e10",
+      "fuente": "Penn Museum, colección en línea: huipil 99-23-7A",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/390384",
+      "cita": "Red cotton background with blue, green, and yellow warp stripes. Two panels joined with a blue, green and yellow randa. Round neck with slit embroidered. Yoke and armholes embroidered with multiple colors.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-74a2b6475f.txt"
+    },
+    {
+      "id": "e11",
+      "fuente": "Penn Museum, colección en línea: corte 99-23-6",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/390383",
+      "cita": "Corte made of woven cotton in indigo, white, green and yellow. Double ikat design",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-3cc30b0c52.txt"
+    },
+    {
+      "id": "e12",
+      "fuente": "Penn Museum, colección en línea: faja 69-23-2",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/164251",
+      "cita": "Belt of red cotton with narrow black and yellow pin stripes. Warp faced weave. 77cm at one end made up of bands of single faced brocade in geometric motifs based on zigzag, triangles and rectangles. Bands 2.5-3.5cm deep. Rainbow colors used. Goes with 69-23-1.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-c1e057359f.txt"
+    },
+    {
+      "id": "e13",
+      "fuente": "Penn Museum, colección en línea: faja 85-2-149",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/23147",
+      "cita": "Woman's belt. Red cotton with narrow border stripes and center stripe. Ten vertical brocaded stripes in various geometric designs. Ends fringed.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-12eb50533e.txt"
+    },
+    {
+      "id": "e14",
+      "fuente": "Penn Museum, colección en línea: faja 99-23-7B",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/390503",
+      "cita": "Red ground with yellow and black warp stripes. Brocading along roughly 2/3 of the surface in geometric and animal designs in multiple colors. Both ends fringed.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-6a5cc92901.txt"
+    },
+    {
+      "id": "e15",
+      "fuente": "Penn Museum, colección en línea: huipil de boda 2004-21-9",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/375313",
+      "cita": "Red wedding blouse/huipil with mulit-colored vertical stripes (green, yellow, white, blue); loosely woven seams of blue and green up each side and center of garment; collar embroidered with large leaf and floral motif(pink, purple, gray, blue).",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-f1a7829d2d.txt"
+    },
+    {
+      "id": "e16",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: huipil 3-29997",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/fdeb1547-bc36-4673-b96f-85314c59e8ea",
+      "cita": "Bands of multicolored warp stripes on a red background; Neckline has an embroidered color of four radiating circles done in triangular or feather motif, which is typical of the older styles of this town.",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-6f1b18f100.txt"
+    },
+    {
+      "id": "e17",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: faja (1936) 3-28196",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/afd1150b-ee57-4ac6-84a2-c8401f1588be",
+      "cita": "Belt Materials: Cotton, silk Technique: Warp faced, brocaded Colors: Varicolored",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-0ce58e855a.txt"
+    },
+    {
+      "id": "e18",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Huipil,_Kaqchikel_Maya,_Patzun,_view_1,_late_20th_to_early_21st_century,_cotton_and_synthetic_-_Textile_Museum_of_Canada_-_DSC01428.JPG",
+      "autor": "Daderot",
+      "licencia": "CC0",
+      "archivo": "sesiones/_descargas/personajes/patzun_mujer/03_huipil_tmc_vista1.jpg",
+      "se_ve": "Título en Commons: «Huipil, Kaqchikel Maya, Patzun, view 1, late 20th to early 21st century, cotton and synthetic - Textile Museum of Canada»; foto del 4 de julio de 2013. Huipil extendido en una vara, de frente. Rectángulo mucho más ancho que largo, de dos lienzos unidos al centro por una randa vertical bordada de colores (verde, rojo, rosado, amarillo) que baja del cuello al ruedo. Fondo rojo oscuro (corinto). De arriba abajo corren doce o trece grupos de listas finas de colores (blanco, azul, verde, amarillo, morado), cada grupo de unos tres dedos de ancho y separado del siguiente por un tramo liso de rojo algo más ancho. Cuello redondo con un bordado grande en media luna que ocupa cerca de la mitad del ancho del pecho: tres bandas concéntricas de casillas y círculos con una figura dentro (rosado, verde, amarillo, azul, naranja, morado), rodeadas por una orla de puntas triangulares como hojas o plumas que apuntan hacia fuera. Flecos cortos de colores en el ruedo, al final de cada grupo de listas."
+    },
+    {
+      "id": "e19",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Gestreepte_rode_huipil_met_geborduurde_nekopening-_Stichting_Nationaal_Museum_van_Wereldculturen_-_RV-5072-288.jpg",
+      "autor": "Nationaal Museum van Wereldculturen (autor de la pieza desconocido)",
+      "licencia": "CC BY-SA 3.0",
+      "archivo": "sesiones/_descargas/personajes/patzun_mujer/01_huipil_wereldculturen.jpg",
+      "se_ve": "Descripción del museo en Commons (en neerlandés), pieza RV-5072-288, anterior a 1980, de 60 por 123 cm: el color principal es rojo con listas angostas agrupadas a lo largo (azul, amarillo, rojo, blanco y verde), y los huipiles listados de Patzún se reconocen por el bordado de seda alrededor del cuello, en forma de sol, y por las medias lunas de tela añil al centro del cuello, delante y detrás. Huipil extendido: fondo rojo vivo con unos veinte grupos de listas finas (naranja, blanco y verde) a todo lo ancho; cuello redondo con dos anillos de triángulos bordados en rosado, morado, turquesa, amarillo y negro, cuyas puntas forman una estrella o sol; una randa vertical rosada y verde baja del cuello al ruedo por el centro."
+    },
+    {
+      "id": "e20",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Niñas_de_la_escuela_indígena.jpg",
+      "autor": "Municipio de Patzún",
+      "licencia": "Dominio público",
+      "archivo": "sesiones/_descargas/personajes/patzun_mujer/08_ninas_1963.jpg",
+      "se_ve": "Descripción en Commons: «foto de niñas en 1963», subida por la Municipalidad de Patzún, en las categorías «Patzún» y «Huipil - Patzún, Chimaltenango». Unas quince niñas sentadas, del pecho para arriba. Todas llevan huipil rojo con grupos de listas finas verticales (blanco, morado, amarillo), ancho, que cubre el brazo hasta cerca del codo; bajo el cuello redondo, un bordado pequeño en media luna con puntas de colores (amarillo, verde, blanco, azul) sobre tela oscura, y una randa vertical al centro del pecho. Collares de varias vueltas de cuentas turquesa, azules o rojas. Donde se ve la falda, es un corte de jaspe azul oscuro, verde y blanco en dibujo menudo. Pelo partido al medio y recogido atrás, sin tocado."
+    },
+    {
+      "id": "e21",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Moises_giving_food_supplies_-_Patzun_Guatemala_01.jpg",
+      "autor": "amslerPIX",
+      "licencia": "CC BY 2.0",
+      "archivo": "sesiones/_descargas/personajes/patzun_mujer/04_familia_2020_01.jpg",
+      "se_ve": "Título en Commons: «Moises giving food supplies - Patzun Guatemala 01»; tomada el 13 de abril de 2020. Una mujer joven de pie, de la cabeza a las espinillas. Huipil rojo vivo con listas finas verticales muy separadas (naranja, morado y azul); las mangas son el ancho de la tela, que cae hasta arriba del codo, con las listas en horizontal sobre el brazo. Cuello redondo con un ribete de cuentas oscuras y sin bordado grande. Metido en la cintura. Encima, un delantal de tela de cuadros multicolor (verde, rosado, morado) con bordado de cuentas en la pretina y en el ruedo, hasta media pantorrilla. Bajo el delantal asoma el corte: negro liso a la vista, con una randa horizontal roja. Pelo recogido atrás, sin tocado. No se ven los pies."
+    },
+    {
+      "id": "e22",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Moises_giving_food_supplies_-_Patzun_Guatemala_02.jpg",
+      "autor": "amslerPIX",
+      "licencia": "CC BY 2.0",
+      "archivo": "sesiones/_descargas/personajes/patzun_mujer/05_familia_2020_02.jpg",
+      "se_ve": "Título en Commons: «Moises giving food supplies - Patzun Guatemala 02»; tomada el 13 de abril de 2020. Una mujer de pie, de la cabeza a las rodillas. Huipil de fondo oscuro (negro) con un bordado grande de flores fucsia y rosadas que rodea el cuello y cubre hombros y pecho, y flores sueltas en la manga. Delantal de cuadros rojos con bordado calado. El corte, a los lados del delantal, es negro o azul muy oscuro; se adivinan líneas claras finas en vertical (pueden ser pliegues). Pelo recogido en una cola."
+    },
+    {
+      "id": "e23",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Reunión_al_finalizar_la_editatón.jpg",
+      "autor": "Jotzun",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/patzun_mujer/07_editaton_reunion_2018.jpg",
+      "se_ve": "Descripción en Commons: «Editatón 29 de septiembre en el Centro Comunitario Digital de la Municipalidad de Patzún, con 15 participantes» (2018); la descripción nombra el lugar, no a la mujer. Una mujer sentada entre dos hombres. Huipil rojo, ancho, que cubre el brazo hasta arriba del codo; alrededor del cuello, una franja de listas y figuras geométricas (verde, azul, amarillo) y debajo un bordado grande de flores rosadas y fucsia con hojas verdes que llena el pecho y sigue sobre los hombros. Corte de cuadros de jaspe multicolor (morado, verde, rojo, naranja, azul). Pelo recogido atrás, sin tocado. Un suéter negro sobre las piernas tapa la cintura."
+    }
+  ],
+  "no_verificado": [
+    "La faja a la vista: tiene dos museos que la describen con color, medidas y dibujo (e6, e12, e13, e14), pero ninguna foto con licencia libre donde se vea puesta ni extendida. Es lo único que deja la ficha en «parcial».",
+    "Una foto de frente y de cuerpo entero de una mujer de Patzún con el huipil de cuello bordado: las de 2020 muestran un huipil rojo sin bordado grande (e21) y otro de fondo negro (e22); la de 2018 muestra el rojo de flores grandes, pero su descripción nombra el lugar y no a la mujer (e23).",
+    "El huipil de fondo negro con flores fucsia de la foto de 2020 (e22) y el rojo sin bordado en el cuello, con ribete de cuentas (e21): se ven en fotos tomadas en Patzún, pero ninguna fuente escrita los describe como variantes del pueblo. No se dibujan.",
+    "El corte de cuadros de jaspe multicolor de la foto de 2018 (e23): no coincide con el negro de cuadrícula blanca ni con el jaspe añil de los museos; ninguna fuente lo da como de Patzún.",
+    "El largo exacto del corte y cómo se envuelve: la foto de 2020 corta a media pantorrilla; el del Penn Museum mide 116 cm de alto.",
+    "El delantal: se ve en las dos fotos de 2020 (del mismo fotógrafo, el mismo día), de cuadros y con bordado de cuentas; ninguna fuente escrita lo menciona como parte del traje. No se dibuja.",
+    "El su't (dos lienzos del mismo patrón que el huipil, unidos por una randa) y la cinta de tela comercial con la que se trenza el pelo: los nombra solo el Museo Ixchel (e3); no hay segunda fuente ni foto, y en las fotos de 1963, 2018 y 2020 el pelo va recogido atrás sin cinta visible. No se dibujan.",
+    "El calzado: no se ve en ninguna foto y ninguna fuente escrita lo menciona.",
+    "Los collares de cuentas turquesa y rojas: se ven solo en la foto de 1963 (e20).",
+    "Los nombres en kaqchikel de las piezas, salvo su't.",
+    "Cuántas vueltas da la faja y cómo se remata.",
+    "Lo ceremonial y de cofradía queda fuera: el sobrehuipil (Penn Museum 2002-19-10), el velo o tapado blanco de capitana de cofradía (Penn Museum 98-23-5; también en el Textile Museum of Canada), el huipil de cofradía de 1940 a 1950 (Hearst 3-29619), el huipil de boda (e15) y los huipiles «for ceremonial purposes» de mediados del siglo XX fotografiados en Commons por Hubertl.",
+    "El traje del hombre: ninguna fuente consultada dice si sigue en uso diario en Patzún; no se investigó más."
+  ],
+  "estado": "parcial"
+}

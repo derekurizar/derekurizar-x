@@ -421,6 +421,23 @@
    "parcial_aprobado": "Usuario, 2026-12-10: «no los dejes fuera». El huipil y el corte están descritos por museo con piezas de 1950–1970 (el huipil de diario de hoy no está claro); la faja queda oculta y no se dibuja; calzado y peinado, genéricos."
   },
   {
+   "tipo": "san_antonio_aguas_calientes_mujer",
+   "grupo": "pueblo",
+   "cuando": "una anciana kaqchikel de San Antonio Aguas Calientes con su traje (hoy a diario solo lo usan las ancianas)",
+   "alto_m": 1.47,
+   "contiene": [
+    "huipil rojo en franjas: pájaros y rosas de doble cara, guardas de zigzag y rombos",
+    "parte baja lisa con puntos blancos y cuello en V con ribete verde",
+    "corte de rayas verticales angostas con jaspe",
+    "faja ancha verde con rosas",
+    "pelo cano en trenza y sandalias"
+   ],
+   "traje": "san_antonio_aguas_calientes_mujer",
+   "titulo": "Mujer kaqchikel de San Antonio Aguas Calientes (Sacatepéquez)",
+   "estado": "verificada",
+   "solo_si": "la voz o el lugar son San Antonio Aguas Calientes (Sacatepéquez)"
+  },
+  {
    "tipo": "san_juan_sacatepequez_mujer",
    "grupo": "pueblo",
    "cuando": "una mujer kaqchikel de San Juan Sacatepéquez con su traje de diario; solo cuando la voz o el lugar son San Juan",
@@ -436,6 +453,23 @@
    "titulo": "Mujer kaqchikel de San Juan Sacatepéquez (Guatemala)",
    "estado": "verificada",
    "solo_si": "la voz o el lugar son San Juan Sacatepéquez"
+  },
+  {
+   "tipo": "santa_catarina_palopo_mujer",
+   "grupo": "pueblo",
+   "cuando": "una mujer kaqchikel de Santa Catarina Palopó con su traje azul de diario; solo cuando la voz o el lugar son ese pueblo",
+   "alto_m": 1.6,
+   "contiene": [
+    "huipil azul de brocado geométrico denso en franjas, cuello de triángulos rojos",
+    "corte negro de columnas de figuritas de colores",
+    "faja turquesa brocada",
+    "tocado: paño torcido enrollado con el pelo, anudado al frente",
+    "sandalias"
+   ],
+   "traje": "santa_catarina_palopo_mujer",
+   "titulo": "Mujer kaqchikel de Santa Catarina Palopó (Sololá)",
+   "estado": "verificada",
+   "solo_si": "la voz o el lugar son Santa Catarina Palopó (Sololá)"
   },
   {
    "tipo": "santiago_atitlan_mujer",

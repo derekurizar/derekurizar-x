@@ -1,0 +1,449 @@
+{
+  "id": "santa_catarina_palopo_mujer",
+  "titulo": "Mujer kaqchikel de Santa Catarina Palopó (Sololá)",
+  "grupo": "pueblo",
+  "pueblo": "Santa Catarina Palopó",
+  "departamento": "Sololá",
+  "comunidad_linguistica": "kaqchikel",
+  "quien": "mujer",
+  "uso": "diario",
+  "vigencia": "El Museo Ixchel presenta en febrero de 2026 la indumentaria de Santa Catarina Palopó como de «uso cotidiano» y registra sus cambios recientes (e10, e14). El Hearst Museum cataloga como prenda diaria («2.1 Daily Garb») huipiles azules y fajas comprados en el pueblo entre 2000 y 2011 (e2, e4, e5, e6, e15 a e17). Fotos de 2019 y de 2021 muestran a mujeres del pueblo con huipil azul, corte oscuro y paño enrollado en la cabeza (e24, e25, e26). El huipil pasó del rojo al azul en la década de 1970 (e1, e9).",
+  "piezas": [
+    {
+      "pieza": "huipil",
+      "nombre_local": "",
+      "descripcion": "Blusa rectangular de tres lienzos tejidos en telar de cintura y cosidos a lo largo, con abertura para la cabeza y los costados cerrados. Mide de 61 a 78 cm de largo por 74 a 95 cm de ancho en las piezas de 2000 a 2011 del Hearst Museum: es más ancho que largo, así que la tela cae sobre los hombros y forma una manga corta hasta arriba del codo (fotos de 2019 y 2021). Se lleva metido dentro del corte. CONFIRMADO el cambio de color: el huipil de hoy es de fondo azul (de azul oscuro o negro a azul cobalto y turquesa), cubierto casi por completo de brocado geométrico denso de una cara en el que dominan el azul y el verde; el de antes era de fondo rojo y de rayas rojas y blancas con figuras sueltas. El paso del rojo al azul fue en la década de 1970 (dos fuentes: Hearst y ReVista de Harvard); el rojo lo usan todavía sobre todo las mujeres mayores, y el Museo Ixchel presenta en 2026 el conjunto rojo como «uso cotidiano». Aquí se describe el azul de hoy; el rojo no se dibuja en este personaje.",
+      "colores": [
+        {
+          "donde": "fondo (urdimbre), piezas de 2000 a 2011",
+          "color": "azul, azul oscuro o negro, con listas finas de urdimbre en turquesa, azul claro, verde o negro"
+        },
+        {
+          "donde": "fondo tal como se ve puesto (fotos de 1996, 2019 y 2021)",
+          "color": "azul cobalto a turquesa oscuro; el brocado lo tapa casi todo"
+        },
+        {
+          "donde": "brocado",
+          "color": "sobre todo azul y verde (azul rey, turquesa, verde), con morado y toques de rosado, rojo y naranja"
+        },
+        {
+          "donde": "cuello y bocamangas",
+          "color": "bordado o puntadas rojas (piezas de 2000 y 2011) o negras (2009); en las fotos, ribete morado (1996 y 2021), orilla blanca bordada (2019) o hilera de cuentas (2021)"
+        },
+        {
+          "donde": "costuras entre lienzos (pieza de 2000)",
+          "color": "hilo lavanda"
+        }
+      ],
+      "motivos": [
+        "brocado geométrico denso en franjas horizontales que cubren pecho, espalda y hombros: zigzag (la «huella» u ola), rombos y franjas onduladas que la tejedora llama serpientes",
+        "figuras entre las franjas: mariposas, venados, gatos de monte, quetzales, pavos reales, maíz, flores y milpa (pieza de 2009, según la tejedora)",
+        "cuello redondo (fotos) o cuadrado (pieza de 2000), con triángulos bordados en rojo alrededor del cuello y de las bocamangas en las piezas de museo",
+        "en las fotos de 1996 lleva además lentejuelas o puntos brillantes; el Museo Ixchel registra en 2026 la pedrería «tornasol»"
+      ],
+      "evidencia": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e24",
+        "e25",
+        "e26",
+        "e27"
+      ]
+    },
+    {
+      "pieza": "corte",
+      "nombre_local": "corte",
+      "descripcion": "Falda envolvente tejida en telar de pie, de dos lienzos unidos; se enrolla en el cuerpo y la sujeta la faja. El corte de antes, que el Museo Ixchel muestra con el conjunto de uso cotidiano, es de fondo azul con grupos de líneas blancas angostas separados por tramos lisos; el museo registra que hoy conviven con él los cortes negros. En las fotos de 2019 y 2021 el corte es de fondo negro o azul muy oscuro con columnas de figuras pequeñas de colores; en la de 2025, azul oscuro con jaspe claro. Largo: por debajo de la rodilla en la foto de 2021 (que corta ahí) y hasta el tobillo en la de 2025.",
+      "colores": [
+        {
+          "donde": "fondo (conjunto del Museo Ixchel)",
+          "color": "azul añil"
+        },
+        {
+          "donde": "líneas (conjunto del Museo Ixchel)",
+          "color": "blanco"
+        },
+        {
+          "donde": "fondo (fotos de 2019 y 2021)",
+          "color": "negro o azul muy oscuro"
+        },
+        {
+          "donde": "figuras (fotos de 2019 y 2021)",
+          "color": "turquesa, verde, rojo, naranja, rosado, morado y blanco"
+        }
+      ],
+      "motivos": [
+        "corte de antes: grupos de líneas blancas finas (unas siete por grupo en la foto del conjunto del museo), verticales cuando está puesto y muy separados entre sí (el azul liso domina), y una costura horizontal que une los dos lienzos",
+        "corte de las fotos de 2019 y 2021: columnas verticales de figuras pequeñas (animales, plantas, figuras geométricas), separadas por líneas finas de color; el negro domina",
+        "en la foto de 2019 la orilla de abajo lleva una franja de rayas verdes y fucsia"
+      ],
+      "evidencia": [
+        "e12",
+        "e14",
+        "e24",
+        "e26",
+        "e29"
+      ]
+    },
+    {
+      "pieza": "faja",
+      "nombre_local": "faja",
+      "descripcion": "Banda tejida en telar de cintura que ciñe el corte sobre el huipil metido. Las fajas de 2000 a 2005 del Hearst Museum miden de 6.5 a 10 cm de ancho por 154 a 225 cm de largo, de fondo negro, azul oscuro o azul, con brocado multicolor de una cara (azul y verde sobre todo) en cerca de la mitad del largo y las puntas con los hilos de urdimbre sueltos. La de 2007 fotografiada en Commons es de fondo turquesa. Es la pieza que acompaña al huipil azul de hoy. La faja de antes, la del conjunto rojo del Museo Ixchel, es otra: ancha (14 a 18.5 cm en las piezas del Penn Museum y del Hearst), roja con rayas finas azules o negras y sin brocado; esa no se dibuja aquí.",
+      "colores": [
+        {
+          "donde": "fondo (piezas de 2000 a 2005)",
+          "color": "negro, azul oscuro o azul, con listas finas de urdimbre en azul claro, verde o rojo en las orillas"
+        },
+        {
+          "donde": "fondo (pieza de 2007)",
+          "color": "turquesa"
+        },
+        {
+          "donde": "brocado",
+          "color": "azul y verde sobre todo, con morado, rosado y negro"
+        },
+        {
+          "donde": "faja puesta en la foto de 2021",
+          "color": "ocre o café claro con dibujo geométrico"
+        }
+      ],
+      "motivos": [
+        "tramos de figuras brocadas: aves, venados y otros animales, árboles y ramos de flores",
+        "entre los tramos, franjas angostas de cruces y rombos",
+        "el brocado cubre cerca de la mitad del largo; el resto es liso"
+      ],
+      "evidencia": [
+        "e15",
+        "e16",
+        "e17",
+        "e28",
+        "e26"
+      ]
+    },
+    {
+      "pieza": "tocado",
+      "nombre_local": "",
+      "descripcion": "Solo evidencia fotográfica, de tres fotógrafos distintos (1996, 2019 y 2021): ninguna fuente escrita consultada lo nombra ni lo describe. Un paño torcido y enrollado alrededor de la cabeza junto con el pelo, como un turbante grueso que deja la coronilla cubierta y se anuda o remata arriba, sobre la frente. En 2019 y 2021 es de tela lisa con brillo de terciopelo; en 1996, un paño liso o un tejido azul con flecos.",
+      "colores": [
+        {
+          "donde": "paño (2019)",
+          "color": "verde oscuro"
+        },
+        {
+          "donde": "paño (2021, anciana)",
+          "color": "vino o morado oscuro"
+        },
+        {
+          "donde": "paño (2021, vendedora)",
+          "color": "azul marino"
+        },
+        {
+          "donde": "paños (1996)",
+          "color": "verde azulado liso; azul con líneas rojas, puntitos de colores y flecos azules"
+        }
+      ],
+      "motivos": [
+        "liso en las fotos de 2019 y 2021",
+        "en una de las de 1996, tejido con líneas y puntos de colores y flecos en la punta"
+      ],
+      "evidencia": [
+        "e24",
+        "e25",
+        "e26",
+        "e27"
+      ]
+    },
+    {
+      "pieza": "perraje",
+      "nombre_local": "",
+      "descripcion": "Paño largo que se lleva doblado sobre un hombro. El del Hearst Museum (c. 2012, catalogado como prenda diaria) mide 58 por 180 cm, de rayas de jaspe que alternan con rayas angostas de un color, con hilos azul oscuro y verde oscuro torcidos con una hebra metálica brillante, y las puntas anudadas. Puesto se ve en una sola foto (2021): doblado sobre el hombro derecho, azul con rayas y brillo metálico. Es opcional.",
+      "colores": [
+        {
+          "donde": "rayas (pieza de museo)",
+          "color": "azul oscuro y verde oscuro con brillo metálico, alternadas con rayas de jaspe"
+        },
+        {
+          "donde": "paño puesto (foto de 2021)",
+          "color": "azul con rayas y brillo"
+        }
+      ],
+      "motivos": [
+        "rayas a lo largo: de jaspe, de un color y de dos colores alternados",
+        "sin figuras"
+      ],
+      "evidencia": [
+        "e19",
+        "e25"
+      ]
+    }
+  ],
+  "evidencia": [
+    {
+      "id": "e1",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: huipil 3-32060",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/76e25fa7-eb6e-4b53-be8c-ef077b358f19",
+      "cita": "The weaving tradition of huipiles changed from mostly red to mostly blue in the 1970s as fashion changed. In the 1930s, a red and white striped huipil was more common. Red huipiles are still worn mostly by older women.",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-35ce14260d.txt"
+    },
+    {
+      "id": "e2",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: huipil (descripción) 3-32060",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/76e25fa7-eb6e-4b53-be8c-ef077b358f19",
+      "cita": "Blue warps throughout. Multicolored singlefaced supplementary weft patterning, predominantly blue & green.",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-35ce14260d.txt"
+    },
+    {
+      "id": "e3",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: huipil (figuras) 3-32060",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/76e25fa7-eb6e-4b53-be8c-ef077b358f19",
+      "cita": "This huipil depicts butterflies, wildcats, deer, corn, quetzals, peacocks, flowers, milpas (corn leaves or a farm plot).",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-35ce14260d.txt"
+    },
+    {
+      "id": "e4",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: huipil 3-32059",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/51b25d5d-ffcc-49ad-86cd-60233659b93c",
+      "cita": "All 3 panels: black warps with thin turquoise blue warp stripes. Dense multicolored patterning, predominately blue, in single faced supplementary weft. Neckline and armholes have decorative red stitching.",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-9479870bb4.txt"
+    },
+    {
+      "id": "e5",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: huipil 3-32061",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/8c98df21-24fb-44d5-ab71-d7bbd3f0b7ce",
+      "cita": "Warps predominantly blue with thin black warp stripes. Dense singlefaced supplementary welt patterning, predominantly blue & green.",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-1f1df6d2d1.txt"
+    },
+    {
+      "id": "e6",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: huipil 3-32176",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/4aa0d0d9-5fb5-4a50-878a-daa6ff246b08",
+      "cita": "The ground cloth is predominantly dark blue with fine green warp stripes The three pieces are sewn together with lavender embroidery floss. The majority of the huipil decorated with heavy multicolored single sided supplementary weft geometric designs typical of Santa Catarina.",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-72b32a36ee.txt"
+    },
+    {
+      "id": "e7",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: huipil (cuello) 3-32176",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/4aa0d0d9-5fb5-4a50-878a-daa6ff246b08",
+      "cita": "The arm holes and the square cut out neck are heavily embroidered with triangles of red cotton floss.",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-72b32a36ee.txt"
+    },
+    {
+      "id": "e8",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: huipil de estilo antiguo 3-32056",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/acb9acbb-0c91-4326-8cda-12082647ffa9",
+      "cita": "The old style ones have red & white stripes & simpler motifs predate very different blue/turquoise huipiles.",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-5fb9b3d226.txt"
+    },
+    {
+      "id": "e9",
+      "fuente": "ReVista, Harvard Review of Latin America (David Rockefeller Center for Latin American Studies, Universidad de Harvard): «Maya Weaving Heritage», Holly Nottebohm, de la junta directiva del Museo Ixchel (4 de diciembre de 2010)",
+      "tipo": "texto",
+      "url": "https://revista.drclas.harvard.edu/?p=28241",
+      "cita": "Santa Catarina Palopó, on the shores of Lake Atitlán, changed its huipil colors from red to turquoise in the 1970’s.",
+      "archivo": "sesiones/_descargas/historia/revista-drclas-harvard-edu-8a3daeff25.txt"
+    },
+    {
+      "id": "e10",
+      "fuente": "Museo Ixchel del Traje Indígena, «Pieza del mes», febrero de 2026: Santa Catarina Palopó, Sololá (el texto va en las láminas de la página)",
+      "tipo": "texto",
+      "url": "https://museoixchel.org/febrero-2026/",
+      "cita": "Comunidad lingüística: kaqchikel Prendas que lo conforman: huipil, faja, corte Uso cotidiano",
+      "archivo": "sesiones/_descargas/personajes/santa_catarina_palopo_mujer/ixchel_lamina_uso.jpg"
+    },
+    {
+      "id": "e11",
+      "fuente": "Museo Ixchel del Traje Indígena, «Pieza del mes», febrero de 2026: Santa Catarina Palopó, Sololá (el texto va en las láminas de la página)",
+      "tipo": "texto",
+      "url": "https://museoixchel.org/febrero-2026/",
+      "cita": "Huipil de tres lienzos tejido en telar de cintura predominantemente rojo combinado con delgadas líneas blancas y amarillas. El huipil presenta figuras brocadas con hilos de trama suplementaria multicolores, entre estas destacan las geométricas, fitomorfas, zoomorfas y antropomorfas.",
+      "archivo": "sesiones/_descargas/personajes/santa_catarina_palopo_mujer/ixchel_lamina_huipil.jpg"
+    },
+    {
+      "id": "e12",
+      "fuente": "Museo Ixchel del Traje Indígena, «Pieza del mes», febrero de 2026: Santa Catarina Palopó, Sololá (el texto va en las láminas de la página)",
+      "tipo": "texto",
+      "url": "https://museoixchel.org/febrero-2026/",
+      "cita": "El corte se elabora con telar de pie, los dos lienzos que los conforman tienen un fondo predominantemente azul y angostas líneas blancas agrupadas a cada cierta distancia.",
+      "archivo": "sesiones/_descargas/personajes/santa_catarina_palopo_mujer/ixchel_lamina_corte_faja.jpg"
+    },
+    {
+      "id": "e13",
+      "fuente": "Museo Ixchel del Traje Indígena, «Pieza del mes», febrero de 2026: Santa Catarina Palopó, Sololá (el texto va en las láminas de la página)",
+      "tipo": "texto",
+      "url": "https://museoixchel.org/febrero-2026/",
+      "cita": "La faja comparte el intenso fondo rojo del huipil pero esta es mucho más modesta pues esta no tiene brocados solamente un diseño de rayas por alteración de color en la urdimbre.",
+      "archivo": "sesiones/_descargas/personajes/santa_catarina_palopo_mujer/ixchel_lamina_corte_faja.jpg"
+    },
+    {
+      "id": "e14",
+      "fuente": "Museo Ixchel del Traje Indígena, «Pieza del mes», febrero de 2026: Santa Catarina Palopó, Sololá (el texto va en las láminas de la página)",
+      "tipo": "texto",
+      "url": "https://museoixchel.org/febrero-2026/",
+      "cita": "En los últimos años en la indumentaria de Santa Catarina Palopó se ha visto la incorporación de nuevos materiales y técnicas para su confección; rayón, pedrería denominada tornasol y cortes negros conviven con los antiguos diseños.",
+      "archivo": "sesiones/_descargas/personajes/santa_catarina_palopo_mujer/ixchel_lamina_cambios.jpg"
+    },
+    {
+      "id": "e15",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: faja (c. 2005) 3-32067",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/946aee77-bbb8-4447-a87e-e2bebaa95c34",
+      "cita": "Black warp with red warps at both sides. Dense multicolored singlefaced geometric supplementary weft patterning, predominantly blue & green, covering almost one half of length of faja.",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-f7793fa960.txt"
+    },
+    {
+      "id": "e16",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: faja (2000) 3-32063",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/9f59a2f0-ce81-483e-8f91-d3dd41efb82d",
+      "cita": "Dark blue warp with thin lighter blue warp stripes. Section of dense multicolored bird, animal, and geometric motifs of supplementary weft patterning covers roughly one half of warp.",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-ea3b6b0b8d.txt"
+    },
+    {
+      "id": "e17",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: faja (2004) 3-32066",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/b2ffbc34-b602-445f-b543-4040de9b40da",
+      "cita": "Blue warp with 3 green warp stripes. Dense multicolored single faced geometric supplementary weft patterning covering over one half of faja.",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-18f8b2c379.txt"
+    },
+    {
+      "id": "e18",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: faja ancha roja (2000–2009) 3-32068",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/f03e6de4-01f1-4c40-95ed-2b7e98f86bfe",
+      "cita": "Wide red faja. Each end has section of unwoven warps, followed by stabilizing wefts and warp loops. Plain weave. Red warp with symmetrically placed black warp stripes.",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-db6c74d5f8.txt"
+    },
+    {
+      "id": "e19",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: perraje (c. 2012) 3-32069",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/ea297bd8-f817-40bc-b963-58dc9e8e7f1a",
+      "cita": "Warp stripes in warp ikat alternate with narrow singlecolor warp stripes or very narrow 2-color warp stripes, the latter created with warp threads in 2 alternating colors. Some dark blue and some dark green warp threads were spun with one strand of metallic, shiny thread in, respectively, blue or green (see detail photo).",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-5f40fdecd0.txt"
+    },
+    {
+      "id": "e20",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: tzute (2005) 3-32070",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/423b389a-0719-4e84-8b19-6ad26813f1b1",
+      "cita": "Multicolored warp ikat warp stripes with black backgrounds alternate with narrower single color or 2 color warp stripes.",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-6fde8da297.txt"
+    },
+    {
+      "id": "e21",
+      "fuente": "Phoebe A. Hearst Museum of Anthropology (Universidad de California, Berkeley), catálogo en línea: pantalón de hombre (2009) 3-32062",
+      "tipo": "texto",
+      "url": "https://portal.hearstmuseum.berkeley.edu/catalog/d9aa797f-ab95-4806-8768-01bfb685306c",
+      "cita": "Woven by Bertina Lopez Cumez for her husband Grigorio, and purchased from her at her home in Santa Catarina Palopó, Guatemala, in July 2009. The men no longer wear these.",
+      "archivo": "sesiones/_descargas/historia/portal-hearstmuseum-berkeley-edu-e8770664a2.txt"
+    },
+    {
+      "id": "e22",
+      "fuente": "Penn Museum, colección en línea: faja 85-2-218",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/14713",
+      "cita": "Belt of red ground with four narrow blue stripes. Twisted fringe.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-9cd452ce0a.txt"
+    },
+    {
+      "id": "e23",
+      "fuente": "Museo Ixchel del Traje Indígena, «Piece of the month», noviembre de 2023: huipil P-39 de la colección Plocharski (Santa Catarina Palopó)",
+      "tipo": "texto",
+      "url": "https://museoixchel.org/en/november-2023/",
+      "cita": "This garment is made with three cloth panels. The one in the center is predominantly red, accentuated with thin, yellow lines.",
+      "archivo": "sesiones/_descargas/historia/museoixchel-org-a3ced95b5e.txt"
+    },
+    {
+      "id": "e24",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Tejedora_K'aqchikel_de_Santa_Catarina_Palopó.jpg",
+      "autor": "R Gaetani95",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/santa_catarina_palopo_mujer/01_tejedora_2019.jpg",
+      "se_ve": "Título en Commons: «Tejedora K'aqchikel de Santa Catarina Palopó»; tomada el 7 de diciembre de 2019. Una mujer teje arrodillada en una calle empedrada, con telar de cintura y urdimbre azul. Huipil de fondo azul cobalto a turquesa, cubierto por completo de brocado geométrico en franjas horizontales: rombos, zigzag y figuras en azul, turquesa, verde y morado con toques rosados y rojos. Es ancho: cae sobre los hombros como una manga corta hasta arriba del codo. Cuello redondo con un bordado blanco de hojitas que lo rodea, y el mismo ribete blanco en el borde de la manga. Va metido dentro del corte. Corte de fondo negro con hileras de figuras pequeñas de colores (turquesa, verde, rosado, naranja, blanco) ordenadas en columnas, separadas por líneas finas de color; la orilla de abajo lleva una franja de rayas verdes y fucsia. En la cintura se asoma una banda oscura con hilos de colores (faja o borde del corte: no se distingue). En la cabeza, un paño verde oscuro con brillo de terciopelo, torcido y enrollado con el pelo como un turbante grueso anudado al frente. No se ven los pies."
+    },
+    {
+      "id": "e25",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_woman_in_Guatemala.jpg",
+      "autor": "Darya Maltseva y Aleksandr Zhuravlev",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/santa_catarina_palopo_mujer/03_anciana_2021.jpg",
+      "se_ve": "Categoría en Commons: «Santa Catarina Palopó» (la descripción dice «a small town on Lake Atitlan»); tomada el 31 de diciembre de 2021. Una anciana de la cintura para arriba. Huipil de fondo azul con brocado denso en franjas horizontales de zigzag y rombos en turquesa, verde, azul y morado con líneas rojas y naranja; se ven las costuras verticales que unen los lienzos y cae sobre el brazo hasta cerca del codo. Cuello redondo con ribete morado. Tocado: un paño liso color vino o morado oscuro, torcido y enrollado como turbante alto sobre la frente, con el pelo gris asomando por las sienes. Sobre el hombro derecho lleva un paño doblado azul con rayas y brillo metálico. En la cintura, una tela roja con líneas finas (faja o corte: no se distingue). Collares de cuentas rojas y de cuentas verdes y turquesa; arete colgante turquesa."
+    },
+    {
+      "id": "e26",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Street_Vendor_in_Guatemala.jpg",
+      "autor": "Darya Maltseva y Aleksandr Zhuravlev",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/santa_catarina_palopo_mujer/04_vendedora_2021.jpg",
+      "se_ve": "Descripción en Commons: «on the streets of the small town of Santa Catarina Palópo, this fabric saleswoman caught our attention»; tomada el 31 de diciembre de 2021. Mujer de perfil, de la cabeza a las rodillas, extendiendo una tela. Huipil de fondo azul verdoso (turquesa oscuro) cubierto de brocado menudo en azul, verde, morado y rosado; manga corta que forma el ancho de la tela, hasta arriba del codo; cuello redondo con una hilera de cuentas o pedrería y una abertura corta al frente. Metido en el corte. Faja angosta (unos cuatro dedos) de color ocre o café claro con dibujo geométrico, ceñida en la cintura. Corte de fondo negro o azul muy oscuro con columnas verticales de figuras pequeñas (animales, plantas y figuras geométricas) en rojo, naranja, turquesa, morado y blanco, separadas por líneas finas; llega por debajo de la rodilla (la foto corta ahí). Tocado: un paño azul marino con brillo de terciopelo, torcido como un rollo grueso que rodea la cabeza y se anuda arriba, al frente."
+    },
+    {
+      "id": "e27",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Chichicastenango-004.jpg",
+      "autor": "Reinhard Jahn (nanosmile)",
+      "licencia": "CC BY-SA 2.0 DE",
+      "archivo": "sesiones/_descargas/personajes/santa_catarina_palopo_mujer/05_jovenes_chichi_1996.jpg",
+      "se_ve": "Descripción en Commons: «Young women on the marketplace of Chichicastenango, Guatemala 1996. The girls' costume indicates that they are from the town of Santa Catarina Palopó on Lake Atitlán. (Jamie Marshall, Curator, The Guatemalan Maya Centre, London)»; enero de 1996. Dos jóvenes de los hombros para arriba. Huipiles de fondo azul cubiertos de brocado geométrico denso: franjas horizontales de zigzag y rombos en azul rey, turquesa, verde y morado, con puntos rojos y lentejuelas. Cuello redondo, uno con ribete morado liso y el otro con una orilla fruncida color lila. Tocados: un paño enrollado en la cabeza como turbante con un nudo o remate de flecos arriba; uno es verde azulado liso y el otro es un tejido azul con líneas rojas y puntitos de colores, con flecos azules."
+    },
+    {
+      "id": "e28",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Santa_Catarina_Palopó_sash_1.jpg",
+      "autor": "Simon Burchell",
+      "licencia": "CC BY-SA 3.0",
+      "archivo": "sesiones/_descargas/personajes/santa_catarina_palopo_mujer/06_faja_2007.jpg",
+      "se_ve": "Descripción en Commons: «Sash of a type made and worn by the Kaqchikel Maya women of Santa Catarina Palopó [...] This piece was purchased in early 2007». Un tramo de faja extendido sobre fondo negro. Fondo turquesa; franjas angostas de cruces y rombos en morado, verde, azul y negro que alternan con tres tramos de figuras brocadas: dos venados (uno verde y uno gris azulado) con un ave azul, aves y figuras en morado y verde con puntos rosados, y ramos de flores en azul, rosado, verde y negro."
+    },
+    {
+      "id": "e29",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Women_weaving_in_Santa_Catarina.jpg",
+      "autor": "Bex Walton",
+      "licencia": "CC BY 4.0",
+      "archivo": "sesiones/_descargas/personajes/santa_catarina_palopo_mujer/02_mujeres_tejiendo_2025.jpg",
+      "se_ve": "Descripción en Commons: «Santa Catarina Palopó - Guatemala»; tomada el 30 de noviembre de 2025. Una mujer teje sentada en un banco, de perfil, con telar de cintura. Lleva una blusa de tela estampada azul y blanca (no es un huipil tejido) y un corte de fondo azul oscuro con jaspe claro en franjas, hasta el tobillo; sandalias claras; pelo recogido en un moño, sin tocado. Alrededor, huipiles y fajas a la venta de fondo azul y morado con brocado."
+    }
+  ],
+  "no_verificado": [
+    "Los nombres en kaqchikel de las piezas: ninguna fuente consultada los da para Santa Catarina Palopó.",
+    "El tocado por escrito: está en piezas solo por cuatro fotos de tres fotógrafos (e24 a e27); ningún museo ni fuente académica consultada dice cómo se llama, de qué tela es ni cómo se enrolla. La foto del propio Museo Ixchel (lámina de febrero de 2026, sin licencia libre) muestra a una anciana con un paño fucsia enrollado igual, pero el texto no lo menciona.",
+    "Las figuras del corte de hoy (las columnas de figuritas de colores sobre negro): se ven en las fotos de 2019 y 2021, pero ninguna fuente escrita las describe ni dice si son brocadas, bordadas o de jaspe. El Museo Ixchel solo dice que «cortes negros conviven con los antiguos diseños».",
+    "El largo exacto del corte y cómo se envuelve (hacia qué lado cruza, si lleva pliegues): la foto de 2021 corta bajo la rodilla; la de 2025 lo muestra al tobillo en una mujer sentada que no lleva huipil.",
+    "La faja ocre de la foto de 2021 (e26): no coincide con las fajas de fondo negro, azul o turquesa de los museos y de Commons; no se sabe si es de Santa Catarina.",
+    "Cuántas vueltas da la faja y cómo se remata: se deduce de su largo (154 a 225 cm); ninguna fuente lo dice.",
+    "El tzute como prenda de la mujer: el Hearst Museum tiene cinco tzutes de 2005 a 2012 catalogados como prenda diaria (por ejemplo el 3-32070, e20: dos lienzos unidos con randa, rayas de jaspe multicolor sobre fondo negro), pero ninguna ficha dice quién lo usa ni cómo, y no aparece en las fotos.",
+    "El calzado: en las fotos de 2019 y 2021 no se ven los pies; en la de 2025 hay unas sandalias claras, en una mujer sin huipil. Ninguna fuente escrita lo menciona.",
+    "Collares y aretes: se ven en una sola foto (e25: cuentas rojas, verdes y turquesa; arete colgante), sin segunda fuente.",
+    "Qué proporción de mujeres usa hoy el huipil azul, el rojo u otra blusa: la tejedora citada por el Hearst dice que el rojo lo usan sobre todo las mayores (e1); la foto de 2025 (e29) muestra a una tejedora del pueblo con blusa estampada, y otra foto de 2021 de Commons («Little girl from Santa Catarina Palopó, Guatemala») a una niña con un huipil bordado de flores que no es el azul del pueblo.",
+    "El conjunto rojo «de uso cotidiano» del Museo Ixchel (huipil rojo de tres lienzos con líneas blancas y amarillas, faja roja ancha de rayas, corte azul con líneas blancas; e10 a e13) y los huipiles rojos y blancos del Penn Museum (85-2-267, 42-35-330 y otros): es el traje de antes del cambio de la década de 1970. Queda documentado, pero fuera de este personaje.",
+    "El traje de cofradía o ceremonial de la mujer: ninguna de las fuentes consultadas lo describe para Santa Catarina Palopó; todo lo de esta ficha es de diario.",
+    "El traje del hombre: la ficha del Hearst de un pantalón tejido en 2009 dice «The men no longer wear these» (e21); la foto del Museo Ixchel de 2026 muestra todavía a un anciano con el pantalón corto azul brocado y faja roja. No se investigó más."
+  ],
+  "estado": "verificada"
+}
