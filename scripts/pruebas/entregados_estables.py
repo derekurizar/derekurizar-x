@@ -171,7 +171,7 @@ def cmd_git(a):
         elif isinstance(o, list):
             for v in o:
                 rutas_en(v, vid)
-        elif isinstance(o, str) and re.match(r"^(sesiones|design|video|videos3d|series|historias)/[\w./ áéíóúñ-]+\.\w{2,5}$", o):
+        elif isinstance(o, str) and re.match(r"^(sesiones|design|video|videos3d|series|historias)/[\w./ áéíóúñ-]+\.\w{2,8}$", o):
             if o.startswith("sesiones/") and not o.startswith("sesiones/_fixture"):
                 if vid in SIN_ARCHIVOS:
                     dichos.add(vid)

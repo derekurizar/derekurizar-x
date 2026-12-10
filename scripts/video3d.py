@@ -3532,7 +3532,7 @@ def cmd_montar(a):
     return 1 if fallas else 0
 
 
-RE_RUTA_SESION = re.compile(r"^sesiones/(?!_fixture)[^\s\"]+\.\w{2,5}$")
+RE_RUTA_SESION = re.compile(r"^sesiones/(?!_fixture)[^\s\"]+\.\w{2,8}$")   # .json, .geojson, .png…
 
 
 def nombre_en_entrega(ruta):
