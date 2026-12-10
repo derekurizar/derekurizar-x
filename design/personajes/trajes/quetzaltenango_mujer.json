@@ -1,0 +1,336 @@
+{
+  "id": "quetzaltenango_mujer",
+  "titulo": "Mujer k'iche' de Quetzaltenango (Xela)",
+  "grupo": "pueblo",
+  "pueblo": "Quetzaltenango",
+  "departamento": "Quetzaltenango",
+  "comunidad_linguistica": "k'iche'",
+  "quien": "mujer",
+  "uso": "diario",
+  "vigencia": "Un estudio del CECEG de la USAC (2025) distingue en Quetzaltenango el traje de diario, el de fiesta y el ceremonial, y describe el de diario como el de «ir al mercado o cocinar en casa» (e1). Fotos del 13 y 14 de febrero de 2020 muestran a mujeres «in traditional Mayan dress» en un comedor y en el Parque Centroamérica de la ciudad, con corte plegado jaspeado y delantal (e19, e20). El traje que el Museo Ixchel publicó en 2025 es el ceremonial (e14) y no es el de esta ficha.",
+  "piezas": [
+    {
+      "pieza": "huipil",
+      "nombre_local": "pot (güipil)",
+      "descripcion": "Blusa rectangular de tres lienzos tejidos en telar de pie y unidos a mano por costuras bordadas, las randas, que allí llaman «rantas» (Museo Ixchel, e9; Penn Museum, e10, e11). Casi cuadrada o más ancha que larga: 65.5 cm de largo por 76 de ancho la del MAS; 90 a 102.5 cm de largo por 94 a 108 de ancho las del Penn Museum. Fondo blanco. El brocado cubre la mitad o los dos tercios de arriba (pecho, hombros y espalda); lo de abajo es liso y va metido en el corte. Cuello cuadrado con una tira de tela bordada con flores y pájaros. Sin mangas cosidas: la tela cae sobre el hombro hasta arriba del codo. LO DE HOY: la única foto reciente que muestra la blusa de diario (2020, e19) es de tela calada lila con flores, de la misma forma ancha y con una banda vertical con vuelos donde iría la randa; ninguna fuente escrita describe esa variante, y el Museo Ixchel solo dice que «en años recientes se han puesto de moda otros colores». El nim pot (güipil grande) que va encima del traje es ceremonial (e7) y no se dibuja.",
+      "colores": [
+        {
+          "donde": "fondo (piezas de museo)",
+          "color": "blanco o crema"
+        },
+        {
+          "donde": "brocado: colores tradicionales del lugar",
+          "color": "amarillo, morado y magenta o corinto"
+        },
+        {
+          "donde": "brocado en la pieza del MAS (1950–1970)",
+          "color": "amarillo, morado, verde, azul, rosado, rojo y corinto"
+        },
+        {
+          "donde": "randa",
+          "color": "amarillo, morado y rojo, ancha"
+        },
+        {
+          "donde": "cuello",
+          "color": "rosas rojas y rosadas sobre verde; bordado multicolor"
+        },
+        {
+          "donde": "hombros y bocamangas (piezas de museo)",
+          "color": "terciopelo azul marino con ribete amarillo; negro en las más antiguas"
+        },
+        {
+          "donde": "blusa de la foto de 2020",
+          "color": "lila, con banda vertical oscura y bordado anaranjado"
+        }
+      ],
+      "motivos": [
+        "brocado denso en hileras horizontales de figuras pequeñas repetidas: rombos escalonados, zigzag y figuras como arbolitos",
+        "una franja horizontal de cuadritos verde y blanco cierra el brocado por abajo (pieza del MAS)",
+        "pájaros y plantas brocados (Penn Museum)",
+        "variante: rayas horizontales rojas y azules que alternan con bandas de figuras geométricas amarillas y moradas (Penn Museum)",
+        "dos randas verticales anchas, bordadas a mano, que unen los tres lienzos; también con flores",
+        "cuello cuadrado con tira bordada de flores y pájaros",
+        "piezas de terciopelo en hombros y bocamangas (museo)"
+      ],
+      "evidencia": [
+        "e1",
+        "e6",
+        "e9",
+        "e10",
+        "e11",
+        "e16",
+        "e18",
+        "e19"
+      ]
+    },
+    {
+      "pieza": "corte",
+      "nombre_local": "corte plegado",
+      "descripcion": "No es una falda enrollada lisa: es un corte plegado. Una tela larga de telar de pie (unas ocho varas en el traje ceremonial que describe el Museo Ixchel, e15) se recoge en pliegues todo alrededor de la cintura, se amarra con un cordón y se asegura con una faja pequeña (e3, e15). Es jaspeado. El de diario lleva una sola randa (costura bordada) al frente; el de fiesta, randas todo alrededor (e1, e2). En las fotos de 2020 los pliegues son menudos en la cintura y abren hacia abajo, con vuelo, y la falda llega a media pantorrilla (e19, e20).",
+      "colores": [
+        {
+          "donde": "fondo",
+          "color": "negro o azul oscuro"
+        },
+        {
+          "donde": "jaspe",
+          "color": "blanco; celeste y blanco en la foto de 2020"
+        },
+        {
+          "donde": "variante en una foto de 2020 (vendedora del parque)",
+          "color": "morado y magenta con jaspe blanco sobre oscuro"
+        }
+      ],
+      "motivos": [
+        "franjas verticales de jaspe sobre el fondo oscuro",
+        "las franjas de hoy son líneas delgadas («liras» y «plumillas»); antes eran franjas completamente blancas",
+        "una randa bordada vertical al frente en el corte de diario",
+        "pliegues menudos todo alrededor de la cintura"
+      ],
+      "evidencia": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e12",
+        "e13",
+        "e15",
+        "e19",
+        "e20"
+      ]
+    },
+    {
+      "pieza": "faja",
+      "nombre_local": "",
+      "descripcion": "Solo evidencia escrita, de dos fuentes distintas: el traje de diario «incluye un güipil, una faja y un corte jaspeado» (USAC, e1) y el corte plegado «se amarra a la cintura con un cordón y se asegura con una pequeña faja» (Museo Ixchel, que lo dice del traje ceremonial, e15). Ninguna foto libre la muestra: en las de 2020 la cintura queda tapada por las cintas del delantal. No hay color, ancho ni dibujo documentados, así que no se puede dibujar a la vista; va oculta bajo el delantal.",
+      "colores": [],
+      "motivos": [],
+      "evidencia": [
+        "e1",
+        "e15"
+      ]
+    },
+    {
+      "pieza": "delantal",
+      "nombre_local": "",
+      "descripcion": "Solo evidencia fotográfica, de dos fotógrafos distintos (2014 y 2020); ninguna fuente escrita lo describe como parte del traje. Delantal de tela comprada sobre el corte. En las fotos de 2020: uno blanco de cintura atado atrás con un lazo, y uno de cuadritos rojos y blancos con orilla de encaje que baja hasta la rodilla (e19, e20). En la de 2014: uno de peto con tirantes anchos y falda fruncida, de cuadritos verdes y blancos, que tapa todo el corte (e21).",
+      "colores": [
+        {
+          "donde": "foto de 2020 (comedor)",
+          "color": "blanco"
+        },
+        {
+          "donde": "foto de 2020 (parque)",
+          "color": "cuadritos rojos y blancos con encaje blanco"
+        },
+        {
+          "donde": "foto de 2014",
+          "color": "cuadritos verdes y blancos"
+        }
+      ],
+      "motivos": [
+        "cuadritos menudos (vichy)",
+        "orilla de encaje",
+        "peto con tirantes o solo de cintura"
+      ],
+      "evidencia": [
+        "e19",
+        "e20",
+        "e21"
+      ]
+    }
+  ],
+  "evidencia": [
+    {
+      "id": "e1",
+      "fuente": "Universidad de San Carlos de Guatemala, Centro de Estudios de las Culturas en Guatemala (CECEG), n.º 314 (2025): Erick Fernando García Alvarado, «Símbolos y Significados en la Indumentaria Maya de Quetzaltenango: Un Enfoque a través de la Oralidad»",
+      "tipo": "texto",
+      "url": "https://ceceg.usac.edu.gt/wp-content/uploads/2026/04/314.pdf",
+      "cita": "El traje de uso diario es el que las mujeres utilizan para actividades cotidianas como ir al mercado o cocinar en casa. Su confección es más sencilla e incluye un güipil, una faja y un corte jaspeado, que generalmente tiene una sola randa en la parte frontal.",
+      "archivo": "sesiones/_descargas/historia/ceceg-usac-edu-gt-f33709b171.txt"
+    },
+    {
+      "id": "e2",
+      "fuente": "Universidad de San Carlos de Guatemala, Centro de Estudios de las Culturas en Guatemala (CECEG), n.º 314 (2025): Erick Fernando García Alvarado, «Símbolos y Significados en la Indumentaria Maya de Quetzaltenango: Un Enfoque a través de la Oralidad»",
+      "tipo": "texto",
+      "url": "https://ceceg.usac.edu.gt/wp-content/uploads/2026/04/314.pdf",
+      "cita": "El corte de fiesta también es diferente al de uso diario, pues presenta randas en todo su alrededor en lugar de una sola en la parte frontal.",
+      "archivo": "sesiones/_descargas/historia/ceceg-usac-edu-gt-f33709b171.txt"
+    },
+    {
+      "id": "e3",
+      "fuente": "Universidad de San Carlos de Guatemala, Centro de Estudios de las Culturas en Guatemala (CECEG), n.º 314 (2025): Erick Fernando García Alvarado, «Símbolos y Significados en la Indumentaria Maya de Quetzaltenango: Un Enfoque a través de la Oralidad»",
+      "tipo": "texto",
+      "url": "https://ceceg.usac.edu.gt/wp-content/uploads/2026/04/314.pdf",
+      "cita": "Uno se pregunta por qué en Alta Verapaz y aquí en Xelajú No’j usamos el corte plegado, mientras que en otras regiones se usa el corte tallado.",
+      "archivo": "sesiones/_descargas/historia/ceceg-usac-edu-gt-f33709b171.txt"
+    },
+    {
+      "id": "e4",
+      "fuente": "Universidad de San Carlos de Guatemala, Centro de Estudios de las Culturas en Guatemala (CECEG), n.º 314 (2025): Erick Fernando García Alvarado, «Símbolos y Significados en la Indumentaria Maya de Quetzaltenango: Un Enfoque a través de la Oralidad»",
+      "tipo": "texto",
+      "url": "https://ceceg.usac.edu.gt/wp-content/uploads/2026/04/314.pdf",
+      "cita": "el diseño del corte, que generalmente tiene un fondo negro con detalles en blanco. A estos detalles se les llama ‘liras’",
+      "archivo": "sesiones/_descargas/historia/ceceg-usac-edu-gt-f33709b171.txt"
+    },
+    {
+      "id": "e5",
+      "fuente": "Universidad de San Carlos de Guatemala, Centro de Estudios de las Culturas en Guatemala (CECEG), n.º 314 (2025): Erick Fernando García Alvarado, «Símbolos y Significados en la Indumentaria Maya de Quetzaltenango: Un Enfoque a través de la Oralidad»",
+      "tipo": "texto",
+      "url": "https://ceceg.usac.edu.gt/wp-content/uploads/2026/04/314.pdf",
+      "cita": "Antiguamente, existía un corte con franjas completamente blancas sobre un fondo oscuro, pero con el tiempo este diseño fue perdiendo popularidad. En su lugar, se incorporaron las ‘liras’ y las ‘plumillas’, que son líneas más delgadas y estilizadas",
+      "archivo": "sesiones/_descargas/historia/ceceg-usac-edu-gt-f33709b171.txt"
+    },
+    {
+      "id": "e6",
+      "fuente": "Universidad de San Carlos de Guatemala, Centro de Estudios de las Culturas en Guatemala (CECEG), n.º 314 (2025): Erick Fernando García Alvarado, «Símbolos y Significados en la Indumentaria Maya de Quetzaltenango: Un Enfoque a través de la Oralidad»",
+      "tipo": "texto",
+      "url": "https://ceceg.usac.edu.gt/wp-content/uploads/2026/04/314.pdf",
+      "cita": "En cuanto a los colores tradicionales en la indumentaria de Quetzaltenango, predominan el magenta, el amarillo y el morado frío.",
+      "archivo": "sesiones/_descargas/historia/ceceg-usac-edu-gt-f33709b171.txt"
+    },
+    {
+      "id": "e7",
+      "fuente": "Universidad de San Carlos de Guatemala, Centro de Estudios de las Culturas en Guatemala (CECEG), n.º 314 (2025): Erick Fernando García Alvarado, «Símbolos y Significados en la Indumentaria Maya de Quetzaltenango: Un Enfoque a través de la Oralidad»",
+      "tipo": "texto",
+      "url": "https://ceceg.usac.edu.gt/wp-content/uploads/2026/04/314.pdf",
+      "cita": "Este traje incluye la cinta conocida como ixcap, el nimpot —que en idioma K’iche’ significa ‘güipil grande’ (nim = grande, pot = güipil)—, así como el güipil, la faja y el corte.",
+      "archivo": "sesiones/_descargas/historia/ceceg-usac-edu-gt-f33709b171.txt"
+    },
+    {
+      "id": "e8",
+      "fuente": "Universidad de San Carlos de Guatemala, Centro de Estudios de las Culturas en Guatemala (CECEG), n.º 314 (2025): Erick Fernando García Alvarado, «Símbolos y Significados en la Indumentaria Maya de Quetzaltenango: Un Enfoque a través de la Oralidad»",
+      "tipo": "texto",
+      "url": "https://ceceg.usac.edu.gt/wp-content/uploads/2026/04/314.pdf",
+      "cita": "Además, este traje se complementa con un perraje, una prenda con gran significado histórico que antiguamente se usaba en lugar de un suéter.",
+      "archivo": "sesiones/_descargas/historia/ceceg-usac-edu-gt-f33709b171.txt"
+    },
+    {
+      "id": "e9",
+      "fuente": "Museo Ixchel del Traje Indígena en Google Arts & Culture: «Huipil de uso diario», Quetzaltenango, Quetzaltenango, c. 1960",
+      "tipo": "texto",
+      "url": "https://artsandculture.google.com/asset/FgG2FP5SKg1eDA",
+      "cita": "Bordadoras especializadas unen a mano los tres lienzos de los huipiles brocados en telar de pie. A este tipo de bordado se le llama localmente “ranta” y es uno de los elementos decorativos que distingue este huipil tradicional. Es elaborada con los colores característicos del lugar. En años recientes se han puesto de moda otros colores. La ranta de los huipiles quetzaltecos también se borda con diseños florales.",
+      "archivo": "sesiones/_descargas/historia/artsandculture-google-com-42cac91ce6.txt"
+    },
+    {
+      "id": "e10",
+      "fuente": "Penn Museum, colección en línea: huipil 99-23-15 (Quetzaltenango)",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/390392",
+      "cita": "Huipil of three panels joined with a wide, yellow, purple and red randa. Panels have a white ground with bird and plant motifs. Brocading is in purple, magenta, blue, green and yellow. Square neck with multicolored, hand embroidery of birds and plants.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-f76e59acec.txt"
+    },
+    {
+      "id": "e11",
+      "fuente": "Penn Museum, colección en línea: huipil 70-13-58A (Quetzaltenango)",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/43657",
+      "cita": "Three breadths. Horizontal red and blue stripes alternating with bands of yellow and purple geometrics. Floral embroidery around neck and along seams.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-974b44a811.txt"
+    },
+    {
+      "id": "e12",
+      "fuente": "Penn Museum, colección en línea: corte 42-35-58 (Quetzaltenango; cultura «Quiche»)",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/24308",
+      "cita": "Corte jaspeado, black and white cotton in ikat technique. White stripes.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-cb5804de71.txt"
+    },
+    {
+      "id": "e13",
+      "fuente": "Penn Museum, colección en línea: corte 42-35-60 (Quetzaltenango; cultura «Quiche»; anterior a 1940)",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/56870",
+      "cita": "Corte jaspeado, ikat technique, wefts also tied and tyed, dark blue and white cotton.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-b70135dde1.txt"
+    },
+    {
+      "id": "e14",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (29 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-quetzaltenango-quetzaltenango/",
+      "cita": "Traje de uso ceremonial",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-b3610637fb.txt"
+    },
+    {
+      "id": "e15",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (29 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-quetzaltenango-quetzaltenango/",
+      "cita": "El corte plisado es tejido en telar de pie con hilos de algodón azul oscuro y franjas de hilos jaspeados. Son aproximadamente ocho varas de tela que se pliega y se amarra a la cintura con un cordón y se asegura con una pequeña faja. Este tipo de corte es conocido localmente como “variado”.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-b3610637fb.txt"
+    },
+    {
+      "id": "e16",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (29 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-quetzaltenango-quetzaltenango/",
+      "cita": "El huipil destaca por su combinación de brocados, motivos y bordados en los que predominan los colores tradicionales de la localidad como el amarillo, morado y corinto.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-b3610637fb.txt"
+    },
+    {
+      "id": "e17",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (29 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-quetzaltenango-quetzaltenango/",
+      "cita": "El xaq’ap (tocado) fue tejido en telar de cinta, con hilos de acrílico y rayón. Es una tira que mide aproximadamente 25 metros.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-b3610637fb.txt"
+    },
+    {
+      "id": "e18",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Huipil_uit_Quetzaltenango,_Guatemala,_asset_xPADFXMnRcpeOpBI2yV0aDop.jpg",
+      "autor": "desconocido («onbekend»); imagen de las colecciones del MAS (Museum aan de Stroom, Amberes)",
+      "licencia": "CC0",
+      "archivo": "sesiones/_descargas/personajes/quetzaltenango_mujer/04_huipil_museo_1950_1970.jpg",
+      "se_ve": "Descripción en Commons: «huipil uit Quetzaltenango, Guatemala», fechado 1950–1970, 76 cm de ancho por 65.5 cm de largo, de las colecciones del MAS. Huipil extendido, más ancho que largo. Más o menos los dos tercios de arriba están cubiertos de brocado denso: hileras horizontales de figuras pequeñas repetidas (rombos escalonados, zigzag, figuras como arbolitos) en amarillo, morado, verde, azul, rosado, rojo y corinto; el amarillo y el morado son los que más se ven. Debajo, una franja horizontal de cuadritos verde oscuro y blanco cierra el brocado. El tercio de abajo es tela lisa crema, la parte que va metida en el corte. Cuello cuadrado con una tira de tela bordada con rosas grandes rojas y rosadas sobre verde. En los hombros y las bocamangas, piezas de terciopelo azul marino con ribete amarillo; bajo el cuello, una estrella de terciopelo azul marino aplicada. No tiene mangas cosidas. No se distinguen randas verticales."
+    },
+    {
+      "id": "e19",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:CDC_Central_America_Regional_Office_in_Guatemala_-_Xela_Feb_2020_03.jpg",
+      "autor": "CDC Global",
+      "licencia": "CC BY 2.0",
+      "archivo": "sesiones/_descargas/personajes/quetzaltenango_mujer/01_comedor_2020.jpg",
+      "se_ve": "Descripción en Commons: «Women in traditional Mayan dress prepare food at an eatery in Quetzaltenango, Guatemala»; tomada el 14 de febrero de 2020. La descripción nombra la ciudad, no el pueblo de cada mujer. Una mujer de espaldas y de perfil, del moño a medio muslo. Blusa ancha de tela calada lila con dibujo de flores, con la manga corta y amplia hasta arriba del codo; por el hombro baja una banda vertical oscura con bordado anaranjado y vuelos a los lados, donde un huipil de lienzos llevaría la randa; va metida en el corte. Corte azul marino con franjas verticales de jaspe celeste y blanco, recogido en pliegues menudos todo alrededor de la cintura, que abren hacia abajo. Encima, un delantal blanco atado atrás con un lazo y un paño lila con rosas rosadas bordadas que cuelga a un lado. La cintura queda tapada por las cintas del delantal: no se ve la faja. Pelo recogido en moño con un gancho. Al fondo, otra mujer con blusa lila y falda a cuadros."
+    },
+    {
+      "id": "e20",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:CDC_Central_America_Regional_Office_in_Guatemala_-_Xela_Feb_2020_04.jpg",
+      "autor": "CDC Global",
+      "licencia": "CC BY 2.0",
+      "archivo": "sesiones/_descargas/personajes/quetzaltenango_mujer/02_vendedora_parque_2020.jpg",
+      "se_ve": "Descripción en Commons: «A woman in traditional Mayan dress sells fruit, candy, and refreshments to passersby in Parque Centroamérica in Quetzaltenango, Guatemala»; tomada el 13 de febrero de 2020. Una vendedora de cuerpo entero, de perfil y agachada sobre su carreta. Corte morado y magenta de franjas verticales, con hileras de jaspe blanco sobre oscuro, recogido en la cintura y con vuelo; llega a media pantorrilla. Encima, un delantal de cuadritos rojos y blancos con orilla de encaje blanco, que baja hasta la rodilla. Suéter gris oscuro que tapa la blusa; sombrero oscuro de ala con una cinta estampada; sandalias. No se ven el huipil ni la faja."
+    },
+    {
+      "id": "e21",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Woman_Bearing_Load_-_Quetzaltenango_(Xela)_-_Guatemala_(15776795287).jpg",
+      "autor": "Adam Jones",
+      "licencia": "CC BY-SA 2.0",
+      "archivo": "sesiones/_descargas/personajes/quetzaltenango_mujer/03_mujer_canasto_2014.jpg",
+      "se_ve": "Título en Commons: «Woman Bearing Load - Quetzaltenango (Xela) - Guatemala»; tomada el 6 de diciembre de 2014. El título nombra la ciudad, no el pueblo de la mujer. Una mujer de frente, de la cabeza al muslo, con un canasto en la cabeza sobre un rodete de tela. Delantal de peto de cuadritos verdes y blancos, con tirantes anchos y la falda fruncida en la cintura, que tapa todo el corte. Debajo, un huipil de bandas horizontales rosadas y magenta con zigzag anaranjado, amarillo y turquesa y ribete negro en el cuello: no coincide con las piezas de museo de Quetzaltenango y puede ser de otro pueblo. Suéter rojo abierto."
+    }
+  ],
+  "no_verificado": [
+    "La faja a la vista: tiene dos fuentes escritas pero ninguna foto, ni color, ancho o dibujo. Por eso la ficha queda «parcial».",
+    "Cómo es hoy el huipil de diario: las piezas que lo describen son de 1950 a 1970 (Museo Ixchel, MAS, Penn Museum); la única foto de 2020 muestra una blusa de tela calada lila, y ninguna fuente escrita dice si esa blusa reemplazó al huipil brocado de tres lienzos en el uso diario.",
+    "El pueblo de cada mujer de las fotos: las descripciones de Commons dicen «Quetzaltenango» o «Xela», y en la ciudad venden y trabajan mujeres de municipios vecinos. El huipil de la foto de 2014 (bandas rosadas con zigzag) no coincide con las piezas de Quetzaltenango.",
+    "El corte morado y magenta de la vendedora del parque (2020) como corte de Quetzaltenango: las fuentes escritas dicen fondo negro o azul oscuro.",
+    "Calzado: sandalias en una sola foto (e20).",
+    "Perraje de diario: la USAC lo pone en el traje de fiesta y dice que antes se usaba en lugar de un suéter (e8); en las fotos de 2014 y 2020 las mujeres llevan suéter. No se dibuja perraje.",
+    "Tocado de diario: el xaq'ap o ixcap (cinta de unos 25 m) es del traje ceremonial (e7, e17). En la foto de 2020 el pelo va en moño con un gancho.",
+    "Si la randa del frente del corte de diario se ve con el delantal puesto: en las fotos queda tapada o de espaldas.",
+    "El ancho de las franjas de jaspe y el número de pliegues: salen solo de las fotos.",
+    "La foto de Commons de la mujer que espera el bus (CDC Global, 2020) no se usó: lleva corte rojo jaspeado y perraje de rayas que no coinciden con este traje.",
+    "El traje ceremonial (nim pot, xaq'ap, corte con randas alrededor), el de las capitanas de la Virgen del Rosario y el de la Umial Tinimit: fuera de esta ficha; el Museo Ixchel publicó ese en 2025 como «Traje de uso ceremonial» (e14)."
+  ],
+  "estado": "parcial"
+}

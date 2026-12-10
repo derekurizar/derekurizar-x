@@ -1,0 +1,72 @@
+{
+  "tipo": "maya_cargador",
+  "clase": "objeto",
+  "cuando": "un cargador maya del Clásico con mecapal y su carga a la espalda: el comercio sin bestias de carga, las rutas, el tributo",
+  "parametros": {},
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.6
+  },
+  "ejemplo": {
+    "objeto": "maya_cargador"
+  },
+  "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Genérico, del periodo Clásico de las tierras bajas mayas. Lo que lleva sale de design/personajes/trajes/maya_cargador.json (cada pieza con dos evidencias; parte de la imagen viene de Calakmul, Jaina o las tierras altas, y la ficha lo dice). No dibuja lo que quedó sin verificar ni afirma colores sin documentar; va descalzo. Cuerpo y poses del kit figura; la piel, el tercer color de la instancia.",
+  "nivel": "objeto",
+  "contiene": [
+    "mecapal: la banda sobre la frente",
+    "olla grande de cuello angosto atada a la espalda",
+    "taparrabo sencillo",
+    "pañuelo de tela en la cabeza"
+  ],
+  "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+  "gente": true,
+  "distancia_m": [
+    3,
+    40
+  ],
+  "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+  ],
+  "usa": [
+    "persona",
+    "bicicleta"
+  ],
+  "kits": [
+    "forma",
+    "tela",
+    "figura"
+  ],
+  "personaje": {
+    "grupo": "maya_clasico",
+    "traje": "maya_cargador",
+    "solo_si": "la voz habla de los mayas del periodo Clásico (c. 250–900 d. C.)"
+  }
+}

@@ -1,0 +1,463 @@
+{
+  "id": "maya_tejedora",
+  "titulo": "Tejedora maya del Clásico con telar de cintura (sirve de mujer común o noble)",
+  "grupo": "maya_clasico",
+  "periodo": "Clásico (c. 250–900 d. C.)",
+  "quien": "mujer",
+  "uso": "de diario",
+  "alcance": "Mujer maya del Clásico Tardío (600–900 d. C.) tejiendo en telar de cintura. Las únicas imágenes antiguas del telar son figurillas del tipo de Jaina (Campeche, México); la ropa se apoya además en los murales de Calakmul (Campeche, México) y en los vasos de Petén que describe Reents-Budet. Las fuentes SÍ distinguen rango (véase `variantes`): la misma figura sirve de mujer común o de mujer noble cambiando la tela, el dibujo y las joyas.",
+  "resumen_para_modelar": "Mujer sentada en el suelo sobre las piernas dobladas (o arrodillada sobre los talones). Pelo recogido en lo alto, atado con una cinta o envuelto en un paño alto. Orejeras redondas y collar de cuentas gruesas. Común: un paño liso enrollado al cuerpo (bajo los brazos o sobre un hombro) y falda enrollada lisa. Noble: huipil amplio con dibujo (en Calakmul, azul translúcido con medallones rojizos y cenefa roja) sobre falda enrollada, más joyas y pintura roja en la cara. Descalza. El telar: dos barras de madera con la urdimbre tensa entre ellas; la barra de abajo va a su regazo, sujeta por una correa que le rodea la cadera; la de arriba, amarrada con una cuerda a un poste o tronco más alto que ella sentada; el tejido es un rectángulo un poco más angosto que sus hombros; atravesados, un palo plano (la espada) bajo sus manos y la vara de lizos.",
+  "piezas": [
+    {
+      "pieza": "peinado",
+      "solo_por_imagen": true,
+      "descripcion": "Pelo recogido en lo alto de la cabeza: en el mural de Calakmul va atado arriba con una cinta; en las figurillas del telar es un tocado o peinado alto, envuelto en un paño (de dos lóbulos en la de Los Ángeles). Solo por imagen: ningún texto guardado lo describe.",
+      "colores": [],
+      "motivos": [
+        "recogido alto",
+        "cinta o paño"
+      ],
+      "evidencia": [
+        "f1",
+        "f2",
+        "f3"
+      ]
+    },
+    {
+      "pieza": "huipil",
+      "descripcion": "Blusa o túnica que cubre hombros, pecho y cadera: corta y enrollada sobre el pecho, o larga como una túnica con aberturas para los brazos. En la figurilla de Los Ángeles es una prenda de manga hasta el codo sobre la falda. En Calakmul, una mujer lleva un huipil azul translúcido con medallones y cenefa de glifos, y otra uno azul liso.",
+      "colores": [
+        {
+          "donde": "huipil (Calakmul)",
+          "color": "azul; el de la mujer principal, translúcido, con medallones y cenefa en rojo y naranja"
+        }
+      ],
+      "motivos": [
+        "liso (común)",
+        "medallones y cenefa (noble)"
+      ],
+      "evidencia": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "f2",
+        "f3",
+        "f1"
+      ]
+    },
+    {
+      "pieza": "falda_o_pano_enrollado",
+      "descripcion": "Falda de tela enrollada a la cintura (bajo el huipil) o un solo paño largo enrollado al cuerpo y atado bajo los brazos (sarong). La mujer sencilla de Calakmul lleva un paño liso enrollado al cuerpo y sobre un hombro; la anciana, un paño azul al talle y otro sobre el hombro.",
+      "colores": [
+        {
+          "donde": "paño de la anciana (Calakmul)",
+          "color": "azul"
+        },
+        {
+          "donde": "falda de la figurilla de Jaina (Los Ángeles)",
+          "color": "restos de azul verdoso"
+        }
+      ],
+      "motivos": [
+        "liso"
+      ],
+      "evidencia": [
+        "e1",
+        "e2",
+        "e4",
+        "e5",
+        "f2",
+        "f1"
+      ]
+    },
+    {
+      "pieza": "telar_de_cintura",
+      "descripcion": "Telar de dos barras con la urdimbre tensa entre ellas. La barra de abajo queda en el regazo de la tejedora, sujeta por una correa que le rodea la cadera; la de arriba se amarra con una cuerda a un árbol o a un poste (en la casa, a un horcón). Ella tensa la urdimbre echando el cuerpo atrás o adelante y pasa la trama. Entre las barras van los palos de trabajo: la vara de lizos, la que abre la otra calada y un palo plano para apretar (se ve bajo las manos en la figurilla). El telar antiguo es casi igual al de hoy. En las dos figurillas el poste es un tronco y en la de México tiene un pájaro encima.",
+      "colores": [],
+      "medidas": [
+        {
+          "que": "tejido en la figurilla de Jaina (Los Ángeles)",
+          "valor": "un poco más angosto que los hombros de la tejedora; va de su regazo a un poste más alto que ella sentada",
+          "evidencia": [
+            "f4",
+            "f2"
+          ]
+        }
+      ],
+      "motivos": [
+        "urdimbre de rayas a lo largo",
+        "poste o tronco",
+        "pájaro sobre el poste (figurillas)"
+      ],
+      "evidencia": [
+        "e6",
+        "e7",
+        "e8",
+        "e3",
+        "e9",
+        "e10",
+        "f2",
+        "f4",
+        "f3"
+      ]
+    },
+    {
+      "pieza": "orejeras_y_collar",
+      "descripcion": "Orejeras redondas y collar: en las figurillas, de cuentas redondas gruesas; en Calakmul, hombres y mujeres llevan orejeras y collares con colgantes. El material sigue al rango: jade grande para la élite; en contextos que no son de élite, orejeras pequeñas de barro.",
+      "colores": [
+        {
+          "donde": "joyas de la mujer noble",
+          "color": "jade (verde)"
+        }
+      ],
+      "motivos": [
+        "orejera de disco",
+        "cuentas redondas gruesas"
+      ],
+      "evidencia": [
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "f2",
+        "f3"
+      ]
+    },
+    {
+      "pieza": "pintura_facial_roja",
+      "descripcion": "Opcional: pintura roja en la cara. En Calakmul la lleva la mayoría de las mujeres, a veces con un borde escalonado en la mejilla; en un vaso de Petén la reina lleva líneas rojas bajo los ojos.",
+      "colores": [
+        {
+          "donde": "cara",
+          "color": "rojo"
+        }
+      ],
+      "motivos": [
+        "mejilla roja",
+        "líneas bajo los ojos"
+      ],
+      "evidencia": [
+        "e12",
+        "e11",
+        "e15",
+        "f1"
+      ]
+    }
+  ],
+  "variantes": {
+    "las_fuentes_distinguen_rango": true,
+    "comun": "Paño liso enrollado al cuerpo y sobre un hombro, o un paño al talle; sin dibujo; pocas joyas (orejeras pequeñas, de barro en contextos que no son de élite). Evidencia: e4, e5, e17, e18, e13.",
+    "noble": "Huipil largo con dibujo vivo sobre falda enrollada, o vestido largo enrollado; tela fina (en Calakmul, translúcida); joyas de jade y pintura facial. Evidencia: e19, e20, e4, e14.",
+    "nota": "Tejer no era cosa de un solo rango: Reents-Budet recuerda restos de tejido en palacios (Aguateca, Petén) y LACMA dice que las figurillas muestran una actividad femenina cotidiana, sean o no mujeres comunes (e21, e22)."
+  },
+  "colores_documentados": [
+    {
+      "material": "huipil de la mujer principal (Calakmul)",
+      "color": "azul translúcido con medallones y cenefa en rojo y naranja",
+      "evidencia": [
+        "e4",
+        "f1"
+      ]
+    },
+    {
+      "material": "paño de la mujer sencilla (Calakmul)",
+      "color": "liso; en la foto del mural se ve gris",
+      "evidencia": [
+        "e4",
+        "f1"
+      ]
+    },
+    {
+      "material": "paño de la anciana (Calakmul)",
+      "color": "azul",
+      "evidencia": [
+        "e5"
+      ]
+    },
+    {
+      "material": "pintura facial",
+      "color": "rojo",
+      "evidencia": [
+        "e12",
+        "e15"
+      ]
+    },
+    {
+      "material": "pigmentos de los murales de Calakmul",
+      "color": "azul, verde y varios amarillos, rojos y pardos sobre estuco gris blanquecino",
+      "evidencia": [
+        "e16"
+      ]
+    }
+  ],
+  "procedencia_de_la_evidencia": {
+    "guatemala": [
+      "Vasos de Petén con mujeres de la corte (Museum of Fine Arts, Boston), descritos por Reents-Budet — e1, e19",
+      "Aguateca (Petén): restos de tejido en contextos de palacio, citados por Reents-Budet — e21",
+      "Vaso del Clásico Tardío de la región de Petén con la reina de líneas rojas bajo los ojos — e15",
+      "Tikal (Petén): orejeras por rango — e13, e14",
+      "El telar de cintura moderno de Guatemala (colección del Carlos Museum), que las fuentes dan por casi igual al antiguo — e9, e10, e7"
+    ],
+    "no_guatemala": [
+      "Jaina (Campeche, México): las figurillas de tejedora (Natural History Museum of Los Angeles County; LACMA, descrita por Unframed) — f2, f4, e3",
+      "Museo Nacional de Antropología (Ciudad de México): figurilla de tejedora sin procedencia en Commons — f3",
+      "Calakmul (Campeche, México), murales de Chiik Nahb — e4, e5, e12, e11, f1",
+      "Yaxchilán (Chiapas, México): el huipil brocado del dintel que ilustra el artículo de Archaeology; la frase citada habla de las mujeres en general — e2"
+    ]
+  },
+  "evidencia": [
+    {
+      "id": "e1",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "Classic Maya women typically wear a wrap skirt and blouse or a long wrap tunic (fig. 18a-c). The blouse may be short and wrapped over the breasts and underneath the arms (fig. 18a) or it may be a longer tunic-like blouse with arm slits at the sides (fig. 18b; compare with the modern versions in figs. 6, 9).",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "e2",
+      "fuente": "Archaeology Magazine (Archaeological Institute of America), julio/agosto 2020 · «From Head to Toe in the Ancient Maya World» · «Capes and Cloaks»",
+      "tipo": "texto",
+      "url": "https://archaeology.org/issues/july-august-2020/collection/capes-cloaks/from-head-to-toe-in-the-ancient-maya-world/",
+      "cita": "Garments more commonly worn by women in these depictions include huipiles, which cover the shoulders, chest, and hips, and sarongs, which are tied under the arms.",
+      "archivo": "sesiones/_descargas/historia/archaeology-org-6fd5d8ff53.txt"
+    },
+    {
+      "id": "e3",
+      "fuente": "LACMA Unframed (Los Angeles County Museum of Art) · Lilia Taboada, «Exploring the Collection: Maya Then and Now» (2016)",
+      "tipo": "texto",
+      "url": "https://unframed.lacma.org/2016/09/06/exploring-collection-maya-then-and-now",
+      "cita": "A recent visit left me curious about a small Maya figurine of a graceful woman wearing a huipil, a tunic-like female garment, working on a backstrap loom, with a bird perched on her shoulder.",
+      "archivo": "sesiones/_descargas/historia/unframed-lacma-org-ffb21b10dc.txt"
+    },
+    {
+      "id": "e4",
+      "fuente": "Maya Archaeology 2 (Precolumbia Mesoweb Press, 2012) · Simon Martin, «Hieroglyphs from the Painted Pyramid: The Epigraphy of Chiik Nahb Structure Sub 1-4, Calakmul, Mexico»",
+      "tipo": "texto",
+      "url": "https://www.mesoweb.com/articles/Martin2012.pdf",
+      "cita": "Here a striding woman wearing a diaphanous blue huipil—decorated with roundels filled by zoomorphic heads and a row of hemline hieroglyphs in red and orange—reaches out to put, steady, or take a large pot on the head of another female. This second woman or girl is much more simply dressed, with a plain garment wrapped around her body and over her shoulder.",
+      "archivo": "sesiones/_descargas/historia/mesoweb-com-72ad4424ca.txt",
+      "nota": "PDF a dos columnas: la cita se reconstruyó uniendo los renglones de su columna (y las palabras partidas con guion)."
+    },
+    {
+      "id": "e5",
+      "fuente": "Maya Archaeology 2 (Precolumbia Mesoweb Press, 2012) · Simon Martin, «Hieroglyphs from the Painted Pyramid: The Epigraphy of Chiik Nahb Structure Sub 1-4, Calakmul, Mexico»",
+      "tipo": "texto",
+      "url": "https://www.mesoweb.com/articles/Martin2012.pdf",
+      "cita": "She is simply dressed in a blue textile wrapped around her midriff, with a similar cloth draped over her shoulder (perhaps as padding for her burden).",
+      "archivo": "sesiones/_descargas/historia/mesoweb-com-72ad4424ca.txt",
+      "nota": "PDF a dos columnas: la cita se reconstruyó uniendo los renglones de su columna (y las palabras partidas con guion)."
+    },
+    {
+      "id": "e6",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "Cloth was, as it is today, hand-woven on a backstrap loom (the same type as used in the Andes, see The Best of the Best and Capturing the Rainbow) (fig. 11). The threads were painstakingly processed and spun from cotton, agave, and other plant fibers.",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "e7",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "A modern Maya backstrap loom is almost exactly the same as its ancient counterpart.",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "e8",
+      "fuente": "LACMA Unframed (Los Angeles County Museum of Art) · Lilia Taboada, «Exploring the Collection: Maya Then and Now» (2016)",
+      "tipo": "texto",
+      "url": "https://unframed.lacma.org/2016/09/06/exploring-collection-maya-then-and-now",
+      "cita": "A backstrap loom functions by looping one end around the hips of the weaver, with the other end attached to a tree or post. Weavers then create tension in the warp (vertical threads) by leaning backward or forward, as they insert the weft (horizontal threads) to create cloth, used in clothing like huipils.",
+      "archivo": "sesiones/_descargas/historia/unframed-lacma-org-ffb21b10dc.txt"
+    },
+    {
+      "id": "e9",
+      "fuente": "Michael C. Carlos Museum, Emory University · ficha «Modern Maya Backstrap Loom» (Threads of Time)",
+      "tipo": "texto",
+      "url": "https://www.threads-of-time.carlos.emory.edu/items/show/111",
+      "cita": "This modern Maya backstrap loom has most of its original parts, except for the belt (fastened to the lower bar that goes around the weaver’s waist) and a new rope added to the top bar and affixed onto a tree branch or a house post.",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-f3dd05cc81.txt"
+    },
+    {
+      "id": "e10",
+      "fuente": "Michael C. Carlos Museum, Emory University · ficha «Modern Maya Backstrap Loom» (Threads of Time)",
+      "tipo": "texto",
+      "url": "https://www.threads-of-time.carlos.emory.edu/items/show/111",
+      "cita": "In the middle of the loom are a number of stick tools that assist in adding the wefts. The one with the red thread loops is called the heddle rod and the loops are known as heddles.",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-f3dd05cc81.txt"
+    },
+    {
+      "id": "e11",
+      "fuente": "PNAS 106(46) · Ramón Carrasco Vargas, Verónica Vázquez López y Simon Martin, «Daily life of the ancient Maya recorded on murals at Calakmul, Mexico» (2009)",
+      "tipo": "texto",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.0904374106",
+      "cita": "Women often wear face-paint, sometimes extending below the neckline, and both sexes wear ear ornaments, necklaces, and pendants.",
+      "archivo": "sesiones/_descargas/historia/pnas-org-e499bc0eb8.txt"
+    },
+    {
+      "id": "e12",
+      "fuente": "Maya Archaeology 2 (Precolumbia Mesoweb Press, 2012) · Ramón Carrasco Vargas y María Cordeiro Baqueiro, «The Murals of Chiik Nahb Structure Sub 1-4, Calakmul, Mexico»",
+      "tipo": "texto",
+      "url": "https://www.mesoweb.com/articles/Carrasco-Cordeiro.pdf",
+      "cita": "Most of the women wear red face-paint, sometimes with a stepped border applied across the cheek. It is also common for both sexes to wear ear ornaments and necklaces with pendants, and some have wristlets and tattoos on the ankle as well.",
+      "archivo": "sesiones/_descargas/historia/mesoweb-com-fffb6d59f1.txt",
+      "nota": "PDF a dos columnas: la cita se reconstruyó uniendo los renglones de su columna (y las palabras partidas con guion)."
+    },
+    {
+      "id": "e13",
+      "fuente": "Ancient Mesoamerica 35(2), Cambridge University Press · Morgan Clark, «The stuff of currency: Changing styles and uses of ear ornaments at Tikal» (2024)",
+      "tipo": "texto",
+      "url": "https://www.cambridge.org/core/product/0293A88E8AEA1E43B929CB672AA8629D/core-reader",
+      "cita": "Small ear ornaments of less valuable materials, such as ceramic, are found in nonelite contexts.",
+      "archivo": "sesiones/_descargas/historia/cambridge-org-8fadd861e7.txt"
+    },
+    {
+      "id": "e14",
+      "fuente": "Ancient Mesoamerica 35(2), Cambridge University Press · Morgan Clark, «The stuff of currency: Changing styles and uses of ear ornaments at Tikal» (2024)",
+      "tipo": "texto",
+      "url": "https://www.cambridge.org/core/product/0293A88E8AEA1E43B929CB672AA8629D/core-reader",
+      "cita": "Although commoners may have been allowed to possess the odd jade bead or two, the largest jade objects and the largest quantity of jade objects were restricted to elites.",
+      "archivo": "sesiones/_descargas/historia/cambridge-org-8fadd861e7.txt"
+    },
+    {
+      "id": "e15",
+      "fuente": "Archaeology Magazine (Archaeological Institute of America), julio/agosto 2020 · «From Head to Toe in the Ancient Maya World» · (introducción)",
+      "tipo": "texto",
+      "url": "https://archaeology.org/collection/from-head-to-toe-in-the-ancient-maya-world/",
+      "cita": "The king has swirls of red paint on his upper body, and the queen has red lines painted below her eyes.",
+      "archivo": "sesiones/_descargas/historia/archaeology-org-399cf46685.txt"
+    },
+    {
+      "id": "e16",
+      "fuente": "PNAS 106(46) · Ramón Carrasco Vargas, Verónica Vázquez López y Simon Martin, «Daily life of the ancient Maya recorded on murals at Calakmul, Mexico» (2009)",
+      "tipo": "texto",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.0904374106",
+      "cita": "The colors used are blue, green, and a variety of yellows, reds, and browns applied to a background of gray-white stucco with a pinkish hue",
+      "archivo": "sesiones/_descargas/historia/pnas-org-e499bc0eb8.txt"
+    },
+    {
+      "id": "e17",
+      "fuente": "PNAS 106(46) · Ramón Carrasco Vargas, Verónica Vázquez López y Simon Martin, «Daily life of the ancient Maya recorded on murals at Calakmul, Mexico» (2009)",
+      "tipo": "texto",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.0904374106",
+      "cita": "Costumes range from simple loincloths and tied-cloth headbands to more elaborate headgear and clothing decorated with painted or woven designs.",
+      "archivo": "sesiones/_descargas/historia/pnas-org-e499bc0eb8.txt"
+    },
+    {
+      "id": "e18",
+      "fuente": "PNAS 106(46) · Ramón Carrasco Vargas, Verónica Vázquez López y Simon Martin, «Daily life of the ancient Maya recorded on murals at Calakmul, Mexico» (2009)",
+      "tipo": "texto",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.0904374106",
+      "cita": "Such distinctions probably reflect differing social status.",
+      "archivo": "sesiones/_descargas/historia/pnas-org-e499bc0eb8.txt"
+    },
+    {
+      "id": "e19",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "Two royal women are dressed in typical courtly attire, including a two-piece outfit of long tunic over a wrap skirt and a long wrap dress covering the breasts. Note the lively patterning typical of high status clothing.",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "e20",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "Instead, the social or political role of the wearer determined the type of garment worn, its design motifs, and even the fabric’s fiber content and overall quality.",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "e21",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "Archaeological evidence for Classic Maya weaving activities and weaving tools is relatively scarce, although the remains of weaving activity have been found in palace contexts (e.g. at Aguateca, Guatemala; Inomata 2001) and a few tools also survive (e.g. weaving picks make of bone; Herring 1985).",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "e22",
+      "fuente": "LACMA Unframed (Los Angeles County Museum of Art) · Lilia Taboada, «Exploring the Collection: Maya Then and Now» (2016)",
+      "tipo": "texto",
+      "url": "https://unframed.lacma.org/2016/09/06/exploring-collection-maya-then-and-now",
+      "cita": "while these sculptures may or may not be everyday Maya women, they depict everyday female activity, and demonstrate a technique that lives on today.",
+      "archivo": "sesiones/_descargas/historia/unframed-lacma-org-ffb21b10dc.txt"
+    },
+    {
+      "id": "f1",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Chiik_Nahb_murals,_Calakmul,_Mexico.jpg",
+      "autor": "Lugares INAH",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/maya_tejedora/calakmul_chiik_nahb_murales.jpg",
+      "se_ve": "Mural original pintado sobre estuco gris blanquecino, con marco rojo. Al centro, una mujer camina hacia la derecha: lleva una túnica azul verdosa, amplia y translúcida (se le transparenta el cuerpo), con tres medallones rojizos grandes y una cenefa roja con signos en el borde de abajo, que le llega a media pierna; pelo recogido en lo alto con una cinta, la cara con pintura roja y pulseras anchas. Ayuda a otra mujer, arrodillada, a sostener una olla grande sobre la cabeza; esta viste un paño gris liso enrollado al cuerpo, que le deja los brazos libres, y tiene la cara roja. Las dos van descalzas. A los lados hay dos hombres sentados.",
+      "pieza_fotografiada": "Murales de la Estructura Sub 1-4 de Chiik Nahb, Calakmul (Campeche, México), c. 620–700 d. C.; escena SE-S1."
+    },
+    {
+      "id": "f2",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Jaina_weaver_figure_left_view.png",
+      "autor": "Eric Polk",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/maya_tejedora/jaina_tejedora_nhmla_izquierda.png",
+      "se_ve": "Figurilla de barro con restos de pigmento azul verdoso en la falda. Mujer arrodillada, sentada sobre los talones, de perfil a la izquierda. Tocado alto de dos lóbulos; orejera redonda; collar de cuentas redondas grandes. Blusa o túnica de manga hasta el codo sobre una falda larga que le cubre las piernas. Una banda gruesa le rodea la cadera por detrás (la correa del telar) y sujeta la barra de abajo, a la altura del regazo; de ahí sale el tejido, plano y tenso, hasta un poste más alto que ella, al que va amarrado con una vuelta gruesa. Tiene las dos manos sobre el tejido y sostiene un palo atravesado. Junto al poste hay un segundo palo, más delgado.",
+      "pieza_fotografiada": "Figurilla de tejedora, isla de Jaina (Campeche, México), 600–900 d. C. Natural History Museum of Los Angeles County."
+    },
+    {
+      "id": "f3",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Maya_Clay_Figurine_of_Weaver_with_Backstrap_Loom;_May_Represent_Goddess_Ix_Chel.jpg",
+      "autor": "Gary Todd",
+      "licencia": "CC0",
+      "archivo": "sesiones/_descargas/personajes/maya_tejedora/figurilla_tejedora_telar_mna.jpg",
+      "se_ve": "Figurilla de barro sin pintura. Mujer sentada en el suelo sobre las piernas dobladas, de perfil a la izquierda. Tocado o peinado alto, con un paño enrollado; orejera de disco grande; collar de cuentas redondas gruesas. Prenda amplia que cubre los hombros, el torso y los brazos hasta el codo. De su cintura sale el telar, casi horizontal, hacia un poste con forma de tronco que tiene arriba un pájaro (se le ve la cabeza con cresta); las barras y los palos del telar pasan bajo sus manos.",
+      "pieza_fotografiada": "Figurilla de tejedora con telar de cintura, Sala Maya del Museo Nacional de Antropología (Ciudad de México). Commons no da procedencia ni fecha; LACMA Unframed menciona una obra parecida a su figurilla de Jaina en el Museo de Antropología de la Ciudad de México. El rótulo de Commons dice que «puede representar a la diosa Ix Chel»."
+    },
+    {
+      "id": "f4",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Jaina_weaver_figure_top_view.png",
+      "autor": "Eric Polk",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/maya_tejedora/jaina_tejedora_nhmla_arriba.png",
+      "se_ve": "La misma figurilla vista desde arriba: el tejido es un rectángulo con rayas incisas a lo largo (la urdimbre), un poco más angosto que los hombros de la tejedora; en el extremo del poste se ve la barra de arriba, envuelta, y la amarra que la une al poste; atravesado sobre el tejido, bajo sus manos, hay un palo plano (la espada o machete de tejer).",
+      "pieza_fotografiada": "La misma figurilla de Jaina (Natural History Museum of Los Angeles County), vista superior."
+    }
+  ],
+  "fotos_descartadas_o_sin_descargar": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Jaina_weaver_figure_front_view.png",
+      "que": "La misma figurilla de Jaina de frente y por detrás (Eric Polk, CC BY-SA 4.0): candidatas sin descargar; bastaron la vista lateral y la superior."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Aj_waaj,_Maya_woman_offering_a_plate_of_tamales,_Chiik_Nahb_murals,_Mexico.jpg",
+      "que": "Mujer con sombrero de ala ancha que ofrece tamales, Calakmul (Lugares INAH, CC BY-SA 4.0): 650×433 px, por debajo del mínimo."
+    }
+  ],
+  "no_verificado": [
+    "Una imagen del telar de cintura hallada en Guatemala o en Petén: todas las figurillas de tejedora con licencia libre son de Jaina (México) o sin procedencia.",
+    "El sombrero de ala ancha de las mujeres de Calakmul: está en dos publicaciones del mismo mural (una dice que lo llevan casi solo mujeres), pero no es prenda de la tejedora y no hallé otra ciudad que lo muestre.",
+    "Nombres antiguos de las prendas: «huipil» es voz náhuatl de uso moderno; ninguna fuente guardada da el nombre maya clásico.",
+    "Dibujo exacto de los tejidos de la mujer común y colores fuera de Calakmul: Reents-Budet dice que no se ha podido ligar un estilo de ropa a un lugar en el Clásico.",
+    "El pájaro sobre el poste del telar: se ve en la figurilla de México y LACMA habla de un pájaro en el hombro de la suya; su sentido se discute (¿la diosa del tejido?, ¿inspiración?). Es propio de las figurillas, no del telar.",
+    "Que la tejedora de las figurillas sea una mujer cualquiera y no una diosa (Ix Chel): LACMA dice que las lecturas difieren.",
+    "El pecho descubierto: Reents-Budet dice que el vestido largo podía llevarse cubriendo o no el pecho en las tierras bajas, según documentos coloniales; es una sola fuente y aquí se dibuja cubierto.",
+    "Sandalias: las mujeres del mural de Calakmul se ven descalzas; ninguna fuente de texto lo afirma."
+  ],
+  "notas_de_verificacion": [
+    "Huipil, falda o paño enrollado y telar tienen al menos dos fuentes de texto de editores distintos y fotos donde la pieza se ve; el peinado se sostiene solo en tres imágenes de dos lugares.",
+    "El ensayo de Reents-Budet y la ficha del telar moderno son del mismo museo (Michael C. Carlos Museum): para el telar la segunda fuente independiente es LACMA.",
+    "Las tres publicaciones sobre los murales de Calakmul (PNAS 2009 y los dos capítulos de Maya Archaeology 2) describen la misma obra y comparten autores: cuentan como una sola obra vista; la independencia la dan los vasos de Petén y las figurillas.",
+    "Cada foto se miró una por una; `se_ve` describe solo lo que se distingue en la imagen descargada (≤ 1280 px), no lo que dice su rótulo.",
+    "Las citas se sacaron del texto guardado con `historia.py leer`; solo se unieron los saltos de renglón. En los PDF a dos columnas (Maya Archaeology 2, Mayab) cada cita lleva su nota.",
+    "`historia.py leer` marca como «NO CUENTA» por dominio a varios museos y revistas (metmuseum.org, clevelandart.org, kimbellart.org, pnas.org, mesoweb.com, archaeology.org, unframed.lacma.org, mayavase.com, artsandculture.google.com, wayeb.org): se usaron igual porque son museos, revistas académicas o el archivo de un investigador (Justin Kerr); el dominio no entra en su lista, no es que la fuente sea floja."
+  ],
+  "estado": "verificada"
+}

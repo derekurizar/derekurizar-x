@@ -26,7 +26,8 @@ personajes llevan **rostro mínimo** (lo eligió con la hoja piloto).
 Lo dice siempre `design/personajes/reparto.json` (o `python3 scripts/maqueta3d.py catalogo --para sesion`); cada ola
 tiene su hoja en `design/personajes/hojas/`. Hechos: el **piloto** (dos de gente de hoy, dos de pueblo, un gobernante
 maya y el jaguar), la **gente de hoy por papel** (oficina, escuela, salud, campo, obra, transporte, tortillería, niñez y
-vejez) y los **animales domésticos** (perro, vaca, caballo, mula y cerdo). En camino, cada ola con su hoja y sus fichas verificadas: más pueblos con traje (Sololá, Santiago Atitlán,
+vejez), los **animales domésticos** (perro, vaca, caballo, mula, cerdo y gallina) y los **mayas del Clásico** (escriba,
+guerrero, jugador de pelota, tejedora y cargador; el milpero no: su herramienta no tiene evidencia del Clásico). En camino, cada ola con su hoja y sus fichas verificadas: más pueblos con traje (Sololá, Santiago Atitlán,
 Quetzaltenango, Cobán, Chichicastenango, San Juan Sacatepéquez; después garífuna y xinka), mayas del Clásico (escriba,
 guerrero, jugador de pelota, tejedora, milpero, cargador) y animales (domésticos y silvestres).
 

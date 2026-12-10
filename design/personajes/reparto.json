@@ -238,6 +238,39 @@
    "solo_si": "la voz o el lugar son Todos Santos Cuchumatán"
   },
   {
+   "tipo": "maya_cargador",
+   "grupo": "maya_clasico",
+   "cuando": "un cargador maya del Clásico con mecapal y su carga a la espalda: el comercio sin bestias de carga, las rutas, el tributo",
+   "alto_m": 1.6,
+   "contiene": [
+    "mecapal: la banda sobre la frente",
+    "olla grande de cuello angosto atada a la espalda",
+    "taparrabo sencillo",
+    "pañuelo de tela en la cabeza"
+   ],
+   "traje": "maya_cargador",
+   "titulo": "Cargador maya del Clásico con mecapal (tierras bajas)",
+   "estado": "verificada",
+   "solo_si": "la voz habla de los mayas del periodo Clásico (c. 250–900 d. C.)"
+  },
+  {
+   "tipo": "maya_escriba",
+   "grupo": "maya_clasico",
+   "cuando": "un escriba maya del Clásico con su pincel, su tintero de concha y su códice: la escritura, los códices, el calendario",
+   "alto_m": 1.72,
+   "contiene": [
+    "turbante de tela con un pincel en el nudo",
+    "paño de cadera sobre el taparrabo",
+    "orejeras y collar de cuentas con colgante",
+    "pincel y tintero de media concha",
+    "códice con tapa de piel de jaguar (sentado)"
+   ],
+   "traje": "maya_escriba",
+   "titulo": "Escriba y pintor maya del Clásico (ajtz’ib, tierras bajas)",
+   "estado": "verificada",
+   "solo_si": "la voz habla de los mayas del periodo Clásico (c. 250–900 d. C.)"
+  },
+  {
    "tipo": "maya_gobernante",
    "grupo": "maya_clasico",
    "cuando": "un gobernante maya del Clásico con su atuendo ceremonial (Tikal y las tierras bajas de Petén, c. 250–900 d. C.)",
@@ -252,6 +285,58 @@
    ],
    "traje": "maya_gobernante",
    "titulo": "Gobernante maya del Clásico (tierras bajas de Petén)",
+   "estado": "verificada",
+   "solo_si": "la voz habla de los mayas del periodo Clásico (c. 250–900 d. C.)"
+  },
+  {
+   "tipo": "maya_guerrero",
+   "grupo": "maya_clasico",
+   "cuando": "un guerrero maya del Clásico con lanza y escudo: las guerras entre ciudades, Tikal contra Calakmul, las capturas",
+   "alto_m": 2.16,
+   "contiene": [
+    "tocado con cabeza de jaguar",
+    "túnica corta de piel de jaguar",
+    "taparrabo y paño de cadera con fleco",
+    "orejeras, collar, pulseras y bandas en los tobillos",
+    "lanza más alta que él con punta de pedernal",
+    "escudo rectangular con reborde de tiras"
+   ],
+   "traje": "maya_guerrero",
+   "titulo": "Guerrero maya del Clásico (tierras bajas)",
+   "estado": "verificada",
+   "solo_si": "la voz habla de los mayas del periodo Clásico (c. 250–900 d. C.)"
+  },
+  {
+   "tipo": "maya_jugador_pelota",
+   "grupo": "maya_clasico",
+   "cuando": "un jugador del juego de pelota maya del Clásico con su protector y la pelota de hule: el juego de pelota, las canchas",
+   "alto_m": 1.82,
+   "contiene": [
+    "protector grueso de bandas apiladas, del pecho a la cadera",
+    "rodillera en una pierna y antebrazo envuelto",
+    "faldellín con fleco sobre el taparrabo",
+    "gorro alto y liso",
+    "orejeras y collar con barra",
+    "pelota de hule negra"
+   ],
+   "traje": "maya_jugador_pelota",
+   "titulo": "Jugador del juego de pelota maya del Clásico (tierras bajas)",
+   "estado": "verificada",
+   "solo_si": "la voz habla de los mayas del periodo Clásico (c. 250–900 d. C.)"
+  },
+  {
+   "tipo": "maya_tejedora",
+   "grupo": "maya_clasico",
+   "cuando": "una mujer maya del Clásico que teje en telar de cintura (en cuclillas, con su telar): el tejido, la vida diaria",
+   "alto_m": 1.55,
+   "contiene": [
+    "paño liso enrollado al cuerpo y sobre un hombro",
+    "pelo recogido en lo alto con cinta",
+    "orejeras redondas y collar de cuentas gruesas",
+    "telar de cintura con su urdimbre, sus barras y su poste (en cuclillas)"
+   ],
+   "traje": "maya_tejedora",
+   "titulo": "Tejedora maya del Clásico con telar de cintura (sirve de mujer común o noble)",
    "estado": "verificada",
    "solo_si": "la voz habla de los mayas del periodo Clásico (c. 250–900 d. C.)"
   },

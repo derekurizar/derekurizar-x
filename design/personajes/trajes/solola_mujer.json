@@ -1,0 +1,239 @@
+{
+  "id": "solola_mujer",
+  "titulo": "Mujer kaqchikel de Sololá (cabecera, Sololá)",
+  "grupo": "pueblo",
+  "pueblo": "Sololá",
+  "departamento": "Sololá",
+  "comunidad_linguistica": "kaqchikel",
+  "quien": "mujer",
+  "uso": "diario",
+  "vigencia": "Fotos del 28 de febrero de 2020 en la plaza y el mercado de Sololá muestran a mujeres de todas las edades con huipil de mangas, corte azul jaspeado y faja (e8, e9, e10, e11). El huipil está descrito por dos piezas del Penn Museum con procedencia en Sololá (e1, e2) y por una blusa de 1990 identificada como de Sololá (e7). Ninguna fuente consultada publica este traje con la etiqueta «de uso diario».",
+  "piezas": [
+    {
+      "pieza": "huipil",
+      "nombre_local": "",
+      "descripcion": "Huipil con mangas cosidas, algo poco común: dos lienzos tejidos en telar de cintura, unidos al centro y a los lados, con mangas rectas añadidas de otra tela rayada y el cuello fruncido en una tira (Penn Museum, e1, e2, e3). Es largo: los ejemplares de museo miden de 92 a 102 cm (cubre la cadera; el más antiguo dice que la parte baja servía de prenda interior, e2); se lleva metido en el corte, bajo la faja (fotos de 2020). En la blusa de 1990 las mangas llegan a la muñeca (e7); en las fotos de 2020 se ven hasta el codo o tapadas por un suéter (e10, e11). El brocado va solo en el tercio superior del cuerpo y en lo alto de las mangas; el resto es tela rayada. Se ven dos gamas: la roja de las piezas de museo y de la blusa de 1990, y una oscura (azul marino, negro o vino con brocado turquesa y multicolor) que es la que llevan casi todas las mujeres de las fotos de 2020. Ninguna fuente escrita explica ese cambio.",
+      "colores": [
+        {
+          "donde": "fondo (piezas de museo y blusa de 1990)",
+          "color": "rojo"
+        },
+        {
+          "donde": "rayas verticales de urdimbre",
+          "color": "azul oscuro o negro con cuadritos blancos de jaspe; líneas finas naranja, verde, amarillo y celeste"
+        },
+        {
+          "donde": "fondo en las fotos de 2020",
+          "color": "azul marino o negro; también vino o rojo oscuro"
+        },
+        {
+          "donde": "brocado",
+          "color": "en 1990: rosado, verde, azul, naranja, morado y negro; en 2020: turquesa, azul, verde, amarillo, rosado y magenta"
+        },
+        {
+          "donde": "banda de los hombros",
+          "color": "morado, magenta, naranja, azul y verde"
+        },
+        {
+          "donde": "mangas (pieza de museo antigua)",
+          "color": "rojas con rayas angostas amarillas, verdes y azul oscuro"
+        }
+      ],
+      "motivos": [
+        "rayas verticales angostas y muy juntas en todo el cuerpo (doce a catorce rayas oscuras por lienzo en la blusa de 1990); cada raya oscura lleva una hilera de cuadritos blancos de jaspe",
+        "en las mangas las mismas rayas corren a lo largo del brazo",
+        "bloques rectangulares de brocado en el tercio o la mitad superior del cuerpo, en tres o cuatro hileras horizontales; cada bloque de un color, con una figura geométrica",
+        "chevrones (zigzag) y pájaros entre las figuras brocadas (Penn Museum)",
+        "en cada manga, pegada al hombro, una columna de tres cuadros brocados",
+        "banda horizontal angosta en la línea de los hombros, con zigzag",
+        "abertura vertical al centro del pecho con una tira de cuello; cuello fruncido"
+      ],
+      "evidencia": [
+        "e1",
+        "e2",
+        "e3",
+        "e7",
+        "e8",
+        "e10",
+        "e11"
+      ]
+    },
+    {
+      "pieza": "corte",
+      "nombre_local": "refajo (nombre con que lo registra el Penn Museum)",
+      "descripcion": "Falda envolvente de tela de telar de pie, de fondo azul oscuro, hecha de dos o más lienzos unidos con randa (costura bordada) horizontal y vertical. OJO: las tres piezas de museo que la describen tienen procedencia «Department of Solola» y cultura «Cakchiquel», sin nombrar el pueblo (e4, e5); lo que la ata a la cabecera son las fotos de 2020 tomadas en Sololá. En esas fotos va enrollada al cuerpo, sin pliegues marcados, sujeta con la faja, y llega a media pantorrilla; una randa horizontal de colores la cruza a la altura de la cadera o a medio muslo (e8). Las piezas de museo miden de 94 a 123 cm de alto.",
+      "colores": [
+        {
+          "donde": "fondo",
+          "color": "azul oscuro o índigo (museo); azul marino, azul o negro en las fotos de 2020"
+        },
+        {
+          "donde": "rayas (piezas de museo, c. 1936)",
+          "color": "blancas, muy espaciadas"
+        },
+        {
+          "donde": "franjas de jaspe (fotos de 2020)",
+          "color": "azul, turquesa y verde azulado; algunas líneas moradas y rojas"
+        },
+        {
+          "donde": "randa",
+          "color": "multicolor (rosado, celeste y morado en una foto; azul en otra)"
+        }
+      ],
+      "motivos": [
+        "franjas verticales de jaspe sobre el fondo oscuro, juntas, que cubren toda la falda (fotos de 2020)",
+        "también cuadros finos oscuros, casi lisos a distancia (foto de la cocina, 2020)",
+        "randa horizontal que cruza toda la falda a la altura de la cadera o a medio muslo; 2.7 cm de ancho en una pieza de museo",
+        "en las piezas de museo de los años treinta, rayas blancas muy espaciadas en vez de jaspe"
+      ],
+      "evidencia": [
+        "e4",
+        "e5",
+        "e8",
+        "e9",
+        "e10",
+        "e11"
+      ]
+    },
+    {
+      "pieza": "faja",
+      "nombre_local": "faja",
+      "descripcion": "Banda tejida en telar de cintura que se ciñe sobre el corte y sujeta el huipil metido. OJO: la única pieza de museo que la describe tiene procedencia «Department of Solola», sin nombrar el pueblo: roja, de 418 cm de largo por 19.5 cm de ancho, con flecos torcidos (e6). En las fotos de 2020 tomadas en Sololá se ve como una banda ancha (cerca de un palmo) con brocado de colores, bien ceñida, sin puntas colgando a la vista (e8, e11).",
+      "colores": [
+        {
+          "donde": "fondo (pieza de museo)",
+          "color": "rojo con rayas a lo largo en verde, naranja, amarillo y jaspe"
+        },
+        {
+          "donde": "en las fotos de 2020",
+          "color": "brocado azul, rosado y amarillo en una; turquesa y azul en otra; verde y rojo en una tercera"
+        }
+      ],
+      "motivos": [
+        "bandas horizontales de brocado (pieza de museo)",
+        "rayas a lo largo de la banda (pieza de museo)",
+        "flecos torcidos en las puntas (pieza de museo; no se ven en las fotos)"
+      ],
+      "evidencia": [
+        "e6",
+        "e8",
+        "e10",
+        "e11"
+      ]
+    }
+  ],
+  "evidencia": [
+    {
+      "id": "e1",
+      "fuente": "Penn Museum, colección en línea: huipil 2014-19-95 (Sololá, departamento de Sololá; cultura «Cakchiquel»)",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/482010",
+      "cita": "Multicolored blouse of cotton, predominantly red with blue, orange, and green vertical stripes with white squares in the vertical blue stripes. Multicolored supplementary weft designs, chevrons, birds, on the upper portion of the blouse and the sleeve.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-baf6b68f7d.txt"
+    },
+    {
+      "id": "e2",
+      "fuente": "Penn Museum, colección en línea: huipil 42-35-287 (Sololá, departamento de Sololá; cultura «Cakchiquel»)",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/161500",
+      "cita": "Very long, lower part worn as undergarment, two pieces without randa, blue-black with red and green narrow stripes and fine pin stripes, sleeves red with yellow, green and dark blue narrow stripes, neck gathered into band.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-65a7551992.txt"
+    },
+    {
+      "id": "e3",
+      "fuente": "Penn Museum, colección en línea: huipil 85-2-279 (procedencia «Department of Solola», sin nombrar el pueblo; cultura «Cakchiquel»)",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/228097",
+      "cita": "Cotton, two panels. Red, white, blue and green ikat warp stripes. Center and side seams sewn together. Sleeves are inset and made of differently patterned, striped material. Neckline gathered and banded. Supplementary weft brocade on upper third of garment and sleeves. Shoulder bands in purple, magenta, orange, blue and green.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-61e877549f.txt"
+    },
+    {
+      "id": "e4",
+      "fuente": "Penn Museum, colección en línea: refajo 85-2-287 (procedencia «Department of Solola», sin nombrar el pueblo; cultura «Cakchiquel»; c. 1936)",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/283639",
+      "cita": "Blue cotton skirt with white stripes woven in four pieces. Horizontal and vertical randas of cotton thread.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-78349f9b69.txt"
+    },
+    {
+      "id": "e5",
+      "fuente": "Penn Museum, colección en línea: refajo 70-13-93 (procedencia «Department of Solola», sin nombrar el pueblo; cultura «Cakchiquel»)",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/263597",
+      "cita": "Cotton, plain weave, indigo with widely spaced white compound stripes. 2 breadths, horizontal and vertical randa 2.7 cm wide of multicolor stripes.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-1ace167241.txt"
+    },
+    {
+      "id": "e6",
+      "fuente": "Penn Museum, colección en línea: faja 85-2-280 (procedencia «Department of Solola», sin nombrar el pueblo; cultura «Cakchiquel»)",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/228098",
+      "cita": "Woman's belt. Red cotton with horizontal brocaded bands, twisted fringes. Warp stripes in green, orange, yellow and jaspe.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-033dac1130.txt"
+    },
+    {
+      "id": "e7",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Blusa_-_Solola_1990_01.JPG",
+      "autor": "Hubertl",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/solola_mujer/01_huipil_blusa_1990.jpg",
+      "se_ve": "Descripción en Commons: «Women- and girlsblouse, Solola, Solola, Guatemala, 1990»; foto del 3 de julio de 2012. La blusa entera colgada de un palo, de frente, sin persona. Cuerpo recto y largo (más o menos una vez y media el ancho de los hombros) con dos mangas largas y rectas cosidas, que llegan hasta donde iría la muñeca. Fondo rojo vivo cubierto de rayas verticales angostas y muy juntas: rayas azul oscuro o negras que llevan dentro una hilera de cuadritos blancos (jaspe), separadas por líneas finas naranja, verde, amarillo y celeste; se cuentan unas doce o catorce rayas oscuras por lienzo. En las mangas las mismas rayas corren a lo largo del brazo. En la mitad superior del cuerpo, cuatro hileras horizontales de bloques rectangulares brocados, cada bloque de un color (rosado, verde, azul, naranja, negro, morado) con una figura geométrica dentro; la mitad de abajo no tiene brocado. En cada manga, pegada al hombro, una columna de tres cuadros brocados (azul, naranja, verde). En la línea de los hombros, una banda horizontal angosta en rosado y morado con zigzag. Abertura vertical al centro del pecho con una tira de cuello de la misma tela."
+    },
+    {
+      "id": "e8",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Market_Day_in_Solola_Guatemala,_February_2020_-_03.jpg",
+      "autor": "Bruno Rijsman",
+      "licencia": "CC BY-SA 2.0",
+      "archivo": "sesiones/_descargas/personajes/solola_mujer/02_dos_mujeres_calle_2020.jpg",
+      "se_ve": "Descripción en Commons: «Solola Guatemala»; tomada el 28 de febrero de 2020. La descripción nombra el lugar, no el pueblo de cada persona. Dos mujeres caminan por la plaza, de cuerpo entero y de perfil. La de la izquierda: huipil oscuro con rayas verticales angostas azules, moradas y verdes, casi tapado por un suéter abierto café oscuro; en la cintura, una faja con brocado azul, rosado y amarillo; corte azul marino o negro con franjas verticales de jaspe en azul, turquesa, verde y morado, enrollado al cuerpo, con una randa horizontal multicolor (rosado, celeste, morado) a medio muslo; llega a media pantorrilla; sandalias negras de plástico, de tira. La de la derecha: suéter verde azulado; carga a la espalda un bulto envuelto en una tela de rayas moradas, rojas y azules; corte azul con jaspe turquesa y negro en franjas verticales y una randa horizontal azul a la altura de la cadera; llega a media pantorrilla; sandalias negras de plataforma baja. Las dos llevan el pelo recogido atrás, sin cinta ni tocado."
+    },
+    {
+      "id": "e9",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Solola_Market_(Guatemala,_February_2020)_-_35_(49994660861).jpg",
+      "autor": "Bruno Rijsman",
+      "licencia": "CC BY-SA 2.0",
+      "archivo": "sesiones/_descargas/personajes/solola_mujer/05_madre_bebe_2020.jpg",
+      "se_ve": "Título en Commons: «Solola Market (Guatemala, February 2020) - 35»; tomada el 28 de febrero de 2020. Dos mujeres en el mercado, de la cabeza a la cadera. La joven, de pie con un bebé en brazos: huipil oscuro con brocado turquesa en el cuello, bajo un suéter café; sobre un hombro y cruzada al torso, una tela de carga de fondo rojo oscuro con rayas angostas negras y líneas blancas de jaspe; corte oscuro con franjas de jaspe verde azulado y negro, y una banda clara en la cintura. La mayor, sentada: huipil oscuro con hileras verticales de figuras pequeñas en azul, verde, rosado y amarillo, bajo un suéter afelpado. Ninguna lleva tocado."
+    },
+    {
+      "id": "e10",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Solola_Market_(Guatemala,_February_2020)_-_19.jpg",
+      "autor": "Bruno Rijsman",
+      "licencia": "CC BY-SA 2.0",
+      "archivo": "sesiones/_descargas/personajes/solola_mujer/04_cocina_mercado_2020.jpg",
+      "se_ve": "Descripción en Commons: «Market in Solola Guatemala»; tomada el 28 de febrero de 2020. Cuatro mujeres en una cocina del mercado. La de la derecha, que cocina: huipil rojo oscuro o vino con rayas finas y brocado magenta en hombros y pecho, mangas hasta arriba del codo; corte oscuro de cuadros finos con una faja en la cintura. La joven de la izquierda: huipil vino con rayas verticales finas bajo un suéter rosado; corte gris oscuro o negro de cuadros finos, hasta media pantorrilla. Otra lleva una blusa magenta lisa con el corte oscuro y una faja verde y roja. Una cuarta lleva un corte verde de rayas multicolores que no coincide con los demás (puede ser de otro pueblo)."
+    },
+    {
+      "id": "e11",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Solola_Market_(Guatemala,_February_2020)_-_90_(49994901967).jpg",
+      "autor": "Bruno Rijsman",
+      "licencia": "CC BY-SA 2.0",
+      "archivo": "sesiones/_descargas/personajes/solola_mujer/06_espalda_trenza_2020.jpg",
+      "se_ve": "Título en Commons: «Solola Market (Guatemala, February 2020) - 90»; tomada el 28 de febrero de 2020. Una mujer mayor vista de espaldas, de la cabeza a la cadera, entre un grupo de mujeres en un puesto. Huipil de fondo azul marino o negro cubierto de hileras verticales de figuras pequeñas de jaspe y brocado en turquesa, azul, amarillo, verde y rosado; manga hasta el codo, con un puño de rayas; metido en el corte. En la cintura, una faja turquesa y azul. Corte azul con jaspe. Pelo gris largo, recogido en una cola baja atada con un cordón oscuro, sin cinta de colores. Al borde izquierdo, un hombre mayor con chaqueta oscura bordada y una tela a cuadros café y blanco, como las del traje masculino."
+    }
+  ],
+  "no_verificado": [
+    "Que el corte y la faja descritos por el Penn Museum sean de la cabecera: sus fichas dicen «Department of Solola» y cultura «Cakchiquel», sin pueblo (e4, e5, e6). Solo el huipil tiene fichas de museo con procedencia en Sololá mismo (e1, e2). Por eso la ficha queda «parcial»: falta una fuente escrita de museo, académica u oficial que describa el corte y la faja de la cabecera.",
+    "El pueblo de cada mujer de las fotos de 2020: las descripciones de Commons dicen «Solola» y «Solola Market», y al mercado de Sololá llega gente de otros municipios. En la misma serie aparecen cortes de rayas multicolores que no son de este traje.",
+    "Por qué y desde cuándo el huipil pasó del rojo a tonos oscuros (azul marino, negro, vino) con brocado turquesa: se ve en las fotos de 2020 frente a la blusa de 1990 y las piezas de museo, pero ninguna fuente escrita lo explica.",
+    "Los nombres en kaqchikel de las piezas: ninguna fuente consultada los da para Sololá.",
+    "Calzado: sandalias negras de plástico (de tira y de plataforma baja) en una sola foto (e8); ninguna fuente escrita ni segunda foto.",
+    "Tela de carga, perraje o tzute de diario: se ve una tela roja oscura de rayas negras con jaspe blanco cruzada al torso (e9) y un bulto en tela de rayas moradas, rojas y azules (e8), las dos del mismo fotógrafo y el mismo día; ninguna fuente escrita la describe como parte del traje de la mujer.",
+    "Tocado o cinta del pelo: en las fotos de 2020 el pelo va recogido atrás, sin cinta de colores; ninguna fuente describe un tocado de diario.",
+    "Suéter o chaqueta abierta sobre el huipil: lo lleva la mayoría en las fotos de febrero de 2020; es ropa comprada, no parte del traje.",
+    "Cómo se envuelve el corte (hacia qué lado cruza) y cuántas vueltas da la faja.",
+    "El huipil 66-34-53 del Penn Museum (Sololá, c. 1936: tres lienzos a cuadros unidos con randas de seda y cuello con aplicación) no se usó: no coincide con el huipil de mangas y la ficha no dice su uso.",
+    "El traje de cofradía y de la alcaldía indígena (sobrehuipil, tzutes de jerarquía): fuera de esta ficha."
+  ],
+  "estado": "parcial"
+}

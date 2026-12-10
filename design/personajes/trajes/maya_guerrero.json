@@ -1,0 +1,435 @@
+{
+  "id": "maya_guerrero",
+  "titulo": "Guerrero maya del Clásico (tierras bajas)",
+  "grupo": "maya_clasico",
+  "periodo": "Clásico (c. 250–900 d. C.)",
+  "quien": "hombre",
+  "uso": "de guerra",
+  "alcance": "Atuendo genérico de un guerrero del Clásico Tardío (600–900 d. C.), armado con lo que coincide entre museos, murales, vasos y figurillas. Casi toda la imagen viene de fuera de Petén (Bonampak y Jaina, México; Nebaj y Chamá, tierras altas de Guatemala): vale como evidencia del Clásico maya, no como retrato de un guerrero de Tikal. Las fuentes muestran a guerreros de rango; del soldado raso no hay descripción.",
+  "resumen_para_modelar": "Hombre de pie. Tocado con una cabeza de animal (jaguar en los principales) y plumas. Orejeras de disco grandes; collar; pulseras y bandas en los tobillos. En el torso, una prenda corta de manga corta que llega a la cadera: de tela blanca, de piel de jaguar o de fibra trenzada o algodón acolchado. Taparrabo blanco con la punta colgando al frente y un paño de cadera corto con fleco. En una mano, una lanza de asta de madera más alta que él, con punta de pedernal u obsidiana; en la otra, un escudo: rectangular, más alto que ancho y con fleco en los bordes (flexible), o redondo y rígido. Descalzo en el vaso de Nebaj. Opcional: capa de piel de jaguar y pintura corporal negra.",
+  "piezas": [
+    {
+      "pieza": "tocado",
+      "descripcion": "Tocado con cabeza de animal: los guerreros, como los jugadores de pelota, se pintan con tocados de animales, y en Bonampak los principales llevan cabeza de jaguar. Lleva además plumas. En el vaso de Nebaj es un tocado de ala ancha con una cabeza de animal encima.",
+      "colores": [
+        {
+          "donde": "cabeza de jaguar",
+          "color": "piel de jaguar (véase la ficha `jaguar`)"
+        }
+      ],
+      "motivos": [
+        "cabeza de animal",
+        "plumas"
+      ],
+      "evidencia": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "f1",
+        "f2",
+        "f3"
+      ]
+    },
+    {
+      "pieza": "lanza",
+      "descripcion": "Lanza de mano: asta de madera con punta de pedernal u obsidiana. En las imágenes es más alta que quien la lleva; en el vaso de Nebaj cuelga cerca de la punta un adorno de tiras.",
+      "colores": [],
+      "medidas": [
+        {
+          "que": "largo de la lanza",
+          "valor": "más alta que el guerrero (solo por las imágenes: ninguna fuente da una medida)",
+          "evidencia": [
+            "f1",
+            "f2"
+          ]
+        }
+      ],
+      "motivos": [
+        "asta delgada",
+        "punta de piedra"
+      ],
+      "evidencia": [
+        "e5",
+        "e6",
+        "e7",
+        "f1",
+        "f2"
+      ]
+    },
+    {
+      "pieza": "escudo",
+      "descripcion": "Dos formas documentadas. (1) Flexible y rectangular, más alto que ancho, que se sostiene con la mano: en la figurilla de Jaina tiene el campo liso y un reborde de tiras; fuentes coloniales sugieren que los flexibles eran de juncos muy tejidos. (2) Rígido y redondo, quizá de armazón de madera forrado de piel de venado; los escudos redondos son los que adornan la falda de guerra del rey en la Estela 16 de Tikal.",
+      "colores": [],
+      "medidas": [
+        {
+          "que": "escudo rectangular de la figurilla de Jaina",
+          "valor": "del hombro al suelo en una figura arrodillada; tan ancho como el torso",
+          "evidencia": [
+            "f3"
+          ]
+        }
+      ],
+      "motivos": [
+        "rectángulo con reborde de tiras",
+        "disco"
+      ],
+      "evidencia": [
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e6",
+        "e12",
+        "f3",
+        "f2"
+      ]
+    },
+    {
+      "pieza": "tunica_protectora",
+      "descripcion": "Prenda corta de manga corta que cubre el torso hasta la cadera, propia del traje de combate: en el vaso de las tierras altas de Guatemala unos la llevan de tela blanca lisa y otros de piel de jaguar. Para la túnica del capitán de otro vaso, Reents-Budet da dos lecturas: fibra trenzada (agave o xate) o dos capas de algodón acolchado como las del siglo XVI; el British Museum lista «armaduras de algodón» entre las protecciones que se ven en las imágenes. El acolchado es, pues, una lectura con respaldo, no un hecho excavado.",
+      "colores": [
+        {
+          "donde": "túnica",
+          "color": "blanco liso o piel de jaguar (crema con manchas negras en el vaso de Nebaj)"
+        }
+      ],
+      "motivos": [
+        "manga corta",
+        "manchas de jaguar"
+      ],
+      "evidencia": [
+        "e13",
+        "e14",
+        "e7",
+        "e4",
+        "f1",
+        "f3"
+      ]
+    },
+    {
+      "pieza": "taparrabo_y_pano_de_cadera",
+      "descripcion": "Taparrabo de tela con las puntas colgando al frente y atrás, y encima un paño de cadera corto. En la figurilla de Jaina hay un cinturón ancho, un faldellín con fleco y la punta ancha del taparrabo al centro.",
+      "colores": [
+        {
+          "donde": "taparrabo",
+          "color": "blanco por lo común; también rojo o negro"
+        }
+      ],
+      "motivos": [
+        "punta colgante al frente",
+        "fleco"
+      ],
+      "evidencia": [
+        "e15",
+        "e7",
+        "f3",
+        "f1",
+        "f2"
+      ]
+    },
+    {
+      "pieza": "orejeras_y_adornos",
+      "descripcion": "Orejeras grandes de disco, collar, pulseras y bandas en los tobillos. El museo de Maine habla de joyas de jade (orejeras, bezotes, collares) que marcaban rango y riqueza; en la figurilla de Jaina las orejeras son casi del ancho de la mejilla y del pecho cuelga un disco grande.",
+      "colores": [
+        {
+          "donde": "joyas del guerrero de rango",
+          "color": "jade (verde)"
+        }
+      ],
+      "motivos": [
+        "orejera de disco",
+        "colgante redondo al pecho",
+        "bandas en muñecas y tobillos"
+      ],
+      "evidencia": [
+        "e3",
+        "e10",
+        "e7",
+        "f3",
+        "f1"
+      ]
+    },
+    {
+      "pieza": "capa_de_piel_de_jaguar",
+      "descripcion": "Opcional: capa de piel de jaguar sobre los hombros, marca de rango.",
+      "colores": [
+        {
+          "donde": "capa",
+          "color": "piel de jaguar (véase la ficha `jaguar`)"
+        }
+      ],
+      "motivos": [
+        "piel moteada"
+      ],
+      "evidencia": [
+        "e3",
+        "e16",
+        "f2"
+      ]
+    },
+    {
+      "pieza": "pintura_corporal",
+      "descripcion": "Opcional: pintura sobre el cuerpo, que marcaba rango. El color tiene una sola fuente: un vaso de Chamá (Guatemala) muestra a un guerrero pintado de negro, y la misma revista dice que el negro marca en los hombres los papeles de violencia o penitencia.",
+      "colores": [
+        {
+          "donde": "cuerpo",
+          "color": "negro (una sola fuente: Archaeology Magazine)"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "e16",
+        "e17",
+        "e3"
+      ]
+    }
+  ],
+  "colores_documentados": [
+    {
+      "material": "túnica de combate",
+      "color": "blanco liso o piel de jaguar",
+      "evidencia": [
+        "e13",
+        "e4",
+        "f1"
+      ]
+    },
+    {
+      "material": "taparrabo",
+      "color": "blanco por lo común; también rojo o negro",
+      "evidencia": [
+        "e15"
+      ]
+    },
+    {
+      "material": "pintura corporal del guerrero de Chamá",
+      "color": "negro (una sola fuente)",
+      "evidencia": [
+        "e16"
+      ]
+    },
+    {
+      "material": "figurilla de Jaina",
+      "color": "restos de rojo en el torso, azul en el cinturón y blanco en la falda: es pigmento de la figurilla, no una descripción de telas",
+      "evidencia": [
+        "f3"
+      ]
+    }
+  ],
+  "procedencia_de_la_evidencia": {
+    "guatemala": [
+      "Vaso de la región de Nebaj (tierras altas), Cleveland Museum of Art 2012.32 — e4, f1",
+      "Vaso de las tierras altas del sur de Guatemala con túnicas de manga corta (Kerr K2352), descrito por Reents-Budet — e13",
+      "Vaso de Chamá (Alta Verapaz) con guerrero de capa de jaguar y pintura negra — e16",
+      "Tikal (Petén), Estela 16: los escudos redondos de la falda del rey — e11"
+    ],
+    "no_guatemala": [
+      "Bonampak (Chiapas, México), murales del Cuarto 2 — e2, f2 (reproducción moderna)",
+      "Jaina (Campeche, México): figurilla del Cleveland Museum of Art — e10, f3",
+      "Dinteles de Yaxchilán (Chiapas, México) y relieves de Chichén Itzá (Yucatán): son las imágenes de las que habla el British Museum — e7, e8, e9, e5",
+      "Yucatán, siglo XVI (Landa): escudos redondos de cañas tejidas con cuero de venado; es colonial, no del Clásico — e12"
+    ]
+  },
+  "evidencia": [
+    {
+      "id": "e1",
+      "fuente": "Archaeology Magazine (Archaeological Institute of America), julio/agosto 2020 · «From Head to Toe in the Ancient Maya World» · «Headdresses»",
+      "tipo": "texto",
+      "url": "https://archaeology.org/issues/july-august-2020/collection/headdresses/from-head-to-toe-in-the-ancient-maya-world/",
+      "cita": "Ballplayers and warriors, for example, are both depicted wearing elaborate animal headdresses. It is possible the Maya thought that adorning oneself with a particular animal head allowed the wearer to take on some of that animal’s characteristics.",
+      "archivo": "sesiones/_descargas/historia/archaeology-org-b59b98a481.txt"
+    },
+    {
+      "id": "e2",
+      "fuente": "Archaeology Magazine (Archaeological Institute of America), julio/agosto 2020 · «From Head to Toe in the Ancient Maya World» · «Headdresses»",
+      "tipo": "texto",
+      "url": "https://archaeology.org/issues/july-august-2020/collection/headdresses/from-head-to-toe-in-the-ancient-maya-world/",
+      "cita": "In a Late Classic mural at Bonampak in Chiapas that illustrates the aftermath of a great battle, the most important participants wear jaguar headdresses.",
+      "archivo": "sesiones/_descargas/historia/archaeology-org-b59b98a481.txt"
+    },
+    {
+      "id": "e3",
+      "fuente": "Hudson Museum, University of Maine · «Warfare» (colección maya William P. Palmer III)",
+      "tipo": "texto",
+      "url": "https://umaine.edu/hudsonmuseum/collections/william-p-palmer-iii/maya/warfare",
+      "cita": "Warriors ornamented themselves with headdresses, jade jewelry (earspools, lip plugs, necklaces), jaguar-skin capes and body paint indicating their status, wealth, and power, and were led into battle by trumpets, drums, yells and whistles, and magnificently feathered banners.",
+      "archivo": "sesiones/_descargas/historia/umaine-edu-4a5fdd9c59.txt"
+    },
+    {
+      "id": "e4",
+      "fuente": "Cleveland Museum of Art · 2012.32, «Vessel with Battle Scene» (región de Nebaj, Guatemala, 600–900 d. C.)",
+      "tipo": "texto",
+      "url": "https://www.clevelandart.org/art/2012.32",
+      "cita": "A front-facing lord turns to review ten elegantly drawn warriors, some stripped of battle regalia and others dressed in elaborate headgear and garments, including tunics made of jaguar pelts.",
+      "archivo": "sesiones/_descargas/historia/clevelandart-org-86f5cc3599.txt"
+    },
+    {
+      "id": "e5",
+      "fuente": "British Museum (Google Arts & Culture) · Eva Jobbová, «Utok’ upakal: la guerra entre los antiguos mayas» (British Museum Maya Project)",
+      "tipo": "texto",
+      "url": "https://artsandculture.google.com/story/iQVRWtmKp0gCSA",
+      "cita": "Las lanzas de los antiguos mayas consistían en mangos de madera con puntas de obsidiana o pedernal.",
+      "archivo": "sesiones/_descargas/historia/artsandculture-google-com-7298fa019d.txt"
+    },
+    {
+      "id": "e6",
+      "fuente": "Hudson Museum, University of Maine · «Warfare» (colección maya William P. Palmer III)",
+      "tipo": "texto",
+      "url": "https://umaine.edu/hudsonmuseum/collections/william-p-palmer-iii/maya/warfare",
+      "cita": "Warriors were equipped with spears, wooden clubs, flint knives, and shields for hand-to-hand combat.",
+      "archivo": "sesiones/_descargas/historia/umaine-edu-4a5fdd9c59.txt"
+    },
+    {
+      "id": "e7",
+      "fuente": "British Museum (Google Arts & Culture) · Eva Jobbová, «Utok’ upakal: la guerra entre los antiguos mayas» (British Museum Maya Project)",
+      "tipo": "texto",
+      "url": "https://artsandculture.google.com/story/iQVRWtmKp0gCSA",
+      "cita": "En las imágenes se ven distintas armas como lanzas, lanzadardos (armas de propulsión), cuchillos, clavas y hachas, además de formas de protección como armaduras de algodón, escudos, cascos, muñequeras y tobilleras.",
+      "archivo": "sesiones/_descargas/historia/artsandculture-google-com-7298fa019d.txt"
+    },
+    {
+      "id": "e8",
+      "fuente": "British Museum (Google Arts & Culture) · Eva Jobbová, «Utok’ upakal: la guerra entre los antiguos mayas» (British Museum Maya Project)",
+      "tipo": "texto",
+      "url": "https://artsandculture.google.com/story/iQVRWtmKp0gCSA",
+      "cita": "Los escudos podían ser rígidos o flexibles, como se muestra en la imagen. Algunas fuentes coloniales sugieren que los escudos flexibles estaban hechos de juncos fuertemente entrelazados.",
+      "archivo": "sesiones/_descargas/historia/artsandculture-google-com-7298fa019d.txt"
+    },
+    {
+      "id": "e9",
+      "fuente": "British Museum (Google Arts & Culture) · Eva Jobbová, «Utok’ upakal: la guerra entre los antiguos mayas» (British Museum Maya Project)",
+      "tipo": "texto",
+      "url": "https://artsandculture.google.com/story/iQVRWtmKp0gCSA",
+      "cita": "Es posible que los escudos rígidos se hicieran con un armazón de madera y se recubrieran de piel de venado.",
+      "archivo": "sesiones/_descargas/historia/artsandculture-google-com-7298fa019d.txt"
+    },
+    {
+      "id": "e10",
+      "fuente": "Cleveland Museum of Art · 1990.178, «Warrior Figurine with Shield» (México, estilo Jaina, 600–900 d. C.)",
+      "tipo": "texto",
+      "url": "https://www.clevelandart.org/art/1990.178",
+      "cita": "This example represents a kneeling warrior who holds a rectangular shield and wears elaborate ornaments, including huge ear spools.",
+      "archivo": "sesiones/_descargas/historia/clevelandart-org-f2c3e39f1e.txt"
+    },
+    {
+      "id": "e11",
+      "fuente": "Smarthistory · Dr. Caitlin Earley, «Tikal Stela 16» (2021)",
+      "tipo": "texto",
+      "url": "https://smarthistory.org/tikal-stela-16/",
+      "cita": "The large, round objects that decorate the skirt are shields, like those carried into battle by Classic Maya warriors.",
+      "archivo": "sesiones/_descargas/historia/smarthistory-org-bfefccf1a1.txt"
+    },
+    {
+      "id": "e12",
+      "fuente": "Diego de Landa, «Relación de las cosas de Yucatán» (c. 1566) · copia de Wayeb, European Association of Mayanists",
+      "tipo": "texto",
+      "url": "https://www.wayeb.org/download/resources/landa.pdf",
+      "cita": "Tenían para su defensa rodelas que hacían de cañas hendidas y muy tejidas, redondas y guarnecidas de cueros de venados.",
+      "archivo": "sesiones/_descargas/historia/wayeb-org-b69ded7e27.txt",
+      "fuera_de_periodo": "siglo XVI, Yucatán (México)"
+    },
+    {
+      "id": "e13",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "For example, a vase from the southern Guatemalan highlands records a battle and subsequent prisoner presentation event in which the victorious warriors sport short-sleeved tops — some made from plain white cloth and others from jaguar-pelt (or jaguar-patterned cloth) (fig. 15a).",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "e14",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "Kneeling in front of the caped lord is a battle leader wearing a protective tunic made from plaited fibers such as agave or xate (Chamaedorea ernesti-augusti), a durable palm frond. Alternatively, this armor-tunic may have been made of two layers of quilted cotton like those described by 16th-century witnesses in Yucatan and central Mexico",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "e15",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "The typical male outfit is based on the simple loincloth, usually white in color although red and black cloth also was used, and some have decorated ends (fig. 13a, b). Bishop Landa makes special note of weavers’ attention to fine patterning of loincloth ends including the interweaving of colorful bird feathers (Tozzer 1941, 89). A hip cloth, of variable lengths and amount of embellishment, is wrapped over the loincloth.",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "e16",
+      "fuente": "Archaeology Magazine (Archaeological Institute of America), julio/agosto 2020 · «From Head to Toe in the Ancient Maya World» · «Capes and Cloaks»",
+      "tipo": "texto",
+      "url": "https://archaeology.org/issues/july-august-2020/collection/capes-cloaks/from-head-to-toe-in-the-ancient-maya-world/",
+      "cita": "A warrior (above, right) is shown wearing black body paint and a cape made from the skin of a jaguar on a Late Classic vase from Chama in Guatemala.",
+      "archivo": "sesiones/_descargas/historia/archaeology-org-6fd5d8ff53.txt"
+    },
+    {
+      "id": "e17",
+      "fuente": "Archaeology Magazine (Archaeological Institute of America), julio/agosto 2020 · «From Head to Toe in the Ancient Maya World» · «Body Art»",
+      "tipo": "texto",
+      "url": "https://archaeology.org/issues/july-august-2020/collection/body-art/from-head-to-toe-in-the-ancient-maya-world/",
+      "cita": "Black body paint on men seems to denote roles that involve violence or penance—black paint marks the bodies of hunters, ballplayers, ritual bloodletters, those involved with sacrifice, and those undertaking ritual fasting.",
+      "archivo": "sesiones/_descargas/historia/archaeology-org-04fc9421ce.txt"
+    },
+    {
+      "id": "f1",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Clevelandart_2012.32.jpg",
+      "autor": "Cleveland Museum of Art (Open Access)",
+      "licencia": "CC0",
+      "archivo": "sesiones/_descargas/personajes/maya_guerrero/vaso_escena_batalla_nebaj_cma_2012_32.jpg",
+      "se_ve": "Vaso cilíndrico policromo: fondo crema, línea negra, rojo y naranja. Un guerrero camina de perfil a la izquierda. Lleva una lanza larga, más alta que él, que le cruza el cuerpo en diagonal con la punta hacia abajo; cerca de la punta cuelga un adorno grande de tiras rojas. Viste una prenda de manga corta que cubre el torso hasta la cadera, crema con manchas negras redondas (piel de jaguar, según el museo). En la cabeza, un tocado de ala ancha con una cabeza de animal encima; detrás de la cabeza, un disco moteado. Orejera con colgante, pulseras, bandas en los tobillos; taparrabo con un delantal largo rojo y naranja con dibujos. Los pies se ven sin sandalias (solo la banda del tobillo). Detrás va un hombre desnudo, sin tocado y con el pelo recogido (un cautivo, según el museo).",
+      "pieza_fotografiada": "Vaso con escena de batalla y presentación de cautivos, región de Nebaj (tierras altas de Guatemala, no Petén), 600–900 d. C. Cleveland Museum of Art, 2012.32."
+    },
+    {
+      "id": "f2",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Murales_Bonampak_idrg2.jpg",
+      "autor": "Isacdaavid",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/maya_guerrero/bonampak_murales_idrg2.jpg",
+      "se_ve": "Fotografía de una reproducción pintada moderna de la batalla del Cuarto 2 de Bonampak (no es el muro original, que hoy está muy borrado: la foto del original que bajé no dejaba distinguir nada y la descarté). Fondo azul; cuerpos rojos y pardos. Guerreros entrelazados, con lanzas largas de asta delgada, más altas que un hombre. Varios llevan pieles moteadas de jaguar sobre los hombros y el torso; uno, a la derecha, lleva una cabeza de jaguar como tocado y otro, al centro, un gran abanico de plumas amarillas. Se ven dos escudos rectangulares pequeños, sujetos al antebrazo o a la mano: uno blanco y otro naranja, cada uno con un signo pintado al centro. Taparrabos blancos con las puntas colgando y collares de cuentas verdes.",
+      "pieza_fotografiada": "Murales de Bonampak (Chiapas, México), Cuarto 2, Clásico Tardío (siglo VIII), en una reproducción moderna: sirve para la forma de lanzas, escudos y tocados; sus colores son los del copista."
+    },
+    {
+      "id": "f3",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Mexico,_Classic_Maya,_Jaina_style_-_Warrior_Figurine_with_Shield_-_1990.178_-_Cleveland_Museum_of_Art.tif",
+      "autor": "Cleveland Museum of Art (Open Access)",
+      "licencia": "CC0",
+      "archivo": "sesiones/_descargas/personajes/maya_guerrero/figurilla_guerrero_escudo_cma_1990_178.jpg",
+      "se_ve": "Figurilla de barro con restos de pigmento: rojo en el torso, azul en el cinturón y blanco en la falda. Guerrero arrodillado, de frente. Tocado de mechones o plumas que se enroscan hacia arriba; cara con líneas incisas (tatuaje o escarificación) y barba corta; orejeras de disco grandes, casi del ancho de la mejilla. En el pecho, un disco grande con un botón al centro (el museo lo llama colgante de bivalva). Prenda corta de manga corta en el torso, pintada de rojo. Cinturón ancho y liso; debajo, un faldellín corto con fleco y, al centro, la punta ancha del taparrabo, que cae hasta el suelo. Con la mano izquierda sostiene de pie, delante de sí, un escudo rectangular más alto que ancho (en la figura arrodillada va del hombro al suelo y es tan ancho como el torso), de campo liso y con un reborde de tiras cortas en los lados largos y abajo. Le falta el antebrazo derecho; no hay lanza.",
+      "pieza_fotografiada": "Figurilla de guerrero con escudo, estilo Jaina (Campeche, México), 600–900 d. C.; 17.3 cm de alto. Cleveland Museum of Art, 1990.178."
+    }
+  ],
+  "fotos_descartadas_o_sin_descargar": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Mexico-2340_(2214656270).jpg",
+      "que": "Foto del muro original del Cuarto 2 de Bonampak (Dennis G. Jarvis, CC BY-SA 2.0): la bajé y la miré; está tan borrado que no se distingue ninguna pieza."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Mayan_-_Warrior_Figurine_-_Walters_20092038.jpg",
+      "que": "Figurilla de guerrero de Jaina, Walters Art Museum (dominio público): candidata sin descargar."
+    }
+  ],
+  "no_verificado": [
+    "Color de la pintura corporal del guerrero: el negro sale de una sola revista (dos artículos de Archaeology Magazine); que se pintaban el cuerpo lo dicen dos fuentes.",
+    "Sandalias: el guerrero del vaso de Nebaj se ve descalzo y ninguna fuente de texto dice qué calzaban en combate.",
+    "Medidas de la lanza y de los escudos: solo proporciones tomadas de las imágenes.",
+    "Material del escudo flexible (juncos) y del rígido (madera y piel de venado): el British Museum lo da como sugerencia de fuentes coloniales («sugieren», «es posible»), no como hallazgo.",
+    "El «casco»: lo lista el British Museum entre las protecciones, pero no lo describe; se dibuja el tocado de animal, no un casco.",
+    "Colores de los escudos y sus signos: en Bonampak varían (Miller 2023 los estudia, de pago); los de la reproducción fotografiada son del copista.",
+    "Lanzadardos (átlatl), mazas y hachas: armas que las fuentes mencionan pero que no se verificaron pieza por pieza; el museo de Maine pone el lanzadardos en el Posclásico.",
+    "Un guerrero de Petén fotografiado: no hallé en Commons una estela o un vaso de Petén con licencia libre donde se vean a la vez lanza y escudo."
+  ],
+  "notas_de_verificacion": [
+    "Tocado, lanza, escudo, túnica y taparrabo tienen al menos dos fuentes de texto de editores distintos y una foto donde la pieza se ve.",
+    "La página del British Museum en Google Arts & Culture se guardó en su versión en español: las citas son literales de esa versión.",
+    "La foto de Bonampak es de una reproducción moderna: se usa para formas (lanzas, escudos rectangulares, tocado de jaguar), nunca para colores.",
+    "Cada foto se miró una por una; `se_ve` describe solo lo que se distingue en la imagen descargada (≤ 1280 px), no lo que dice su rótulo.",
+    "Las citas se sacaron del texto guardado con `historia.py leer`; solo se unieron los saltos de renglón. En los PDF a dos columnas (Maya Archaeology 2, Mayab) cada cita lleva su nota.",
+    "`historia.py leer` marca como «NO CUENTA» por dominio a varios museos y revistas (metmuseum.org, clevelandart.org, kimbellart.org, pnas.org, mesoweb.com, archaeology.org, unframed.lacma.org, mayavase.com, artsandculture.google.com, wayeb.org): se usaron igual porque son museos, revistas académicas o el archivo de un investigador (Justin Kerr); el dominio no entra en su lista, no es que la fuente sea floja."
+  ],
+  "estado": "verificada"
+}

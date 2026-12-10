@@ -1,0 +1,402 @@
+{
+  "id": "maya_escriba",
+  "titulo": "Escriba y pintor maya del Clásico (ajtz’ib, tierras bajas)",
+  "grupo": "maya_clasico",
+  "periodo": "Clásico (c. 250–900 d. C.)",
+  "quien": "hombre",
+  "uso": "de oficio en la corte",
+  "alcance": "Atuendo genérico del que escribe, pinta o lee un códice en los vasos del Clásico Tardío (600–900 d. C.). Ojo con lo que se afirma: en esas escenas la mayoría de las figuras son deidades (Itzam, los monos escribas, el Dios del Maíz); lo que aquí se da por verificado es lo que las fuentes dicen que identifica a escribas y artesanos «tanto sobrenaturales como mortales» y lo que coincide con el traje masculino básico. Los útiles sí tienen prueba arqueológica en Petén (Aguateca). No cubre a las mujeres escribas ni el retrato de un escriba con nombre.",
+  "resumen_para_modelar": "Hombre sentado en el suelo con las piernas cruzadas, el torso desnudo. En la cabeza, un paño enrollado (turbante) con un pincel delgado metido en el nudo, sobre la frente o la sien. A la cintura, un paño de cadera suelto sobre el taparrabo. Orejera redonda y collar de cuentas con un colgante. En la mano, un pincel fino; a su lado o en la otra mano, un tintero hecho con media concha de caracol, del tamaño de una mano; delante, en el suelo, un códice: libro doblado en biombo, bajo y rectangular, con tapa de piel de jaguar. Descalzo. Sin colores documentados en la ropa (los vasos de estilo códice son monocromos): el blanco del taparrabo es el del traje masculino en general.",
+  "piezas": [
+    {
+      "pieza": "tocado_de_tela_con_pincel",
+      "descripcion": "Paño de tela enrollado y anudado a la cabeza (los estudiosos lo llaman «headcloth», «miter» o turbante), a veces con una red. En el tocado van metidos o atados los útiles que identifican al escriba: pinceles, manojos y, en algunos vasos, el tintero de concha. En el vaso del Kimbell el pincel sale del nudo hacia adelante, sobre la frente, y el alumno joven lleva un turbante liso.",
+      "colores": [
+        {
+          "donde": "paño",
+          "color": "sin color documentado para el escriba; en un vaso de Petén un gobernante lleva paño de cabeza blanco a juego con el taparrabo"
+        }
+      ],
+      "motivos": [
+        "paño enrollado",
+        "pincel metido en el nudo",
+        "red (en la deidad Itzam)"
+      ],
+      "evidencia": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "f1",
+        "f2"
+      ]
+    },
+    {
+      "pieza": "pincel",
+      "descripcion": "Instrumento delgado para escribir y pintar: pincel, o pluma de ave o de caña. Va en la mano al escribir y, cuando no, metido en el tocado. Ninguno se ha conservado (eran perecederos): se conocen por las pinturas.",
+      "colores": [],
+      "motivos": [
+        "vara fina con la punta engrosada"
+      ],
+      "evidencia": [
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e3",
+        "f1",
+        "f3"
+      ]
+    },
+    {
+      "pieza": "tintero_de_concha",
+      "descripcion": "Recipiente de pintura hecho con una concha de caracol partida a lo largo (media concha), a veces tallada. Es pequeño: el ejemplar que cita Kerr es «casi del tamaño de una mano». En los vasos va en la mano del escriba o metido en la banda del tocado. En Aguateca (Petén) se excavaron cuatro, junto a morteros y manos de piedra para moler pigmento.",
+      "colores": [],
+      "medidas": [
+        {
+          "que": "tintero de media concha",
+          "valor": "casi el tamaño de una mano humana",
+          "evidencia": [
+            "e13"
+          ]
+        }
+      ],
+      "motivos": [
+        "media concha alargada, con un extremo en punta"
+      ],
+      "evidencia": [
+        "e11",
+        "e12",
+        "e13",
+        "e8",
+        "e14"
+      ]
+    },
+    {
+      "pieza": "codice",
+      "descripcion": "Libro de papel de corteza cubierto de estuco, doblado en biombo y con tapas de piel de jaguar. Se pinta en el suelo, delante de la figura sentada, como un bloque rectangular bajo; para que se entienda qué es, a veces se dibuja abierto hacia afuera.",
+      "colores": [
+        {
+          "donde": "tapas",
+          "color": "piel de jaguar (véase la ficha `jaguar`)"
+        }
+      ],
+      "motivos": [
+        "bloque rectangular bajo",
+        "tapa moteada"
+      ],
+      "evidencia": [
+        "e15",
+        "e3",
+        "e16",
+        "e10",
+        "f1",
+        "f3"
+      ]
+    },
+    {
+      "pieza": "pano_de_cadera",
+      "descripcion": "Torso desnudo y, a la cintura, un paño de cadera suelto («hipcloth» o «sarong») sobre el taparrabo: las dos prendas del traje masculino básico. Es el traje de los especialistas rituales y de los nobles menores, no una prenda exclusiva del escriba.",
+      "colores": [
+        {
+          "donde": "taparrabo",
+          "color": "blanco por lo común; también rojo o negro (traje masculino en general)"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "e2",
+        "e17",
+        "e18",
+        "f1",
+        "f2",
+        "f3"
+      ]
+    },
+    {
+      "pieza": "orejeras_y_collar",
+      "solo_por_imagen": true,
+      "descripcion": "Orejera redonda y collar de cuentas con un colgante, tal como se ven en los vasos (dos vasos distintos; ningún texto guardado los describe). Las fuentes no dicen de qué eran para el escriba: se dibujan sin afirmar el material.",
+      "colores": [],
+      "motivos": [
+        "orejera redonda",
+        "collar de cuentas con colgante"
+      ],
+      "evidencia": [
+        "f1",
+        "f3",
+        "f2"
+      ]
+    }
+  ],
+  "colores_documentados": [
+    {
+      "material": "tela del taparrabo (traje masculino en general)",
+      "color": "blanco por lo común; también rojo o negro",
+      "evidencia": [
+        "e18"
+      ]
+    },
+    {
+      "material": "tapas del códice",
+      "color": "piel de jaguar",
+      "evidencia": [
+        "e15"
+      ]
+    },
+    {
+      "material": "vasos de estilo códice",
+      "color": "línea negra o parda sobre crema, con bordes rojos: no dan el color de la ropa",
+      "evidencia": [
+        "f1",
+        "f2"
+      ]
+    }
+  ],
+  "procedencia_de_la_evidencia": {
+    "guatemala": [
+      "Aguateca (Petén): tinteros de media concha, morteros y manos de moler en las casas de la élite, abandonadas de golpe en el Clásico Tardío — e8, e14",
+      "Par de figuras de «Dos artesanos» de la región de Petén, 250–600 d. C., Cleveland Museum of Art (patronos sobrenaturales de la escritura) — e10",
+      "Vaso de Petén con gobernante de taparrabo y paño de cabeza blancos (Museum of Fine Arts, Boston), descrito por Reents-Budet — e6"
+    ],
+    "no_guatemala": [
+      "Vaso de estilo códice del Kimbell Art Museum: «posiblemente México o Guatemala» — e3, e4, f1, f2",
+      "Vaso del «Dios del Maíz como escriba»: sin procedencia en Commons — f3",
+      "Corpus de vasos del Clásico Tardío estudiado por Tamburro (2025) y por Kerr: piezas sin procedencia arqueológica en su mayoría — e2, e15, e1, e11",
+      "Estela 63 y escultura del escriba de Copán (Honduras): las menciona Kerr; no sostienen ninguna pieza aquí"
+    ]
+  },
+  "evidencia": [
+    {
+      "id": "e1",
+      "fuente": "Justin Kerr, «Where Do You Wear Your Paint-Pot?» (Maya Vase Database, mayavase.com; ponencia de 1994)",
+      "tipo": "texto",
+      "url": "https://www.mayavase.com/sabak/sabak.html",
+      "cita": "Other attributes, such as netting, brushes and bundles, which identify scribes and artisans, both supernatural and mortal, may appear. All of these devices are worn tied to, tucked into,or otherwise attached to the headdress.",
+      "archivo": "sesiones/_descargas/historia/mayavase-com-9919894155.txt"
+    },
+    {
+      "id": "e2",
+      "fuente": "Ancient Mesoamerica 36(3), Cambridge University Press · Paul Dominic Tamburro, «Reading All About It: Rethinking Orality in Classic Maya Scribal Imagery» (2025)",
+      "tipo": "texto",
+      "url": "https://www.cambridge.org/core/product/46BF5039EEE203448CAFCA7580D07689/core-reader",
+      "cita": "This consists of what Marc Zender, in his study of the Maya priesthood, dubbed a “miter” (previously labeled a “headcloth” by Michael Coe) and a “hipcloth” (or “sarong” in Coe’s terminology—a flowing garment worn around the waist)",
+      "archivo": "sesiones/_descargas/historia/cambridge-org-b85a7dc634.txt"
+    },
+    {
+      "id": "e3",
+      "fuente": "Kimbell Art Museum · AP 2004.04, «Codex-Style Vessel with Two Scenes of Itzam Instructing Young Pupils»",
+      "tipo": "texto",
+      "url": "https://kimbellart.org/collection/ap-200404",
+      "cita": "The Itzam is recognizable by his aged features and his netted headdress with a brush wedged into the ties. In one scene, the Itzam is holding a pointer and reading from a folded codex placed in front of him.",
+      "archivo": "sesiones/_descargas/historia/kimbellart-org-2e26897e35.txt"
+    },
+    {
+      "id": "e4",
+      "fuente": "Kimbell Art Museum · AP 2004.04, «Codex-Style Vessel with Two Scenes of Itzam Instructing Young Pupils»",
+      "tipo": "texto",
+      "url": "https://kimbellart.org/collection/ap-200404",
+      "cita": "the Itzam hunches intently forward and taps the ground as he speaks to two similarly attentive pupils, one a royal youth (ch'ok) wearing a turban, and a second figure with a goatee.",
+      "archivo": "sesiones/_descargas/historia/kimbellart-org-2e26897e35.txt"
+    },
+    {
+      "id": "e5",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "These two garments comprise the fundamental male attire, and may be paired with a simple head wrap of similar design (fig. 15a, b).",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "e6",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "Figure 14a. Ruler Ch’ok Wayis wears a plain white loincloth, hip wrap and matching head wrap.",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "e7",
+      "fuente": "Justin Kerr, «Where Do You Wear Your Paint-Pot?» (Maya Vase Database, mayavase.com; ponencia de 1994)",
+      "tipo": "texto",
+      "url": "https://www.mayavase.com/sabak/sabak.html",
+      "cita": "presents new evidence that quill pens or reed pens were used by the ancient Maya",
+      "archivo": "sesiones/_descargas/historia/mayavase-com-9919894155.txt"
+    },
+    {
+      "id": "e8",
+      "fuente": "Mayab 13 (Sociedad Española de Estudios Mayas, 2000) · Takeshi Inomata y Daniela Triadan, «Craft Production by Classic Maya Elites in Domestic Settings: Data from Rapidly Abandoned Structures at Aguateca, Guatemala»",
+      "tipo": "texto",
+      "url": "https://dialnet.unirioja.es/descarga/articulo/2774898.pdf",
+      "cita": "Most scribal implements were either perishable (e.g., brushes) or small, durable, and valuable (e.g., shell ink pots and stone mortars and pestles for pigment preparation).",
+      "archivo": "sesiones/_descargas/historia/dialnet-unirioja-es-16d212e743.txt",
+      "nota": "PDF a dos columnas: la cita se reconstruyó uniendo los renglones de su columna (y las palabras partidas con guion)."
+    },
+    {
+      "id": "e9",
+      "fuente": "Ancient Mesoamerica 36(3), Cambridge University Press · Paul Dominic Tamburro, «Reading All About It: Rethinking Orality in Classic Maya Scribal Imagery» (2025)",
+      "tipo": "texto",
+      "url": "https://www.cambridge.org/core/product/46BF5039EEE203448CAFCA7580D07689/core-reader",
+      "cita": "On rare occasions these figures hold brushes or pens in their hands and engage in the acts of writing or painting (Figure 1).",
+      "archivo": "sesiones/_descargas/historia/cambridge-org-b85a7dc634.txt"
+    },
+    {
+      "id": "e10",
+      "fuente": "Cleveland Museum of Art · 1994.12, «Two Artisans» (Guatemala, región de Petén, 250–600 d. C.)",
+      "tipo": "texto",
+      "url": "https://www.clevelandart.org/art/1994.12",
+      "cita": "Sitting on high-domed bases that may have served as the lids of incense or offering bowls, each apparently once grasped a tool in his upper hand—for instance, a paint brush or a stylus for writing. In the lower hand, one cradles a small mask and the other, a piece of bark that likely refers to the beaten bark from which the Maya made books.",
+      "archivo": "sesiones/_descargas/historia/clevelandart-org-344febee7a.txt"
+    },
+    {
+      "id": "e11",
+      "fuente": "Justin Kerr, «Where Do You Wear Your Paint-Pot?» (Maya Vase Database, mayavase.com; ponencia de 1994)",
+      "tipo": "texto",
+      "url": "https://www.mayavase.com/sabak/sabak.html",
+      "cita": "Tucked into the headband of the individual shown on this vase, is his carved conch paint pot. The carved conch is clearly shown as a container, as are a number of other conch paint pots on other vases.",
+      "archivo": "sesiones/_descargas/historia/mayavase-com-9919894155.txt"
+    },
+    {
+      "id": "e12",
+      "fuente": "Justin Kerr, «Where Do You Wear Your Paint-Pot?» (Maya Vase Database, mayavase.com; ponencia de 1994)",
+      "tipo": "texto",
+      "url": "https://www.mayavase.com/sabak/sabak.html",
+      "cita": "Barbara Kerr has pointed out, that generally on vases, where the scribal icon is present behind the ear, the paint container is not present in the scribe's hand.",
+      "archivo": "sesiones/_descargas/historia/mayavase-com-9919894155.txt"
+    },
+    {
+      "id": "e13",
+      "fuente": "Justin Kerr, «Where Do You Wear Your Paint-Pot?» (Maya Vase Database, mayavase.com; ponencia de 1994)",
+      "tipo": "texto",
+      "url": "https://www.mayavase.com/sabak/sabak.html",
+      "cita": "This pendant is very similar to the shell paint container illustrated in Painting the Maya Universe, p. 43, which is almost the size of a human hand.",
+      "archivo": "sesiones/_descargas/historia/mayavase-com-9919894155.txt"
+    },
+    {
+      "id": "e14",
+      "fuente": "Mayab 13 (Sociedad Española de Estudios Mayas, 2000) · Takeshi Inomata y Daniela Triadan, «Craft Production by Classic Maya Elites in Domestic Settings: Data from Rapidly Abandoned Structures at Aguateca, Guatemala»",
+      "tipo": "texto",
+      "url": "https://dialnet.unirioja.es/descarga/articulo/2774898.pdf",
+      "cita": "Inside and in front of the north room, the field crew uncovered six stone mortars, two pestles, and four halved-shell ink pots, which were clearly associated with scribal work.",
+      "archivo": "sesiones/_descargas/historia/dialnet-unirioja-es-16d212e743.txt",
+      "nota": "PDF a dos columnas: la cita se reconstruyó uniendo los renglones de su columna (y las palabras partidas con guion)."
+    },
+    {
+      "id": "e15",
+      "fuente": "Ancient Mesoamerica 36(3), Cambridge University Press · Paul Dominic Tamburro, «Reading All About It: Rethinking Orality in Classic Maya Scribal Imagery» (2025)",
+      "tipo": "texto",
+      "url": "https://www.cambridge.org/core/product/46BF5039EEE203448CAFCA7580D07689/core-reader",
+      "cita": "This motif may take several forms, but in its most essential state it consists of a seated figure who sits and looks leftwards over a codex book bound in jaguar skin (Figures 1 and 2).",
+      "archivo": "sesiones/_descargas/historia/cambridge-org-b85a7dc634.txt"
+    },
+    {
+      "id": "e16",
+      "fuente": "Kimbell Art Museum · AP 2004.04, «Codex-Style Vessel with Two Scenes of Itzam Instructing Young Pupils»",
+      "tipo": "texto",
+      "url": "https://kimbellart.org/collection/ap-200404",
+      "cita": "the folding-screen books that the Maya made from bark paper covered with stucco",
+      "archivo": "sesiones/_descargas/historia/kimbellart-org-2e26897e35.txt"
+    },
+    {
+      "id": "e17",
+      "fuente": "Ancient Mesoamerica 36(3), Cambridge University Press · Paul Dominic Tamburro, «Reading All About It: Rethinking Orality in Classic Maya Scribal Imagery» (2025)",
+      "tipo": "texto",
+      "url": "https://www.cambridge.org/core/product/46BF5039EEE203448CAFCA7580D07689/core-reader",
+      "cita": "(elsewhere these items are also worn by lesser nobles and captives)",
+      "archivo": "sesiones/_descargas/historia/cambridge-org-b85a7dc634.txt"
+    },
+    {
+      "id": "e18",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "The typical male outfit is based on the simple loincloth, usually white in color although red and black cloth also was used, and some have decorated ends (fig. 13a, b). Bishop Landa makes special note of weavers’ attention to fine patterning of loincloth ends including the interweaving of colorful bird feathers (Tozzer 1941, 89). A hip cloth, of variable lengths and amount of embellishment, is wrapped over the loincloth.",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "e19",
+      "fuente": "Ancient Mesoamerica 36(3), Cambridge University Press · Paul Dominic Tamburro, «Reading All About It: Rethinking Orality in Classic Maya Scribal Imagery» (2025)",
+      "tipo": "texto",
+      "url": "https://www.cambridge.org/core/product/46BF5039EEE203448CAFCA7580D07689/core-reader",
+      "cita": "Most readers resemble the Monkey Scribes or nonspecific, anthropomorphic deities, and they wear the regalia of ritual specialists.",
+      "archivo": "sesiones/_descargas/historia/cambridge-org-b85a7dc634.txt"
+    },
+    {
+      "id": "e20",
+      "fuente": "Mayab 13 (Sociedad Española de Estudios Mayas, 2000) · Takeshi Inomata y Daniela Triadan, «Craft Production by Classic Maya Elites in Domestic Settings: Data from Rapidly Abandoned Structures at Aguateca, Guatemala»",
+      "tipo": "texto",
+      "url": "https://dialnet.unirioja.es/descarga/articulo/2774898.pdf",
+      "cita": "Coe (1977) proposed that Classic Maya scribes were also artists responsible for skillful crafting and that they were part of the ruling elite.",
+      "archivo": "sesiones/_descargas/historia/dialnet-unirioja-es-16d212e743.txt",
+      "nota": "PDF a dos columnas: la cita se reconstruyó uniendo los renglones de su columna (y las palabras partidas con guion)."
+    },
+    {
+      "id": "f1",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Maya_Codex-Style_Vessel_with_two_scenes_3_Kimbell.jpg",
+      "autor": "User:FA2010",
+      "licencia": "Dominio público",
+      "archivo": "sesiones/_descargas/personajes/maya_escriba/vaso_codice_kimbell_3.jpg",
+      "se_ve": "Vaso bajo de estilo códice: línea negra sobre fondo crema, con el borde rojo. A la izquierda, un anciano sentado (el dios Itzam, según el museo) con un tocado de red atado a la cabeza; del nudo del tocado sale hacia adelante un pincel delgado con la punta engrosada. Lleva orejera, el torso desnudo y un paño a la cintura; con una mano sostiene una vara fina que apunta hacia abajo, a un objeto rectangular rayado que está en el suelo entre las dos figuras (el códice doblado, según el museo). Frente a su boca hay barras y puntos (números). A la derecha, un joven sentado e inclinado hacia él, con un paño enrollado en la cabeza (turbante) del que cae un mechón, orejera, torso desnudo, un colgante largo en el pecho y un paño a la cintura. No hay color en la ropa: el vaso es monocromo.",
+      "pieza_fotografiada": "Vaso de estilo códice con dos escenas de Itzam enseñando a sus alumnos, c. 700–750 d. C. Kimbell Art Museum (Fort Worth), AP 2004.04. Procedencia: «posiblemente México o Guatemala» según la ficha de Commons; el maestro es una deidad y los alumnos son jóvenes nobles."
+    },
+    {
+      "id": "f2",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Maya_Codex-Style_Vessel_with_two_scenes_1_Kimbell.jpg",
+      "autor": "User:FA2010",
+      "licencia": "Dominio público",
+      "archivo": "sesiones/_descargas/personajes/maya_escriba/vaso_codice_kimbell_1.jpg",
+      "se_ve": "Otra cara del mismo vaso. El anciano, inclinado hacia adelante y apoyado en una mano, lleva el tocado de red, largo y caído hacia atrás, con el pincel metido en el nudo sobre la frente; torso desnudo, un colgante de tres cuentas al pecho y un paño a la cintura. A la derecha, un joven sentado, de torso desnudo y barba corta, con el pelo recogido en lo alto con una banda. Arriba, una banda de glifos. Monocromo.",
+      "pieza_fotografiada": "El mismo vaso (Kimbell Art Museum, AP 2004.04), segunda escena."
+    },
+    {
+      "id": "f3",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Maya_maize_god.jpg",
+      "autor": "artista maya desconocido (foto sin autor indicado en Commons)",
+      "licencia": "Dominio público",
+      "archivo": "sesiones/_descargas/personajes/maya_escriba/dios_maiz_escriba.jpg",
+      "se_ve": "Detalle de un vaso de estilo códice (línea negra sobre crema). Una figura sentada con las piernas cruzadas, de perfil a la izquierda, con la cabeza alargada y un tocado con joyas y un mechón largo. Torso desnudo, collar de cuentas con colgante, pulseras de varias vueltas y un paño a la cintura. Con la mano derecha sostiene un instrumento fino, como un pincel, sobre un objeto rectangular plano que tiene delante; detrás de él hay un bulto con manchas negras (piel de jaguar). No distingo un tintero.",
+      "pieza_fotografiada": "Vaso de estilo códice del Clásico Tardío; Commons lo rotula «The Maize God as scribe»: es una deidad, no un escriba humano, y no indica museo ni procedencia."
+    }
+  ],
+  "fotos_descartadas_o_sin_descargar": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Clevelandart_1990.181.jpg",
+      "que": "«Painted Vase with Ruler and Scribe» (norte de Petén o sur de Campeche, CC0): la bajé y la miré; la cara fotografiada muestra a un señor con capa y tocado de ave, no al escriba. No sirve."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Guatemala,_Pet%C3%A9n_region,_Maya_style_(250-900),_Maya_style_-_Two_Artisans_-_1994.12_-_Cleveland_Museum_of_Art.tif",
+      "que": "«Two Artisans» (Petén, CC0): candidata sin descargar; son deidades con rasgos de mono y ya no tienen los útiles en la mano."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:K1257_Classic_Maya_ceramic_vase_depicting_the_Howler_Monkey_God_scribes.jpg",
+      "que": "Los monos escribas escribiendo en códices (Justin Kerr, dominio público): mide 1200×464 px, por debajo del mínimo de `historia.py commons`; deidades."
+    }
+  ],
+  "no_verificado": [
+    "El tocado de «haz de varas» (stick bundle) como marca del escriba: solo Kerr habla de «bundles» atados al tocado y no los describe; no hallé segunda fuente ni foto libre. No dibujarlo.",
+    "Material de orejeras, collar y colgante del escriba (jade, concha): ninguna fuente lo dice para el escriba; se sabe que era gente de la élite (Coe, citado por Inomata y Triadan) y que el jade grande era de la élite (Clark 2024), pero juntarlo es una inferencia.",
+    "Color del paño de cabeza y del paño de cadera del escriba: los vasos que lo muestran son monocromos.",
+    "Que el icono que el escriba lleva tras la oreja sea el tintero (y no una oreja de venado o una pluma): es la tesis de Kerr frente a otras lecturas que él mismo cita.",
+    "El título «ajtz’ib» y los demás títulos (aj k’uhuun, etc.): no se verificaron con dos fuentes; Tamburro advierte que «escriba» es una aproximación que cubre varios oficios.",
+    "Morteros y manos de piedra para moler pigmento junto al escriba: están en Aguateca, pero es una sola fuente (dos citas del mismo artículo).",
+    "Tamaño del códice: ninguna fuente da medidas de un códice del Clásico (ninguno ha sobrevivido).",
+    "Sandalias: ninguna de las figuras miradas las lleva; se dibuja descalzo, sin que una fuente lo afirme."
+  ],
+  "notas_de_verificacion": [
+    "Tocado, pincel, tintero, códice y paño de cadera tienen al menos dos fuentes de texto de editores distintos; todas menos el tintero tienen además una foto donde la pieza se ve.",
+    "El tintero de concha no se distingue en ninguna foto descargada: se sostiene en Kerr (vasos K6552 y K6580) y en la excavación de Aguateca.",
+    "El vaso del Kimbell muestra a una deidad (Itzam) con el pincel en el tocado y a jóvenes nobles con turbante: se usa para la forma, sabiendo que el maestro no es humano.",
+    "Cada foto se miró una por una; `se_ve` describe solo lo que se distingue en la imagen descargada (≤ 1280 px), no lo que dice su rótulo.",
+    "Las citas se sacaron del texto guardado con `historia.py leer`; solo se unieron los saltos de renglón. En los PDF a dos columnas (Maya Archaeology 2, Mayab) cada cita lleva su nota.",
+    "`historia.py leer` marca como «NO CUENTA» por dominio a varios museos y revistas (metmuseum.org, clevelandart.org, kimbellart.org, pnas.org, mesoweb.com, archaeology.org, unframed.lacma.org, mayavase.com, artsandculture.google.com, wayeb.org): se usaron igual porque son museos, revistas académicas o el archivo de un investigador (Justin Kerr); el dominio no entra en su lista, no es que la fuente sea floja."
+  ],
+  "estado": "verificada"
+}

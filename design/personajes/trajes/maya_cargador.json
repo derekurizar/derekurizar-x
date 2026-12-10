@@ -1,0 +1,289 @@
+{
+  "id": "maya_cargador",
+  "titulo": "Cargador maya del Clásico con mecapal (tierras bajas)",
+  "grupo": "maya_clasico",
+  "periodo": "Clásico (c. 250–900 d. C.)",
+  "quien": "hombre",
+  "uso": "de trabajo y camino",
+  "alcance": "Cargador que lleva el bulto a la espalda colgado de la frente con un mecapal, como lo pintan los murales de Chiik Nahb en Calakmul (Campeche, México, c. 620–700 d. C.) y un vaso de Chamá (Alta Verapaz, Guatemala). Es un cargador, no un mercader noble: los atributos del comerciante (abanico, bastón, sombrero) no quedaron verificados. La ropa es la del hombre común de los mismos murales; ninguna fuente describe la del cargador en particular.",
+  "resumen_para_modelar": "Hombre de pie, inclinado hacia adelante por el peso, torso desnudo. Una banda ancha (el mecapal) le cruza la frente y baja por los lados de la cabeza hasta la carga, que va sobre la espalda; una mano sube hacia atrás a sujetarla. La carga: una olla grande de cuello angosto, más ancha que su torso, atada con cuerdas, o un bulto o costal amarrado; puede colgarle una red con objetos redondos. Taparrabo sencillo blanco y pañuelo de tela atado a la cabeza, bajo la banda. Descalzo. Sin bastón ni sombrero (no verificados).",
+  "piezas": [
+    {
+      "pieza": "mecapal",
+      "descripcion": "Banda que pasa sobre la frente y sostiene la carga que cuelga a la espalda: la manera maya tradicional de cargar. En Calakmul la llevan los cargadores de ollas y bultos, de pie y sentados; en el vaso de Ratinlixul (Chamá, Guatemala) un servidor carga así un trono portátil.",
+      "colores": [],
+      "motivos": [
+        "banda sobre la frente",
+        "cuerdas a la carga"
+      ],
+      "evidencia": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "f1"
+      ]
+    },
+    {
+      "pieza": "carga",
+      "descripcion": "Lo que cuelga del mecapal: una olla grande de cuello angosto atada, un bulto amarrado con cuerdas, un costal o un fardo grande. Al cuello de la olla del cargador de Calakmul va atada una red con objetos redondos (quizá guajes pequeños). En el vaso de Chamá es un trono portátil forrado de piel de jaguar. En la figurilla de las tierras altas de Guatemala la carga es un cilindro más alto que el cargador.",
+      "colores": [],
+      "medidas": [
+        {
+          "que": "olla grande de los murales de Calakmul",
+          "valor": "más ancha que el torso de quien la carga (por la foto del mural)",
+          "evidencia": [
+            "f3"
+          ]
+        },
+        {
+          "que": "carga de la figurilla del Museo Miraflores",
+          "valor": "más alta que el cargador: sobresale por encima de su cabeza",
+          "evidencia": [
+            "f2"
+          ]
+        }
+      ],
+      "motivos": [
+        "olla de cuello angosto atada",
+        "bulto amarrado con cuerdas",
+        "red con objetos redondos"
+      ],
+      "evidencia": [
+        "e1",
+        "e2",
+        "e3",
+        "e5",
+        "e6",
+        "f2",
+        "f3"
+      ]
+    },
+    {
+      "pieza": "taparrabo",
+      "descripcion": "Taparrabo sencillo con el torso desnudo: el traje del hombre común en los murales donde aparecen los cargadores. Ninguna fuente describe la ropa del cargador en particular.",
+      "colores": [
+        {
+          "donde": "taparrabo",
+          "color": "blanco por lo común; también rojo o negro (traje masculino en general)"
+        }
+      ],
+      "motivos": [
+        "cabo colgante"
+      ],
+      "evidencia": [
+        "e7",
+        "e8",
+        "f3"
+      ]
+    },
+    {
+      "pieza": "panuelo_de_cabeza",
+      "descripcion": "Paño de tela atado a la cabeza, prenda de los hombres en los murales de Calakmul. Como la del taparrabo, es evidencia de los hombres del mural en general, no del cargador.",
+      "colores": [],
+      "motivos": [
+        "punta hacia atrás"
+      ],
+      "evidencia": [
+        "e8",
+        "e9",
+        "e10",
+        "f3"
+      ]
+    }
+  ],
+  "colores_documentados": [
+    {
+      "material": "taparrabo (traje masculino en general)",
+      "color": "blanco por lo común; también rojo o negro",
+      "evidencia": [
+        "e7"
+      ]
+    },
+    {
+      "material": "trono portátil del vaso de Chamá",
+      "color": "piel de jaguar",
+      "evidencia": [
+        "e6"
+      ]
+    }
+  ],
+  "procedencia_de_la_evidencia": {
+    "guatemala": [
+      "Vaso de Ratinlixul (Chamá, Alta Verapaz, tierras altas), siglos VII–IX, Penn Museum, descrito por el Met — e6",
+      "Figurilla de cargador con máscara de tacuazín, tierras altas de Guatemala, Clásico Tardío, Museo Miraflores — f2",
+      "Figurilla de cargador con mecapal del Museo Miraflores, de origen y fecha desconocidos — f1",
+      "Vasos de Petén (traje masculino básico), descritos por Reents-Budet — e7"
+    ],
+    "no_guatemala": [
+      "Calakmul (Campeche, México), murales de Chiik Nahb: las escenas EsS-LtE2, EsS-LtE3 y NE-E2 de cargadores — e1, e2, e3, e4, e5, e8, e9, f3"
+    ]
+  },
+  "evidencia": [
+    {
+      "id": "e1",
+      "fuente": "PNAS 106(46) · Ramón Carrasco Vargas, Verónica Vázquez López y Simon Martin, «Daily life of the ancient Maya recorded on murals at Calakmul, Mexico» (2009)",
+      "tipo": "texto",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.0904374106",
+      "cita": "Other characters are engaged in transportation: bearers are weighed down with large pots or rope-tied bundles, each carried with a tumpline over the forehead in traditional Maya fashion (Fig. 4).",
+      "archivo": "sesiones/_descargas/historia/pnas-org-e499bc0eb8.txt"
+    },
+    {
+      "id": "e2",
+      "fuente": "Maya Archaeology 2 (Precolumbia Mesoweb Press, 2012) · Ramón Carrasco Vargas y María Cordeiro Baqueiro, «The Murals of Chiik Nahb Structure Sub 1-4, Calakmul, Mexico»",
+      "tipo": "texto",
+      "url": "https://www.mesoweb.com/articles/Carrasco-Cordeiro.pdf",
+      "cita": "Some figures are engaged in transportation, with pots or sacks carried on tumplines (e.g., Figure 13).",
+      "archivo": "sesiones/_descargas/historia/mesoweb-com-fffb6d59f1.txt",
+      "nota": "PDF a dos columnas: la cita se reconstruyó uniendo los renglones de su columna (y las palabras partidas con guion)."
+    },
+    {
+      "id": "e3",
+      "fuente": "Maya Archaeology 2 (Precolumbia Mesoweb Press, 2012) · Simon Martin, «Hieroglyphs from the Painted Pyramid: The Epigraphy of Chiik Nahb Structure Sub 1-4, Calakmul, Mexico»",
+      "tipo": "texto",
+      "url": "https://www.mesoweb.com/articles/Martin2012.pdf",
+      "cita": "This carries a detailed image of a bearer carrying a large pot using a tumpline drawn over his forehead (for photo see page 22). Tied to the neck of the vessel is a net bag containing round objects of an unknown nature, but possibly small gourd containers. Surmounting this is a hat in the form of a long-snouted mammal, probably an opossum.",
+      "archivo": "sesiones/_descargas/historia/mesoweb-com-72ad4424ca.txt",
+      "nota": "PDF a dos columnas: la cita se reconstruyó uniendo los renglones de su columna (y las palabras partidas con guion)."
+    },
+    {
+      "id": "e4",
+      "fuente": "Maya Archaeology 2 (Precolumbia Mesoweb Press, 2012) · Simon Martin, «Hieroglyphs from the Painted Pyramid: The Epigraphy of Chiik Nahb Structure Sub 1-4, Calakmul, Mexico»",
+      "tipo": "texto",
+      "url": "https://www.mesoweb.com/articles/Martin2012.pdf",
+      "cita": "LtE3 is filled with a seated bearer carrying a bound pot on his tumpline",
+      "archivo": "sesiones/_descargas/historia/mesoweb-com-72ad4424ca.txt",
+      "nota": "PDF a dos columnas: la cita se reconstruyó uniendo los renglones de su columna (y las palabras partidas con guion)."
+    },
+    {
+      "id": "e5",
+      "fuente": "Maya Archaeology 2 (Precolumbia Mesoweb Press, 2012) · Simon Martin, «Hieroglyphs from the Painted Pyramid: The Epigraphy of Chiik Nahb Structure Sub 1-4, Calakmul, Mexico»",
+      "tipo": "texto",
+      "url": "https://www.mesoweb.com/articles/Martin2012.pdf",
+      "cita": "The first of them is aged, wears a wispy beard, and carries a large pack by means of a tumpline. One arm reaches back to steady the load, while the other uses a walking staff.",
+      "archivo": "sesiones/_descargas/historia/mesoweb-com-72ad4424ca.txt",
+      "nota": "PDF a dos columnas: la cita se reconstruyó uniendo los renglones de su columna (y las palabras partidas con guion)."
+    },
+    {
+      "id": "e6",
+      "fuente": "The Metropolitan Museum of Art · Perspectives, «Creativity on the Maya Periphery: A Chamá-Style Vase at The Met»",
+      "tipo": "texto",
+      "url": "https://www.metmuseum.org/perspectives/maya-chama-style-vase",
+      "cita": "An attendant in a procession carries a portable throne covered in jaguar pelt in a tumpline.",
+      "archivo": "sesiones/_descargas/historia/metmuseum-org-0e5ae88400.txt"
+    },
+    {
+      "id": "e7",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "The typical male outfit is based on the simple loincloth, usually white in color although red and black cloth also was used, and some have decorated ends (fig. 13a, b). Bishop Landa makes special note of weavers’ attention to fine patterning of loincloth ends including the interweaving of colorful bird feathers (Tozzer 1941, 89). A hip cloth, of variable lengths and amount of embellishment, is wrapped over the loincloth.",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "e8",
+      "fuente": "PNAS 106(46) · Ramón Carrasco Vargas, Verónica Vázquez López y Simon Martin, «Daily life of the ancient Maya recorded on murals at Calakmul, Mexico» (2009)",
+      "tipo": "texto",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.0904374106",
+      "cita": "Costumes range from simple loincloths and tied-cloth headbands to more elaborate headgear and clothing decorated with painted or woven designs.",
+      "archivo": "sesiones/_descargas/historia/pnas-org-e499bc0eb8.txt"
+    },
+    {
+      "id": "e9",
+      "fuente": "Maya Archaeology 2 (Precolumbia Mesoweb Press, 2012) · Ramón Carrasco Vargas y María Cordeiro Baqueiro, «The Murals of Chiik Nahb Structure Sub 1-4, Calakmul, Mexico»",
+      "tipo": "texto",
+      "url": "https://www.mesoweb.com/articles/Carrasco-Cordeiro.pdf",
+      "cita": "Textiles with different designs are apparent in every preserved scene, as are various hats and tied headscarves. Headscarves are a garment worn only by men. With the sole exception of a male figure who wears a bowler, hats are worn by women. These are sombreros with wide brims woven from fibers and decorated with beads and painted designs.",
+      "archivo": "sesiones/_descargas/historia/mesoweb-com-fffb6d59f1.txt",
+      "nota": "PDF a dos columnas: la cita se reconstruyó uniendo los renglones de su columna (y las palabras partidas con guion)."
+    },
+    {
+      "id": "e10",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "These two garments comprise the fundamental male attire, and may be paired with a simple head wrap of similar design (fig. 15a, b).",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "e11",
+      "fuente": "Archaeology Magazine (Archaeological Institute of America), julio/agosto 2020 · «From Head to Toe in the Ancient Maya World» · «Sandals»",
+      "tipo": "texto",
+      "url": "https://archaeology.org/issues/july-august-2020/collection/sandals/from-head-to-toe-in-the-ancient-maya-world/",
+      "cita": "Maya sandals, which were typically reserved for use during travel and ceremonial events, ranged from simple, functional forms to ornate footwear that may have been used exclusively in specific contexts.",
+      "archivo": "sesiones/_descargas/historia/archaeology-org-9751f3f32b.txt"
+    },
+    {
+      "id": "e12",
+      "fuente": "PNAS 106(46) · Ramón Carrasco Vargas, Verónica Vázquez López y Simon Martin, «Daily life of the ancient Maya recorded on murals at Calakmul, Mexico» (2009)",
+      "tipo": "texto",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.0904374106",
+      "cita": "Lacking the fine ceremonial garb of royal performance or any of the distinctive markers of supernatural identity, they offer insights into quotidian activities.",
+      "archivo": "sesiones/_descargas/historia/pnas-org-e499bc0eb8.txt"
+    },
+    {
+      "id": "f1",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Museo_Miraflores_022.jpg",
+      "autor": "Simon Burchell",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/maya_cargador/miraflores_022_cargador_mecapal.jpg",
+      "se_ve": "Figurilla pequeña de piedra pulida, verdosa y parda. Un personaje de pie, de perfil, con una banda ancha que le pasa por la frente y la parte alta de la cabeza y baja por detrás hasta un bulto alargado que lleva a la espalda; una mano sube a sujetar la banda junto a la sien. El cuerpo no tiene detalle de ropa.",
+      "pieza_fotografiada": "Figurilla de un cargador con mecapal, Museo Miraflores (Ciudad de Guatemala). Commons dice «origen y fecha desconocidos»: enseña la forma de cargar, no prueba el Clásico ni Petén."
+    },
+    {
+      "id": "f2",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Museo_Miraflores_023.jpg",
+      "autor": "Simon Burchell",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/maya_cargador/miraflores_023_cargador_clasico_tardio.jpg",
+      "se_ve": "Figurilla de barro. Un personaje de pie, de perfil a la derecha, con cabeza de animal de hocico largo y orejas redondas (máscara de tacuazín, según Commons), orejera de disco grande y collar de cuentas gruesas. A la espalda lleva una carga cilíndrica más alta que él, que sobresale por encima de su cabeza, con un sombrero de ala ancha y copa cilíndrica puesto encima; una cuerda rodea la carga por abajo y pasa al frente, donde la sujeta con la mano a la altura del pecho. Viste una prenda larga y lisa hasta los pies. No distingo una banda sobre la frente.",
+      "pieza_fotografiada": "Figurilla de un cargador con máscara de tacuazín, tierras altas de Guatemala, Clásico Tardío. Museo Miraflores (Ciudad de Guatemala). Es un personaje con máscara (ritual o mítico), no un cargador cualquiera, y no es de Petén."
+    },
+    {
+      "id": "f3",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Chiik_Nahb_murals,_Calakmul,_Mexico.jpg",
+      "autor": "Lugares INAH",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/maya_cargador/calakmul_chiik_nahb_murales.jpg",
+      "se_ve": "Mural original de Chiik Nahb; no es la escena del cargador con mecapal, de la que no hallé foto libre. Una mujer ayuda a otra a sostener sobre la cabeza una olla grande de cuello angosto, más ancha que el torso de quien la carga; a los lados, dos hombres sentados con pañuelo de cabeza, torso desnudo y paño de cadera, sin sandalias que yo distinga.",
+      "pieza_fotografiada": "Murales de la Estructura Sub 1-4 de Chiik Nahb, Calakmul (Campeche, México), c. 620–700 d. C.; escena SE-S1. Sirve para la ropa de la gente de los murales donde aparecen los cargadores y para el tamaño de las ollas."
+    }
+  ],
+  "fotos_descartadas_o_sin_descargar": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Museo_Miraflores_024.jpg",
+      "que": "Figurilla de cargador con mecapal, tierras altas de Guatemala, Preclásico Tardío (Simon Burchell, CC BY-SA 4.0): candidata sin descargar; es anterior al Clásico."
+    },
+    {
+      "url": "https://www.pnas.org/doi/10.1073/pnas.0904374106",
+      "que": "La figura 4 del artículo de PNAS es la foto del cargador con la olla y el mecapal sobre la frente (Calakmul): no tiene licencia libre y no está en Commons."
+    }
+  ],
+  "no_verificado": [
+    "Bastón de caminante: una sola fuente (Martin 2012: el anciano de la escena NE-E2 de Calakmul se apoya en un bastón mientras sujeta la carga con la otra mano). No dibujarlo como dato.",
+    "Armazón de carga (cacaxtle) a la espalda: ninguna fuente guardada lo documenta para los mayas del Clásico; los murales hablan de ollas, bultos y costales atados.",
+    "Sombrero sobre la carga: Martin describe sobre la olla y su red «un sombrero con forma de mamífero de hocico largo, probablemente un tacuazín», y la figurilla del Museo Miraflores tiene un sombrero de ala ancha sobre la carga y máscara de tacuazín; la coincidencia es sugerente, pero es una lectura mía de dos piezas distintas.",
+    "Atributos del mercader (abanico, bastón, sombrero): un artículo de Indiana 8 (1983) sobre los vasos de litera de Ratinlixul y Nebaj (https://journals.iai.spk-berlin.de/index.php/indiana/article/viewFile/1709/1347) niega que el abanico indique rango u oficio; no se verificó nada propio del comerciante.",
+    "Sandalias para el camino: Archaeology Magazine dice que las sandalias se reservaban «para viajar y para ceremonias», pero no habla de cargadores y es una sola fuente; en el mural no las distingo.",
+    "Una foto con licencia libre de un cargador del Clásico de las tierras bajas con el mecapal sobre la frente: no la hay en Commons; la única foto donde el mecapal se ve es de una figurilla sin fecha.",
+    "Material y ancho del mecapal y de las cuerdas: ninguna fuente los da.",
+    "Peso o volumen de las cargas."
+  ],
+  "notas_de_verificacion": [
+    "El mecapal y la carga se sostienen en dos imágenes antiguas independientes descritas por tres textos: los murales de Calakmul (PNAS 2009 y los dos capítulos de Maya Archaeology 2, que comparten autores y cuentan como una obra vista) y el vaso de Ratinlixul (Met).",
+    "El taparrabo y el pañuelo son los del hombre común de los mismos murales; se dan por verificados como traje masculino, no como traje descrito del cargador.",
+    "Las dos figurillas del Museo Miraflores se miraron: en la 022 (sin fecha) el mecapal se ve sobre la frente; en la 023 (Clásico Tardío, con máscara) se ve la carga y su cuerda, no la banda de la frente.",
+    "Cada foto se miró una por una; `se_ve` describe solo lo que se distingue en la imagen descargada (≤ 1280 px), no lo que dice su rótulo.",
+    "Las citas se sacaron del texto guardado con `historia.py leer`; solo se unieron los saltos de renglón. En los PDF a dos columnas (Maya Archaeology 2, Mayab) cada cita lleva su nota.",
+    "`historia.py leer` marca como «NO CUENTA» por dominio a varios museos y revistas (metmuseum.org, clevelandart.org, kimbellart.org, pnas.org, mesoweb.com, archaeology.org, unframed.lacma.org, mayavase.com, artsandculture.google.com, wayeb.org): se usaron igual porque son museos, revistas académicas o el archivo de un investigador (Justin Kerr); el dominio no entra en su lista, no es que la fuente sea floja."
+  ],
+  "estado": "verificada"
+}

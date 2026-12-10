@@ -46,7 +46,12 @@
       "jaguar",
       "lobina",
       "maestra",
+      "maya_cargador",
+      "maya_escriba",
       "maya_gobernante",
+      "maya_guerrero",
+      "maya_jugador_pelota",
+      "maya_tejedora",
       "medico",
       "migrante",
       "moto",
@@ -265,7 +270,12 @@
     "jaguar",
     "lobina",
     "maestra",
+    "maya_cargador",
+    "maya_escriba",
     "maya_gobernante",
+    "maya_guerrero",
+    "maya_jugador_pelota",
+    "maya_tejedora",
     "medico",
     "migrante",
     "moto",
@@ -11511,7 +11521,12 @@
       "jaguar",
       "lobina",
       "maestra",
+      "maya_cargador",
+      "maya_escriba",
       "maya_gobernante",
+      "maya_guerrero",
+      "maya_jugador_pelota",
+      "maya_tejedora",
       "medico",
       "migrante",
       "moto",
@@ -11649,7 +11664,12 @@
     "jaguar",
     "lobina",
     "maestra",
+    "maya_cargador",
+    "maya_escriba",
     "maya_gobernante",
+    "maya_guerrero",
+    "maya_jugador_pelota",
+    "maya_tejedora",
     "medico",
     "migrante",
     "moto",
@@ -33199,6 +33219,155 @@
    "reglas": null
   },
   {
+   "tipo": "maya_cargador",
+   "clase": "objeto",
+   "cuando": "un cargador maya del Clásico con mecapal y su carga a la espalda: el comercio sin bestias de carga, las rutas, el tributo",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.6
+   },
+   "ejemplo": {
+    "objeto": "maya_cargador"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Genérico, del periodo Clásico de las tierras bajas mayas. Lo que lleva sale de design/personajes/trajes/maya_cargador.json (cada pieza con dos evidencias; parte de la imagen viene de Calakmul, Jaina o las tierras altas, y la ficha lo dice). No dibuja lo que quedó sin verificar ni afirma colores sin documentar; va descalzo. Cuerpo y poses del kit figura; la piel, el tercer color de la instancia.",
+   "nivel": "objeto",
+   "contiene": [
+    "mecapal: la banda sobre la frente",
+    "olla grande de cuello angosto atada a la espalda",
+    "taparrabo sencillo",
+    "pañuelo de tela en la cabeza"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "maya_clasico",
+    "traje": "maya_cargador",
+    "solo_si": "la voz habla de los mayas del periodo Clásico (c. 250–900 d. C.)"
+   },
+   "modulo": "objetos/maya_cargador.js",
+   "reglas": null
+  },
+  {
+   "tipo": "maya_escriba",
+   "clase": "objeto",
+   "cuando": "un escriba maya del Clásico con su pincel, su tintero de concha y su códice: la escritura, los códices, el calendario",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.72
+   },
+   "ejemplo": {
+    "objeto": "maya_escriba"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Genérico, del periodo Clásico de las tierras bajas mayas. Lo que lleva sale de design/personajes/trajes/maya_escriba.json (cada pieza con dos evidencias; parte de la imagen viene de Calakmul, Jaina o las tierras altas, y la ficha lo dice). No dibuja lo que quedó sin verificar ni afirma colores sin documentar; va descalzo. Cuerpo y poses del kit figura; la piel, el tercer color de la instancia.",
+   "nivel": "objeto",
+   "contiene": [
+    "turbante de tela con un pincel en el nudo",
+    "paño de cadera sobre el taparrabo",
+    "orejeras y collar de cuentas con colgante",
+    "pincel y tintero de media concha",
+    "códice con tapa de piel de jaguar (sentado)"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "maya_clasico",
+    "traje": "maya_escriba",
+    "solo_si": "la voz habla de los mayas del periodo Clásico (c. 250–900 d. C.)"
+   },
+   "modulo": "objetos/maya_escriba.js",
+   "reglas": null
+  },
+  {
    "tipo": "maya_gobernante",
    "clase": "objeto",
    "cuando": "un gobernante maya del Clásico con su atuendo ceremonial (Tikal y las tierras bajas de Petén, c. 250–900 d. C.)",
@@ -33272,6 +33441,232 @@
     "solo_si": "la voz habla de los mayas del periodo Clásico (c. 250–900 d. C.)"
    },
    "modulo": "objetos/maya_gobernante.js",
+   "reglas": null
+  },
+  {
+   "tipo": "maya_guerrero",
+   "clase": "objeto",
+   "cuando": "un guerrero maya del Clásico con lanza y escudo: las guerras entre ciudades, Tikal contra Calakmul, las capturas",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 2.16
+   },
+   "ejemplo": {
+    "objeto": "maya_guerrero"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Genérico, del periodo Clásico de las tierras bajas mayas. Lo que lleva sale de design/personajes/trajes/maya_guerrero.json (cada pieza con dos evidencias; parte de la imagen viene de Calakmul, Jaina o las tierras altas, y la ficha lo dice). No dibuja lo que quedó sin verificar ni afirma colores sin documentar; va descalzo. Cuerpo y poses del kit figura; la piel, el tercer color de la instancia.",
+   "nivel": "objeto",
+   "contiene": [
+    "tocado con cabeza de jaguar",
+    "túnica corta de piel de jaguar",
+    "taparrabo y paño de cadera con fleco",
+    "orejeras, collar, pulseras y bandas en los tobillos",
+    "lanza más alta que él con punta de pedernal",
+    "escudo rectangular con reborde de tiras"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "maya_clasico",
+    "traje": "maya_guerrero",
+    "solo_si": "la voz habla de los mayas del periodo Clásico (c. 250–900 d. C.)"
+   },
+   "modulo": "objetos/maya_guerrero.js",
+   "reglas": null
+  },
+  {
+   "tipo": "maya_jugador_pelota",
+   "clase": "objeto",
+   "cuando": "un jugador del juego de pelota maya del Clásico con su protector y la pelota de hule: el juego de pelota, las canchas",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.82
+   },
+   "ejemplo": {
+    "objeto": "maya_jugador_pelota"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Genérico, del periodo Clásico de las tierras bajas mayas. Lo que lleva sale de design/personajes/trajes/maya_jugador_pelota.json (cada pieza con dos evidencias; parte de la imagen viene de Calakmul, Jaina o las tierras altas, y la ficha lo dice). No dibuja lo que quedó sin verificar ni afirma colores sin documentar; va descalzo. Cuerpo y poses del kit figura; la piel, el tercer color de la instancia.",
+   "nivel": "objeto",
+   "contiene": [
+    "protector grueso de bandas apiladas, del pecho a la cadera",
+    "rodillera en una pierna y antebrazo envuelto",
+    "faldellín con fleco sobre el taparrabo",
+    "gorro alto y liso",
+    "orejeras y collar con barra",
+    "pelota de hule negra"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "maya_clasico",
+    "traje": "maya_jugador_pelota",
+    "solo_si": "la voz habla de los mayas del periodo Clásico (c. 250–900 d. C.)"
+   },
+   "modulo": "objetos/maya_jugador_pelota.js",
+   "reglas": null
+  },
+  {
+   "tipo": "maya_tejedora",
+   "clase": "objeto",
+   "cuando": "una mujer maya del Clásico que teje en telar de cintura (en cuclillas, con su telar): el tejido, la vida diaria",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.55
+   },
+   "ejemplo": {
+    "objeto": "maya_tejedora"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Genérico, del periodo Clásico de las tierras bajas mayas. Lo que lleva sale de design/personajes/trajes/maya_tejedora.json (cada pieza con dos evidencias; parte de la imagen viene de Calakmul, Jaina o las tierras altas, y la ficha lo dice). No dibuja lo que quedó sin verificar ni afirma colores sin documentar; va descalzo. Cuerpo y poses del kit figura; la piel, el tercer color de la instancia.",
+   "nivel": "objeto",
+   "contiene": [
+    "paño liso enrollado al cuerpo y sobre un hombro",
+    "pelo recogido en lo alto con cinta",
+    "orejeras redondas y collar de cuentas gruesas",
+    "telar de cintura con su urdimbre, sus barras y su poste (en cuclillas)"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "maya_clasico",
+    "traje": "maya_tejedora",
+    "solo_si": "la voz habla de los mayas del periodo Clásico (c. 250–900 d. C.)"
+   },
+   "modulo": "objetos/maya_tejedora.js",
    "reglas": null
   },
   {

@@ -1,0 +1,357 @@
+{
+  "id": "maya_jugador_pelota",
+  "titulo": "Jugador del juego de pelota maya del Clásico (tierras bajas)",
+  "grupo": "maya_clasico",
+  "periodo": "Clásico (c. 250–900 d. C.)",
+  "quien": "hombre",
+  "uso": "de juego",
+  "alcance": "Atuendo genérico de un jugador de pelota del Clásico Tardío (600–900 d. C.), con su protección. La pieza clave es de Guatemala: la figura de barro del norte de Petén del LACMA. Las fuentes de texto hablan del juego mesoamericano en general (los «yugos» de piedra son de Veracruz, México, y lo más probable es que fueran ceremoniales: lo que se usaba al jugar era de tela, madera o cuero).",
+  "resumen_para_modelar": "Hombre de pie o con una rodilla en tierra. Del pecho a la cadera lo envuelve un protector muy grueso, de bandas horizontales apiladas (tela, madera o cuero acolchados), que sobresale del cuerpo a los lados y al frente como un barril ancho. Una rodillera gruesa en una sola pierna; un antebrazo y la mano envueltos en una banda gruesa. Bajo el protector, un faldellín corto con fleco sobre el taparrabo. En la cabeza, un gorro o paño alto y liso (figura de Petén) o un tocado de animal con plumas (vasos). Orejeras de disco y collar con una barra colgante. Bandas en los tobillos; descalzo en la figura de Petén. La pelota: de hule macizo, negra, redonda y lisa; en los relieves se ve del tamaño de la cabeza del jugador o mayor (su diámetro real no está resuelto: véase `medidas`).",
+  "piezas": [
+    {
+      "pieza": "protector_de_cintura",
+      "descripcion": "Cinturón protector muy grueso (el «yugo» en su versión de uso): capas de acolchado alrededor del torso, de tela, madera o cuero, para devolver la pelota con la cadera sin lastimarse. En la figura de Petén va del pecho a la cadera en varias bandas horizontales y sobresale del cuerpo por todos lados; por detrás lleva sujeto un elemento redondo grande. Los yugos de piedra en U imitan su forma, pero no se usaban al jugar.",
+      "colores": [],
+      "medidas": [
+        {
+          "que": "alto del protector en la figura de Petén",
+          "valor": "del pecho a la cadera; más ancho que los hombros",
+          "evidencia": [
+            "f1",
+            "f2"
+          ]
+        }
+      ],
+      "motivos": [
+        "bandas horizontales apiladas",
+        "elemento redondo en la espalda baja"
+      ],
+      "evidencia": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "f1",
+        "f2",
+        "f3"
+      ]
+    },
+    {
+      "pieza": "rodillera",
+      "descripcion": "Protector acolchado en la rodilla. En la figura de Petén se ve en una sola pierna, como una banda doble y gruesa; las fuentes dicen «rodilleras» sin precisar si una o dos.",
+      "colores": [],
+      "motivos": [
+        "banda doble gruesa"
+      ],
+      "evidencia": [
+        "e5",
+        "e6",
+        "f2"
+      ]
+    },
+    {
+      "pieza": "protector_de_antebrazo_y_mano",
+      "descripcion": "Acolchado en el antebrazo y guante o manopla en la mano: en la figura de Petén, una banda gruesa con segmentos envuelve el antebrazo y la mano derechos.",
+      "colores": [],
+      "motivos": [
+        "banda gruesa segmentada"
+      ],
+      "evidencia": [
+        "e5",
+        "e6",
+        "f1",
+        "f3"
+      ]
+    },
+    {
+      "pieza": "pelota",
+      "descripcion": "Pelota de hule macizo, pesada, que se golpea con la cadera y el tronco, no con las manos ni los pies. En el vaso de Petén que describe Archaeology es grande y negra; en el relieve de Chocholá es redonda y lisa y mide más o menos lo que la cabeza del jugador.",
+      "colores": [
+        {
+          "donde": "pelota",
+          "color": "negro (una sola fuente de texto: el vaso de Petén que describe Archaeology Magazine)"
+        }
+      ],
+      "medidas": [
+        {
+          "que": "diámetro según los glifos de «palmos» escritos sobre las pelotas (lectura de Zender)",
+          "valor": "de 62 a 96 cm, con un promedio de unos 80 cm; el autor lo condiciona («if these measurements are valid»)",
+          "evidencia": [
+            "e9"
+          ]
+        },
+        {
+          "que": "diámetro y peso de la pelota de cadera que suponen la mayoría de los investigadores (por el ulama moderno)",
+          "valor": "más o menos como una pelota de voleibol, de 3 a 4 kg; una enciclopedia como mapa, no una fuente primaria",
+          "evidencia": [
+            "e10"
+          ]
+        },
+        {
+          "que": "tamaño en el arte",
+          "valor": "muchas imágenes la pintan enorme, hasta de 1 m o más",
+          "evidencia": [
+            "e11",
+            "f3"
+          ]
+        }
+      ],
+      "motivos": [
+        "esfera lisa"
+      ],
+      "evidencia": [
+        "e7",
+        "e8",
+        "e3",
+        "e4",
+        "e5",
+        "e9",
+        "f3"
+      ]
+    },
+    {
+      "pieza": "tocado",
+      "descripcion": "En los vasos, tocado de animal (venado, zopilote) o de plumas rematado con un ave; en la figura de barro de Petén, un gorro o paño alto y liso. Para un jugador sin rango, el gorro liso; para uno principal, el tocado de animal con plumas.",
+      "colores": [],
+      "motivos": [
+        "cabeza de animal",
+        "plumas",
+        "gorro alto liso"
+      ],
+      "evidencia": [
+        "e5",
+        "e12",
+        "e13",
+        "f1",
+        "f3"
+      ]
+    },
+    {
+      "pieza": "faldellin_y_taparrabo",
+      "descripcion": "Bajo el protector, un faldellín o paño de cadera corto sobre el taparrabo. En la figura de Petén asoma con fleco; en el relieve de Chocholá tiene dibujo de rombos.",
+      "colores": [
+        {
+          "donde": "taparrabo",
+          "color": "blanco por lo común; también rojo o negro (traje masculino en general)"
+        }
+      ],
+      "motivos": [
+        "fleco"
+      ],
+      "evidencia": [
+        "e14",
+        "f1",
+        "f2",
+        "f3"
+      ]
+    }
+  ],
+  "colores_documentados": [
+    {
+      "material": "pelota de hule",
+      "color": "negro (una sola fuente de texto)",
+      "evidencia": [
+        "e5"
+      ]
+    },
+    {
+      "material": "taparrabo (traje masculino en general)",
+      "color": "blanco por lo común; también rojo o negro",
+      "evidencia": [
+        "e14"
+      ]
+    }
+  ],
+  "procedencia_de_la_evidencia": {
+    "guatemala": [
+      "Norte de Petén: figura de jugador con su atuendo, 550–850 d. C., LACMA M.2007.187 — f1, f2",
+      "Vasos del Clásico Tardío de la región de Petén descritos por Archaeology Magazine (uno, del juego entre El Pajaral y Motul de San José) — e5, e13"
+    ],
+    "no_guatemala": [
+      "Yucatán (México), estilo Chocholá: vaso del Cleveland Museum of Art — e4, f3",
+      "Veracruz (México): yugos de piedra del Met y del Cleveland Museum of Art; las frases citadas hablan del protector que imitan — e2, e3",
+      "Ensayo del Met sobre el juego en toda Mesoamérica — e1, e6, e7, e8",
+      "Glifos de «palmos» escritos sobre las pelotas en los textos del juego de pelota maya del Clásico, estudio de Zender — e9"
+    ]
+  },
+  "evidencia": [
+    {
+      "id": "e1",
+      "fuente": "The Metropolitan Museum of Art · Caitlin C. Earley, ensayo «The Mesoamerican Ballgame» (2017)",
+      "tipo": "texto",
+      "url": "https://www.metmuseum.org/essays/the-mesoamerican-ballgame",
+      "cita": "depictions of the ballgame typically show players wearing layers of protective padding",
+      "archivo": "sesiones/_descargas/historia/metmuseum-org-90612a267e.txt"
+    },
+    {
+      "id": "e2",
+      "fuente": "The Metropolitan Museum of Art · ficha 1979.206.423, «Yoke» (Veracruz, México, 600–900 d. C.)",
+      "tipo": "texto",
+      "url": "https://www.metmuseum.org/art/collection/search/312643",
+      "cita": "Stone yokes such as this example were most likely reserved for ceremonial use, given as trophies, or placed as funerary offerings, while lighter-weight versions, made of perishable materials such as cloth, wood, or leather, would have been worn during the game.",
+      "archivo": "sesiones/_descargas/historia/metmuseum-org-3bba4e13bc.txt"
+    },
+    {
+      "id": "e3",
+      "fuente": "Cleveland Museum of Art · 1973.213, «Ballgame Hip Protector (Yoke)» (Veracruz, México, 600–900 d. C.)",
+      "tipo": "texto",
+      "url": "https://clevelandart.org/art/1973.213",
+      "cita": "U-shaped ballgame sculptures imitate the shape of belt-like protectors, perhaps made of wood and padding, worn to shield ballplayers from injury when they returned the solid rubber ball from their hips.",
+      "archivo": "sesiones/_descargas/historia/clevelandart-org-0ae72ee5ca.txt"
+    },
+    {
+      "id": "e4",
+      "fuente": "Cleveland Museum of Art · 1990.180, «Vessel with Ballplayer» (Yucatán, México, estilo Chocholá, c. 600–1000 d. C.)",
+      "tipo": "texto",
+      "url": "https://www.clevelandart.org/art/1990.180",
+      "cita": "Here a Maya ballplayer, wearing a thick protector to shield his torso from injury, dives to intercept the ball, which hovers in front of his face.",
+      "archivo": "sesiones/_descargas/historia/clevelandart-org-6db37809ba.txt"
+    },
+    {
+      "id": "e5",
+      "fuente": "Archaeology Magazine (Archaeological Institute of America), julio/agosto 2020 · «From Head to Toe in the Ancient Maya World» · «Headdresses»",
+      "tipo": "texto",
+      "url": "https://archaeology.org/issues/july-august-2020/collection/headdresses/from-head-to-toe-in-the-ancient-maya-world/",
+      "cita": "Four ballplayers covered in black body paint and wearing animal headdresses are depicted on a Late Classic Maya vase from the Peten region. The ballplayers are outfitted with padding on their hips, forearms, and knees to cushion against blows from a large black rubber ball.",
+      "archivo": "sesiones/_descargas/historia/archaeology-org-b59b98a481.txt"
+    },
+    {
+      "id": "e6",
+      "fuente": "The Metropolitan Museum of Art · Caitlin C. Earley, ensayo «The Mesoamerican Ballgame» (2017)",
+      "tipo": "texto",
+      "url": "https://www.metmuseum.org/essays/the-mesoamerican-ballgame",
+      "cita": "Some ballplayers also wore knee pads and hand mitts.",
+      "archivo": "sesiones/_descargas/historia/metmuseum-org-90612a267e.txt"
+    },
+    {
+      "id": "e7",
+      "fuente": "The Metropolitan Museum of Art · Caitlin C. Earley, ensayo «The Mesoamerican Ballgame» (2017)",
+      "tipo": "texto",
+      "url": "https://www.metmuseum.org/essays/the-mesoamerican-ballgame",
+      "cita": "The game was played with solid rubber balls",
+      "archivo": "sesiones/_descargas/historia/metmuseum-org-90612a267e.txt"
+    },
+    {
+      "id": "e8",
+      "fuente": "The Metropolitan Museum of Art · Caitlin C. Earley, ensayo «The Mesoamerican Ballgame» (2017)",
+      "tipo": "texto",
+      "url": "https://www.metmuseum.org/essays/the-mesoamerican-ballgame",
+      "cita": "poised to hit the ball with their hip",
+      "archivo": "sesiones/_descargas/historia/metmuseum-org-90612a267e.txt"
+    },
+    {
+      "id": "e9",
+      "fuente": "The PARI Journal 4(4), 2004 · Marc Zender (Peabody Museum, Harvard University), «Glyphs for “Handspan” and “Strike” in Classic Maya Ballgame Texts»",
+      "tipo": "texto",
+      "url": "https://www.precolumbia.org/pari/journal/archive/PARI0404.pdf",
+      "cita": "If these measurements are valid, then Classic Maya ballgame balls would have measured from just over two feet to well over three feet in diameter (62 to 96 cm), with an average of 2.5 feet or about 80 cms.",
+      "archivo": "sesiones/_descargas/historia/precolumbia-org-d4ec325eed.txt"
+    },
+    {
+      "id": "e10",
+      "fuente": "Wikipedia (en) · Mesoamerican rubber balls (enciclopedia: sirve de mapa)",
+      "tipo": "texto",
+      "url": "https://en.wikipedia.org/wiki/Mesoamerican_rubber_balls",
+      "cita": "It is therefore assumed by most researchers that the ancient hip-ball was roughly the size of a volleyball and weighed between 3–4 kilograms",
+      "archivo": "sesiones/_descargas/historia/en-wikipedia-org-81257f6d81.txt"
+    },
+    {
+      "id": "e11",
+      "fuente": "Wikipedia (en) · Mesoamerican rubber balls (enciclopedia: sirve de mapa)",
+      "tipo": "texto",
+      "url": "https://en.wikipedia.org/wiki/Mesoamerican_rubber_balls",
+      "cita": "Many depictions of ballplayers show balls of huge size, perhaps up to 1 metre (1.1 yd) or more in diameter.",
+      "archivo": "sesiones/_descargas/historia/en-wikipedia-org-81257f6d81.txt"
+    },
+    {
+      "id": "e12",
+      "fuente": "Archaeology Magazine (Archaeological Institute of America), julio/agosto 2020 · «From Head to Toe in the Ancient Maya World» · «Headdresses»",
+      "tipo": "texto",
+      "url": "https://archaeology.org/issues/july-august-2020/collection/headdresses/from-head-to-toe-in-the-ancient-maya-world/",
+      "cita": "Ballplayers and warriors, for example, are both depicted wearing elaborate animal headdresses. It is possible the Maya thought that adorning oneself with a particular animal head allowed the wearer to take on some of that animal’s characteristics.",
+      "archivo": "sesiones/_descargas/historia/archaeology-org-b59b98a481.txt"
+    },
+    {
+      "id": "e13",
+      "fuente": "Archaeology Magazine (Archaeological Institute of America), julio/agosto 2020 · «From Head to Toe in the Ancient Maya World» · «Headdresses»",
+      "tipo": "texto",
+      "url": "https://archaeology.org/issues/july-august-2020/collection/headdresses/from-head-to-toe-in-the-ancient-maya-world/",
+      "cita": "A Late Classic (A.D. 600–900) vase from the Peten region of Guatemala shows a ball game believed to have been contested between representatives of the cities El Pajaral and Motul de San Jose. The kings’ plumed headdresses are topped with hummingbirds, while their auxiliaries wear a comically depicted deer and vulture, respectively.",
+      "archivo": "sesiones/_descargas/historia/archaeology-org-b59b98a481.txt"
+    },
+    {
+      "id": "e14",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "The typical male outfit is based on the simple loincloth, usually white in color although red and black cloth also was used, and some have decorated ends (fig. 13a, b). Bishop Landa makes special note of weavers’ attention to fine patterning of loincloth ends including the interweaving of colorful bird feathers (Tozzer 1941, 89). A hip cloth, of variable lengths and amount of embellishment, is wrapped over the loincloth.",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "f1",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Ballplayer_Figure_in_Costume_LACMA_M.2007.187_(1_of_2).jpg",
+      "autor": "Los Angeles County Museum of Art",
+      "licencia": "Dominio público",
+      "archivo": "sesiones/_descargas/personajes/maya_jugador_pelota/figura_jugador_peten_lacma_m2007_187_1.jpg",
+      "se_ve": "Figura de barro sin pintura conservada, de pie y de frente. En la cabeza, un gorro o paño alto y liso, redondeado arriba; orejeras de disco con colgante; collar del que cuelga una barra tubular horizontal. Del pecho a la cadera lo envuelve un protector muy grueso, de varias bandas horizontales apiladas, que sobresale del cuerpo a los lados y al frente como un barril ancho. El antebrazo y la mano derechos van envueltos en una banda gruesa con segmentos (protector de mano), apoyada sobre el protector. Bajo el protector asoma un faldellín corto con fleco y una tira que cuelga por el muslo. Bandas en los tobillos de las dos piernas; pies descalzos, con los dedos marcados.",
+      "pieza_fotografiada": "Figura de jugador de pelota con su atuendo, norte de Petén (Guatemala), 550–850 d. C. Los Angeles County Museum of Art, M.2007.187."
+    },
+    {
+      "id": "f2",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Ballplayer_Figure_in_Costume_LACMA_M.2007.187_(2_of_2).jpg",
+      "autor": "Los Angeles County Museum of Art",
+      "licencia": "Dominio público",
+      "archivo": "sesiones/_descargas/personajes/maya_jugador_pelota/figura_jugador_peten_lacma_m2007_187_2.jpg",
+      "se_ve": "La misma figura por detrás: el gorro alto, un nudo ancho con fleco en la nuca, el protector de bandas que da la vuelta completa al torso y, sujeto a él en la espalda baja, un elemento redondo grande con reborde, como un disco o un cojín. Bajo el protector, el faldellín. En una sola pierna (la izquierda de la figura) hay una banda doble y gruesa a la altura de la rodilla (rodillera); la otra rodilla va desnuda. Las dos piernas llevan una banda en el tobillo.",
+      "pieza_fotografiada": "La misma figura (LACMA M.2007.187), vista posterior."
+    },
+    {
+      "id": "f3",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Clevelandart_1990.180.jpg",
+      "autor": "Cleveland Museum of Art (Open Access)",
+      "licencia": "CC0",
+      "archivo": "sesiones/_descargas/personajes/maya_jugador_pelota/vaso_jugador_chochola_cma_1990_180.jpg",
+      "se_ve": "Vaso negro tallado en relieve, con restos de pigmento rojizo en el fondo. Un jugador se lanza casi horizontal, con una rodilla en el suelo. Lleva alrededor del torso un protector ancho de bandas horizontales acanaladas, que le cubre del pecho a la cadera; antebrazos con bandas; faldellín con dibujo de rombos; tocado con plumas largas hacia atrás. Delante de su cara está la pelota: redonda y lisa, con una raya vertical al centro; en el relieve mide más o menos lo que su cabeza. Arriba, un panel rectangular con glifos.",
+      "pieza_fotografiada": "Vaso con jugador de pelota, estilo Chocholá (Yucatán, México), c. 600–1000 d. C. Cleveland Museum of Art, 1990.180."
+    }
+  ],
+  "fotos_descartadas_o_sin_descargar": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Estela_1_de_La_Amelia_(governant),_museu_Nacional_d%27Arqueologia_i_Etnologia,_Guatemala.jpg",
+      "que": "Estela 1 de La Amelia (Petén), en el MUNAE (Joanbanjo, CC BY-SA 4.0): un gobernante con prendas de jugador; ya está descargada para `maya_gobernante`, pero en esta corrida no volví a mirarla y no la cito."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Maya_Vase_Ballplayer.png",
+      "que": "Dibujo coloreado moderno de un jugador de un vaso del Dallas Museum of Art (Madman2001, CC BY-SA 3.0): es un redibujo, no la pieza."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Maya_Ballplayer,_Jaina_Island,_1.jpg",
+      "que": "Figurilla de jugador de Jaina (México), 600–900 d. C. (Madman2001, CC BY-SA 3.0): candidata sin descargar."
+    }
+  ],
+  "no_verificado": [
+    "Diámetro real de la pelota: las dos cifras halladas no casan (62–96 cm por los glifos de palmos según Zender; tamaño de voleibol y 3–4 kg por analogía con el ulama moderno, dato de enciclopedia). Dibujarla como en el arte (del tamaño de la cabeza o mayor) sin afirmar una medida.",
+    "Pintura corporal negra del jugador: la dicen dos artículos de la misma revista (Archaeology Magazine: el vaso de Petén y el artículo de pintura corporal); cuenta como una sola fuente.",
+    "Que la rodillera fuera siempre en una sola pierna, y en cuál: solo se ve en la figura del LACMA.",
+    "Qué es el elemento redondo de la espalda baja del protector en la figura del LACMA: ninguna fuente guardada lo nombra.",
+    "Hachas y palmas sobre el protector: el Met las da para Veracruz (México), no para los mayas de Petén.",
+    "Sandalias: la figura de Petén va descalza con bandas en los tobillos; ninguna fuente de texto lo afirma.",
+    "Material del protector maya en concreto: «cloth, wood, or leather» y «wood and padding» son frases sobre el juego mesoamericano en general."
+  ],
+  "notas_de_verificacion": [
+    "Protector, rodillera, protector de brazo y mano, y pelota tienen al menos dos fuentes de texto de editores distintos y una foto donde la pieza se ve.",
+    "Del ensayo del Met se citan fragmentos literales de oraciones más largas, porque el texto guardado trae paréntesis vacíos donde la página tenía enlaces.",
+    "La ficha del LACMA no trae texto descriptivo (solo título, fecha y procedencia): la figura se usa por lo que se ve en sus dos fotos.",
+    "Cada foto se miró una por una; `se_ve` describe solo lo que se distingue en la imagen descargada (≤ 1280 px), no lo que dice su rótulo.",
+    "Las citas se sacaron del texto guardado con `historia.py leer`; solo se unieron los saltos de renglón. En los PDF a dos columnas (Maya Archaeology 2, Mayab) cada cita lleva su nota.",
+    "`historia.py leer` marca como «NO CUENTA» por dominio a varios museos y revistas (metmuseum.org, clevelandart.org, kimbellart.org, pnas.org, mesoweb.com, archaeology.org, unframed.lacma.org, mayavase.com, artsandculture.google.com, wayeb.org): se usaron igual porque son museos, revistas académicas o el archivo de un investigador (Justin Kerr); el dominio no entra en su lista, no es que la fuente sea floja."
+  ],
+  "estado": "verificada"
+}

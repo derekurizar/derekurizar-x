@@ -1,0 +1,317 @@
+{
+  "id": "maya_milpero",
+  "titulo": "Milpero maya del Clásico (hombre del común, tierras bajas)",
+  "grupo": "maya_clasico",
+  "periodo": "Clásico (c. 250–900 d. C.)",
+  "quien": "hombre",
+  "uso": "de diario",
+  "alcance": "Hombre del común. La ropa está verificada para la gente común del Clásico Tardío, pero NO hallé ninguna imagen ni descripción de un labrador del Clásico trabajando: los hombres de los murales de Calakmul (Campeche, México) son gente de una escena de comida, bebida y carga. Su objeto, el bastón plantador con la bolsa de semillas, solo tiene evidencia del Posclásico Tardío (Códice Madrid) y del siglo XVI (Landa), las dos de Yucatán (México): por eso la ficha queda «parcial».",
+  "resumen_para_modelar": "Hombre de pie, torso desnudo. En la cabeza, un pañuelo de tela anudado con la punta cayendo hacia atrás (los pañuelos son cosa de hombres en Calakmul); sin sombrero. Taparrabo sencillo, blanco, con una punta colgando al frente y otra atrás; puede llevar encima un paño de cadera corto. Orejera pequeña y redonda (de barro) y, si acaso, un colgante al cuello. Descalzo. El bastón plantador (un palo recto con la punta aguzada, a la altura que el modelador elija: ninguna fuente da su largo) y una bolsa de semillas colgada a la espalda se dibujan solo si la pieza acepta evidencia posclásica y colonial y lo dice.",
+  "piezas": [
+    {
+      "pieza": "taparrabo",
+      "descripcion": "Taparrabo sencillo de tela, la base del traje masculino, con el torso desnudo. En Calakmul la ropa va «de simples taparrabos y bandas de tela atadas a la cabeza» a prendas más elaboradas, y los autores ligan esa diferencia al rango. En las fotos del mural los hombres llevan además un paño de cadera (a cuadros uno, blanco con rayas finas otro en la reproducción). Landa describe en el siglo XVI lo mismo: una tira de una mano de ancho con vueltas a la cintura y un cabo colgando adelante y otro atrás.",
+      "colores": [
+        {
+          "donde": "taparrabo",
+          "color": "blanco por lo común; también rojo o negro"
+        }
+      ],
+      "motivos": [
+        "cabo colgante adelante y atrás"
+      ],
+      "evidencia": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "f1",
+        "f2"
+      ]
+    },
+    {
+      "pieza": "panuelo_de_cabeza",
+      "descripcion": "Paño o banda de tela atada a la cabeza, con la punta cayendo hacia atrás. En los murales de Calakmul los pañuelos los llevan solo los hombres. En las fotos del mural uno tiene dibujo de red con cuentas sobre la frente y otro es rayado.",
+      "colores": [],
+      "motivos": [
+        "punta larga hacia atrás",
+        "red o rayas (fotos de Calakmul)"
+      ],
+      "evidencia": [
+        "e2",
+        "e6",
+        "e7",
+        "f1",
+        "f3",
+        "f2"
+      ]
+    },
+    {
+      "pieza": "orejeras",
+      "descripcion": "Orejeras pequeñas y, a veces, un colgante al cuello: en Calakmul los dos sexos llevan orejeras y collares con colgantes. Para el común, pequeñas y de materiales baratos como el barro; el jade grande era de la élite.",
+      "colores": [],
+      "motivos": [
+        "orejera redonda pequeña",
+        "colgante"
+      ],
+      "evidencia": [
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "f2"
+      ]
+    },
+    {
+      "pieza": "baston_plantador_y_bolsa_de_semillas",
+      "descripcion": "FUERA DE PERIODO Y DE REGIÓN (Posclásico Tardío y siglo XVI, Yucatán): un palo con la punta aguzada (xuul) para abrir el hoyo y una bolsa o taleguillo de semillas (chiimil) que se lleva a la espalda. El Códice Madrid pinta a los dioses sembrando con él; Landa lo describe entre los labradores de Yucatán hacia 1566. No hay evidencia del Clásico ni de Petén en esta ficha.",
+      "periodo_de_la_evidencia": "Posclásico Tardío (Códice Madrid) y siglo XVI (Landa), Yucatán, México",
+      "colores": [],
+      "motivos": [
+        "palo recto de punta aguzada",
+        "bolsa a la espalda"
+      ],
+      "evidencia": [
+        "e12",
+        "e13",
+        "e14"
+      ]
+    }
+  ],
+  "colores_documentados": [
+    {
+      "material": "taparrabo (traje masculino en general)",
+      "color": "blanco por lo común; también rojo o negro",
+      "evidencia": [
+        "e1"
+      ]
+    },
+    {
+      "material": "pigmentos de los murales de Calakmul",
+      "color": "azul, verde y varios amarillos, rojos y pardos sobre estuco gris blanquecino",
+      "evidencia": [
+        "e15"
+      ]
+    }
+  ],
+  "procedencia_de_la_evidencia": {
+    "guatemala": [
+      "Vasos de Petén (traje masculino básico), descritos por Reents-Budet — e1, e7",
+      "Tikal (Petén): orejeras pequeñas de barro en contextos que no son de élite — e8, e9"
+    ],
+    "no_guatemala": [
+      "Calakmul (Campeche, México), murales de Chiik Nahb, c. 620–700 d. C.: la única imagen amplia de gente común del Clásico — e2, e3, e10, e6, e11, e4, f1, f3, f2",
+      "Códice Madrid (Yucatán, México, Posclásico Tardío): bastón plantador y bolsa de semillas — e12, e13",
+      "Yucatán (México), siglo XVI, Landa: siembra con palo puntiagudo y taleguillo; vestido de los hombres — e14, e5"
+    ]
+  },
+  "evidencia": [
+    {
+      "id": "e1",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "The typical male outfit is based on the simple loincloth, usually white in color although red and black cloth also was used, and some have decorated ends (fig. 13a, b). Bishop Landa makes special note of weavers’ attention to fine patterning of loincloth ends including the interweaving of colorful bird feathers (Tozzer 1941, 89). A hip cloth, of variable lengths and amount of embellishment, is wrapped over the loincloth.",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "e2",
+      "fuente": "PNAS 106(46) · Ramón Carrasco Vargas, Verónica Vázquez López y Simon Martin, «Daily life of the ancient Maya recorded on murals at Calakmul, Mexico» (2009)",
+      "tipo": "texto",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.0904374106",
+      "cita": "Costumes range from simple loincloths and tied-cloth headbands to more elaborate headgear and clothing decorated with painted or woven designs.",
+      "archivo": "sesiones/_descargas/historia/pnas-org-e499bc0eb8.txt"
+    },
+    {
+      "id": "e3",
+      "fuente": "PNAS 106(46) · Ramón Carrasco Vargas, Verónica Vázquez López y Simon Martin, «Daily life of the ancient Maya recorded on murals at Calakmul, Mexico» (2009)",
+      "tipo": "texto",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.0904374106",
+      "cita": "Such distinctions probably reflect differing social status.",
+      "archivo": "sesiones/_descargas/historia/pnas-org-e499bc0eb8.txt"
+    },
+    {
+      "id": "e4",
+      "fuente": "Maya Archaeology 2 (Precolumbia Mesoweb Press, 2012) · Simon Martin, «Hieroglyphs from the Painted Pyramid: The Epigraphy of Chiik Nahb Structure Sub 1-4, Calakmul, Mexico»",
+      "tipo": "texto",
+      "url": "https://www.mesoweb.com/articles/Martin2012.pdf",
+      "cita": "The first character in a fine woven hat embraces a large pot and pours liquid from a spoon into a dish set atop a basket. The high hip-cloth is the kind worn by males, but this figure also wears the red face-paint usually applied to women in these murals.",
+      "archivo": "sesiones/_descargas/historia/mesoweb-com-72ad4424ca.txt",
+      "nota": "PDF a dos columnas: la cita se reconstruyó uniendo los renglones de su columna (y las palabras partidas con guion)."
+    },
+    {
+      "id": "e5",
+      "fuente": "Diego de Landa, «Relación de las cosas de Yucatán» (c. 1566) · copia de Wayeb, European Association of Mayanists",
+      "tipo": "texto",
+      "url": "https://www.wayeb.org/download/resources/landa.pdf",
+      "cita": "Que su vestido era un listón de una mano de ancho que les servía de bragas y calzas y que se daban con él algunas vueltas por la cintura de manera que uno de los cabos colgaba adelante y el otro detrás",
+      "archivo": "sesiones/_descargas/historia/wayeb-org-b69ded7e27.txt",
+      "fuera_de_periodo": "siglo XVI, Yucatán (México)"
+    },
+    {
+      "id": "e6",
+      "fuente": "Maya Archaeology 2 (Precolumbia Mesoweb Press, 2012) · Ramón Carrasco Vargas y María Cordeiro Baqueiro, «The Murals of Chiik Nahb Structure Sub 1-4, Calakmul, Mexico»",
+      "tipo": "texto",
+      "url": "https://www.mesoweb.com/articles/Carrasco-Cordeiro.pdf",
+      "cita": "Textiles with different designs are apparent in every preserved scene, as are various hats and tied headscarves. Headscarves are a garment worn only by men. With the sole exception of a male figure who wears a bowler, hats are worn by women. These are sombreros with wide brims woven from fibers and decorated with beads and painted designs.",
+      "archivo": "sesiones/_descargas/historia/mesoweb-com-fffb6d59f1.txt",
+      "nota": "PDF a dos columnas: la cita se reconstruyó uniendo los renglones de su columna (y las palabras partidas con guion)."
+    },
+    {
+      "id": "e7",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "These two garments comprise the fundamental male attire, and may be paired with a simple head wrap of similar design (fig. 15a, b).",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "e8",
+      "fuente": "Ancient Mesoamerica 35(2), Cambridge University Press · Morgan Clark, «The stuff of currency: Changing styles and uses of ear ornaments at Tikal» (2024)",
+      "tipo": "texto",
+      "url": "https://www.cambridge.org/core/product/0293A88E8AEA1E43B929CB672AA8629D/core-reader",
+      "cita": "Small ear ornaments of less valuable materials, such as ceramic, are found in nonelite contexts.",
+      "archivo": "sesiones/_descargas/historia/cambridge-org-8fadd861e7.txt"
+    },
+    {
+      "id": "e9",
+      "fuente": "Ancient Mesoamerica 35(2), Cambridge University Press · Morgan Clark, «The stuff of currency: Changing styles and uses of ear ornaments at Tikal» (2024)",
+      "tipo": "texto",
+      "url": "https://www.cambridge.org/core/product/0293A88E8AEA1E43B929CB672AA8629D/core-reader",
+      "cita": "Although commoners may have been allowed to possess the odd jade bead or two, the largest jade objects and the largest quantity of jade objects were restricted to elites.",
+      "archivo": "sesiones/_descargas/historia/cambridge-org-8fadd861e7.txt"
+    },
+    {
+      "id": "e10",
+      "fuente": "PNAS 106(46) · Ramón Carrasco Vargas, Verónica Vázquez López y Simon Martin, «Daily life of the ancient Maya recorded on murals at Calakmul, Mexico» (2009)",
+      "tipo": "texto",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.0904374106",
+      "cita": "Women often wear face-paint, sometimes extending below the neckline, and both sexes wear ear ornaments, necklaces, and pendants.",
+      "archivo": "sesiones/_descargas/historia/pnas-org-e499bc0eb8.txt"
+    },
+    {
+      "id": "e11",
+      "fuente": "Maya Archaeology 2 (Precolumbia Mesoweb Press, 2012) · Ramón Carrasco Vargas y María Cordeiro Baqueiro, «The Murals of Chiik Nahb Structure Sub 1-4, Calakmul, Mexico»",
+      "tipo": "texto",
+      "url": "https://www.mesoweb.com/articles/Carrasco-Cordeiro.pdf",
+      "cita": "Most of the women wear red face-paint, sometimes with a stepped border applied across the cheek. It is also common for both sexes to wear ear ornaments and necklaces with pendants, and some have wristlets and tattoos on the ankle as well.",
+      "archivo": "sesiones/_descargas/historia/mesoweb-com-fffb6d59f1.txt",
+      "nota": "PDF a dos columnas: la cita se reconstruyó uniendo los renglones de su columna (y las palabras partidas con guion)."
+    },
+    {
+      "id": "e12",
+      "fuente": "Boletín Americanista n.º 80 (Universitat de Barcelona, 2020) · Manuel Alberto Morales Damián, «La agricultura en la sociedad yucateca posclásica: el testimonio del Códice Madrid»",
+      "tipo": "texto",
+      "url": "https://revistes.ub.edu/index.php/BoletinAmericanista/article/download/28789/32254",
+      "cita": "el bastón plantador que servía para remover la tierra y la bolsa en donde se lle- vaban las semillas que debían ser sembradas.",
+      "archivo": "sesiones/_descargas/historia/revistes-ub-edu-f6568f66bc.txt",
+      "fuera_de_periodo": "Posclásico Tardío, Yucatán (México)"
+    },
+    {
+      "id": "e13",
+      "fuente": "Boletín Americanista n.º 80 (Universitat de Barcelona, 2020) · Manuel Alberto Morales Damián, «La agricultura en la sociedad yucateca posclásica: el testimonio del Códice Madrid»",
+      "tipo": "texto",
+      "url": "https://revistes.ub.edu/index.php/BoletinAmericanista/article/download/28789/32254",
+      "cita": "Chaak con el bastón plantador, lanzando semillas y bolsa de semillas en la espalda, en Madrid 10 a 2",
+      "archivo": "sesiones/_descargas/historia/revistes-ub-edu-f6568f66bc.txt",
+      "fuera_de_periodo": "Posclásico Tardío, Yucatán (México)"
+    },
+    {
+      "id": "e14",
+      "fuente": "Diego de Landa, «Relación de las cosas de Yucatán» (c. 1566) · copia de Wayeb, European Association of Mayanists",
+      "tipo": "texto",
+      "url": "https://www.wayeb.org/download/resources/landa.pdf",
+      "cita": "lo que hacen trayendo un taleguillo a cuestas, y con un palo puntiagudo hacen un agujero en la tierra y ponen en él cinco o seis granos que cubren con el mismo palo.",
+      "archivo": "sesiones/_descargas/historia/wayeb-org-b69ded7e27.txt",
+      "fuera_de_periodo": "siglo XVI, Yucatán (México)"
+    },
+    {
+      "id": "e15",
+      "fuente": "PNAS 106(46) · Ramón Carrasco Vargas, Verónica Vázquez López y Simon Martin, «Daily life of the ancient Maya recorded on murals at Calakmul, Mexico» (2009)",
+      "tipo": "texto",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.0904374106",
+      "cita": "The colors used are blue, green, and a variety of yellows, reds, and browns applied to a background of gray-white stucco with a pinkish hue",
+      "archivo": "sesiones/_descargas/historia/pnas-org-e499bc0eb8.txt"
+    },
+    {
+      "id": "e16",
+      "fuente": "PNAS 106(46) · Ramón Carrasco Vargas, Verónica Vázquez López y Simon Martin, «Daily life of the ancient Maya recorded on murals at Calakmul, Mexico» (2009)",
+      "tipo": "texto",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.0904374106",
+      "cita": "Lacking the fine ceremonial garb of royal performance or any of the distinctive markers of supernatural identity, they offer insights into quotidian activities.",
+      "archivo": "sesiones/_descargas/historia/pnas-org-e499bc0eb8.txt"
+    },
+    {
+      "id": "e17",
+      "fuente": "PNAS 106(46) · Ramón Carrasco Vargas, Verónica Vázquez López y Simon Martin, «Daily life of the ancient Maya recorded on murals at Calakmul, Mexico» (2009)",
+      "tipo": "texto",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.0904374106",
+      "cita": "Several figures, male and female, wear broad-brimmed hats likely woven from a vegetable fiber.",
+      "archivo": "sesiones/_descargas/historia/pnas-org-e499bc0eb8.txt"
+    },
+    {
+      "id": "f1",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Chiik_Nahb_murals,_Calakmul,_Mexico.jpg",
+      "autor": "Lugares INAH",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/maya_milpero/calakmul_chiik_nahb_murales.jpg",
+      "se_ve": "Mural original pintado sobre estuco gris blanquecino, con marco rojo. A la izquierda, un hombre sentado e inclinado, de torso desnudo y piel parda, con un pañuelo anudado en la cabeza cuya punta larga, con dibujo de red, cae hacia atrás, y un colgante blanco al pecho. A la derecha, otro hombre sentado bebe de un cuenco: torso desnudo, pañuelo de cabeza rayado con la punta hacia atrás y un paño de cadera a cuadros rojizos sobre fondo claro, con una punta que cuelga. No les distingo sandalias. Al centro, dos mujeres con una olla grande.",
+      "pieza_fotografiada": "Murales de la Estructura Sub 1-4 de Chiik Nahb, Calakmul (Campeche, México), c. 620–700 d. C.; escena SE-S1. Los hombres no son labradores: es gente común de una escena de comida y bebida."
+    },
+    {
+      "id": "f2",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Reproduction_of_Mural_from_Structure_I,_Calakmul.jpg",
+      "autor": "Bernard DUPONT",
+      "licencia": "CC BY-SA 2.0",
+      "archivo": "sesiones/_descargas/personajes/maya_milpero/calakmul_reproduccion_mural_estructura_i.jpg",
+      "se_ve": "Reproducción moderna (Museo de Calakmul) de una escena de los murales: sus colores son los del copista. Al centro, un hombre sentado bebe de una vasija azul: torso desnudo, piel parda, un paño de cabeza azul verdoso y rayado atado sobre la coronilla con la punta hacia atrás, orejera redonda blanca, un colgante redondo al cuello y un paño de cadera blanco con rayas finas. A la izquierda, una figura con sombrero de ala ancha y copa alta sirve una bebida con un cucharón desde una olla; a la derecha, una mujer de vestido rojo oscuro, con pintura roja en la cara y el pelo recogido, sostiene un plato.",
+      "pieza_fotografiada": "Reproducción de la escena SE-E1 de los murales de Chiik Nahb, Calakmul (Campeche, México); el original es de c. 620–700 d. C."
+    },
+    {
+      "id": "f3",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Calakmul_Wall_Painting.jpg",
+      "autor": "autor no indicado en Commons",
+      "licencia": "Dominio público (según Commons)",
+      "archivo": "sesiones/_descargas/personajes/maya_milpero/calakmul_detalle_panuelo_de_cabeza.jpg",
+      "se_ve": "Detalle del mural original: cabeza de un hombre de perfil, de piel parda rojiza, con un pañuelo de malla o red de líneas rojas que le cubre la cabeza y cae en punta hacia atrás; sobre la frente, un nudo con cuatro cuentas redondas azul verdosas y un mechón de tiras.",
+      "pieza_fotografiada": "Detalle de la escena SE-S1 de los murales de Chiik Nahb, Calakmul (Campeche, México), c. 620–700 d. C. La foto es de baja resolución (648 px)."
+    }
+  ],
+  "fotos_descartadas_o_sin_descargar": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Madrid_Codex_10.jpg",
+      "que": "Réplica del Códice Madrid en el Museo de América (Simon Burchell, CC BY-SA 3.0): la bajé y la miré; las páginas fotografiadas no son las de la siembra (10–11, 26–27 y 34–37 según Morales Damián). No hallé en Commons una foto identificada de esas páginas."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Msg776640403-24749.jpg",
+      "que": "Otra foto de la misma escena de Calakmul con el sombrero de ala ancha (715×520 px): por debajo del mínimo; se usó la de Bernard Dupont."
+    }
+  ],
+  "no_verificado": [
+    "El bastón plantador (coa) y la bolsa de semillas EN EL CLÁSICO Y EN PETÉN: las dos fuentes son del Posclásico Tardío y del siglo XVI de Yucatán. Es la razón de que la ficha sea «parcial».",
+    "Largo, grosor y remate del bastón plantador: ninguna fuente da medidas; el regatón de hierro que menciona un diccionario citado por Morales Damián es colonial.",
+    "Una imagen de un milpero del Clásico trabajando (rozando, sembrando o cosechando): no hallé ninguna con licencia libre ni descrita en las fuentes.",
+    "Sombrero de ala ancha en hombres: las dos publicaciones de Calakmul se contradicen (PNAS: lo llevan «figuras de ambos sexos»; Maya Archaeology: lo llevan mujeres, salvo un hombre con bombín). No dibujarlo.",
+    "Hacha de piedra para rozar y antorcha para la quema: Morales Damián las reconoce en el Códice Madrid (Posclásico); una sola fuente.",
+    "Sandalias: Landa habla de sandalias de cáñamo o de cuero de venado en el siglo XVI; en el mural de Calakmul no las distingo. Se dibuja descalzo sin que una fuente del Clásico lo afirme.",
+    "Capa o manta sobre los hombros del hombre común: Landa la menciona para el siglo XVI; no se buscó para el Clásico.",
+    "Colores y dibujo del pañuelo y del paño de cadera: los de las fotos (red rojiza con cuentas azul verdosas; cuadros rojizos; azul verdoso rayado en la reproducción) son de tres figuras de un mural, y la reproducción lleva los colores del copista."
+  ],
+  "notas_de_verificacion": [
+    "Taparrabo, pañuelo de cabeza y orejeras tienen al menos dos fuentes de texto de editores distintos y fotos donde se ven; el bastón plantador tiene dos fuentes, pero ninguna del Clásico.",
+    "PNAS 2009 y los capítulos de Maya Archaeology 2 describen los mismos murales de Calakmul y comparten autores: la independencia para el taparrabo la da Reents-Budet (vasos de Petén) y para las orejeras, Clark (Tikal).",
+    "La foto de Bernard Dupont es de una reproducción moderna en el Museo de Calakmul: sirve para las formas (paño de cabeza, paño de cadera, orejera, colgante), no para los colores.",
+    "La cita de Morales Damián se guardó con una palabra partida por guion al final de renglón («lle- vaban»); se escribió unida.",
+    "Cada foto se miró una por una; `se_ve` describe solo lo que se distingue en la imagen descargada (≤ 1280 px), no lo que dice su rótulo.",
+    "Las citas se sacaron del texto guardado con `historia.py leer`; solo se unieron los saltos de renglón. En los PDF a dos columnas (Maya Archaeology 2, Mayab) cada cita lleva su nota.",
+    "`historia.py leer` marca como «NO CUENTA» por dominio a varios museos y revistas (metmuseum.org, clevelandart.org, kimbellart.org, pnas.org, mesoweb.com, archaeology.org, unframed.lacma.org, mayavase.com, artsandculture.google.com, wayeb.org): se usaron igual porque son museos, revistas académicas o el archivo de un investigador (Justin Kerr); el dominio no entra en su lista, no es que la fuente sea floja."
+  ],
+  "estado": "parcial"
+}

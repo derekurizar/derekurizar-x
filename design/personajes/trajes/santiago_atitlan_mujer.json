@@ -1,0 +1,470 @@
+{
+  "id": "santiago_atitlan_mujer",
+  "titulo": "Mujer tz'utujil de Santiago Atitlán (Sololá)",
+  "grupo": "pueblo",
+  "pueblo": "Santiago Atitlán",
+  "departamento": "Sololá",
+  "comunidad_linguistica": "tz'utujil",
+  "quien": "mujer",
+  "uso": "diario",
+  "vigencia": "El Museo Ixchel lo presenta en 2025 como «Traje de uso diario» (e6). Una tesis de la Universidad del Valle de Guatemala describe lo que se usaba en 2017: huipil, corte, rebozo y faja buscados del mismo color (e12), y la cinta o tocoyal solo en las ancianas y las cofradías (e10, e11). Una foto de mercado del 29 de febrero de 2008 muestra huipiles lilas con flores y pájaros bordados y cortes jaspeados, sin tocoyal (e24).",
+  "piezas": [
+    {
+      "pieza": "huipil",
+      "nombre_local": "po't",
+      "descripcion": "Blusa rectangular de dos lienzos tejidos en telar de cintura, sin mangas cosidas: el ancho de la tela cae sobre el hombro hasta arriba del codo (83 a 93.5 cm de largo por 81 a 84 cm de ancho los ejemplares del Penn Museum). Se lleva metido en el corte. Rayas moradas verticales, cruzadas por líneas brocadas horizontales, forman una cuadrícula; los pájaros bordados a mano van en las casillas (pequeños, uno por casilla) o en franjas horizontales en la mitad superior (grandes). Cuello redondo o cuadrado rodeado de flores bordadas a mano. El fondo de museo es blanco; hoy se hace también de otros colores para que combine con el corte (UVG, e12): lila en las fotos de 2008, celeste en una pieza de fines del siglo XX. El sobrehuipil blanco de franjas moradas y rojas (nem po't) es ceremonial (e16) y no se dibuja aquí.",
+      "colores": [
+        {
+          "donde": "fondo (Museo Ixchel, Penn Museum, conjunto del Textile Museum of Canada, foto de 2011)",
+          "color": "blanco"
+        },
+        {
+          "donde": "fondo en fotos de 2008 y pieza de fines del siglo XX",
+          "color": "lila o lavanda; celeste"
+        },
+        {
+          "donde": "rayas y cuadrícula",
+          "color": "morado o corinto; líneas brocadas blancas y azul marino"
+        },
+        {
+          "donde": "pájaros",
+          "color": "morado, corinto y rojo los pequeños; cafés, amarillos, blancos y grises con ramas verdes los grandes; el Museo Ixchel los llama «coloridos»"
+        },
+        {
+          "donde": "flores del cuello",
+          "color": "rojo, rosado, anaranjado, azul, lila, blanco y amarillo, con hojas verdes"
+        },
+        {
+          "donde": "brocado de las piezas antiguas del Penn Museum",
+          "color": "morado, naranja, magenta y verde"
+        }
+      ],
+      "motivos": [
+        "cuadrícula de rayas verticales y líneas horizontales en toda la prenda",
+        "un pájaro pequeño bordado a mano en cada casilla (conjunto de museo, foto de 2008)",
+        "o bien dos o tres franjas horizontales de pájaros grandes entre ramas en la mitad superior (pieza de fines del siglo XX)",
+        "flores grandes bordadas a mano alrededor del cuello, que bajan hacia los hombros",
+        "cuello redondo, cuadrado o de picos, rematado a ganchillo o con ribete",
+        "en piezas antiguas: zigzag, animales y figuras geométricas brocadas",
+        "hoy también flores y mariposas en vez de pájaros (UVG)"
+      ],
+      "evidencia": [
+        "e1",
+        "e2",
+        "e7",
+        "e12",
+        "e17",
+        "e18",
+        "e24",
+        "e25",
+        "e26",
+        "e29"
+      ]
+    },
+    {
+      "pieza": "corte",
+      "nombre_local": "uq'",
+      "descripcion": "Falda envolvente de tela de telar de pie con jaspe. Va enrollada y ceñida al cuerpo como un tubo, sin pliegues, de la cintura al tobillo; el borde de la tela cruza al frente (conjunto de museo, e25; foto de 1980, e28). Las franjas, que el Museo Ixchel llama longitudinales, se ven verticales con la falda puesta y alternan color liso con hileras de figuras de jaspe. El color cambió: las piezas de museo (1940 y posteriores) y el corte ceremonial son rojos con jaspe azul y blanco; lo que se usa hoy es azul marino, morado, lila y negro, o rosado y lila con jaspe negro y blanco (UVG, e14), y busca el mismo color del huipil (e12). En la foto de 2008: uno verde azulado y negro, otro rosado o magenta.",
+      "colores": [
+        {
+          "donde": "fondo (piezas de museo y conjunto de mediados del siglo XX; hoy, el ceremonial)",
+          "color": "rojo"
+        },
+        {
+          "donde": "jaspe en las piezas rojas",
+          "color": "blanco con añil, azul o negro; líneas finas amarillas"
+        },
+        {
+          "donde": "lo que se usa hoy según la UVG (2017)",
+          "color": "azul marino, morado, lila y negro; o rosado y lila con jaspe negro y blanco"
+        },
+        {
+          "donde": "foto de 2008",
+          "color": "verde azulado y negro con jaspe blanco; rosado o magenta con jaspe blanco"
+        }
+      ],
+      "motivos": [
+        "franjas verticales (con la falda puesta) que alternan color liso e hileras de jaspe",
+        "figuras de jaspe geométricas y de animales (Museo Ixchel)",
+        "rombos, cadenas y muñecos (Penn Museum)",
+        "jaspe pequeño y fino en los cortes de hoy (UVG)"
+      ],
+      "evidencia": [
+        "e3",
+        "e8",
+        "e12",
+        "e14",
+        "e19",
+        "e20",
+        "e24",
+        "e25",
+        "e28"
+      ]
+    },
+    {
+      "pieza": "faja",
+      "nombre_local": "",
+      "descripcion": "No es parte tradicional de este traje: el Museo Ixchel dice que se caracteriza por no usar faja, pero que hoy muchas mujeres la han adoptado (e4). La UVG (2017) dice que hoy se hace de mostacilla (cuentas) con diseños de mariposas, flores y pájaros (e13) y que se busca del mismo color que el huipil (e12). En la foto de 2008 se ve una banda angosta ceñida en la cintura sobre el corte: oscura con un borde brillante en una mujer, y rosada, del color del corte, en otra (e24). En el conjunto de museo de mediados del siglo XX no hay faja: el corte se dobla sobre sí mismo en la cintura (e25). Se puede dibujar con o sin ella.",
+      "colores": [
+        {
+          "donde": "foto de 2008",
+          "color": "oscura (negra o azul marino) con borde brillante; rosada"
+        },
+        {
+          "donde": "según la UVG (2017)",
+          "color": "del mismo color que el huipil"
+        }
+      ],
+      "motivos": [
+        "banda angosta, de dos o tres dedos de ancho en la foto de 2008",
+        "de mostacilla con mariposas, flores y pájaros (UVG; en la foto no se distinguen)"
+      ],
+      "evidencia": [
+        "e4",
+        "e12",
+        "e13",
+        "e24",
+        "e25"
+      ]
+    },
+    {
+      "pieza": "tocado",
+      "nombre_local": "xk'ap (tocoyal)",
+      "descripcion": "HOY NO ES DE DIARIO PARA TODAS: según la UVG (2017) lo llevan solo las ancianas y las integrantes de las cofradías (e10, e11); en la foto de mercado de 2008 ninguna mujer lo lleva (e24). Se dibuja solo en una mujer mayor o en contexto de cofradía; una mujer joven de diario va sin tocado. Es una cinta tejida muy larga y angosta: unos 20 m según el Museo Ixchel (e5); 15.2 y 16.5 m de largo por 3.8 a 4.2 cm de ancho dos del Penn Museum, y una más corta de 6.2 m por 3 cm. Roja y lisa en casi todo su largo, con los dos extremos decorados en tapicería y rematados con borlas. Se enrolla plana, vuelta sobre vuelta, alrededor de la cabeza, hasta formar un disco horizontal como el ala de un sombrero, de unas dos veces el ancho de la cabeza, que deja la coronilla descubierta; el extremo decorado queda a la vista en el canto exterior.",
+      "colores": [
+        {
+          "donde": "cinta",
+          "color": "rojo (rojo anaranjado en la pieza de c. 1920)"
+        },
+        {
+          "donde": "extremos de tapicería",
+          "color": "rosado, amarillo, azul, verde, morado, magenta, negro y blanco"
+        },
+        {
+          "donde": "borlas",
+          "color": "multicolor, de seda"
+        }
+      ],
+      "motivos": [
+        "vueltas rojas lisas que forman la cara de arriba y de abajo del disco",
+        "en el canto: tramos de tapicería separados por barras angostas",
+        "chevrones (zigzag) de colores",
+        "pájaros, animales estilizados, plantas y figuras geométricas",
+        "una borla en cada punta"
+      ],
+      "evidencia": [
+        "e5",
+        "e10",
+        "e11",
+        "e21",
+        "e22",
+        "e23",
+        "e26",
+        "e27",
+        "e28",
+        "e30"
+      ]
+    },
+    {
+      "pieza": "perraje",
+      "nombre_local": "nem su't",
+      "descripcion": "Chal rectangular tejido en telar de cintura, de franjas a lo largo que alternan color liso con hileras de jaspe; 90 cm de ancho por 2.13 m de largo según la UVG (e15). Las puntas rematan en nudos con pompones pequeños o en fleco largo de hilos torcidos. Se lleva doblado a lo largo sobre un hombro, colgando hasta medio muslo (conjunto de museo, e25), o cruzado al torso (foto de 1980, e28). La UVG (2017) dice que hoy rebozo, corte y faja se buscan del color del huipil (e12). No lo llevan las mujeres de la foto de mercado de 2008: es opcional.",
+      "colores": [
+        {
+          "donde": "según la UVG (2017)",
+          "color": "negro y blanco con jaspe azul, celeste, amarillo y rosado"
+        },
+        {
+          "donde": "conjunto de museo de mediados del siglo XX",
+          "color": "fondo negro o azul oscuro con rayas azules, moradas, amarillas, rosadas y turquesa y jaspe blanco; fleco multicolor"
+        },
+        {
+          "donde": "foto de 1980",
+          "color": "rayas moradas, verdes, magenta, amarillas y azules con jaspe blanco y oscuro"
+        }
+      ],
+      "motivos": [
+        "rayas a lo largo de la tela, angostas y juntas",
+        "hileras de jaspe (guiones blancos) entre las rayas lisas",
+        "nudos, pompones o fleco torcido en las puntas"
+      ],
+      "evidencia": [
+        "e9",
+        "e15",
+        "e12",
+        "e25",
+        "e28"
+      ]
+    }
+  ],
+  "evidencia": [
+    {
+      "id": "e1",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (15 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-santiago-atitlan-solola/",
+      "cita": "El huipil de este traje está tejido en telar de cintura, con fondo blanco y líneas gruesas de algodón corintas. Tiene brocados de líneas en hilo blanco y diseños geométricos en corinto y azul marino. Estos brocados ayudan a enmarcar los coloridos bordados de pájaros que cubren la mayor parte de la prenda.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-fba9bef45e.txt"
+    },
+    {
+      "id": "e2",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (15 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-santiago-atitlan-solola/",
+      "cita": "El cuello es redondo, rematado con tejido de ganchillo y rodeado de flores bordadas a mano.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-fba9bef45e.txt"
+    },
+    {
+      "id": "e3",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (15 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-santiago-atitlan-solola/",
+      "cita": "El corte fue tejido en telar de pie, con hilos de algodón. Presenta diseños geométricos y zoomorfos logrados con la técnica de jaspe.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-fba9bef45e.txt"
+    },
+    {
+      "id": "e4",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (15 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-santiago-atitlan-solola/",
+      "cita": "Este traje se caracteriza por no utilizar faja tradicional; sin embargo, en la actualidad, muchas mujeres de la localidad han adoptado el uso de este elemento.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-fba9bef45e.txt"
+    },
+    {
+      "id": "e5",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (15 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-santiago-atitlan-solola/",
+      "cita": "Destaca también el icónico tocado, xk'ap o tocoyal, una larga cinta tejida con diseños en los extremos, elaborados en tejido de tapicería y pompones de seda. Mide unos 20 metros y se enrolla en la cabeza, a manera de halo.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-fba9bef45e.txt"
+    },
+    {
+      "id": "e6",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (15 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-santiago-atitlan-solola/",
+      "cita": "Traje de uso diario",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-fba9bef45e.txt"
+    },
+    {
+      "id": "e7",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (15 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-santiago-atitlan-solola/",
+      "cita": "Pareciera que se organizan en cada una de las casillas formadas por la cuadrícula. El motivo de pájaros es muy característico de Santiago Atitlán y se puede apreciar en huipiles de las mujeres y en los pantalones que portan los hombres.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-fba9bef45e.txt"
+    },
+    {
+      "id": "e8",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (15 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-santiago-atitlan-solola/",
+      "cita": "Largas franjas longitudinales elaboradas en la trama dividen los patrones en hileras.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-fba9bef45e.txt"
+    },
+    {
+      "id": "e9",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (15 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-santiago-atitlan-solola/",
+      "cita": "El perraje, tejido en telar de cintura, está caracterizado por franjas que alternan colores sólidos con diseños de jaspe. En los extremos está rematado con nudos y pequeños pompones que se hacen al anudar los hilos sobrantes de la urdimbre.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-fba9bef45e.txt"
+    },
+    {
+      "id": "e10",
+      "fuente": "Universidad del Valle de Guatemala, trabajo de graduación de Juana Yataz Pop: «Guía turística de la indumentaria textil de la mujer de Santiago Atitlán, Sololá, Guatemala» (2017)",
+      "tipo": "texto",
+      "url": "https://repositorio.uvg.edu.gt/bitstreams/5f6557bb-c360-493a-be83-d7d104d98a33/download",
+      "cita": "La cinta actualmente solo lo utilizan las ancianas del pueblo, y las integrantes de las cofradías",
+      "archivo": "sesiones/_descargas/historia/repositorio-uvg-edu-gt-bd838aa5b8.txt"
+    },
+    {
+      "id": "e11",
+      "fuente": "Universidad del Valle de Guatemala, trabajo de graduación de Juana Yataz Pop: «Guía turística de la indumentaria textil de la mujer de Santiago Atitlán, Sololá, Guatemala» (2017)",
+      "tipo": "texto",
+      "url": "https://repositorio.uvg.edu.gt/bitstreams/5f6557bb-c360-493a-be83-d7d104d98a33/download",
+      "cita": "actualmente las mujeres ya no portan la cinta (xaq´ap), excepto las integrantes de las cofradías, que aún lo usan",
+      "archivo": "sesiones/_descargas/historia/repositorio-uvg-edu-gt-bd838aa5b8.txt"
+    },
+    {
+      "id": "e12",
+      "fuente": "Universidad del Valle de Guatemala, trabajo de graduación de Juana Yataz Pop: «Guía turística de la indumentaria textil de la mujer de Santiago Atitlán, Sololá, Guatemala» (2017)",
+      "tipo": "texto",
+      "url": "https://repositorio.uvg.edu.gt/bitstreams/5f6557bb-c360-493a-be83-d7d104d98a33/download",
+      "cita": "Hoy en día se hacen hipiles (po´t) con diferentes colores, y tratan de combinar la indumentaria textil con sus prendas; el corte, reboso y la faja son del mismo color que el huipil (po´t).",
+      "archivo": "sesiones/_descargas/historia/repositorio-uvg-edu-gt-bd838aa5b8.txt"
+    },
+    {
+      "id": "e13",
+      "fuente": "Universidad del Valle de Guatemala, trabajo de graduación de Juana Yataz Pop: «Guía turística de la indumentaria textil de la mujer de Santiago Atitlán, Sololá, Guatemala» (2017)",
+      "tipo": "texto",
+      "url": "https://repositorio.uvg.edu.gt/bitstreams/5f6557bb-c360-493a-be83-d7d104d98a33/download",
+      "cita": "Otra parte de la indumentaria es la faja, actualmente se hace de mostacillas con diferentes diseños entre ellos: mariposas, flores, pájaros",
+      "archivo": "sesiones/_descargas/historia/repositorio-uvg-edu-gt-bd838aa5b8.txt"
+    },
+    {
+      "id": "e14",
+      "fuente": "Universidad del Valle de Guatemala, trabajo de graduación de Juana Yataz Pop: «Guía turística de la indumentaria textil de la mujer de Santiago Atitlán, Sololá, Guatemala» (2017)",
+      "tipo": "texto",
+      "url": "https://repositorio.uvg.edu.gt/bitstreams/5f6557bb-c360-493a-be83-d7d104d98a33/download",
+      "cita": "El corte (uq´) es otra parte de la indumentaria, se compone de los colores: azul marino, morado, lila y negro; es tejido con telar de pie, con diseño de jaspeada finos hecha por los tejedores.",
+      "archivo": "sesiones/_descargas/historia/repositorio-uvg-edu-gt-bd838aa5b8.txt"
+    },
+    {
+      "id": "e15",
+      "fuente": "Universidad del Valle de Guatemala, trabajo de graduación de Juana Yataz Pop: «Guía turística de la indumentaria textil de la mujer de Santiago Atitlán, Sololá, Guatemala» (2017)",
+      "tipo": "texto",
+      "url": "https://repositorio.uvg.edu.gt/bitstreams/5f6557bb-c360-493a-be83-d7d104d98a33/download",
+      "cita": "El perraje (nem su´t) se compone de color negro y blanco con jaspeada de colores azul, celeste, amarillo rosado; mide 90 centímetros de ancho y 2 metro con 13 centímetros de largo.",
+      "archivo": "sesiones/_descargas/historia/repositorio-uvg-edu-gt-bd838aa5b8.txt"
+    },
+    {
+      "id": "e16",
+      "fuente": "Universidad del Valle de Guatemala, trabajo de graduación de Juana Yataz Pop: «Guía turística de la indumentaria textil de la mujer de Santiago Atitlán, Sololá, Guatemala» (2017)",
+      "tipo": "texto",
+      "url": "https://repositorio.uvg.edu.gt/bitstreams/5f6557bb-c360-493a-be83-d7d104d98a33/download",
+      "cita": "el sobre huipil (nem po´t) de color blanco con franjas de color morado y con dos de color rojo a los extremos",
+      "archivo": "sesiones/_descargas/historia/repositorio-uvg-edu-gt-bd838aa5b8.txt"
+    },
+    {
+      "id": "e17",
+      "fuente": "Penn Museum, colección en línea: huipil 89-16-2A (Santiago Atitlán)",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/275035",
+      "cita": "White cotton huipil. Mostly white ground with purple warp strips and purple shadow weft stripes. Design of brocaded zigzags, animals and geometric figures in purple, orange and magenta silk, and purple cotton.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-b93df8de05.txt"
+    },
+    {
+      "id": "e18",
+      "fuente": "Penn Museum, colección en línea: huipil 86-49-8 (Santiago Atitlán)",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/270479",
+      "cita": "Purple, orange and green silk brocading on white cotton ground with purple stripes.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-e6298e4b74.txt"
+    },
+    {
+      "id": "e19",
+      "fuente": "Penn Museum, colección en línea: refajo 89-16-2C (Santiago Atitlán, 1940)",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/66231",
+      "cita": "Red ground cotton skirt with blue/white ikat stripes",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-32d4aa48cf.txt"
+    },
+    {
+      "id": "e20",
+      "fuente": "Penn Museum, colección en línea: corte 70-13-91 (Santiago Atitlán)",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/196712",
+      "cita": "Red cotton skirt with narrow indigo and white warp stripes. Varying width indigo and white jaspe stripes in weft; diamond, chain 3 dolls motif.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-a2a18ff699.txt"
+    },
+    {
+      "id": "e21",
+      "fuente": "Penn Museum, colección en línea: cinta 2014-19-130 (Santiago Atitlán)",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/482073",
+      "cita": "Woman's headband. Narrow undecorated red strip with both ends decorated with geometric and stylized animal designs.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-8f3a87741b.txt"
+    },
+    {
+      "id": "e22",
+      "fuente": "Penn Museum, colección en línea: cinta 70-13-89C (Santiago Atitlán)",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/205352",
+      "cita": "Cotton hair band. Weft faced twill with red weft hiding stiff, white warp. At each end, a multicolor tapestry stitch of bird, plant and geometric motifs. Multicolored silk tassels.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-9c1306e27d.txt"
+    },
+    {
+      "id": "e23",
+      "fuente": "Penn Museum, colección en línea: cinta 89-16-2D (Santiago Atitlán)",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/11375",
+      "cita": "Woman's headdress. Horizontal stripes in magenta, yellow, black and purple bands at each end. Middle section is solid red. 8cm tassels at each end.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-3b8dc766ec.txt"
+    },
+    {
+      "id": "e24",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Santiago_-_Women_at_Market_(3678604855).jpg",
+      "autor": "Greg Willis",
+      "licencia": "CC BY-SA 2.0",
+      "archivo": "sesiones/_descargas/personajes/santiago_atitlan_mujer/02_mujeres_mercado_2008.jpg",
+      "se_ve": "Título en Commons: «Santiago - Women at Market», en la categoría de Santiago Atitlán; tomada el 29 de febrero de 2008. Mujeres apretadas en el mercado, del cuello a medio muslo. La de la izquierda, de frente: huipil de fondo lila con líneas moradas verticales y horizontales que forman una cuadrícula; en las casillas, figuras pequeñas (pájaros) en morado oscuro y rojo; cuello cuadrado rodeado de flores grandes bordadas (rosas rojas, anaranjadas, azules y rosadas con hojas verdes) que bajan por el hombro; la tela cae sobre el brazo hasta arriba del codo; va metido en el corte. En la cintura, una banda angosta y oscura con un borde brillante. Corte de franjas verticales verde azulado y negras con figuras blancas de jaspe. La de la derecha, de espaldas: huipil lila con rayas horizontales moradas y magenta y, entre ellas, hileras de pajaritos corinto; flores bordadas en lo alto de la espalda; corte rosado o magenta con franjas de jaspe blanco y, en la cintura, una banda del mismo rosado. Al fondo, otra mujer con huipil lila y flores bordadas en el cuello. Ninguna lleva tocoyal."
+    },
+    {
+      "id": "e25",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Huipil,_skirt,_and_shawl,_Tz%27utujil_Maya,_Santiago_Atitlan,_view_1,_mid_20th_century,_cotton,_silk,_and_synthetic.JPG",
+      "autor": "Daderot",
+      "licencia": "CC0",
+      "archivo": "sesiones/_descargas/personajes/santiago_atitlan_mujer/03_conjunto_museo_textil_canada.jpg",
+      "se_ve": "Título en Commons: «Huipil, skirt, and shawl, Tz'utujil Maya, Santiago Atitlan, view 1, mid 20th century, cotton, silk, and synthetic»; exhibido en el Textile Museum of Canada, foto del 4 de julio de 2013. Maniquí de frente, sin cabeza. Huipil blanco, rectángulo ancho que cae hasta el codo, con rayas moradas verticales y líneas brocadas moradas horizontales que forman una cuadrícula; en cada casilla, un pájaro o animal pequeño en morado, corinto y rojo; cuello redondo con canesú azul oscuro y flores bordadas (blancas, rojas, anaranjadas, azules, con hojas verdes); metido en el corte. Corte de fondo rojo con franjas verticales de jaspe blanco y negro y líneas finas amarillas; va enrollado y ceñido como un tubo, sin pliegues, desde la cintura hasta el tobillo; el borde de la tela cruza al frente y la parte de arriba se dobla sobre sí misma en la cintura: no lleva faja. Sobre el hombro izquierdo, un perraje doblado a lo largo que cuelga hasta medio muslo: fondo negro o azul oscuro con rayas a lo largo en azul, morado, amarillo, rosado y turquesa y hileras de jaspe blanco; fleco largo de hilos torcidos de colores."
+    },
+    {
+      "id": "e26",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Dama_de_Santiago_Atitlan.jpg",
+      "autor": "David Amsler",
+      "licencia": "CC BY 2.0",
+      "archivo": "sesiones/_descargas/personajes/santiago_atitlan_mujer/01_dama_tocoyal_2011.jpg",
+      "se_ve": "Descripción en Commons: «Woman in traditional headdress, Santiago Atitlan, Guatemala»; tomada el 15 de septiembre de 2011. Retrato de una mujer mayor, de la cabeza al pecho. El tocoyal es una cinta roja enrollada plana, vuelta sobre vuelta, que forma un disco horizontal alrededor de la cabeza como el ala de un sombrero; mide a lo ancho unas dos veces la cabeza y deja la coronilla descubierta. El canto exterior lleva el extremo decorado de la cinta: tramos de tapicería con figuras geométricas en rosado, amarillo, azul, verde, negro y blanco, separados por barras. Huipil blanco con una raya morada vertical; cuello de picos con ribete turquesa, rodeado de flores bordadas (rosadas, blancas, azules y lilas) con hojas verdes."
+    },
+    {
+      "id": "e27",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Hair_ribbon,_Tz%27utujil_Maya,_Santiago_Atitlan,_c._1920,_cotton_-_Textile_Museum_of_Canada_-_DSC01152.JPG",
+      "autor": "Daderot",
+      "licencia": "CC0",
+      "archivo": "sesiones/_descargas/personajes/santiago_atitlan_mujer/04_cinta_museo_textil_canada.jpg",
+      "se_ve": "Título en Commons: «Hair ribbon, Tz'utujil Maya, Santiago Atitlan, c. 1920, cotton - Textile Museum of Canada»; foto del 4 de julio de 2013. La cinta enrollada en disco sobre una cabeza de exhibición, vista de lado. Las vueltas son rojo anaranjado. El canto exterior muestra el extremo decorado en tapicería: un tramo de chevrones (zigzag) en amarillo, rosado, verde, azul y morado, y tramos con figuras de pájaros o animales en rosado, verde y amarillo sobre corinto, separados por barras verticales angostas. Asoma una borla de hilos de colores."
+    },
+    {
+      "id": "e28",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Santiago_Atitlan-20-2_Frauen-1980-gje.jpg",
+      "autor": "Gerd Eichmann",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/santiago_atitlan_mujer/05_dos_mujeres_1980.jpg",
+      "se_ve": "Descripción en Commons: «Santiago Atitlan in Guatemala»; tomada el 27 de enero de 1980. Sirve para la forma, no para lo que se usa hoy. Dos mujeres jóvenes caminan de frente, de cuerpo entero. Huipil blanco con cuadrícula morada, hasta arriba del codo, metido en el corte. Corte enrollado y ceñido como un tubo, hasta el tobillo: el de la izquierda azul vivo con líneas verticales finas amarillas y blancas; el de la derecha de franjas verticales moradas, verdes, amarillas, magenta y blancas con jaspe. Cada una lleva un perraje cruzado al torso sobre un hombro, de rayas a lo largo moradas, verdes, magenta, amarillas y azules con hileras de jaspe blanco y oscuro, con borlas grandes en las puntas. Sandalias de cuero café, de tiras. Detrás, una mujer con tocoyal rojo de canto multicolor. No se ve faja."
+    },
+    {
+      "id": "e29",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Huipil,_Tz%27utujil_Maya,_Santiago_Atitlan,_view_1,_late_20th_century,_cotton_and_synthetic_-_Textile_Museum_of_Canada_-_DSC01228.JPG",
+      "autor": "Daderot",
+      "licencia": "CC0",
+      "archivo": "sesiones/_descargas/personajes/santiago_atitlan_mujer/07_huipil_museo_textil_canada.jpg",
+      "se_ve": "Título en Commons: «Huipil, Tz'utujil Maya, Santiago Atitlan, view 1, late 20th century, cotton and synthetic - Textile Museum of Canada»; foto del 4 de julio de 2013. Huipil extendido, casi cuadrado. Fondo celeste o lila claro con líneas verticales moradas y horizontales blancas que forman una cuadrícula fina. La mitad superior lleva tres franjas horizontales de pájaros grandes bordados a mano, de aspecto naturalista (cafés, amarillos, blancos y grises) entre ramas verdes, separadas por líneas brocadas azul oscuro. Cuello redondo con ribete corinto, rodeado de un racimo denso de rosas bordadas amarillas, moradas y rojas. La mitad de abajo es la cuadrícula sola."
+    },
+    {
+      "id": "e30",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Ana,_Santiago_Atitlan.jpg",
+      "autor": "Bruno Girin",
+      "licencia": "CC BY-SA 2.0",
+      "archivo": "sesiones/_descargas/personajes/santiago_atitlan_mujer/06_nina_tocoyal_2005.jpg",
+      "se_ve": "Descripción en Commons: «Ana was in 2001 the star of the National Geographic in Spanish on La Ruta Maya. She lives in Santiago Atitlan»; tomada el 25 de julio de 2005. Es un retrato posado, no una escena de diario. Una niña de la cabeza a los hombros con tocoyal: disco rojo de vueltas apretadas con el canto cubierto de tapicería multicolor (rosado, verde, amarillo, azul, morado, blanco). Huipil blanco con rayas moradas y bordado morado y rosado en el cuello."
+    }
+  ],
+  "no_verificado": [
+    "Calzado: sandalias de cuero café de tiras en una sola foto, de 1980 (e28); ninguna fuente escrita ni foto reciente de cuerpo entero.",
+    "Qué color de fondo de huipil es hoy el más común (blanco, lila, celeste u otro): la UVG solo dice que se hacen «con diferentes colores»; la foto de 2008 muestra lila.",
+    "El largo del corte hoy: se ve hasta el tobillo en el conjunto de museo y en la foto de 1980; la foto de 2008 corta a medio muslo.",
+    "El ancho exacto y el diseño de la faja de mostacilla: la UVG la nombra y remite a una figura; en la foto de 2008 solo se ve una banda angosta.",
+    "El nombre tz'utujil de la faja: la UVG da «paas» solo en un glosario general (hombres y mujeres), no en la descripción del traje.",
+    "Cuántas vueltas da el tocoyal y cómo se sujeta el pelo dentro: solo se ve el resultado en las fotos.",
+    "Los colores exactos de cada pájaro pequeño del huipil: el Museo Ixchel solo dice «coloridos»; en las fotos se ven morado, corinto y rojo.",
+    "El rebozo (sto'y) como pieza distinta del perraje (nem su't): la UVG nombra los dos, pero no describe la diferencia con detalle suficiente para dibujarla.",
+    "Aretes y collares: se ven aretes en la foto de 1980; ninguna fuente escrita los describe.",
+    "El traje ceremonial (sobrehuipil nem po't, corte rojo, perraje ceremonial café y morado): fuera de esta ficha; solo se cita para no confundirlo con el de diario.",
+    "Las fotos de Commons de los huipiles «ceremoniales (wedding)» de 1989 (Hubertl) no se usaron: son de boda."
+  ],
+  "estado": "verificada"
+}
