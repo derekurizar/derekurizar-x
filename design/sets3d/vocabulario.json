@@ -33,7 +33,9 @@
       "casa",
       "cayuco",
       "cerdo",
+      "chichicastenango_mujer",
       "cliente",
+      "coban_mujer",
       "contenedor",
       "cosechador",
       "embarazada",
@@ -71,6 +73,7 @@
       "poc",
       "policia",
       "quetzal",
+      "san_juan_sacatepequez_mujer",
       "santiago_atitlan_mujer",
       "tapir",
       "taza",
@@ -262,7 +265,9 @@
     "casa",
     "cayuco",
     "cerdo",
+    "chichicastenango_mujer",
     "cliente",
+    "coban_mujer",
     "contenedor",
     "cosechador",
     "embarazada",
@@ -300,6 +305,7 @@
     "poc",
     "policia",
     "quetzal",
+    "san_juan_sacatepequez_mujer",
     "santiago_atitlan_mujer",
     "tapir",
     "taza",
@@ -11518,7 +11524,9 @@
       "casa",
       "cayuco",
       "cerdo",
+      "chichicastenango_mujer",
       "cliente",
+      "coban_mujer",
       "contenedor",
       "cosechador",
       "embarazada",
@@ -11556,6 +11564,7 @@
       "poc",
       "policia",
       "quetzal",
+      "san_juan_sacatepequez_mujer",
       "santiago_atitlan_mujer",
       "tapir",
       "taza",
@@ -11666,7 +11675,9 @@
     "casa",
     "cayuco",
     "cerdo",
+    "chichicastenango_mujer",
     "cliente",
+    "coban_mujer",
     "contenedor",
     "cosechador",
     "embarazada",
@@ -11704,6 +11715,7 @@
     "poc",
     "policia",
     "quetzal",
+    "san_juan_sacatepequez_mujer",
     "santiago_atitlan_mujer",
     "tapir",
     "taza",
@@ -32579,6 +32591,81 @@
    "reglas": null
   },
   {
+   "tipo": "chichicastenango_mujer",
+   "clase": "objeto",
+   "cuando": "una mujer k'iche' de Chichicastenango con su traje de diario; solo cuando la voz o el lugar son Chichicastenango",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.55
+   },
+   "ejemplo": {
+    "objeto": "chichicastenango_mujer"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Lo que lleva sale de su traje verificado, design/personajes/trajes/chichicastenango_mujer.json (cada pieza con dos fuentes). No dibuja lo ceremonial ni lo que quedó sin verificar. Cuerpo y poses del kit figura; la piel, el tercer color de la instancia.",
+   "nivel": "objeto",
+   "contiene": [
+    "huipil oscuro con brocado denso de flores donde domina el magenta",
+    "cuello con el sol de picos negros",
+    "corte corto azul marino con dos randas bordadas",
+    "faja angosta de rayas blancas y negras con flecos",
+    "zapato bajo negro"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "pueblo",
+    "traje": "chichicastenango_mujer",
+    "solo_si": "la voz o el lugar son Chichicastenango (Quiché)"
+   },
+   "modulo": "objetos/chichicastenango_mujer.js",
+   "reglas": null
+  },
+  {
    "tipo": "cliente",
    "clase": "objeto",
    "cuando": "una persona de ciudad con un vaso de café para llevar que camina y sorbe cada 4–6 s: quien toma el café en la cafetería o en otro país",
@@ -32610,6 +32697,80 @@
     30
    ],
    "modulo": "objetos/cliente.js",
+   "reglas": null
+  },
+  {
+   "tipo": "coban_mujer",
+   "clase": "objeto",
+   "cuando": "una mujer q'eqchi' de Cobán (Alta Verapaz) con su traje de diario; solo cuando la voz o el lugar son Cobán",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.55
+   },
+   "ejemplo": {
+    "objeto": "coban_mujer"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Lo que lleva sale de su traje verificado, design/personajes/trajes/coban_mujer.json (cada pieza con dos fuentes). No dibuja lo ceremonial ni lo que quedó sin verificar. Cuerpo y poses del kit figura; la piel, el tercer color de la instancia.",
+   "nivel": "objeto",
+   "contiene": [
+    "huipil blanco corto y suelto con banda bordada multicolor al cuello y en las mangas",
+    "corte plegado azul marino de cuadrícula menuda con franja clara al ruedo",
+    "trenza",
+    "sandalias"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "pueblo",
+    "traje": "coban_mujer",
+    "solo_si": "la voz o el lugar son Cobán (Alta Verapaz)"
+   },
+   "modulo": "objetos/coban_mujer.js",
    "reglas": null
   },
   {
@@ -34770,6 +34931,81 @@
    ],
    "notas": "Actor con `lugar` (quieto, `rumbo` hacia donde mira) para `posado` y `come`: el origen es donde se paran las patas (el lomo de su rama propia; sobre el árbol de otra pieza, `lev_m` a la altura de una rama y `pose_param: {tronco: 0}` apaga la percha propia). Para `vuela`, actor con `puntos` o `desde`/`hacia` y `lev_m` (sin pose y en marcha vuela solo). Macho: `variante` 0; hembra: `variante: 1` y las poses `posado_hembra`, `vuela_hembra`, `come_hembra` (sin cintas, pecho gris, pico oscuro, cresta chica). En `come` deja la percha a los 3.4 s de su reloj: `pose_desde` = el segundo de la frase − 3.4; `pose_param.periodo` (s) ajusta el ciclo. Real ≈ 0.36 m de cuerpo más las cintas (`tamano` 1, de 1 a 12 m); en una ladera a 1–3 km, `tamano` 40–120 (ilustrativo). Lo que NO afirma: el largo de la cola (las cintas no se rotulan), un «vuelo ondulante» (es aleteo con un leve sube y baja), el color exacto del fruto (chico, oscuro y suelto, genérico). Sin luces: de noche el plumaje se aclara para leerse. Sin texto.",
    "modulo": "objetos/quetzal.js",
+   "reglas": null
+  },
+  {
+   "tipo": "san_juan_sacatepequez_mujer",
+   "clase": "objeto",
+   "cuando": "una mujer kaqchikel de San Juan Sacatepéquez con su traje de diario; solo cuando la voz o el lugar son San Juan",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.55
+   },
+   "ejemplo": {
+    "objeto": "san_juan_sacatepequez_mujer"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Lo que lleva sale de su traje verificado, design/personajes/trajes/san_juan_sacatepequez_mujer.json (cada pieza con dos fuentes). No dibuja lo ceremonial ni lo que quedó sin verificar. Cuerpo y poses del kit figura; la piel, el tercer color de la instancia.",
+   "nivel": "objeto",
+   "contiene": [
+    "huipil de rayas anchas amarillas y moradas con brocado de aves y rombos arriba",
+    "corte recto azul casi negro de cuadros finos con randa",
+    "faja ancha roja de rayas amarillas y moradas",
+    "collar de cuentas rojo coral",
+    "sandalias"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "pueblo",
+    "traje": "san_juan_sacatepequez_mujer",
+    "solo_si": "la voz o el lugar son San Juan Sacatepéquez"
+   },
+   "modulo": "objetos/san_juan_sacatepequez_mujer.js",
    "reglas": null
   },
   {

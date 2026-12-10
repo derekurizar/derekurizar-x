@@ -266,10 +266,13 @@
         if (yR < RODILLA - 0.02) tela(q, [anillo(yR), anillo((yR + RODILLA) / 2), anillo(RODILLA + 0.012)], "espinilla_" + s, { onda });
       }
     },
-    // huipil: la blusa tejida de una pieza, ancha de hombros (cae sobre el brazo), por fuera o fajada (`largo`)
+    // huipil: la blusa tejida de una pieza, ancha de hombros (cae sobre el brazo), por fuera (`suelto`) o fajada (`largo`)
     huipil(p, K) {
       const { T, cu, pon, tela } = K, h = p.holgura === undefined ? 0.016 : p.holgura, y0 = p.largo === undefined ? 0.9 : p.largo, ancho = p.ancho === undefined ? 0.045 : p.ancho;
-      const A = aTorso(cu, h).map((a) => { const r = a.slice(); if (r[0] > 1.2 && r[0] < 1.41) r[1] += ancho * (r[0] > 1.3 ? 1 : 0.5); return r; });
+      // `suelto` (m): un huipil por fuera, que cae suelto y abre hacia el ruedo
+      const A = aTorso(cu, h).map((a) => { const r = a.slice(); if (r[0] > 1.2 && r[0] < 1.41) r[1] += ancho * (r[0] > 1.3 ? 1 : 0.5);
+        if (p.suelto && r[0] < 1.2) { const k = p.suelto * Math.min(1, (1.2 - r[0]) / 0.3); r[1] += k; r[2] = (Array.isArray(r[2]) ? r[2] : [r[2], r[2]]).map((x) => x + k * 0.8); }
+        return r; });
       const q = Object.assign({ color: "blanco" }, p);
       tela(q, entre(A, y0, 1.452), "torso");
       for (const [s, sg] of LADOS) { const z = sg * HZ;

@@ -1,0 +1,344 @@
+{
+  "id": "san_juan_sacatepequez_mujer",
+  "titulo": "Mujer kaqchikel de San Juan Sacatepéquez (Guatemala)",
+  "grupo": "pueblo",
+  "pueblo": "San Juan Sacatepéquez",
+  "departamento": "Guatemala",
+  "comunidad_linguistica": "kaqchikel",
+  "quien": "mujer",
+  "uso": "diario",
+  "vigencia": "La USAC describe los «güipiles de uso diario» que tejen y usan las mujeres del municipio (e1) y, en 2022, dice que el sobrehuipil más difundido es «similar al de uso diario» (e4). Una foto del mercado muestra el huipil de rayas, el collar rojo y los cortes en un día corriente (e16) y las del 24 de abril de 2011, huipiles, cortes de cuadros y sandalias en la calle (e19, e18). Lo de ceremonia (el sobrehuipil suelto encima y el tzute doblado en la cabeza de las cofrades, e17, e20) no se dibuja aquí.",
+  "piezas": [
+    {
+      "pieza": "huipil",
+      "nombre_local": "po't",
+      "descripcion": "Blusa rectangular grande y ancha, de dos lienzos tejidos en telar de cintura y unidos al centro con una costura bordada (USAC; el ejemplar 2014-19-38 del Penn Museum mide 72 cm de largo por 122.3 cm de ancho). Sin mangas cosidas: el ancho de la tela cae sobre el brazo hasta el codo o un poco más abajo. Cuello redondo ribeteado de azul (bordado turquesa en el Penn Museum; terciopelo azul oscuro recortado en picos en el Textile Museum of Canada). De diario va metido en el corte, bajo la faja (maniquí del museo; foto del mercado). La tela es de rayas verticales de urdimbre; la mitad de arriba (pecho, hombros y espalda) lleva brocado denso que casi tapa las rayas, y abajo las rayas quedan lisas. Sobre «morado y amarillo»: se confirma que son las rayas anchas que dominan, pero no van solas: la USAC y el Penn Museum dan el rojo como fondo, con franjas cafés angostas, y en el conjunto del museo y en las fotos el rojo queda en líneas finas entre el amarillo y el morado. El huipil todo morado y amarillo es, según la USAC, el de cofradía (e2). No confundir con el sobrehuipil: un segundo huipil de la misma tela que se lleva suelto encima, por fuera del corte, en actos de cofradía y ceremonia (e4; fotos de Semana Santa de 2011); ese no se dibuja.",
+      "colores": [
+        {
+          "donde": "rayas anchas de la tela",
+          "color": "amarillo (oro) y morado (de lila a morado vivo)"
+        },
+        {
+          "donde": "fondo según la USAC y el Penn Museum; líneas finas entre las rayas en el museo y en las fotos",
+          "color": "rojo"
+        },
+        {
+          "donde": "rayas angostas",
+          "color": "café"
+        },
+        {
+          "donde": "brocado",
+          "color": "amarillo, verde y rojo; también morado, azul y anaranjado"
+        },
+        {
+          "donde": "cuello",
+          "color": "azul (turquesa o azul oscuro)"
+        }
+      ],
+      "motivos": [
+        "rayas verticales de urdimbre de arriba abajo: anchas amarillas y moradas, separadas por líneas rojas finas y alguna café",
+        "brocado en franjas horizontales sobre el pecho, los hombros y la espalda: aves grandes y otros animales (el Penn Museum nombra aves, caballos y venados; la USAC, chompipes y ardillas) y figuras geométricas (rombos y zigzag)",
+        "una costura vertical bordada al centro, que une los dos lienzos, en puntadas de colores alternos",
+        "de la cintura para abajo, solo las rayas"
+      ],
+      "evidencia": [
+        "e1",
+        "e3",
+        "e5",
+        "e6",
+        "e7",
+        "e15",
+        "e16",
+        "e19",
+        "e17"
+      ]
+    },
+    {
+      "pieza": "corte",
+      "nombre_local": "corte",
+      "descripcion": "Falda envolvente: un lienzo largo de telar de pie (el corte 42-35-517 del Penn Museum mide 383 cm en su lado largo) que se enrolla recto alrededor del cuerpo, con el borde vertical de la tela al frente, a un lado, y se ciñe con la faja. Llega al tobillo (maniquí del museo; fotos de 2011). Tela azul muy oscura, casi negra, con cuadros de líneas finas claras. Lleva una randa horizontal de colores a media altura (a la altura del muslo en el museo; en la foto del mercado, rosada).",
+      "colores": [
+        {
+          "donde": "fondo",
+          "color": "azul muy oscuro, casi negro"
+        },
+        {
+          "donde": "líneas de los cuadros",
+          "color": "blanco o celeste"
+        },
+        {
+          "donde": "randa horizontal",
+          "color": "rayas azules, blancas y verdes en el museo; rosada en la foto del mercado"
+        }
+      ],
+      "motivos": [
+        "cuadros pequeños formados por líneas finas claras, sencillas o dobles, en vertical y en horizontal (en el maniquí caben unos doce cuadros a lo ancho del frente); de lejos la tela se ve gris azulada",
+        "una randa horizontal angosta que rodea la falda a media altura",
+        "sin figuras"
+      ],
+      "evidencia": [
+        "e9",
+        "e10",
+        "e15",
+        "e18",
+        "e16",
+        "e19",
+        "e17"
+      ]
+    },
+    {
+      "pieza": "faja",
+      "nombre_local": "faja",
+      "descripcion": "Banda larga y ancha tejida en telar de cintura (282.8 cm por 18.4 cm el ejemplar 2014-19-39 del Penn Museum; 224 cm por 25 cm el 85-2-65), con flecos. Da varias vueltas a la cintura sobre el corte y sujeta el huipil metido; puesta se ve como una banda ancha, de más o menos la quinta parte del largo del corte (maniquí del museo). Fondo rojo con rayas amarillas y moradas a lo largo y, en los extremos, brocado de animales y figuras geométricas; en el conjunto del museo la parte a la vista es amarilla y anaranjada con brocado verde, azul, morado y blanco y un borde rojo. El Penn Museum compró en 1970 fajas angostas que su ficha llama «new style» (6.5 cm de ancho), verdes con brocado amarillo en zigzag.",
+      "colores": [
+        {
+          "donde": "fondo y rayas a lo largo",
+          "color": "rojo con rayas amarillas (oro) y moradas"
+        },
+        {
+          "donde": "brocado de los extremos",
+          "color": "amarillo, verde, azul, anaranjado y morado"
+        },
+        {
+          "donde": "parte visible en el conjunto del museo",
+          "color": "amarillo y anaranjado con brocado verde, azul, morado y blanco, y borde rojo"
+        }
+      ],
+      "motivos": [
+        "rayas a lo largo de la banda",
+        "aves, otros animales y figuras geométricas (rombos, zigzag) brocados en los extremos"
+      ],
+      "evidencia": [
+        "e11",
+        "e12",
+        "e13",
+        "e15",
+        "e16"
+      ]
+    },
+    {
+      "pieza": "collar",
+      "nombre_local": "chachal",
+      "descripcion": "Varios hilos de cuentas rojas, color coral, que cuelgan sobre el huipil hasta el pecho. El Penn Museum guarda uno de 30 cuentas color coral en forma de barril con una cruz de plata; en las fotos de 2007 y 2011 las cuentas son pequeñas y van en dos o más vueltas largas.",
+      "colores": [
+        {
+          "donde": "cuentas",
+          "color": "rojo coral"
+        }
+      ],
+      "motivos": [
+        "de dos a cinco hilos de cuentas, sin dije a la vista en las fotos"
+      ],
+      "evidencia": [
+        "e14",
+        "e16",
+        "e17"
+      ]
+    },
+    {
+      "pieza": "calzado",
+      "nombre_local": "",
+      "descripcion": "Sandalias bajas de tiras, sin calcetas (fotos de 2011).",
+      "colores": [
+        {
+          "donde": "sandalias",
+          "color": "café o negro"
+        }
+      ],
+      "motivos": [
+        "sin motivos"
+      ],
+      "evidencia": [
+        "e18",
+        "e19"
+      ]
+    }
+  ],
+  "evidencia": [
+    {
+      "id": "e1",
+      "fuente": "Universidad de San Carlos de Guatemala, Centro de Estudios Folklóricos, boletín La Tradición Popular: Ofelia Columba Déleon Meléndez, «Tejidos indígenas del municipio de San Juan Sacatepéquez» (texto leído por OCR; posterior a 1976)",
+      "tipo": "texto",
+      "url": "https://ceceg.usac.edu.gt/wp-content/uploads/2024/01/17.pdf",
+      "cita": "Los güipiles de uso diario están compuestos de dos piezas tejidas independientemente, las cuales se unen cuando está concluido el tejido. Cada una de estas piezas tiene fondo rojo, sobre el cual descansan gruesas franjas amarillas y morada y otras angostas de color café. El brocado se hace con hilos de algodón, lustrina o sedalina de colores verde, amarillo y rojo.",
+      "archivo": "sesiones/_descargas/historia/ceceg-usac-edu-gt-87972a01be.txt"
+    },
+    {
+      "id": "e2",
+      "fuente": "Universidad de San Carlos de Guatemala, Centro de Estudios Folklóricos, boletín La Tradición Popular: Ofelia Columba Déleon Meléndez, «Tejidos indígenas del municipio de San Juan Sacatepéquez» (texto leído por OCR; posterior a 1976)",
+      "tipo": "texto",
+      "url": "https://ceceg.usac.edu.gt/wp-content/uploads/2024/01/17.pdf",
+      "cita": "Los güipiles para cofradía se confeccionan con hilos morados y amarillos, tanto en el tejido base como en el brocado. Constan también de dos piezas.",
+      "archivo": "sesiones/_descargas/historia/ceceg-usac-edu-gt-87972a01be.txt"
+    },
+    {
+      "id": "e3",
+      "fuente": "Universidad de San Carlos de Guatemala, Centro de Estudios Folklóricos, boletín La Tradición Popular: Ofelia Columba Déleon Meléndez, «Tejidos indígenas del municipio de San Juan Sacatepéquez» (texto leído por OCR; posterior a 1976)",
+      "tipo": "texto",
+      "url": "https://ceceg.usac.edu.gt/wp-content/uploads/2024/01/17.pdf",
+      "cita": "figuras mediante la intersección de hebras de colores (verde, amarillo, rojo, morado, cuando se trata de un güipil o tzute de uso diario)",
+      "archivo": "sesiones/_descargas/historia/ceceg-usac-edu-gt-87972a01be.txt"
+    },
+    {
+      "id": "e4",
+      "fuente": "Universidad de San Carlos de Guatemala, Centro de Estudios de las Culturas en Guatemala, revista Tradiciones de Guatemala n.º 97-98 (2022)",
+      "tipo": "texto",
+      "url": "https://ceceg.usac.edu.gt/wp-content/uploads/2024/02/4.pdf",
+      "cita": "en San Juan Sacatepéquez se utilizan tres estilos distintos de sobrehuipil: k’apo’j po’t, similar al de uso diario y el más difundido; blanco con diseño de urdimbre de color morado empleado por las madrinas para asistir a los casamientos y al llevar a los niños a bautizar",
+      "archivo": "sesiones/_descargas/historia/ceceg-usac-edu-gt-12dbea24b6.txt"
+    },
+    {
+      "id": "e5",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: huipil de mujer 2014-19-38",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/481804",
+      "cita": "Women's blouse made of striped cotton cloth, gold, red, purple, and brown, in two panels. The upper section and shoulders are covered in multicolored supplementary weft, large bird designs. The seam joining the two panels is embroidered in alternating yellow and turquoise royal blue. Side seams are entirely left open. Neck edge is embroidered in turquoise blue.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-a7120b550e.txt"
+    },
+    {
+      "id": "e6",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: huipil 2004-21-6",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/375310",
+      "cita": "Red blouse/huipil with purple, brown, and yellow vertical stripes. Bird motif across chest and back. Griffin/bird(?) motif across shoulder region. Collar embroidered with purple and orange thread.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-0c6bbb5698.txt"
+    },
+    {
+      "id": "e7",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: huipil 91-36-17",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/92681",
+      "cita": "Red cotton ground with warp stripes in yellow, brown, purple cotton.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-92a1285ced.txt"
+    },
+    {
+      "id": "e8",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: huipil ceremonial 2014-19-40",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/481806",
+      "cita": "Ceremonial huipil. White and purple striped cloth, made of three panels.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-f3da7762bd.txt"
+    },
+    {
+      "id": "e9",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: corte 42-35-517",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/34211",
+      "cita": "Dark blue skirt with alternating groups of pinstripes and single pinstripes with shadow stripes in corresponding grouping forming plaid.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-8bd8f28914.txt"
+    },
+    {
+      "id": "e10",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: muestra de corte (antes de 1933) 42-35-195",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/130239",
+      "cita": "Skirt fabric sample of blue-black cotton with light blue pin stripes forming plaid.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-31e89c52c0.txt"
+    },
+    {
+      "id": "e11",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: faja de mujer 2014-19-39",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/481805",
+      "cita": "Long woman's belt of cotton. Horizontal stripes of gold and purple on red groundcloth. Supplementary weft patterning at sections of both ends in vertical designs of geometric shapes and animals in yellow, green, blue, orange and purple. 20 cm of fringe at both ends.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-27c076f6f7.txt"
+    },
+    {
+      "id": "e12",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: faja de mujer 85-2-65",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/278968",
+      "cita": "Woman's belt. Red cotton with yellow and purple stripes with silk brocade of birds and animals. Cotton fringe at ends.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-980966857b.txt"
+    },
+    {
+      "id": "e13",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: faja «new style» (comprada en 1970) 70-13-26",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/192211",
+      "cita": "New style belt. Warp faced green with narrow, blue, border stripes. Dark red weft multicolor brocade, predominantly yellow, loosely-done brocade. Designs are mostly zigzags and other geometric forms.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-ee12acb276.txt"
+    },
+    {
+      "id": "e14",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: collar (chachal) 42-35-204",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/309336",
+      "cita": "30 coral colored barrel shaped trade beads, silver cross.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-28bc508b0e.txt"
+    },
+    {
+      "id": "e15",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Huipil_(c._1980-1985),_skirt_and_belt_(mid_to_late_20th_c.),_San_Juan_Sacatepequez,_Kaqchikel_Maya,_cotton_-_Textile_Museum_of_Canada_-_DSC01057.JPG",
+      "autor": "Daderot",
+      "licencia": "CC0",
+      "archivo": "sesiones/_descargas/personajes/san_juan_sacatepequez_mujer/01_conjunto_museo_textil_canada.jpg",
+      "se_ve": "Título en Commons: «Huipil (c. 1980-1985), skirt and belt (mid to late 20th c.), San Juan Sacatepequez, Kaqchikel Maya, cotton - Textile Museum of Canada»; foto del 4 de julio de 2013. Maniquí de frente con el conjunto completo, sin cabeza. Huipil: tela de rayas verticales lilas (morado claro) y amarillas, anchas, separadas por líneas rojas finas; la mitad de arriba (pecho y hombros) va cubierta de brocado grueso amarillo con figuras verdes, anaranjadas y azules (rombos, zigzag y una figura grande verde, quizá un ave) y cuadritos de colores; cuello redondo con una aplicación de terciopelo azul oscuro recortada en picos y ribete celeste; una costura vertical bordada al centro; el ancho de la tela cae como manga hasta debajo del codo y abajo se ven las rayas sin brocado. Va metido bajo la faja. Faja: banda ancha (más o menos la quinta parte del largo del corte) de fondo amarillo y anaranjado con brocado verde, azul, morado y blanco en figuras geométricas, y un borde rojo abajo. Corte: negro o azul muy oscuro con cuadros de líneas blancas dobles (unos doce cuadros a lo ancho del frente), envuelto, con el borde vertical de la tela al frente, a un lado, y una randa horizontal de rayas azules, blancas y verdes a la altura del muslo; llega al tobillo."
+    },
+    {
+      "id": "e16",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:070625_chickens_mamones_market_Guatemala.JPG",
+      "autor": "Luisfi",
+      "licencia": "CC BY-SA 3.0",
+      "archivo": "sesiones/_descargas/personajes/san_juan_sacatepequez_mujer/02_mercado_diario_2007.jpg",
+      "se_ve": "Descripción en Commons: «Chickens and mamones vendors at the San Juan Sacatepequez market, in Guatemala» (sin fecha en Commons; el nombre del archivo empieza con 070625). Vendedoras sentadas en la acera del mercado, un día corriente. Al centro: huipil de rayas verticales amarillas y moradas (magenta) con líneas rojas y brocado amarillo y verde en el pecho; la tela le cae sobre el brazo hasta el codo; varios hilos de cuentas rojas le cuelgan hasta el pecho; corte de jaspe de colores claros (rosado, morado, verde, blanco) y, encima, un delantal blanco con flores bordadas y orilla de encaje; pelo en trenza larga a la espalda. A la izquierda: huipil de rayas amarillas, moradas y magenta con brocado, corte de jaspe morado y rosado, collar rojo. Detrás, de pie, una mujer con corte azul oscuro de cuadros blancos, con una randa horizontal rosada, y una faja de rayas rojas y amarillas en la cintura. A la derecha, una mujer con blusa celeste y falda gris de tela comercial."
+    },
+    {
+      "id": "e17",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Juan_Sacatepequez_-_Semana_Santa_2011.jpg",
+      "autor": "ebany",
+      "licencia": "CC BY 2.0",
+      "archivo": "sesiones/_descargas/personajes/san_juan_sacatepequez_mujer/03_sobrehuipil_collar_tzute_2011.jpg",
+      "se_ve": "Descripción en Commons: «Easter parades at the village of San Juan Sacatepequez in Guatemala»; 24 de abril de 2011. Una mujer con un incensario, de la cabeza a la rodilla. Lleva un sobrehuipil suelto, por fuera del corte, que le cae hasta la cadera: rayas verticales amarillas y moradas con líneas rojas finas; el pecho y los hombros, cubiertos de brocado amarillo y verde en rombos y zigzag; la tela le cubre el brazo hasta el codo. Un collar largo de cuentas rojas pequeñas, de dos vueltas. En la cabeza, un tzute doblado de rayas moradas y amarillas. Corte de cuadros negros y blancos. Es Semana Santa y va con las mujeres de la cofradía: el sobrehuipil y el tzute en la cabeza son de ceremonia; sirve para la tela, el collar y el corte."
+    },
+    {
+      "id": "e18",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Holy_Week_in_San_Juan_Sacatepequez,_Guatemala.jpg",
+      "autor": "ebany",
+      "licencia": "CC BY 2.0",
+      "archivo": "sesiones/_descargas/personajes/san_juan_sacatepequez_mujer/04_cofradia_cortes_cuerpo_entero_2011.jpg",
+      "se_ve": "Descripción en Commons: «Easter parades at the village of San Juan Sacatepequez»; 24 de abril de 2011. Cuatro mujeres de cuerpo entero frente a un muro celeste, con incensarios. Tres llevan sobrehuipil de rayas amarillas, moradas y rojas suelto hasta la cadera y un tzute doblado en la cabeza; la cuarta va envuelta en un perraje de las mismas rayas. Los cortes, envueltos y rectos, de cuadros finos azul oscuro y blanco (de lejos se ven gris azulado), llegan al tobillo. Sandalias. Un hombre en la puerta viste playera y pantalón de lona. Traje de ceremonia: sirve para el largo y la tela del corte y para el calzado."
+    },
+    {
+      "id": "e19",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Holy_Week_in_San_Juan_Sacatepequez,_Guatemala_-_Sitting_on_the_Stoop.jpg",
+      "autor": "ebany",
+      "licencia": "CC BY 2.0",
+      "archivo": "sesiones/_descargas/personajes/san_juan_sacatepequez_mujer/05_grada_diario_2011.jpg",
+      "se_ve": "Descripción en Commons: «Easter parades at the village of San Juan Sacatepequez in Guatemala»; 24 de abril de 2011. Tres mujeres en las gradas de una casa, de cuerpo entero y lejos. La sentada al centro: huipil de rayas amarillas, moradas y rojas, corte oscuro de cuadros hasta el tobillo y sandalias. La que está de pie: perraje de las mismas rayas sobre los hombros, tzute en la cabeza y corte de cuadros azul oscuro hasta el tobillo. La sentada a la derecha: blusa clara de flores de tela comercial y falda clara de cuadros, con sandalias."
+    },
+    {
+      "id": "e20",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Mujer_Maya_-_San_Juan_Sacatepequez_2011.jpg",
+      "autor": "ebany",
+      "licencia": "CC BY 2.0",
+      "archivo": "sesiones/_descargas/personajes/san_juan_sacatepequez_mujer/06_tocado_collares_2011.jpg",
+      "se_ve": "Descripción en Commons: «Easter parades at the village of San Juan Sacatepequez in Guatemala»; 24 de abril de 2011. Una mujer de perfil, de la cabeza al pecho. En la cabeza, un tzute doblado en rectángulo, morado con rayas amarillas y brocado verde, azul y amarillo; debajo, una cinta de rayas azules, verdes, blancas y amarillas le sujeta el pelo alrededor de la cabeza. Arete largo plateado. Varios collares: hilos de cuentas blancas o transparentes, uno de cuentas rojas y uno amarillo. Huipil o sobrehuipil de rayas azules, moradas y amarillas con brocado amarillo y verde y un ribete oscuro con puntadas de colores en el cuello. Detrás, otras mujeres con el mismo tzute y cortes de cuadros oscuros. Tocado de ceremonia (Semana Santa)."
+    }
+  ],
+  "no_verificado": [
+    "El tocado de diario: en la foto del mercado se ve el pelo en una trenza larga a la espalda (e16), sin fuente escrita. El tzute doblado en rectángulo sobre la cabeza, con una cinta de rayas que sujeta el pelo, se ve en las cofrades en Semana Santa (e20, e17) y el Penn Museum tiene un «Tzute or Sut de Cofradia para Cabeza» (2002-19-5): es de ceremonia y no se dibuja.",
+    "El sobrehuipil (un segundo huipil suelto encima, por fuera del corte): es de cofradía y ceremonia (e4); no se dibuja en la mujer de diario.",
+    "El perraje: el Penn Museum tiene uno morado con rayas cafés, amarillas, verdes y rojas y franjas brocadas (2001-14-40), y en las fotos de Semana Santa de 2011 hay mujeres envueltas en uno de rayas amarillas y moradas (e18, e19), pero no consta que sea de diario.",
+    "Los cortes de jaspe de colores claros (rosado, morado, verde) y el delantal blanco con encaje que se ven en el mercado (e16): una sola foto, sin fuente escrita.",
+    "Qué tan común es hoy cada faja: la ancha roja con rayas amarillas y moradas (piezas de museo) o la angosta verde «new style» de 1970.",
+    "El ancho de cada raya del huipil en centímetros y cuántas rayas lleva cada lienzo: las fuentes solo dicen «gruesas» y «angostas».",
+    "El nombre kaqchikel del corte y el de la faja.",
+    "La fecha de la foto del mercado (e16): Commons no la da; el nombre del archivo empieza con 070625.",
+    "El año del boletín de la USAC (e1): el OCR no deja leer la portada; cita una obra de 1976.",
+    "Las blusas de terciopelo negro con flores bordadas en el cuello y las blusas de tela comercial que también se ven en el municipio (fotos del mercado y de la feria de 2024): no son el huipil del pueblo."
+  ],
+  "estado": "verificada"
+}

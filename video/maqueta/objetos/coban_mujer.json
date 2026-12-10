@@ -1,0 +1,72 @@
+{
+  "tipo": "coban_mujer",
+  "clase": "objeto",
+  "cuando": "una mujer q'eqchi' de Cobán (Alta Verapaz) con su traje de diario; solo cuando la voz o el lugar son Cobán",
+  "parametros": {},
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.55
+  },
+  "ejemplo": {
+    "objeto": "coban_mujer"
+  },
+  "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Lo que lleva sale de su traje verificado, design/personajes/trajes/coban_mujer.json (cada pieza con dos fuentes). No dibuja lo ceremonial ni lo que quedó sin verificar. Cuerpo y poses del kit figura; la piel, el tercer color de la instancia.",
+  "nivel": "objeto",
+  "contiene": [
+    "huipil blanco corto y suelto con banda bordada multicolor al cuello y en las mangas",
+    "corte plegado azul marino de cuadrícula menuda con franja clara al ruedo",
+    "trenza",
+    "sandalias"
+  ],
+  "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+  "gente": true,
+  "distancia_m": [
+    3,
+    40
+  ],
+  "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+  ],
+  "usa": [
+    "persona",
+    "bicicleta"
+  ],
+  "kits": [
+    "forma",
+    "tela",
+    "figura"
+  ],
+  "personaje": {
+    "grupo": "pueblo",
+    "traje": "coban_mujer",
+    "solo_si": "la voz o el lugar son Cobán (Alta Verapaz)"
+  }
+}

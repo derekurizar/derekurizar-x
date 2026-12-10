@@ -1,0 +1,346 @@
+{
+  "id": "coban_mujer",
+  "titulo": "Mujer q'eqchi' de Cobán (Alta Verapaz)",
+  "grupo": "pueblo",
+  "pueblo": "Cobán",
+  "departamento": "Alta Verapaz",
+  "comunidad_linguistica": "q'eqchi'",
+  "quien": "mujer",
+  "uso": "diario",
+  "vigencia": "El corte plegado se ve en la calle en un día corriente de 2009 (e17) y en actos religiosos de 2024 (e21, e19); Prensa Libre lo describe en 2014 como el traje con que niñas y jóvenes q'eqchi'es de Cobán entrenan (e14). El huipil blanco con el cuello y las mangas bordados se ve en 2013 y 2024 (e20, e22, e19). Lo que ya no es de diario: el huipil calado tejido en telar de cintura (pikb'il) con el tocado tupuy; el Museo Ixchel lo presenta en 2025 como «Traje de uso ceremonial» que hoy solo portan las reinas indígenas (e5, e4). Eso no se dibuja aquí.",
+  "piezas": [
+    {
+      "pieza": "huipil",
+      "nombre_local": "po'ot",
+      "descripcion": "Blusa corta, muy ancha y suelta. Tres lienzos unidos a lo largo, con cuello cuadrado o redondo y sin mangas cosidas: el ancho de la tela cae sobre los hombros hasta el codo (el ejemplar 42-35-364 del Penn Museum mide 43 cm de largo por 97 cm de ancho). No se mete en el corte: cae por fuera hasta la cadera y tapa la cintura (fotos de 1980, 2013 y 2024). Predomina el blanco, con una banda bordada alrededor del cuello y otra en el borde de cada manga; en las fotos hay también huipiles de color con la misma forma: rosado (1980), amarillo bajo un suéter (2009), rojo y morado (2024, este último uniforme de una hermandad), y el Penn Museum guarda uno lila de satín hecho a máquina en 1977 con el canesú y las mangas bordados. Lo que NO es de diario: el huipil tejido en telar de cintura con la técnica pikb'il (gasa calada con figuras blancas brocadas sobre blanco), que el Museo Ixchel da por ceremonial (e2, e5). En low poly el huipil es un blanco liso con sus dos bandas bordadas; la textura calada no se dibuja.",
+      "colores": [
+        {
+          "donde": "fondo",
+          "color": "blanco"
+        },
+        {
+          "donde": "banda del cuello y banda del borde de la manga (2013)",
+          "color": "bordado multicolor: rojo, rosado, amarillo, verde, azul, celeste y morado, con un ribete negro en el escote"
+        },
+        {
+          "donde": "banda del cuello y de la manga (2024)",
+          "color": "verde"
+        },
+        {
+          "donde": "fondo en otras fotos, misma forma",
+          "color": "rosado (1980), amarillo (2009), rojo y morado (2024)"
+        }
+      ],
+      "motivos": [
+        "una banda bordada de unos cuatro dedos de ancho que rodea el escote: flores pequeñas y zigzag",
+        "una banda bordada más angosta en el borde de cada manga, a la altura del codo",
+        "el resto del huipil, liso: sin franjas ni figuras de color",
+        "las figuras blancas sobre blanco (aves, plantas, personas, zigzag) son del huipil calado ceremonial y no se dibujan"
+      ],
+      "evidencia": [
+        "e1",
+        "e6",
+        "e7",
+        "e8",
+        "e16",
+        "e20",
+        "e22",
+        "e19",
+        "e18",
+        "e21",
+        "e17"
+      ]
+    },
+    {
+      "pieza": "corte",
+      "nombre_local": "corte",
+      "descripcion": "Falda plegada, no envolvente: «always worn pleated, not wrap around» (Penn Museum). Tela de telar de pie cosida en tubo con una sola costura y fruncida en la cintura, de modo que cae amplia, con mucho vuelo y pliegues verticales desde la cintura; hoy los pliegues se planchan (Museo Ixchel). El ejemplar 85-2-116 del Penn Museum mide 82 cm de largo. Puesta llega de media pantorrilla al tobillo (al tobillo en la calle en 2009; a media pantorrilla en 2013; entre las dos en 2024; las muchachas de 1980, de la rodilla a media pantorrilla). Tela oscura de cuadros menudos, con franjas de jaspe y una guarda en la parte baja.",
+      "colores": [
+        {
+          "donde": "fondo",
+          "color": "azul marino o negro"
+        },
+        {
+          "donde": "cuadrícula fina",
+          "color": "blanco (el corte típico de diario según el Penn Museum); también verde o azul"
+        },
+        {
+          "donde": "franjas de jaspe",
+          "color": "blanco con azul marino"
+        },
+        {
+          "donde": "guarda de la parte baja",
+          "color": "franja clara, blanca o de jaspe (en las muestras del Penn Museum, de 6 a 8 cm de ancho)"
+        },
+        {
+          "donde": "fotos de 1980",
+          "color": "también cuadros jaspeados azules, morados y verdes, y verde con rayas claras"
+        }
+      ],
+      "motivos": [
+        "cuadros pequeños de líneas finas («small squares indicative of style from Coban»): la tela se lee oscura con una cuadrícula menuda clara",
+        "franjas de jaspe que, sobre la cuadrícula, forman cuadros más grandes; con la falda puesta se ven sobre todo como líneas horizontales claras",
+        "una franja horizontal más clara cerca del ruedo: la guarda (en la foto de 2009 ocupa más o menos la sexta parte de abajo)",
+        "pliegues verticales desde la cintura; sin randa ni figuras"
+      ],
+      "evidencia": [
+        "e3",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e14",
+        "e17",
+        "e18",
+        "e20",
+        "e21"
+      ]
+    },
+    {
+      "pieza": "cordon",
+      "nombre_local": "",
+      "descripcion": "Lo que ciñe el corte en Cobán no es una faja: es un cordón torcido de algodón, de dos colores, que pasa por la jareta de la cintura y frunce la tela. No se ve cuando el traje está puesto, porque el huipil cae suelto encima: en ninguna foto asoma faja ni cordón. En el modelo no se dibuja ninguna banda en la cintura.",
+      "colores": [
+        {
+          "donde": "cordón",
+          "color": "bicolor (el Museo Ixchel no dice cuáles)"
+        }
+      ],
+      "motivos": [
+        "sin motivos: un cordón torcido"
+      ],
+      "evidencia": [
+        "e3",
+        "e11",
+        "e18",
+        "e20",
+        "e21"
+      ]
+    },
+    {
+      "pieza": "calzado",
+      "nombre_local": "",
+      "descripcion": "Sandalias bajas: chancletas de hule en la calle (2009), sandalias de tiras oscuras (2013) y sandalias en las fotos de 1980 y 2024. Sin calcetas.",
+      "colores": [
+        {
+          "donde": "sandalias",
+          "color": "oscuras (negro o café)"
+        }
+      ],
+      "motivos": [
+        "sin motivos"
+      ],
+      "evidencia": [
+        "e17",
+        "e20",
+        "e18",
+        "e21"
+      ]
+    }
+  ],
+  "evidencia": [
+    {
+      "id": "e1",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (9 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-coban-alta-verapaz/",
+      "cita": "El huipil es predominantemente blanco y tiene bordados hechos a mano en el cuello y en las mangas, con hilos de rayón.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-a030d49940.txt"
+    },
+    {
+      "id": "e2",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (9 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-coban-alta-verapaz/",
+      "cita": "El huipil de este traje es tejido en telar de cintura con hilo de un solo cabo, con técnica conocida como pikb’il, similar a la gasa o tejido plano abierto, lo que le da una apariencia traslúcida. En todo su lienzo se aprecian brocados de trama suplementaria en blanco.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-a030d49940.txt"
+    },
+    {
+      "id": "e3",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (9 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-coban-alta-verapaz/",
+      "cita": "El corte, amplio y con vuelo, es elaborado en telar de pie. Está hecho con hilos de algodón, y en la parte baja presenta una guarda de diseños jaspeados. Se sujeta a la cintura por medio de un cordón bicolor de algodón. En la actualidad los pliegues se planchan para mantener la intensidad.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-a030d49940.txt"
+    },
+    {
+      "id": "e4",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (9 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-coban-alta-verapaz/",
+      "cita": "El traje es complementado con cinta tejida con hilos acrílicos rojos y rematada con pompones de colores, conocida como tupuy, que se enrolla al cabello y que guarda una relación con la serpiente de coral. Complementan el traje un perraje y un su’t tejidos en telar de cintura.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-a030d49940.txt"
+    },
+    {
+      "id": "e5",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (9 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-coban-alta-verapaz/",
+      "cita": "Esta indumentaria ya no es utilizada por las mujeres de las cofradías, quienes visten a la usanza contemporánea. Sin embargo, aún la portan Rab’in K’ob’an (La Hija de Cobán) y po K’ulul Ula’ (anfitriona), reinas indígenas del municipio",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-a030d49940.txt"
+    },
+    {
+      "id": "e6",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: huipil 42-35-364",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/300809",
+      "cita": "Huipil of three pieces with faggoted seams. Square neck. White on white cotton with brocaded bands of zigzags, vines, human figures and donkeys separated by narrow bands of gauze technique.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-8f0b729a4b.txt"
+    },
+    {
+      "id": "e7",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: huipil hecho en 1977 79-5-12",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/203110",
+      "cita": "Machine-made. light purple satin with heavily embroidered floral designs on yoke and sleeves in red, pink, purple, orange, and green. Embroidery is machine done. neck and sleeve edges finished in orange embroidery. Hupil made in 1977.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-85cb763438.txt"
+    },
+    {
+      "id": "e8",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: huipil 85-2-119",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/232094",
+      "cita": "Technique known as \"renco\" or \"calado.\" Without neck or sleeve embroidery.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-6bec0a5dcc.txt"
+    },
+    {
+      "id": "e9",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: tela de corte 70-13-10",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/154988",
+      "cita": "Navy and white cotton pin-stripe check. Wide white stripe runs along length of fabric, goes at bottom of skirt. Typical Cobanero skirt: Traditional, worn everyday and for mourning.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-e816c88d8f.txt"
+    },
+    {
+      "id": "e10",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: tela de corte 70-13-8",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/263089",
+      "cita": "Navy blue plaid cotton jaspe. Green pin-stripe check; with jaspe strips forming larger plaid over green-pin-strip check base. Jaspe strips bound by varicolored Always worn pleated, not wrap around. Common also in Tactic and San Pedro Carcha.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-ff92cf8b4a.txt"
+    },
+    {
+      "id": "e11",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: corte (refajo) 85-2-116",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/71053",
+      "cita": "Blue and white woman's cotton skirt. One seam. Twisted cord runs through waist hem creating a gathered waist as a belt.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-b499edb6d9.txt"
+    },
+    {
+      "id": "e12",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: tela de corte 70-13-3",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/343843",
+      "cita": "Black background with deep blue small checks. Blue and white striped vertical panel (6cm wide) running the length of the fabric. Small squares indicative of style from Coban.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-5da1db7cf1.txt"
+    },
+    {
+      "id": "e13",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: tocado (tupui) 42-35-369",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/270180",
+      "cita": "Tupui or coral snake for woman of noble class. Plaited into two long braids which fall down the back.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-2d687f8025.txt"
+    },
+    {
+      "id": "e14",
+      "fuente": "Prensa Libre, «Niñas y jóvenes qeqchíes practican y promueven el taekuondo» (12 de octubre de 2014)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/?p=226564",
+      "cita": "Las características propias del traje q’eqchi’ —plegado, ligero y versátil— les facilita utilizarlo en el entrenamiento y práctica de ese arte marcial",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-222d678584.txt"
+    },
+    {
+      "id": "e15",
+      "fuente": "Universidad de San Carlos de Guatemala, Centro de Estudios de las Culturas en Guatemala, revista Tradiciones de Guatemala n.º 97-98 (2022)",
+      "tipo": "texto",
+      "url": "https://ceceg.usac.edu.gt/wp-content/uploads/2024/02/4.pdf",
+      "cita": "Muchos dicen saber poner tupuy (tocado ceremonial de Cobán)",
+      "archivo": "sesiones/_descargas/historia/ceceg-usac-edu-gt-12dbea24b6.txt"
+    },
+    {
+      "id": "e16",
+      "fuente": "Smithsonian, National Museum of the American Indian, colección en línea: huipil 26/2677 (Cobán, 2003, recogido por Francisco Caal, q’eqchi’)",
+      "tipo": "texto",
+      "url": "https://americanindian.si.edu/collections-search/object/NMAI_278796",
+      "cita": "Indigenous Term q'ani po'ot Object Name Woman's huipil/shirt",
+      "archivo": "sesiones/_descargas/historia/americanindian-si-edu-6b64eea5af.txt"
+    },
+    {
+      "id": "e17",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Djdroga_-_Cob%C3%A1n_-_Se_Vende_Zapatos.jpg",
+      "autor": "alejandro jofré",
+      "licencia": "CC BY 2.0",
+      "archivo": "sesiones/_descargas/personajes/coban_mujer/01_calle_cortes_plegados_2009.jpg",
+      "se_ve": "Descripción en Commons: «Shoe seller, Coban Guatemala»; tomada el 23 de agosto de 2009. Venta de zapatos en una acera: dos mujeres de pie, de cuerpo entero, en un día corriente. Las dos llevan corte fruncido en la cintura, con vuelo y pliegues verticales, que llega al tobillo: tela gris azulada oscura con jaspe blanco menudo en franjas y cuadros; en el de la izquierda se ve una banda horizontal más clara cerca del ruedo (ocupa más o menos la sexta parte de abajo). La de la izquierda: suéter negro abierto sobre un huipil amarillo del que solo se ve el frente; carga a un bebé a la espalda en una tela de cuadros lila y morado; chancletas de hule. La de la derecha: chumpa negra con capucha que tapa el huipil; corte del mismo tipo; una tela de rayas rojas y rosadas le cuelga al costado; pelo recogido atrás. Ninguna lleva faja a la vista ni tocado. El hombre que está entre las dos viste camiseta de futbol y pantalón de lona."
+    },
+    {
+      "id": "e18",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:CobanAVPJovenes.jpg",
+      "autor": "Infrogmation of New Orleans",
+      "licencia": "CC BY-SA 3.0",
+      "archivo": "sesiones/_descargas/personajes/coban_mujer/02_plaza_jovenes_1980.jpg",
+      "se_ve": "Descripción en Commons: «Coban, Guatemala.»; julio de 1980 (categoría Q'eqchi'). Junto al parque central, dos muchachas de cuerpo entero. La de la izquierda: huipil rosado calado, corto y ancho, suelto por fuera del corte (llega a la cadera y tapa la cintura), con mangas hasta arriba del codo; corte fruncido con vuelo, de cuadros jaspeados azules, morados y verdes, hasta media pantorrilla; sandalias; pelo en moño alto. La del centro: huipil blanco liso, corto y suelto, del mismo corte; falda fruncida verde con rayas verticales claras, hasta debajo de la rodilla. Al fondo, una mujer mayor: huipil blanco ancho y suelto que cae hasta la cadera, corte fruncido de cuadros morados y azules hasta la pantorrilla, pelo en cola. Abajo, dos mujeres de espaldas con huipil blanco y trenza o cola; una lleva aretes y collar. Ninguna lleva faja a la vista: el huipil cae suelto sobre el corte. Los hombres y los niños visten camisa, playera y pantalón corrientes."
+    },
+    {
+      "id": "e19",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Procesi%C3%B3n_Virgen_de_Todos_los_Dolores,_Cob%C3%A1n_Alta_Verapaz..jpg",
+      "autor": "SantiagoJones100",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/coban_mujer/03_procesion_huipil_blanco_2024.jpg",
+      "se_ve": "Descripción en Commons: «Procesión Virgen de Todos los Dolores, Cobán Alta Verapaz.»; fechada el 26 de agosto de 2024 (licencia declarada por quien la subió como obra propia; sin marca de agua). Procesión en una esquina de la ciudad. En primer plano, de la cabeza a la cadera, una mujer mayor con huipil blanco de tela calada, ancho y suelto, con una banda bordada verde alrededor del cuello (escote redondo, banda de unos cuatro dedos) y otra banda verde bordada en el borde de la manga, que le llega al codo; collar fino; en la cabeza, un rollo de tela de rayas blancas y negras. Detrás, otra mujer con huipil rojo calado de cuello bordado y el mismo rollo de tela rayada en la cabeza, y cortes oscuros de jaspe. A la izquierda, bajo una sombrilla, una mujer con blusa negra de flores estampadas (ropa comercial) y, a su lado, una falda de jaspe verde y rojo. Es un acto religioso, no un día corriente."
+    },
+    {
+      "id": "e20",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Cob%C3%A1n,_Guatemala_2013_04.jpg",
+      "autor": "Comisión Interamericana de Derechos Humanos",
+      "licencia": "CC BY 2.0",
+      "archivo": "sesiones/_descargas/personajes/coban_mujer/04_reunion_cidh_cuerpo_entero_2013.jpg",
+      "se_ve": "Descripción en Commons: la relatora de la CIDH «en Cobán, Guatemala, el 23 de agosto de 2013», en reuniones con líderes y lideresas indígenas. Una mujer de pie con micrófono, de cuerpo entero: huipil blanco de tela ligera, muy ancho y suelto, por fuera del corte, que le cae hasta debajo de la cadera, con una banda bordada multicolor alrededor del cuello y otra en el borde de la manga, a la altura del codo; corte fruncido, con vuelo, de jaspe negro y blanco en franjas horizontales y cuadros, hasta media pantorrilla; sandalias de tiras oscuras; pañuelo rojo atado en la cabeza; morral bordado cruzado al pecho. No se ve faja: el huipil tapa la cintura. Reserva: es una reunión regional (las mantas dicen «Consejo de Pueblos de Tezulutlán» y «Comunidad maya poqomchi … San Cristóbal Verapaz»): la foto está tomada en Cobán, pero no consta que ella sea de Cobán."
+    },
+    {
+      "id": "e21",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Hermandad_Virgen_Dolorosa_del_Perd%C3%B3n_y_Cofrad%C3%ADa_de_Candelaria,_Cob%C3%A1n_Alta_Verapaz..jpg",
+      "autor": "SantiagoJones100",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/coban_mujer/05_hermandad_huipiles_cortes_2024.jpg",
+      "se_ve": "Descripción en Commons: «Hermandad de Dolores y Cofradía de Candelaria, Cobán Alta Verapaz.»; fechada el 26 de agosto de 2024 (licencia declarada por quien la subió; el original es pequeño, 810 × 540). Dos filas largas de mujeres en una calle, de cuerpo entero. Todas llevan huipil morado (el color de la hermandad) corto, ancho y suelto por fuera del corte, hasta la cadera, con mangas al codo, y un velo o paño morado sobre la cabeza y los hombros; corte fruncido con mucho vuelo, azul marino casi negro con líneas finas claras de jaspe en horizontal, que llega de media pantorrilla a cerca del tobillo; sandalias. No se ve faja en ninguna. Es el uniforme de un acto religioso: sirve para la silueta (huipil corto y suelto sobre corte plegado), no para el color del huipil de diario."
+    },
+    {
+      "id": "e22",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Cob%C3%A1n,_Guatemala_(9760041873).jpg",
+      "autor": "Comisión Interamericana de Derechos Humanos from Washington",
+      "licencia": "CC BY 2.0",
+      "archivo": "sesiones/_descargas/personajes/coban_mujer/06_reunion_cidh_cuello_bordado_2013.jpg",
+      "se_ve": "Descripción en Commons: la relatora de la CIDH «en Cobán, Guatemala, el 23 de agosto de 2013». Público de la reunión, de la cabeza al pecho. A la derecha, una mujer con huipil blanco de tela con textura, de escote redondo: alrededor del cuello, un ribete negro y una banda ancha bordada a mano con flores pequeñas y zigzag en rojo, rosado, amarillo, verde, azul, celeste y morado; aretes rojos largos y un collar fino; pelo recogido atrás con raya al medio; correa de un morral tejido en blanco y negro. Detrás, otras mujeres con blusas de color (verde con flores bordadas, celeste, rosada). Misma reserva que la otra foto de la reunión: está tomada en Cobán y no consta de qué municipio es cada mujer."
+    }
+  ],
+  "no_verificado": [
+    "Qué huipil es hoy el más común en un día corriente (blanco bordado, de encaje o de tela comercial de color): ninguna fuente escrita lo describe; el Museo Ixchel solo dice que las cofrades «visten a la usanza contemporánea» (e5). En la única foto de día corriente reciente (2009, e17) el huipil va tapado por un suéter; las fotos de 2024 son de actos religiosos.",
+    "El tupuy (cinta roja con pompones que se trenza en el pelo): es ceremonial. El Museo Ixchel lo pone en el traje de las reinas indígenas (e4), la USAC lo llama «tocado ceremonial de Cobán» (e15) y el Penn Museum lo describe trenzado en dos trenzas largas a la espalda, de mujer «of noble class» (e13). No se dibuja en la mujer de diario.",
+    "El huipil calado pikb'il como prenda de diario: el Museo Ixchel lo da por ceremonial (e2); ninguna foto de día corriente lo muestra.",
+    "El perraje y el su't: el Museo Ixchel los nombra como complemento del traje ceremonial sin describirlos (e4).",
+    "El collar: el Penn Museum guarda un chachal de monedas de plata de Cobán (42-35-370) y en las fotos de 2013 y 2024 se ven collares finos, pero ninguna fuente dice que sea de uso diario ni cómo es hoy.",
+    "Lo que va en la cabeza: en las fotos hay un pañuelo rojo atado (2013) y un rollo de tela de rayas blancas y negras (procesión de 2024), sin fuente escrita. En día corriente se ve el pelo recogido en moño, cola o trenza (1980, 2009).",
+    "El nombre q'eqchi' del corte y los dos colores del cordón.",
+    "Que las mujeres de las dos fotos de la CIDH (e20, e22) sean de Cobán: la reunión fue en Cobán, pero reunía a comunidades de la región (una manta nombra a una comunidad poqomchi' de San Cristóbal Verapaz).",
+    "Los huipiles brocados de colores sobre fondo oscuro o verde (hay uno de mediados del siglo XX en el Textile Museum of Canada y el Penn Museum describe uno verde «worn by lower class women while working»): no hay foto ni fuente de que se usen hoy.",
+    "El ancho de la banda bordada del cuello y cuántas varas de tela lleva el corte de diario (el Penn Museum da 8 varas para el de cofradía).",
+    "La tela de cuadros lila con que se carga al bebé (foto de 2009) y el suéter o la chumpa encima del huipil: se ven en la calle, pero no son parte del traje y no tienen fuente escrita.",
+    "La licencia de las dos fotos de 2024 (e19, e21) la declara quien las subió; el mismo usuario subió otras con marca de agua de terceros, que no se usaron aquí."
+  ],
+  "estado": "verificada"
+}

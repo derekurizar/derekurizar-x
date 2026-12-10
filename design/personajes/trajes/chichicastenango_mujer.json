@@ -1,0 +1,461 @@
+{
+  "id": "chichicastenango_mujer",
+  "titulo": "Mujer k'iche' de Santo Tomás Chichicastenango (Quiché)",
+  "grupo": "pueblo",
+  "pueblo": "Santo Tomás Chichicastenango",
+  "departamento": "Quiché",
+  "comunidad_linguistica": "k'iche'",
+  "quien": "mujer",
+  "uso": "diario",
+  "vigencia": "El Museo Ixchel lo presenta en 2025 como «Traje de uso diario» (e7). El Museo Carlos de la Universidad Emory describe «the traditional dress of today»: corte, huipil y faja, a veces con suéter y zapatos comprados (e16). Las fotos del mercado de 2014 y del 1 de marzo de 2020 muestran el huipil brocado metido en el corte oscuro con randa, con faja (e27, e28, e29, e30).",
+  "piezas": [
+    {
+      "pieza": "huipil",
+      "nombre_local": "po't",
+      "descripcion": "Blusa rectangular tejida en telar de cintura, más corta y más ancha que la de otros pueblos (Emory). La de diario es de dos lienzos unidos al centro; la de tres lienzos es la de ocasión especial y de cofradía (Emory, e8). Tres huipiles de dos lienzos de hacia 1980 del Penn Museum (98-24-6, 98-24-8 y 98-24-9) miden de 51 a 56 cm de largo por 74 a 82 cm de ancho. Sin mangas cosidas: el ancho de la tela cae sobre el brazo hasta cerca del codo. Hoy se lleva metido en el corte, bajo la faja (Emory; fotos de 2014 y 2020). Fondo oscuro, casi tapado en la parte de arriba (pecho, hombros y espalda) por un brocado denso. Cuello redondo con una aplicación negra de terciopelo en picos todo alrededor: el sol (Museo Ixchel). Sobre el fondo «café»: sí existe (el Penn Museum tiene huipiles de fondo café y Emory explica que en los años veinte era algodón café natural, cuyuscate), pero en las piezas de hacia 1980 y en las fotos de 2014 y 2020 el fondo que se ve es negro, corinto o morado oscuro. Los cuatro discos negros aplicados (las lunas, en hombros, pecho y espalda) son de los huipiles ceremoniales y antiguos y casi no se ven hoy (e17): no se dibujan.",
+      "colores": [
+        {
+          "donde": "fondo",
+          "color": "negro, corinto o morado oscuro; también café y azul marino en piezas de museo"
+        },
+        {
+          "donde": "brocado",
+          "color": "paleta roja, corinta y morada con el magenta dominante, y toques de naranja, verde, azul, amarillo y blanco"
+        },
+        {
+          "donde": "cuello",
+          "color": "aplicación negra de terciopelo en picos; a veces con ribete azul"
+        },
+        {
+          "donde": "hombros (piezas de hacia 1980)",
+          "color": "una franja roja a lo ancho de los hombros"
+        }
+      ],
+      "motivos": [
+        "picos o rayos todo alrededor del cuello redondo (el sol): el rasgo que distingue al huipil de Chichicastenango",
+        "flores grandes (rosas) con hojas, brocadas sobre el pecho, los hombros y la espalda: lo que hoy domina",
+        "zigzag (las montañas) y rombos en franjas, solos o con las flores",
+        "el brocado cubre la mitad de arriba y deja ver poco fondo; la parte de abajo, que va metida en el corte, es lisa"
+      ],
+      "evidencia": [
+        "e1",
+        "e2",
+        "e8",
+        "e9",
+        "e10",
+        "e15",
+        "e18",
+        "e19",
+        "e20",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e32"
+      ]
+    },
+    {
+      "pieza": "corte",
+      "nombre_local": "uk",
+      "descripcion": "Falda envolvente: un lienzo de telar de pie de cerca de una yarda de ancho por cinco de largo (Emory), hecho de dos tiras unidas con una randa bordada, que se enrolla en el cuerpo y se sujeta con la faja. Es corto comparado con el de otros pueblos (Emory): en las fotos llega de la rodilla a media pantorrilla (el ejemplar 68-17-9 del Penn Museum, «knee length», mide 66 cm de alto). Fondo oscuro con líneas finas; lo cruzan dos randas bordadas de colores, una horizontal y una vertical, que forman una cruz: la horizontal queda a la altura de la cadera (foto del comedor, 2020; Penn 68-17-9) o cerca del ruedo (foto de la cocina, 2020), y la vertical baja por detrás o por un costado.",
+      "colores": [
+        {
+          "donde": "fondo",
+          "color": "azul marino o negro («de fondo oscuro, pero solía ser azul», Museo Ixchel)"
+        },
+        {
+          "donde": "líneas finas",
+          "color": "blancas, de colores y de jaspe; en las fotos de 2020, magenta, moradas y blancas"
+        },
+        {
+          "donde": "randas",
+          "color": "rayas de colores con el corinto o el magenta dominante, y verde, amarillo, naranja, morado, rojo y blanco"
+        }
+      ],
+      "motivos": [
+        "líneas de alfiler que se ven verticales con la falda puesta, a veces cruzadas en cuadros finos; el fondo oscuro domina",
+        "una randa horizontal ancha de rayas de colores que rodea la falda (a la cadera o cerca del ruedo)",
+        "una randa vertical del mismo bordado, de arriba abajo, por detrás o por un costado",
+        "sin figuras"
+      ],
+      "evidencia": [
+        "e3",
+        "e4",
+        "e11",
+        "e12",
+        "e13",
+        "e21",
+        "e22",
+        "e23",
+        "e29",
+        "e30",
+        "e31",
+        "e32"
+      ]
+    },
+    {
+      "pieza": "faja",
+      "nombre_local": "pas",
+      "descripcion": "Banda larga y angosta tejida en telar de cintura (226 cm por 4.5 cm el ejemplar de mujer 89-16-4C del Penn Museum; 248 cm por 6.5 cm el 69-23-4), de rayas blancas y negras a todo lo largo, con uno de los extremos cubierto de flores bordadas de colores vivos sobre negro (88 cm de bordado en el 69-23-4) y flecos torcidos blancos y negros. Se ciñe sobre el corte y el huipil va metido debajo. En la foto de 2014 se ve la parte bordada al frente, de unos cuatro dedos de alto, con las rayas blancas y negras a un lado. No todas la llevan: en una foto de 2020 una joven usa un cinturón negro liso.",
+      "colores": [
+        {
+          "donde": "banda",
+          "color": "rayas blancas y negras a lo largo"
+        },
+        {
+          "donde": "extremo bordado",
+          "color": "fondo negro o corinto con flores magenta, rosadas, amarillas, naranjas, moradas, verdes y azules"
+        },
+        {
+          "donde": "flecos",
+          "color": "blancos y negros"
+        }
+      ],
+      "motivos": [
+        "rayas finas blancas y negras a lo largo de toda la banda",
+        "flores bordadas apretadas en el extremo que queda a la vista"
+      ],
+      "evidencia": [
+        "e5",
+        "e14",
+        "e15",
+        "e24",
+        "e25",
+        "e27",
+        "e30"
+      ]
+    },
+    {
+      "pieza": "sueter",
+      "nombre_local": "",
+      "descripcion": "Prenda comprada, no tejida en el pueblo, pero parte de cómo se ve el traje hoy: un suéter de punto abierto al frente, de manga larga, sobre el huipil, que deja ver el pecho brocado. Emory lo nombra dentro del traje de hoy y aparece en casi todas las fotos de 2014 y 2020. Es opcional en el personaje.",
+      "colores": [
+        {
+          "donde": "suéter",
+          "color": "un solo color liso: verde, turquesa, azul, anaranjado o rosado en las fotos"
+        }
+      ],
+      "motivos": [
+        "sin motivos"
+      ],
+      "evidencia": [
+        "e16",
+        "e28",
+        "e31",
+        "e32",
+        "e30"
+      ]
+    },
+    {
+      "pieza": "calzado",
+      "nombre_local": "",
+      "descripcion": "Zapatos bajos cerrados de plástico o sandalias de tiras, sin calcetas. Emory habla de «imported shoes» y las fotos de 2013 y 2014 muestran las dos cosas.",
+      "colores": [
+        {
+          "donde": "zapatos o sandalias",
+          "color": "negro; también gris"
+        }
+      ],
+      "motivos": [
+        "sin motivos"
+      ],
+      "evidencia": [
+        "e16",
+        "e31",
+        "e33"
+      ]
+    }
+  ],
+  "evidencia": [
+    {
+      "id": "e1",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (8 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-chichicastenango-quiche/",
+      "cita": "El huipil de este traje está elaborado con algodón mercerizado en telar de cintura, en el cual se incorporan diseños florales brocados, de trama suplementaria de dos caras y aplicación de cordón de terciopelo alrededor del cuello en forma de picos cosidos a máquina.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-53530cba76.txt"
+    },
+    {
+      "id": "e2",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (8 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-chichicastenango-quiche/",
+      "cita": "En el diseño del cuello de este huipil se observan unos picos en todo su alrededor, en alusión al sol, elemento característico del lugar y apegado a la concepción k’iche’ del Universo. En el resto del huipil predominan grandes motivos florales, inspirados en el entorno de las tejedoras.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-53530cba76.txt"
+    },
+    {
+      "id": "e3",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (8 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-chichicastenango-quiche/",
+      "cita": "El corte, elaborado en telar de pie, tiene costuras de unión que se conocen como randas, bordadas con coloridos hilos de algodón, los cuales destacan en el predominante fondo oscuro. Tiene un patrón de delgadas líneas verticales que intercalan hilos teñidos con técnica de jaspe.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-53530cba76.txt"
+    },
+    {
+      "id": "e4",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (8 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-chichicastenango-quiche/",
+      "cita": "El corte es de fondo oscuro, pero solía ser azul, con líneas de alfiler blancas, de colores y jaspeadas.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-53530cba76.txt"
+    },
+    {
+      "id": "e5",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (8 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-chichicastenango-quiche/",
+      "cita": "La faja tiene rayas en blanco y negro que recorren toda su extensión, y en uno de sus extremos exhibe una aplicación de tela negra con bordados florales en colores vibrantes.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-53530cba76.txt"
+    },
+    {
+      "id": "e6",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (8 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-chichicastenango-quiche/",
+      "cita": "Otro elemento que se distingue de este traje es el listón de tela comercial que se porta en el cabello. Pero también se han visto en el uso ceremonial unas cintas rojas. Antiguamente, también se usaban cordones de lana negra.",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-53530cba76.txt"
+    },
+    {
+      "id": "e7",
+      "fuente": "Prensa Libre, Revista D, serie «Tradición textil maya» con el Museo Ixchel del Traje Indígena (8 de mayo de 2025)",
+      "tipo": "texto",
+      "url": "https://www.prensalibre.com/vida/escenario/tradicion-textil-maya-chichicastenango-quiche/",
+      "cita": "Comunidad lingüística: k’iche’ Traje de uso diario",
+      "archivo": "sesiones/_descargas/historia/prensalibre-com-53530cba76.txt"
+    },
+    {
+      "id": "e8",
+      "fuente": "Michael C. Carlos Museum (Universidad Emory), «Threads of Time»: Rebecca R. Stone, «Creations of the Red Goddess: The Women’s Blouse (Pot, Huipíl) from Chichicastenango over Time»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/redgoddess",
+      "cita": "These are all blouses made and worn specifically for special occasions because they are formed of three panels, rather than the two of an everyday one.",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-48d5ef23f8.txt"
+    },
+    {
+      "id": "e9",
+      "fuente": "Michael C. Carlos Museum (Universidad Emory), «Threads of Time»: Rebecca R. Stone, «Creations of the Red Goddess: The Women’s Blouse (Pot, Huipíl) from Chichicastenango over Time»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/redgoddess",
+      "cita": "the radiating embroidery around the neck of the pot (figs. 1, 10, 14-17, 19) is a major distinguishing factor of Chichicastenango high-status blouses. Also characteristic are the favored red-maroon-purple palette, upper areas of dense brocade completely obscuring the ground cloth, as well as shorter and wider proportions than most other Maya styles. Today large flowers dominate the brocade patterning",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-48d5ef23f8.txt"
+    },
+    {
+      "id": "e10",
+      "fuente": "Michael C. Carlos Museum (Universidad Emory), «Threads of Time»: Rebecca R. Stone, «Creations of the Red Goddess: The Women’s Blouse (Pot, Huipíl) from Chichicastenango over Time»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/redgoddess",
+      "cita": "Here on a black background, already faded to a deep charcoal grey, the neon palette pops as never before in the history of Chichicastenango pots.",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-48d5ef23f8.txt"
+    },
+    {
+      "id": "e11",
+      "fuente": "Michael C. Carlos Museum (Universidad Emory), «Threads of Time»: Rebecca R. Stone, «Creations of the Red Goddess: The Women’s Blouse (Pot, Huipíl) from Chichicastenango over Time»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/redgoddess",
+      "cita": "Chichicastenango skirts are also comparatively short compared to other Maya groups",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-48d5ef23f8.txt"
+    },
+    {
+      "id": "e12",
+      "fuente": "Michael C. Carlos Museum (Universidad Emory), «Threads of Time»: Rebecca R. Stone, «Creations of the Red Goddess: The Women’s Blouse (Pot, Huipíl) from Chichicastenango over Time»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/redgoddess",
+      "cita": "less-acculturated Chichicastenango women wear wrap-around skirts, lengths of treadle-loom-made cloth about a yard wide and five yards long",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-48d5ef23f8.txt"
+    },
+    {
+      "id": "e13",
+      "fuente": "Michael C. Carlos Museum (Universidad Emory), «Threads of Time»: Rebecca R. Stone, «Creations of the Red Goddess: The Women’s Blouse (Pot, Huipíl) from Chichicastenango over Time»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/redgoddess",
+      "cita": "Emphatic bands of embroidery cross most cortes vertically and horizontally (fig. 10), making a world-directions cross",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-48d5ef23f8.txt"
+    },
+    {
+      "id": "e14",
+      "fuente": "Michael C. Carlos Museum (Universidad Emory), «Threads of Time»: Rebecca R. Stone, «Creations of the Red Goddess: The Women’s Blouse (Pot, Huipíl) from Chichicastenango over Time»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/redgoddess",
+      "cita": "Belts are called pas in K’iche’ or faja in Spanish. Pas means “thin, compact, and strong.”",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-48d5ef23f8.txt"
+    },
+    {
+      "id": "e15",
+      "fuente": "Michael C. Carlos Museum (Universidad Emory), «Threads of Time»: Rebecca R. Stone, «Creations of the Red Goddess: The Women’s Blouse (Pot, Huipíl) from Chichicastenango over Time»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/redgoddess",
+      "cita": "Chichicastenango women adopt the belt over the wrap skirt and nowadays tuck the pot in under both garments.",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-48d5ef23f8.txt"
+    },
+    {
+      "id": "e16",
+      "fuente": "Michael C. Carlos Museum (Universidad Emory), «Threads of Time»: Rebecca R. Stone, «Creations of the Red Goddess: The Women’s Blouse (Pot, Huipíl) from Chichicastenango over Time»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/redgoddess",
+      "cita": "Typical Chichicastenango women and girls wear the traditional dress of today, which may include a polyester sweater and imported shoes along with a typical corte (skirt), huipíl (blouse), and belt.",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-48d5ef23f8.txt"
+    },
+    {
+      "id": "e17",
+      "fuente": "Michael C. Carlos Museum (Universidad Emory), «Threads of Time»: Rebecca R. Stone, «Creations of the Red Goddess: The Women’s Blouse (Pot, Huipíl) from Chichicastenango over Time»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/redgoddess",
+      "cita": "up to four small round pieces of black silk were appliquéd onto the brocade sections, two on the shoulders and two on the center front and back.",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-48d5ef23f8.txt"
+    },
+    {
+      "id": "e18",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: huipil de hacia 1980 98-24-12",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/63239",
+      "cita": "Huipil. Two panels of maroon fabric with red stripe across shoulder. Black velvet border. Adorned with floral bands, zigzags and diamonds.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-4631bb556e.txt"
+    },
+    {
+      "id": "e19",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: huipil de hacia 1980 98-24-6",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/122039",
+      "cita": "Two pieces of cloth sewn together at vertical midline in center. Square neck opening (12X12cm) with blue border and yellow ring design. Black ground with multicolor weft of plants, flowers, and birds.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-8d2732d030.txt"
+    },
+    {
+      "id": "e20",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: huipil 99-23-112",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/390489",
+      "cita": "Brown cotton ground with geometric and floral designs in purple, blue, yellow, green and pink. Neck cut round and embroidered with chain stitching in purple and orange on black velvet. Sun design. Arm holes trimmed with black velvet.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-b64099a016.txt"
+    },
+    {
+      "id": "e21",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: corte (refajo) 69-23-5",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/147080",
+      "cita": "Indigo cotton, plain weave, narrow white stripes. 6 horizontal and vertical randas. Multicolor stripes, maroon predominating.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-ec7b15d270.txt"
+    },
+    {
+      "id": "e22",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: corte de mujer 89-16-4B",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/484750",
+      "cita": "Woman's. Blue with white pinstripes and randa is made up of green, yellow, orange, purple, red, white, and magenta stripes.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-97412b751b.txt"
+    },
+    {
+      "id": "e23",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: corte (refajo) 68-17-9",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/162152",
+      "cita": "Knee length wrap around. Navy blue cotton with white pin stripes. Horizontal embroidered silk stripe worn at hip level and vertical one on rear in purple, orange and white.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-f4ab190c44.txt"
+    },
+    {
+      "id": "e24",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: faja de mujer 89-16-4C",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/325113",
+      "cita": "Woman's. Black and white striped cotton with yellow, orange, purple, magenta, green and blue embroidery. Twisted white and black fringe at both ends.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-2227c95cf6.txt"
+    },
+    {
+      "id": "e25",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: faja 69-23-4",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/140528",
+      "cita": "Black wool and white cotton warp faced weave. 88 cm at one end solid embroidery flower motifs on maroon background, all in cotton.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-d7adb1f485.txt"
+    },
+    {
+      "id": "e26",
+      "fuente": "Penn Museum (Universidad de Pensilvania), colección en línea: cinta del pelo (antes de 1933) 42-35-19",
+      "tipo": "texto",
+      "url": "https://collections.penn.museum/collections/object/91427",
+      "cita": "Hair band worn plaited into woman's two long hanging braids. Red cotton with silk ends which are of successive bands of green magenta and orange.",
+      "archivo": "sesiones/_descargas/historia/collections-penn-museum-0ecff09427.txt"
+    },
+    {
+      "id": "e27",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Chichicastenango_market,_woman_and_girl_(15771355438).jpg",
+      "autor": "Arian Zwegers from Brussels, Belgium",
+      "licencia": "CC BY 2.0",
+      "archivo": "sesiones/_descargas/personajes/chichicastenango_mujer/01_huipil_y_faja_2014.jpg",
+      "se_ve": "Descripción en Commons: «Chichicastenango market, woman and girl … known for its traditional K'iche' Maya culture»; tomada el 20 de abril de 2014. Una mujer joven, de la cabeza a la cadera, y una niña delante. Huipil cubierto casi por completo de brocado: domina el magenta, con rombos, zigzag y triángulos en naranja, verde, azul, morado y rojo sobre un fondo oscuro (corinto casi negro) que apenas asoma entre las figuras; las figuras van en franjas que bajan en V desde el cuello; el ancho de la tela cae sobre el brazo hasta cerca del codo; escote pequeño en pico. Va metido bajo la faja. Faja: banda ceñida en la cintura de unos cuatro dedos, con flores bordadas (magenta, rosado, verde, blanco) sobre negro y, al lado, las rayas blancas y negras de la banda. Debajo, corte oscuro con rayas finas de colores (morado, verde, azul). Pelo suelto, aretes. La niña lleva un suéter corinto tejido."
+    },
+    {
+      "id": "e28",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Chichicastenango_Market_(Guatemala,_March_2020)_-_103.jpg",
+      "autor": "Bruno Rijsman",
+      "licencia": "CC BY-SA 2.0",
+      "archivo": "sesiones/_descargas/personajes/chichicastenango_mujer/02_vendedoras_huipil_flores_2020.jpg",
+      "se_ve": "Descripción en Commons: «Chichicastenango Guatemala market»; tomada el 1 de marzo de 2020. Dos vendedoras sentadas entre canastos de fruta. La mayor, al frente: huipil de fondo negro con flores grandes brocadas en magenta, rojo, azul y morado, con hojas verdes; alrededor del cuello, un ribete azul con picos; encima, un suéter verde abierto. La joven, detrás: huipil de fondo negro con flores rojas, magenta y azules y un ribete negro dentado en el cuello redondo; va metido bajo un cinturón negro liso y ancho (no la faja de rayas); corte de rayas finas de colores (magenta, morado, amarillo) sobre oscuro; suéter turquesa abierto; collar fino. Al fondo, de espaldas, mujeres con cortes de jaspe y un suéter azul."
+    },
+    {
+      "id": "e29",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Chichicastenango_Market_(Guatemala,_March_2020)_-_60.jpg",
+      "autor": "Bruno Rijsman",
+      "licencia": "CC BY-SA 2.0",
+      "archivo": "sesiones/_descargas/personajes/chichicastenango_mujer/03_corte_randa_abajo_2020.jpg",
+      "se_ve": "Descripción en Commons: «Chichicastenango Guatemala market»; tomada el 1 de marzo de 2020. Cocina de un comedor del mercado; al frente, una mujer de perfil, de la cabeza a la rodilla. Huipil de fondo morado oscuro cubierto de flores y hojas grandes en rojo, amarillo, verde, azul y naranja, con un ribete negro fruncido en el cuello; la manga le llega arriba del codo; va metido en el corte. Corte oscuro con cuadros de líneas finas magenta y rojas; cerca del ruedo, una randa horizontal ancha bordada en rosado, verde y naranja, y otra randa vertical que baja por el costado. Pelo en cola con una liga amarilla; aretes. Detrás, otra mujer con blusa azul y delantal rojo de cuadros (ropa comercial)."
+    },
+    {
+      "id": "e30",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Chichicastenango_Market_(Guatemala,_March_2020)_-_72_(49997279131).jpg",
+      "autor": "Bruno Rijsman",
+      "licencia": "CC BY-SA 2.0",
+      "archivo": "sesiones/_descargas/personajes/chichicastenango_mujer/04_comedor_cortes_fajas_2020.jpg",
+      "se_ve": "Descripción en Commons: «Chichicastenango Market (Guatemala, March 2020) - 72»; tomada el 1 de marzo de 2020. Un grupo de mujeres apretadas en un comedor del mercado, vistas desde arriba. A la derecha, una mujer con huipil de fondo corinto y morado con zigzag y rombos, suéter rosado sobre los hombros y, en la cintura, una faja con flores magenta bordadas sobre oscuro. Al centro, una mujer con corte negro de líneas finas y una randa horizontal de rayas de colores (rojo, amarillo, verde, azul, morado) a la altura de la cadera. Otras llevan blusas bordadas de tela comercial con vuelos en el cuello y la manga (turquesa, crema, fucsia) y delantales, y un corte de rayas azules y verdes: en el mercado se mezcla el traje del pueblo con ropa de otros lugares. Casi todas llevan el pelo en cola o en moño con liga."
+    },
+    {
+      "id": "e31",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Chichicastenango_market,_three_generations_(15336478404).jpg",
+      "autor": "Arian Zwegers from Brussels, Belgium",
+      "licencia": "CC BY 2.0",
+      "archivo": "sesiones/_descargas/personajes/chichicastenango_mujer/05_tres_generaciones_corte_corto_2014.jpg",
+      "se_ve": "Descripción en Commons: «Chichicastenango market, three generations selling stuff»; tomada el 20 de abril de 2014. Contra un muro blanco, una mujer mayor sentada, de cuerpo entero: huipil oscuro con zigzag y rombos brocados en magenta, rojo, morado y azul, bajo un suéter anaranjado abierto; corte azul marino casi negro con jaspe blanco menudo en líneas, que le llega a la rodilla (se le ve la pantorrilla); zapatos bajos negros cerrados; una servilleta de rayas verdes, rojas y amarillas en el regazo; pelo recogido atrás. Delante, una mujer joven en cuclillas carga a un bebé a la espalda en un perraje de rayas multicolores (rojo, morado, verde, anaranjado) con franjas de jaspe; huipil anaranjado, corte oscuro a la rodilla, zapatos bajos grises; pelo en moño con una cinta rosada."
+    },
+    {
+      "id": "e32",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Chichicastenango_Market_(Guatemala,_March_2020)_-_115.jpg",
+      "autor": "Bruno Rijsman",
+      "licencia": "CC BY-SA 2.0",
+      "archivo": "sesiones/_descargas/personajes/chichicastenango_mujer/06_ofrenda_corte_rodilla_2020.jpg",
+      "se_ve": "Descripción en Commons: «Chichicastenango Guatemala market»; tomada el 1 de marzo de 2020. Una anciana arrodillada junto a un fuego de ofrenda, entre vendedoras de flores. Huipil de fondo negro con zigzag y rombos brocados en verde, amarillo, azul, rojo y blanco (geométrico, sin flores), metido en el corte; suéter azul abierto. Corte negro con grupos de líneas finas magenta, moradas y blancas, que arrodillada le cubre hasta la rodilla. A su lado, un perraje o servilleta de rayas anchas (rojo, verde, turquesa, magenta, negro con jaspe blanco). Pelo canoso recogido atrás."
+    },
+    {
+      "id": "e33",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Chichicastenango-2013-02-17.jpg",
+      "autor": "Hallje405",
+      "licencia": "CC BY-SA 3.0",
+      "archivo": "sesiones/_descargas/personajes/chichicastenango_mujer/07_mercado_perrajes_calzado_2013.jpg",
+      "se_ve": "Descripción en Commons: «The Sunday market in Chichicastenango, Guatemala. Women and girls in traditional Mayan dress.»; tomada el 17 de febrero de 2013. Grupo de mujeres y niñas de cuerpo entero, vistas desde arriba. Cuatro llevan sobre los hombros un perraje rojo de rayas (rojo con rayas blancas y jaspe; uno con rayas verdes, celestes y anaranjadas) que les cubre hasta la cadera. Cortes hasta media pantorrilla, de jaspe: azul vivo con blanco, morado y rosado con blanco, celeste, verde y rojo en la niña. Una, al centro, con huipil de flores magenta y verdes, suéter verde y delantal. Calzado: sandalias de tiras y zapatos bajos negros cerrados. Pelo recogido en cola o moño. Reserva: es día de mercado y llegan mujeres de otros pueblos k'iche's; los cortes de jaspe de colores no son el corte oscuro con randa que describen los museos."
+    }
+  ],
+  "no_verificado": [
+    "El listón del pelo: el Museo Ixchel dice que se porta un «listón de tela comercial» (y cintas rojas en lo ceremonial, e6) y el Penn Museum tiene una cinta roja de antes de 1933 que se trenzaba en dos trenzas largas (e26), pero en las fotos de 2013 a 2020 no se distingue ningún listón: el pelo va en cola o en moño con liga. Ni su color ni cómo se pone están confirmados.",
+    "El perraje: en las fotos se ven perrajes rojos de rayas sobre los hombros (2013, e33) y uno multicolor para cargar a un bebé (2014, e31), pero ninguna fuente escrita describe el perraje de diario de Chichicastenango.",
+    "Los cortes de jaspe de colores vivos (azul con blanco, morado con rosado) que se ven en el mercado: no se sabe si los llevan mujeres de Chichicastenango o de otros pueblos; los museos solo describen el corte oscuro con randa.",
+    "El ancho de las randas del corte en centímetros y si la randa horizontal va hoy más a menudo en la cadera o cerca del ruedo: en las fotos de 2020 hay de las dos.",
+    "Cuál es hoy el fondo más común del huipil de diario (negro, corinto, morado o café): Emory describe uno negro de hacia 2010 y las fotos muestran negro y morado oscuro, pero ninguna fuente lo cuenta.",
+    "Los cuatro discos negros (lunas) y los huipiles de tres lienzos con fondo blanco: son de cofradía o antiguos (e17, e8); no se dibujan en la mujer de diario.",
+    "El collar (chachal): el Penn Museum tiene uno de cuentas rojas y monedas de plata de hacia 1930 (86-49-11); en las fotos de 2020 solo se ven collares finos. Sin confirmar para hoy.",
+    "El delantal y las blusas bordadas de tela comercial con vuelos que llevan varias mujeres en el comedor (e30): es ropa que se vende en todo el altiplano, no el traje del pueblo.",
+    "Que cada mujer de las fotos sea de Chichicastenango: son fotos del mercado, adonde llegan vendedoras de otros municipios; se tomaron como evidencia solo las prendas que coinciden con lo que describen los museos."
+  ],
+  "estado": "verificada"
+}

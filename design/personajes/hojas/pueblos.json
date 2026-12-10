@@ -1,0 +1,13 @@
+{
+  "titulo": "Personajes 3D · pueblos con su traje verificado",
+  "sub": "Cada traje sale de su ficha (museo o fuente académica con cita, y fotos con licencia donde la pieza se ve) y es el de DIARIO de hoy. Un personaje con el traje de un pueblo aparece solo cuando la voz o el lugar son ese pueblo. Sololá y Quetzaltenango no se dibujaron: sus fichas quedaron «parcial».",
+  "columnas": 2,
+  "tiras": [
+    {"rotulo": "De frente · Nebaj, Santiago Atitlán, Chichicastenango", "figuras": ["nebaj_mujer", "santiago_atitlan_mujer", "chichicastenango_mujer"], "vista": "frente"},
+    {"rotulo": "De espalda", "figuras": ["nebaj_mujer", "santiago_atitlan_mujer", "chichicastenango_mujer"], "vista": "espalda"},
+    {"rotulo": "De cerca", "figuras": ["santiago_atitlan_mujer", "chichicastenango_mujer"], "vista": "frente", "paso": 0.85, "cerca": {"centro": 1.22, "ext": 1.0}},
+    {"rotulo": "De frente · Cobán, San Juan Sacatepéquez, Todos Santos", "figuras": ["coban_mujer", "san_juan_sacatepequez_mujer", "todos_santos_hombre"], "vista": "frente"},
+    {"rotulo": "De espalda", "figuras": ["coban_mujer", "san_juan_sacatepequez_mujer", "todos_santos_hombre"], "vista": "espalda"},
+    {"rotulo": "De cerca", "figuras": ["coban_mujer", "san_juan_sacatepequez_mujer"], "vista": "frente", "paso": 0.85, "cerca": {"centro": 1.22, "ext": 1.0}}
+  ]
+}

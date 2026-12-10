@@ -24,13 +24,18 @@ personajes llevan **rostro mínimo** (lo eligió con la hoja piloto).
 ## El elenco
 
 Lo dice siempre `design/personajes/reparto.json` (o `python3 scripts/maqueta3d.py catalogo --para sesion`); cada ola
-tiene su hoja en `design/personajes/hojas/`. Hechos: el **piloto** (dos de gente de hoy, dos de pueblo, un gobernante
-maya y el jaguar), la **gente de hoy por papel** (oficina, escuela, salud, campo, obra, transporte, tortillería, niñez y
-vejez), los **animales domésticos** (perro, vaca, caballo, mula, cerdo y gallina) y los **mayas del Clásico** (escriba,
-guerrero, jugador de pelota, tejedora y cargador; el milpero no: su herramienta no tiene evidencia del Clásico). También los **animales silvestres** con ficha (jaguar, tapir, guacamaya roja, tucán real y pavo ocelado; el venado no: quedó
-«parcial») y la mujer de **Santiago Atitlán**. En camino, cada ola con su hoja y sus fichas verificadas: más pueblos con traje (Sololá, Santiago Atitlán,
-Quetzaltenango, Cobán, Chichicastenango, San Juan Sacatepéquez; después garífuna y xinka), mayas del Clásico (escriba,
-guerrero, jugador de pelota, tejedora, milpero, cargador) y animales (domésticos y silvestres).
+tiene su hoja en `design/personajes/hojas/`. Hechos (2026-12-10):
+
+- **Gente de hoy por papel:** oficina, escuela, salud, campo, obra, transporte, mercado, tortillería, niñez y vejez.
+- **Pueblos con su traje de diario verificado:** Nebaj, Santiago Atitlán, Chichicastenango, Cobán y San Juan
+  Sacatepéquez (mujer) y Todos Santos Cuchumatán (hombre).
+- **Mayas del Clásico:** gobernante, escriba, guerrero, jugador de pelota, tejedora y cargador.
+- **Animales:** domésticos genéricos (perro, vaca, caballo, mula, cerdo, gallina) y silvestres con ficha (jaguar, tapir,
+  guacamaya roja, tucán real, pavo ocelado).
+
+**Investigados y NO dibujados** (su ficha quedó «parcial»; está en `trajes/` con lo que falta): las mujeres de Sololá y de
+Quetzaltenango, el milpero maya (su herramienta no tiene evidencia del Clásico) y el venado cola blanca (sin altura a la
+cruz confiable para Mesoamérica). Por hacer: garífuna y xinka, hombres de otros pueblos, históricos.
 
 ## Reglas
 
