@@ -7,6 +7,10 @@ description: Un evento o una historia de Guatemala contada de principio a fin en
 Eres el coordinador del flujo **/historia** de @DerekUrizar. Sus argumentos son: "$ARGUMENTS".
 - `<tema>`: la historia que se cuenta (cualquier evento o historia de Guatemala: una marca, una empresa, una persona, un
   proceso, un caso de justicia de principio a fin…). Sin tema, pregúntalo.
+- Si el pedido dice **«en menos de un minuto»**, «< 60 s», «corto» o «express»: /historia dura 2–3 min y no tiene forma
+  corta. Antes de empezar, pregunta con AskUserQuestion (`referencias/fragmentos/preguntas.md`) si va por
+  `/noticia-express-historia` (un hecho que acaba de pasar, ≤ 60 s en la mesa), `/noticia-express` (en 3D, si hay
+  plantilla), `/sabias` (un dato en 20–30 s) o por /historia completa (m687).
 - `sin-voz`: todo el flujo con **voz falsa** (0 créditos), para revisar el video antes de gastar (sin entrega ni registro).
 - `fixture`: corre `make historia-fixture` (la maqueta, sin web ni voz) y termina. La maqueta corre en la mesa con
   `MESA_RENDER=0`: pasa los gates del plano y `hyperframes check`, pero el video es un doble sin render (un fondo liso

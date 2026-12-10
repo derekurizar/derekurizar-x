@@ -280,8 +280,16 @@ OTROS_OFICIALES = {"cicig.org": "CICIG", "un.org": "ONU", "oas.org": "OEA", "wor
                    # m546 (Mitch 1998, 2026-11-29): el archivo de la EIRD (hoy UNDRR, la oficina de la ONU para el riesgo de
                    # desastres) tenía el informe que sostuvo varias cifras y salía «NO CUENTA»; ReliefWeb es de OCHA
                    "eird.org": "EIRD / UNDRR", "undrr.org": "UNDRR", "unisdr.org": "UNDRR", "reliefweb.int": "ReliefWeb (OCHA)",
-                   "unhcr.org": "ACNUR", "acnur.org": "ACNUR", "ilo.org": "OIT"}
+                   "unhcr.org": "ACNUR", "acnur.org": "ACNUR", "ilo.org": "OIT",
+                   # 2026-12-10 (m678, m742): el informe de JICA sobre el flujo de 2002 en Ciudad Vieja (openjicareport.jica.go.jp)
+                   # y la UIT, la agencia de la ONU de las telecomunicaciones (itu.int, datahub.itu.int) salían «NO CUENTA»
+                   "jica.go.jp": "JICA (cooperación del Japón)", "itu.int": "UIT (ONU)"}
 ACADEMICAS = {"scielo.org", "jstor.org", "redalyc.org", "dialnet.unirioja.es", "persee.fr", "openedition.org",
+              # 2026-12-10 (m723, m743): observatorios y REFERENCIAS TÉCNICAS que son la fuente primaria de su propia tabla:
+              # Diálogos (el Observatorio de la Violencia: la única tasa de homicidios por departamento) y las bases de la
+              # infraestructura de internet (TeleGeography y su mapa de cables submarinos, PeeringDB, Packet Clearing House).
+              # Había que declararlas «dominio propio» del TRABAJO aunque no eran la empresa del video
+              "dialogos.org.gt", "telegeography.com", "submarinecablemap.com", "peeringdb.com", "pch.net",
               "flacso.edu.gt", "asies.org.gt", "icefi.org", "avancso.org.gt", "cirma.org.gt", "academia.edu",
               "britannica.com", "copernicus.org",
               # m302: revistas universitarias fuera de .edu (Ería, Universidad de Oviedo: reunido.uniovi.es)
@@ -323,7 +331,7 @@ INTERNACIONALES = {"nytimes.com": "nyt", "washingtonpost.com": "wapo", "latimes.
                    "eleconomista.net": "el-economista", "bloomberg.com": "bloomberg", "ft.com": "ft", "wsj.com": "wsj",
                    "revistaeyn.com": "eyn", "bloomberglinea.com": "bloomberg", "forbes.com": "forbes",
                    "forbes.com.mx": "forbes", "axios.com": "axios", "chicagotribune.com": "chicago-tribune",
-                   "nbcnews.com": "nbc", "cbsnews.com": "cbs", "npr.org": "npr", "theworld.org": "the-world", "usatoday.com": "usa-today",
+                   "nbcnews.com": "nbc", "cbsnews.com": "cbs", "npr.org": "npr", "startribune.com": "star-tribune", "theworld.org": "the-world", "usatoday.com": "usa-today",
                    "time.com": "time", "elfinanciero.com.mx": "el-financiero", "expansion.mx": "expansion",
                    "eleconomista.com.mx": "el-economista-mx",
                    "mongabay.com": "mongabay", "rainforest-alliance.org": "rainforest-alliance"}   # m358
@@ -575,6 +583,24 @@ def agencia_de(archivo):
     return next((g for g, rx in AGENCIAS if re.search(rx, texto[:AGENCIA_CARACTERES])), None) or agencia_al_pie(texto)
 
 
+def titular_limpio(titulo, sitio=None, url=None):
+    """m786 · el titular de una nota sin el nombre del sitio al final («Suspenden la devolución de finca a Giammattei | Diario
+    de Centro América» → «Suspenden la devolución de finca a Giammattei»): MV4 pide que el recorte de prensa lleve el titular
+    LITERAL y con el sufijo no cabía. Solo se quita si lo que sigue al último separador es el nombre del sitio (og:site_name
+    o el del medio por su dominio): un titular con una raya suya no se toca."""
+    t = (titulo or "").strip()
+    m = re.match(r"^(.*\S)\s+[|\-–—·]\s+([^|–—·]{2,60})$", t)
+    if not m:
+        return t
+    try:
+        del_dominio = nombre_medio(url) if url else None
+    except Exception:  # noqa: BLE001
+        del_dominio = None
+    llano = lambda x: re.sub(r"[\W_]+", "", VD.texto_llano(x or ""))  # noqa: E731
+    nombres = {llano(n) for n in (sitio, del_dominio) if n and llano(n)}
+    return m.group(1).strip() if llano(m.group(2)) in nombres else t
+
+
 def clasificar(url, propios=(), archivo=None):
     """(clase, grupo): oficial | medio | academica | archivo | empresa, o (None, dominio) si no cuenta. Una copia de
     Wayback cuenta como su original; Wikipedia nunca cuenta. Con el texto guardado (`archivo`), una nota firmada por una
@@ -722,7 +748,7 @@ def leer_url(url, otra_vez=False):
         p.feed(crudo_html)
         texto = re.sub(r"\n\s*\n+", "\n\n", re.sub(r"[ \t\r\f\v]+", " ", "".join(p.partes))).strip()
         img = p.meta.get("og:image") or p.meta.get("twitter:image") or p.meta.get("twitter:image:src")
-        meta.update(titulo=html.unescape(p.meta.get("og:title") or p.titulo).strip(), fecha=FW.fecha_de(p.meta, p.ld),
+        meta.update(titulo=titular_limpio(html.unescape(p.meta.get("og:title") or p.titulo).strip(), p.meta.get("og:site_name"), url), fecha=FW.fecha_de(p.meta, p.ld),
                     og_image=urllib.parse.urljoin(url, img) if img else None, formato="html")
         open(base + ".txt", "w", encoding="utf-8").write(texto + "\n")
     meta.update(archivo=VD.rel(base + ".txt"), caracteres=len(texto), agencia=agencia_de(VD.rel(base + ".txt")))

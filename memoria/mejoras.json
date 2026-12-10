@@ -6276,7 +6276,8 @@
       "archivo": "referencias/roles/video3d-director/express.md",
       "problema": "Una escena corta (estimada ≈ 6 s) con titular y tres marcas pasó el gate con tiempos estimados y falló con la voz real (M3D4, M3D13): hubo que acortar el titular y quitar una marca después de grabar.",
       "propuesta": "Regla del modo express: en una escena de menos de 8 s estimados, a lo más un titular y dos marcas, y ningún evento con `dur` mayor que el 70 % de la escena.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m571",
@@ -6298,7 +6299,8 @@
       "archivo": "scripts/express.py",
       "problema": "Al ampliar el hecho de un sismo a dos, `evento.cuando` seguía en el segundo y un dato del primero no podía llevar `corte` (NX3 lo veía anterior al hecho); se corrigió a mano.",
       "propuesta": "`express.py evento <TRABAJO> --cuando …` que actualice solo ese campo sin pedir los demás, y decir en la guía que `cuando` es la hora del primer hecho.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m573",
@@ -6884,7 +6886,8 @@
       "problema": "Corrección y «Mejoras probadas» no revisan faltan_datos; `/tmp/v3d-cierre` es ruta fija; el digesto de CIERRES/CORRECCIÓN trae todas las cifras; express no tiene verificador de faltan_datos dentro.",
       "propuesta": "Revisar faltan_datos en esas fases, ruta por slug, digesto con solo las cifras usadas, verificador en express.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m626",
@@ -7017,7 +7020,8 @@
       "problema": "Los briefs de maqueta del video-realizador (plano.js) no traen `similares` (m587).",
       "propuesta": "El mismo aviso y una línea en su guía.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m638",
@@ -7081,7 +7085,8 @@
       "propuesta": "En el brief de la investigación: cada agente trabaja en `<TRABAJO>/_tmp/<eje>/` (o el scratchpad con el eje en la ruta), nunca en una carpeta compartida.",
       "estado": "hecha",
       "fecha_hecha": "2026-12-10",
-      "clase": "agentes-pisan-temporales"
+      "clase": "agentes-pisan-temporales",
+      "commit": "f315c4a"
     },
     {
       "id": "m643",
@@ -7115,7 +7120,8 @@
       "problema": "Una caída de red (ENOTFOUND) en la corrección tumbó el Workflow tras 2 h; el `reintento` de m589 lo reanudó bien desde la caché, pero hubo que relanzar a mano.",
       "propuesta": "Reintentar una vez dentro del Workflow un agente que falla por error de red (ENOTFOUND / Can't reach the API) antes de cortar la corrida.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m646",
@@ -7218,7 +7224,8 @@
       "problema": "preparar eligió obsidiana-2 y en el mismo aviso dijo que dentro de «desastre» rota a obsidiana-1 (la menos usada); hubo que corregir video3d.json → musica a mano",
       "propuesta": "Que preparar --musica-tema elija de verdad la pista menos usada del tema (la que nombra su propio aviso de rotación)",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m655",
@@ -7475,7 +7482,8 @@
       "problema": "Tras el retoque visual, la mejora probada del crítico sobre una pieza de mundo (techos_teja_area_max_m2) solo se pudo aplicar con aplicar --lote [{elemento: mundos.<id>.<pieza>, set}], que --help no documenta (la ayuda de --elemento habla solo de escenas).",
       "propuesta": "Documentar en --help y en flujo-video3d.md que --lote acepta elementos mundos.<mundo>.<pieza>, o un --elemento mundos.<mundo>.<pieza> directo.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m677",
@@ -7497,7 +7505,8 @@
       "archivo": "scripts/historia.py",
       "problema": "El informe de JICA sobre el flujo de 2002 en Ciudad Vieja (openjicareport.jica.go.jp) quedó fuera porque el dominio no está en OTROS_OFICIALES.",
       "propuesta": "Sumar openjicareport.jica.go.jp a OTROS_OFICIALES.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m679",
@@ -7543,7 +7552,8 @@
       "propuesta": "Directiva: cada agente escribe sus scripts en un subdirectorio propio (<scratchpad>/<rol>-<eje>/).",
       "estado": "hecha",
       "fecha_hecha": "2026-12-10",
-      "clase": "agentes-pisan-temporales"
+      "clase": "agentes-pisan-temporales",
+      "commit": "f315c4a"
     },
     {
       "id": "m683",
@@ -7580,7 +7590,8 @@
       "problema": "preparar dijo que rotaba a obsidiana-1 pero dejó obsidiana-2, y luego obsidiana-1 salió como sobreusada.",
       "propuesta": "Que el mensaje de rotación lea la pista que de verdad queda en video3d.json.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m686",
@@ -7602,7 +7613,8 @@
       "archivo": ".claude/commands/historia.md · .claude/commands/noticia-express.md",
       "problema": "El usuario pidió «en menos de un minuto» con /historia (2–3 min, 320–400 palabras); no hay forma corta y hubo que preguntar para desviar a /noticia-express.",
       "propuesta": "Que /historia detecte «menos de un minuto»/«< 60 s» en los argumentos y ofrezca /noticia-express (hecho reciente) o /sabias de entrada.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m688",
@@ -7696,7 +7708,8 @@
       "problema": "forma_relieve ofrece R5 en cuanto hay dos series de años distintos con las mismas unidades, sin mirar si el método es comparable: ENCOVI 2014 (una línea nacional) contra 2023 (líneas urbana y rural) habría salido como «mejoró o empeoró» con saltos de hasta 19 puntos por departamento que pueden ser del método.",
       "propuesta": "Pedir en la cifra un campo `comparable_con` (la serie con que el INE declara comparabilidad, con su cita) y que forma solo proponga R5 si una de las dos lo declara; si no, RL3 falla con «series de métodos distintos». Sumarlo al brief del paso 3 de /relieve.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m696",
@@ -7708,7 +7721,8 @@
       "problema": "El brief de la investigación no avisa que dos documentos oficiales del mismo día pueden diferir (presentación vs informe técnico del INE: 0.1 en 10 departamentos); el investigador eligió uno y la decisión tuvo que subir al usuario.",
       "propuesta": "Añadir al brief: «Si el informe técnico y la presentación difieren, manda el informe técnico; anota el otro valor en `nota`».",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m697",
@@ -7814,7 +7828,8 @@
       "problema": "`datos --sumar` lleva a cada parte solo las cifras; los hechos verificados (verificacion_<eje>.json) se quedan en el TRABAJO de la parte 1, así que las partes 2 y 3 no podían citar en `hechos` lo que sostiene su voz (el crítico lo marcó en las dos; se copiaron a mano). Además el puente «faltan tres» de la parte 1 necesitaba una cifra del eje de la parte 2 y se sumó a mano.",
       "propuesta": "`datos --sumar <verificacion>` en una parte de serie copia también el verificacion_<eje>.json al TRABAJO; y el digesto de una parte avisa si el puente acordado lleva una cifra que su base/datos.json no tiene.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m706",
@@ -7826,7 +7841,8 @@
       "problema": "args.serie.titulo entra en el prompt del director (SERIE): cambiar el título de la parte 3 a mitad de corrida («…cuando la ciudad se desbordó», no_afirmar) habría roto la caché de todo el Workflow; se cambió en video3d.json y serie.json y se pasó por `pistas`.",
       "propuesta": "Que el título lo lea el director de video3d.json (digesto) y no de args, o que el Workflow no meta el título en la directiva.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m707",
@@ -7851,7 +7867,8 @@
       "problema": "La previa dice «≈ 7 min» aunque la parte lleve un mundo en papel (Blender): solo el 4:5 de la parte 3 tardó 731 s y la placa de Blender 637 s.",
       "propuesta": "Calcular previa.minutos con el estilo de cada mundo (Blender ≈ 16–22 min por 45 s; three.js ≈ 1.7–2.2× la duración).",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m709",
@@ -7989,7 +8006,8 @@
       "problema": "El temario de la parte 1 (S3D8) necesita los títulos de las M partes en serie.json, que solo se escribe al preparar cada parte: hay que preparar las tres antes del Workflow de la parte 1 (el digesto lo avisa), y el `puente` acordado no queda en serie.json.",
       "propuesta": "Un `video3d.py serie <slug> --plan plan.json` (título de la serie y, por parte, título, lo nuevo y el puente) que deje el plan entero antes de preparar; `preparar --serie` solo llena trabajo y slug.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m721",
@@ -8022,7 +8040,8 @@
       "archivo": "scripts/fuentes.py",
       "problema": "dialogos.org.gt (Observatorio de la Violencia, la única tabla de tasas de homicidio por departamento) sale «NO CUENTA» en historia.py leer; se declaró como dominio propio del trabajo para poder usarla",
       "propuesta": "Añadir Diálogos a la lista de observatorios/centros de datos que cuentan como fuente primaria de sus propias tablas",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m724",
@@ -8048,7 +8067,8 @@
       "problema": "--musica-tema crimen no trae paleta: preparar falla con «falta la paleta» aunque la guía dice que --musica-tema trae la suya",
       "propuesta": "Dar paleta a crimen en el mapa de temas (p. ej. terracota u obsidiana) o decir en el error qué temas no la traen",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m726",
@@ -8131,7 +8151,8 @@
       "problema": "Una cifra que una fuente da como una_fuente (1,153 ha, informe USAC 2010) entró en datos.json aunque el otro eje tenía la misma magnitud en_disputa (1,017 · 1,044 · 1,173 ha); la voz la decía exacta hasta que la sesión lo vio en el storyboard.",
       "propuesta": "Que `datos --sumar` avise cuando una cifra que entra mide lo mismo (concepto y unidad) que otra que quedó fuera por en_disputa, y que el director la reciba marcada como «en disputa en otro eje».",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m733",
@@ -8246,7 +8267,8 @@
       "archivo": "scripts/historia.py",
       "problema": "itu.int (la UIT, agencia de la ONU) salía «NO CUENTA» en historia.py leer; hubo que declararla como dominio propio del TRABAJO para que respaldara el «99 %» de los cables submarinos",
       "propuesta": "Sumar itu.int (y datahub.itu.int) a la lista de organismos oficiales de historia.py; evaluar gsma.com como fuente de la industria móvil (sus estimaciones, atribuidas)",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m743",
@@ -8257,7 +8279,8 @@
       "archivo": "scripts/historia.py",
       "problema": "TeleGeography (submarinecablemap.com, la referencia mundial de cables submarinos) no cuenta como fuente: se declaró como dominio propio aunque no es la empresa del video",
       "propuesta": "Una clase «referencia técnica» para bases como TeleGeography, PeeringDB o PCH, que cuente como fuente primaria de su dato (aterrizajes, años, largos)",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m744",
@@ -8370,7 +8393,8 @@
       "problema": "En dos mundos esquema (meseta-alta, fondo-mar) el ambiente automático «no cupo nada»: esos mundos salieron sin ambiente y el crítico pidió más vida.",
       "propuesta": "Que el director reciba ese aviso antes de la voz (en `storyboard` o `guion --check`) y declare la pieza `ambiente` con su centro y radio, en vez de enterarse en `tiempos`.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m753",
@@ -8489,7 +8513,8 @@
       "problema": "El director planeó dos mundos (periferico y defensa: la moto y el Yaris lado a lado con su regla), pero el guion salió con un solo tramo; el retorno seguía listando «defensa» en mundos sin decir que se cayó.",
       "propuesta": "En el retorno, marcar los mundos sin tramo en el guion (mundos_sin_usar) para que la sesión se lo diga al usuario antes de elegir el cierre.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m763",
@@ -8659,7 +8684,8 @@
       "problema": "`preparar --musica-tema sociedad` falló con «falta la paleta»: el tema sociedad no trae paleta propia, a diferencia de otros temas.",
       "propuesta": "Darle a «sociedad» una paleta por defecto en MUSICA_TEMAS, o que el error nombre las paletas sugeridas para ese tema.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m777",
@@ -8672,7 +8698,8 @@
       "propuesta": "Que cada verificador nombre sus archivos de trabajo con su eje (p. ej. _trabajo_<eje>.json).",
       "estado": "hecha",
       "fecha_hecha": "2026-12-10",
-      "clase": "agentes-pisan-temporales"
+      "clase": "agentes-pisan-temporales",
+      "commit": "f315c4a"
     },
     {
       "id": "m778",
@@ -8697,7 +8724,8 @@
       "problema": "El deshacer de aplicar (elemento, --borrar, --sugerir bucle, --insertar) restaura locucion.json, tiempos.json y maqueta.json volviendo a correr los gates; si el guion de antes ya fallaba un gate (C3D9 tras bajar el tope a 180 s), guion --check no reescribe locucion.json y el TRABAJO queda desalineado (le pasó a la parte 2 de la capital con el primer --eliminar).",
       "propuesta": "Que todos los caminos de aplicar guarden copia de locucion/tiempos/maqueta/modulos antes de escribir y la restauren al deshacer, como ya hace aplicar_eliminar.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m780",
@@ -8786,7 +8814,8 @@
       "archivo": "scripts/express.py",
       "problema": "`leer` guarda el titular con el sufijo del sitio («Suspenden la devolución de finca a Giammattei | Diario de Centro América»); MV4 exige que el recorte use ese titular literal, así que el recorte sale con el sufijo o el realizador tiene que pasarlo a extracto entre comillas.",
       "propuesta": "Al guardar el titular en `leer`, quitar el sufijo « | <nombre del medio>» o « - <medio>» cuando coincide con el nombre del sitio (og:site_name), y que MV4 compare contra el titular limpio.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m787",
@@ -8870,7 +8899,8 @@
       "problema": "El trébol en época hoy sale por defecto con el manto de pasto que tapa las calles de OSM, la forma que dejaba parches y serrucho.",
       "propuesta": "Que el director use recorte_vias: true (y carros_tamano ≈ 1.6 si la cámara va a más de 200 m) en todo trébol de época hoy, o que recorte_vias pase a ser el defecto.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m794",
@@ -9050,7 +9080,8 @@
       "problema": "`aplicar --voz` no puede editar el texto de la invitación del cierre (SE9/S3D); hubo que reanudar el Workflow con correcciones_texto para cambiar una palabra no verificada.",
       "propuesta": "aplicar --elemento invitacion --set texto=… con los mismos gates.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m809",
@@ -9096,7 +9127,8 @@
       "archivo": "scripts/fuentes.py",
       "problema": "AP (apnews.com) y Star Tribune no están en la lista de medios: el verificador no pudo usarlos como segundo grupo.",
       "propuesta": "sumarlos con su grupo.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m813",
@@ -9306,7 +9338,8 @@
       "problema": "/tmp/v3d-digesto-<slug>.md es uno solo para todos los modos del digesto.",
       "propuesta": "El modo en el nombre y dentro del TRABAJO.",
       "estado": "hecha",
-      "fecha_hecha": "2026-12-10"
+      "fecha_hecha": "2026-12-10",
+      "commit": "f315c4a"
     },
     {
       "id": "m830",

@@ -561,6 +561,18 @@ def cmd_evento(a):
         print("ERROR: no existe %s (python3 scripts/video3d.py preparar <slug> --modo express …; en la mesa, python3 "
               "scripts/express_historia.py preparar <slug> --tema …)" % a.trabajo, file=sys.stderr)
         return 2
+    # m572: con el evento ya escrito, --cuando solo cambia la hora (al ampliar el hecho a dos sismos, `cuando` es la del
+    # PRIMERO: si no, un dato del primero no puede llevar `corte` y NX3 lo ve anterior al hecho)
+    if os.path.exists(ruta) and a.cuando and not (a.tipo or a.que or a.donde):
+        if not hora(a.cuando):
+            print("ERROR: --cuando es AAAA-MM-DDTHH:MM (hora de Guatemala)", file=sys.stderr)
+            return 2
+        E = evento(trabajo)
+        antes = E.get("cuando")
+        E["cuando"] = a.cuando
+        escribir(ruta, E)
+        print("→ %s · cuando: %s → %s (lo demás, como estaba)" % (rel(ruta), antes, a.cuando))
+        return 0
     faltan = [k for k in ("tipo", "que", "cuando", "donde") if not getattr(a, k)]
     if faltan:
         print("ERROR: evento: faltan --%s" % ", --".join(faltan), file=sys.stderr)

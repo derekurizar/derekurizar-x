@@ -11,6 +11,7 @@
   m726   W18 de check_workflows: un backtick dentro de una cadena dentro de ${…} (la directiva de serie de video3d.js)
 Uso: python3 scripts/pruebas/registro_mejoras.py · exit 0 ok · 1 falla
 """
+import argparse
 import contextlib
 import io
 import json
@@ -90,6 +91,28 @@ import validate as VA  # noqa: E402
 ok(VA.FLUJOS_MEJORA is MC.FLUJOS, "validate M11 usa la lista de mejoras_comun")
 ok('"hipotesis"' in open(os.path.join(RAIZ, "scripts", "validate.py"), encoding="utf-8").read().split("M21 videos3d[%d] modo")[0][-200:], "m784: M21 admite el modo hipotesis")
 
+# m678, m723, m742, m743, m812: fuentes que había que declarar a mano
+import historia as HI  # noqa: E402
+ok(HI.clasificar_dominio("https://openjicareport.jica.go.jp/pdf/x.pdf")[0] == "oficial" and HI.clasificar_dominio("https://datahub.itu.int/data/")[0] == "oficial",
+   "m678, m742: JICA y la UIT cuentan como oficiales")
+ok(HI.clasificar_dominio("https://dialogos.org.gt/x")[0] == "academica" and HI.clasificar_dominio("https://www.submarinecablemap.com/")[0] == "academica",
+   "m723, m743: Diálogos y las referencias técnicas son fuente primaria de su tabla")
+ok(HI.clasificar_dominio("https://www.startribune.com/x")[0] == "medio" and HI.clasificar_dominio("https://un-blog-cualquiera.com/x")[0] is None, "m812 y el negativo de siempre")
+
+# m786: el titular guardado va sin el nombre del sitio; m572: `evento --cuando` solo cambia la hora
+ok(HI.titular_limpio("Suspenden la devolución de finca a Giammattei | Diario de Centro América", "Diario de Centro América", "https://dca.gob.gt/x") == "Suspenden la devolución de finca a Giammattei"
+   and HI.titular_limpio("Capturan a exministro - Prensa Libre", None, "https://www.prensalibre.com/x") == "Capturan a exministro", "m786: sin el sufijo del sitio")
+ok(HI.titular_limpio("Guatemala - México: la frontera que nadie vigila", None, "https://www.prensalibre.com/x") == "Guatemala - México: la frontera que nadie vigila",
+   "m786 (negativo): una raya que es del titular no se toca")
+import express as NX  # noqa: E402
+Te = os.path.join(TMP, "evento")
+os.makedirs(Te)
+json.dump({"tipo": "sismo", "que": "x", "cuando": "2026-12-01T10:00", "donde": {"nombre": "Tiquisate"}, "inicio": "2026-12-01T10:30"}, open(os.path.join(Te, "evento.json"), "w", encoding="utf-8"))
+rc, sal = correr(NX.cmd_evento, argparse.Namespace(trabajo=Te, check=False, tipo=None, que=None, cuando="2026-12-01T09:40", donde=None, depto=None, lon=None, lat=None, en_obra=False))
+ev = json.load(open(os.path.join(Te, "evento.json"), encoding="utf-8"))
+ok(rc == 0 and ev["cuando"] == "2026-12-01T09:40" and ev["que"] == "x" and ev["donde"]["nombre"] == "Tiquisate", "m572: evento --cuando cambia solo la hora: %s" % sal)
+ok(correr(NX.cmd_evento, argparse.Namespace(trabajo=Te, check=False, tipo=None, que=None, cuando="ayer", donde=None, depto=None, lon=None, lat=None, en_obra=False))[0] == 2, "m572 (negativo): una hora mal escrita")
+
 # m555: metros frente a millones
 vals = lambda t: sorted({round(v) for v, _ in VM.numeros(t)})  # noqa: E731
 ok(163 in vals("La presa mide 163 m de alto") and 163000000 not in vals("La presa mide 163 m de alto"), "m555: «163 m» son metros: %s" % vals("La presa mide 163 m de alto"))
@@ -100,7 +123,6 @@ ok(not VM.sueltos("La presa mide 163 m de alto.", [163.0]), "m555: `sueltos` ya 
 ok(VM.sueltos("La obra costó Q163 m.", [163.0]), "m555 (negativo): «Q163 m» sin respaldo de 163 millones sigue suelto")
 
 # m787: `elegir` anota quién eligió el gancho y el cierre sin tocar el texto
-import argparse  # noqa: E402
 import video as VD  # noqa: E402
 T = os.path.join(TMP, "elegir")
 os.makedirs(T)

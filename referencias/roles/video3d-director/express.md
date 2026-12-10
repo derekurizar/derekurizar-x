@@ -43,6 +43,11 @@ la información **validada**. Aquí la velocidad sale de **no diseñar ni constr
   4. **Qué sigue o qué hacer**: lo que la autoridad pidió o el siguiente paso (sanción, audiencia, monitoreo), verificado.
   5. **Cierre**: la consecuencia para quien mira (F1–F9); `final` ≤ 160 caracteres; sin anunciar el final.
   Sin promesa: en ≤ 60 s el gancho es la pregunta y el video la responde.
+- **Una escena corta lleva poco** (m570): en una escena de menos de 8 s estimados, a lo más un titular y dos marcas, y
+  ningún evento con `dur` mayor que el 70 % de la escena. Con la voz real esas escenas se acortan y lo que entraba justo
+  falla M3D4 o M3D13 (`guion --check --margen` lo dice antes: VOZ±).
+- `evento.cuando` es la hora del **primer** hecho: si la noticia crece a dos (un segundo sismo), corrígela con
+  `python3 scripts/express.py evento <TRABAJO> --cuando AAAA-MM-DDTHH:MM` (cambia solo eso; m572).
 - **Tres pasadas, una por directiva** (m588): «MODO GUION EXPRESS» escribe solo el guion (la escena 1 es el gancho que
   mejor cumple R1–R15) y NO toca `ganchos.json` ni `cierres.json`; en cuanto vuelve, «MODO GANCHOS EXPRESS» y «MODO
   CIERRES EXPRESS» corren a la vez que el crítico, y **ninguno de los dos toca `guion.json`**.
