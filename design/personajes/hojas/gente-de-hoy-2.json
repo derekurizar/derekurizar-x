@@ -1,0 +1,13 @@
+{
+  "titulo": "Personajes 3D · más mujeres y hombres de hoy",
+  "sub": "Doce personajes más por papel: seis mujeres y seis hombres. Con los quince anteriores, la gente de hoy suma veintisiete. La ropa con tinte y el tono de piel cambian por instancia.",
+  "columnas": 2,
+  "tiras": [
+    {"rotulo": "Mujeres · de frente", "figuras": ["vecina_urbana", "ejecutiva", "doctora", "universitaria", "comerciante", "campesina"], "vista": "frente", "paso": 0.9},
+    {"rotulo": "Mujeres · de espalda", "figuras": ["vecina_urbana", "ejecutiva", "doctora", "universitaria", "comerciante", "campesina"], "vista": "espalda", "paso": 0.9},
+    {"rotulo": "Mujeres · de cerca", "figuras": ["vecina_urbana", "ejecutiva", "campesina"], "vista": "frente", "paso": 0.75, "cerca": {"centro": 1.26, "ext": 0.95}},
+    {"rotulo": "Hombres · de frente", "figuras": ["joven_urbano", "ejecutivo", "mecanico", "vendedor_ambulante", "pescador", "universitario"], "vista": "frente", "paso": 0.9},
+    {"rotulo": "Hombres · de espalda", "figuras": ["joven_urbano", "ejecutivo", "mecanico", "vendedor_ambulante", "pescador", "universitario"], "vista": "espalda", "paso": 0.9},
+    {"rotulo": "Hombres · de cerca", "figuras": ["ejecutivo", "mecanico", "pescador"], "vista": "frente", "paso": 0.75, "cerca": {"centro": 1.3, "ext": 0.95}}
+  ]
+}

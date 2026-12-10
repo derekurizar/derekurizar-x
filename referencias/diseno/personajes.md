@@ -26,16 +26,19 @@ personajes llevan **rostro mínimo** (lo eligió con la hoja piloto).
 Lo dice siempre `design/personajes/reparto.json` (o `python3 scripts/maqueta3d.py catalogo --para sesion`); cada ola
 tiene su hoja en `design/personajes/hojas/`. Hechos (2026-12-10):
 
-- **Gente de hoy por papel:** oficina, escuela, salud, campo, obra, transporte, mercado, tortillería, niñez y vejez.
+- **Gente de hoy por papel (27):** oficina y empresa, escuela y universidad, salud, campo, pesca, obra, taller,
+  transporte, mercado, tienda, venta ambulante, tortillería, calle, niñez y vejez; mujeres y hombres.
 - **Pueblos con su traje de diario verificado:** Nebaj, Santiago Atitlán, Chichicastenango, Cobán y San Juan
-  Sacatepéquez (mujer) y Todos Santos Cuchumatán (hombre).
+  Sacatepéquez (mujer) y Todos Santos Cuchumatán (hombre). Con traje «parcial» por decisión del usuario (P3): las mujeres de
+  Sololá y de Quetzaltenango.
 - **Mayas del Clásico:** gobernante, escriba, guerrero, jugador de pelota, tejedora y cargador.
 - **Animales:** domésticos genéricos (perro, vaca, caballo, mula, cerdo, gallina) y silvestres con ficha (jaguar, tapir,
   guacamaya roja, tucán real, pavo ocelado).
 
-**Investigados y NO dibujados** (su ficha quedó «parcial»; está en `trajes/` con lo que falta): las mujeres de Sololá y de
-Quetzaltenango, el milpero maya (su herramienta no tiene evidencia del Clásico) y el venado cola blanca (sin altura a la
+**Investigados y NO dibujados** (su ficha quedó «parcial»; está en `trajes/` con lo que falta): el milpero maya (su herramienta no tiene evidencia del Clásico) y el venado cola blanca (sin altura a la
 cruz confiable para Mesoamérica). Por hacer: garífuna y xinka, hombres de otros pueblos, históricos.
+
+Las hojas vigentes son las más recientes de cada ola (usuario, 2026-12-10); del piloto, la v2.
 
 ## Reglas
 
@@ -46,7 +49,10 @@ cruz confiable para Mesoamérica). Por hacer: garífuna y xinka, hombres de otro
 - **P3 · Un traje se dibuja solo verificado.** Lo que se dibuja se afirma. Un personaje de `pueblo` o `maya_clasico`
   lleva `personaje.traje`, y esa ficha (`design/personajes/trajes/<id>.json`) trae cada pieza con ≥ 2 evidencias de
   fuentes distintas (un museo o una fuente académica con su cita literal, y una foto con licencia donde la pieza se ve) y
-  `estado: "verificada"`. Lo que quedó en `no_verificado` no se dibuja. `personajes.py trajes --check` lo exige.
+  `estado: "verificada"`. Lo que quedó en `no_verificado` no se dibuja. `personajes.py trajes --check` lo exige. Un traje
+  «parcial» se dibuja **solo si el usuario lo decide** para ese personaje: la ficha del personaje lo dice en
+  `personaje.parcial_aprobado` (quién, cuándo y qué va genérico) y lo no verificado sigue sin dibujarse o va genérico y
+  sin afirmar (usuario, 2026-12-10: Sololá y Quetzaltenango «no los dejes fuera»).
 - **P4 · Un traje, su pueblo.** El personaje con el traje de un pueblo aparece solo cuando la voz o el lugar son ese
   pueblo (`personaje.solo_si`): se trata como un geodato. Para gente sin pueblo dicho, los personajes por papel.
 - **P5 · De diario, no de fiesta**, salvo que el personaje diga otra cosa en su nombre: lo ceremonial se verifica y se

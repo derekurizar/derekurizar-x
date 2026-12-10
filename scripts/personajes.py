@@ -12,7 +12,8 @@ los kits de video/maqueta/kits/ (forma, tela, figura, fauna). Guía: referencias
       Una figura es «tipo», «tipo@vista», «tipo@vista:pose» o «tipo#piel» (vista: frente, espalda, perfil; piel 0–5).
   personajes.py trajes [--check]
       Los trajes de design/personajes/trajes/: cada pieza con ≥ 2 evidencias de fuentes distintas (url + cita o foto con
-      licencia). --check sale 1 si un personaje pide un traje que no está «verificada».
+      licencia). --check sale 1 si un personaje pide un traje que no está «verificada» (uno «parcial» pasa solo con la
+      decisión del usuario escrita en `personaje.parcial_aprobado`).
   personajes.py reparto [--check]
       Escribe design/personajes/reparto.json (el índice: tipo, grupo, traje, qué lleva) desde las fichas; es el único
       que lo escribe. --check sale 1 si no está al día.
@@ -302,8 +303,11 @@ def cmd_trajes(a):
             print("    - " + x)
         if usan:
             fallas += ff
-            if est != "verificada":
-                fallas.append("trajes/%s.json: está «%s» y lo usa %s: un traje se dibuja solo «verificada»" % (tid, est, ", ".join(usan)))
+            # un traje «parcial» se dibuja solo si el usuario lo aprobó para ese personaje (`personaje.parcial_aprobado`: quién,
+            # cuándo y qué se dibuja genérico): la decisión queda escrita en la ficha del personaje
+            sin = [k for k in usan if not (est == "parcial" and isinstance(P[k]["personaje"].get("parcial_aprobado"), str) and len(P[k]["personaje"]["parcial_aprobado"]) >= 20)]
+            if est != "verificada" and sin:
+                fallas.append("trajes/%s.json: está «%s» y lo usa %s: un traje se dibuja «verificada», o «parcial» con `personaje.parcial_aprobado` (la decisión del usuario, escrita)" % (tid, est, ", ".join(sin)))
     for k, f in sorted(P.items()):
         tr = f["personaje"].get("traje")
         if tr and tr not in T:
@@ -333,6 +337,8 @@ def reparto():
             fila["estado"] = tr.get("estado")
         if pj.get("solo_si"):
             fila["solo_si"] = pj["solo_si"]
+        if pj.get("parcial_aprobado"):
+            fila["parcial_aprobado"] = pj["parcial_aprobado"]
         filas.append(fila)
     return {"version": 1, "nota": "Lo escribe SOLO `python3 scripts/personajes.py reparto` desde las fichas video/maqueta/objetos/<tipo>.json "
                                   "(campo `personaje`) y los trajes de design/personajes/trajes/. Guía: referencias/diseno/personajes.md.",

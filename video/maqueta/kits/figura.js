@@ -212,7 +212,7 @@
       for (const [s, sg] of LADOS) {
         const z = sg * HZ;
         if (manga === "sin") continue;
-        const hm = h + 0.003, yM = manga === "corta" ? 1.2 : CODO - 0.01;
+        const hm = h + 0.003, yM = manga === "corta" ? 1.2 : manga === "codo" ? CODO + 0.03 : CODO - 0.01;
         tela(Object.assign({}, p, { motivo: p.motivo_manga || p.motivo }), entre(aBrazo(cu, z, hm), yM, 1.443), "brazo_" + s, { tapa1: true });
         if (manga === "larga") tela(Object.assign({}, p, { motivo: p.motivo_manga || p.motivo }), entre(aAnte(cu, z, hm), MUNECA + 0.03, CODO + 0.012), "antebrazo_" + s);
         if (!p.motivo) { const yR = manga === "corta" ? yM : MUNECA + 0.03, A2 = manga === "corta" ? aBrazo(cu, z, hm + 0.004) : aAnte(cu, z, hm + 0.004);   // el ribete de la manga

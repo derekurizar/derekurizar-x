@@ -51,6 +51,20 @@
    ]
   },
   {
+   "tipo": "campesina",
+   "grupo": "ladino_mestizo",
+   "cuando": "una mujer del campo, de sombrero, blusa y falda larga: la milpa, la cosecha, el corte de café, la vida rural",
+   "alto_m": 1.62,
+   "contiene": [
+    "sombrero de palma",
+    "blusa de manga larga",
+    "falda larga",
+    "delantal de cintura",
+    "botas de hule",
+    "trenza"
+   ]
+  },
+  {
    "tipo": "campesino",
    "grupo": "ladino_mestizo",
    "cuando": "un campesino de sombrero de palma, camisa arremangada y botas de hule: la milpa, la cosecha, el campo",
@@ -61,6 +75,57 @@
     "pantalón de lona con cinturón",
     "botas de hule",
     "morral al costado"
+   ]
+  },
+  {
+   "tipo": "comerciante",
+   "grupo": "ladino_mestizo",
+   "cuando": "una comerciante de tienda o de puesto, con delantal de cintura: la tienda de barrio, el comercio, el precio",
+   "alto_m": 1.5,
+   "contiene": [
+    "blusa de manga corta",
+    "pantalón",
+    "delantal corto de cintura con bolsa",
+    "cola de caballo",
+    "tenis"
+   ]
+  },
+  {
+   "tipo": "doctora",
+   "grupo": "ladino_mestizo",
+   "cuando": "una médica de bata blanca con estetoscopio: el hospital, la consulta, la salud pública",
+   "alto_m": 1.56,
+   "contiene": [
+    "bata blanca hasta el muslo",
+    "blusa y pantalón",
+    "estetoscopio",
+    "cola de caballo",
+    "zapatos"
+   ]
+  },
+  {
+   "tipo": "ejecutiva",
+   "grupo": "ladino_mestizo",
+   "cuando": "una mujer de saco y pantalón de vestir: la empresa, el banco, la gerencia, el Congreso, la funcionaria",
+   "alto_m": 1.56,
+   "contiene": [
+    "saco de vestir",
+    "blusa clara",
+    "pantalón de vestir",
+    "moño",
+    "zapatos bajos"
+   ]
+  },
+  {
+   "tipo": "ejecutivo",
+   "grupo": "ladino_mestizo",
+   "cuando": "un hombre de traje y corbata: la empresa, el banco, el ministro, el diputado, el empresario",
+   "alto_m": 1.67,
+   "contiene": [
+    "saco y pantalón de traje",
+    "camisa clara",
+    "corbata",
+    "zapatos de vestir"
    ]
   },
   {
@@ -89,6 +154,18 @@
    ]
   },
   {
+   "tipo": "joven_urbano",
+   "grupo": "ladino_mestizo",
+   "cuando": "un joven de playera, pantalón de lona, gorra y tenis: la juventud, el barrio, la migración, el primer empleo",
+   "alto_m": 1.7,
+   "contiene": [
+    "gorra con visera",
+    "playera",
+    "pantalón de lona",
+    "tenis"
+   ]
+  },
+  {
    "tipo": "maestra",
    "grupo": "ladino_mestizo",
    "cuando": "una maestra de blusa y falda con lentes: la escuela, el aula, el magisterio",
@@ -99,6 +176,17 @@
     "lentes",
     "moño",
     "zapatos bajos"
+   ]
+  },
+  {
+   "tipo": "mecanico",
+   "grupo": "ladino_mestizo",
+   "cuando": "un mecánico de overol y gorra: el taller, el oficio, el transporte, el trabajo por cuenta propia",
+   "alto_m": 1.7,
+   "contiene": [
+    "overol de una pieza",
+    "gorra",
+    "botas de trabajo"
    ]
   },
   {
@@ -152,6 +240,18 @@
    ]
   },
   {
+   "tipo": "pescador",
+   "grupo": "ladino_mestizo",
+   "cuando": "un pescador de sombrero, camisa y pantalón corto, descalzo: la pesca artesanal, el lago, la costa, el río",
+   "alto_m": 1.75,
+   "contiene": [
+    "sombrero de palma",
+    "camisa de manga corta",
+    "pantalón corto",
+    "descalzo"
+   ]
+  },
+  {
    "tipo": "piloto_bus",
    "grupo": "ladino_mestizo",
    "cuando": "un piloto de bus de camisa y gorra: el transporte, la camioneta, el pasaje, la extorsión al transporte",
@@ -177,6 +277,44 @@
    ]
   },
   {
+   "tipo": "universitaria",
+   "grupo": "ladino_mestizo",
+   "cuando": "una estudiante universitaria o joven de playera, pantalón de lona y mochila: la universidad, la juventud, el primer empleo",
+   "alto_m": 1.56,
+   "contiene": [
+    "playera",
+    "pantalón de lona",
+    "mochila a la espalda",
+    "pelo largo suelto",
+    "tenis"
+   ]
+  },
+  {
+   "tipo": "universitario",
+   "grupo": "ladino_mestizo",
+   "cuando": "un estudiante universitario de sudadera, pantalón de lona y mochila: la universidad, la juventud, la protesta",
+   "alto_m": 1.67,
+   "contiene": [
+    "sudadera de manga larga",
+    "pantalón de lona",
+    "mochila a la espalda",
+    "tenis"
+   ]
+  },
+  {
+   "tipo": "vecina_urbana",
+   "grupo": "ladino_mestizo",
+   "cuando": "una mujer de ciudad o de pueblo, de blusa y pantalón de lona: la calle, el barrio, la fila, el bus",
+   "alto_m": 1.55,
+   "contiene": [
+    "blusa de manga corta",
+    "pantalón de lona",
+    "pelo largo suelto",
+    "bolso en bandolera",
+    "tenis"
+   ]
+  },
+  {
    "tipo": "vecino_urbano",
    "grupo": "ladino_mestizo",
    "cuando": "un hombre de ciudad o de pueblo, de camisa y pantalón, con las poses de persona: camina, habla, se sienta, atiende",
@@ -187,6 +325,19 @@
     "zapatos",
     "pelo corto",
     "manos con pulgar y orejas"
+   ]
+  },
+  {
+   "tipo": "vendedor_ambulante",
+   "grupo": "ladino_mestizo",
+   "cuando": "un vendedor ambulante con su morral y su gorra: la venta en la calle, la economía informal, el mercado",
+   "alto_m": 1.68,
+   "contiene": [
+    "gorra",
+    "camisa de manga corta",
+    "pantalón de lona",
+    "morral cruzado",
+    "tenis"
    ]
   },
   {
@@ -253,6 +404,23 @@
    "solo_si": "la voz o el lugar son Santa María Nebaj o el área ixil"
   },
   {
+   "tipo": "quetzaltenango_mujer",
+   "grupo": "pueblo",
+   "cuando": "una mujer k'iche' de Quetzaltenango con su traje; solo cuando la voz o el lugar son Quetzaltenango",
+   "alto_m": 1.55,
+   "contiene": [
+    "huipil crema de tres lienzos con randas y brocado amarillo y morado",
+    "cuello cuadrado con tira de rosas y hombros de terciopelo azul",
+    "corte plegado negro con jaspe claro y randa al frente",
+    "sandalias"
+   ],
+   "traje": "quetzaltenango_mujer",
+   "titulo": "Mujer k'iche' de Quetzaltenango (Xela)",
+   "estado": "parcial",
+   "solo_si": "la voz o el lugar son Quetzaltenango",
+   "parcial_aprobado": "Usuario, 2026-12-10: «no los dejes fuera». El huipil y el corte están descritos por museo con piezas de 1950–1970 (el huipil de diario de hoy no está claro); la faja queda oculta y no se dibuja; calzado y peinado, genéricos."
+  },
+  {
    "tipo": "san_juan_sacatepequez_mujer",
    "grupo": "pueblo",
    "cuando": "una mujer kaqchikel de San Juan Sacatepéquez con su traje de diario; solo cuando la voz o el lugar son San Juan",
@@ -285,6 +453,23 @@
    "titulo": "Mujer tz'utujil de Santiago Atitlán (Sololá)",
    "estado": "verificada",
    "solo_si": "la voz o el lugar son Santiago Atitlán"
+  },
+  {
+   "tipo": "solola_mujer",
+   "grupo": "pueblo",
+   "cuando": "una mujer kaqchikel de Sololá con su traje de diario; solo cuando la voz o el lugar son Sololá",
+   "alto_m": 1.55,
+   "contiene": [
+    "huipil oscuro de mangas al codo con hileras de bloques brocados arriba",
+    "corte azul marino de franjas de jaspe con randa",
+    "faja brocada de un palmo",
+    "sandalias"
+   ],
+   "traje": "solola_mujer",
+   "titulo": "Mujer kaqchikel de Sololá (cabecera, Sololá)",
+   "estado": "parcial",
+   "solo_si": "la voz o el lugar son Sololá",
+   "parcial_aprobado": "Usuario, 2026-12-10: «no los dejes fuera». El huipil tiene procedencia en Sololá; el corte y la faja se dibujan según fichas de museo que dicen «departamento de Sololá» sin nombrar el pueblo; calzado y peinado, genéricos."
   },
   {
    "tipo": "todos_santos_hombre",
