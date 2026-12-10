@@ -1,0 +1,75 @@
+{
+  "tipo": "san_juan_atitan_hombre",
+  "clase": "objeto",
+  "cuando": "un hombre mam de San Juan Atitán con su traje de diario; solo cuando la voz o el lugar son San Juan Atitán",
+  "parametros": {},
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.73
+  },
+  "ejemplo": {
+    "objeto": "san_juan_atitan_hombre"
+  },
+  "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Su traje, design/personajes/trajes/san_juan_atitan_hombre.json, quedó «parcial» y se dibuja por decisión del usuario (`personaje.parcial_aprobado`): lo que tiene evidencia se dibuja según ella y la pieza sin foto libre, con la descripción de los museos. Cuerpo y poses del kit figura; la piel, el tercer color de la instancia.",
+  "nivel": "objeto",
+  "contiene": [
+    "capixay de lana café oscuro abierto a los costados, con fleco y mangas falsas",
+    "camisa roja de rayas blancas con brocado en codo y puño",
+    "pantalón blanco a media pantorrilla",
+    "faja roja ancha",
+    "sombrero de paja con cinta negra y ribete fucsia",
+    "morral cruzado y sandalias con talonera"
+  ],
+  "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+  "gente": true,
+  "distancia_m": [
+    3,
+    40
+  ],
+  "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+  ],
+  "usa": [
+    "persona",
+    "bicicleta"
+  ],
+  "kits": [
+    "forma",
+    "tela",
+    "figura"
+  ],
+  "personaje": {
+    "grupo": "pueblo",
+    "traje": "san_juan_atitan_hombre",
+    "solo_si": "la voz o el lugar son San Juan Atitán (Huehuetenango)",
+    "parcial_aprobado": "Usuario, 2026-12-10: dibujarlo con el criterio de Sololá. No hay foto libre del capixay; se modela con la descripción del Penn Museum y del Museo Ixchel (su color exacto de hoy no está verificado: va café oscuro)."
+  }
+}

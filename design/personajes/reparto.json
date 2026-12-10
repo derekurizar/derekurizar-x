@@ -404,6 +404,23 @@
    "solo_si": "la voz o el lugar son Santa María Nebaj o el área ixil"
   },
   {
+   "tipo": "patzun_mujer",
+   "grupo": "pueblo",
+   "cuando": "una mujer kaqchikel de Patzún (Chimaltenango) con su traje de diario; solo cuando la voz o el lugar son Patzún",
+   "alto_m": 1.55,
+   "contiene": [
+    "huipil rojo de listas finas con randa al centro y flores rosadas al cuello",
+    "corte negro de cuadrícula de hilos blancos",
+    "faja roja angosta con brocado geométrico",
+    "trenza y sandalias"
+   ],
+   "traje": "patzun_mujer",
+   "titulo": "Mujer kaqchikel de Patzún (Chimaltenango)",
+   "estado": "parcial",
+   "solo_si": "la voz o el lugar son Patzún (Chimaltenango)",
+   "parcial_aprobado": "Usuario, 2026-12-10: dibujarlo con el criterio de Sololá. Solo falta una foto libre de la faja; se modela con la descripción concordante del Museo Ixchel y el Penn Museum. Calzado y peinado, genéricos."
+  },
+  {
    "tipo": "quetzaltenango_mujer",
    "grupo": "pueblo",
    "cuando": "una mujer k'iche' de Quetzaltenango con su traje; solo cuando la voz o el lugar son Quetzaltenango",
@@ -436,6 +453,25 @@
    "titulo": "Mujer kaqchikel de San Antonio Aguas Calientes (Sacatepéquez)",
    "estado": "verificada",
    "solo_si": "la voz o el lugar son San Antonio Aguas Calientes (Sacatepéquez)"
+  },
+  {
+   "tipo": "san_juan_atitan_hombre",
+   "grupo": "pueblo",
+   "cuando": "un hombre mam de San Juan Atitán con su traje de diario; solo cuando la voz o el lugar son San Juan Atitán",
+   "alto_m": 1.73,
+   "contiene": [
+    "capixay de lana café oscuro abierto a los costados, con fleco y mangas falsas",
+    "camisa roja de rayas blancas con brocado en codo y puño",
+    "pantalón blanco a media pantorrilla",
+    "faja roja ancha",
+    "sombrero de paja con cinta negra y ribete fucsia",
+    "morral cruzado y sandalias con talonera"
+   ],
+   "traje": "san_juan_atitan_hombre",
+   "titulo": "Hombre mam de San Juan Atitán (Huehuetenango)",
+   "estado": "parcial",
+   "solo_si": "la voz o el lugar son San Juan Atitán (Huehuetenango)",
+   "parcial_aprobado": "Usuario, 2026-12-10: dibujarlo con el criterio de Sololá. No hay foto libre del capixay; se modela con la descripción del Penn Museum y del Museo Ixchel (su color exacto de hoy no está verificado: va café oscuro)."
   },
   {
    "tipo": "san_juan_sacatepequez_mujer",
