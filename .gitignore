@@ -72,6 +72,10 @@ sesiones/_fixture_youtube/trabajo/
 sesiones/_fixture_youtube/salida/
 !sesiones/_fixture_video3d/
 sesiones/_fixture_video3d/trabajo/
+!sesiones/_fixture_relieve/
+sesiones/_fixture_relieve/trabajo/
+!sesiones/_fixture_express/
+sesiones/_fixture_express/trabajo/
 !sesiones/_fixture_agenda/
 sesiones/_fixture_agenda/salida/
 # la mesa de archivo congelada (scripts/pruebas/mesa_congelada.py): escenas, planos y fichas sin render ni imágenes; se rehace con --congelar

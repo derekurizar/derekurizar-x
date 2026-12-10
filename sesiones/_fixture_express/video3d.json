@@ -1,0 +1,14 @@
+{
+  "tipo": "video3d",
+  "slug": "fixture-express",
+  "tema": "Maqueta de prueba de /noticia-express (la alerta del 2026-12-05 sobre la plantilla «alerta»)",
+  "fecha": "2026-12-05",
+  "paleta": "terracota",
+  "musica": "terracota-2",
+  "musica_tema": "crimen",
+  "duracion_s": 50,
+  "desde": null,
+  "estado": "preparado",
+  "modo": "express",
+  "fixture": true
+}

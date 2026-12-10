@@ -1,0 +1,125 @@
+{
+  "slug": "alerta-ms13-bares-capital",
+  "fecha": "2026-12-05",
+  "cifras": [
+    {
+      "id": "nx-c02",
+      "texto": "110",
+      "valor": 110,
+      "unidad": "número telefónico",
+      "anio": 2026,
+      "estado": "confirmado",
+      "tipo_hecho": "acto",
+      "concepto": "número de la PNC para reportar",
+      "fuentes": [
+        {
+          "medio": "AGN (Agencia Guatemalteca de Noticias)",
+          "url": "https://agn.gt/mingob-despliega-fuerzas-de-seguridad-luego-de-recibir-alerta-de-posibles-ataques-en-centros-nocturnos",
+          "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/agn-gt-7d606fc02f-20261205-2209.txt",
+          "cita": "Gobernación hizo un llamado a la población a mantener la calma, atender las recomendaciones de seguridad y comunicar cualquier actividad sospechosa a la Policía Nacional Civil, por medio del número 110.",
+          "fecha": "2026-12-05"
+        },
+        {
+          "medio": "Prensa Libre",
+          "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+          "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+          "cita": "reportar cualquier situación sospechosa al número 110 de la PNC",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "veredicto": "verificada",
+      "valor_final": 110,
+      "url": "https://agn.gt/mingob-despliega-fuerzas-de-seguridad-luego-de-recibir-alerta-de-posibles-ataques-en-centros-nocturnos",
+      "cita": "Gobernación hizo un llamado a la población a mantener la calma, atender las recomendaciones de seguridad y comunicar cualquier actividad sospechosa a la Policía Nacional Civil, por medio del número 110.",
+      "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/agn-gt-7d606fc02f-20261205-2209.txt",
+      "evidencia": [
+        {
+          "medio": "AGN (Agencia Guatemalteca de Noticias)",
+          "url": "https://agn.gt/mingob-despliega-fuerzas-de-seguridad-luego-de-recibir-alerta-de-posibles-ataques-en-centros-nocturnos",
+          "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/agn-gt-7d606fc02f-20261205-2209.txt",
+          "cita": "Gobernación hizo un llamado a la población a mantener la calma, atender las recomendaciones de seguridad y comunicar cualquier actividad sospechosa a la Policía Nacional Civil, por medio del número 110.",
+          "fecha": "2026-12-05"
+        },
+        {
+          "medio": "Prensa Libre",
+          "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+          "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+          "cita": "reportar cualquier situación sospechosa al número 110 de la PNC",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "una_fuente": false
+    },
+    {
+      "id": "nx-c03",
+      "texto": "Nivel 3",
+      "valor": 3,
+      "unidad": "nivel de 4",
+      "anio": 2026,
+      "estado": "una_fuente",
+      "tipo_hecho": "acto",
+      "concepto": "aviso de viaje de EE. UU. a Guatemala (1 dic 2026)",
+      "fuentes": [
+        {
+          "medio": "Prensa Libre",
+          "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+          "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+          "cita": "El 1 de diciembre del 2026, el Departamento de Estado de EE. UU. emitió un aviso de viaje de nivel 3 para Guatemala",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "preliminar": true,
+      "corte": "2026-12-05T13:50",
+      "veredicto": "verificada",
+      "valor_final": 3,
+      "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+      "cita": "El 1 de diciembre del 2026, el Departamento de Estado de EE. UU. emitió un aviso de viaje de nivel 3 para Guatemala",
+      "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+      "evidencia": [
+        {
+          "medio": "Prensa Libre",
+          "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+          "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+          "cita": "El 1 de diciembre del 2026, el Departamento de Estado de EE. UU. emitió un aviso de viaje de nivel 3 para Guatemala",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "una_fuente": true
+    },
+    {
+      "id": "anio-2026",
+      "concepto": "año (nx-h08)",
+      "texto": "2026",
+      "valor": 2026,
+      "unidad": "año",
+      "periodo": "2026",
+      "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+      "cita": "El 1 de diciembre del 2026, el Departamento de Estado de EE. UU. emitió un aviso de viaje de nivel 3 para Guatemala",
+      "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+      "fuentes": [
+        {
+          "medio": "Prensa Libre",
+          "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+          "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+          "cita": "El 1 de diciembre del 2026, el Departamento de Estado de EE. UU. emitió un aviso de viaje de nivel 3 para Guatemala",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "evidencia": [
+        {
+          "medio": "Prensa Libre",
+          "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+          "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+          "cita": "El 1 de diciembre del 2026, el Departamento de Estado de EE. UU. emitió un aviso de viaje de nivel 3 para Guatemala",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "veredicto": "verificada",
+      "valor_final": 2026,
+      "tipo_hecho": "acto",
+      "una_fuente": true,
+      "estado": "una_fuente",
+      "nota": "año de la fecha del hecho nx-h08 (una_fuente): video3d.py datos --sumar (m301)"
+    }
+  ]
+}

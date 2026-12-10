@@ -1634,7 +1634,7 @@ def ejemplos_md(st, X):
     return "\n".join(L) + "\n"
 
 
-REENVIO = ("voz", "voz-falsa", "descargar", "partir", "escuchar", "plano", "grabar", "montar", "revisar")
+REENVIO = ("voz", "voz-falsa", "descargar", "elegir", "partir", "escuchar", "plano", "grabar", "montar", "revisar")
 
 
 def main():

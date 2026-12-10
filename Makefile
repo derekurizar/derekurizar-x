@@ -7,7 +7,7 @@ PALETAS ?= cielo
 ESTILO ?= noche
 PALETA ?= cielo
 
-.PHONY: help nuevo render visual catalogo validate tabla pdf ensamblar limpiar test doctor costo contacto digesto fuentes ideas calendario informe informe-ejemplo informe-catalogo informe-fixture verificacion auditoria-rehacer podar podar-intermedios video-fixturevideo-fixture-4x5 historia-fixture explica-fixture sabias-fixture congreso-fixture express-historia-fixture carrusel-fixture departamento-fixture analisis-fixture agenda-fixture serie-fixture serie-explica-fixture youtube-fixture video-fixture-mesa video-fixture-maqueta video3d-fixture regresion-3d regresion-3d-base musica whisper iconos
+.PHONY: help nuevo render visual catalogo validate tabla pdf ensamblar limpiar test doctor costo contacto digesto fuentes ideas calendario informe informe-ejemplo informe-catalogo informe-fixture verificacion auditoria-rehacer podar podar-intermedios video-fixture video-fixture-4x5 historia-fixture explica-fixture sabias-fixture congreso-fixture express-historia-fixture carrusel-fixture departamento-fixture analisis-fixture agenda-fixture serie-fixture serie-explica-fixture youtube-fixture video-fixture-mesa video-fixture-maqueta video3d-fixture relieve-fixture express-fixture regresion-3d regresion-3d-base musica whisper iconos
 
 help:
 	@echo "make nuevo T=<plantilla> OUT=<ruta.html> [PALETA=cielo]  ensambla una tarjeta (base + plantilla)"
@@ -44,6 +44,7 @@ help:
 	@echo "make serie-explica-fixture [FPS=10]                      /serie de prueba con el motor /explica (temario del interés en 3 partes): lo mismo sobre la parte 1"
 	@echo "make agenda-fixture                                      /agenda de prueba: la semana del 4 al 8 de noviembre sobre una copia fija de los registros (AG1–AG9)"
 	@echo "make analisis-fixture                                    /analyze-improve de prueba (3 piezas reales, sin Chrome ni web): importar → vincular → diagnostico; exige AN1, AN2, AN3, AN6, AN7"
+	@echo "make relieve-fixture · make express-fixture               las sagas de /video-3d de prueba (m782, m834): el guion de un video entregado (homicidios por departamento; la alerta del 2026-12-05) por sus gates con voz falsa, sin render ni créditos"
 	@echo "make regresion-3d [SOLO=<id>]                            los videos 3D ENTREGADOS no cambian (m820): lo que nombran está en git, construir da la misma maqueta y la imagen es la de la base (sesiones/_regresion/); make regresion-3d-base la dibuja ANTES de tocar el motor"
 	@echo "make video3d-fixture                                     /video-3d de prueba (maqueta corta del terremoto de 1976, voz falsa, 0 créditos): C3D + M3D → tiempos → render 9:16 → montaje"
 	@echo "make carrusel-fixture                                    /carrusel de prueba (hilo y dato de los fixtures: 4:5 y 9:16, CA1–CA12, 0 créditos) → sesiones/_fixture_carrusel/salida[_dato]"
@@ -273,6 +274,31 @@ regresion-3d:   # m820: los entregados de /video-3d no cambian si se vuelven a r
 
 regresion-3d-base:   # los cuadros de referencia de cada entregado con el código de HOY (los que falten; REHACER=1 los rehace)
 	python3 scripts/pruebas/entregados_estables.py base $(if $(SOLO),--solo $(SOLO),) $(if $(REHACER),--rehacer,)
+
+# m834, m782 (2026-12-10) · las maquetas de las sagas: el guion, los datos y la verificación de un video YA entregado, por los
+# gates del modo (RL1–RL7 de /relieve; NX1–NX10 de /noticia-express, con el reloj fijo en el día del hecho) con voz falsa.
+# Sin render: lo que prueban es que el modo sigue aceptando un guion que ya se entregó.
+RLF := sesiones/_fixture_relieve
+relieve-fixture:
+	rm -rf $(RLF)/trabajo
+	mkdir -p $(RLF)/trabajo/base $(RLF)/trabajo/audio
+	cp $(RLF)/guion.json $(RLF)/video3d.json $(RLF)/forma.json $(RLF)/verificacion_*.json $(RLF)/trabajo/
+	cp $(RLF)/datos.json $(RLF)/trabajo/base/datos.json
+	python3 scripts/video3d.py guion $(RLF)/trabajo --check
+	python3 scripts/video3d.py voz-falsa $(RLF)/trabajo
+	python3 scripts/video3d.py tiempos $(RLF)/trabajo
+
+NXF := sesiones/_fixture_express
+express-fixture: export EXPRESS_AHORA = 2026-12-05T23:30
+express-fixture:
+	rm -rf $(NXF)/trabajo
+	mkdir -p $(NXF)/trabajo/base $(NXF)/trabajo/audio
+	cp $(NXF)/guion.json $(NXF)/video3d.json $(NXF)/evento.json $(NXF)/verificacion_*.json $(NXF)/trabajo/
+	cp $(NXF)/datos.json $(NXF)/trabajo/base/datos.json
+	python3 scripts/express.py evento $(NXF)/trabajo --check
+	python3 scripts/video3d.py guion $(NXF)/trabajo --check
+	python3 scripts/video3d.py voz-falsa $(NXF)/trabajo
+	python3 scripts/video3d.py tiempos $(NXF)/trabajo
 
 V3F := sesiones/_fixture_video3d
 video3d-fixture:   # maqueta de /video-3d: guion fijo sobre el set real, voz falsa, render 9:16 con el motor three.js y montaje

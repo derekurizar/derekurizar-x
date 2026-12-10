@@ -1,0 +1,687 @@
+{
+ "eje": "h25",
+ "hechos": [
+  {
+   "id": "h25-h01",
+   "fecha": "2025",
+   "precision": "anio",
+   "texto": "Diálogos publica la tasa interanual de homicidios de los departamentos con homicidios registrados por la PNC y proyecciones de población del INE.",
+   "actores": [
+    "Observatorio de la Violencia de Diálogos"
+   ],
+   "lugar": "Guatemala",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "nota": "La tabla es el Informe sobre la Violencia Homicida en Guatemala, diciembre 2025 (Diálogos); la tasa interanual cubre enero a diciembre de 2025 (PNC + proyecciones INE). Sin segunda fuente independiente con la tabla departamental.",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Fuente: elaboración propia con datos de PNC y proyecciones de población del INE",
+     "fecha": "2026-01"
+    },
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "República de Guatemala: indicadores de homicidios por departamento en diciembre de 2025",
+     "fecha": "2026-01"
+    }
+   ]
+  },
+  {
+   "id": "h25-h02",
+   "fecha": "2025",
+   "precision": "anio",
+   "texto": "Diálogos define la tasa interanual como lo ocurrido en los últimos doce meses hasta el mes reportado; la del informe de diciembre de 2025 cubre el año.",
+   "actores": [
+    "Observatorio de la Violencia de Diálogos"
+   ],
+   "lugar": "Guatemala",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "nota": "La tabla es el Informe sobre la Violencia Homicida en Guatemala, diciembre 2025 (Diálogos); la tasa interanual cubre enero a diciembre de 2025 (PNC + proyecciones INE). Sin segunda fuente independiente con la tabla departamental.",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "La tasa interanual es un indicador que reﬂeja lo ocurrido en los últimos doce meses, hasta el punto de observación",
+     "fecha": "2026-01"
+    },
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "DIÁLOGOS: INFORME SOBRE LA VIOLENCIA HOMICIDA EN GUATEMALA - diciembre de 2025",
+     "fecha": "2026-01"
+    }
+   ]
+  },
+  {
+   "id": "h25-h03",
+   "fecha": "2025",
+   "precision": "anio",
+   "texto": "La tabla de diciembre de 2025 ordena los departamentos por tasa interanual; Escuintla (39.3) y Guatemala (38.9) encabezan, Totonicapán (0.9) cierra.",
+   "actores": [
+    "Observatorio de la Violencia de Diálogos"
+   ],
+   "lugar": "Escuintla y Guatemala, Guatemala",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "nota": "La tabla es el Informe sobre la Violencia Homicida en Guatemala, diciembre 2025 (Diálogos); la tasa interanual cubre enero a diciembre de 2025 (PNC + proyecciones INE). Sin segunda fuente independiente con la tabla departamental.",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Escuintla 32 3,8 39,3 Guatemala 84 2,2 38,9",
+     "fecha": "2026-01"
+    },
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Totonicapán 1 0,2 0,9",
+     "fecha": "2026-01"
+    },
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "indicadores de homicidios por departamento en diciembre de 2025",
+     "fecha": "2026-01"
+    }
+   ]
+  },
+  {
+   "id": "h25-h04",
+   "fecha": "2025",
+   "precision": "anio",
+   "texto": "Diálogos registró 3,138 homicidios en el país en 2025 y una tasa nacional de 17.2 por cada 100,000 habitantes, 8.2% más que un año antes.",
+   "actores": [
+    "Observatorio de la Violencia de Diálogos"
+   ],
+   "lugar": "Guatemala",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "nota": "Total y tasa de Diálogos. Otras fuentes miden distinto: CIEN (Índice de Denuncias de Delitos, vía La Hora, 21-ene-2026) da 3,139 homicidios; CIEN vía Prensa Latina y Mingob/InSight Crime dan 17.3-17.4 de tasa. No se mezclan: la pieza usa el valor de Diálogos y lo atribuye. El 8.2% es el cambio de la tasa frente a un año antes.",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "La tasa interanual nacional para ambos sexos al mes de diciembre 2025 fue de 17,2 homicidios por cada cien mil habitantes. Esto representa un cambio de 8,2%",
+     "fecha": "2026-01"
+    },
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "En lo que va del año, se ha registrado un total de 3138 homicidios para ambos sexos",
+     "fecha": "2026-01"
+    }
+   ]
+  }
+ ],
+ "cifras": [
+  {
+   "id": "h25-c01",
+   "texto": "39.3 homicidios por cada cien mil habitantes en Escuintla",
+   "concepto": "Tasa de homicidios Escuintla (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT05",
+   "valor": 39.3,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Escuintla 32 3,8 39,3",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental. Es el departamento más alto de la tabla; CIEN (La Hora) también ubica a Escuintla entre los más violentos pero con conteos, no tasa.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c02",
+   "texto": "38.9 homicidios por cada cien mil habitantes en Guatemala",
+   "concepto": "Tasa de homicidios Guatemala (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT01",
+   "valor": 38.9,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Guatemala 84 2,2 38,9",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental. Segundo de la tabla; CIEN (La Hora) concentra en Guatemala el 47% de los homicidios, con conteos, no tasa.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c03",
+   "texto": "31.7 homicidios por cada cien mil habitantes en Zacapa",
+   "concepto": "Tasa de homicidios Zacapa (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT19",
+   "valor": 31.7,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Guatemala 84 2,2 38,9 Zacapa 8 2,8 31,7",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c04",
+   "texto": "27.7 homicidios por cada cien mil habitantes en Chiquimula",
+   "concepto": "Tasa de homicidios Chiquimula (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT20",
+   "valor": 27.7,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Chiquimula 16 3,4 27,7",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c05",
+   "texto": "27.2 homicidios por cada cien mil habitantes en Izabal",
+   "concepto": "Tasa de homicidios Izabal (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT18",
+   "valor": 27.2,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Chiquimula 16 3,4 27,7 Izabal 16 3,4 27,2",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c06",
+   "texto": "25.7 homicidios por cada cien mil habitantes en Petén",
+   "concepto": "Tasa de homicidios Petén (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT17",
+   "valor": 25.7,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Izabal 16 3,4 27,2 Petén 23 3,5 25,7",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c07",
+   "texto": "25.2 homicidios por cada cien mil habitantes en Santa Rosa",
+   "concepto": "Tasa de homicidios Santa Rosa (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT06",
+   "valor": 25.2,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Santa Rosa 11 2,3 25,2",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c08",
+   "texto": "21.5 homicidios por cada cien mil habitantes en Jalapa",
+   "concepto": "Tasa de homicidios Jalapa (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT21",
+   "valor": 21.5,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Santa Rosa 11 2,3 25,2 Jalapa 11 2,5 21,5",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c09",
+   "texto": "16.2 homicidios por cada cien mil habitantes en Retalhuleu",
+   "concepto": "Tasa de homicidios Retalhuleu (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT11",
+   "valor": 16.2,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Retalhuleu 4 1,0 16,2",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c10",
+   "texto": "16.0 homicidios por cada cien mil habitantes en El Progreso",
+   "concepto": "Tasa de homicidios El Progreso (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT02",
+   "valor": 16.0,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "El Progreso 2 1,0 16,0",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c11",
+   "texto": "13.6 homicidios por cada cien mil habitantes en Jutiapa",
+   "concepto": "Tasa de homicidios Jutiapa (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT22",
+   "valor": 13.6,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "El Progreso 2 1,0 16,0 Jutiapa 5 0,9 13,6",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c12",
+   "texto": "10.5 homicidios por cada cien mil habitantes en Suchitepéquez",
+   "concepto": "Tasa de homicidios Suchitepéquez (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT10",
+   "valor": 10.5,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Suchitepéquez 9 1,4 10,5",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c13",
+   "texto": "9.6 homicidios por cada cien mil habitantes en Sacatepéquez",
+   "concepto": "Tasa de homicidios Sacatepéquez (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT03",
+   "valor": 9.6,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Sacatepéquez 2 0,5 9,6",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c14",
+   "texto": "7.7 homicidios por cada cien mil habitantes en Quetzaltenango",
+   "concepto": "Tasa de homicidios Quetzaltenango (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT09",
+   "valor": 7.7,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Quetzaltenango 6 0,6 7,7",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c15",
+   "texto": "5.9 homicidios por cada cien mil habitantes en San Marcos",
+   "concepto": "Tasa de homicidios San Marcos (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT12",
+   "valor": 5.9,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "San Marcos 5 0,4 5,9",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c16",
+   "texto": "5.0 homicidios por cada cien mil habitantes en Chimaltenango",
+   "concepto": "Tasa de homicidios Chimaltenango (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT04",
+   "valor": 5.0,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Chimaltenango 2 0,2 5,0",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c17",
+   "texto": "4.5 homicidios por cada cien mil habitantes en Sololá",
+   "concepto": "Tasa de homicidios Sololá (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT07",
+   "valor": 4.5,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Chimaltenango 2 0,2 5,0 Sololá 12 2,4 4,5",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c18",
+   "texto": "3.4 homicidios por cada cien mil habitantes en Alta Verapaz",
+   "concepto": "Tasa de homicidios Alta Verapaz (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT16",
+   "valor": 3.4,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Alta Verapaz 4 0,3 3,4",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c19",
+   "texto": "2.0 homicidios por cada cien mil habitantes en Huehuetenango",
+   "concepto": "Tasa de homicidios Huehuetenango (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT13",
+   "valor": 2.0,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Huehuetenango 5 0,3 2,0",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c20",
+   "texto": "1.8 homicidios por cada cien mil habitantes en Quiché",
+   "concepto": "Tasa de homicidios Quiché (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT14",
+   "valor": 1.8,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Huehuetenango 5 0,3 2,0 Quiché 1 0,1 1,8",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c21",
+   "texto": "1.1 homicidios por cada cien mil habitantes en Baja Verapaz",
+   "concepto": "Tasa de homicidios Baja Verapaz (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT15",
+   "valor": 1.1,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Baja Verapaz 1 0,3 1,1",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c22",
+   "texto": "0.9 homicidios por cada cien mil habitantes en Totonicapán",
+   "concepto": "Tasa de homicidios Totonicapán (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "GT08",
+   "valor": 0.9,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "Totonicapán 1 0,2 0,9",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Fila de la tabla de Diálogos, diciembre 2025 (tasa interanual = 2025 completo). Sin segunda fuente con la tabla departamental.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h25-c23",
+   "texto": "17.2 homicidios por cada cien mil habitantes en Guatemala",
+   "concepto": "Tasa nacional de homicidios (interanual a diciembre de 2025)",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "clave": "nacional",
+   "valor": 17.2,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "La tasa interanual nacional para ambos sexos al mes de diciembre 2025 fue de 17,2 homicidios por cada cien mil habitantes.",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Tasa nacional de Diálogos (17.2). Otras mediciones: CIEN vía Prensa Latina 17.3; Mingob/InSight Crime 17.4 (otra metodología y corte). No se mezclan: la voz atribuye a Diálogos. La Hora (CIEN) no publica tasa.",
+   "alcance": "nacional"
+  },
+  {
+   "id": "h25-c24",
+   "texto": "3,138 homicidios en 2025",
+   "concepto": "Total de homicidios del país, enero-diciembre 2025",
+   "serie": "dialogos2025-12-homicidios-total",
+   "clave": "nacional",
+   "valor": 3138,
+   "unidad": "homicidios",
+   "anio": 2025,
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2026/01/InformeHomicidios.pdf",
+     "medio": "Observatorio de la Violencia, Asociación Civil Diálogos",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-f8367b7f4a.txt",
+     "cita": "En lo que va del año, se ha registrado un total de 3138 homicidios para ambos sexos",
+     "fecha": "2026-01"
+    }
+   ],
+   "nota": "Total de Diálogos: 3,138. CIEN (PNC), según La Hora del 21-ene-2026 (https://lahora.gt/?p=925736), da 3,139; la diferencia es de uno por distinta compilación. La pieza usa 3,138 atribuido a Diálogos.",
+   "alcance": "nacional"
+  }
+ ],
+ "citas": [],
+ "fotos": [],
+ "casos": [],
+ "lugares": [],
+ "descartados": []
+}

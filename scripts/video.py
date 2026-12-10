@@ -1673,6 +1673,49 @@ def eleccion_cierre(trabajo, g=None):
     return {k: e.get(k) for k in CAMPOS_ELECCION if e.get(k)} if e.get("elegido_por") in ELEGIDO_POR else {}
 
 
+def cmd_elegir(a):
+    """m787 · elegir TRABAJO [--gancho ID|recomendado] [--cierre ID|recomendado] [--por usuario|critico|propio]: deja dicho
+    en guion.json (y en ganchos.json / cierres.json) QUIÉN eligió el gancho y el cierre, sin tocar un solo texto. Para cuando
+    la elección se aplicó con `aplicar` (el gancho recomendado más su mejora) y no con `ganchos --usar` / `cierres --usar`:
+    sin esto el registro decía «gancho sin registro · cierre sin registro»."""
+    trabajo = os.path.abspath(a.trabajo)
+    rg = os.path.join(trabajo, "guion.json")
+    g = leer(rg)
+    por = a.por or "usuario"
+    if not (a.gancho or a.cierre):
+        print("ERROR: elegir lleva --gancho y/o --cierre (un id de sus candidatos o «recomendado»)", file=sys.stderr)
+        return 2
+    dicho = []
+    for parte, pedido, archivo in (("gancho", a.gancho, "ganchos.json"), ("cierre", a.cierre, "cierres.json")):
+        if not pedido:
+            continue
+        ruta = os.path.join(trabajo, archivo)
+        D = leer(ruta) if os.path.exists(ruta) else {}
+        rec = D.get("recomendado")
+        if not rec and parte == "gancho" and os.path.exists(os.path.join(trabajo, "seleccion.json")):
+            rec = leer(os.path.join(trabajo, "seleccion.json")).get("recomendado")
+        eid = rec if pedido == "recomendado" else pedido
+        ids = [c.get("id") for c in D.get("candidatos") or []]
+        if not eid:
+            return falla("elegir --%s recomendado: %s no trae `recomendado`" % (parte, archivo))
+        if ids and eid not in ids and not (parte == "gancho" and eid == GANCHO_USUARIO):
+            return falla("elegir --%s: «%s» no es un candidato de %s (%s)" % (parte, eid, archivo, ", ".join(map(str, ids))))
+        campos = {k: v for k, v in (("id", eid), ("elegido_por", por), ("recomendado", rec)) if v}
+        if parte == "gancho":
+            g["gancho"] = campos
+        else:
+            if not isinstance(g.get("cierre"), dict):
+                return falla("elegir --cierre: el guion todavía no tiene `cierre` (primero cierres --usar o el Workflow)")
+            g["cierre"].update(campos)
+        if D:
+            D.update(elegido=eid, elegido_por=por, recomendado=rec)
+            escribir(ruta, D)
+        dicho.append("%s %s por %s%s" % (parte, eid, por, " (recomendado: %s)" % rec if rec else ""))
+    escribir(rg, g)
+    print("elección anotada: %s · no se tocó ningún texto" % " · ".join(dicho))
+    return 0
+
+
 def con_eleccion(entrega, trabajo, g=None):
     """Copia al guion de ENTREGA quién eligió el gancho y el cierre (gancho.elegido_por, gancho.recomendado, gancho.id y
     lo mismo en cierre); sin elección guardada no toca nada (los trabajos viejos se entregan igual)."""
@@ -7670,6 +7713,11 @@ def main():
         p = sub.add_parser(nombre, help=ayuda)
         p.add_argument("trabajo")
         p.add_argument("--cambios", required=True, help="JSON en línea o archivo: [{escena, texto} | {escena, campo, valor} | {promesa} | {cierre}]")
+    p = sub.add_parser("elegir", help="m787: anota en guion.json quién eligió el gancho y el cierre, sin tocar el texto (cuando se aplicó con `aplicar`)")
+    p.add_argument("trabajo")
+    p.add_argument("--gancho", metavar="ID|recomendado")
+    p.add_argument("--cierre", metavar="ID|recomendado")
+    p.add_argument("--por", choices=ELEGIDO_POR, help="quién eligió (por defecto, usuario)")
     p = sub.add_parser("cierres", help="cierres.json: 5 cierres para que el usuario elija; --usar o --propio → guion.cierre")
     p.add_argument("trabajo")
     agregar_args_cierres(p)
@@ -7749,7 +7797,7 @@ def main():
         return 2
     if a.cmd == "ganchos" and a.check:
         a.usar = None
-    return {"preparar": cmd_preparar, "ganchos": cmd_ganchos, "cierres": cmd_cierres, "probar": cmd_probar, "aplicar": cmd_aplicar, "guion": cmd_guion, "narracion": cmd_narracion, "oyente": cmd_oyente, "variante": cmd_variante, "fotos": cmd_fotos, "voz": cmd_voz, "descargar": cmd_descargar,
+    return {"preparar": cmd_preparar, "ganchos": cmd_ganchos, "elegir": cmd_elegir, "cierres": cmd_cierres, "probar": cmd_probar, "aplicar": cmd_aplicar, "guion": cmd_guion, "narracion": cmd_narracion, "oyente": cmd_oyente, "variante": cmd_variante, "fotos": cmd_fotos, "voz": cmd_voz, "descargar": cmd_descargar,
             "voz-falsa": cmd_voz_falsa, "partir": cmd_partir, "tiempos": cmd_tiempos, "grabar": cmd_grabar, "montar": cmd_montar,
             "revisar": cmd_revisar, "entregar": cmd_entregar, "musica": cmd_musica, "escuchar": cmd_escuchar,
             "whisper": cmd_whisper, "plano": cmd_plano}[a.cmd](a)

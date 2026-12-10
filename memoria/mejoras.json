@@ -6028,7 +6028,9 @@
       "archivo": "scripts/maqueta_tipos/lidar.py",
       "problema": "lidar.py busca `tamano_m` en la pieza resuelta (que trae L y M): el parche del lidar mide 360 m sobre una selva de 1,200. Arreglarlo es una línea, pero re-encuadra el video entregado mirador-lidar.",
       "propuesta": "Decidir con el usuario: leer L / M de la pieza (y fijar el valor viejo en la maqueta entregada) o dejarlo.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b242616"
     },
     {
       "id": "m549",
@@ -6072,7 +6074,9 @@
       "archivo": "scripts/maqueta_escena.py",
       "problema": "Videos entregados antes de la vara de la escena viva (el-trebol, 2026-11-17) fallan M3D15–M3D16 si se vuelve a correr `maqueta3d.py check` (10 fallas): un retoque suyo se toparía con gates que no existían.",
       "propuesta": "Que la vara aplique por fecha del TRABAJO (como OLA_I_DESDE) o anotar en videos3d.json que esas piezas se retocan con la vara de su día.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b242616"
     },
     {
       "id": "m553",
@@ -6105,7 +6109,8 @@
       "archivo": "scripts/verificacion.py (sueltos, ESCALA)",
       "problema": "`sueltos` lee «m» y «mm» tras un número como millones: «163 m» (metros) en un texto escrito cuenta como 163 millones sin respaldo. El caption de /video-3d lo esquiva escribiendo la unidad entera antes de cotejar; los demás flujos no.",
       "propuesta": "Que la «m» minúscula sin moneda ni «de quetzales» delante se lea como metros en sueltos (y «M» mayúscula como millones), con sus negativos.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m556",
@@ -6798,7 +6803,9 @@
       "archivo": "scripts/video3d.py",
       "problema": "`guion --check` escribe en el TRABAJO (locucion, maqueta, tiempos, voz_N_r) también en una sesión ya entregada.",
       "propuesta": "Candado si el TRABAJO está entregado, o `--sin-escribir`.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b242616"
     },
     {
       "id": "m619",
@@ -7040,7 +7047,9 @@
       "archivo": "scripts/video3d.py",
       "problema": "El oficio 2 depende solo de video3d.json → fecha (≥ OFICIO_DESDE). Un trabajo preparado un día antes no puede subirlo: la mejora 3C14 del crítico, aprobada por el usuario, quedó SIN APLICAR y hubo que mover la fecha a mano.",
       "propuesta": "`video3d.py oficio <TRABAJO> 2` (o args.oficio en el Workflow) que escriba `oficio` en video3d.json y lo respete `construir`, con su rastro.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b242616"
     },
     {
       "id": "m641",
@@ -7128,7 +7137,10 @@
       "archivo": "referencias/fragmentos/voz-mcp.md",
       "problema": "La respuesta de creative_get_flow_run_status con voz y Scribe llegó al chat (≈ 40 KB por lote) y hubo que usar nodos.json de respaldo (otra vez la clase m494).",
       "propuesta": "Pedir el estado SOLO con las sesiones de Scribe: cada transcript trae source.url (el mp3) y words_download_url, y es la mitad de grande. Que `descargar --estado` acepte esa forma y que `voz --plan` lo diga así en el paso 5.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930",
+      "clase": "voz-estado-chat"
     },
     {
       "id": "m649",
@@ -7205,7 +7217,9 @@
       "archivo": "scripts/video3d.py (guion --check, V16)",
       "problema": "La sigla AMSCLAE se leyó en 2.14 s (deletreada); V16 solo lo vio con la voz real y costó una retoma de 171 créditos",
       "propuesta": "Antes de la voz, que guion --check avise de siglas de 5+ letras sin vocal pronunciable (AMSCLAE, CONRED…) y proponga el nombre llano («la autoridad del lago») o su lectura",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930"
     },
     {
       "id": "m656",
@@ -7227,7 +7241,10 @@
       "archivo": "scripts/video.py (descargar --estado)",
       "problema": "El estado del MCP llegó en el chat (otra vez) y un archivo reducido sin content_url en generations[] no bajó el audio aunque media[].url lo traía",
       "propuesta": "Que descargar tome media[].url (por generation_id) cuando generations[] no traiga content_url",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930",
+      "clase": "voz-estado-chat"
     },
     {
       "id": "m658",
@@ -7293,7 +7310,10 @@
       "archivo": "referencias/fragmentos/voz-mcp.md",
       "problema": "El estado del MCP volvió a llegar en el chat (con words en línea, ~30 KB): se usó el respaldo nodos.json con content_url + words_download_url (clase m187/m479/m494/m529/m540).",
       "propuesta": "Que `voz --plan` imprima el nodos.json a llenar con solo los ids de sesión y generación, y que `descargar --sesiones` arme las URL (las firmas cambian; si no es posible, documentar el respaldo nodos.json como camino normal cuando el estado llega en el chat).",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930",
+      "clase": "voz-estado-chat"
     },
     {
       "id": "m664",
@@ -7381,7 +7401,10 @@
       "archivo": "scripts/video.py",
       "problema": "El estado del MCP volvió a llegar en el chat; esta vez se armó audio/estado/lote_N.json a mano con las words de alineación del propio TTS (sin Scribe) y descargar lo aceptó.",
       "propuesta": "Documentar en voz-mcp.md que las words en línea del TTS valen como transcripción (0 llamadas a Scribe) y que `descargar --estado` acepte media[].words sin transcripts[].",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930",
+      "clase": "voz-estado-chat"
     },
     {
       "id": "m672",
@@ -7601,7 +7624,9 @@
       "archivo": "design/sets3d/express/alerta.json · scripts/build_set3d.py",
       "problema": "La plantilla `alerta` usa `limites: sesiones/video3d-capital-zonas-en-espiral/osm_zonas_limites.json`, un archivo de sesiones/ (fuera de git): en otra máquina o tras podar intermedios la plantilla no dibuja las zonas.",
       "propuesta": "Copiar los límites a design/sets3d/capital-oriente/zonas_limites.json (o que build_set3d.py los publique en el set) y apuntar la plantilla ahí.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b242616"
     },
     {
       "id": "m692",
@@ -7623,7 +7648,10 @@
       "archivo": "referencias/fragmentos/voz-mcp.md",
       "problema": "El estado de la voz llegó en el chat (otra vez, clase m494/m529/m540) y hubo que reescribirlo a archivo a mano; `descargar` exigió además el Scribe aunque las palabras ya venían en `media[].words`.",
       "propuesta": "Que `descargar` use `media[].words` cuando el prompt casa exacto con la secuencia (ahorra el paso de Scribe).",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930",
+      "clase": "voz-estado-chat"
     },
     {
       "id": "m694",
@@ -7689,7 +7717,10 @@
       "archivo": "referencias/fragmentos/voz-mcp.md",
       "problema": "Las dos respuestas de estado (lotes 1 y 2) volvieron a llegar al chat y no a un archivo; se usó el respaldo nodos.json copiando URL (sexta vez de la clase m187/m479/m494/m529/m540).",
       "propuesta": "Que `descargar` acepte `--flow <id> --sesiones …` y pida el estado por su cuenta a la API, sin pasar por el chat.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930",
+      "clase": "voz-estado-chat"
     },
     {
       "id": "m700",
@@ -7810,7 +7841,10 @@
       "archivo": "scripts/video.py",
       "problema": "Con 3 nodos el estado conjunto (voz + Scribe) llegó en el chat (≈ 12 mil tokens por lote) y hubo que armar nodos.json a mano con las URL; pidiendo solo las sesiones de Scribe la respuesta trae `transcripts[].source.url` (la voz) y `words_download_url`.",
       "propuesta": "Que `descargar --estado` acepte un estado solo de Scribe (la voz desde source.url y los créditos del run guardado de creative_run_flow_nodes) y que voz --plan pida solo el Scribe en el paso 5.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930",
+      "clase": "voz-estado-chat"
     },
     {
       "id": "m711",
@@ -7909,7 +7943,8 @@
       "archivo": "scripts/video3d_probar.py",
       "problema": "Una copia `v3d-probar-*` que dejó una corrida cortada el 2026-12-05 hizo fallar al día siguiente «probar borra su copia» en `make test`, sin que el código tuviera la culpa.",
       "propuesta": "Que `copia()` borre al empezar las `v3d-probar-*` de más de 6 h, o que la prueba solo cuente las copias creadas durante ella.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m720",
@@ -7964,7 +7999,10 @@
       "archivo": "scripts/video.py",
       "problema": "El estado conjunto llegó al chat; al rearmarlo, las words_download_url firmadas con response-content-disposition dan 403 si se quita ese parámetro; hubo que poner las palabras en línea",
       "propuesta": "Que descargar, ante un 403 de words_download_url, use las `words` en línea del mismo transcript o de media[] (que ya trae el estado)",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930",
+      "clase": "voz-estado-chat"
     },
     {
       "id": "m725",
@@ -8008,7 +8046,9 @@
       "archivo": "referencias/roles/video3d-director/guion.md",
       "problema": "«entre mil trescientos cincuenta y mil cuatrocientos setenta y nueve metros» se oye como «cincuenta y un mil…» (whisper: «1.351.479»): falló V11 y costó una retoma (133 créditos) más un ajuste de la cifra 5.5.",
       "propuesta": "Regla del guion (y aviso en guion --check): un rango de cifras en la voz va «de X a Y», nunca «entre X y Y» cuando Y empieza con «mil».",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930"
     },
     {
       "id": "m729",
@@ -8019,7 +8059,10 @@
       "archivo": "referencias/fragmentos/voz-mcp.md",
       "problema": "El estado de creative_get_flow_run_status volvió a llegar en el chat (no en archivo) en los tres lotes; se usó el respaldo --nodos con las URL copiadas a mano.",
       "propuesta": "Que `video3d.py descargar` acepte --sesiones <flow_id> <session_ids…> y pida el estado él mismo, o documentar el pegado por stdin como camino principal cuando la respuesta pasa de cierto tamaño.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930",
+      "clase": "voz-estado-chat"
     },
     {
       "id": "m730",
@@ -8085,7 +8128,10 @@
       "archivo": "scripts/video.py",
       "problema": "creative_get_flow_run_status ya trae en media[].words los tiempos por palabra de la propia voz; descargar solo lee transcripts[], así que hubo que armar el estado a mano con esas palabras (sin Scribe)",
       "propuesta": "Que descargar use media[].words (por generation_id) cuando no hay transcript de esa voz, y que voz --plan quite el paso de Scribe si llegan",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930",
+      "clase": "voz-estado-chat"
     },
     {
       "id": "m736",
@@ -8140,7 +8186,9 @@
       "archivo": "scripts/video.py",
       "problema": "Al quitar escenas, las del final cambiaron de número (E9–E11 → E7–E9) con el mismo texto, y voz --pendientes las pidió regrabar: ≈ 267 créditos por audio que ya existía",
       "propuesta": "Que voz --pendientes case por el texto de la secuencia (no por el número de escena) y reutilice el audio ya grabado con ese texto, renombrando voz_N y palabras_N",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930"
     },
     {
       "id": "m741",
@@ -8184,7 +8232,9 @@
       "archivo": "scripts/numeros_es.py",
       "problema": "GSMA no está en SIGLAS; El Faraon 4 la deletreó (1.4 s) sin que el gate lo supiera de antemano",
       "propuesta": "Sumar «GSMA»: (deletreo, «ge ese eme a») a SIGLAS tras oír esta toma",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930"
     },
     {
       "id": "m745",
@@ -8195,7 +8245,10 @@
       "archivo": "referencias/fragmentos/voz-mcp.md",
       "problema": "El estado de creative_get_flow_run_status ya trae media[].words; descargar no corta las secuencias sin transcripts[] de Scribe, y la transcripción del lote 2, lanzada justo tras el run, cobró 165 créditos (las del lote 1, ya terminado, 0)",
       "propuesta": "Que descargar use media[].words cuando falten transcripts (son las mismas palabras), o que el fragmento diga transcribir solo después de all_completed",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930",
+      "clase": "voz-estado-chat"
     },
     {
       "id": "m746",
@@ -8283,7 +8336,10 @@
       "archivo": "referencias/fragmentos/voz-mcp.md",
       "problema": "El estado conjunto de voz + Scribe volvió a llegar en el chat (otra vez la clase m494/m529/m540): se descargó con el respaldo `--nodos` escribiendo nodos.json a mano.",
       "propuesta": "Que `descargar` acepte también la salida de `creative_get_flow_run_status` de solo la voz (sus `media[].words` ya traen los tiempos por palabra) para no depender de Scribe ni del archivo de estado.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930",
+      "clase": "voz-estado-chat"
     },
     {
       "id": "m754",
@@ -8349,7 +8405,10 @@
       "archivo": "referencias/fragmentos/voz-mcp.md",
       "problema": "El estado conjunto de voz+Scribe volvió a llegar en el chat (conector claude_ai ElevenLabs) y hubo que reescribir las URL firmadas en audio/estado/lote_k.json a mano (otra vez la clase m494/m529/m540).",
       "propuesta": "Un `descargar --desde-chat` que acepte solo los ids de sesión y el flow_id y pida el estado él mismo, o documentar que con este conector siempre llega al chat y usar `--estado -` por defecto.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930",
+      "clase": "voz-estado-chat"
     },
     {
       "id": "m760",
@@ -8360,7 +8419,9 @@
       "archivo": "scripts/video.py (escuchar, V11)",
       "problema": "V11 dio por fallidas E3 y E5 aunque whisper oyó bien: escribió «2.016 metros» y «1.722.9 kilómetros», y el cotejo leyó el punto como separador de miles («mil dieciséis», «un punto»). Hubo que pasar --oido 3,5 a mano.",
       "propuesta": "Al normalizar lo que oye whisper, aceptar las dos lecturas de un número con punto (decimal y miles) y quedarse con la que case con el guion; o convertir cifras con punto a palabras con el formato del guion antes de comparar.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930"
     },
     {
       "id": "m761",
@@ -8437,7 +8498,8 @@
       "archivo": "scripts/validate.py",
       "problema": "memoria.py --mejoras acepta cualquier flujo y /inyectar-anuncio escribió m651 y m652 con flujo «anuncio»; validate.py (FLUJOS_MEJORA, M11) no lo conoce y deja `producir --entregar` en rojo en su último paso para cualquier video.",
       "propuesta": "Sumar «anuncio» a FLUJOS_MEJORA (validate.py:881) y que memoria.py --mejoras rechace al escribir un flujo que validate no acepte (una sola tupla compartida).",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m768",
@@ -8459,7 +8521,10 @@
       "archivo": "scripts/video.py",
       "problema": "El estado de creative_get_flow_run_status volvió a llegar en el chat en los dos lotes (clase m187/m479/m494/m529/m540): hubo que escribir lote_1.json y lote_2.json copiando URL firmadas a mano.",
       "propuesta": "Que `descargar --estado` tome la voz de transcripts[].source.url (ya viene firmada) para que baste el estado de Scribe, más corto, y que `voz --plan` pida en el paso 5 solo las sesiones de Scribe; o leer las palabras de media[].words del propio TTS y saltar Scribe.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930",
+      "clase": "voz-estado-chat"
     },
     {
       "id": "m770",
@@ -8558,7 +8623,8 @@
       "archivo": "scripts/pruebas/video3d_probar.py",
       "problema": "«probar borra su copia» falló en make test mientras el Workflow video3d corría probar sobre un TRABAJO real; sin Workflow corriendo, la prueba pasa.",
       "propuesta": "Que la prueba busque solo las copias que ella creó (prefijo propio o carpeta temporal), no cualquier copia de probar en sesiones/.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m779",
@@ -8602,7 +8668,8 @@
       "archivo": ".claude/commands/noticia-express.md · Makefile",
       "problema": "el comando de /noticia-express termina con «`make express-fixture` corre la maqueta de prueba» y ese objetivo no existe en el Makefile (tampoco hay sesiones/_fixture_express)",
       "propuesta": "crear el objetivo express-fixture con un hecho sintético y una plantilla admitida (como express-historia-fixture), o quitar la línea del comando",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m783",
@@ -8613,7 +8680,8 @@
       "archivo": "scripts/memoria.py (registrar_anuncio)",
       "problema": "la lista de registros donde se busca el video con anuncio dice «explica», pero el registro se llama memoria/explicaciones.json: un /explica con anuncio no se marcaría",
       "propuesta": "cambiar «explica» por «explicaciones» y añadir un caso a scripts/pruebas/anuncio.py",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m784",
@@ -8624,7 +8692,8 @@
       "archivo": "scripts/validate.py (M21) · scripts/video3d_modos.py",
       "problema": "M21 solo admite los modos pueblo, relieve y express en videos3d.json, y video3d.js también admite la saga hipotesis: un «¿Qué pasaría si…?» registrado con su modo rompería make validate",
       "propuesta": "añadir hipotesis a la tupla de M21 (y a video3d_modos.MODOS si el modo se guarda) con su negativo",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m785",
@@ -8635,7 +8704,8 @@
       "archivo": "Makefile · scripts/test.sh",
       "problema": ".PHONY trae pegados «video-fixturevideo-fixture-4x5», y la cabecera de test.sh habla de D0–D7 y W1–W14 cuando ya son D0–D8 y W1–W17",
       "propuesta": "separar los dos objetivos en .PHONY y poner al día la cabecera de test.sh",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m786",
@@ -8657,7 +8727,8 @@
       "archivo": "scripts/express_historia.py",
       "problema": "Cuando el gancho elegido es el recomendado del crítico (g1 + su mejora) y se aplica con `aplicar` sin reanudar el Workflow, memoria.py registra «elección: gancho sin registro · cierre sin registro».",
       "propuesta": "Que `aplicar` (o un `elegir <TRABAJO> --gancho <id|recomendado> --cierre cN`) escriba la elección en el TRABAJO para que memoria la registre sin reanudar el Workflow.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m788",
@@ -8701,7 +8772,8 @@
       "archivo": "scripts/video3d_probar.py",
       "problema": "aplicar --lote prueba en una copia que trae audio/voz_N.mp3 pero no voz_N_r.mp3; voz_grabada_de busca la segunda, así que C3D9 cae al estimado (186 s) y rechaza un lote válido de un video que con la voz real dura 177.4 s.",
       "propuesta": "En copia(), copiar también los voz_N_r.mp3 (re.fullmatch(r\"voz_\\d+(_r)?\\.mp3\", n)).",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m792",
@@ -8745,7 +8817,9 @@
       "archivo": "scripts/historia.py (escuchar, V11)",
       "problema": "whisper escribe las cifras en dígitos («19624200000», «46 4», «2025») y V11 marca FALLA aunque la voz dice bien la cifra; hubo que pasar --oido en P1 (E6, E7, E8, E12) y P2 (E4).",
       "propuesta": "normalizar los dígitos de whisper a palabras (o las palabras esperadas a dígitos) antes de comparar en V11.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930"
     },
     {
       "id": "m796",
@@ -8756,7 +8830,10 @@
       "archivo": "scripts/historia.py (descargar) · referencias/fragmentos/voz-mcp.md",
       "problema": "creative_get_flow_run_status ya trae media[].words (alineación TTS); se armó a mano un estado con generations + transcripts para que descargar lo aceptara, sin Scribe.",
       "propuesta": "que descargar acepte media[].words directo y que el protocolo diga cuándo basta (sin Scribe el cruce Scribe/whisper de V11 pierde sentido: decidir si se queda).",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930",
+      "clase": "voz-estado-chat"
     },
     {
       "id": "m797",
@@ -8767,7 +8844,9 @@
       "archivo": "scripts/historia.py (tiempos, V9)",
       "problema": "dos gates del gancho se contradicen: el primero pide ≤ 6.5 s con voz grabada y el de /historia (m385) ≤ 6 s; una retoma a 6.29 s pasó uno y falló el otro, y costó dos retomas (≈ 180 créditos).",
       "propuesta": "un solo umbral para la voz real del gancho en /historia y /serie, y que guion --check estime con el ritmo real de la voz (la estimación de 6.0 s salió en 7.2 s).",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930"
     },
     {
       "id": "m798",
@@ -8844,7 +8923,9 @@
       "archivo": "referencias/fragmentos/voz-mcp.md",
       "problema": "la estimación hablada de créditos (≈ 6,600) quedó corta frente a la real (≈ 7,850 con retomas).",
       "propuesta": "dar siempre la estimación de voz --plan sumada por parte, más un margen para retomas del gancho.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930"
     },
     {
       "id": "m805",
@@ -8943,7 +9024,10 @@
       "archivo": "referencias/fragmentos/voz-mcp.md",
       "problema": "El estado del MCP (creative_get_flow_run_status) siguió llegando al chat y no a un archivo en las tres partes: hubo que escribir a mano lote_N.json copiando URL firmadas (6 veces en la serie).",
       "propuesta": "Que `video3d.py descargar` acepte `--nodos` con los ids de flow y sesión y pida él mismo el estado a la API, o que el plan pida el estado solo de las sesiones de Scribe (traen source.url) y arme generations/media desde el plan de voz, para no copiar URLs de voz.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930",
+      "clase": "voz-estado-chat"
     },
     {
       "id": "m814",
@@ -9009,7 +9093,9 @@
       "archivo": "scripts/video3d.py · scripts/maqueta3d.py",
       "problema": "OFICIO_MAX es uno solo y el oficio sale de la fecha: si sube a 3, los 23 entregados de oficio 2 lo reciben al volver a renderizarse; `preparar` repetido pisa video3d.json entero con la fecha de hoy y borra estado, ruta y anuncio.",
       "propuesta": "OFICIO_DESDE por nivel {2, 3}, guardar `oficio` en video3d.json al preparar, que `preparar` conserve fecha y estado de un TRABAJO que ya existe y un candado en los entregados.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b242616"
     },
     {
       "id": "m820",
@@ -9020,7 +9106,9 @@
       "archivo": "scripts/pruebas/entregados_estables.py",
       "problema": "No hay prueba de regresión de los entregados: nadie reconstruye la maqueta de un video entregado con el código de hoy ni compara un cuadro con su mp4.",
       "propuesta": "Prueba de datos (maqueta reconstruida frente a videos3d/*/maqueta.json) y de imagen (cuadros del mp4 entregado frente a `maqueta3d.py cuadro`, PSNR) con `make regresion-3d`, solo en los videos cuya huella cambió.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b242616"
     },
     {
       "id": "m821",
@@ -9031,7 +9119,9 @@
       "archivo": "scripts/maqueta_huella.py",
       "problema": "La huella del render no vigila estilos.json, capa.css, los sets, _*.py, mezcla.py ni el catálogo de sfx, y solo avisa; los 31 entregados de oficio 1 no tienen modulos.json.",
       "propuesta": "Sumar esos archivos a la huella y que `producir` sobre un entregado falle salvo --aceptar.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b242616"
     },
     {
       "id": "m822",
@@ -9042,7 +9132,9 @@
       "archivo": "video/maqueta/piezas/mapadato.js · calles.js · cabildoranchos.js",
       "problema": "Cambios hechos sin interruptor sobre piezas que usan videos entregados (gradiente y sombreado de mapadato, bandaSuelo de calles, colores de cabildoranchos, sacudircasas).",
       "propuesta": "Medirlos con la prueba de regresión y poner detrás de oficio 3 o de un parámetro lo que no reproduzca el mp4 entregado.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b242616"
     },
     {
       "id": "m823",
@@ -9053,7 +9145,9 @@
       "archivo": "scripts/video3d.py (entregar)",
       "problema": "Una maqueta entregada puede nombrar archivos de sesiones/ (fuera de git): biosfera-maya-satelite ya no se puede volver a renderizar; cayala, alerta y zonas-en-espiral dependen de sesiones/.",
       "propuesta": "Que `entregar` copie a la entrega lo que la maqueta nombre en sesiones/ y reescriba la ruta; prueba de que todo tipo, set y archivo citado por un entregado está en git.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b242616"
     },
     {
       "id": "m824",
@@ -9196,7 +9290,8 @@
       "archivo": "scripts/memoria.py (registrar_mejoras, marcar_mejora)",
       "problema": "Las mejoras se dan por hechas sin comprobarse y la misma se registra muchas veces: la clase «estado de la voz en el chat» tiene 36 entradas (20 hechas, volvió 16 veces); no hay clase, veces, commit ni fecha de cierre.",
       "propuesta": "Campos clase, veces, commit y fecha_hecha; sugerir parecidas y sumar veces en vez de crear un id; --marcar con --commit.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m837",
@@ -9207,7 +9302,8 @@
       "archivo": "scripts/memoria.py · scripts/validate.py",
       "problema": "flujo y area no tienen vocabulario: ≈ 300 áreas distintas (gate y gates, nucleo y núcleo) y memoria.py acepta un flujo que validate rechaza.",
       "propuesta": "Un módulo con FLUJOS y AREAS que importen los dos, con normalizador.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m838",
@@ -9229,7 +9325,9 @@
       "archivo": "scripts/numeros_es.py (NOTAS)",
       "problema": "numeros_es ya anota «sigla sin lectura» en NOTAS, pero ningún guion --check lo imprime: las siglas deletreadas se descubren con la voz ya pagada.",
       "propuesta": "Imprimir NE.NOTAS como AVISO en el guion --check de todos los flujos.",
-      "estado": "hecha"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10",
+      "commit": "b409930"
     },
     {
       "id": "m840",
@@ -9240,7 +9338,8 @@
       "archivo": "scripts/podar_intermedios.py",
       "problema": "REGISTROS no incluye express_historia: sus sesiones nunca se podan.",
       "propuesta": "Sumarlo.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m841",
@@ -9251,7 +9350,8 @@
       "archivo": "referencias/fragmentos/voz-mcp.md · .claude/commands/youtube-long.md · scripts/check_docs.py",
       "problema": "Guías que se contradicen con el código: voz-mcp.md dice que todos reenvían `partir` (sabias, congreso y express_historia no), omite express_historia.py; youtube-long.md usa --nodos como camino principal; check_docs --help dice D0–D7.",
       "propuesta": "Alinearlas.",
-      "estado": "pendiente"
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-10"
     },
     {
       "id": "m842",

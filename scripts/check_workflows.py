@@ -38,6 +38,8 @@ El sandbox del Workflow no importa módulos, así que hilo.js, dato.js e ideas.j
       guías de /video-3d (C3D1–C3D<N>, M3D1–M3D<N>) son los del código (video3d.C3D_ULTIMO, maqueta3d.M3D_ULTIMO), y las
       reglas del crítico 3D (3C1–3C<N>) son las de referencias/roles/video-critico/3d.md: el esquema de la crítica de
       video3d.js admite exactamente esas (m594, m615)
+  W18 cada workflow pasa `node --check` y no escribe un backtick dentro de una cadena dentro de ${…} (m726: el runtime no
+      cargó video3d.js por la línea de la directiva de serie)
   W16 express.js (/noticia-express): DURACION_MIN_S/MAX_S y TECHO_REAL_S son espejos de scripts/express.py, y tampoco lista a
       mano tipos del vocabulario de la maqueta (el director rellena la plantilla)
 
@@ -103,6 +105,100 @@ def claves_modos(src):
     if not b:
         return None
     return re.findall(r"^\s+(\w+):\s*\{", b, re.M)
+
+
+def tics_en_cadenas(src):
+    """W18 · [(línea, columna)] de cada backtick escrito DENTRO de una cadena '…' o "…" que a su vez está dentro de una
+    expresión ${…} de una plantilla. node lo acepta; el parser con que el runtime registra los workflows falló con la
+    línea de la directiva de serie de video3d.js («Unexpected token (63:560)», m726), que traía tres. En un prompt, el
+    backtick va fuera de la expresión o como TIC (String.fromCharCode(96))."""
+    out, i, n, pila, q = [], 0, len(src), [], None
+
+    def pos(k):
+        return (src.count("\n", 0, k) + 1, k - (src.rfind("\n", 0, k) + 1) + 1)
+    previo = ""   # el último carácter de código que no es espacio: decide si «/» abre una expresión regular
+    while i < n:
+        c = src[i]
+        arriba = pila[-1][0] if pila else None
+        if arriba == "T":
+            if c == "\\":
+                i += 2
+            elif c == "`":
+                pila.pop()
+                previo = "`"
+                i += 1
+            elif c == "$" and i + 1 < n and src[i + 1] == "{":
+                pila.append(["E", 1])
+                previo = "{"
+                i += 2
+            else:
+                i += 1
+            continue
+        if q:
+            if c == "\\":
+                i += 2
+                continue
+            if c == q:
+                q, previo = None, c
+            elif c == "`" and arriba == "E":
+                out.append(pos(i))
+            elif c == "\n":
+                q = None
+            i += 1
+            continue
+        if c == "/" and i + 1 < n and src[i + 1] == "/":
+            j = src.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        if c == "/" and i + 1 < n and src[i + 1] == "*":
+            j = src.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+            continue
+        if c == "/" and (not previo or previo in "(,=:[!&|?{};+-*%<>~^" or previo == "\n"):   # una expresión regular
+            j, clase = i + 1, False
+            while j < n and src[j] != "\n" and (clase or src[j] != "/"):
+                if src[j] == "\\":
+                    j += 1
+                elif src[j] == "[":
+                    clase = True
+                elif src[j] == "]":
+                    clase = False
+                j += 1
+            i, previo = j + 1, "/"
+            continue
+        if c in "'\"":
+            q = c
+        elif c == "`":
+            pila.append(["T"])
+        elif arriba == "E" and c == "{":
+            pila[-1][1] += 1
+        elif arriba == "E" and c == "}":
+            pila[-1][1] -= 1
+            if pila[-1][1] == 0:
+                pila.pop()
+        if not c.isspace():
+            previo = c
+        i += 1
+    return out
+
+
+def revisar_sintaxis():
+    """W18: cada workflow pasa `node --check` (si hay node) y no trae backticks dentro de cadenas dentro de ${…}."""
+    import shutil
+    import subprocess
+    node = shutil.which("node")
+    if not node:
+        warn("W18 no hay node: no se comprobó la sintaxis de los workflows")
+    for ruta in sorted(glob.glob(os.path.join(RAIZ, ".claude", "workflows", "*.js"))):
+        nombre = os.path.basename(ruta)
+        if node:
+            r = subprocess.run([node, "--check", ruta], capture_output=True, text=True)
+            if r.returncode:
+                err("W18 %s no pasa `node --check`: %s" % (nombre, (r.stderr or r.stdout).strip().splitlines()[-1][:160] if (r.stderr or r.stdout).strip() else "?"))
+        malos = tics_en_cadenas(open(ruta, encoding="utf-8").read())
+        if malos:
+            err("W18 %s: backtick dentro de una cadena dentro de ${…} en %s: el runtime puede no cargar el workflow (m726); sácalo a "
+                "una constante o usa TIC" % (nombre, ", ".join("%d:%d" % x for x in malos[:6])))
 
 
 def main():
@@ -218,6 +314,7 @@ def main():
     video3d_workflow()
     express_workflow()
     express_historia_workflow()
+    revisar_sintaxis()   # W18
     return fin(quiet)
 
 

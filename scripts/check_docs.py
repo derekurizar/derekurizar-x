@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_docs.py — la documentación que guía a los agentes no se rompe ni engorda (D0–D7).
+"""check_docs.py — la documentación que guía a los agentes no se rompe ni engorda (D0–D8).
 
 CLAUDE.md lo carga cada agente de cada corrida: se mantiene corto (reglas, decisiones, una línea por flujo) y el
 detalle vive en referencias/ y en .claude/. Este script comprueba que al moverlo no se perdió nada y que lo que se

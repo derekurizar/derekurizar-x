@@ -94,6 +94,7 @@ from ensamblar import HOOKS, MODOS, RE_LINK, MARCADOR_INFORME  # noqa: E402  (un
 from contar_x import peso_x  # noqa: E402
 import ideas as _ideas  # noqa: E402
 import calendario as _cal  # noqa: E402
+import mejoras_comun as _mc  # noqa: E402  (m767: los flujos de una mejora, una sola lista con memoria.py)
 ERRORES, AVISOS = [], []
 
 
@@ -741,8 +742,8 @@ def validar_video3d(paletas):
             err("M21 videos3d[%d] estado %r" % (i, v.get("estado")))
         if paletas and v.get("paleta") not in paletas:
             err("M21 videos3d[%d] paleta %r desconocida" % (i, v.get("paleta")))
-        if v.get("modo") is not None and v.get("modo") not in ("pueblo", "relieve", "express"):
-            err("M21 videos3d[%d] modo %r (pueblo o relieve: las sagas de /video-3d; express: /noticia-express)" % (i, v.get("modo")))
+        if v.get("modo") is not None and v.get("modo") not in ("pueblo", "relieve", "express", "hipotesis"):   # m784: video3d.js también admite la saga hipotesis
+            err("M21 videos3d[%d] modo %r (pueblo, relieve o hipotesis: las sagas de /video-3d; express: /noticia-express)" % (i, v.get("modo")))
         if v.get("musica") not in musica:
             err("M21 videos3d[%d] música %r no está en el catálogo" % (i, v.get("musica")))
         if estilos and v.get("estilo") not in estilos:
@@ -924,7 +925,7 @@ def validar_explicaciones(paletas):
             warn("M12 explicaciones[%d] %s/video.mp4 no está (fuera de git: se regenera con /explica)" % (i, r))
 
 
-FLUJOS_MEJORA = ("video", "noticias", "historia", "explica", "sabias", "carrusel", "analisis", "serie", "congreso", "youtube", "video3d", "anuncio", "express_historia")   # «noticias»: mejoras históricas (flujo retirado el 2026-11-14) · «anuncio»: /inyectar-anuncio (2026-12-07)
+FLUJOS_MEJORA = _mc.FLUJOS   # m767: una sola lista (scripts/mejoras_comun.py), la misma que exige `memoria.py --mejoras` al escribir
 
 
 def validar_agendas():
@@ -1027,6 +1028,13 @@ def validar_mejoras():
             err("M11 mejoras[%d] estado %r" % (i, m.get("estado")))
         if os.path.isabs(str(m.get("archivo", ""))):
             err("M11 mejoras[%d] el archivo debe ser relativo a la raíz" % i)
+        # m836: los campos del cierre y de la repetición, si vienen, con su forma
+        if m.get("commit") is not None and not (isinstance(m["commit"], str) and _mc.RE_COMMIT.match(m["commit"]) and m.get("estado") == "hecha"):
+            err("M11 mejoras[%d] `commit` es el hash (7–40 hexadecimales) de una mejora hecha" % i)
+        if m.get("veces") is not None and not (isinstance(m["veces"], int) and not isinstance(m["veces"], bool) and m["veces"] >= 2):
+            err("M11 mejoras[%d] `veces` es un entero ≥ 2 (cuántas corridas la encontraron)" % i)
+        if m.get("reincide") is not None and m["reincide"] not in ids:
+            err("M11 mejoras[%d] `reincide` %r no es el id de una mejora anterior" % (i, m.get("reincide")))
 
 
 def validar_costos():

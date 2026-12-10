@@ -155,6 +155,22 @@ def palabras_a_cifras(texto):
     return "".join(out)
 
 
+RE_MONEDA_ANTES = re.compile(r"(?:Q|US\$|\$|USD|GTQ|€)\s*$")
+RE_MONEDA_DESPUES = re.compile(r"\s*de\s+(?:quetzales|d[oó]lares|euros)\b", re.I)
+
+
+def escala_de(m, texto):
+    """La escala de un número (m = match de RE_NUM sobre `texto`). m555: «m» y «mm» en MINÚSCULAS son metros y
+    milímetros («163 m» no son 163 millones), salvo que sea dinero («Q163 m», «163 m de quetzales»); «M» y «MM» en
+    mayúsculas siguen siendo millones."""
+    cruda = (m.group(2) or "").strip()
+    if not cruda:
+        return 1.0
+    if cruda in ("m", "mm") and not (RE_MONEDA_ANTES.search(texto[max(0, m.start() - 6):m.start()]) or RE_MONEDA_DESPUES.match(texto[m.end():m.end() + 24])):
+        return 1.0
+    return ESCALA.get(re.sub(r"\s+", " ", cruda.lower()), 1.0)
+
+
 def numeros(texto):
     """[(valor, tolerancia)] de todos los números de un texto (con sus escalas). Los escritos en palabras o mixtos («dos mil
     300») cuentan también (m069)."""
@@ -166,9 +182,7 @@ def numeros(texto):
     texto = RE_MIL_SOLO.sub(lambda m: m.group(1) + str(1000 + int(m.group(2)))[:1] + m.group(2).zfill(3), texto)
     out = hab
     for m in RE_NUM.finditer(texto):
-        esc = 1.0
-        if m.group(2):
-            esc = ESCALA.get(re.sub(r"\s+", " ", m.group(2).strip().lower()), 1.0)
+        esc = escala_de(m, texto)   # m555: «163 m» (metros) vale 163
         for v, d in interpretar(m.group(1)):
             out.append((v * esc, 0.5 * 10 ** (-d) * esc))
     for pieza in re.split(r"[,;\s|]+", texto):  # celdas de CSV «482.0,1279.0,53373.0»
@@ -278,8 +292,9 @@ def sueltos(texto, valores, derivables=(), max_entero=12):
         simple = len(partes) == 2 and re.fullmatch(r"\d+(?:[.,]\d+)?", partes[0])
         v, tol = hablado(m.group(0))
         tokens.append((m.group(0), [(v, tol)], v / float(partes[0].replace(",", ".")) if simple and float(partes[0].replace(",", ".")) else 0.0))
-    for m in RE_NUM.finditer(RE_HABLADO.sub(" ", texto)):
-        esc = ESCALA.get(re.sub(r"\s+", " ", (m.group(2) or "").strip().lower()), 1.0)
+    sin_hablado = RE_HABLADO.sub(" ", texto)
+    for m in RE_NUM.finditer(sin_hablado):
+        esc = escala_de(m, sin_hablado)   # m555
         tokens.append((m.group(0).strip(), [(v * esc, 0.5 * 10 ** (-d) * esc) for v, d in interpretar(m.group(1))], esc))
     out = []
     for tok, interp, esc in tokens:

@@ -6326,7 +6326,7 @@ def cronologia_md(st, escenas, H):
     return "\n".join(L) + "\n"
 
 
-REENVIO = ("voz", "voz-falsa", "descargar", "partir", "escuchar", "grabar", "montar", "revisar", "plano")
+REENVIO = ("voz", "voz-falsa", "descargar", "elegir", "partir", "escuchar", "grabar", "montar", "revisar", "plano")
 
 
 def main():

@@ -1,0 +1,918 @@
+{
+ "eje": "rz",
+ "hechos": [
+  {
+   "id": "rz-h01",
+   "fecha": "2017",
+   "precision": "anio",
+   "texto": "Escuintla, Zacapa y Chiquimula, en el oriente, tenían las tasas de homicidio más altas del país en 2015-2017 (PNC, InSight Crime).",
+   "actores": [
+    "InSight Crime"
+   ],
+   "lugar": "Escuintla, Zacapa, Chiquimula y Petén, Guatemala",
+   "estado": "confirmado",
+   "tipo_hecho": "opinion",
+   "nota": "Dos grupos (InSight Crime; Prensa Libre con datos PNC/STCNS 2015) coinciden en Escuintla, Zacapa y Chiquimula. No es de 2025: es el patrón de 2015-2017. Petén va aparte en rz-h22.",
+   "razon": "arriba",
+   "unidades": [
+    "GT05",
+    "GT19",
+    "GT20"
+   ],
+   "fuentes": [
+    {
+     "medio": "InSight Crime",
+     "url": "https://insightcrime.org/es/investigaciones/homicidios-guatemala-analisis-datos/",
+     "archivo": "sesiones/_descargas/historia/insightcrime-org-2f2b5bba6b.txt",
+     "cita": "Otros departamentos, particularmente los que están ubicados en la frontera este, tienen las tasas de homicidio más altas. Entre ellos están los departamentos de Escuintla, Zacapa y Chiquimula.",
+     "fecha": "2017-04-21"
+    },
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/?p=310966",
+     "archivo": "sesiones/_descargas/historia/prensalibre-com-5b104821de.txt",
+     "cita": "Todos los municipios de Totonicapán, Quiché, Alta y Baja Verapaz reportan una tasa menor de 25 homicidios por cada cien mil habitantes, mientras que más de la mitad de los de Chiquimula, Zacapa, Izabal y Escuintla reportan las tasas más altas de ese flagelo.",
+     "fecha": "2016-03-24"
+    }
+   ]
+  },
+  {
+   "id": "rz-h02",
+   "fecha": "2017",
+   "precision": "anio",
+   "texto": "Según InSight Crime (2017), Chiquimula, en la frontera con Honduras y El Salvador, es corredor de contrabando, narcotráfico y tráfico de personas.",
+   "actores": [
+    "InSight Crime"
+   ],
+   "lugar": "Chiquimula, Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "opinion",
+   "nota": "Análisis de InSight Crime de 2017; no es dato de 2025.",
+   "razon": "arriba",
+   "unidades": [
+    "GT20"
+   ],
+   "fuentes": [
+    {
+     "medio": "InSight Crime",
+     "url": "https://insightcrime.org/es/investigaciones/homicidios-guatemala-analisis-datos/",
+     "archivo": "sesiones/_descargas/historia/insightcrime-org-2f2b5bba6b.txt",
+     "cita": "Ubicado en la frontera con Honduras y El Salvador, Chiquimula es además un corredor importante para el contrabando, el narcotráfico, el tráfico de personas y otras actividades ilegales.",
+     "fecha": "2017-04-21"
+    }
+   ]
+  },
+  {
+   "id": "rz-h03",
+   "fecha": "2013",
+   "precision": "anio",
+   "texto": "Según InSight Crime, en su análisis de los homicidios de 2013, Los Zetas y el Cartel de Sinaloa usaron Escuintla, con puertos del Pacífico y cerca de la capital, como punto de tránsito de droga hacia el norte.",
+   "actores": [
+    "InSight Crime",
+    "Los Zetas",
+    "Cartel de Sinaloa"
+   ],
+   "lugar": "Escuintla, Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "opinion",
+   "nota": "El artículo (página fechada 2017-03-27) analiza 2013: patrón de 2013, no de 2025; tras la caída de los Zetas la fuente habla de luchas internas.",
+   "razon": "arriba",
+   "unidades": [
+    "GT05"
+   ],
+   "fuentes": [
+    {
+     "medio": "InSight Crime",
+     "url": "https://insightcrime.org/es/noticias/noticias-del-dia/escuintla-la-nueva-capital-de-homicidios-de-guatemala/",
+     "archivo": "sesiones/_descargas/historia/insightcrime-org-2a26668e07.txt",
+     "cita": "Tanto los Zetas como el Cartel de Sinaloa han utilizado Escuintla como punto de tránsito para las drogas que se mueven hacia el norte, hacia México.",
+     "fecha": "2017-03-27"
+    },
+    {
+     "medio": "InSight Crime",
+     "url": "https://insightcrime.org/es/noticias/noticias-del-dia/escuintla-la-nueva-capital-de-homicidios-de-guatemala/",
+     "archivo": "sesiones/_descargas/historia/insightcrime-org-2a26668e07.txt",
+     "cita": "Desde la caída de los Zetas en Guatemala, el departamento ha sido el escenario de las luchas internas entre los diferentes grupos que compiten por el control del valioso territorio del Pacífico y las rutas de narcotráfico.",
+     "fecha": "2017-03-27"
+    },
+    {
+     "medio": "InSight Crime",
+     "url": "https://insightcrime.org/es/noticias/noticias-del-dia/escuintla-la-nueva-capital-de-homicidios-de-guatemala/",
+     "archivo": "sesiones/_descargas/historia/insightcrime-org-2a26668e07.txt",
+     "cita": "el total de homicidios registrados en 2013 en el departamento ya ha superado el total de homicidios registrados en 2012",
+     "fecha": "2017-03-27"
+    }
+   ]
+  },
+  {
+   "id": "rz-h04",
+   "fecha": "2013",
+   "precision": "anio",
+   "texto": "Según InSight Crime (análisis de 2013), Escuintla tiene organizaciones criminales locales y la pandilla MS, y los homicidios y la extorsión son sus dos delitos más comunes.",
+   "actores": [
+    "InSight Crime"
+   ],
+   "lugar": "Escuintla, Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "opinion",
+   "nota": "Se quitó la cláusula de la extorsión dirigida desde prisión: su cita no se contrastó aparte. Vigencia: 2013.",
+   "razon": "arriba",
+   "unidades": [
+    "GT05"
+   ],
+   "fuentes": [
+    {
+     "medio": "InSight Crime",
+     "url": "https://insightcrime.org/es/noticias/noticias-del-dia/escuintla-la-nueva-capital-de-homicidios-de-guatemala/",
+     "archivo": "sesiones/_descargas/historia/insightcrime-org-2a26668e07.txt",
+     "cita": "Además de la presencia de grupos transnacionales, el departamento tiene sus propias organizaciones criminales locales, incluyendo la llamada organización Sarceño y la pandilla de la Mara Salvatrucha.",
+     "fecha": "2017-03-27"
+    },
+    {
+     "medio": "InSight Crime",
+     "url": "https://insightcrime.org/es/noticias/noticias-del-dia/escuintla-la-nueva-capital-de-homicidios-de-guatemala/",
+     "archivo": "sesiones/_descargas/historia/insightcrime-org-2a26668e07.txt",
+     "cita": "Según el investigador principal de Escuintla, Jorge Cuja, los homicidios y la extorsión son los dos delitos más comunes del departamento.",
+     "fecha": "2017-03-27"
+    },
+    {
+     "medio": "InSight Crime",
+     "url": "https://insightcrime.org/es/noticias/noticias-del-dia/escuintla-la-nueva-capital-de-homicidios-de-guatemala/",
+     "archivo": "sesiones/_descargas/historia/insightcrime-org-2a26668e07.txt",
+     "cita": "el total de homicidios registrados en 2013 en el departamento ya ha superado el total de homicidios registrados en 2012",
+     "fecha": "2017-03-27"
+    }
+   ]
+  },
+  {
+   "id": "rz-h05",
+   "fecha": "2017",
+   "precision": "anio",
+   "texto": "Según InSight Crime (2017), Barrio 18 y la MS13 operan en la Zona 18 de la capital y sus ingresos se centran en la extorsión y el microtráfico.",
+   "actores": [
+    "InSight Crime",
+    "Barrio 18",
+    "Mara Salvatrucha"
+   ],
+   "lugar": "Zona 18, Ciudad de Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "opinion",
+   "nota": "Análisis de 2017 con datos de 2013-2015.",
+   "razon": "arriba",
+   "unidades": [
+    "GT01"
+   ],
+   "fuentes": [
+    {
+     "medio": "InSight Crime",
+     "url": "https://insightcrime.org/es/investigaciones/homicidios-guatemala-analisis-datos/",
+     "archivo": "sesiones/_descargas/historia/insightcrime-org-2f2b5bba6b.txt",
+     "cita": "Las dos principales pandillas del país, Barrio 18 y la Mara Salvatrucha (MS13), operan ambas en la Zona 18, aunque Barrio 18 controla un territorio mucho más extenso, según fuentes de la policía.",
+     "fecha": "2017-04-21"
+    },
+    {
+     "medio": "InSight Crime",
+     "url": "https://insightcrime.org/es/investigaciones/homicidios-guatemala-analisis-datos/",
+     "archivo": "sesiones/_descargas/historia/insightcrime-org-2f2b5bba6b.txt",
+     "cita": "Los ingresos criminales de ambas pandillas se centran en la extorsión y el microtráfico.",
+     "fecha": "2017-04-21"
+    }
+   ]
+  },
+  {
+   "id": "rz-h06",
+   "fecha": "2023",
+   "precision": "anio",
+   "texto": "En 2023 Escuintla, Zacapa, Izabal y Guatemala tuvieron las mayores tasas de homicidio por 100 mil habitantes, el doble del promedio nacional de 16.7 (Mingob y PNUD).",
+   "actores": [
+    "Ministerio de Gobernación",
+    "PNUD"
+   ],
+   "lugar": "Escuintla, Zacapa, Izabal y Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "acto",
+   "nota": "Documento oficial Mingob-PNUD; sin contradicción. Es 2023, no 2025: la voz debe decir el año.",
+   "razon": "arriba",
+   "unidades": [
+    "GT05",
+    "GT19",
+    "GT18",
+    "GT01"
+   ],
+   "fuentes": [
+    {
+     "medio": "PNUD / Ministerio de Gobernación",
+     "url": "https://www.undp.org/sites/g/files/zskgke326/files/2024-03/op_hom_2023gt_mingob.pdf",
+     "archivo": "sesiones/_descargas/historia/undp-org-30fd4c8136.txt",
+     "cita": "Los departamentos de Escuintla, Zacapa, Izabal y Guatemala registraron la mayor tasa de homicidios por cada 100 mil habitantes, duplicando el promedio nacional (16.7).",
+     "fecha": "2024-03-01"
+    },
+    {
+     "medio": "Mingob y PNUD",
+     "url": "https://www.undp.org/sites/g/files/zskgke326/files/2024-03/op_hom_2023gt_mingob.pdf",
+     "archivo": "sesiones/_descargas/historia/undp-org-30fd4c8136.txt",
+     "cita": "Al analizar la tasa de homicidios en 2023, se observa una concentración geográfica en el área norte",
+     "fecha": "2024-03-01"
+    }
+   ]
+  },
+  {
+   "id": "rz-h07",
+   "fecha": "2023",
+   "precision": "anio",
+   "texto": "El informe Mingob-PNUD de 2023 ubica la mayor concentración de la tasa en la franja norte y sur oriente, de Izabal a la costa sur, y en municipios fronterizos con Honduras, El Salvador y México.",
+   "actores": [
+    "Ministerio de Gobernación",
+    "PNUD"
+   ],
+   "lugar": "Izabal, Zacapa, Escuintla y Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "acto",
+   "nota": "Documento oficial; año 2023. Coincide en lo general con el patrón de 2015 (rz-h01) pero es otro año.",
+   "razon": "arriba",
+   "unidades": [
+    "GT18",
+    "GT19",
+    "GT05",
+    "GT01",
+    "GT20"
+   ],
+   "fuentes": [
+    {
+     "medio": "PNUD / Ministerio de Gobernación",
+     "url": "https://www.undp.org/sites/g/files/zskgke326/files/2024-03/op_hom_2023gt_mingob.pdf",
+     "archivo": "sesiones/_descargas/historia/undp-org-30fd4c8136.txt",
+     "cita": "Al analizar la tasa de homicidios en 2023, se observa una concentración geográfica en el área norte y a lo largo de la franja Nor y sur oriente, desde Izabal hasta la costa sur, pasando por la zona centro del país (departamento de Guatemala).",
+     "fecha": "2024-03-01"
+    },
+    {
+     "medio": "PNUD / Ministerio de Gobernación",
+     "url": "https://www.undp.org/sites/g/files/zskgke326/files/2024-03/op_hom_2023gt_mingob.pdf",
+     "archivo": "sesiones/_descargas/historia/undp-org-30fd4c8136.txt",
+     "cita": "Observando una mayor concentración de puntos rojos en el centro del país y en algunos municipios fronterizos con Honduras, El Salvador y México.",
+     "fecha": "2024-03-01"
+    }
+   ]
+  },
+  {
+   "id": "rz-h08",
+   "fecha": "2023",
+   "precision": "anio",
+   "texto": "Las armas de fuego pasaron del 79.4% de los homicidios en 2019 al 84.8% en 2023 (Mingob y PNUD).",
+   "actores": [
+    "Ministerio de Gobernación",
+    "PNUD"
+   ],
+   "lugar": "Guatemala (país)",
+   "estado": "una_fuente",
+   "tipo_hecho": "acto",
+   "nota": "Dato NACIONAL: no distingue departamentos y no explica por qué uno sube y otro baja (unidades vacías). No usar como razón de un departamento.",
+   "razon": "arriba",
+   "unidades": [],
+   "fuentes": [
+    {
+     "medio": "PNUD / Ministerio de Gobernación",
+     "url": "https://www.undp.org/sites/g/files/zskgke326/files/2024-03/op_hom_2023gt_mingob.pdf",
+     "archivo": "sesiones/_descargas/historia/undp-org-30fd4c8136.txt",
+     "cita": "La participación de las armas de fuego en el total de homicidios ha aumentado, 2019 79.4% 10.4% 4.8% 5.1% pasando del 79.4% en 2019 al 2.9% 84.8% en 2023.",
+     "fecha": "2024-03-01"
+    }
+   ]
+  },
+  {
+   "id": "rz-h09",
+   "fecha": "2026-11-14",
+   "precision": "dia",
+   "texto": "El 14 de noviembre de 2026 el Gobierno decretó estado de sitio de 30 días en Zacapa e Izabal tras ataques armados; el Gobierno lo plantea como ofensiva contra el narcotráfico y las estructuras criminales.",
+   "actores": [
+    "Bernardo Arévalo",
+    "Gobierno de Guatemala"
+   ],
+   "lugar": "Zacapa e Izabal, Guatemala",
+   "estado": "confirmado",
+   "tipo_hecho": "alegato",
+   "nota": "El decreto lo confirman Emisoras Unidas y Revista EyN. El móvil (narcotráfico y grupos criminales) es lo que dice el Gobierno: se atribuye. No prueba la tasa 2025 de esos departamentos.",
+   "razon": "arriba",
+   "unidades": [
+    "GT19",
+    "GT18"
+   ],
+   "fuentes": [
+    {
+     "medio": "Revista Estrategia & Negocios",
+     "url": "https://www.revistaeyn.com/centroamericaymundo/guatemala-declara-estado-de-sitio-y-lanza-una-ofensiva-contra-el-narcotrafico-GC32653072",
+     "archivo": "sesiones/_descargas/historia/revistaeyn-com-83fcd9854e.txt",
+     "cita": "El presidente Bernardo Arévalo declaró el estado de sitio en los departamentos de Zacapa e Izabal, en el oriente y nororiente del país, después de una escalada de violencia que las autoridades atribuyen a organizaciones criminales vinculadas con el narcotráfico y redes transnacionales.",
+     "fecha": "2026-11-16"
+    },
+    {
+     "medio": "Emisoras Unidas",
+     "url": "https://emisorasunidas.com/nacional/2026/11/14/que-medidas-implica-el-estado-de-sitio-en-zacapa-e-izabal/",
+     "archivo": "sesiones/_descargas/historia/emisorasunidas-com-dbdae3b43c.txt",
+     "cita": "Agregaron que la medida está vigente a partir del día de hoy, por un período de 30 días.",
+     "fecha": "2026-11-14"
+    },
+    {
+     "medio": "Emisoras Unidas",
+     "url": "https://emisorasunidas.com/nacional/2026/11/14/que-medidas-implica-el-estado-de-sitio-en-zacapa-e-izabal/",
+     "archivo": "sesiones/_descargas/historia/emisorasunidas-com-dbdae3b43c.txt",
+     "cita": "El Gobierno de Guatemala confirmó que se decretó un estado de Sitio en los departamentos de Zacapa e Izabal este sábado, 14 de noviembre de 2026",
+     "fecha": "2026-11-14"
+    }
+   ]
+  },
+  {
+   "id": "rz-h10",
+   "fecha": "2025-12",
+   "precision": "mes",
+   "texto": "En diciembre de 2025 el director de la PNC, David Boteo, dijo en el Congreso que los departamentos con más corrupción suelen tener más violencia y que Escuintla es el primero en ambas.",
+   "actores": [
+    "David Custodio Boteo",
+    "Policía Nacional Civil"
+   ],
+   "lugar": "Escuintla, Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "alegato",
+   "nota": "Declaración de un funcionario ante el Congreso, sin estudio que la respalde; se atribuye.",
+   "razon": "arriba",
+   "unidades": [
+    "GT05"
+   ],
+   "fuentes": [
+    {
+     "medio": "La Hora",
+     "url": "https://lahora.gt/?p=910834",
+     "archivo": "sesiones/_descargas/historia/lahora-gt-ef0e3b09d9.txt",
+     "cita": "«Los departamentos que tienen altos niveles de corrupción son los que generalmente tienen también altos niveles de violencia, y Escuintla es el primer lugar en esos temas», dijo el director de la Policía Nacional Civil (PNC), David Boteo, durante una citación en el Congreso.",
+     "fecha": "2025-12-14"
+    }
+   ]
+  },
+  {
+   "id": "rz-h11",
+   "fecha": "2018",
+   "precision": "anio",
+   "texto": "En 2018 Carlos Mendoza, del Observatorio de Violencia Homicida de Diálogos, planteó como hipótesis que la violencia homicida se relaciona con la urbanización desordenada y la desigualdad, concentradas en el departamento de Guatemala.",
+   "actores": [
+    "Carlos Mendoza",
+    "Observatorio de Violencia Homicida de Diálogos"
+   ],
+   "lugar": "Guatemala, Mixco y Villa Nueva",
+   "estado": "una_fuente",
+   "tipo_hecho": "opinion",
+   "nota": "El propio analista la llama hipótesis. Datos de 17 años según La Hora; vigencia 2018.",
+   "razon": "arriba",
+   "unidades": [
+    "GT01"
+   ],
+   "fuentes": [
+    {
+     "medio": "La Hora",
+     "url": "https://lahora.gt/?p=198227",
+     "archivo": "sesiones/_descargas/historia/lahora-gt-06b98108f0.txt",
+     "cita": "“Una de las hipótesis es que estos fenómenos de violencia homicida tienen que ver con procesos de urbanización desordenados, aquí es donde tenemos mayores desigualdades.",
+     "fecha": "2018-05-26"
+    }
+   ]
+  },
+  {
+   "id": "rz-h12",
+   "fecha": "2016-07-31",
+   "precision": "dia",
+   "texto": "En 2016 autoridades locales atribuyeron la baja violencia de Sololá, Totonicapán, Baja Verapaz y Quiché a la buena organización de las comunidades y su comunicación con la policía.",
+   "actores": [
+    "Autoridades locales"
+   ],
+   "lugar": "Sololá, Totonicapán, Baja Verapaz y Quiché",
+   "estado": "una_fuente",
+   "tipo_hecho": "opinion",
+   "nota": "Explicación de autoridades locales (Prensa Libre, 2016). Que esos departamentos tienen tasas bajas sí lo respaldan PNC/Prensa Libre 2016 y Diálogos 2018 (rz-h24); la causa es opinión.",
+   "razon": "abajo",
+   "unidades": [
+    "GT07",
+    "GT08",
+    "GT15",
+    "GT14"
+   ],
+   "fuentes": [
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/guatemala/justicia/ajenos-al-crimen/",
+     "archivo": "sesiones/_descargas/historia/prensalibre-com-0d345a346c.txt",
+     "cita": "Sololá, Totonicapán, Baja Verapaz y Quiché son departamentos que históricamente han tenido bajos niveles de homicidios.",
+     "fecha": "2016-07-31"
+    },
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/guatemala/justicia/ajenos-al-crimen/",
+     "archivo": "sesiones/_descargas/historia/prensalibre-com-0d345a346c.txt",
+     "cita": "Autoridades locales consideran que esto se debe a que en esos territorios hay una buena organización de las comunidades, los pobladores respetan las jerarquías y en general las personas tienen una buena comunicación con las fuerzas de seguridad",
+     "fecha": "2016-07-31"
+    }
+   ]
+  },
+  {
+   "id": "rz-h13",
+   "fecha": "2016-07-31",
+   "precision": "dia",
+   "texto": "En 2016 el comisario de la PNC en Sololá, Nery Hernández, dijo que la baja violencia se debe a una organización social fuerte y que la autoridad de las alcaldías indígenas dificulta que grupos criminales se infiltren.",
+   "actores": [
+    "Nery Hernández",
+    "Policía Nacional Civil"
+   ],
+   "lugar": "Sololá, Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "opinion",
+   "nota": "Cita literal en rz-q01. Opinión de un jefe policial de 2016; se atribuye.",
+   "razon": "abajo",
+   "unidades": [
+    "GT07"
+   ],
+   "fuentes": [
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/guatemala/justicia/ajenos-al-crimen/",
+     "archivo": "sesiones/_descargas/historia/prensalibre-com-0d345a346c.txt",
+     "cita": "“Las alcaldías indígenas son primordiales. Su autoridad hace que no sea tan fácil que integrantes de grupos criminales se infiltren en las comunidades”, aseguró Hernández.",
+     "fecha": "2016-07-31"
+    },
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/guatemala/justicia/ajenos-al-crimen/",
+     "archivo": "sesiones/_descargas/historia/prensalibre-com-0d345a346c.txt",
+     "cita": "Razones Nery Hernández, comisario de la Policía Nacional Civil asignado a Sololá, comentó que los bajos índices de violencia son “una organización social bastante fuerte”.",
+     "fecha": "2016-07-31"
+    }
+   ]
+  },
+  {
+   "id": "rz-h14",
+   "fecha": "2016-07-31",
+   "precision": "dia",
+   "texto": "En 2016 el mismo comisario dijo que casi el 90 por ciento de los sucesos en Sololá ocurre en aldeas cercanas a Suchitepéquez, donde no existe organización comunitaria; donde hay líderes comunitarios no se reportan homicidios en meses.",
+   "actores": [
+    "Nery Hernández"
+   ],
+   "lugar": "Sololá, Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "alegato",
+   "nota": "Afirmación de una sola autoridad, 2016; se atribuye con nombre.",
+   "razon": "abajo",
+   "unidades": [
+    "GT07"
+   ],
+   "fuentes": [
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/guatemala/justicia/ajenos-al-crimen/",
+     "archivo": "sesiones/_descargas/historia/prensalibre-com-0d345a346c.txt",
+     "cita": "El comisario indicó que casi el 90 por ciento de los sucesos en Sololá ocurren en aldeas cercanas a Suchitepéquez, donde no existe una organización comunitaria; en el resto, donde sí hay líderes comunitarios, no se reportan homicidios en meses, incluso en años.",
+     "fecha": "2016-07-31"
+    }
+   ]
+  },
+  {
+   "id": "rz-h15",
+   "fecha": "2018",
+   "precision": "anio",
+   "texto": "En 2018 Carlos Mendoza (Diálogos) dijo que Totonicapán, Quiché y Sololá no concentran violencia por factores culturales: sus instituciones indígenas y el derecho consuetudinario, frente a una cultura de honor en el oriente.",
+   "actores": [
+    "Carlos Mendoza",
+    "Observatorio de Violencia Homicida de Diálogos"
+   ],
+   "lugar": "Totonicapán, Quiché y Sololá",
+   "estado": "una_fuente",
+   "tipo_hecho": "opinion",
+   "nota": "Hipótesis de un analista (2018), vía La Hora. En 2025 otro analista de Diálogos (Walter López) dijo no tener un indicador de por qué no hay homicidios en esos departamentos (La Hora, 2025-07-12): son hipótesis, no causa probada.",
+   "razon": "abajo",
+   "unidades": [
+    "GT08",
+    "GT14",
+    "GT07"
+   ],
+   "fuentes": [
+    {
+     "medio": "La Hora",
+     "url": "https://lahora.gt/?p=198227",
+     "archivo": "sesiones/_descargas/historia/lahora-gt-06b98108f0.txt",
+     "cita": "Luego vienen los factores culturales: el tema de los pueblos indígenas, sus instituciones y una cultura de honor que ocurre en el oriente de Guatemala, versus el derecho consuetudinario indígena”, explicó.",
+     "fecha": "2018-05-26"
+    },
+    {
+     "medio": "La Hora",
+     "url": "https://lahora.gt/?p=198227",
+     "archivo": "sesiones/_descargas/historia/lahora-gt-06b98108f0.txt",
+     "cita": "En tanto, las razones por las que Totonicapán, Quiché, y Sololá no concentran porcentajes significativos de violencia, se debe a factores culturales y porque la pobreza está igualmente distribuida.",
+     "fecha": "2018-05-26"
+    }
+   ]
+  },
+  {
+   "id": "rz-h16",
+   "fecha": "2018",
+   "precision": "anio",
+   "texto": "En 2018 BBC Mundo, con un texto de Roberto Valencia (El Faro), contó que los Cocodes (consejos comunitarios) funcionan con más involucramiento de los vecinos donde hay más población indígena, como en Quiché y Totonicapán.",
+   "actores": [
+    "BBC Mundo",
+    "Roberto Valencia"
+   ],
+   "lugar": "Chichicastenango, Quiché",
+   "estado": "una_fuente",
+   "tipo_hecho": "opinion",
+   "nota": "Reportaje de 2018 publicado por BBC Mundo y reproducido por Prensa Libre (BBC/El Faro es la fuente). Análisis del autor.",
+   "razon": "abajo",
+   "unidades": [
+    "GT14",
+    "GT08"
+   ],
+   "fuentes": [
+    {
+     "medio": "Prensa Libre (BBC Mundo)",
+     "url": "https://www.prensalibre.com/?p=470475",
+     "archivo": "sesiones/_descargas/historia/prensalibre-com-80e87eae67.txt",
+     "cita": "Hay Cocodes en toda Guatemala, pero no funcionan igual en Zacapa o Chiquimula que en Quiché o Totonicapán. Como regla general, la ecuación es esta: a mayor porcentaje de población indígena, mayor involucramiento de los vecinos.",
+     "fecha": "2018-10-15"
+    }
+   ]
+  },
+  {
+   "id": "rz-h17",
+   "fecha": "2018",
+   "precision": "anio",
+   "texto": "En 2018 BBC Mundo escribió que Quiché, Totonicapán, Sololá, Alta Verapaz y Huehuetenango tienen violencia homicida más propia de Europa occidental que del Triángulo Norte.",
+   "actores": [
+    "BBC Mundo",
+    "Roberto Valencia"
+   ],
+   "lugar": "Quiché, Totonicapán, Sololá, Alta Verapaz y Huehuetenango",
+   "estado": "una_fuente",
+   "tipo_hecho": "opinion",
+   "nota": "Caracterización del autor con datos de 2017; consistente con PNC 2015 y La Hora 2025 (rz-h21, rz-h24) pero no es una tasa citada.",
+   "razon": "abajo",
+   "unidades": [
+    "GT14",
+    "GT08",
+    "GT07",
+    "GT16",
+    "GT13"
+   ],
+   "fuentes": [
+    {
+     "medio": "Prensa Libre (BBC Mundo)",
+     "url": "https://www.prensalibre.com/?p=470475",
+     "archivo": "sesiones/_descargas/historia/prensalibre-com-80e87eae67.txt",
+     "cita": "Quiché y otros departamentos chapines en los que la etnia maya k'iche' es mayoría absoluta (Totonicapán, Sololá, Alta Verapaz, Huehuetenango…) presentan números de violencia homicida más propios de Europa occidental que del Triángulo Norte.",
+     "fecha": "2018-10-15"
+    }
+   ]
+  },
+  {
+   "id": "rz-h18",
+   "fecha": "2017",
+   "precision": "anio",
+   "texto": "Según InSight Crime (2017), Huehuetenango, de los departamentos menos violentos, tiene un grupo narco (Los Huistas) que controla la violencia para ganar simpatía local y no llamar la atención.",
+   "actores": [
+    "InSight Crime",
+    "Los Huistas"
+   ],
+   "lugar": "Huehuetenango, Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "opinion",
+   "nota": "Análisis de 2017; el propio texto no trae estudio. Se atribuye.",
+   "razon": "abajo",
+   "unidades": [
+    "GT13"
+   ],
+   "fuentes": [
+    {
+     "medio": "InSight Crime",
+     "url": "https://insightcrime.org/es/investigaciones/homicidios-guatemala-analisis-datos/",
+     "archivo": "sesiones/_descargas/historia/insightcrime-org-2f2b5bba6b.txt",
+     "cita": "Éstos se esfuerzan por controlar los niveles de violencia en su zona de influencia, con el fin de ganarse la simpatía de las comunidades locales y para evitar llamar la atención de las autoridades.",
+     "fecha": "2017-04-21"
+    }
+   ]
+  },
+  {
+   "id": "rz-h19",
+   "fecha": "2017",
+   "precision": "anio",
+   "texto": "InSight Crime (2017) y Diálogos (2018) plantean, sin consenso, que el occidente indígena es menos violento que el oriente ladino.",
+   "actores": [
+    "InSight Crime"
+   ],
+   "lugar": "Altiplano occidental, Guatemala",
+   "estado": "confirmado",
+   "tipo_hecho": "opinion",
+   "nota": "InSight Crime (2017) y el Observatorio de Diálogos vía La Hora (2018) coinciden en la hipótesis; ambos la presentan como teoría. InSight dice que no hay consenso.",
+   "razon": "abajo",
+   "unidades": [
+    "GT13",
+    "GT14",
+    "GT08",
+    "GT07"
+   ],
+   "fuentes": [
+    {
+     "medio": "InSight Crime",
+     "url": "https://insightcrime.org/es/investigaciones/homicidios-guatemala-analisis-datos/",
+     "archivo": "sesiones/_descargas/historia/insightcrime-org-2f2b5bba6b.txt",
+     "cita": "Si bien existen teorías que señalan que las tierras altas occidentales, más «indígenas», son menos propensas a la violencia que los departamentos del este, más «ladinos»,[9] estas teorías apenas están surgiendo",
+     "fecha": "2017-04-21"
+    },
+    {
+     "medio": "La Hora",
+     "url": "https://lahora.gt/?p=198227",
+     "archivo": "sesiones/_descargas/historia/lahora-gt-06b98108f0.txt",
+     "cita": "Luego vienen los factores culturales: el tema de los pueblos indígenas, sus instituciones y una cultura de honor que ocurre en el oriente de Guatemala, versus el derecho consuetudinario indígena”, explicó.",
+     "fecha": "2018-05-26"
+    }
+   ]
+  },
+  {
+   "id": "rz-h20",
+   "fecha": "2026-07-21",
+   "precision": "dia",
+   "texto": "Totonicapán cerró el primer semestre de 2026 sin homicidios y mantiene mesas técnicas de justicia y protección con los 48 Cantones, municipalidades y PNC.",
+   "actores": [
+    "48 Cantones de Totonicapán",
+    "Policía Nacional Civil"
+   ],
+   "lugar": "Totonicapán, Guatemala",
+   "estado": "no_confirmado",
+   "tipo_hecho": "acto",
+   "nota": "Solo la agencia Prensa Latina (prensa-latina.cu, que no está en la lista de medios: no cuenta). No se halló cifra oficial PNC/Mingob ni otro medio. Además La Hora registra 4 homicidios en el primer semestre de 2025 en Totonicapán y Prensa Latina dice 2: las cifras de 2025 difieren. Lo que sí se afirma: rz-h21 y rz-h23.",
+   "razon": "abajo",
+   "unidades": [
+    "GT08"
+   ],
+   "fuentes": [
+    {
+     "medio": "Prensa Latina",
+     "url": "https://www.prensa-latina.cu/2026/07/22/totonicapan-guatemala-cerro-sin-homicidios-primer-semestre-del-ano/",
+     "archivo": "sesiones/_descargas/historia/prensa-latina-cu-61f433adbb.txt",
+     "cita": "Como parte de las acciones impulsadas, se mantienen mesas técnicas de justicia y protección en las que tienen presencia los 48 Cantones, municipalidades, la Policía Nacional Civil (PNC), organizaciones indígenas y la sociedad civil, subrayó.",
+     "fecha": "2026-07-22"
+    },
+    {
+     "medio": "Prensa Latina",
+     "url": "https://www.prensa-latina.cu/2026/07/22/totonicapan-guatemala-cerro-sin-homicidios-primer-semestre-del-ano/",
+     "archivo": "sesiones/_descargas/historia/prensa-latina-cu-61f433adbb.txt",
+     "cita": "El noroccidental departamento de Totonicapán, Guatemala, figura hoy como un caso de estudio, al cerrar el primer semestre del presente año sin homicidios, y en igual etapa de 2025 registró dos.",
+     "fecha": "2026-07-22"
+    }
+   ]
+  },
+  {
+   "id": "rz-h21",
+   "fecha": "2025",
+   "precision": "anio",
+   "texto": "En el primer semestre de 2025 Totonicapán registró 4 homicidios, Quiché 7 y Sololá 12, según el análisis de La Hora con datos de la PLADEIC del Ministerio de Gobernación.",
+   "actores": [
+    "La Hora",
+    "Ministerio de Gobernación"
+   ],
+   "lugar": "Totonicapán, Quiché y Sololá, Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "acto",
+   "nota": "Conteos absolutos, no tasas por 100 mil. Sololá y Totonicapán subieron respecto a 2024 sobre bases muy pequeñas. Prensa Latina dice 2 en Totonicapán en ese semestre: difiere con La Hora (4); se usa La Hora.",
+   "razon": "abajo",
+   "unidades": [
+    "GT08",
+    "GT14",
+    "GT07"
+   ],
+   "fuentes": [
+    {
+     "medio": "La Hora",
+     "url": "https://lahora.gt/nacionales/kjordan/2025/07/12/estos-fueron-los-departamentos-con-mayor-y-menor-cantidad-de-homicidios-durante-primer-semestre-de-2025/",
+     "archivo": "sesiones/_descargas/historia/lahora-gt-f114c67e7e.txt",
+     "cita": "Sololá encabeza la lista de los departamentos con mayor incremento de homicidios, al pasar de solo 2 casos en 2024 a 12 en 2025",
+     "fecha": "2025-07-12"
+    },
+    {
+     "medio": "La Hora",
+     "url": "https://lahora.gt/nacionales/kjordan/2025/07/12/estos-fueron-los-departamentos-con-mayor-y-menor-cantidad-de-homicidios-durante-primer-semestre-de-2025/",
+     "archivo": "sesiones/_descargas/historia/lahora-gt-f114c67e7e.txt",
+     "cita": "Otro caso destacado es el de Totonicapán, que aunque mantiene cifras bajas en términos absolutos (de 2 a 4 homicidios)",
+     "fecha": "2025-07-12"
+    },
+    {
+     "medio": "La Hora",
+     "url": "https://lahora.gt/nacionales/kjordan/2025/07/12/estos-fueron-los-departamentos-con-mayor-y-menor-cantidad-de-homicidios-durante-primer-semestre-de-2025/",
+     "archivo": "sesiones/_descargas/historia/lahora-gt-f114c67e7e.txt",
+     "cita": "Quiché registró la reducción más significativa, al pasar de 19 homicidios en 2024 a solo 7 en 2025",
+     "fecha": "2025-07-12"
+    }
+   ]
+  },
+  {
+   "id": "rz-h22",
+   "fecha": "2017",
+   "precision": "anio",
+   "texto": "Según InSight Crime (2017), el departamento de Petén, que abarca casi un tercio del territorio del país, habitualmente registra algunas de las mayores tasas de homicidio.",
+   "actores": [
+    "InSight Crime"
+   ],
+   "lugar": "Petén, Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "opinion",
+   "nota": "Una sola fuente de 2017; el informe oficial de 2023 no pone a Petén entre los cuatro más altos.",
+   "razon": "arriba",
+   "unidades": [
+    "GT17"
+   ],
+   "fuentes": [
+    {
+     "medio": "InSight Crime",
+     "url": "https://insightcrime.org/es/investigaciones/homicidios-guatemala-analisis-datos/",
+     "archivo": "sesiones/_descargas/historia/insightcrime-org-2f2b5bba6b.txt",
+     "cita": "El departamento norteño de Petén, que abarca casi un tercio del territorio del país, habitualmente registra algunas de las mayores tasas de homicidio.",
+     "fecha": "2017-04-21"
+    }
+   ]
+  },
+  {
+   "id": "rz-h23",
+   "fecha": "2026-01-05",
+   "precision": "dia",
+   "texto": "El 5 de enero de 2026 tomaron posesión las nuevas autoridades de los 48 Cantones de Totonicapán, un sistema de autoridad comunitaria vigente, según la Agencia Guatemalteca de Noticias.",
+   "actores": [
+    "48 Cantones de Totonicapán",
+    "Agencia Guatemalteca de Noticias"
+   ],
+   "lugar": "Totonicapán, Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "acto",
+   "nota": "Prueba que la autoridad comunitaria existe en 2026; no dice que cause la baja violencia (eso es opinión: rz-h13, rz-h15).",
+   "razon": "abajo",
+   "unidades": [
+    "GT08"
+   ],
+   "fuentes": [
+    {
+     "medio": "AGN",
+     "url": "https://agn.gt/destacan-compromiso-con-la-organizacion-comunitaria-y-el-fortalecimiento-de-la-identidad-local-de-totonicapan/",
+     "archivo": "sesiones/_descargas/historia/agn-gt-7dd50ee998.txt",
+     "cita": "Se llevo a cabo la ceremonia de toma de posesión de las nuevas autoridades de los 48 Cantones de Totonicapán, momento que destacó la vigencia y el compromiso del sistema de autoridad comunitaria.",
+     "fecha": "2026-01-05"
+    }
+   ]
+  },
+  {
+   "id": "rz-h24",
+   "fecha": "2015",
+   "precision": "anio",
+   "texto": "En 2015, según la PNC, todos los municipios de Totonicapán, Quiché, Alta y Baja Verapaz tuvieron una tasa menor de 25 homicidios por 100 mil habitantes, frente a una tasa nacional de 29.54.",
+   "actores": [
+    "Policía Nacional Civil"
+   ],
+   "lugar": "Totonicapán, Quiché, Alta Verapaz y Baja Verapaz, Guatemala",
+   "estado": "confirmado",
+   "tipo_hecho": "acto",
+   "nota": "Dato de 2015 (PNC, analizado por la Secretaría Técnica del Consejo Nacional de Seguridad; Prensa Libre 2016). Coincide con Diálogos 2018 (rz-h15) y con los conteos bajos de 2025 (rz-h21): el patrón persiste, pero no es una tasa de 2025.",
+   "razon": "abajo",
+   "unidades": [
+    "GT08",
+    "GT14",
+    "GT16",
+    "GT15"
+   ],
+   "fuentes": [
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/?p=310966",
+     "archivo": "sesiones/_descargas/historia/prensalibre-com-5b104821de.txt",
+     "cita": "Todos los municipios de Totonicapán, Quiché, Alta y Baja Verapaz reportan una tasa menor de 25 homicidios por cada cien mil habitantes, mientras que más de la mitad de los de Chiquimula, Zacapa, Izabal y Escuintla reportan las tasas más altas de ese flagelo.",
+     "fecha": "2016-03-24"
+    },
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/?p=310966",
+     "archivo": "sesiones/_descargas/historia/prensalibre-com-5b104821de.txt",
+     "cita": "supera la media nacional de 29.54 en el 2015",
+     "fecha": "2016-03-24"
+    },
+    {
+     "medio": "La Hora",
+     "url": "https://lahora.gt/?p=198227",
+     "archivo": "sesiones/_descargas/historia/lahora-gt-06b98108f0.txt",
+     "cita": "En tanto, las razones por las que Totonicapán, Quiché, y Sololá no concentran porcentajes significativos de violencia, se debe a factores culturales y porque la pobreza está igualmente distribuida.",
+     "fecha": "2018-05-26"
+    }
+   ]
+  }
+ ],
+ "cifras": [
+  {
+   "id": "rz-c01",
+   "texto": "tres muertes violentas al mes",
+   "valor": 3,
+   "unidad": "muertes violentas por mes",
+   "anio": 2016,
+   "tipo_hecho": "acto",
+   "fuentes": [
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/guatemala/justicia/ajenos-al-crimen/",
+     "archivo": "sesiones/_descargas/historia/prensalibre-com-0d345a346c.txt",
+     "cita": "Al igual que Sololá, Totonicapán registra, en promedio, tres muertes violentas al mes en los últimos 66 meses, lo que supone un homicidio cada 10 días.",
+     "fecha": "2016-07-31"
+    }
+   ],
+   "estado": "una_fuente",
+   "alcance": "departamental",
+   "nota": "2016: promedio de los últimos 66 meses según Prensa Libre (Sololá y Totonicapán, cada uno). Vigencia 2016."
+  },
+  {
+   "id": "rz-c02",
+   "texto": "84.8%",
+   "valor": 84.8,
+   "unidad": "por ciento",
+   "anio": 2023,
+   "tipo_hecho": "acto",
+   "fuentes": [
+    {
+     "medio": "PNUD / Ministerio de Gobernación",
+     "url": "https://www.undp.org/sites/g/files/zskgke326/files/2024-03/op_hom_2023gt_mingob.pdf",
+     "archivo": "sesiones/_descargas/historia/undp-org-30fd4c8136.txt",
+     "cita": "La participación de las armas de fuego en el total de homicidios ha aumentado, 2019 79.4% 10.4% 4.8% 5.1% pasando del 79.4% en 2019 al 2.9% 84.8% en 2023.",
+     "fecha": "2024-03-01"
+    }
+   ],
+   "estado": "una_fuente",
+   "alcance": "nacional",
+   "nota": "Dato nacional del informe oficial Mingob-PNUD; no distingue departamentos."
+  },
+  {
+   "id": "rz-c03",
+   "texto": "69.1",
+   "valor": 69.1,
+   "unidad": "homicidios por 100,000 habitantes",
+   "anio": 2023,
+   "tipo_hecho": "acto",
+   "fuentes": [
+    {
+     "medio": "PNUD / Ministerio de Gobernación",
+     "url": "https://www.undp.org/sites/g/files/zskgke326/files/2024-03/op_hom_2023gt_mingob.pdf",
+     "archivo": "sesiones/_descargas/historia/undp-org-30fd4c8136.txt",
+     "cita": "Los municipios de Zacapa-Zacapa (69.1), Tiquisate- Escuintla (66.6) y Villa Canales-Guatemala (56.9) reportaron las tasas de homicidios más elevadas del país",
+     "fecha": "2024-03-01"
+    }
+   ],
+   "estado": "una_fuente",
+   "alcance": "municipal",
+   "nota": "Tasa de 2023 del municipio de Zacapa (cabecera), no del departamento. Cifra del informe oficial."
+  }
+ ],
+ "citas": [
+  {
+   "id": "rz-q01",
+   "autor": "Nery Hernández",
+   "cargo": "comisario de la PNC en Sololá",
+   "cuando": "2016",
+   "documento": false,
+   "texto": "Las alcaldías indígenas son primordiales. Su autoridad hace que no sea tan fácil que integrantes de grupos criminales se infiltren en las comunidades",
+   "estado": "una_fuente",
+   "tipo_hecho": "opinion",
+   "fuentes": [
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/guatemala/justicia/ajenos-al-crimen/",
+     "archivo": "sesiones/_descargas/historia/prensalibre-com-0d345a346c.txt",
+     "cita": "“Las alcaldías indígenas son primordiales. Su autoridad hace que no sea tan fácil que integrantes de grupos criminales se infiltren en las comunidades”, aseguró Hernández.",
+     "fecha": "2016-07-31"
+    }
+   ],
+   "nota": "Opinión de un comisario de la PNC en 2016; se atribuye."
+  },
+  {
+   "id": "rz-q02",
+   "autor": "David Boteo",
+   "cargo": "director de la PNC",
+   "cuando": "2025",
+   "documento": false,
+   "texto": "Los departamentos que tienen altos niveles de corrupción son los que generalmente tienen también altos niveles de violencia, y Escuintla es el primer lugar en esos temas",
+   "estado": "una_fuente",
+   "tipo_hecho": "alegato",
+   "fuentes": [
+    {
+     "medio": "La Hora",
+     "url": "https://lahora.gt/?p=910834",
+     "archivo": "sesiones/_descargas/historia/lahora-gt-ef0e3b09d9.txt",
+     "cita": "«Los departamentos que tienen altos niveles de corrupción son los que generalmente tienen también altos niveles de violencia, y Escuintla es el primer lugar en esos temas», dijo el director de la Policía Nacional Civil (PNC), David Boteo, durante una citación en el Congreso.",
+     "fecha": "2025-12-14"
+    }
+   ],
+   "nota": "Declaración ante el Congreso en dic. 2025; sin estudio detrás; se atribuye."
+  }
+ ],
+ "fotos": [],
+ "casos": [],
+ "descartados": [
+  {
+   "texto": "rz-h20: Totonicapán sin homicidios en el primer semestre de 2026 y mesas técnicas con los 48 Cantones",
+   "motivo": "Una sola fuente (Prensa Latina), fuera de la lista de medios y sin cifra oficial; las cifras de 2025 de esa nota difieren de La Hora."
+  }
+ ]
+}

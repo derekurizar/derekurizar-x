@@ -146,6 +146,7 @@ sys.path.insert(0, os.path.join(RAIZ, "scripts"))
 import fuentes as _fuentes  # noqa: E402
 import ideas as _ideas  # noqa: E402  (único escritor de ideas/banco.json)
 from ensamblar import HOOKS  # noqa: E402  (los ocho nombres de gancho: una sola lista)
+import mejoras_comun as MC  # noqa: E402  (m767, m836, m837: flujos, áreas y parecidas del registro de mejoras)
 
 HILOS = os.path.join(RAIZ, "memoria", "hilos.json")
 DATOS = os.path.join(RAIZ, "memoria", "datos.json")
@@ -1088,7 +1089,7 @@ def registrar_anuncio(d, dry_run=False):
     fa = os.path.join(RAIZ, d, "anuncio.json")
     an = leer(fa) if os.path.exists(fa) else None
     hechos = 0
-    for nombre in ("videos", "historias", "explica", "congreso", "videos3d", "series"):
+    for nombre in ("videos", "historias", "explicaciones", "congreso", "videos3d", "series", "express_historia"):   # m783: el registro de /explica es explicaciones.json
         ruta = os.path.join(RAIZ, "memoria", nombre + ".json")
         if not os.path.exists(ruta):
             continue
@@ -1223,9 +1224,13 @@ def registrar_mejoras(archivo, dry_run=False):
     if not isinstance(d, dict) or not isinstance(d.get("mejoras"), list) or not d.get("flujo"):
         print("ERROR: %s debe ser {flujo, pieza, mejoras: [{area, archivo, problema, propuesta, estado?}]}" % archivo, file=sys.stderr)
         return 2
+    if d["flujo"] not in MC.FLUJOS:   # m767: lo que validate (M11) rechazaría no se escribe
+        print("ERROR: flujo %r no es de los que lleva una mejora (%s): usa el de la corrida que la encontró" % (d["flujo"], "|".join(MC.FLUJOS)), file=sys.stderr)
+        return 2
     mm = leer(MEJORAS, obligatorio=False) or json.loads(json.dumps(VACIO_MEJORAS))
     n_max = max([int(m["id"][1:]) for m in mm["mejoras"] if re.match(r"^m\d+$", str(m.get("id")))] or [0])
     nuevas = 0
+    hoy = time.strftime("%Y-%m-%d")
     for x in d["mejoras"]:
         falta = [k for k in ("area", "archivo", "problema", "propuesta") if not str(x.get(k) or "").strip()]
         estado = x.get("estado") or "pendiente"
@@ -1233,13 +1238,33 @@ def registrar_mejoras(archivo, dry_run=False):
             print("ERROR: mejora %s: %s" % (json.dumps(x, ensure_ascii=False)[:80], "sin " + ", ".join(falta) if falta else
                   "estado %r o archivo absoluto" % estado), file=sys.stderr)
             return 2
-        if any(m["estado"] == "pendiente" and m["archivo"] == x["archivo"] and m["problema"] == x["problema"] for m in mm["mejoras"]):
-            print("ya pendiente: %s · %s" % (x["archivo"], x["problema"][:70]))
+        # m836: la MISMA falla no se anota otra vez. La misma (archivo y problema iguales, o la misma `clase`) que sigue
+        # pendiente suma una vez (`veces`, `visto`) en vez de crear un id; si su clase ya se había marcado hecha, VOLVIÓ:
+        # se anota nueva con `reincide` y se dice (el arreglo no bastó)
+        clase = str(x.get("clase") or d.get("clase") or "").strip() or None
+        misma = next((m for m in mm["mejoras"] if m["estado"] == "pendiente" and
+                      ((m["archivo"] == x["archivo"] and m["problema"] == x["problema"]) or (clase and m.get("clase") == clase))), None)
+        if misma is not None:
+            misma["veces"] = int(misma.get("veces") or 1) + 1
+            misma.setdefault("visto", []).append({"fecha": hoy, "pieza": d.get("pieza") or ""})
+            print("ya pendiente: %s (van %d veces) · %s · %s" % (misma["id"], misma["veces"], x["archivo"], x["problema"][:60]))
             continue
         n_max += 1
-        mm["mejoras"].append({"id": "m%03d" % n_max, "fecha": time.strftime("%Y-%m-%d"), "flujo": d["flujo"],
-                              "pieza": d.get("pieza") or "", "area": x["area"], "archivo": x["archivo"],
-                              "problema": x["problema"], "propuesta": x["propuesta"], "estado": estado})
+        nueva = {"id": "m%03d" % n_max, "fecha": hoy, "flujo": d["flujo"],
+                 "pieza": d.get("pieza") or "", "area": MC.area_canonica(x["area"]), "archivo": x["archivo"],
+                 "problema": x["problema"], "propuesta": x["propuesta"], "estado": estado}
+        if clase:
+            nueva["clase"] = clase
+            antes = [m for m in mm["mejoras"] if m.get("clase") == clase and m["estado"] == "hecha"]
+            if antes:
+                nueva["reincide"] = antes[-1]["id"]
+                print("VOLVIÓ la clase «%s»: ya se había marcado hecha en %s%s; el arreglo no bastó" % (
+                    clase, ", ".join(m["id"] for m in antes[-3:]), " (commit %s)" % antes[-1]["commit"] if antes[-1].get("commit") else ""))
+        else:
+            for r, m in MC.parecidas(x["problema"], [m for m in mm["mejoras"] if m["estado"] != "descartada"][-400:]):
+                print("  PARECIDA (%d %%) a %s [%s]: %s · si es la misma falla, regístrala con `clase` (la de %s o una nueva) y no se repetirá"
+                      % (round(100 * r), m["id"], m["estado"], m["problema"][:70], m["id"]))
+        mm["mejoras"].append(nueva)
         nuevas += 1
         print("m%03d · %s · %s · %s" % (n_max, estado, x["archivo"], x["problema"][:70]))
     if dry_run:
@@ -1260,14 +1285,32 @@ def ver_mejoras(estado):
     return 0
 
 
-def marcar_mejora(mid, como, dry_run=False):
+def marcar_mejora(mids, como, dry_run=False, commit=None, clase=None):
+    """--marcar-mejora ID[,ID…] --como ESTADO [--commit HASH] [--clase C]: cambia el estado de una o varias mejoras. Al
+    marcar `hecha` queda `fecha_hecha`; `--commit` anota el commit que la cierra (se puede añadir después repitiendo el
+    comando: m836) y `--clase` le pone su clase (para que una reincidencia se reconozca)."""
     mm = leer(MEJORAS, obligatorio=False) or json.loads(json.dumps(VACIO_MEJORAS))
-    m = next((x for x in mm["mejoras"] if x["id"] == mid), None)
-    if not m:
-        print("ERROR: no hay mejora %s en memoria/mejoras.json" % mid, file=sys.stderr)
+    if commit and not MC.RE_COMMIT.match(commit):
+        print("ERROR: --commit %r no es un hash de git (7 a 40 hexadecimales)" % commit, file=sys.stderr)
+        return 2
+    ids = [x for x in re.split(r"[,\s]+", mids) if x]
+    faltan = [i for i in ids if not any(x["id"] == i for x in mm["mejoras"])]
+    if faltan or not ids:
+        print("ERROR: no hay mejora %s en memoria/mejoras.json" % ", ".join(faltan or [mids]), file=sys.stderr)
         return 1
-    m["estado"] = como
-    print("%s → %s · %s" % (mid, como, m["problema"][:70]))
+    for mid in ids:
+        m = next(x for x in mm["mejoras"] if x["id"] == mid)
+        m["estado"] = como
+        if como == "hecha":
+            m.setdefault("fecha_hecha", time.strftime("%Y-%m-%d"))
+            if commit:
+                m["commit"] = commit
+        else:
+            m.pop("fecha_hecha", None)
+            m.pop("commit", None)
+        if clase:
+            m["clase"] = clase
+        print("%s → %s%s · %s" % (mid, como, " (%s)" % commit[:9] if commit and como == "hecha" else "", m["problema"][:70]))
     if not dry_run:
         escribir(MEJORAS, mm)
     return 0
@@ -1345,13 +1388,15 @@ def main():
     g.add_argument("--costo", metavar="ARCHIVO", help="guarda lo que midió costo.py de una corrida (JSON de costo.py --registrar) en memoria/costos.json")
     g.add_argument("--quitar-costo", metavar="RUN", help="quita de memoria/costos.json una corrida mal asignada (m351; con --pieza, solo si es de esa pieza)")
     g.add_argument("--ver-mejoras", nargs="?", const="", metavar="ESTADO", help="lista las mejoras de memoria/mejoras.json (con ESTADO: pendiente|hecha|descartada)")
-    g.add_argument("--marcar-mejora", metavar="ID", help="cambia el estado de una mejora (con --como)")
+    g.add_argument("--marcar-mejora", metavar="ID[,ID…]", help="cambia el estado de una o varias mejoras (con --como; --commit y --clase opcionales)")
     p.add_argument("--ruta", help="carpeta de entrega, relativa a la raíz (hilos/<fecha>-<slug>, datos/<fecha>-<slug> o investigacion/<fecha>-<slug>/hilo)")
     p.add_argument("--informe", metavar="DIR", help="con --registrar: carpeta del informe (investigacion/<fecha>-<slug>, con informe.json) → memoria/informes.json")
     p.add_argument("--solo-informe", action="store_true", help="con --informe: registra solo el informe; el hilo ya está en hilos.json (flujo desde:<slug>)")
     p.add_argument("--estado", choices=["listo", "incompleto"], default="listo")
     p.add_argument("--hook", choices=HOOKS, metavar="<hook_tipo>", help="nombre del gancho (por defecto, guion.hook_tipo): " + "|".join(HOOKS))
     p.add_argument("--como", choices=ESTADOS_MEJORA, help="con --marcar-mejora: el nuevo estado")
+    p.add_argument("--commit", help="con --marcar-mejora --como hecha: el commit que la cierra (m836)")
+    p.add_argument("--clase", help="con --marcar-mejora: la clase de la mejora (las de la misma falla comparten clase: una que vuelve se reconoce)")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--max", type=int, default=12)
     p.add_argument("--pieza", help="con --quitar-costo: solo si la corrida está ligada a esta pieza (id o slug)")
@@ -1372,7 +1417,7 @@ def main():
     if a.marcar_mejora:
         if not a.como:
             p.error("--marcar-mejora exige --como hecha|descartada|pendiente")
-        return marcar_mejora(a.marcar_mejora, a.como, a.dry_run)
+        return marcar_mejora(a.marcar_mejora, a.como, a.dry_run, a.commit, a.clase)
     if a.conciliar_modos:
         return conciliar_modos(a.dry_run)
     if a.video:

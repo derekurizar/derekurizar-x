@@ -1,0 +1,17 @@
+{
+  "tipo": "video3d",
+  "slug": "fixture-relieve",
+  "tema": "Maqueta de prueba de /relieve (homicidios por departamento, entregado el 2026-12-06)",
+  "fecha": "2026-12-06",
+  "paleta": "terracota",
+  "musica": "corrupcion-colapso",
+  "musica_tema": "crimen",
+  "duracion_s": 90,
+  "desde": null,
+  "estado": "preparado",
+  "modo": "relieve",
+  "dominios_propios": [
+    "dialogos.org.gt"
+  ],
+  "fixture": true
+}

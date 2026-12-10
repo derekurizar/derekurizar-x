@@ -166,11 +166,12 @@ ok(rc == 1 and re.search(r"→ python3 scripts/video3d.py aplicar .* --escena 3 
 T = trabajo("probar", lejos)
 v3("guion", T, "--check")
 antes = huella(T)
+copias_antes = set(glob.glob(os.path.join(tempfile.gettempdir(), "v3d-probar-*")))   # m778: las de otra corrida (un Workflow en marcha) no cuentan
 arreglo = [{"escena": 2, "elemento": "camara:0", "set": clave or {"mira": "epicentro", "dist_km": 250}}]
 rc, sal = v3("probar", T, "--cambios", json.dumps(arreglo))
 ok(rc == 0 and "probar: PASA" in sal and "el TRABAJO no se tocó" in sal, "probar con el arreglo: PASA (%s)" % sal[-400:])
 ok(huella(T) == antes, "probar no toca guion.json, maqueta.json, locucion.json ni tiempos.json")
-ok(not glob.glob(os.path.join(tempfile.gettempdir(), "v3d-probar-*")), "probar borra su copia")
+ok(not (set(glob.glob(os.path.join(tempfile.gettempdir(), "v3d-probar-*"))) - copias_antes), "probar borra su copia")
 rc, sal = v3("probar", T, "--cambios", json.dumps([{"escena": 2, "elemento": "camara:0", "set": {"azimut": 40}}]))
 ok(rc == 1 and "probar: NO PASA" in sal and "0 nueva(s)" in sal and "FALLA M3D4" in sal, "probar con un cambio que no arregla: NO PASA y dice que la falla ya estaba (%s)" % sal[-500:])
 T2 = trabajo("probar-ok")
@@ -258,8 +259,14 @@ for n in ("render3d/video.mp4", "audio/voz_1.mp3", "audio/voz_1_r.mp3", "audio/e
 tmp, c = PR.copia(V3, T)
 ok(os.path.basename(c) == os.path.basename(T) and os.path.exists(os.path.join(c, "base", "datos.json")) and os.path.exists(os.path.join(c, "audio", "voz_1.mp3"))
    and os.path.exists(os.path.join(c, "audio", "palabras_1.json")) and not os.path.exists(os.path.join(c, "render3d"))
-   and not os.path.exists(os.path.join(c, "audio", "voz_1_r.mp3")) and not os.path.exists(os.path.join(c, "audio", "escucha_1.wav")),
-   "la copia ligera lleva los .json, base/ y la voz de cada escena; nada de renders ni de audio derivado")
+   and os.path.exists(os.path.join(c, "audio", "voz_1_r.mp3")) and not os.path.exists(os.path.join(c, "audio", "escucha_1.wav")),
+   "la copia ligera lleva los .json, base/ y la voz de cada escena, también la apretada (voz_N_r.mp3, m791: sin ella C3D9 mide con el estimado); nada de renders ni de la escucha")
+# m719: una copia vieja que dejó una corrida cortada se borra sola; una reciente (otra corrida en marcha) no se toca
+vieja, nueva = tempfile.mkdtemp(prefix="v3d-probar-"), tempfile.mkdtemp(prefix="v3d-probar-")
+os.utime(vieja, (0, 0))
+PR.limpiar_copias_viejas()
+ok(not os.path.exists(vieja) and os.path.exists(nueva), "limpiar_copias_viejas: borra la de más de 6 h y deja la reciente")
+shutil.rmtree(nueva, ignore_errors=True)
 shutil.rmtree(tmp, ignore_errors=True)
 
 # ---- 8 · las guías y las directivas nombran los comandos; nadie manda copiar el TRABAJO a mano --------------------

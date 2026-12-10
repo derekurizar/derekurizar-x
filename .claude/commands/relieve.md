@@ -47,3 +47,6 @@ su valor dicho y en pantalla**; los demás del extremo, el dato en su etiqueta d
    los gates RL (valores verificados y crudos, la otra serie de R5, cada nombre pegado a su unidad). El pie nombra
    «geoBoundaries».
 6. Voz, tiempos, render, montaje, entrega, memoria y costo: igual que /video-3d (la entrega guarda `modo: relieve`).
+
+`make relieve-fixture` corre la maqueta de prueba (el guion entregado de los homicidios por departamento por los gates
+RL con voz falsa; sin red, sin render y sin créditos).

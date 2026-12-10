@@ -1,0 +1,641 @@
+{
+ "eje": "h24",
+ "hechos": [
+  {
+   "id": "h24-h01",
+   "fecha": "2024-12",
+   "precision": "mes",
+   "texto": "Diálogos publica las tasas interanuales de homicidios de los departamentos a diciembre de 2024, con homicidios de la PNC y proyecciones de población del INE.",
+   "actores": [
+    "Observatorio de la Violencia de Diálogos",
+    "PNC",
+    "INE"
+   ],
+   "lugar": "Guatemala",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "nota": "Metodología de Diálogos (PNC + proyecciones INE, tasa interanual enero-diciembre 2024); no mezclar con otras series. Sin segunda fuente independiente que cite esta tabla.",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "República de Guatemala: indicadores de homicidios por departamento en diciembre de 2024",
+     "fecha": "2025-01"
+    },
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "calculada mensualmente a partir de las cifras de homicidios registrados por la Policía Nacional Civil (PNC) y según las nuevas proyecciones de población del Instituto Nacional de Estadística (INE, 2020)",
+     "fecha": "2025-01"
+    }
+   ]
+  },
+  {
+   "id": "h24-h02",
+   "fecha": "2025-02",
+   "precision": "mes",
+   "texto": "Metodología de Diálogos: tasa interanual, de los últimos doce meses, calculada mensualmente con homicidios de la PNC y proyecciones de población del INE.",
+   "actores": [
+    "Diálogos",
+    "PNC",
+    "INE"
+   ],
+   "lugar": "Guatemala",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "nota": "Metodología de Diálogos (PNC + proyecciones INE, tasa interanual enero-diciembre 2024); no mezclar con otras series. Sin segunda fuente independiente que cite esta tabla.",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "calculada mensualmente a partir de las cifras de homicidios registrados por la Policía Nacional Civil (PNC) y según las nuevas proyecciones de población del Instituto Nacional de Estadística (INE, 2020). La tasa interanual es un indicador que reﬂeja lo ocurrido en los últimos doce meses",
+     "fecha": "2025-01"
+    }
+   ]
+  },
+  {
+   "id": "h24-h03",
+   "fecha": "2024",
+   "precision": "anio",
+   "texto": "En todo 2024 se registraron 2862 homicidios en el país, según el informe de Diálogos de diciembre de 2024.",
+   "actores": [
+    "PNC",
+    "Diálogos"
+   ],
+   "lugar": "Guatemala",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "nota": "Metodología de Diálogos (PNC + proyecciones INE, tasa interanual enero-diciembre 2024); no mezclar con otras series. Sin segunda fuente independiente que cite esta tabla.",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Durante el mes de diciembre de 2024, en la República de Guatemala se registró un total de 211 homicidios para ambos sexos (17 mujeres y 194 hombres). En lo que va del año, se ha registrado un total de 2862 homicidios para ambos sexos (356 mujeres y 2506 hombres).",
+     "fecha": "2025-01"
+    }
+   ]
+  }
+ ],
+ "cifras": [
+  {
+   "id": "h24-c01",
+   "texto": "tasa de 35.0",
+   "concepto": "Tasa de homicidios 2024, Guatemala",
+   "valor": 35.0,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT01",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Guatemala 78 2,1 35,0 Escuintla 30 3,6 32,7",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c02",
+   "texto": "tasa de 32.7",
+   "concepto": "Tasa de homicidios 2024, Escuintla",
+   "valor": 32.7,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT05",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Escuintla 30 3,6 32,7 Zacapa 4 1,4 30,0",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c03",
+   "texto": "tasa de 30.0",
+   "concepto": "Tasa de homicidios 2024, Zacapa",
+   "valor": 30.0,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT19",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Zacapa 4 1,4 30,0 Izabal 16 3,4 29,2",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c04",
+   "texto": "tasa de 29.2",
+   "concepto": "Tasa de homicidios 2024, Izabal",
+   "valor": 29.2,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT18",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Izabal 16 3,4 29,2 Santa Rosa 10 2,1 28,4",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c05",
+   "texto": "tasa de 28.4",
+   "concepto": "Tasa de homicidios 2024, Santa Rosa",
+   "valor": 28.4,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT06",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Santa Rosa 10 2,1 28,4 Chiquimula 7 1,5 23,5",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c06",
+   "texto": "tasa de 23.5",
+   "concepto": "Tasa de homicidios 2024, Chiquimula",
+   "valor": 23.5,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT20",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Chiquimula 7 1,5 23,5 Petén 14 2,1 21,4",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c07",
+   "texto": "tasa de 21.4",
+   "concepto": "Tasa de homicidios 2024, Petén",
+   "valor": 21.4,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT17",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Petén 14 2,1 21,4 Jalapa 8 1,9 17,9",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c08",
+   "texto": "tasa de 17.9",
+   "concepto": "Tasa de homicidios 2024, Jalapa",
+   "valor": 17.9,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT21",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Jalapa 8 1,9 17,9 Jutiapa 7 1,2 17,8",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c09",
+   "texto": "tasa de 17.8",
+   "concepto": "Tasa de homicidios 2024, Jutiapa",
+   "valor": 17.8,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT22",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Jutiapa 7 1,2 17,8 El Progreso 4 2,0 17,6",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c10",
+   "texto": "tasa de 17.6",
+   "concepto": "Tasa de homicidios 2024, El Progreso",
+   "valor": 17.6,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT02",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "El Progreso 4 2,0 17,6 Sacatepéquez 3 0,7 10,1",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c11",
+   "texto": "tasa de 10.1",
+   "concepto": "Tasa de homicidios 2024, Sacatepéquez",
+   "valor": 10.1,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT03",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Sacatepéquez 3 0,7 10,1 Retalhuleu 3 0,8 9,6",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c12",
+   "texto": "tasa de 9.6",
+   "concepto": "Tasa de homicidios 2024, Retalhuleu",
+   "valor": 9.6,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT11",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Retalhuleu 3 0,8 9,6 Suchitepéquez 4 0,6 8,8",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c13",
+   "texto": "tasa de 8.8",
+   "concepto": "Tasa de homicidios 2024, Suchitepéquez",
+   "valor": 8.8,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT10",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Suchitepéquez 4 0,6 8,8 Chimaltenango 2 0,3 8,5",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c14",
+   "texto": "tasa de 8.5",
+   "concepto": "Tasa de homicidios 2024, Chimaltenango",
+   "valor": 8.5,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT04",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Chimaltenango 2 0,3 8,5 San Marcos 7 0,6 6,3",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c15",
+   "texto": "tasa de 6.3",
+   "concepto": "Tasa de homicidios 2024, San Marcos",
+   "valor": 6.3,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT12",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "San Marcos 7 0,6 6,3 Quetzaltenango 6 0,6 6,2",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c16",
+   "texto": "tasa de 6.2",
+   "concepto": "Tasa de homicidios 2024, Quetzaltenango",
+   "valor": 6.2,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT09",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Quetzaltenango 6 0,6 6,2 Alta Verapaz 4 0,3 4,1",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c17",
+   "texto": "tasa de 4.1",
+   "concepto": "Tasa de homicidios 2024, Alta Verapaz",
+   "valor": 4.1,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT16",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Alta Verapaz 4 0,3 4,1 Baja Verapaz 0 0,0 2,6",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c18",
+   "texto": "tasa de 2.6",
+   "concepto": "Tasa de homicidios 2024, Baja Verapaz",
+   "valor": 2.6,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT15",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Baja Verapaz 0 0,0 2,6 Quiché 0 0,0 2,4",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c19",
+   "texto": "tasa de 2.4",
+   "concepto": "Tasa de homicidios 2024, Quiché",
+   "valor": 2.4,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT14",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Quiché 0 0,0 2,4 Huehuetenango 2 0,1 2,0",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c20",
+   "texto": "tasa de 2.0",
+   "concepto": "Tasa de homicidios 2024, Huehuetenango",
+   "valor": 2.0,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT13",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Huehuetenango 2 0,1 2,0 Sololá 1 0,2 1,8",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c21",
+   "texto": "tasa de 1.8",
+   "concepto": "Tasa de homicidios 2024, Sololá",
+   "valor": 1.8,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT07",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Sololá 1 0,2 1,8 Totonicapán 1 0,2 0,6",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c22",
+   "texto": "tasa de 0.6",
+   "concepto": "Tasa de homicidios 2024, Totonicapán",
+   "valor": 0.6,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "GT08",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "Sololá 1 0,2 1,8 Totonicapán 1 0,2 0,6",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Fila «Tasa interanual» de la tabla por departamento del informe de Diálogos, diciembre de 2024 (enero-diciembre 2024). Sin segunda fuente.",
+   "alcance": "departamental"
+  },
+  {
+   "id": "h24-c23",
+   "texto": "tasa de 15.9",
+   "concepto": "Tasa de homicidios 2024, país",
+   "valor": 15.9,
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "anio": 2024,
+   "serie": "dialogos2024-tasa-homicidios",
+   "clave": "nacional",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "La tasa interanual nacional para ambos sexos al mes de diciembre 2024 fue de 15.9 homicidios por cada cien mil habitantes.",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Tasa nacional de Diálogos (PNC + INE). Otras fuentes dan otra cifra con otra metodología: Mingob preliminar y CIEN, 16.1 (Prensa Latina, 2025-01-06; no cuenta como fuente). Se usa el valor de Diálogos y no se mezcla.",
+   "alcance": "nacional"
+  },
+  {
+   "id": "h24-c24",
+   "texto": "2862 homicidios",
+   "concepto": "Homicidios 2024, país",
+   "valor": 2862,
+   "unidad": "homicidios",
+   "anio": 2024,
+   "serie": "dialogos2024-homicidios-absolutos",
+   "clave": "nacional",
+   "tipo_hecho": "acto",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "url": "https://dialogos.org.gt/wp-content/uploads/2025/02/InformeHomicidios-1.pdf",
+     "medio": "Observatorio de la Violencia de Diálogos (con datos PNC y proyecciones INE)",
+     "archivo": "sesiones/_descargas/historia/dialogos-org-gt-65d48efa56.txt",
+     "cita": "En lo que va del año, se ha registrado un total de 2862 homicidios para ambos sexos (356 mujeres y 2506 hombres).",
+     "fecha": "2025-01"
+    }
+   ],
+   "nota": "Total de homicidios de 2024 según Diálogos con datos de la PNC; ninguna otra fuente hallada da este absoluto. La cifra oficial del Mingob difiere en tasa (16.1).",
+   "alcance": "nacional"
+  }
+ ],
+ "citas": [],
+ "fotos": [],
+ "casos": [],
+ "descartados": []
+}

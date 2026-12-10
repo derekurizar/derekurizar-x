@@ -49,7 +49,8 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ESTADOS_OK = ("listo", "publicado", "publicable", "entregada")
 # registro de memoria/ por tipo de trabajo: (archivo, clave de la carpeta de entrega)
 REGISTROS = {"video": ("videos", "ruta_video"), "historia": ("historias", "ruta"), "explica": ("explicaciones", "ruta"),
-             "sabias": ("sabias", "ruta"), "congreso": ("congreso", "ruta"), "video3d": ("videos3d", "ruta")}
+             "sabias": ("sabias", "ruta"), "congreso": ("congreso", "ruta"), "video3d": ("videos3d", "ruta"),
+             "express_historia": ("express_historia", "ruta")}   # m840: /noticia-express-historia también se poda
 ESTADO_DE = ("youtube.json", "video3d.json", "video.json")   # el archivo de estado de un TRABAJO (youtube.json manda: lleva además un video.json copiado)
 RE_CUADRO = re.compile(r"^c_(?:[0-9a-z]+_)?\d+\.(?:png|jpg)$")
 SUBTRABAJOS = ("tablero", "variante_b")       # carpetas de un TRABAJO con sus propios intermedios

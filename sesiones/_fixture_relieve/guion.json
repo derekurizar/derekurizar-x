@@ -1,0 +1,1431 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "En Guatemala, Escuintla es el departamento con más homicidios por habitante.",
+      "titular": {
+        "kicker": "EL MAPA DE · HOMICIDIOS 2025",
+        "texto": "Escuintla: 39.3 por cada cien mil"
+      },
+      "camara": [
+        {
+          "mira": [
+            -90.55,
+            14.75
+          ],
+          "azimut": 0,
+          "elevacion": 80,
+          "dist_km": 900
+        },
+        {
+          "al": "fin",
+          "mira": "escuintla",
+          "azimut": 10,
+          "elevacion": 52,
+          "dist_km": 360
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "peores": 1,
+          "km": 12,
+          "sfx": "crujido"
+        },
+        {
+          "t": 0,
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt05"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "unidades": [
+            "gt05"
+          ],
+          "t": 0,
+          "dur": 1.2
+        }
+      ],
+      "anotaciones": [
+        {
+          "t": 0.6,
+          "hasta": 5.0,
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt05",
+          "texto": "Escuintla"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "Escuintla",
+          "valor": "39.3",
+          "rotulo": "homicidios por cada cien mil",
+          "cifra": "h25-c01",
+          "dura": 2.8,
+          "fuente": "Diálogos"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "En 2025 marcó 39.3 por cada cien mil habitantes. El país entero, 17.2. Y un año antes, no iba primero.",
+      "hechos": [
+        "h25-h02"
+      ],
+      "camara": [
+        {
+          "dice": "El país entero",
+          "mira": [
+            -90.35,
+            15.5
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 84,
+          "para": true
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "dice": "El país entero",
+          "dur": 1.0
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "dice": "El país entero",
+          "dur": 2.2,
+          "orden": "peor-al-final",
+          "sfx": "riser"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "En 2025",
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt05",
+          "texto": "Escuintla",
+          "hasta_dice": "El país entero"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "39.3",
+          "valor": "39.3",
+          "rotulo": "Escuintla · por cada cien mil",
+          "cifra": "h25-c01",
+          "fuente": "Diálogos",
+          "dura": 3.6
+        },
+        {
+          "dice": "El país entero",
+          "valor": "17.2",
+          "rotulo": "todo el país · por cada cien mil",
+          "cifra": "h25-c23",
+          "fuente": "Diálogos",
+          "dura": 3.3
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "texto": "Arriba quedan ocho. Tras Escuintla, el departamento de Guatemala, con 38.9. Después viene Zacapa, con 31.7. Luego Chiquimula, Izabal y Petén. Jalapa y Santa Rosa cierran el grupo de arriba.",
+      "hechos": [
+        "h25-h03"
+      ],
+      "camara": [
+        {
+          "mira": [
+            -90.2,
+            15.4
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 82
+        },
+        {
+          "dice": "Después viene Zacapa",
+          "mira": [
+            -89.5,
+            15.6
+          ],
+          "dist_km": 1050,
+          "azimut": 0,
+          "elevacion": 80
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "apagar",
+          "dice": "Arriba quedan ocho",
+          "dur": 0.8,
+          "sfx": "whoosh"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "el departamento de Guatemala",
+          "dur": 0.8,
+          "unidades": [
+            "gt05",
+            "gt01"
+          ],
+          "orden": "juntos",
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Después viene Zacapa",
+          "dur": 0.8,
+          "unidades": [
+            "gt05",
+            "gt01",
+            "gt19"
+          ],
+          "orden": "juntos",
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Chiquimula, Izabal y Petén",
+          "dur": 0.8,
+          "unidades": [
+            "gt05",
+            "gt01",
+            "gt19",
+            "gt20",
+            "gt18",
+            "gt17"
+          ],
+          "orden": "juntos",
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Jalapa y Santa Rosa",
+          "dur": 0.8,
+          "unidades": [
+            "gt05",
+            "gt01",
+            "gt19",
+            "gt20",
+            "gt18",
+            "gt17",
+            "gt06",
+            "gt21"
+          ],
+          "orden": "juntos",
+          "sfx": "tic"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Arriba quedan ocho",
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "dura": 2.0
+        },
+        {
+          "dice": "Después viene Zacapa",
+          "lugar": "mapa.gt19",
+          "texto": "Zacapa",
+          "dura": 1.4
+        },
+        {
+          "dice": "Chiquimula, Izabal y Petén",
+          "lugar": "mapa.gt20",
+          "texto": "Chiquimula",
+          "sub": "27.7",
+          "dura": 1.8
+        },
+        {
+          "dice": "Chiquimula, Izabal y Petén",
+          "lugar": "mapa.gt18",
+          "texto": "Izabal",
+          "sub": "27.2",
+          "dura": 1.8
+        },
+        {
+          "dice": "Chiquimula, Izabal y Petén",
+          "lugar": "mapa.gt17",
+          "texto": "Petén",
+          "sub": "25.7",
+          "dura": 1.8
+        },
+        {
+          "dice": "cierran el grupo",
+          "lugar": "mapa.gt06",
+          "texto": "Santa Rosa",
+          "sub": "25.2"
+        },
+        {
+          "dice": "Jalapa y Santa Rosa",
+          "lugar": "mapa.gt21",
+          "texto": "Jalapa",
+          "sub": "21.5",
+          "dura": 1.2
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "38.9",
+          "valor": "38.9",
+          "rotulo": "Guatemala",
+          "cifra": "h25-c02",
+          "fuente": "Diálogos",
+          "dura": 1.4
+        },
+        {
+          "dice": "31.7",
+          "valor": "31.7",
+          "rotulo": "Zacapa",
+          "cifra": "h25-c03",
+          "fuente": "Diálogos",
+          "dura": 1.4
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "texto": "En 2023, Gobernación y el PNUD ya ubicaban lo peor en una franja: de Izabal a la costa sur, y en la frontera con Honduras y El Salvador.",
+      "hechos": [
+        "rz-h07"
+      ],
+      "camara": [
+        {
+          "dice": "Gobernación y el PNUD",
+          "mira": [
+            -90.0,
+            15.2
+          ],
+          "dist_km": 880,
+          "azimut": 0,
+          "elevacion": 78
+        },
+        {
+          "dice": "de Izabal a la costa sur",
+          "mira": [
+            -89.4,
+            15.2
+          ],
+          "dist_km": 950,
+          "azimut": 6,
+          "elevacion": 74,
+          "para": true
+        },
+        {
+          "dice": "y El Salvador",
+          "mira": [
+            -89.4,
+            15.2
+          ],
+          "dist_km": 950,
+          "azimut": 6,
+          "elevacion": 74
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "de Izabal a la costa sur",
+          "dur": 0.8,
+          "unidades": [
+            "gt18",
+            "gt19",
+            "gt20",
+            "gt21",
+            "gt06",
+            "gt05"
+          ],
+          "orden": "juntos",
+          "sfx": "tic"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "de Izabal",
+          "lugar": "mapa.gt18",
+          "texto": "Izabal",
+          "sub": "Caribe"
+        },
+        {
+          "dice": "a la costa sur",
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "sub": "costa sur"
+        },
+        {
+          "dice": "en la frontera con Honduras y El Salvador",
+          "lugar": "mapa.gt20",
+          "texto": "Chiquimula",
+          "sub": "frontera"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "Abajo quedan otros ocho. El más bajo, Totonicapán: 0.9. Baja Verapaz, 1.1. Quiché, 1.8. Luego Huehuetenango, Alta Verapaz y Sololá. Les siguen Chimaltenango y San Marcos.",
+      "hechos": [
+        "h25-h03"
+      ],
+      "camara": [
+        {
+          "mira": [
+            -90.9,
+            15.3
+          ],
+          "dist_km": 760,
+          "azimut": 0,
+          "elevacion": 82
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.95,
+            15.25
+          ],
+          "dist_km": 700,
+          "azimut": -4,
+          "elevacion": 78
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "apagar",
+          "dice": "Abajo quedan otros ocho",
+          "dur": 0.8,
+          "sfx": "whoosh"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Totonicapán",
+          "dur": 0.8,
+          "unidades": [
+            "gt08"
+          ],
+          "orden": "juntos",
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Baja Verapaz",
+          "dur": 0.8,
+          "unidades": [
+            "gt08",
+            "gt15"
+          ],
+          "orden": "juntos",
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Quiché",
+          "dur": 0.8,
+          "unidades": [
+            "gt08",
+            "gt15",
+            "gt14"
+          ],
+          "orden": "juntos",
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Huehuetenango, Alta Verapaz y Sololá",
+          "dur": 0.8,
+          "unidades": [
+            "gt08",
+            "gt15",
+            "gt14",
+            "gt13",
+            "gt16",
+            "gt07"
+          ],
+          "orden": "juntos",
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Chimaltenango y San Marcos",
+          "dur": 0.8,
+          "unidades": [
+            "gt08",
+            "gt15",
+            "gt14",
+            "gt13",
+            "gt16",
+            "gt07",
+            "gt04",
+            "gt12"
+          ],
+          "orden": "juntos",
+          "sfx": "ninguno"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "0.9",
+          "valor": "0.9",
+          "rotulo": "Totonicapán",
+          "cifra": "h25-c22",
+          "fuente": "Diálogos",
+          "dura": 1.4
+        },
+        {
+          "dice": "1.1",
+          "valor": "1.1",
+          "rotulo": "Baja Verapaz",
+          "cifra": "h25-c21",
+          "fuente": "Diálogos",
+          "dura": 1.4
+        },
+        {
+          "dice": "1.8",
+          "valor": "1.8",
+          "rotulo": "Quiché",
+          "cifra": "h25-c20",
+          "fuente": "Diálogos",
+          "dura": 1.4
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "El más bajo",
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán",
+          "dura": 1.2
+        },
+        {
+          "dice": "Huehuetenango, Alta Verapaz y Sololá",
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "sub": "2.0",
+          "dura": 2.2
+        },
+        {
+          "dice": "Huehuetenango, Alta Verapaz y Sololá",
+          "lugar": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "sub": "3.4",
+          "dura": 2.2
+        },
+        {
+          "dice": "Huehuetenango, Alta Verapaz y Sololá",
+          "lugar": "mapa.gt07",
+          "texto": "Sololá",
+          "sub": "4.5",
+          "dura": 2.2
+        },
+        {
+          "dice": "Chimaltenango y San Marcos",
+          "lugar": "mapa.gt04",
+          "texto": "Chimaltenango",
+          "sub": "5.0",
+          "alto": 40
+        },
+        {
+          "dice": "Chimaltenango y San Marcos",
+          "lugar": "mapa.gt12",
+          "texto": "San Marcos",
+          "sub": "5.9"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "En 2016, autoridades locales y la policía de Sololá atribuían la baja violencia de Sololá, Totonicapán y Quiché a comunidades organizadas y a alcaldías indígenas que dificultaban que el crimen se infiltrara.",
+      "hechos": [
+        "rz-h12",
+        "rz-h13"
+      ],
+      "camara": [
+        {
+          "mira": [
+            -91.0,
+            15.1
+          ],
+          "dist_km": 700,
+          "azimut": -4,
+          "elevacion": 72,
+          "dice": "autoridades locales"
+        },
+        {
+          "dice": "la policía de Sololá",
+          "mira": "mapa.gt07",
+          "dist_km": 420,
+          "azimut": -8,
+          "elevacion": 62,
+          "para": true
+        },
+        {
+          "dice": "que dificultaban que el crimen se infiltrara",
+          "mira": "mapa.gt07",
+          "dist_km": 320,
+          "azimut": -14,
+          "elevacion": 56,
+          "para": true
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "autoridades locales",
+          "dur": 0.8,
+          "unidades": [
+            "gt07",
+            "gt08",
+            "gt15",
+            "gt14"
+          ],
+          "orden": "juntos",
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "alcaldías indígenas",
+          "dur": 0.8,
+          "unidades": [
+            "gt07"
+          ],
+          "orden": "juntos",
+          "sfx": "tic"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "la policía de Sololá",
+          "lugar": "mapa.gt07",
+          "texto": "Sololá",
+          "sub": "alcaldías indígenas"
+        },
+        {
+          "dice": "Totonicapán",
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán"
+        },
+        {
+          "dice": "y Quiché",
+          "lugar": "mapa.gt14",
+          "texto": "Quiché",
+          "alto": 40
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "mapa",
+      "texto": "¿Y de quién era ese primer lugar?",
+      "hechos": [
+        "h24-h01"
+      ],
+      "camara": [
+        {
+          "mira": "mapa.gt05",
+          "dist_km": 600,
+          "azimut": 6,
+          "elevacion": 66,
+          "dice": "primer lugar"
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "restaurar",
+          "t": 0,
+          "dur": 1.0,
+          "sfx": "whoosh"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "primer lugar",
+          "dur": 1.0,
+          "unidades": [
+            "gt05"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "mapa",
+      "texto": "En 2024 lo tenía el departamento de Guatemala, con 35. Escuintla subió de 32.7 a 39.3, y lo pasó.",
+      "hechos": [
+        "h24-h01",
+        "h24-h02",
+        "h25-h02"
+      ],
+      "camara": [
+        {
+          "mira": [
+            -90.65,
+            14.45
+          ],
+          "dist_km": 480,
+          "azimut": 0,
+          "elevacion": 64
+        },
+        {
+          "dice": "y lo pasó",
+          "mira": "mapa.gt05",
+          "dist_km": 340,
+          "azimut": 14,
+          "elevacion": 50
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "En 2024",
+          "dur": 1.0,
+          "unidades": [
+            "gt01"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "cambio",
+          "dice": "Escuintla subió",
+          "dur": 1.6,
+          "sfx": "riser"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dice": "y lo pasó",
+          "dur": 1.6,
+          "peores": 1,
+          "km": 12,
+          "sfx": "crujido"
+        }
+      ],
+      "anotaciones": [],
+      "cifras": [
+        {
+          "dice": "35",
+          "valor": "35.0",
+          "rotulo": "Guatemala · 2024",
+          "cifra": "h24-c01",
+          "fuente": "Diálogos",
+          "dura": 2.2
+        },
+        {
+          "dice": "39.3",
+          "valor": "39.3",
+          "rotulo": "Escuintla · 2025",
+          "cifra": "h25-c01",
+          "fuente": "Diálogos"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "el departamento de Guatemala",
+          "lugar": "mapa.gt01",
+          "texto": "Guatemala",
+          "sub": "departamento"
+        },
+        {
+          "dice": "Escuintla subió",
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "mapa",
+      "texto": "Mismo país, dos extremos. Los vecinos de Escuintla corren el mayor riesgo del país de morir asesinados.",
+      "final": "Los vecinos de Escuintla corren el mayor riesgo del país de morir asesinados.",
+      "hechos": [
+        "h25-h03"
+      ],
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.55,
+            14.75
+          ],
+          "azimut": 0,
+          "elevacion": 80,
+          "dist_km": 900
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "restaurar",
+          "t": 0,
+          "dur": 1.2
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "dos extremos",
+          "dur": 1.0,
+          "unidades": [
+            "gt08",
+            "gt05"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dice": "Los vecinos de Escuintla",
+          "dur": 1.4,
+          "peores": 1,
+          "km": 12,
+          "sfx": "crujido"
+        }
+      ],
+      "anotaciones": [],
+      "marcas": [
+        {
+          "dice": "dos extremos",
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán"
+        },
+        {
+          "dice": "Los vecinos de Escuintla",
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla"
+        }
+      ],
+      "consecuencia": {
+        "mecanismo": "quien",
+        "quien": "vecinos",
+        "verbo": "corren"
+      }
+    }
+  ],
+  "estilo": {
+    "id": "noche",
+    "confianza": "alta",
+    "candidatos": [
+      "noche",
+      "color"
+    ],
+    "razon": "El de direccion.json: un país apagado donde solo se enciende lo que duele; en noche el gradiente terracota es la única luz."
+  },
+  "idea_visual": "Guatemala a oscuras desde arriba y un solo bloque terracota que se levanta del mapa: Escuintla, no la capital, es ahora el departamento más violento del país.",
+  "protagonista": "mapa",
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 2.5,
+      "estilo": "noche",
+      "sonido": "ninguno",
+      "mapa_razon": "Lo contado es un dato por departamento que cubre los 22: solo desde arriba se ve cuáles pasan la tasa del país, que Escuintla relevó a Guatemala y que el occidente queda casi en cero.",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "mapa",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "mas_es_peor",
+          "inicio": "neutro",
+          "valores": {
+            "gt01": 38.9,
+            "gt02": 16.0,
+            "gt03": 9.6,
+            "gt04": 5.0,
+            "gt05": 39.3,
+            "gt06": 25.2,
+            "gt07": 4.5,
+            "gt08": 0.9,
+            "gt09": 7.7,
+            "gt10": 10.5,
+            "gt11": 16.2,
+            "gt12": 5.9,
+            "gt13": 2.0,
+            "gt14": 1.8,
+            "gt15": 1.1,
+            "gt16": 3.4,
+            "gt17": 25.7,
+            "gt18": 27.2,
+            "gt19": 31.7,
+            "gt20": 27.7,
+            "gt21": 21.5,
+            "gt22": 13.6
+          },
+          "antes": {
+            "gt01": 35.0,
+            "gt02": 17.6,
+            "gt03": 10.1,
+            "gt04": 8.5,
+            "gt05": 32.7,
+            "gt06": 28.4,
+            "gt07": 1.8,
+            "gt08": 0.6,
+            "gt09": 6.2,
+            "gt10": 8.8,
+            "gt11": 9.6,
+            "gt12": 6.3,
+            "gt13": 2.0,
+            "gt14": 2.4,
+            "gt15": 2.6,
+            "gt16": 4.1,
+            "gt17": 21.4,
+            "gt18": 29.2,
+            "gt19": 30.0,
+            "gt20": 23.5,
+            "gt21": 17.9,
+            "gt22": 17.8
+          }
+        }
+      ],
+      "protagonista": "mapa",
+      "notas": "Pie: «Fuente: Diálogos · límites: geoBoundaries». Serie 2025 = dialogos2025-12-tasa-interanual-homicidios (interanual a diciembre); antes = dialogos2024-tasa-homicidios. Cámara cenital 70–89° a 900–1100 km para leer el país; se inclina 45–60° y baja a 250–450 km cuando Escuintla se levanta. Etiquetas con sigue mapa.gt05, mapa.gt01, mapa.gt08… para cada departamento que la voz nombra (RL4)."
+    }
+  },
+  "pie": "Fuente: Diálogos · Límites: geoBoundaries · Relieve: Mapzen · Lugares: © OpenStreetMap",
+  "gancho": {
+    "id": "g1",
+    "familia": "ruptura",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, Escuintla es el departamento con más homicidios por habitante. En 2025 marcó 39.3 por cada cien mil habitantes. El país entero, 17.2. Y un año antes, no iba primero. Arriba quedan ocho. Tras Escuintla, el departamento de Guatemala, con 38.9. Después viene Zacapa, con 31.7. Luego Chiquimula, Izabal y Petén. Jalapa y Santa Rosa cierran el grupo de arriba. En 2023, Gobernación y el PNUD ya ubicaban lo peor en una franja: de Izabal a la costa sur, y en la frontera con Honduras y El Salvador. Abajo quedan otros ocho. El más bajo, Totonicapán: 0.9. Baja Verapaz, 1.1. Quiché, 1.8. Luego Huehuetenango, Alta Verapaz y Sololá. Les siguen Chimaltenango y San Marcos. En 2016, autoridades locales y la policía de Sololá atribuían la baja violencia de Sololá, Totonicapán y Quiché a comunidades organizadas y a alcaldías indígenas que dificultaban que el crimen se infiltrara. ¿Y de quién era ese primer lugar? En 2024 lo tenía el departamento de Guatemala, con 35. Escuintla subió de 32.7 a 39.3, y lo pasó. Mismo país, dos extremos. Los vecinos de Escuintla corren el mayor riesgo del país de morir asesinados.",
+  "no_afirmar": [
+    "Ninguna causa deducida del mapa: solo una razón verificada por lado, atribuida y con su año (arriba rz-h07 Mingob-PNUD 2023; abajo rz-h12/rz-h13, 2016).",
+    "Nada de rz-h20 (descartado) ni de subregistro.",
+    "Ninguna razón de por qué Escuintla subió entre 2024 y 2025.",
+    "Ninguna proyección para 2026 ni tendencia más allá de 2024–2025.",
+    "Ninguna cifra derivada sin cálculo verificado (cuántas veces más que Totonicapán, cuántos homicidios más que en 2024).",
+    "Nada de homicidios por municipio: el dato es por departamento; no se baja a municipios.",
+    "Ningún punto ni figura de víctima sobre el mapa: no se dibuja dónde ocurrió cada homicidio."
+  ],
+  "caption": {
+    "tiktok": "Homicidios Guatemala 2025: Escuintla marcó 39.3 por cada 100,000 habitantes y pasó al departamento de Guatemala (35.0 en 2024, 38.9 en 2025). El país: 17.2.\nArriba: Escuintla, Guatemala, Zacapa (31.7), Chiquimula, Izabal, Petén, Santa Rosa y Jalapa. Abajo: Totonicapán (0.9), Baja Verapaz (1.1), Quiché (1.8), Huehuetenango, Alta Verapaz, Sololá, Chimaltenango y San Marcos.\nYa no lo tiene el departamento de la capital: lo tiene Escuintla.\nFuente: Diálogos, tasa interanual a diciembre de 2025. Razones: Ministerio de Gobernación y PNUD (2023); autoridades locales y PNC de Sololá (2016).\n#Guatemala #homicidios #Escuintla #mapa #datos",
+    "instagram": "El mapa de los homicidios en Guatemala, 2025.\n\nEscuintla: 39.3 por cada 100,000 habitantes, la tasa más alta de los 22 departamentos. Guatemala: 38.9. Zacapa: 31.7. El país: 17.2.\n\nArriba quedan Escuintla, Guatemala, Zacapa, Chiquimula (27.7), Izabal (27.2), Petén (25.7), Santa Rosa (25.2) y Jalapa (21.5). El informe del Ministerio de Gobernación y el PNUD de 2023 ubica la mayor concentración en una franja de Izabal a la costa sur y en la frontera con Honduras y El Salvador.\n\nAbajo quedan Totonicapán (0.9), Baja Verapaz (1.1), Quiché (1.8), Huehuetenango (2.0), Alta Verapaz (3.4), Sololá (4.5), Chimaltenango (5.0) y San Marcos (5.9). En 2016, autoridades locales y la policía de Sololá atribuían la baja violencia de Sololá, Totonicapán y Quiché a comunidades organizadas y alcaldías indígenas.\n\nEn 2024 el primero era el departamento de Guatemala, con 35.0; Escuintla tenía 32.7.\n\nYa no lo tiene el departamento de la capital: lo tiene Escuintla.\n\nFuente: Diálogos (tasa interanual a diciembre, con datos de la PNC y población del INE).\n#Guatemala #homicidios #Escuintla #mapa #datos",
+    "facebook": "Escuintla tuvo en 2025 la tasa de homicidios más alta de Guatemala: 39.3 por cada 100,000 habitantes. El departamento de Guatemala, que encabezaba en 2024 con 35.0, marcó 38.9 en 2025, y Zacapa, 31.7. La tasa del país en 2025: 17.2.\nArriba quedan también Chiquimula, Izabal, Petén, Santa Rosa y Jalapa. En 2023, el Ministerio de Gobernación y el PNUD ubicaban la mayor concentración en una franja de Izabal a la costa sur y en la frontera con Honduras y El Salvador. Abajo, Totonicapán marcó 0.9, Baja Verapaz 1.1 y Quiché 1.8; en 2016, autoridades locales y la policía de Sololá atribuían la baja violencia de Sololá, Totonicapán y Quiché a comunidades organizadas y alcaldías indígenas.\nYa no lo tiene el departamento de la capital: lo tiene Escuintla.\nFuente: Diálogos, con datos de la PNC y proyecciones de población del INE.",
+    "shorts": "Escuintla, la tasa de homicidios más alta de Guatemala en 2025\nEscuintla: 39.3 por cada 100,000 habitantes; el país, 17.2. Los 8 de arriba y los 8 de abajo, y una razón para cada lado.\nYa no lo tiene el departamento de la capital: lo tiene Escuintla.\nFuente: Diálogos.\n#Shorts #Guatemala #homicidios"
+  },
+  "palabra_clave": "homicidios Guatemala",
+  "portada_t": "evento",
+  "portada_encuadre": {
+    "acercar": 0.7
+  },
+  "ajustes": [
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "elemento": "portada_encuadre",
+      "antes": {
+        "portada_encuadre": null
+      },
+      "cambios": {
+        "acercar": 0.7
+      },
+      "quita": [],
+      "por": "m599 portada vacía"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C1, 3C14, 3C6, 3C12)",
+      "elemento": "eventos:1",
+      "antes": null,
+      "cambios": {
+        "t": 0,
+        "dur": 1.0,
+        "tipo": "mapear",
+        "pieza": "mapa",
+        "accion": "encender",
+        "unidades": [
+          "gt05"
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 6,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C1, 3C14, 3C6, 3C12)",
+      "elemento": "eventos:1",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "riser"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 7,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C1, 3C14, 3C6, 3C12)",
+      "elemento": "eventos:2",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "crujido"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 7,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C1, 3C14, 3C6, 3C12)",
+      "elemento": "camara:0",
+      "antes": {},
+      "cambios": {}
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": null,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C1, 3C14, 3C6, 3C12)",
+      "elemento": "caption",
+      "antes": {
+        "facebook": "Escuintla tiene hoy la tasa de homicidios más alta de Guatemala: 39.3 por cada 100,000 habitantes en 2025. El departamento de Guatemala, que encabezaba en 2024 con 35.0, marcó 38.9. La tasa del país: 17.2. En el otro extremo, Totonicapán (0.9) y Quiché (1.8).\nEn todo el país hubo 3,138 homicidios en 2025 y 2,862 en 2024.\nFuente: Diálogos, con datos de la PNC y proyecciones de población del INE."
+      },
+      "cambios": {
+        "facebook": "Escuintla tuvo en 2025 la tasa de homicidios más alta de Guatemala: 39.3 por cada 100,000 habitantes. El departamento de Guatemala, que encabezaba en 2024 con 35.0, marcó 38.9. La tasa del país: 17.2. En el otro extremo, Totonicapán (0.9), Baja Verapaz (1.1) y Quiché (1.8).\nEn todo el país hubo 3,138 homicidios en 2025 y 2,862 en 2024.\nYa no lo tiene el departamento de la capital: lo tiene Escuintla.\nFuente: Diálogos, con datos de la PNC y proyecciones de población del INE."
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 7,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Ya no lo tiene el departamento de la capital: lo tiene Escuintla.",
+        "final": "Ya no lo tiene el departamento de la capital: lo tiene Escuintla."
+      },
+      "cambios": {
+        "texto": "Ya no lo tiene el departamento de la capital: lo tiene Escuintla.",
+        "final": "Ya no lo tiene el departamento de la capital: lo tiene Escuintla."
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": null,
+      "quita": [],
+      "por": "m495: captions desde el guion final, terminan con el cierre elegido c1",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Homicidios Guatemala 2025: Escuintla marcó 39.3 por cada 100,000 habitantes y pasó al departamento de Guatemala (35.0 en 2024, 38.9 en 2025). El país: 17.2. Totonicapán: 0.9.\nFuente: Diálogos, tasa interanual a diciembre de 2025.\n#Guatemala #homicidios #Escuintla #mapa #datos",
+        "instagram": "El mapa de los homicidios en Guatemala, 2025.\n\nEscuintla: 39.3 por cada 100,000 habitantes, la tasa más alta de los 22 departamentos. Guatemala: 38.9. El país: 17.2. Totonicapán: 0.9.\nEn 2024 el primero era el departamento de Guatemala, con 35.0; Escuintla tenía 32.7.\nEn 2025 hubo 3,138 homicidios en el país; en 2024, 2,862.\n\nFuente: Diálogos (tasa interanual a diciembre, con datos de la PNC y población del INE).\n#Guatemala #homicidios #Escuintla #mapa #datos",
+        "facebook": "Escuintla tuvo en 2025 la tasa de homicidios más alta de Guatemala: 39.3 por cada 100,000 habitantes. El departamento de Guatemala, que encabezaba en 2024 con 35.0, marcó 38.9. La tasa del país: 17.2. En el otro extremo, Totonicapán (0.9), Baja Verapaz (1.1) y Quiché (1.8).\nEn todo el país hubo 3,138 homicidios en 2025 y 2,862 en 2024.\nYa no lo tiene el departamento de la capital: lo tiene Escuintla.\nFuente: Diálogos, con datos de la PNC y proyecciones de población del INE.",
+        "shorts": "Escuintla, la tasa de homicidios más alta de Guatemala en 2025\nEscuintla: 39.3 por cada 100,000 habitantes; el país, 17.2. En 2024 encabezaba el departamento de Guatemala, con 35.0.\nFuente: Diálogos.\n#Shorts #Guatemala #homicidios"
+      },
+      "cambios": {
+        "tiktok": "Homicidios Guatemala 2025: Escuintla marcó 39.3 por cada 100,000 habitantes y pasó al departamento de Guatemala (35.0 en 2024, 38.9 en 2025). El país: 17.2. Totonicapán: 0.9.\nYa no lo tiene el departamento de la capital: lo tiene Escuintla.\nFuente: Diálogos, tasa interanual a diciembre de 2025.\n#Guatemala #homicidios #Escuintla #mapa #datos",
+        "instagram": "El mapa de los homicidios en Guatemala, 2025.\n\nEscuintla: 39.3 por cada 100,000 habitantes, la tasa más alta de los 22 departamentos. Guatemala: 38.9. El país: 17.2. Totonicapán: 0.9.\nEn 2024 el primero era el departamento de Guatemala, con 35.0; Escuintla tenía 32.7.\nEn 2025 hubo 3,138 homicidios en el país; en 2024, 2,862.\n\nYa no lo tiene el departamento de la capital: lo tiene Escuintla.\n\nFuente: Diálogos (tasa interanual a diciembre, con datos de la PNC y población del INE).\n#Guatemala #homicidios #Escuintla #mapa #datos",
+        "facebook": "Escuintla tuvo en 2025 la tasa de homicidios más alta de Guatemala: 39.3 por cada 100,000 habitantes. El departamento de Guatemala, que encabezaba en 2024 con 35.0, marcó 38.9 en 2025. La tasa del país en 2025: 17.2. En el otro extremo, Totonicapán (0.9), Baja Verapaz (1.1) y Quiché (1.8).\nEn todo el país hubo 3,138 homicidios en 2025 y 2,862 en 2024.\nYa no lo tiene el departamento de la capital: lo tiene Escuintla.\nFuente: Diálogos, con datos de la PNC y proyecciones de población del INE.",
+        "shorts": "Escuintla, la tasa de homicidios más alta de Guatemala en 2025\nEscuintla: 39.3 por cada 100,000 habitantes; el país, 17.2. En 2024 encabezaba el departamento de Guatemala, con 35.0.\nYa no lo tiene el departamento de la capital: lo tiene Escuintla.\nFuente: Diálogos.\n#Shorts #Guatemala #homicidios"
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 6,
+      "elemento": "cifras:1",
+      "antes": {
+        "dice": "32.7",
+        "valor": "32.7",
+        "rotulo": "Escuintla · 2024",
+        "cifra": "h24-c02",
+        "fuente": "Diálogos",
+        "dura": 1.7
+      },
+      "cambios": {},
+      "quita": [],
+      "borrado": true,
+      "por": "M3D5: 32.7 y 39.3 a la vez en pantalla; la voz dice el 32.7 y en pantalla queda el 39.3 de 2025"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "elemento": "eventos:2",
+      "antes": null,
+      "cambios": {
+        "tipo": "mapear",
+        "pieza": "mapa",
+        "accion": "pintar",
+        "unidades": [
+          "gt05"
+        ],
+        "t": 0,
+        "dur": 1.2
+      },
+      "quita": [],
+      "por": "el bloque del gancho sube ya en su color (terracota), no en gris"
+    },
+    {
+      "fecha": "2026-12-06",
+      "escena": 1,
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -90.55,
+          15.2
+        ]
+      },
+      "cambios": {
+        "mira": [
+          -90.55,
+          14.75
+        ]
+      },
+      "quita": [],
+      "por": "el país sube en el cuadro: Escuintla arriba del 39.3"
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 11,
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -90.55,
+          15.2
+        ]
+      },
+      "cambios": {
+        "mira": [
+          -90.55,
+          14.75
+        ]
+      },
+      "quita": [],
+      "por": "C3D10: el cierre vuelve al encuadre del gancho"
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 5,
+      "quita": [],
+      "por": "crítica 3D (P1, 3C12)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Para InSight Crime, Chiquimula es corredor de narcotráfico en esa frontera."
+      },
+      "cambios": {
+        "frase": "En 2017, InSight Crime describía a Chiquimula como corredor de narcotráfico en esa frontera."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 5,
+      "quita": [],
+      "por": "crítica 3D (P1, 3C12)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "En la capital y en Escuintla pesan también las pandillas y la extorsión."
+      },
+      "cambios": {
+        "frase": "En la capital y en Escuintla señalaba además pandillas y extorsión."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 7,
+      "quita": [],
+      "por": "crítica 3D (P1, 3C12)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Hace años, autoridades locales y la policía de Sololá lo atribuían"
+      },
+      "cambios": {
+        "frase": "En 2016, autoridades locales y la policía de Sololá lo atribuían"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 8,
+      "quita": [],
+      "por": "crítica 3D (P1, 3C12)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Diálogos y la BBC apuntan a lo mismo en Totonicapán y Quiché:"
+      },
+      "cambios": {
+        "frase": "En 2018, un analista de Diálogos y la BBC apuntaban a lo mismo en Totonicapán y Quiché:"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 2,
+      "quita": [],
+      "por": "crítica 3D (P1, 3C12)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "El país entero, 17.2."
+      },
+      "cambios": {
+        "frase": "El país entero, 17.2. Y un año antes, no iba primero."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 9,
+      "quita": [],
+      "por": "crítica 3D (P1, 3C12)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Y ese primer lugar no siempre fue de Escuintla."
+      },
+      "cambios": {
+        "frase": "¿Y de quién era ese primer lugar?"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": null,
+      "quita": [],
+      "por": "crítica 3D (P1, 3C12)",
+      "elemento": "caption",
+      "antes": {
+        "instagram": "El mapa de los homicidios en Guatemala, 2025.\n\nEscuintla: 39.3 por cada 100,000 habitantes, la tasa más alta de los 22 departamentos. Guatemala: 38.9. El país: 17.2. Totonicapán: 0.9.\n\nArriba quedan Escuintla, Guatemala, Zacapa, Chiquimula, Izabal, Petén, Santa Rosa y Jalapa. El informe del Ministerio de Gobernación y el PNUD de 2023 ubica la violencia en una franja de Izabal a la costa sur y en la frontera con Honduras y El Salvador; InSight Crime describe Chiquimula como corredor de narcotráfico y Escuintla, en 2013, como paso de droga por sus puertos del Pacífico.\n\nAbajo quedan Totonicapán, Baja Verapaz, Quiché, Huehuetenango, Alta Verapaz, Sololá, Chimaltenango y San Marcos. Autoridades locales y la policía de Sololá lo atribuían a comunidades organizadas y alcaldías indígenas; Diálogos y BBC Mundo apuntan a las instituciones indígenas y los consejos comunitarios.\n\nEn 2024 el primero era el departamento de Guatemala, con 35.0; Escuintla tenía 32.7.\n\nYa no lo tiene el departamento de la capital: lo tiene Escuintla.\n\nFuente: Diálogos (tasa interanual a diciembre, con datos de la PNC y población del INE).\n#Guatemala #homicidios #Escuintla #mapa #datos",
+        "facebook": "Escuintla tuvo en 2025 la tasa de homicidios más alta de Guatemala: 39.3 por cada 100,000 habitantes. El departamento de Guatemala, que encabezaba en 2024 con 35.0, marcó 38.9 en 2025. La tasa del país en 2025: 17.2.\nLos 8 de arriba (Escuintla, Guatemala, Zacapa, Chiquimula, Izabal, Petén, Santa Rosa y Jalapa) están en la franja que el Ministerio de Gobernación y el PNUD señalaron en 2023: de Izabal a la costa sur y la frontera con Honduras y El Salvador. En los 8 de abajo, con Totonicapán en 0.9, autoridades locales lo atribuían a comunidades organizadas y alcaldías indígenas.\nYa no lo tiene el departamento de la capital: lo tiene Escuintla.\nFuente: Diálogos, con datos de la PNC y proyecciones de población del INE."
+      },
+      "cambios": {
+        "instagram": "El mapa de los homicidios en Guatemala, 2025.\n\nEscuintla: 39.3 por cada 100,000 habitantes, la tasa más alta de los 22 departamentos. Guatemala: 38.9. El país: 17.2. Totonicapán: 0.9.\n\nArriba quedan Escuintla, Guatemala, Zacapa, Chiquimula, Izabal, Petén, Santa Rosa y Jalapa. El informe del Ministerio de Gobernación y el PNUD de 2023 ubica la violencia en una franja de Izabal a la costa sur y en la frontera con Honduras y El Salvador; en 2017, InSight Crime describía a Chiquimula como corredor de narcotráfico y Escuintla, en 2013, como paso de droga por sus puertos del Pacífico.\n\nAbajo quedan Totonicapán, Baja Verapaz, Quiché, Huehuetenango, Alta Verapaz, Sololá, Chimaltenango y San Marcos. En 2016, autoridades locales y la policía de Sololá lo atribuían a comunidades organizadas y alcaldías indígenas; en 2018, un analista de Diálogos y BBC Mundo apuntaban a las instituciones indígenas y los consejos comunitarios.\n\nEn 2024 el primero era el departamento de Guatemala, con 35.0; Escuintla tenía 32.7.\n\nYa no lo tiene el departamento de la capital: lo tiene Escuintla.\n\nFuente: Diálogos (tasa interanual a diciembre, con datos de la PNC y población del INE).\n#Guatemala #homicidios #Escuintla #mapa #datos",
+        "facebook": "Escuintla tuvo en 2025 la tasa de homicidios más alta de Guatemala: 39.3 por cada 100,000 habitantes. El departamento de Guatemala, que encabezaba en 2024 con 35.0, marcó 38.9 en 2025. La tasa del país en 2025: 17.2.\nLos 8 de arriba (Escuintla, Guatemala, Zacapa, Chiquimula, Izabal, Petén, Santa Rosa y Jalapa) están en la franja que el Ministerio de Gobernación y el PNUD señalaron en 2023: de Izabal a la costa sur y la frontera con Honduras y El Salvador. En los 8 de abajo, con Totonicapán en 0.9, autoridades locales lo atribuían en 2016 a comunidades organizadas y alcaldías indígenas.\nYa no lo tiene el departamento de la capital: lo tiene Escuintla.\nFuente: Diálogos, con datos de la PNC y proyecciones de población del INE."
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": null,
+      "quita": [
+        5,
+        8
+      ],
+      "por": "usuario 2026-12-07: una razón por lado (RL6) y los valores de los extremos (RL7)",
+      "elemento": "escenas",
+      "antes": null,
+      "cambios": {
+        "escenas": "3 y 6 reescritas; razones de InSight Crime, Diálogos y BBC fuera"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 4,
+      "quita": [],
+      "por": "crítica 3D (atribución de razones, caption)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "ya ubicaban la violencia en una franja: de Izabal a la costa sur, por la frontera con Honduras y El Salvador."
+      },
+      "cambios": {
+        "frase": "ya ubicaban lo peor en una franja: de Izabal a la costa sur, y en la frontera con Honduras y El Salvador."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 6,
+      "quita": [],
+      "por": "crítica 3D (atribución de razones, caption)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "lo atribuían a comunidades organizadas y a alcaldías indígenas que dificultan que el crimen se infiltre."
+      },
+      "cambios": {
+        "frase": "atribuían la baja violencia de Sololá, Totonicapán y Quiché a comunidades organizadas y a alcaldías indígenas que dificultaban que el crimen se infiltrara."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 4,
+      "quita": [],
+      "por": "crítica 3D (atribución de razones, caption)",
+      "elemento": "marcas:2",
+      "antes": {
+        "dice": "por la frontera con Honduras y El Salvador"
+      },
+      "cambios": {
+        "dice": "en la frontera con Honduras y El Salvador"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 6,
+      "quita": [],
+      "por": "crítica 3D (atribución de razones, caption)",
+      "elemento": "marcas:1",
+      "antes": null,
+      "cambios": {
+        "dice": "Totonicapán",
+        "lugar": "mapa.gt08",
+        "texto": "Totonicapán"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 6,
+      "quita": [],
+      "por": "crítica 3D (atribución de razones, caption)",
+      "elemento": "marcas:2",
+      "antes": null,
+      "cambios": {
+        "dice": "y Quiché",
+        "lugar": "mapa.gt14",
+        "texto": "Quiché",
+        "alto": 40
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 6,
+      "quita": [],
+      "por": "crítica 3D (atribución de razones, caption)",
+      "elemento": "camara:2",
+      "antes": {
+        "dice": "que dificultan que el crimen se infiltre"
+      },
+      "cambios": {
+        "dice": "que dificultaban que el crimen se infiltrara"
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 7,
+      "quita": [],
+      "por": "crítica 3D (atribución de razones, caption)",
+      "elemento": "marcas:0",
+      "antes": {
+        "dice": "de quién era",
+        "lugar": "mapa.gt05",
+        "texto": "Escuintla",
+        "sub": "departamento"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": null,
+      "quita": [],
+      "por": "crítica 3D (atribución de razones, caption)",
+      "elemento": "caption",
+      "antes": {
+        "instagram": "El mapa de los homicidios en Guatemala, 2025.\n\nEscuintla: 39.3 por cada 100,000 habitantes, la tasa más alta de los 22 departamentos. Guatemala: 38.9. Zacapa: 31.7. El país: 17.2.\n\nArriba quedan Escuintla, Guatemala, Zacapa, Chiquimula (27.7), Izabal (27.2), Petén (25.7), Santa Rosa (25.2) y Jalapa (21.5). El informe del Ministerio de Gobernación y el PNUD de 2023 ubica la violencia en una franja de Izabal a la costa sur y en la frontera con Honduras y El Salvador.\n\nAbajo quedan Totonicapán (0.9), Baja Verapaz (1.1), Quiché (1.8), Huehuetenango (2.0), Alta Verapaz (3.4), Sololá (4.5), Chimaltenango (5.0) y San Marcos (5.9). En 2016, autoridades locales y la policía de Sololá lo atribuían a comunidades organizadas y alcaldías indígenas.\n\nEn 2024 el primero era el departamento de Guatemala, con 35.0; Escuintla tenía 32.7.\n\nYa no lo tiene el departamento de la capital: lo tiene Escuintla.\n\nFuente: Diálogos (tasa interanual a diciembre, con datos de la PNC y población del INE).\n#Guatemala #homicidios #Escuintla #mapa #datos",
+        "facebook": "Escuintla tuvo en 2025 la tasa de homicidios más alta de Guatemala: 39.3 por cada 100,000 habitantes. El departamento de Guatemala, que encabezaba en 2024 con 35.0, marcó 38.9 en 2025, y Zacapa, 31.7. La tasa del país en 2025: 17.2.\nLos 8 de arriba (Escuintla, Guatemala, Zacapa, Chiquimula, Izabal, Petén, Santa Rosa y Jalapa) están en la franja que el Ministerio de Gobernación y el PNUD señalaron en 2023: de Izabal a la costa sur y la frontera con Honduras y El Salvador. En los 8 de abajo, con Totonicapán en 0.9, Baja Verapaz en 1.1 y Quiché en 1.8, autoridades locales lo atribuían en 2016 a comunidades organizadas y alcaldías indígenas.\nYa no lo tiene el departamento de la capital: lo tiene Escuintla.\nFuente: Diálogos, con datos de la PNC y proyecciones de población del INE."
+      },
+      "cambios": {
+        "instagram": "El mapa de los homicidios en Guatemala, 2025.\n\nEscuintla: 39.3 por cada 100,000 habitantes, la tasa más alta de los 22 departamentos. Guatemala: 38.9. Zacapa: 31.7. El país: 17.2.\n\nArriba quedan Escuintla, Guatemala, Zacapa, Chiquimula (27.7), Izabal (27.2), Petén (25.7), Santa Rosa (25.2) y Jalapa (21.5). El informe del Ministerio de Gobernación y el PNUD de 2023 ubica la mayor concentración en una franja de Izabal a la costa sur y en la frontera con Honduras y El Salvador.\n\nAbajo quedan Totonicapán (0.9), Baja Verapaz (1.1), Quiché (1.8), Huehuetenango (2.0), Alta Verapaz (3.4), Sololá (4.5), Chimaltenango (5.0) y San Marcos (5.9). En 2016, autoridades locales y la policía de Sololá atribuían la baja violencia de Sololá, Totonicapán y Quiché a comunidades organizadas y alcaldías indígenas.\n\nEn 2024 el primero era el departamento de Guatemala, con 35.0; Escuintla tenía 32.7.\n\nYa no lo tiene el departamento de la capital: lo tiene Escuintla.\n\nFuente: Diálogos (tasa interanual a diciembre, con datos de la PNC y población del INE).\n#Guatemala #homicidios #Escuintla #mapa #datos",
+        "facebook": "Escuintla tuvo en 2025 la tasa de homicidios más alta de Guatemala: 39.3 por cada 100,000 habitantes. El departamento de Guatemala, que encabezaba en 2024 con 35.0, marcó 38.9 en 2025, y Zacapa, 31.7. La tasa del país en 2025: 17.2.\nArriba quedan también Chiquimula, Izabal, Petén, Santa Rosa y Jalapa. En 2023, el Ministerio de Gobernación y el PNUD ubicaban la mayor concentración en una franja de Izabal a la costa sur y en la frontera con Honduras y El Salvador. Abajo, Totonicapán marcó 0.9, Baja Verapaz 1.1 y Quiché 1.8; en 2016, autoridades locales y la policía de Sololá atribuían la baja violencia de Sololá, Totonicapán y Quiché a comunidades organizadas y alcaldías indígenas.\nYa no lo tiene el departamento de la capital: lo tiene Escuintla.\nFuente: Diálogos, con datos de la PNC y proyecciones de población del INE."
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "escena": 9,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Ya no lo tiene el departamento de la capital: lo tiene Escuintla.",
+        "final": "Ya no lo tiene el departamento de la capital: lo tiene Escuintla."
+      },
+      "cambios": {
+        "texto": "Mismo país, dos extremos. Los vecinos de Escuintla corren el mayor riesgo del país de morir asesinados.",
+        "final": "Los vecinos de Escuintla corren el mayor riesgo del país de morir asesinados."
+      }
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  }
+}

@@ -61,8 +61,25 @@ def _escena(V3, g, n):
 
 
 # ---------- la copia ligera ----------
+COPIA_VIEJA_S = 6 * 3600   # m719: una copia que dejó una corrida cortada se borra sola a las 6 h
+
+
+def limpiar_copias_viejas(ahora=None):
+    """Borra las carpetas temporales `v3d-probar-*` de más de COPIA_VIEJA_S (las deja una corrida interrumpida)."""
+    import time
+    ahora = ahora if ahora is not None else time.time()
+    base = tempfile.gettempdir()
+    for n in os.listdir(base):
+        p = os.path.join(base, n)
+        try:
+            if n.startswith("v3d-probar-") and os.path.isdir(p) and ahora - os.path.getmtime(p) > COPIA_VIEJA_S:
+                shutil.rmtree(p, ignore_errors=True)
+        except OSError:
+            pass
+
 def copia(V3, trabajo):
     """→ (carpeta temporal que hay que borrar, la copia del TRABAJO dentro de ella, con su mismo nombre)."""
+    limpiar_copias_viejas()
     tmp = tempfile.mkdtemp(prefix="v3d-probar-")
     dst = os.path.join(tmp, os.path.basename(trabajo))
     os.makedirs(os.path.join(dst, "audio"))
@@ -73,7 +90,7 @@ def copia(V3, trabajo):
         shutil.copytree(os.path.join(trabajo, "base"), os.path.join(dst, "base"))
     audio = os.path.join(trabajo, "audio")
     for n in sorted(os.listdir(audio)) if os.path.isdir(audio) else []:
-        if n.endswith(".json") or re.fullmatch(r"voz_\d+\.mp3", n):
+        if n.endswith(".json") or re.fullmatch(r"voz_\d+(_r)?\.mp3", n):   # m791: también voz_N_r.mp3 (la voz apretada: sin ella C3D9 cae al estimado)
             shutil.copy2(os.path.join(audio, n), os.path.join(dst, "audio", n))
     return tmp, dst
 

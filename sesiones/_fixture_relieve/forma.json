@@ -1,0 +1,580 @@
+{
+ "modo": "relieve",
+ "mapas": [
+  {
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "nivel": "departamento",
+   "departamento": null,
+   "anio": 2025,
+   "valores": {
+    "gt01": 38.9,
+    "gt02": 16.0,
+    "gt03": 9.6,
+    "gt04": 5.0,
+    "gt05": 39.3,
+    "gt06": 25.2,
+    "gt07": 4.5,
+    "gt08": 0.9,
+    "gt09": 7.7,
+    "gt10": 10.5,
+    "gt11": 16.2,
+    "gt12": 5.9,
+    "gt13": 2.0,
+    "gt14": 1.8,
+    "gt15": 1.1,
+    "gt16": 3.4,
+    "gt17": 25.7,
+    "gt18": 27.2,
+    "gt19": 31.7,
+    "gt20": 27.7,
+    "gt21": 21.5,
+    "gt22": 13.6
+   },
+   "cifras": {
+    "gt01": "h25-c02",
+    "gt02": "h25-c10",
+    "gt03": "h25-c13",
+    "gt04": "h25-c16",
+    "gt05": "h25-c01",
+    "gt06": "h25-c07",
+    "gt07": "h25-c17",
+    "gt08": "h25-c22",
+    "gt09": "h25-c14",
+    "gt10": "h25-c12",
+    "gt11": "h25-c09",
+    "gt12": "h25-c15",
+    "gt13": "h25-c19",
+    "gt14": "h25-c20",
+    "gt15": "h25-c21",
+    "gt16": "h25-c18",
+    "gt17": "h25-c06",
+    "gt18": "h25-c05",
+    "gt19": "h25-c03",
+    "gt20": "h25-c04",
+    "gt21": "h25-c08",
+    "gt22": "h25-c11"
+   },
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "concepto": "Tasa de homicidios Guatemala (interanual a diciembre de 2025)",
+   "fuera": [],
+   "nacional": {
+    "cifra": "h25-c23",
+    "valor": 17.2
+   },
+   "ranking": [
+    {
+     "id": "gt05",
+     "nombre": "Escuintla",
+     "valor": 39.3
+    },
+    {
+     "id": "gt01",
+     "nombre": "Guatemala",
+     "valor": 38.9
+    },
+    {
+     "id": "gt19",
+     "nombre": "Zacapa",
+     "valor": 31.7
+    },
+    {
+     "id": "gt20",
+     "nombre": "Chiquimula",
+     "valor": 27.7
+    },
+    {
+     "id": "gt18",
+     "nombre": "Izabal",
+     "valor": 27.2
+    },
+    {
+     "id": "gt17",
+     "nombre": "Petén",
+     "valor": 25.7
+    },
+    {
+     "id": "gt06",
+     "nombre": "Santa Rosa",
+     "valor": 25.2
+    },
+    {
+     "id": "gt21",
+     "nombre": "Jalapa",
+     "valor": 21.5
+    },
+    {
+     "id": "gt11",
+     "nombre": "Retalhuleu",
+     "valor": 16.2
+    },
+    {
+     "id": "gt02",
+     "nombre": "El Progreso",
+     "valor": 16.0
+    },
+    {
+     "id": "gt22",
+     "nombre": "Jutiapa",
+     "valor": 13.6
+    },
+    {
+     "id": "gt10",
+     "nombre": "Suchitepéquez",
+     "valor": 10.5
+    },
+    {
+     "id": "gt03",
+     "nombre": "Sacatepéquez",
+     "valor": 9.6
+    },
+    {
+     "id": "gt09",
+     "nombre": "Quetzaltenango",
+     "valor": 7.7
+    },
+    {
+     "id": "gt12",
+     "nombre": "San Marcos",
+     "valor": 5.9
+    },
+    {
+     "id": "gt04",
+     "nombre": "Chimaltenango",
+     "valor": 5.0
+    },
+    {
+     "id": "gt07",
+     "nombre": "Sololá",
+     "valor": 4.5
+    },
+    {
+     "id": "gt16",
+     "nombre": "Alta Verapaz",
+     "valor": 3.4
+    },
+    {
+     "id": "gt13",
+     "nombre": "Huehuetenango",
+     "valor": 2.0
+    },
+    {
+     "id": "gt14",
+     "nombre": "Quiché",
+     "valor": 1.8
+    },
+    {
+     "id": "gt15",
+     "nombre": "Baja Verapaz",
+     "valor": 1.1
+    },
+    {
+     "id": "gt08",
+     "nombre": "Totonicapán",
+     "valor": 0.9
+    }
+   ],
+   "extremos": {
+    "k": 8,
+    "arriba": [
+     {
+      "id": "gt05",
+      "nombre": "Escuintla",
+      "valor": 39.3
+     },
+     {
+      "id": "gt01",
+      "nombre": "Guatemala",
+      "valor": 38.9
+     },
+     {
+      "id": "gt19",
+      "nombre": "Zacapa",
+      "valor": 31.7
+     },
+     {
+      "id": "gt20",
+      "nombre": "Chiquimula",
+      "valor": 27.7
+     },
+     {
+      "id": "gt18",
+      "nombre": "Izabal",
+      "valor": 27.2
+     },
+     {
+      "id": "gt17",
+      "nombre": "Petén",
+      "valor": 25.7
+     },
+     {
+      "id": "gt06",
+      "nombre": "Santa Rosa",
+      "valor": 25.2
+     },
+     {
+      "id": "gt21",
+      "nombre": "Jalapa",
+      "valor": 21.5
+     }
+    ],
+    "abajo": [
+     {
+      "id": "gt12",
+      "nombre": "San Marcos",
+      "valor": 5.9
+     },
+     {
+      "id": "gt04",
+      "nombre": "Chimaltenango",
+      "valor": 5.0
+     },
+     {
+      "id": "gt07",
+      "nombre": "Sololá",
+      "valor": 4.5
+     },
+     {
+      "id": "gt16",
+      "nombre": "Alta Verapaz",
+      "valor": 3.4
+     },
+     {
+      "id": "gt13",
+      "nombre": "Huehuetenango",
+      "valor": 2.0
+     },
+     {
+      "id": "gt14",
+      "nombre": "Quiché",
+      "valor": 1.8
+     },
+     {
+      "id": "gt15",
+      "nombre": "Baja Verapaz",
+      "valor": 1.1
+     },
+     {
+      "id": "gt08",
+      "nombre": "Totonicapán",
+      "valor": 0.9
+     }
+    ]
+   }
+  },
+  {
+   "serie": "dialogos2024-tasa-homicidios",
+   "nivel": "departamento",
+   "departamento": null,
+   "anio": 2024,
+   "valores": {
+    "gt01": 35.0,
+    "gt02": 17.6,
+    "gt03": 10.1,
+    "gt04": 8.5,
+    "gt05": 32.7,
+    "gt06": 28.4,
+    "gt07": 1.8,
+    "gt08": 0.6,
+    "gt09": 6.2,
+    "gt10": 8.8,
+    "gt11": 9.6,
+    "gt12": 6.3,
+    "gt13": 2.0,
+    "gt14": 2.4,
+    "gt15": 2.6,
+    "gt16": 4.1,
+    "gt17": 21.4,
+    "gt18": 29.2,
+    "gt19": 30.0,
+    "gt20": 23.5,
+    "gt21": 17.9,
+    "gt22": 17.8
+   },
+   "cifras": {
+    "gt01": "h24-c01",
+    "gt02": "h24-c10",
+    "gt03": "h24-c11",
+    "gt04": "h24-c14",
+    "gt05": "h24-c02",
+    "gt06": "h24-c05",
+    "gt07": "h24-c21",
+    "gt08": "h24-c22",
+    "gt09": "h24-c16",
+    "gt10": "h24-c13",
+    "gt11": "h24-c12",
+    "gt12": "h24-c15",
+    "gt13": "h24-c20",
+    "gt14": "h24-c19",
+    "gt15": "h24-c18",
+    "gt16": "h24-c17",
+    "gt17": "h24-c07",
+    "gt18": "h24-c04",
+    "gt19": "h24-c03",
+    "gt20": "h24-c06",
+    "gt21": "h24-c08",
+    "gt22": "h24-c09"
+   },
+   "unidad": "homicidios por cada 100,000 habitantes",
+   "concepto": "Tasa de homicidios 2024, Guatemala",
+   "fuera": [],
+   "nacional": {
+    "cifra": "h24-c23",
+    "valor": 15.9
+   },
+   "ranking": [
+    {
+     "id": "gt01",
+     "nombre": "Guatemala",
+     "valor": 35.0
+    },
+    {
+     "id": "gt05",
+     "nombre": "Escuintla",
+     "valor": 32.7
+    },
+    {
+     "id": "gt19",
+     "nombre": "Zacapa",
+     "valor": 30.0
+    },
+    {
+     "id": "gt18",
+     "nombre": "Izabal",
+     "valor": 29.2
+    },
+    {
+     "id": "gt06",
+     "nombre": "Santa Rosa",
+     "valor": 28.4
+    },
+    {
+     "id": "gt20",
+     "nombre": "Chiquimula",
+     "valor": 23.5
+    },
+    {
+     "id": "gt17",
+     "nombre": "Petén",
+     "valor": 21.4
+    },
+    {
+     "id": "gt21",
+     "nombre": "Jalapa",
+     "valor": 17.9
+    },
+    {
+     "id": "gt22",
+     "nombre": "Jutiapa",
+     "valor": 17.8
+    },
+    {
+     "id": "gt02",
+     "nombre": "El Progreso",
+     "valor": 17.6
+    },
+    {
+     "id": "gt03",
+     "nombre": "Sacatepéquez",
+     "valor": 10.1
+    },
+    {
+     "id": "gt11",
+     "nombre": "Retalhuleu",
+     "valor": 9.6
+    },
+    {
+     "id": "gt10",
+     "nombre": "Suchitepéquez",
+     "valor": 8.8
+    },
+    {
+     "id": "gt04",
+     "nombre": "Chimaltenango",
+     "valor": 8.5
+    },
+    {
+     "id": "gt12",
+     "nombre": "San Marcos",
+     "valor": 6.3
+    },
+    {
+     "id": "gt09",
+     "nombre": "Quetzaltenango",
+     "valor": 6.2
+    },
+    {
+     "id": "gt16",
+     "nombre": "Alta Verapaz",
+     "valor": 4.1
+    },
+    {
+     "id": "gt15",
+     "nombre": "Baja Verapaz",
+     "valor": 2.6
+    },
+    {
+     "id": "gt14",
+     "nombre": "Quiché",
+     "valor": 2.4
+    },
+    {
+     "id": "gt13",
+     "nombre": "Huehuetenango",
+     "valor": 2.0
+    },
+    {
+     "id": "gt07",
+     "nombre": "Sololá",
+     "valor": 1.8
+    },
+    {
+     "id": "gt08",
+     "nombre": "Totonicapán",
+     "valor": 0.6
+    }
+   ],
+   "extremos": {
+    "k": 8,
+    "arriba": [
+     {
+      "id": "gt01",
+      "nombre": "Guatemala",
+      "valor": 35.0
+     },
+     {
+      "id": "gt05",
+      "nombre": "Escuintla",
+      "valor": 32.7
+     },
+     {
+      "id": "gt19",
+      "nombre": "Zacapa",
+      "valor": 30.0
+     },
+     {
+      "id": "gt18",
+      "nombre": "Izabal",
+      "valor": 29.2
+     },
+     {
+      "id": "gt06",
+      "nombre": "Santa Rosa",
+      "valor": 28.4
+     },
+     {
+      "id": "gt20",
+      "nombre": "Chiquimula",
+      "valor": 23.5
+     },
+     {
+      "id": "gt17",
+      "nombre": "Petén",
+      "valor": 21.4
+     },
+     {
+      "id": "gt21",
+      "nombre": "Jalapa",
+      "valor": 17.9
+     }
+    ],
+    "abajo": [
+     {
+      "id": "gt12",
+      "nombre": "San Marcos",
+      "valor": 6.3
+     },
+     {
+      "id": "gt09",
+      "nombre": "Quetzaltenango",
+      "valor": 6.2
+     },
+     {
+      "id": "gt16",
+      "nombre": "Alta Verapaz",
+      "valor": 4.1
+     },
+     {
+      "id": "gt15",
+      "nombre": "Baja Verapaz",
+      "valor": 2.6
+     },
+     {
+      "id": "gt14",
+      "nombre": "Quiché",
+      "valor": 2.4
+     },
+     {
+      "id": "gt13",
+      "nombre": "Huehuetenango",
+      "valor": 2.0
+     },
+     {
+      "id": "gt07",
+      "nombre": "Sololá",
+      "valor": 1.8
+     },
+     {
+      "id": "gt08",
+      "nombre": "Totonicapán",
+      "valor": 0.6
+     }
+    ]
+   }
+  }
+ ],
+ "escenas": [
+  {
+   "id": "R1",
+   "nombre": "El mapa se pinta",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios"
+  },
+  {
+   "id": "R2",
+   "nombre": "Peor que el país",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "umbral": 17.2
+  },
+  {
+   "id": "R3",
+   "nombre": "Se encienden uno por uno",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios"
+  },
+  {
+   "id": "R4",
+   "nombre": "Gancho: el peor se levanta",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios"
+  },
+  {
+   "id": "R5",
+   "nombre": "Mejoró o empeoró",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "antes": "dialogos2024-tasa-homicidios"
+  },
+  {
+   "id": "R7",
+   "nombre": "Los extremos y sus razones",
+   "serie": "dialogos2025-12-tasa-interanual-homicidios",
+   "arriba": [
+    "Escuintla",
+    "Guatemala",
+    "Zacapa",
+    "Chiquimula",
+    "Izabal",
+    "Petén",
+    "Santa Rosa",
+    "Jalapa"
+   ],
+   "abajo": [
+    "San Marcos",
+    "Chimaltenango",
+    "Sololá",
+    "Alta Verapaz",
+    "Huehuetenango",
+    "Quiché",
+    "Baja Verapaz",
+    "Totonicapán"
+   ],
+   "razones_min": 2
+  }
+ ]
+}

@@ -732,7 +732,7 @@ def cmd_entregar(a):
     return 0
 
 
-REENVIO = ("voz", "voz-falsa", "descargar", "escuchar", "plano", "grabar", "montar", "revisar")
+REENVIO = ("voz", "voz-falsa", "descargar", "elegir", "escuchar", "plano", "grabar", "montar", "revisar")
 
 
 def main():

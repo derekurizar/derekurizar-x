@@ -1,0 +1,424 @@
+{
+ "eje": "nx",
+ "hechos": [
+  {
+   "id": "nx-h01",
+   "fecha": "2026-12-05",
+   "precision": "dia",
+   "texto": "La Embajada de EE. UU. en Guatemala alertó que tiene información específica y creíble de que la MS-13 planea ataques contra bares y clubes nocturnos de las zonas 4, 9, 10 y 16 de la capital.",
+   "actores": [
+    "Embajada de EE. UU. en Guatemala",
+    "MS-13"
+   ],
+   "lugar": "Ciudad de Guatemala, Guatemala",
+   "estado": "confirmado",
+   "tipo_hecho": "acto",
+   "nota": "La alerta es de la Embajada y el plan es lo que ella dice: la voz atribuye («según la Embajada»). Tres grupos (Prensa Libre, EFE, CBS) más la alerta oficial.",
+   "fuentes": [
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+     "cita": "ha recibido información específica y creíble de que la organización terrorista extranjera MS-13 está planeando ataques contra bares y clubes nocturnos en las zonas 4, 9, 10 y 16 de la Ciudad de Guatemala",
+     "fecha": "2026-12-05"
+    },
+    {
+     "medio": "Infobae (EFE)",
+     "url": "https://www.infobae.com/america/agencias/2026/12/05/guatemala-despliega-operativos-por-alerta-de-eeuu-sobre-ataques-de-la-pandilla-ms-13/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/infobae-com-50286ddf13-20261205-2208.txt",
+     "cita": "ha recibido información específica y creíble de que la organización terrorista extranjera MS-13 está planeando ataques contra bares y discotecas en las zonas 4, 9, 10 y 16 de la Ciudad de Guatemala",
+     "fecha": "2026-12-05"
+    },
+    {
+     "medio": "CBS News",
+     "url": "https://www.cbsnews.com/news/guatemala-city-ms-13-gang-attack-warning/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/cbsnews-com-5e69a3a8b8-20261205-2208.txt",
+     "cita": "The U.S. Embassy issued a security alert Saturday after receiving \"specific and credible\" information",
+     "fecha": "2026-12-05"
+    },
+    {
+     "medio": "Embajada de EE. UU. en Guatemala (alerta oficial)",
+     "url": "https://gt.usembassy.gov/security-alert-armed-threat-to-bars-and-nightclubs-u-s-embassy-guatemala-city-december-05-2026/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/gt-usembassy-gov-7b5607feef-20261205-2208.txt",
+     "cita": "The U.S. Embassy has received specific and credible information that Foreign Terrorist Organization MS-13 is planning attacks on bars and nightclubs in Zones 4, 9, 10, and 16 in Guatemala City, including in popular tourist areas.",
+     "fecha": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "id": "nx-h02",
+   "fecha": "2026-12-05",
+   "precision": "dia",
+   "texto": "La Embajada recomendó extremar la precaución e inscribirse en el programa STEP para recibir avisos de seguridad.",
+   "actores": [
+    "Embajada de EE. UU. en Guatemala"
+   ],
+   "lugar": "Ciudad de Guatemala, Guatemala",
+   "estado": "confirmado",
+   "tipo_hecho": "acto",
+   "nota": "",
+   "fuentes": [
+    {
+     "medio": "Embajada de EE. UU. en Guatemala (alerta oficial)",
+     "url": "https://gt.usembassy.gov/security-alert-armed-threat-to-bars-and-nightclubs-u-s-embassy-guatemala-city-december-05-2026/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/gt-usembassy-gov-7b5607feef-20261205-2208.txt",
+     "cita": "The U.S. Embassy recommends you exercise increased caution.",
+     "fecha": "2026-12-05"
+    },
+    {
+     "medio": "CBS News",
+     "url": "https://www.cbsnews.com/news/guatemala-city-ms-13-gang-attack-warning/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/cbsnews-com-5e69a3a8b8-20261205-2208.txt",
+     "cita": "\"The Embassy recommends that you exercise increased caution,\"",
+     "fecha": "2026-12-05"
+    },
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+     "cita": "La sede diplomática también recomendó a los ciudadanos estadounidenses inscribirse en el Programa de Inscripción para Viajeros Inteligentes (STEP, por sus siglas en inglés)",
+     "fecha": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "id": "nx-h03",
+   "fecha": "2026-12-05",
+   "precision": "dia",
+   "texto": "Gobernación desplegó a la PNC en operativos preventivos en las zonas señaladas de la capital.",
+   "actores": [
+    "Ministerio de Gobernación",
+    "PNC"
+   ],
+   "lugar": "Ciudad de Guatemala, Guatemala",
+   "estado": "confirmado",
+   "tipo_hecho": "acto",
+   "nota": "AGN (oficial), EFE vía Infobae y Prensa Libre coinciden.",
+   "fuentes": [
+    {
+     "medio": "AGN (Agencia Guatemalteca de Noticias)",
+     "url": "https://agn.gt/mingob-despliega-fuerzas-de-seguridad-luego-de-recibir-alerta-de-posibles-ataques-en-centros-nocturnos",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/agn-gt-7d606fc02f-20261205-2209.txt",
+     "cita": "el Ministerio de Gobernación (Mingob) desplegó a la Policía Nacional Civil (PNC) en operativos en distintas zonas de la Ciudad de Guatemala para resguardar a la ciudadanía.",
+     "fecha": "2026-12-05"
+    },
+    {
+     "medio": "Infobae (EFE)",
+     "url": "https://www.infobae.com/america/agencias/2026/12/05/guatemala-despliega-operativos-por-alerta-de-eeuu-sobre-ataques-de-la-pandilla-ms-13/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/infobae-com-50286ddf13-20261205-2208.txt",
+     "cita": "que aseguró que la Policía Nacional Civil (PNC) \"ya mantiene operativos de seguridad en las zonas señaladas\"",
+     "fecha": "2026-12-05"
+    },
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+     "cita": "la PNC mantiene operativos preventivos en las zonas señaladas y coordina acciones con instituciones de seguridad e inteligencia nacionales e internacionales para verificar la información",
+     "fecha": "2026-12-05"
+    }
+   ],
+   "preliminar": true,
+   "corte": "2026-12-05T22:09"
+  },
+  {
+   "id": "nx-h04",
+   "fecha": "2026-12-05",
+   "precision": "dia",
+   "texto": "Gobernación dice que atiende la información con seriedad y coordina con instituciones de seguridad e inteligencia, nacionales e internacionales.",
+   "actores": [
+    "Ministerio de Gobernación"
+   ],
+   "lugar": "Ciudad de Guatemala, Guatemala",
+   "estado": "confirmado",
+   "tipo_hecho": "acto",
+   "nota": "",
+   "fuentes": [
+    {
+     "medio": "AGN (Agencia Guatemalteca de Noticias)",
+     "url": "https://agn.gt/mingob-despliega-fuerzas-de-seguridad-luego-de-recibir-alerta-de-posibles-ataques-en-centros-nocturnos",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/agn-gt-7d606fc02f-20261205-2209.txt",
+     "cita": "la información está siendo atendida con la seriedad correspondiente y que mantienen comunicación y coordinación con distintas instituciones de seguridad e inteligencia, tanto nacionales como internacionales, con el propósito de prevenir hechos de violencia.",
+     "fecha": "2026-12-05"
+    },
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+     "cita": "la PNC mantiene operativos preventivos en las zonas señaladas y coordina acciones con instituciones de seguridad e inteligencia nacionales e internacionales para verificar la información",
+     "fecha": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "id": "nx-h05",
+   "fecha": "2026-12-05",
+   "precision": "dia",
+   "texto": "Gobernación pidió a la población mantener la calma, atender las recomendaciones de seguridad y reportar actividad sospechosa a la PNC en el 110.",
+   "actores": [
+    "Ministerio de Gobernación",
+    "PNC"
+   ],
+   "lugar": "Ciudad de Guatemala, Guatemala",
+   "estado": "confirmado",
+   "tipo_hecho": "acto",
+   "nota": "",
+   "fuentes": [
+    {
+     "medio": "AGN (Agencia Guatemalteca de Noticias)",
+     "url": "https://agn.gt/mingob-despliega-fuerzas-de-seguridad-luego-de-recibir-alerta-de-posibles-ataques-en-centros-nocturnos",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/agn-gt-7d606fc02f-20261205-2209.txt",
+     "cita": "Gobernación hizo un llamado a la población a mantener la calma, atender las recomendaciones de seguridad y comunicar cualquier actividad sospechosa a la Policía Nacional Civil, por medio del número 110.",
+     "fecha": "2026-12-05"
+    },
+    {
+     "medio": "Diario de Centro América",
+     "url": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/pnc-mantienen-operativos-preventivos-en-establecimientos-nocturnos/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/dca-gob-gt-a948c6385d-20261205-2209.txt",
+     "cita": "El Ministerio de Gobernación hizo un llamado a la población a mantener la calma, atender las recomendaciones de seguridad y reportar cualquier situación sospechosa al número 110 de la Policía Nacional Civil.",
+     "fecha": "2026-12-05"
+    },
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+     "cita": "instó a la población a mantener la calma, atender las recomendaciones de seguridad y reportar cualquier situación sospechosa al número 110 de la PNC",
+     "fecha": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "id": "nx-h06",
+   "fecha": "2026-12-05",
+   "precision": "dia",
+   "texto": "La alerta no precisa cuándo podrían ocurrir los ataques ni el origen de la información.",
+   "actores": [
+    "Embajada de EE. UU."
+   ],
+   "lugar": "Ciudad de Guatemala, Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "acto",
+   "nota": "",
+   "fuentes": [
+    {
+     "medio": "Infobae",
+     "url": "https://www.infobae.com/guatemala/2026/12/05/embajada-de-estados-unidos-alerta-sobre-plan-de-ataques-de-la-ms-13-contra-bares-y-discotecas-en-ciudad-de-guatemala/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/infobae-com-e20e3dde05-20261205-2208.txt",
+     "cita": "aunque no precisó cuándo podrían ocurrir los hechos ni el origen de los datos",
+     "fecha": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "id": "nx-h07",
+   "fecha": "2026-12-05",
+   "precision": "dia",
+   "texto": "Las autoridades guatemaltecas no han confirmado públicamente una relación directa entre los ataques armados recientes y el plan atribuido a la MS-13.",
+   "actores": [],
+   "lugar": "Ciudad de Guatemala, Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "acto",
+   "nota": "Solo Infobae; no se dice en voz.",
+   "fuentes": [
+    {
+     "medio": "Infobae",
+     "url": "https://www.infobae.com/guatemala/2026/12/05/embajada-de-estados-unidos-alerta-sobre-plan-de-ataques-de-la-ms-13-contra-bares-y-discotecas-en-ciudad-de-guatemala/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/infobae-com-e20e3dde05-20261205-2208.txt",
+     "cita": "Las autoridades guatemaltecas no han confirmado públicamente una relación directa entre los ataques armados recientes y el plan atribuido por la Embajada de Estados Unidos a la MS-13",
+     "fecha": "2026-12-05"
+    }
+   ],
+   "preliminar": true,
+   "corte": "2026-12-05T18:35"
+  },
+  {
+   "id": "nx-h08",
+   "fecha": "2026-12-01",
+   "precision": "dia",
+   "texto": "El 1 de diciembre de 2026 el Departamento de Estado emitió un aviso de viaje de nivel 3 para Guatemala.",
+   "actores": [
+    "Departamento de Estado"
+   ],
+   "lugar": "Ciudad de Guatemala, Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "acto",
+   "nota": "",
+   "fuentes": [
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+     "cita": "El 1 de diciembre del 2026, el Departamento de Estado de EE. UU. emitió un aviso de viaje de nivel 3 para Guatemala",
+     "fecha": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "id": "nx-h09",
+   "fecha": "2026-12-05",
+   "precision": "dia",
+   "texto": "La alerta llega tras ataques armados el 20 de noviembre y el 1 de diciembre afuera de clubes nocturnos de las zonas 9 y 4, que según EFE se atribuyeron a disputas por la venta de droga.",
+   "actores": [
+    "EFE"
+   ],
+   "lugar": "Ciudad de Guatemala, Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "alegato",
+   "nota": "Sin cifra de muertos: las fuentes no coinciden.",
+   "fuentes": [
+    {
+     "medio": "Infobae (EFE)",
+     "url": "https://www.infobae.com/america/agencias/2026/12/05/guatemala-despliega-operativos-por-alerta-de-eeuu-sobre-ataques-de-la-pandilla-ms-13/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/infobae-com-50286ddf13-20261205-2208.txt",
+     "cita": "Esta alerta se produce tras ataques armados registrados el 20 de noviembre y el 1 de diciembre pasados en la parte exterior de clubes nocturnos de las zonas 9 y 4 de la capital que dejaron en total doce muertos y que se atribuyeron a disputas por la venta de droga.",
+     "fecha": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "id": "nx-h10",
+   "fecha": "2026-12-05",
+   "precision": "dia",
+   "texto": "La Embajada de Francia en Guatemala también emitió una alerta de seguridad ese día por los recientes ataques armados contra bares y discotecas.",
+   "actores": [
+    "Embajada de Francia"
+   ],
+   "lugar": "Ciudad de Guatemala, Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "acto",
+   "nota": "",
+   "fuentes": [
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+     "cita": "La Embajada de Francia en Guatemala también emitió este sábado 5 de diciembre una alerta de seguridad ante los recientes ataques armados contra bares y discotecas de la capital.",
+     "fecha": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "id": "nx-h11",
+   "fecha": "2026-12-04",
+   "precision": "dia",
+   "texto": "El GAR localizó un picop abandonado con cuatro armas de fuego en la zona 10, según Prensa Libre.",
+   "actores": [
+    "PNC",
+    "GAR"
+   ],
+   "lugar": "Ciudad de Guatemala, Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "acto",
+   "nota": "",
+   "fuentes": [
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+     "cita": "agentes del Grupo de Acción Rápida (GAR) localizaron un picop abandonado con cuatro armas de fuego en la zona 10",
+     "fecha": "2026-12-05"
+    }
+   ],
+   "preliminar": true,
+   "corte": "2026-12-05T13:50"
+  }
+ ],
+ "cifras": [
+  {
+   "id": "nx-c02",
+   "texto": "110",
+   "valor": 110,
+   "unidad": "número telefónico",
+   "anio": 2026,
+   "estado": "confirmado",
+   "tipo_hecho": "acto",
+   "concepto": "número de la PNC para reportar",
+   "fuentes": [
+    {
+     "medio": "AGN (Agencia Guatemalteca de Noticias)",
+     "url": "https://agn.gt/mingob-despliega-fuerzas-de-seguridad-luego-de-recibir-alerta-de-posibles-ataques-en-centros-nocturnos",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/agn-gt-7d606fc02f-20261205-2209.txt",
+     "cita": "Gobernación hizo un llamado a la población a mantener la calma, atender las recomendaciones de seguridad y comunicar cualquier actividad sospechosa a la Policía Nacional Civil, por medio del número 110.",
+     "fecha": "2026-12-05"
+    },
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+     "cita": "reportar cualquier situación sospechosa al número 110 de la PNC",
+     "fecha": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "id": "nx-c03",
+   "texto": "Nivel 3",
+   "valor": 3,
+   "unidad": "nivel de 4",
+   "anio": 2026,
+   "estado": "una_fuente",
+   "tipo_hecho": "acto",
+   "concepto": "aviso de viaje de EE. UU. a Guatemala (1 dic 2026)",
+   "fuentes": [
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+     "cita": "El 1 de diciembre del 2026, el Departamento de Estado de EE. UU. emitió un aviso de viaje de nivel 3 para Guatemala",
+     "fecha": "2026-12-05"
+    }
+   ],
+   "preliminar": true,
+   "corte": "2026-12-05T13:50"
+  }
+ ],
+ "citas": [
+  {
+   "id": "nx-q01",
+   "autor": "Embajada de EE. UU. en Guatemala",
+   "cargo": "alerta de seguridad",
+   "cuando": "2026-12-05",
+   "documento": true,
+   "texto": "información específica y creíble de que la organización terrorista extranjera MS-13 está planeando ataques contra bares y clubes nocturnos",
+   "estado": "confirmado",
+   "fuentes": [
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+     "cita": "ha recibido información específica y creíble de que la organización terrorista extranjera MS-13 está planeando ataques contra bares y clubes nocturnos en las zonas 4, 9, 10 y 16 de la Ciudad de Guatemala",
+     "fecha": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "id": "nx-q02",
+   "autor": "Ministerio de Gobernación",
+   "cargo": "comunicado",
+   "cuando": "2026-12-05",
+   "documento": true,
+   "texto": "La información está siendo atendida con la seriedad que corresponde",
+   "estado": "una_fuente",
+   "fuentes": [
+    {
+     "medio": "Prensa Libre",
+     "url": "https://www.prensalibre.com/guatemala/justicia/embajada-de-ee-uu-alerta-sobre-posibles-ataques-de-la-ms-13-contra-bares-y-discotecas-en-guatemala/",
+     "archivo": "sesiones/video3d-alerta-ms13-bares-capital/fuentes/prensalibre-com-3359af58c8-20261205-2208.txt",
+     "cita": "“La información está siendo atendida con la seriedad que corresponde”",
+     "fecha": "2026-12-05"
+    }
+   ]
+  }
+ ],
+ "fotos": [],
+ "casos": [],
+ "descartados": [
+  {
+   "texto": "Cifra de muertos de los ataques del 20 nov y 1 dic",
+   "motivo": "Prensa Libre/MP (4 y 7), Infobae (6 y 5) y EFE (12 en total) no coinciden"
+  },
+  {
+   "texto": "Identidad de víctimas y del menor capturado",
+   "motivo": "Hay un menor; no se nombra ni describe"
+  }
+ ]
+}

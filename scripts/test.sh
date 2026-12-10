@@ -15,7 +15,7 @@
 #        · informe de investigación (ejemplo → PDF en un temporal, negativos I1–I6, P1, P2; catálogo de
 #          gráficos del informe: todos los G.* en papel, panel y media página con --check)
 #        · /video: numeros_es, gate V1–V5+V9 con sus negativos, K2 (efectos fijos), make video-fixture (V6–V8, V10,
-#          ducking medido) · node --check de hilo.js, ideas.js, dato.js, investigacion.js, video.js, historia.js y explica.js · check_workflows.py (W1–W14, sin W11)
+#          ducking medido) · node --check de hilo.js, ideas.js, dato.js, investigacion.js, video.js, historia.js y explica.js · check_workflows.py (W1–W18, sin W11)
 #        · /noticias y /semana se retiraron el 2026-11-14 (con sus pruebas: N1–N8, SM1–SM11, W11 y M15); queda el
 #          histórico (noticias/, memoria/noticias.json: M9) y lo que pasó a fuentes_web.py, verificacion.py, video.py e
 #          historia.py lo cubren las pruebas de /historia y /explica.
@@ -2678,8 +2678,8 @@ paso "gates sin negativo (SE17–SE19, CG8, CG9, C3D5, C3D7, M3D7; sin render)" 
 paso "serie · mejoras 2026-11-20 (SE20, H8 del plan por parte, espina por actos, H36 en completa, completa --cambios, trabajo antes de los gates, eje)" python3 scripts/pruebas/serie_mejoras.py
 paso "series largas (2026-12-05): 2–3 partes de hasta 6 min sin YouTube (SE1, SE7, SE8, M16, V5, H35, C3D9, S3D4, AD2, AG8) y lo viejo con sus reglas" python3 scripts/pruebas/series_largas.py
 paso "series: el temario de la parte 1 y el sello «PARTE N DE M» (2026-12-06: SE21, SE22, la mesa propia del temario, su corte en /youtube-long, los topes de la parte 1) y lo viejo sin cambios" python3 scripts/pruebas/serie_temario.py
-paso "check_docs.py D0–D7 (CLAUDE.md corto, nada perdido, rutas y secciones citadas, anclas, mapa al día, sin flujos retirados, guías por modo)" python3 scripts/check_docs.py
-paso "check_docs.py: cada regla D0–D7 muerde (negativos sobre una raíz fabricada)" python3 scripts/pruebas/check_docs_neg.py
+paso "check_docs.py D0–D8 (CLAUDE.md corto, nada perdido, rutas y secciones citadas, anclas, mapa al día, sin flujos retirados, guías por modo)" python3 scripts/check_docs.py
+paso "check_docs.py: cada regla D0–D8 muerde (negativos sobre una raíz fabricada)" python3 scripts/pruebas/check_docs_neg.py
 paso "resto · video (MV13 un solo acento con crema, escucha V11 con caché por huella, glosario y Scribe, cierres con el gate completo y forma obligatoria, título para teclear en caption.md)" python3 scripts/pruebas/resto_video.py
 paso "voz 2026-11-20 (m409 pausas en segundos_voz, m424 grafías, m426 ordinales y --oido, m436/m440 letras pegadas a dígitos, m438 «Q250 mil», m427 tramos de archivo)" python3 scripts/pruebas/voz_mejoras.py
 paso "historia · mejoras del 2026-11-20 (m383 caption en probar/aplicar, m385 gancho primero y V9 real, m414 dominios, m421 cita con audio de archivo, m434 campos y «cuenta», m439 pasos adelantados)" python3 scripts/pruebas/historia_mejoras_2026_11_20.py
@@ -2713,6 +2713,9 @@ paso "video 3D: el 4:5 se mira igual que el 9:16 (m614: storyboard y hojas de es
 if [[ "$RAPIDO" == "1" ]]; then echo "SKIP   maqueta_modulo.py check en paralelo frente a uno en uno (RAPIDO=1)"; else
   paso "maqueta_modulo.py check: las hojas en paralelo dan lo mismo que de una en una (m582, render)" python3 scripts/pruebas/video3d_formatos.py --render
 fi
+paso "registro de mejoras y lo chico de la ola 3 (m767 flujo valido, m836 clase/veces/commit/reincide, m837 area canonica, m555 metros frente a millones, m784 modo hipotesis)" python3 scripts/pruebas/registro_mejoras.py
+paso "make relieve-fixture (m834: el guion entregado de los homicidios por departamento pasa RL1-RL7 y los gates con voz falsa; sin render)" make relieve-fixture
+paso "make express-fixture (m782: la alerta del 2026-12-05 pasa NX1-NX10 con el reloj fijo y voz falsa; sin render)" make express-fixture
 paso "entregados 3D: todo lo que nombra una maqueta entregada esta en git y nada apunta a sesiones/ (m820, m823; sin render)" python3 scripts/pruebas/entregados_estables.py git
 paso "entregados 3D: video3d.construir da hoy la misma maqueta que se entrego, clave por clave (m820; sin render; la imagen: make regresion-3d)" python3 scripts/pruebas/entregados_estables.py datos
 paso "maqueta 3D: el oficio visual (maqueta.oficio: por defecto 1, gate M3D1, viaja a tramos, capa y navegador; un oficio por nivel con su fecha y congelado en el TRABAJO, m819; preparar repetido conserva; ningun entregado pasa del suyo)" python3 scripts/pruebas/oficio.py
