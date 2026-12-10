@@ -25,9 +25,9 @@ preparar (video.py: hilo → TRABAJO, digesto con estructura y sugerencias, mús
                     (≤ 2 vueltas) o, una sola vez, pule las mejoras si el crítico aprueba con algún puntaje de 3
                   → animador (solo si hay una escena explica nueva: video/animaciones/<id>.js, animaciones.py --check)]
 → voz (MCP ElevenLabs, 1 toma: un nodo TTS por secuencia de voz de corrido, 2–5 escenas del mismo acto, más las
-  escenas sueltas) → Scribe por nodo (tiempos por palabra, 0 créditos)
+  escenas sueltas; sus tiempos por palabra vienen en el estado, `media[].words`: sin Scribe desde el 2026-12-10)
 → descargar --estado (el JSON de estado guardado → voz_N.mp3, palabras_N.json, creditos.json; corta cada secuencia en
-  sus escenas con los tiempos de Scribe)
+  sus escenas con los tiempos por palabra)
 → tiempos (V16 aprieta la voz, atempo 1.1, V6, eventos y efectos por escena, V10 ritmo) → escuchar (whisper.cpp local, V11: las cifras
   dichas) → grabar (Playwright cuadro a cuadro, N escenas a la vez con `--paralelo`, V7)
 → montar (ducking + efectos + loudnorm en dos pasadas, V8) → revisar (hoja de contacto, V12 quietud, V15 primer cuadro)

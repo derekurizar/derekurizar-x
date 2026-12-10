@@ -32,7 +32,7 @@ propio». Un trabajo empezado con un motor termina con ese motor.
      Si avisa que la historia ya se contó, dilo y pregunta si sigue con otro ángulo. Si `TRABAJO` ya tiene
      `guion.json`, pregunta si se reutiliza o se empieza de nuevo.
    - Salvo con `sin-voz`, carga con ToolSearch `creative_create_flow`, `creative_add_flow_node`,
-     `creative_run_flow_nodes`, `creative_get_flow_run_status` y `creative_transcribe_audio` del MCP de ElevenLabs.
+     `creative_run_flow_nodes` y `creative_get_flow_run_status` del MCP de ElevenLabs (sin Scribe: la voz ya trae sus tiempos).
    - Avisa: el Workflow tarda ~20–40 min (investigación y verificación con web, 0 créditos); después van la voz, el
      Plano (un agente, 0 créditos) y el render: en la mesa, ≈ 1.6× la duración por formato con un solo proceso (≈ 4 min
      por formato para 2.5 min de video; el 9:16 y el 4:5 van en fila). La voz cuesta ≈ 1 crédito por carácter
@@ -92,8 +92,8 @@ propio». Un trabajo empezado con un motor termina con ese motor.
      `pl-fNN`, en `recursos` de su retorno). Si las baja, repite `fotos-contacto` después del Plano y aplica el mismo
      criterio; una foto del plano que no sirve se cambia con un retoque de pantalla (paso 10), no en `guion.json`.
 4. **VOZ** (con `sin-voz`: `python3 scripts/historia.py voz-falsa <TRABAJO>` y salta al paso 5)
-   - Sigue `referencias/fragmentos/voz-mcp.md` (lee ese archivo: nodos por secuencia, lotes de ≤ 3, `generations_count: 1`, Scribe y
-     `descargar --nodos`) con `<script>` = `historia.py` y el flow «Historia · <tema corto>». En una retoma, `voz <TRABAJO> --pendientes`
+   - Sigue `referencias/fragmentos/voz-mcp.md` (lee ese archivo: nodos por secuencia, lotes de ≤ 3, `generations_count: 1`, sin Scribe y
+     `descargar --estado`, o `--urls` si el estado llega al chat) con `<script>` = `historia.py` y el flow «Historia · <tema corto>». En una retoma, `voz <TRABAJO> --pendientes`
      (las secuencias enteras que hay que regrabar) o `--sueltas` (solo las escenas cambiadas).
 5. **TIEMPOS Y ESCUCHA**
    - **En un comando**: `python3 scripts/historia.py producir <TRABAJO>` corre este paso y los siguientes hasta `revisar` en 9:16 y

@@ -30,7 +30,7 @@ decisión del usuario.**
      los dos son opcionales; si faltan, dilo en el aviso al usuario y sigue (`brew install whisper-cpp` + `make whisper`;
      `make iconos`).
    - Comprueba que el MCP de ElevenLabs responde: carga `creative_add_flow_node`, `creative_run_flow_nodes`,
-     `creative_get_flow_run_status`, `creative_transcribe_audio` y `creative_create_flow` con ToolSearch.
+     `creative_get_flow_run_status` y `creative_create_flow` con ToolSearch (sin Scribe: la voz ya trae sus tiempos).
    - Avisa al usuario de la duración, la música y el costo estimado de la voz (≈ 1 crédito por carácter:
      corto ≈ 850, medio ≈ 1,700, largo ≈ 3,450). El Workflow tarda ~5–10 min sin créditos (~10 más si escribe una
      animación nueva); la voz y el render, otros ~5–10 min.
@@ -92,8 +92,8 @@ decisión del usuario.**
    - Corre tú `python3 scripts/video.py guion <TRABAJO> --check` (exit 0) para confirmar `locucion.json`.
    - En el reporte, qué gancho y qué cierre eligió el usuario y cuáles recomendaba el crítico (`seleccion.json`, `cierres.json`).
 3. **VOZ (MCP)**
-   - Sigue `referencias/fragmentos/voz-mcp.md` (lee ese archivo: nodos por secuencia, lotes de ≤ 3, `generations_count: 1`, Scribe y
-     `descargar --nodos`) con `<script>` = `video.py` y el flow «Video · <slug>».
+   - Sigue `referencias/fragmentos/voz-mcp.md` (lee ese archivo: nodos por secuencia, lotes de ≤ 3, `generations_count: 1`, sin Scribe y
+     `descargar --estado`, o `--urls` si el estado llega al chat) con `<script>` = `video.py` y el flow «Video · <slug>».
 4. **TIEMPOS**
    - **En un comando**: `python3 scripts/video.py producir <TRABAJO>` corre este paso y los siguientes hasta `revisar` en 9:16 y
      4:5; se detiene con código 3 a esperar el plano (lanza el Workflow `plano` y repítelo) y reanuda donde quedó
@@ -138,7 +138,7 @@ decisión del usuario.**
    - `python3 scripts/video.py variante <TRABAJO>` arma `<TRABAJO>/variante_b/` (mismo guion salvo la escena 1; copia
      la voz, las palabras y los clips de las demás escenas) e imprime el nodo de voz SOLO de la escena 1 (≈ 100
      créditos: dilo antes de gastarlos).
-   - En el mismo flow: un nodo TTS con ese `prompt` (1 toma) y su Scribe; una llamada de estado con las dos sesiones →
+   - En el mismo flow: un nodo TTS con ese `prompt` (1 toma); la llamada de estado con su sesión →
      `descargar <TRABAJO>/variante_b --estado <archivo>`; luego `tiempos`, `escuchar --solo 1`, `grabar --solo 1` y
      `montar` sobre `<TRABAJO>/variante_b`; lee una vez su `revision/contacto.png` tras `revisar`.
    - `python3 scripts/video.py variante <TRABAJO> --cerrar` deja `salida/video_b.mp4`; `entregar` lo copia.

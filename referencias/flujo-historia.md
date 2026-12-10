@@ -437,9 +437,9 @@ del motor propio.
 
 ## Voz y costos
 
-Como `/video`, pero por **nodo**: una secuencia de 2–5 escenas o una escena suelta; 1 toma, Scribe por nodo y la
+Como `/video`, pero por **nodo**: una secuencia de 2–5 escenas o una escena suelta; 1 toma, sin Scribe (la voz trae sus tiempos por palabra) y la
 llamada de estado que lee `historia.py descargar --estado`. Las herramientas aceptan ≤ 20 ids por llamada: el estado
-final va en lotes (cada voz con su Scribe) y `descargar --estado A B …` recibe todos. Con pocos nodos el MCP devuelve
+final va en lotes y `descargar --estado A B …` recibe todos (si llega al chat, `descargar --urls`: `voz-mcp.md`). Con pocos nodos el MCP devuelve
 el estado en el chat y no en un archivo: pide el estado con las sesiones de dos partes a la vez (pasa de ~50k caracteres
 y queda en archivo) y pásalo entero a `descargar` de cada parte: las voces y los Scribe de la otra parte se ignoran con
 un aviso (m129); una generación sin `modality`/`status`/`content_url` nunca se salta en silencio (m105). Las cifras con dinero van con

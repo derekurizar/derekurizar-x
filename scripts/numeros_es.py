@@ -278,11 +278,35 @@ SIGLAS = {
     "URNG": ("deletreo", "u erre ene ge"), "FBI": ("deletreo", "efe be i"),
     # 2026-12-07: «CIV» sin tabla salía «C» + romano IV (volcán de Agua, lahar)
     "CIV": ("deletreo", "ce i ve"),
+    # m744 (2026-12-07, internet): El Faraon 4 la deletrea sola (1.4 s); con la tabla, el gate ya lo sabe
+    "GSMA": ("deletreo", "ge ese eme a"),
 }
 # también la sigla escrita como nombre propio («Cicig») cuenta como la sigla
 RE_SIGLA = re.compile(r"(?<![\wÁÉÍÓÚÑáéíóúñ])(%s)(?![\wÁÉÍÓÚÑáéíóúñ])" % "|".join(
     sorted(set(list(SIGLAS) + [k.capitalize() for k, (modo, _) in SIGLAS.items() if modo == "palabra"]), key=len, reverse=True)))
 RE_SIGLA_DESCONOCIDA = re.compile(r"(?<![\wÁÉÍÓÚÑáéíóúñ$])([A-ZÁÉÍÓÚÑ]{2,7})(?![\wÁÉÍÓÚÑáéíóúñ$])")
+
+
+RE_ENTRE_MIL = re.compile(r"\bentre\s+((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s+y\s+(1(?:,\d{3}|\d{3})(?:\.\d+)?)(?![\d,])", re.I)
+
+
+def siglas_sin_lectura():
+    """m655, m839 · lo que NOTAS juntó al segmentar y conviene decir ANTES de la voz (único y en orden): las siglas sin
+    lectura (salvo números romanos) y los rangos «entre X y mil…». Quien corre un `guion --check` lo imprime como AVISO."""
+    out = []
+    for x in NOTAS:
+        if x.startswith("sigla sin lectura"):
+            d = re.search(r"«([^»]+)»", x).group(1)
+            if re.fullmatch(r"[IVXLCDM]+", d):
+                continue
+            x = "V20 la sigla «%s» no tiene lectura (numeros_es.SIGLAS ni design/voz/grafias.json): la voz puede deletrearla y alargarse; di el nombre llano o dale su lectura antes de grabar" % d
+        elif x.startswith("rango «"):
+            x = "V11 " + x
+        else:
+            continue
+        if x not in out:
+            out.append(x)
+    return out
 
 
 def sigla_de(palabra):
@@ -354,6 +378,7 @@ def _siglas_tramo(t):
             for d in RE_SIGLA_DESCONOCIDA.findall(seg["p"]):
                 if d not in SIGLAS and len(set(d)) > 1:
                     NOTAS.append("sigla sin lectura en SIGLAS (numeros_es.py): «%s»; añádela como palabra o deletreo" % d)
+
     return out
 
 
@@ -397,6 +422,9 @@ def segmentos(texto):
     moneda, escala, rango, «%» y unidad («Q75 mil millones», «2016–2026», «8,402.4 kg»), para que la
     alineación por palabra lo trate como una sola unidad en pantalla (igual que cualquier segmento con p ≠ v)."""
     segs, pos = [], 0
+    for m in RE_ENTRE_MIL.finditer(texto):   # m728: «entre 1,350 y 1,479» se oye «… cincuenta y un mil cuatrocientos…»
+        NOTAS.append("rango «%s»: la voz junta «y mil…» con la cifra anterior y suena a otro número; escribe «de %s a %s»"
+                     % (m.group(0), m.group(1), m.group(2)))
     for m in RE_TOKEN.finditer(texto):
         if m.start() < pos:
             continue

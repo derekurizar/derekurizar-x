@@ -36,8 +36,8 @@ Nunca publiques. Lee `referencias/flujo-youtube.md` antes de empezar.
    `--falsa` y salta al paso 4.
 2. Sigue `referencias/fragmentos/voz-mcp.md` (un nodo TTS por pieza nueva; voz, modelo y `language_code` del JSON; los `lotes` del JSON
    ya vienen de ≤ 3 nodos) con el flow «YouTube · <serie>».
-3. `python3 scripts/video.py descargar <TRABAJO>/nuevas --nodos <TRABAJO>/nuevas/audio/nodos.json` (o `--estado
-   <archivo>` con el estado entero del MCP).
+3. `python3 scripts/video.py descargar <TRABAJO>/nuevas --estado <archivo>` con el estado del MCP (o `--urls` con la
+   URL de cada audio si llegó al chat: «Descargar» en `referencias/fragmentos/voz-mcp.md`).
 4. `python3 scripts/youtube.py tiempos <TRABAJO>` y `python3 scripts/video.py escuchar <TRABAJO>/nuevas` (V11).
 
 ## 4. ARMAR, PLANO, PROYECTO Y RENDER (el 16:9 es una «mesa de archivo» en HyperFrames)

@@ -22,7 +22,7 @@ La guía es `referencias/flujo-sabias.md`. Nunca publiques. Nunca generes músic
    - `python3 scripts/sabias.py preparar <dato>`: imprime el digesto y, al final, `TRABAJO` (`sesiones/<slug>/sabias`).
      Si avisa que el dato ya tiene su «¿Sabías que…?», pregunta si se rehace.
    - Salvo con `sin-voz`, carga con ToolSearch `creative_create_flow`, `creative_add_flow_node`,
-     `creative_run_flow_nodes`, `creative_get_flow_run_status` y `creative_transcribe_audio` del MCP de ElevenLabs.
+     `creative_run_flow_nodes` y `creative_get_flow_run_status` del MCP de ElevenLabs (sin Scribe: la voz ya trae sus tiempos).
 2. **GUION** (lo escribes tú: 3–4 escenas, sin agentes de guion)
    - Lee `<TRABAJO>/digesto.md` y escribe `<TRABAJO>/guion.json` con su plantilla: el gancho con la pantalla
      «¿Sabías que…?», la línea con la cifra, un visual con respaldo (no el bloqueado) y la voz en UNA pregunta «¿Sabías
@@ -44,8 +44,8 @@ La guía es `referencias/flujo-sabias.md`. Nunca publiques. Nunca generes músic
      del arreglo, repasa `guion --check` y, si hubo faltas, una segunda vuelta (`vuelta: 2`, con la lista anterior).
    - Si tras 2 vueltas no pasa, muestra las faltas y **pregunta al usuario** antes de gastar créditos.
 4. **VOZ** (con `sin-voz`: `python3 scripts/sabias.py voz-falsa <TRABAJO>` y salta al paso 5)
-   - Sigue `referencias/fragmentos/voz-mcp.md` (lee ese archivo: nodos por secuencia, lotes de ≤ 3, `generations_count: 1`, Scribe y
-     `descargar --nodos`) con `<script>` = `sabias.py` y el flow «Sabías que · <slug>».
+   - Sigue `referencias/fragmentos/voz-mcp.md` (lee ese archivo: nodos por secuencia, lotes de ≤ 3, `generations_count: 1`, sin Scribe y
+     `descargar --estado`, o `--urls` si el estado llega al chat) con `<script>` = `sabias.py` y el flow «Sabías que · <slug>».
 5. **TIEMPOS Y ESCUCHA**
    - **En un comando**: `python3 scripts/sabias.py producir <TRABAJO>` corre este paso y los siguientes hasta `revisar` en 9:16 y
      4:5; se detiene con código 3 a esperar el plano (lanza el Workflow `plano` y repítelo) y reanuda donde quedó

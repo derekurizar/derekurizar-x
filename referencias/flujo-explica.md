@@ -144,7 +144,7 @@ Además corren los de `/video`:
 
 ## Voz y costos
 
-Como `/historia`: un nodo TTS por secuencia de 2–5 escenas del mismo acto o por escena suelta, Scribe por nodo,
+Como `/historia`: un nodo TTS por secuencia de 2–5 escenas del mismo acto o por escena suelta, sin Scribe,
 `descargar --estado` corta cada secuencia. Cuesta ≈ 1 crédito por carácter: **≈ 1,700** en `medio`, ≈ 850 en `corto`
 y ≈ 2,400 en `largo`. El Workflow cuesta 0 créditos (≈ 9–12 agentes, 15–30 min).
 

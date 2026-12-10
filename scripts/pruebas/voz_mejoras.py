@@ -132,6 +132,42 @@ if shutil.which("ffmpeg"):
     except ValueError:
         pass
 
+# ---------- 2026-12-10 · la escucha y el texto antes de la voz (m760, m795, m728, m655, m744, m839) ----------
+def oye(esperado, oido):
+    NE.AVISOS.clear()
+    return VD.comparar_escucha(NE.segmentos(esperado), oido)[:2]
+
+
+ok(oye("La moto mide 2.016 metros de largo.", "La moto mide 2.016 metros de largo.") == ([], []), "m760: «2.016 metros» oído igual (el punto decimal) no es falta")
+ok(oye("Son 2,016 casos.", "Son 2.016 casos.") == ([], []) and oye("Hay 250,000 personas.", "Hay 250.000 personas.") == ([], []), "m760: el punto de miles de whisper sigue valiendo")
+ok(oye("La moto mide 2.016 metros.", "La moto mide 3.016 metros.")[0], "m760 (negativo): otra cifra con punto sigue siendo falta")
+ok(oye("El 46.4 % vive ahí.", "El 46 4 por ciento vive ahí.") == ([], []), "m795: «46 4» es «cuarenta y seis punto cuatro»")
+ok(oye("El 46.4 % vive ahí.", "El 46 5 por ciento vive ahí.")[0], "m795 (negativo): «46 5» no es 46.4")
+ok(not oye("Son Q19,624 millones en total.", "Son 19624000000 quetzales en total.")[0], "m795: una cifra grande escrita entera en dígitos vale lo que el segmento")
+ok(oye("Son Q19,624 millones en total.", "Son 19634000000 quetzales en total.")[0], "m795 (negativo): otro valor en dígitos sigue siendo falta")
+ok(VD.valor_de_cifra("Q19,624.2 millones") == 19624200000.0 and VD.valor_de_cifra("Q250 mil") == 250000.0 and VD.valor_de_cifra("2016–2026") is None,
+   "valor_de_cifra: la escala entra en el valor y un rango no es una sola cifra")
+NE.NOTAS.clear()
+NE.segmentos("La AMSCLAE y el siglo XIX; la GSMA y la CICIG; entre 1,350 y 1,479 metros; entre 5 y 10.")
+av = NE.siglas_sin_lectura()
+ok(len(av) == 2 and any("AMSCLAE" in x and x.startswith("V20 ") for x in av) and any("de 1,350 a 1,479" in x for x in av),
+   "m655, m728: avisan la sigla sin lectura y el rango «entre X y mil…» (ni romanos, ni siglas de la tabla, ni rangos chicos): %s" % av)
+ok(NE.SIGLAS.get("GSMA") == ("deletreo", "ge ese eme a") and "ge ese eme a" in NE.convertir("la GSMA dijo")[1], "m744: GSMA en SIGLAS, deletreada")
+# m839: cualquier `guion --check` las imprime como AVISO al terminar (todos los flujos importan video.py)
+FIX3 = os.path.join(RAIZ, "sesiones", "_fixture_video3d")
+if os.path.exists(os.path.join(FIX3, "guion.json")):
+    T3 = os.path.join(TMP, "siglas")
+    os.makedirs(os.path.join(T3, "base"))
+    os.makedirs(os.path.join(T3, "audio"))
+    g3 = json.load(open(os.path.join(FIX3, "guion.json"), encoding="utf-8"))
+    cuerpo = next(e for e in g3["escenas"] if e.get("tipo") not in ("gancho", "cierre"))
+    cuerpo["voz" if "voz" in cuerpo else "texto"] = (cuerpo.get("voz") or cuerpo.get("texto") or "") + " Lo dice la AMSCLAE."
+    json.dump(g3, open(os.path.join(T3, "guion.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    shutil.copyfile(os.path.join(FIX3, "video3d.json"), os.path.join(T3, "video3d.json"))
+    shutil.copyfile(os.path.join(FIX3, "datos.json"), os.path.join(T3, "base", "datos.json"))
+    r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "video3d.py"), "guion", T3, "--check"], cwd=RAIZ, capture_output=True, text=True)
+    ok("AVISO V20 la sigla «AMSCLAE» no tiene lectura" in r.stdout, "m839: guion --check dice la sigla sin lectura antes de la voz: %s" % r.stdout[-300:])
+
 shutil.rmtree(TMP, ignore_errors=True)
 for x in F:
     print("FALLA", x)

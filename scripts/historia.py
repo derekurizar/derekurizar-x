@@ -5652,17 +5652,18 @@ def temario_real_largo(trabajo, escenas):
 
 
 def gancho_real_largo(escenas, trabajo="TRABAJO"):
-    """m385: en /historia y /serie la voz REAL del gancho pasa de GANCHO_VOZ_S (6 s) → FALLA V9 (en video.py, entre 6 y
-    6.5 s solo avisa): tres partes de la serie Árbenz salieron con 6.08–6.21 s. None si cabe."""
+    """m385, m797: en /historia y /serie la voz REAL del gancho falla V9 por encima de VD.GANCHO_REAL_S[1] (6.5 s), el
+    MISMO umbral que /video (entre 6 y 6.5 s avisa el gate común de `tiempos`). Antes fallaba desde 6.0 y los dos gates se
+    contradecían: una retoma de 6.29 s pasaba uno y fallaba el otro (dos retomas, ≈ 180 créditos). None si cabe."""
     if not escenas or escenas[0].get("tipo") != "gancho" or not isinstance(escenas[0].get("fin_voz"), (int, float)):
         return None
     v = escenas[0]["fin_voz"]
-    if v <= VD.GANCHO_VOZ_S:
+    if v <= VD.GANCHO_REAL_S[1]:
         return None
-    return ("V9 gancho (m385): la voz real dura %.2f s y en /historia va ≤ %.0f s: recorta el texto del gancho (las palabras "
+    return ("V9 gancho (m385): la voz real dura %.2f s y va ≤ %.1f s (aviso desde 6.0): recorta el texto del gancho (las palabras "
             "que no cambian lo que se entiende en silencio; probar/aplicar con {\"escena\": 1, \"texto\": …}) y graba solo "
             "esa escena (`voz %s --solo %d`), o retómala igual si el texto ya es el mínimo; luego repite tiempos"
-            % (v, VD.GANCHO_VOZ_S, trabajo, escenas[0].get("n", 1)))
+            % (v, VD.GANCHO_REAL_S[1], trabajo, escenas[0].get("n", 1)))
 
 
 def voz_gancho_primero(datos):

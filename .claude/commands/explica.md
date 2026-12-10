@@ -22,7 +22,7 @@ La guía es `referencias/flujo-explica.md`. Nunca publiques. Nunca generes músi
      `sesiones/explica-<slug>`). Si avisa que el tema ya se explicó, dilo y pregunta si sigue con otro ángulo. Si
      `TRABAJO` ya tiene `guion.json`, pregunta si se reutiliza o se empieza de nuevo.
    - Salvo con `sin-voz`, carga con ToolSearch `creative_create_flow`, `creative_add_flow_node`,
-     `creative_run_flow_nodes`, `creative_get_flow_run_status` y `creative_transcribe_audio` del MCP de ElevenLabs.
+     `creative_run_flow_nodes` y `creative_get_flow_run_status` del MCP de ElevenLabs (sin Scribe: la voz ya trae sus tiempos).
    - Avisa: el Workflow tarda ~15–30 min (investigación y verificación con web, 0 créditos); la voz y el render, ~8–12
      min; la voz cuesta ≈ 1 crédito por carácter (~1,700 en medio).
 2. **INVESTIGACIÓN, GUION Y CRÍTICA (Workflow `explica`)**
@@ -59,8 +59,8 @@ La guía es `referencias/flujo-explica.md`. Nunca publiques. Nunca generes músi
      voz es lo que calculó el script y que las cifras reales de Guatemala dicen de cuándo son (`explicacion.json`).
    - Cualquier cambio después de la crítica va por **RETOQUES** (paso 9), nunca editando `guion.json` a mano.
 4. **VOZ** (con `sin-voz`: `python3 scripts/explica.py voz-falsa <TRABAJO>` y salta al paso 5)
-   - Sigue `referencias/fragmentos/voz-mcp.md` (lee ese archivo: nodos por secuencia, lotes de ≤ 3, `generations_count: 1`, Scribe y
-     `descargar --nodos`) con `<script>` = `explica.py` y el flow «Explica · <tema corto>».
+   - Sigue `referencias/fragmentos/voz-mcp.md` (lee ese archivo: nodos por secuencia, lotes de ≤ 3, `generations_count: 1`, sin Scribe y
+     `descargar --estado`, o `--urls` si el estado llega al chat) con `<script>` = `explica.py` y el flow «Explica · <tema corto>».
 5. **TIEMPOS Y ESCUCHA**
    - **En un comando**: `python3 scripts/explica.py producir <TRABAJO>` corre este paso y los siguientes hasta `revisar` en 9:16 y
      4:5; se detiene con código 3 a esperar el plano (lanza el Workflow `plano` y repítelo) y reanuda donde quedó

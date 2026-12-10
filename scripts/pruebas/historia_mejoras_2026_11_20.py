@@ -75,10 +75,14 @@ ok(d2["lotes"][0] == [1] and d2["lotes"][1] == ["s1", "s2", 6] and d2["lotes"][2
    "m385: el gancho no va solo en el primer lote: %s" % d2["lotes"])
 d3, gan = HI.voz_gancho_primero({"nodos": [{"n": "s2", "escenas": [4, 5]}], "lotes": [["s2"]]})
 ok(gan is None and d3["lotes"] == [["s2"]], "m385: una retoma sin el gancho cambia los lotes")
-ok(HI.gancho_real_largo([{"n": 1, "tipo": "gancho", "fin_voz": 6.21}]) and "V9" in HI.gancho_real_largo([{"n": 1, "tipo": "gancho", "fin_voz": 6.21}]),
-   "m385: 6.21 s de gancho real no falla")
+# m797 (2026-12-10): un solo umbral para la voz real del gancho en /video, /historia y /serie: avisa desde 6.0 s (el gate
+# común de `tiempos`) y falla por encima de 6.5 s (VD.GANCHO_REAL_S). Antes /historia fallaba desde 6.0 y se contradecían
+ok(HI.gancho_real_largo([{"n": 1, "tipo": "gancho", "fin_voz": 6.6}]) and "V9" in HI.gancho_real_largo([{"n": 1, "tipo": "gancho", "fin_voz": 6.6}]),
+   "m385: 6.6 s de gancho real no falla")
 ok(HI.gancho_real_largo([{"n": 1, "tipo": "gancho", "fin_voz": 5.9}]) is None, "m385: 5.9 s de gancho real falla")
-ok("recorta" in (HI.gancho_real_largo([{"n": 1, "tipo": "gancho", "fin_voz": 6.08}]) or ""), "m385: el mensaje no pide recortar")
+ok(HI.gancho_real_largo([{"n": 1, "tipo": "gancho", "fin_voz": 6.29}]) is None and HI.VD.GANCHO_REAL_S == (6.0, 6.5),
+   "m797: 6.29 s de gancho real ya no falla en /historia (mismo umbral que /video: aviso desde 6.0, falla sobre 6.5)")
+ok("recorta" in (HI.gancho_real_largo([{"n": 1, "tipo": "gancho", "fin_voz": 6.58}]) or ""), "m385: el mensaje no pide recortar")
 
 # ---------- m414 ----------
 for url, clase in (("https://www.icj-cij.org/en/case/177", "oficial"), ("https://www.oas.org/es/x", "oficial"),

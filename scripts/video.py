@@ -3541,6 +3541,18 @@ def cmd_oyente(a):
     return 0
 
 
+def _avisos_de_voz_al_salir():
+    for x in NE.siglas_sin_lectura():
+        print("AVISO", x)
+
+
+# m839: numeros_es ya anotaba las siglas sin lectura y nadie las imprimía (AMSCLAE costó una retoma de 171 créditos).
+# Todos los flujos de video importan este módulo: al terminar un `guion --check` (o `ganchos --check`) se dicen como AVISO
+if len(sys.argv) > 2 and sys.argv[1] in ("guion", "ganchos") and "--check" in sys.argv:
+    import atexit
+    atexit.register(_avisos_de_voz_al_salir)
+
+
 def cola_de(tipo, secuencia, secuencia_siguiente):
     """El aire tras la voz de una escena: el del cierre; dentro de una secuencia de voz (la siguiente es de la misma),
     solo la transición; si no, COLA."""
@@ -4461,9 +4473,59 @@ def cmd_variante(a):
 
 
 # ---------- voz ----------
+def reusar_por_texto(trabajo, loc):
+    """m740 · una escena que cambió de NÚMERO pero no de texto (se quitó o se insertó otra antes) no se vuelve a grabar: si
+    su audio ya existe con otro número (audio/voz_M.mp3 + palabras_M.json que dicen lo mismo), se renombra. → {n: M} de
+    lo que se movió. Lo derivado de esos números (voz_N_r.mp3, la escucha) se borra: se rehace solo."""
+    au = os.path.join(trabajo, "audio")
+    if not os.path.isdir(au):
+        return {}
+
+    def dice(m):
+        try:
+            return texto_llano(" ".join(w.get("text", "") for w in leer(os.path.join(au, "palabras_%d.json" % m))))
+        except (OSError, ValueError, AttributeError, TypeError):
+            return None
+    con_audio = {}
+    for f in os.listdir(au):
+        mm = re.fullmatch(r"voz_(\d+)\.mp3", f)
+        if mm and os.path.exists(os.path.join(au, "palabras_%s.json" % mm.group(1))):
+            con_audio[int(mm.group(1))] = dice(int(mm.group(1)))
+    quiere = {e["n"]: texto_llano(e["voz"]) for e in loc["escenas"]}
+    bien = {n for n, t in quiere.items() if con_audio.get(n) == t}
+    libres = {m: t for m, t in con_audio.items() if m not in bien and t}
+    mover = {}
+    for n, t in sorted(quiere.items()):
+        if n in bien:
+            continue
+        m = next((m for m, tm in sorted(libres.items()) if tm == t), None)
+        if m is not None:
+            mover[n] = m
+            del libres[m]
+    if not mover:
+        return {}
+    tmp = {}
+    for n, m in mover.items():   # primero a un nombre temporal: los números se cruzan (E9 → E7 mientras E7 → fuera)
+        for pat in ("voz_%d.mp3", "palabras_%d.json"):
+            src = os.path.join(au, pat % m)
+            dst = os.path.join(au, "_mover_" + pat % n)
+            shutil.copyfile(src, dst)
+            tmp[dst] = os.path.join(au, pat % n)
+    for n in set(mover) | set(mover.values()):
+        for f in ("voz_%d_r.mp3" % n, "escucha_%d.json" % n, "escucha_%d.wav" % n):
+            if os.path.exists(os.path.join(au, f)):
+                os.remove(os.path.join(au, f))
+    for dst, final in tmp.items():
+        os.replace(dst, final)
+    return mover
+
+
 def nodos_pendientes(trabajo, loc):
     """Las escenas que hay que (re)generar: sin audio/voz_N.mp3 o palabras_N.json, o cuya locución ya no es lo que Scribe
-    alineó (la voz cambió en un retoque)."""
+    alineó (la voz cambió en un retoque). Antes, m740: lo que solo cambió de número se reusa (reusar_por_texto)."""
+    movidas = reusar_por_texto(trabajo, loc)
+    if movidas:
+        print("voz reusada por su texto (no se regraba): %s" % ", ".join("E%d ← el audio que era E%d" % (n, m) for n, m in sorted(movidas.items())), file=sys.stderr)
     out = []
     for e in loc["escenas"]:
         n, pw = e["n"], os.path.join(trabajo, "audio", "palabras_%d.json" % e["n"])
@@ -4549,6 +4611,11 @@ def plan_voz(trabajo, loc, nodos, lotes, creditos, banderas=""):
         return 0
     print("plan de voz · %s · %d nodo(s) en %d lote(s) de ≤ %d · ≈ %d créditos · voz %s (%s) · %s"
           % (T, len(nodos), len(lotes), LOTE_VOZ, creditos, v.get("nombre", "?"), v["voice_id"], v["modelo"]))
+    # m804: la cifra que se le dice al usuario lleva el margen de las retomas (el gancho suele pedir una o dos: V9 ≤ 6 s)
+    primero = nodos[0].get("caracteres") or len(nodos[0]["prompt"])
+    margen = min(creditos, 2 * primero) if any(str(x["n"]) in ("1", "s1") for x in nodos) else round(0.1 * creditos)
+    print("  dile al usuario: ≈ %d créditos (%d de este plan + ≈ %d de margen para retomas); en una serie, suma el plan de cada parte"
+          % (creditos + margen, creditos, margen))
     print("  los prompts exactos: python3 scripts/%s voz %s%s   (el JSON; `nodos[].prompt`)" % (s, T, banderas))
     print("  0. creative_create_flow (el nombre que dice el comando) · UNA vez; si el flow ya existe, usa su flow_id")
     for k, lote in enumerate(lotes, 1):
@@ -4560,12 +4627,15 @@ def plan_voz(trabajo, loc, nodos, lotes, creditos, banderas=""):
               % (len(lote), v["modelo"], v["voice_id"], v["idioma"]))
         print("  2. creative_run_flow_nodes con esos %d nodo(s) y generations_count: 1 → anota sus session_ids (nunca se relanza un nodo: cobra otra vez)" % len(lote))
         print("  3. creative_get_flow_run_status SOLO con esos session_ids, hasta all_completed (para esperar, un sleep en segundo plano)")
-        print("  4. creative_transcribe_audio × %d (eleven_scribe_v1, connect_from: [nodo]; 0 créditos), uno tras otro" % len(lote))
-        print("  5. UNA creative_get_flow_run_status con las sesiones de voz y de Scribe del lote → guarda la respuesta tal cual en %s" % est)
-        print("  6. python3 scripts/%s descargar %s --estado %s   ← el lote queda a salvo antes de empezar el siguiente" % (s, T, est))
+        print("  4. la respuesta con all_completed ya trae cada audio (`media[].url`) y sus tiempos por palabra (`media[].words`): SIN Scribe.")
+        print("     · si llegó como ARCHIVO (lo usual): cópiala tal cual a %s y" % est)
+        print("       python3 scripts/%s descargar %s --estado %s" % (s, T, est))
+        print("     · si llegó AL CHAT: no la copies entera. Solo la URL de cada audio, en cualquier orden:")
+        print("       python3 scripts/%s descargar %s --urls \"<url 1>\" \"<url 2>\" …   (whisper local reconoce cada nodo; las palabras, por los silencios: ± 0.1 s)" % (s, T))
+        print("     ← el lote queda a salvo antes de empezar el siguiente")
     print("al final: python3 scripts/%s voz %s --pendientes --plan   (tiene que decir «nada por generar»)" % (s, T))
     print("si el MCP se cae: no relances nada; el guion sigue aprobado y lo descargado está en %s/audio. Cuando vuelva, pide el estado con los "
-          "session_ids anotados (paso 5) o repite `voz --pendientes --plan`. Para ver el video mientras tanto: python3 scripts/%s voz-falsa %s --previa"
+          "session_ids anotados (paso 3) o repite `voz --pendientes --plan`. Para ver el video mientras tanto: python3 scripts/%s voz-falsa %s --previa"
           % (T, s, T))
     return 0
 
@@ -4585,13 +4655,20 @@ def sin_etiquetas(ws):
     return [w for w in ws if not RE_ETIQUETA.match(w["text"].strip())]
 
 
-def bajar_palabras(trabajo, n, url):
-    """`url` es la de words_download_url o, si el estado del MCP trae las palabras en línea, esa lista tal cual."""
+def bajar_palabras(trabajo, n, url, respaldo=None):
+    """`url` es la de words_download_url o, si el estado del MCP trae las palabras en línea, esa lista tal cual. `respaldo`
+    (m724): las palabras en línea del mismo estado, por si la URL firmada ya no baja (403 al copiarla sin un parámetro)."""
     if isinstance(url, list):
         d = url
     else:
-        with urllib.request.urlopen(url) as r:
-            d = json.loads(r.read().decode("utf-8"))
+        try:
+            with urllib.request.urlopen(url) as r:
+                d = json.loads(r.read().decode("utf-8"))
+        except (urllib.error.URLError, ValueError) as ex:
+            if not isinstance(respaldo, list) or not respaldo:
+                raise
+            print("AVISO words_download_url de %s no bajó (%s): se usan las palabras en línea del estado" % (n, str(ex)[:60]))
+            d = respaldo
     ws = d["words"] if isinstance(d, dict) else d
     ws = sin_etiquetas([{"text": w["text"], "start": w["start"], "end": w["end"]} for w in ws
                         if w.get("type", "word") == "word" and not w["text"].startswith("[")])
@@ -4656,7 +4733,10 @@ def juntar_estados(o, out):
             juntar_estados(x, out)
 
 
-def descargar_estado(trabajo, archivos):
+RE_GENERACION = re.compile(r"/content_generation/[^/]+/([^/?]+)/")
+
+
+def descargar_estado(trabajo, archivos, locales=False):
     """Lee los JSON guardados de creative_get_flow_run_status (voz y Scribe, en uno o varios archivos) y baja lo que
     traigan: la voz por su prompt (= la locución de la escena; si una escena viene varias veces, la generación más
     reciente), las palabras por el id de generación de su fuente (o por el texto transcrito si la voz no viene en estos
@@ -4668,18 +4748,43 @@ def descargar_estado(trabajo, archivos):
     secs = {s["k"]: s for s in loc.get("secuencias") or []}
     por_escena = {e["n"]: e for e in loc["escenas"]}
     largo = {}   # caracteres de voz por nodo, para deshacer un prefijo ambiguo con la duración del audio
+    textos = {}  # la voz de cada nodo tal como se dice (para poner las palabras con whisper si el estado no las trae)
     for s in secs.values():
-        por_voz[texto_llano(" ".join(por_escena[n]["voz"] for n in s["escenas"]))] = "sec_%d" % s["k"]
+        textos["sec_%d" % s["k"]] = " ".join(por_escena[n]["voz"] for n in s["escenas"])
+        por_voz[texto_llano(textos["sec_%d" % s["k"]])] = "sec_%d" % s["k"]
         largo["sec_%d" % s["k"]] = s["caracteres"]
     for e in loc["escenas"]:
         largo[e["n"]] = len(e["voz"])
-    gens, trans, prompt_media = [], [], {}
+        textos[e["n"]] = e["voz"]
+    gens, trans, prompt_media, media_de = [], [], {}, {}
     for d in (d for f in archivos for d in leer_estados(f)):
         gens += d.get("generations") or []
         trans += d.get("transcripts") or []
         for m in d.get("media") or []:
+            if m.get("generation_id"):
+                media_de[m["generation_id"]] = dict(media_de.get(m["generation_id"]) or {}, **{k: v for k, v in m.items() if v})
             if m.get("generation_id") and m.get("prompt"):
                 prompt_media[m["generation_id"]] = m["prompt"]
+    # EL LECTOR TOLERANTE (2026-12-10; la clase «el estado llegó de otra forma», m648 m657 m671 m693 m710 m735 m753 m769):
+    # la voz sale de donde venga: generations[].content_url → media[].url → transcripts[].source.url. Un estado de SOLO
+    # la voz (sin Scribe) o de SOLO Scribe (sin generations) basta; las palabras, de Scribe o de media[].words (los
+    # tiempos por palabra de la propia voz: el mismo formato)
+    conocidas = {g.get("id") for g in gens}
+    for g in gens:
+        if g.get("modality") == "audio" and g.get("status") == "completed" and not g.get("content_url") and (media_de.get(g.get("id")) or {}).get("url"):
+            g["content_url"] = media_de[g["id"]]["url"]
+    for gid, m in media_de.items():
+        if gid not in conocidas and m.get("url") and m.get("kind", "audio") == "audio":
+            gens.append({"id": gid, "modality": "audio", "status": "completed", "content_url": m["url"], "prompt": m.get("prompt"),
+                         "duration_secs": m.get("duration_secs")})
+            conocidas.add(gid)
+    for tr in trans:
+        src = tr.get("source") or {}
+        mm = RE_GENERACION.search(src.get("url") or "")
+        if mm and mm.group(1) not in conocidas and src.get("kind", "audio") == "audio":
+            gens.append({"id": mm.group(1), "modality": "audio", "status": "completed", "content_url": src["url"], "prompt": tr.get("text"),
+                         "duration_secs": tr.get("spoken_duration_secs")})
+            conocidas.add(mm.group(1))
 
     def escena_por_prompt(p, dur_s=None):
         """El MCP recorta `generations[].prompt` a 200 caracteres (`media[].prompt` viene entero): si no casa entero,
@@ -4717,9 +4822,9 @@ def descargar_estado(trabajo, archivos):
         escena_de_gen[g.get("id")] = n
         if n not in voces or (g.get("created_at_unix_ms") or 0) >= (voces[n].get("created_at_unix_ms") or 0):
             voces[n] = g
-    sin_casar, n_ajenas = [], 0
+    sin_casar, n_ajenas, respaldo = [], 0, {}
     for tr in trans:
-        m = re.search(r"/content_generation/[^/]+/([^/]+)/", (tr.get("source") or {}).get("url") or "")
+        m = RE_GENERACION.search((tr.get("source") or {}).get("url") or "")
         if m and m.group(1) in ajenas:   # m129: el Scribe de una voz de otro TRABAJO
             n_ajenas += 1
             continue
@@ -4731,9 +4836,21 @@ def descargar_estado(trabajo, archivos):
             continue
         # con pocas sesiones el MCP devuelve el estado en línea y la sesión lo guarda a mano: valen las `words` en línea
         palabras[n] = tr.get("words_download_url") or tr.get("words")
+        respaldo[n] = tr.get("words")
         if not palabras[n]:
             sin_casar.append(tr.get("generation_id"))
             del palabras[n]
+    de_la_voz = []
+    for n, g in voces.items():   # sin Scribe: los tiempos por palabra de la propia voz (media[].words)
+        ws = (media_de.get(g.get("id")) or {}).get("words")
+        if isinstance(ws, list) and ws:
+            if n not in palabras:
+                palabras[n] = ws
+                de_la_voz.append(n)
+            elif not respaldo.get(n):
+                respaldo[n] = ws
+    if de_la_voz:
+        print("descargar: las palabras de %d voz(es) salen de la propia voz (media[].words), sin Scribe" % len(de_la_voz))
     if ajenas:
         print("descargar: %d voz(es) y %d transcripción(es) del estado no son de este TRABAJO (otra parte u otro video): ignoradas"
               % (len(ajenas), n_ajenas))
@@ -4741,10 +4858,18 @@ def descargar_estado(trabajo, archivos):
     for n in sorted(voces, key=orden):
         bajar_voz(trabajo, n, voces[n]["content_url"])
         c = (voces[n].get("price") or {}).get("credits")
+        gid = voces[n].get("id")
         if c is not None:
-            cred["generaciones"][voces[n].get("id")] = {"n": n, "creditos": round(c, 2)}
+            cred["generaciones"][gid] = {"n": n, "creditos": round(c, 2)}
+        elif gid not in cred["generaciones"]:
+            # m710: el estado no trae lo cobrado (vino sin generations[]): se estima con los caracteres del nodo (1 crédito
+            # por carácter con eleven_multilingual_v2) y se marca; un estado posterior con el precio real lo corrige
+            cred["generaciones"][gid] = {"n": n, "creditos": int(largo.get(n) or 0), "estimado": True}
     for n in sorted(palabras, key=orden):
-        bajar_palabras(trabajo, n, palabras[n])
+        bajar_palabras(trabajo, n, palabras[n], respaldo.get(n))
+    if locales:   # la voz llegó sin palabras: se ponen por los silencios del audio (alinear_por_silencios), y se dice
+        for n in sorted((n for n in voces if n not in palabras), key=orden):
+            escribir_palabras_locales(trabajo, n, textos[n])
     for n in sorted(set(voces) | set(palabras), key=orden):   # las secuencias se cortan en sus escenas
         if isinstance(n, str) and n.startswith("sec_"):
             k = int(n[4:])
@@ -4767,6 +4892,149 @@ def descargar_estado(trabajo, archivos):
     return 0
 
 
+# ---------- la voz llegó sin sus palabras, o solo llegaron las URL (2026-12-10; m663 m699 m729 m759 m813) ----------
+# Cuando la respuesta de creative_get_flow_run_status llega AL CHAT (y no a un archivo), copiarla entera son 30–40 KB.
+# Basta la URL de cada audio: `descargar --urls URL…`. El script baja cada uno, lo ESCUCHA con whisper.cpp (el de V11) para
+# saber de qué nodo es (por su texto) y pone los tiempos por palabra por los silencios del audio (alinear_por_silencios:
+# ± 0.1 s de los de la propia voz): sirven para montar, y se dice.
+def whisper_palabras(mp3, base, modelo):
+    """Un audio → [(palabra oída, inicio, fin)] con whisper.cpp palabra por palabra (None y el error si no se pudo)."""
+    hilos = str(max(1, min(8, (os.cpu_count() or 2) // 2)))
+    ff("-i", mp3, "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", base + ".wav")
+    r = subprocess.run(["whisper-cli", "-m", modelo, "-l", "es", "-np", "-ojf", "-ml", "1", "-sow", "-of", base, "-t", hilos, "-f", base + ".wav"],
+                       capture_output=True, text=True)
+    if r.returncode or not os.path.exists(base + ".json"):
+        return None, (r.stderr or r.stdout).strip()[-300:]
+    out = []
+    for x in leer(base + ".json").get("transcription") or []:
+        t = (x.get("text") or "").strip()
+        if t and not t.startswith("["):
+            out.append((t, x["offsets"]["from"] / 1000.0, x["offsets"]["to"] / 1000.0))
+    for f in (base + ".wav", base + ".json"):
+        if os.path.exists(f):
+            os.remove(f)
+    return out, None
+
+
+SILENCIO_LOCAL = (-38, 0.16)   # dB y segundos: lo que cuenta como pausa al poner las palabras sin el estado
+
+
+def tramos_hablados(mp3):
+    """Los tramos con voz de un audio → ([(inicio, fin)], duración), quitando los silencios (ffmpeg silencedetect)."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", mp3, "-af", "silencedetect=noise=%ddB:d=%s" % SILENCIO_LOCAL, "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    ini = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", r)]
+    fin = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r)]
+    dur = ffprobe_dur(mp3)
+    out, t = [], 0.0
+    for a, b in zip(ini, fin + [dur] * (len(ini) - len(fin))):
+        a = max(0.0, a)
+        if a > t + 0.02:
+            out.append((t, a))
+        t = max(t, b)
+    if t < dur - 0.02:
+        out.append((t, dur))
+    return out or [(0.0, dur)], dur
+
+
+def alinear_por_silencios(texto, hablados):
+    """Las palabras de `texto` (la locución, tal como se dice) repartidas por letras sobre los tramos con voz →
+    [{text, start, end}]. La voz va a un ritmo casi parejo por letra y las pausas quedan fuera; cada pausa se lleva al límite
+    entre palabras más cercano (mejor si ahí hay un signo de puntuación): una pausa nunca cae dentro de una palabra.
+    Medido el 2026-12-10 contra los tiempos de la propia voz (14 escenas, 381 palabras; cifras en la guía voz-mcp.md).
+    (Los tiempos palabra por palabra de whisper.cpp se equivocan hasta 1 s junto a las pausas: no se usan.)"""
+    pals = re.sub(r"<[^>]+>", " ", texto or "").split()
+    if not pals:
+        return []
+    signo = [bool(re.search(r"[.,:;?!…]$", w)) for w in pals]
+    P = [len(re.sub(r"[\W_]", "", w)) + (2 if sg else 0) + 1 for w, sg in zip(pals, signo)]
+    tot, habla = float(sum(P)), sum(b - a for a, b in hablados) or 1e-9
+    cum = [0.0]
+    for p in P:
+        cum.append(cum[-1] + p)
+    # a qué límite entre palabras va cada pausa: el más cercano a su sitio en el habla (un signo tira hacia sí)
+    cortes, acum = [], 0.0
+    for a, b in hablados[:-1]:
+        acum += b - a
+        f = acum / habla
+        prev = cortes[-1] if cortes else 0
+        cand = range(max(1, prev), len(pals))
+        i = min(cand, key=lambda i: abs(cum[i] / tot - f) - (0.04 if signo[i - 1] else 0.0)) if len(cand) else prev
+        cortes.append(max(i, prev))
+    cortes.append(len(pals))
+    out, i0 = [], 0
+    for (a, b), i1 in zip(hablados, cortes):
+        if i1 > i0:
+            w = cum[i1] - cum[i0]
+            for i in range(i0, i1):
+                out.append({"text": pals[i], "start": round(a + (b - a) * (cum[i] - cum[i0]) / w, 3),
+                            "end": round(a + (b - a) * (cum[i + 1] - cum[i0] - 1) / w, 3)})
+        i0 = i1
+    return out
+
+
+def escribir_palabras_locales(trabajo, n, texto, modelo=None):
+    """audio/voz_<n>.mp3 → audio/palabras_<n>.json sin el estado: por los silencios del audio (alinear_por_silencios)."""
+    mp3 = os.path.join(trabajo, "audio", "voz_%s.mp3" % n)
+    ws = alinear_por_silencios(texto, tramos_hablados(mp3)[0])
+    escribir(os.path.join(trabajo, "audio", "palabras_%s.json" % n), ws)
+    print("palabras_%s.json %d palabras · AVISO tiempos puestos por los silencios del audio (± 0.1 s; hasta 0.3 en una frase larga): "
+          "el estado no traía las palabras de esta voz" % (n, len(ws)))
+    return 0
+
+
+URLS_PARECIDO = 0.72   # lo oído de un audio tiene que parecerse así a la locución de su nodo (y más que a la de cualquier otro)
+
+
+def descargar_urls(trabajo, urls):
+    """--urls: solo las URL de los audios (en cualquier orden). Cada uno se baja, se escucha y va al nodo cuya locución dice."""
+    loc = leer(os.path.join(trabajo, "locucion.json"))
+    modelo = modelo_whisper()
+    if not whisper_listo(modelo):
+        return falla("--urls necesita whisper-cli y su modelo (brew install whisper-cpp · make whisper) para saber de qué nodo es cada audio")
+    por_escena = {e["n"]: e for e in loc["escenas"]}
+    textos = {e["n"]: e["voz"] for e in loc["escenas"]}
+    for s in loc.get("secuencias") or []:
+        textos["sec_%d" % s["k"]] = " ".join(por_escena[n]["voz"] for n in s["escenas"])
+    cred_ruta = os.path.join(trabajo, "audio", "creditos.json")
+    cred = leer(cred_ruta) if os.path.exists(cred_ruta) else {"generaciones": {}, "total": 0}
+    hechos = {}
+    for k, url in enumerate(urls, 1):
+        tmp = os.path.join(trabajo, "audio", "_url_%d.mp3" % k)
+        urllib.request.urlretrieve(url, tmp)
+        oidas, error = whisper_palabras(tmp, os.path.join(trabajo, "audio", "_url_%d" % k), modelo)
+        if oidas is None:
+            os.remove(tmp)
+            return falla("whisper-cli falló con la URL %d: %s" % (k, error))
+        oido = tokens_escucha(" ".join(w[0] for w in oidas))
+        puntos = sorted(((difflib.SequenceMatcher(None, tokens_escucha(tx), oido, autojunk=False).ratio(), n) for n, tx in textos.items()),
+                        key=lambda x: -x[0])
+        mejor = puntos[0]
+        if mejor[0] < URLS_PARECIDO or mejor[1] in hechos:
+            os.remove(tmp)
+            return falla("la URL %d no es la voz de ningún nodo de este guion (lo más parecido: %s, %d %%)%s · lo oído: «%s…»"
+                         % (k, mejor[1], round(100 * mejor[0]), " · ese nodo ya llegó en otra URL" if mejor[1] in hechos else "",
+                            " ".join(w[0] for w in oidas)[:80]))
+        n = mejor[1]
+        hechos[n] = url
+        os.replace(tmp, os.path.join(trabajo, "audio", "voz_%s.mp3" % n))
+        print("voz_%s.mp3 %.2f s (URL %d: %d %% igual a su locución)" % (n, ffprobe_dur(os.path.join(trabajo, "audio", "voz_%s.mp3" % n)), k, round(100 * mejor[0])))
+        escribir_palabras_locales(trabajo, n, textos[n])
+        g = RE_GENERACION.search(url)
+        gid = g.group(1) if g else "url-%s" % hashlib.sha1(url.split("?")[0].encode("utf-8")).hexdigest()[:12]
+        if gid not in cred["generaciones"]:
+            cred["generaciones"][gid] = {"n": n, "creditos": len(textos[n]), "estimado": True}
+    for n in sorted(hechos, key=lambda n: (0, n) if isinstance(n, int) else (1, int(n[4:]))):
+        if isinstance(n, str) and n.startswith("sec_"):
+            rc = partir_secuencia(trabajo, int(n[4:]), loc)
+            if rc:
+                return rc
+    cred["total"] = round(sum(x["creditos"] for x in cred["generaciones"].values()), 2)
+    escribir(cred_ruta, cred)
+    print("creditos.json: %s créditos en %d generación(es) (los de --urls, estimados por caracteres)" % (cred["total"], len(cred["generaciones"])))
+    return 0
+
+
 def estado_de_nodos(trabajo, archivo):
     """--nodos: el estado del MCP llegó EN EL CHAT y no en un archivo (pasa con pocas sesiones) y copiarlo entero a mano
     son miles de caracteres. Basta un JSON con las dos URL de cada nodo que imprimió `voz`:
@@ -4785,14 +5053,18 @@ def estado_de_nodos(trabajo, archivo):
             prompt = escenas[int(clave)].get("prompt") or escenas[int(clave)]["voz"]
         else:
             raise ValueError("--nodos: «%s» no es un nodo de `voz` (sN = secuencia N; un número = esa escena)" % clave)
-        if not x.get("voz") or not x.get("palabras"):
-            raise ValueError("--nodos: el nodo «%s» lleva `voz` (content_url) y `palabras` (words_download_url)" % clave)
+        if not x.get("voz"):
+            raise ValueError("--nodos: el nodo «%s» lleva `voz` (la URL del audio); `palabras` (words_download_url o la lista) es opcional: "
+                             "sin ella se ponen por los silencios del audio" % clave)
         g = re.search(r"/content_generation/[^/]+/([^/]+)/", x["voz"])
         gid = g.group(1) if g else "nodo-%s" % clave
         gens.append({"id": gid, "status": "completed", "modality": "audio", "prompt": prompt, "content_url": x["voz"],
                      "price": {"credits": x.get("creditos") or len(prompt)}})
         media.append({"generation_id": gid, "prompt": prompt})
-        trans.append({"generation_id": "scribe-%s" % gid, "text": prompt, "words_download_url": x["palabras"], "source": {"url": x["voz"]}})
+        if isinstance(x.get("palabras"), list):
+            trans.append({"generation_id": "scribe-%s" % gid, "text": prompt, "words": x["palabras"], "source": {"url": x["voz"]}})
+        elif x.get("palabras"):
+            trans.append({"generation_id": "scribe-%s" % gid, "text": prompt, "words_download_url": x["palabras"], "source": {"url": x["voz"]}})
     ruta = os.path.join(trabajo, "audio", "estado_nodos.json")
     escribir(ruta, {"generations": gens, "media": media, "transcripts": trans, "all_completed": True})
     return ruta
@@ -4803,9 +5075,11 @@ def cmd_descargar(a):
     os.makedirs(os.path.join(trabajo, "audio"), exist_ok=True)   # preparar la crea; puede faltar si se movió la carpeta
     if getattr(a, "nodos", None):
         try:
-            return descargar_estado(trabajo, [estado_de_nodos(trabajo, os.path.abspath(a.nodos))])
+            return descargar_estado(trabajo, [estado_de_nodos(trabajo, os.path.abspath(a.nodos))], locales=True)
         except ValueError as ex:
             return falla(str(ex))
+    if getattr(a, "urls", None):
+        return descargar_urls(trabajo, a.urls)
     if a.estado:
         # m441: una carpeta vale por todos sus archivos (el estado de cada lote o de cada parte guardado aparte)
         archivos = []
@@ -4816,7 +5090,7 @@ def cmd_descargar(a):
                 archivos.append(f if f == "-" else os.path.abspath(f))
         if not archivos:
             return falla("--estado: la carpeta no tiene archivos .json ni .txt")
-        return descargar_estado(trabajo, archivos)
+        return descargar_estado(trabajo, archivos, locales=True)
     origen, tipo = (a.voz, "voz") if a.voz else (a.palabras, "palabras")
     for n, url in sorted(leer(origen).items(), key=lambda kv: int(kv[0])):
         (bajar_voz if tipo == "voz" else bajar_palabras)(trabajo, n, url)
@@ -6588,7 +6862,7 @@ def letra_por_nombre(toks):
     return [tokens_escucha(NOMBRE_LETRA_ESCUCHA.get(w.upper(), w))[0] if len(w) == 1 and w.isalpha() else w for w in toks]
 
 
-def tokens_escucha(texto, oido=False):
+def tokens_escucha(texto, oido=False, lectura="miles"):
     """Palabras comparables: minúsculas, sin tildes ni puntuación, sin género en los numerales (una/uno → un,
     doscientas → doscientos). En lo oído, antes, el punto de miles de whisper («4.464», «12.878») se quita, la coma
     decimal («1,8») pasa a punto, los ordinales («1º», «2ª») a palabras (m426), las letras pegadas a dígitos se separan
@@ -6599,7 +6873,10 @@ def tokens_escucha(texto, oido=False):
         t = RE_LETRAS_DIGITOS.sub(r"\1 ", t)
         # whisper escribe en romanos los siglos y los ordinales («siglo XIX»): a dígitos, y luego a palabras
         t = re.sub(r"\b[IVX]{2,}\b", lambda m: str(romano_a_entero(m.group(0)) or m.group(0)), t)
-        t = re.sub(r"(?<![\d.])\d{1,3}(?:\.\d{3})+(?![.,]?\d)", lambda m: m.group(0).replace(".", ""), t)
+        if lectura == "espacio":   # m795: «46 4 por ciento» es «cuarenta y seis punto cuatro» (whisper no escribió el punto)
+            t = re.sub(r"(?<![\d.,])(\d{1,3}) (\d)(?![\d.,])", r"\1.\2", t)
+        if lectura != "decimal":   # m760: «2.016 metros» puede ser dos mil dieciséis o dos punto cero dieciséis: se prueban las dos
+            t = re.sub(r"(?<![\d.])\d{1,3}(?:\.\d{3})+(?![.,]?\d)", lambda m: m.group(0).replace(".", ""), t)
         t = re.sub(r"(?<=\d),(?=\d{1,2}(?!\d))", ".", t)
         NE.AVISOS.clear()
         try:
@@ -6688,6 +6965,44 @@ def oidos_conocidos():
     return _OIDOS["t"]
 
 
+ESCALAS_VALOR = (("mil millones", 1e9), ("millones", 1e6), ("millón", 1e6), ("mil", 1e3))
+
+
+def valor_de_cifra(p):
+    """El valor de un segmento numérico tal como va en pantalla («Q19,624.2 millones» → 19624200000.0); None si no es una
+    sola cifra clara (un rango, un porcentaje con decimales que whisper no escribiría entero…)."""
+    ms = re.findall(r"(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?![\d,])", p or "")
+    if len(ms) != 1:
+        return None
+    v = float(ms[0][0].replace(",", "") + (ms[0][1] or ""))
+    resto = (p or "").lower()
+    for nombre, k in ESCALAS_VALOR:
+        if re.search(r"\b%s\b" % nombre, resto):
+            return v * k
+    return v
+
+
+def cifras_iguales_a_voz(oido, segmentos):
+    """m795 · si whisper escribió ENTERA en dígitos una cifra grande (≥ 10,000) que la voz dijo en palabras, y su valor es el
+    del segmento numérico, se cambia por la voz de ese segmento: son la misma cifra. Un valor distinto no se toca (sigue
+    siendo falta)."""
+    valores = {}
+    for sg in segmentos:
+        if sg.get("num"):
+            v = valor_de_cifra(sg.get("p"))
+            if v is not None and v >= 10000 and abs(v - round(v)) < 1e-6:
+                valores.setdefault(int(round(v)), sg["v"])
+    if not valores:
+        return oido
+
+    def cambia(m):
+        crudo = m.group(0)
+        if not re.fullmatch(r"\d+|\d{1,3}(?:[.,]\d{3})+", crudo):
+            return crudo
+        return valores.get(int(re.sub(r"[.,]", "", crudo)), crudo)
+    return re.sub(r"(?<![\w.,])\d[\d.,]*\d(?![\w]|[.,]\d)", cambia, oido or "")
+
+
 def comparar_escucha(segmentos, oido, omitir=None, scribe=None):
     """Compara la locución (los `segmentos` p/v/num de locucion.json) con lo que whisper oyó → (faltas, avisos,
     % de palabras distintas). Un tramo distinto que toca una palabra numérica es falta; el resto, aviso. `omitir`: una
@@ -6705,7 +7020,13 @@ def comparar_escucha(segmentos, oido, omitir=None, scribe=None):
         if esperado[k:k + len(om)] == om:
             fuera[k:k + len(om)] = [True] * len(om)
             break
-    oidos = tokens_escucha(oido, oido=True)
+    # m760, m795: lo que whisper escribe con cifras admite más de una lectura («2.016» mil o decimal; «46 4» con el punto
+    # que no escribió): se queda la que más se parece a lo esperado. Si ninguna casa, la falta sigue siendo falta.
+    # Y una cifra grande que whisper escribió entera en dígitos («19624200000» por «diecinueve mil seiscientos
+    # veinticuatro punto dos millones») vale lo que el segmento: se cambia por su voz antes de comparar
+    oido = cifras_iguales_a_voz(oido, segmentos)
+    oidos = max((tokens_escucha(oido, oido=True, lectura=l) for l in ("miles", "decimal", "espacio")),
+                key=lambda o: difflib.SequenceMatcher(None, esperado, o, autojunk=False).ratio())
     de_scribe = tokens_escucha(scribe, oido=True) if scribe else []
     faltas, avisos, distintos = [], [], 0
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, esperado, oidos, autojunk=False).get_opcodes():
@@ -7400,8 +7721,10 @@ def main():
     x = p.add_mutually_exclusive_group(required=True)
     x.add_argument("--estado", nargs="+", help="estado de creative_get_flow_run_status (uno o varios archivos, una carpeta con "
                    "ellos —m441—, o «-» = stdin): JSON tal cual o el texto pegado con lo que traiga alrededor")
-    x.add_argument("--nodos", help='el estado llegó en el chat: JSON {"s1": {"voz": url, "palabras": url, "creditos": n}, "7": {…}} con las '
-                   "dos URL de cada nodo de `voz` (el resto sale de locucion.json)")
+    x.add_argument("--nodos", help='JSON {"s1": {"voz": url, "palabras": url|lista, "creditos": n}, "7": {…}}: la URL del audio de cada nodo de `voz` '
+                   "(`palabras` es opcional: sin ella se ponen por los silencios del audio; el resto sale de locucion.json)")
+    x.add_argument("--urls", nargs="+", metavar="URL", help="el estado llegó en el chat: SOLO la URL de cada audio, en cualquier orden. El script los "
+                   "escucha con whisper para saber de qué nodo es cada uno y pone los tiempos por palabra por los silencios del audio (± 0.1 s)")
     x.add_argument("--voz")
     x.add_argument("--palabras")
     p = sub.add_parser("plano", help="la mesa de archivo: gates MV del plano, hoja de golpes o digesto para escribirlo (scripts/video_hf.py)")
