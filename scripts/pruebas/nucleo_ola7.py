@@ -7,6 +7,7 @@
   m636 m831        `maqueta_modulo.py check` avisa (NÚCLEO) de la pieza gobernada por un evento que no publica su estado ni
                    lee su fase, del módulo que lee ctx.cuadro.fases directamente y del que busca su evento en ctx.M.eventos
   m830             el tope de 0.6 s por cuadro del constructor se avisa (antes solo desde 3 s)
+  m771 m816 m827   check --maqueta respeta los tiempos de la maqueta propia; `fase` escribe su reloj; el espejo del temario
 Uso: python3 scripts/pruebas/nucleo_ola7.py · exit 0 ok · 1 falla
 """
 import os
@@ -46,6 +47,14 @@ ok(MM.RE_PUBLICA.search("MAQ.PILA = { pilas: {} }") and MM.RE_PUBLICA.search("ct
    and not MM.RE_PUBLICA.search("const x = MAQ.PILA.pilas[id]"), "m636: qué cuenta como publicar y como leer una fase")
 ok(MM.S_POR_CUADRO_TOPE == 0.6 < MM.S_POR_CUADRO_AVISO and "pasa el tope del constructor" in open(os.path.join(RAIZ, "scripts", "maqueta_modulo.py"), encoding="utf-8").read(),
    "m830: el tope de 0.6 s por cuadro se avisa")
+
+src_mm = open(os.path.join(RAIZ, "scripts", "maqueta_modulo.py"), encoding="utf-8").read()
+ok("propios_t = (m.get(\"_prueba\") or {}).get(\"tiempos\")" in src_mm, "m771: check --maqueta respeta los `_prueba.tiempos` de la maqueta propia")
+fase_js = open(os.path.join(RAIZ, "video", "maqueta", "eventos", "fase.js"), encoding="utf-8").read()
+ok("ctx.reloj(e.pieza, e.nombre, Math.min(t - e.t" in fase_js, "m816: el evento `fase` escribe también el reloj de su fase")
+import video3d as V3  # noqa: E402
+import serie as SR  # noqa: E402
+ok(V3.SR_TEMARIO_PALABRAS == SR.TEMARIO_PALABRAS, "m827: el espejo SR_TEMARIO_PALABRAS de video3d.py es el de serie.py")
 
 for x in F:
     print("FALLA", x)

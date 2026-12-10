@@ -92,7 +92,7 @@ def resolver(e, X, que):
         vv = top - 6.0 * (i // 3) - 2.0 * ((i * 7) % 3)
         gente.append([round(uu, 2), round(vv, 2), round(0.18 * D + 0.35 * i, 3), round(34 + 8 * ((i * 5) % 3), 1)])
 
-    if pz.get("personas"):
+    if pz.get("personas") and n > 0:   # m680: solo si la gente quedaría repetida (los vecinos de la aldea ya huyen solos del lahar, m520)
         X.avisos.append("%s: «%s» trae personas: %d; siguen en sus calles como si nada. Ponle personas: 0 (los vecinos que "
                         "se alejan del cauce los pone este evento con `gente`)" % (que, pid, int(pz["personas"])))
 

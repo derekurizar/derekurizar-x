@@ -34,6 +34,9 @@
       if (u >= 1 && e.sostener === false) return;              // sin sostener: al terminar suelta la fase (la pieza vuelve a lo suyo)
       const w = e.curva === "lineal" ? u : ctx.suave(0, 1, u);
       ctx.fase(e.pieza, e.nombre, e.de + (e.a - e.de) * w);
+      // m816: además, el RELOJ de esa fase: los segundos que lleva en marcha. Una pieza que se mueve con su fase puede
+      // congelarse donde iba al parar (ctx.reloj(id, nombre)); quien no lo lee, no cambia
+      if (ctx.reloj) ctx.reloj(e.pieza, e.nombre, Math.min(t - e.t, Math.max(0.05, e.dur)));
     },
   };
 })(window.MAQ = window.MAQ || { PIEZAS: {}, EVENTOS: {}, OBJETOS: {}, MUNDOS: {} });

@@ -785,6 +785,12 @@ def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=N
         total = float(m.get("duracion_s", 4.0))
         foco = round(total * 0.5, 2)
         hoja = sorted({0.0, round(total * 0.25, 2), foco, round(total * 0.75, 2)})
+        # m771: si la maqueta propia dice qué segundos mirar (`_prueba.tiempos`), la hoja es esa (las fases tardías de
+        # una pieza no salían: pedía 5.3 s y el último cuadro era el de 4.12)
+        propios_t = (m.get("_prueba") or {}).get("tiempos") if isinstance(m.get("_prueba"), dict) else None
+        if isinstance(propios_t, list) and propios_t and all(isinstance(x, (int, float)) and not isinstance(x, bool) and 0 <= x < total for x in propios_t):
+            hoja = sorted({round(float(x), 2) for x in propios_t})
+            foco = hoja[len(hoja) // 2]
         nota = "sobre %s" % maqueta
     else:
         m, foco, hoja, nota = maqueta_minima(clase, tipo, fi, mira)
