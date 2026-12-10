@@ -155,5 +155,95 @@
     }
     return out;
   }
-  MAQ.FAUNA = { cuadrupedo, cabeza, POSES };
+  // ---------- LAS AVES ----------
+  // `MAQ.FAUNA.ave(plan)`: `cuerpo` (raíz) → `tronco` → `cuello` → `cabeza`; `tronco` → `ala_d` / `ala_i`, `cola`,
+  // `pata_d` / `pata_i` → `tarso_d` / `tarso_i`. Poses: posado (por defecto si no avanza), caminar, comer (picotea) y
+  // volar (aletea con las patas recogidas; el actor la lleva a su altura con `lev_m`).
+  // plan: {medidas, tronco: [[x, y, medio ancho, lomo, vientre], …] de la rabadilla al pecho, cuello: [[x, y, r], …],
+  //   cabeza: {r, pico: {largo, alto, ancho, cae, color, punta}, cara, ojo, cresta, barba} | función, ala: {x, y, z,
+  //   largo, cuerda}, cola: {x, y, largo, ancho, sube}, pata: {x, y, z, muslo, tarso, r, color}, plumaje(C, TL) →
+  //   {liso, tronco, cuello, cabeza, ala(u, v, p), cola(u, v, p)}, zancada, aleteo (s por ciclo), extra(K)}
+  const POSES_AVE = ["posado", "caminar", "comer", "volar"];
+  function ave(plan) {
+    const A = plan.ala, CO = plan.cola, PA = plan.pata, NK = plan.cuello, fin = NK[NK.length - 1], ym = plan.tronco.reduce((s, a) => s + a[1], 0) / plan.tronco.length;
+    const grupos = {
+      cuerpo: { pivote: [0, 0, 0] }, tronco: { pivote: [0, ym, 0], padre: "cuerpo" },
+      cuello: { pivote: [NK[0][0], NK[0][1], 0], padre: "tronco" }, cabeza: { pivote: [fin[0], fin[1], 0], padre: "cuello" },
+      ala_d: { pivote: [A.x, A.y, A.z], padre: "tronco" }, ala_i: { pivote: [A.x, A.y, -A.z], padre: "tronco" },
+      cola: { pivote: [CO.x, CO.y, 0], padre: "tronco" },
+      pata_d: { pivote: [PA.x, PA.y, PA.z], padre: "tronco" }, pata_i: { pivote: [PA.x, PA.y, -PA.z], padre: "tronco" },
+      tarso_d: { pivote: [PA.x, PA.y - PA.muslo, PA.z], padre: "pata_d" }, tarso_i: { pivote: [PA.x, PA.y - PA.muslo, -PA.z], padre: "pata_i" },
+    };
+    return {
+      medidas: plan.medidas, poses: POSES_AVE, grupos, plan,
+      variantes(ctx) { return (plan.tintes || ["blanco"]).map((n) => MAQ.FORMA.color(ctx, n)); },
+      partes(ctx) {
+        const Fm = MAQ.FORMA, TL = MAQ.TELA, T = ctx.THREE, C = (n) => Fm.color(ctx, n), out = [], blanco = new T.Color(1, 1, 1);
+        const pon = (geo, col, grupo, mas) => { const tin = col === "tinte"; out.push(Fm.parte(geo, tin || (geo.attributes && geo.attributes.color) ? blanco : col && col.isColor ? col : C(col), grupo, tin ? Object.assign({ tinte: true }, mas) : mas)); };
+        const pj = plan.plumaje(C, TL), cel = plan.celda || 0.008;
+        const piel = (anillos, grupo, motivo, op = {}) => {
+          if (!motivo) { pon(Fm.malla(T, anillos, Object.assign({ seg: 12, sub: 3, frente: [0, 1, 0] }, op)), op.color || pj.liso, grupo); return; }
+          let largo = 0, rmax = 0; for (let k = 0; k < anillos.length; k++) { const a = anillos[k]; rmax = Math.max(rmax, a.rz); if (k) largo += Math.hypot(a.c[0] - anillos[k - 1].c[0], a.c[1] - anillos[k - 1].c[1], a.c[2] - anillos[k - 1].c[2]); }
+          const seg = Math.max(8, Math.min(96, Math.round(6.6 * rmax / cel))), sub = Math.max(1, Math.min(40, Math.ceil(largo / (cel * (anillos.length - 1)))));
+          pon(Fm.malla(T, anillos, Object.assign({ frente: [0, 1, 0] }, op, { seg, sub, motivo })), pj.liso, grupo);
+        };
+        const K = { ctx, T, Fm, TL, C, pon, piel, pj, plan };
+        piel(plan.tronco.map((a) => ({ c: [a[0], a[1], 0], rz: a[2], rx: [a[3], a[4]] })), "tronco", pj.tronco, { tapa0: true, tapa1: true });
+        piel(NK.map((a) => ({ c: [a[0], a[1], 0], rz: a[2], rx: a[2] })), "cuello", pj.cuello || pj.tronco, { frente: [1, 0, 0] });
+        // la cabeza: una esfera con su pico (dos mitades si trae `punta`), el ojo y, si los trae, la cara desnuda, la cresta y la barba
+        if (typeof plan.cabeza === "function") for (const q of plan.cabeza(K)) out.push(q);
+        else { const c = plan.cabeza, hx = fin[0] + c.r * 0.35, hy = fin[1] + c.r * 0.55, pk = c.pico;
+          if (pj.cabeza) pon(Fm.malla(T, [{ c: [hx - c.r, hy, 0], rz: c.r * 0.3, rx: c.r * 0.3 }, { c: [hx - c.r * 0.5, hy, 0], rz: c.r * 0.88, rx: c.r * 0.88 }, { c: [hx, hy, 0], rz: c.r, rx: c.r }, { c: [hx + c.r * 0.55, hy, 0], rz: c.r * 0.85, rx: c.r * 0.85 }, { c: [hx + c.r, hy, 0], rz: c.r * 0.3, rx: c.r * 0.3 }],
+            { seg: 28, sub: 5, frente: [0, 1, 0], tapa0: true, tapa1: true, motivo: pj.cabeza }), blanco, "cabeza");
+          else pon(Fm.esfera(T, c.r, [hx, hy, 0], { seg: [12, 9] }), c.color || pj.liso, "cabeza");
+          const bx = hx + c.r * 0.8, by = hy - c.r * 0.12, cae = pk.cae === undefined ? pk.largo * 0.18 : pk.cae;
+          const pt = (f, k) => ({ c: [bx + pk.largo * f, by - cae * f * f, 0], rz: (pk.ancho / 2) * k, rx: [(pk.alto / 2) * k, (pk.alto / 2) * k * 0.8] });
+          const pico = [pt(0, 1), pt(0.35, 0.95), pt(0.7, 0.7), pt(0.92, 0.36), pt(1, 0.08)];
+          if (pj.pico) pon(Fm.malla(T, pico, { seg: 20, sub: 6, frente: [0, 1, 0], tapa1: true, motivo: pj.pico }), blanco, "cabeza");
+          else pon(Fm.malla(T, pico, { seg: 10, sub: 3, frente: [0, 1, 0], tapa1: true }), pk.color || "mostaza", "cabeza");
+          for (const sg of [1, -1]) { if (c.cara) pon(Fm.esfera(T, [c.r * 0.5, c.r * 0.55, c.r * 0.2], [hx + c.r * 0.38, hy + c.r * 0.02, sg * c.r * 0.82], { seg: [8, 6] }), c.cara, "cabeza");
+            pon(Fm.esfera(T, c.r * 0.14, [hx + c.r * 0.42, hy + c.r * 0.18, sg * c.r * (c.cara ? 0.97 : 0.9)], { seg: [6, 5] }), c.ojo || "ojo", "cabeza"); }
+          if (c.cresta) pon(Fm.esfera(T, [c.r * 0.7, c.r * 0.5, c.r * 0.16], [hx + c.r * 0.1, hy + c.r * 1.1, 0], { seg: [8, 6] }), c.cresta, "cabeza");
+          if (c.barba) pon(Fm.esfera(T, [c.r * 0.3, c.r * 0.5, c.r * 0.2], [hx + c.r * 0.75, hy - c.r * 0.9, 0], { seg: [8, 6] }), c.barba, "cabeza"); }
+        // las alas: una lámina a lo largo de z, del hombro a la punta (plegada, se abate contra el cuerpo)
+        for (const [s, sg] of [["d", 1], ["i", -1]]) {
+          const al = (f, k) => ({ c: [A.x - A.cuerda * 0.32 * (1 + f * (A.flecha || 0.5)), A.y, sg * (A.z + A.largo * f)], rz: (A.cuerda / 2) * k, rx: A.grosor || 0.012 });
+          piel([al(0, 0.9), al(0.3, 1), al(0.65, 0.85), al(0.9, 0.5), al(1, 0.14)], "ala_" + s, pj.ala, { lado: [1, 0, 0], frente: [0, 1, 0], tapa0: true, tapa1: true, color: pj.ala_liso });
+          const z = sg * PA.z, y1 = PA.y - PA.muslo, y2 = plan.suelo || 0.012, col = PA.color || "mostaza";
+          pon(Fm.malla(T, [[PA.y + 0.01, PA.r * 2.2, PA.r * 2.4, PA.x, z], [y1, PA.r * 1.3, PA.r * 1.3, PA.x, z]], { seg: 8, lineal: true }), PA.muslo_color || pj.liso, "pata_" + s);
+          pon(Fm.malla(T, [[y1 + 0.006, PA.r, PA.r, PA.x, z], [y2, PA.r * 0.9, PA.r * 0.9, PA.x + 0.004, z]], { seg: 6, lineal: true }), col, "tarso_" + s);
+          for (const d of [[1, 0], [0.78, 0.55], [0.78, -0.55], [-0.6, 0]]) pon(Fm.esfera(T, [PA.dedo || PA.r * 4, PA.r * 0.9, PA.r * 1.1], [PA.x + (PA.dedo || PA.r * 4) * 0.8 * d[0], y2, z + (PA.dedo || PA.r * 4) * 0.8 * d[1]], { seg: [6, 4] }), col, "tarso_" + s);
+        }
+        // la cola: una lámina hacia atrás
+        const sube = CO.sube || 0, cl = (f, k) => ({ c: [CO.x - CO.largo * f, CO.y + sube * CO.largo * f, 0], rz: (CO.ancho / 2) * k, rx: CO.grosor || 0.012 });
+        piel([cl(0, 0.7), cl(0.3, 1), cl(0.7, CO.punta === undefined ? 0.9 : (1 + CO.punta) / 2), cl(1, CO.punta === undefined ? 0.6 : CO.punta)], "cola", pj.cola, { tapa0: true, tapa1: true, color: pj.cola_liso });
+        if (plan.extra) plan.extra(K);
+        return out;
+      },
+      pose(t, i, ctx, est) {
+        const h = ctx.hash, E = est || {}, O = E.pose && typeof E.pose === "object" ? E.pose : { nombre: E.pose || null }, vel = E.vel !== null && E.vel !== undefined ? E.vel : null;
+        let nom = O.nombre || O.pose || null;
+        if (!nom || POSES_AVE.indexOf(nom) < 0) nom = vel === null || vel > 0.1 ? "caminar" : "posado";
+        const G = {}; for (const g of Object.keys(grupos)) G[g] = [0, 0, 0, 0, 0, 0, 1];
+        const f0 = h(i, 31), mira = Math.sin(TAU * (t / 4.3 + f0)), resp = Math.sin(TAU * (t / 2.2 + f0));
+        const pliega = plan.pliega === undefined ? 1.38 : plan.pliega;
+        if (nom === "volar") {
+          const w = TAU * (t / (plan.aleteo || 0.55) + f0), fl = Math.sin(w);
+          G.ala_d[0] = -(0.15 + 0.62 * fl); G.ala_i[0] = 0.15 + 0.62 * fl;
+          G.tronco[4] = 0.03 * Math.cos(w); G.tronco[2] = plan.vuelo_cabeceo || 0;
+          for (const s of ["d", "i"]) { G["pata_" + s][2] = -1.2; G["tarso_" + s][2] = 1.0; }
+          G.cola[2] = -0.06 + 0.04 * fl;
+          return G;
+        }
+        G.ala_d[1] = -pliega; G.ala_i[1] = pliega; G.ala_d[2] = 1.2; G.ala_i[2] = 1.2;   // plegadas: abatidas hacia atrás y de canto contra el cuerpo
+        G.tronco[4] = 0.002 * resp; G.cabeza[1] = 0.5 * mira; G.cola[2] = 0.04 * Math.sin(TAU * (t / 3 + f0));
+        if (nom === "comer") { const pic = Math.max(0, Math.sin(TAU * (t / 1.1 + f0))), b = plan.comer || [-1.2, -0.5]; G.cuello[2] = b[0] * pic; G.cabeza[2] = b[1] * pic; G.cabeza[1] = 0; G.tronco[2] = -0.25 * pic; }
+        if (nom === "caminar") { const dist = typeof E.dist === "number" ? E.dist : null, w = TAU * (dist !== null ? dist / (plan.zancada || 0.3) + f0 : t / 0.6 + f0), s = Math.sin(w);
+          G.pata_d[2] = 0.45 * s; G.pata_i[2] = -0.45 * s; G.tarso_d[2] = -0.5 * Math.max(0, Math.cos(w)); G.tarso_i[2] = -0.5 * Math.max(0, -Math.cos(w));
+          G.cuello[3] = 0.012 * Math.sin(2 * w); G.cabeza[1] = 0.15 * mira; G.tronco[4] = 0.004 * Math.abs(s); }
+        return G;
+      },
+    };
+  }
+  MAQ.FAUNA = { cuadrupedo, cabeza, ave, POSES, POSES_AVE };
 })(window.MAQ = window.MAQ || { PIEZAS: {}, EVENTOS: {}, OBJETOS: {}, MUNDOS: {} });

@@ -282,6 +282,18 @@
    ]
   },
   {
+   "tipo": "gallina",
+   "grupo": "animal",
+   "cuando": "una gallina de patio que picotea, camina o aletea: el traspatio, el huevo, la crianza familiar, el mercado",
+   "alto_m": 0.46,
+   "contiene": [
+    "cresta y barba rojas",
+    "alas plegadas y cola levantada",
+    "patas amarillas con dedos",
+    "color por instancia"
+   ]
+  },
+  {
    "tipo": "jaguar",
    "grupo": "animal",
    "cuando": "un jaguar adulto que camina, trota, bebe o está echado: la selva de Petén, un área protegida, la fauna en peligro",

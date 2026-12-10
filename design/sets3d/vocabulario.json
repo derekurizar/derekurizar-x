@@ -40,6 +40,7 @@
       "enfermera",
       "estudiante",
       "furgon",
+      "gallina",
       "grua",
       "guardia",
       "jaguar",
@@ -258,6 +259,7 @@
     "enfermera",
     "estudiante",
     "furgon",
+    "gallina",
     "grua",
     "guardia",
     "jaguar",
@@ -11503,6 +11505,7 @@
       "enfermera",
       "estudiante",
       "furgon",
+      "gallina",
       "grua",
       "guardia",
       "jaguar",
@@ -11640,6 +11643,7 @@
     "enfermera",
     "estudiante",
     "furgon",
+    "gallina",
     "grua",
     "guardia",
     "jaguar",
@@ -32877,6 +32881,58 @@
    ],
    "notas": "Genérico: ninguna empresa, ruta, librea ni texto. La `variante` elige el color de la carrocería; el protagonista va en el acento. No afirma que sea el medio de todos los que viajan (m405).",
    "modulo": "objetos/furgon.js",
+   "reglas": null
+  },
+  {
+   "tipo": "gallina",
+   "clase": "objeto",
+   "cuando": "una gallina de patio que picotea, camina o aletea: el traspatio, el huevo, la crianza familiar, el mercado",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.46,
+    "ancho_m": 0.24,
+    "alto_m": 0.46
+   },
+   "ejemplo": {
+    "objeto": "gallina"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md), sobre el kit fauna (aves). Animal doméstico genérico (sin raza afirmada), a escala. Poses (actor → `pose`): posado (por defecto si no avanza), caminar, comer (picotea) y volar (aletea con las patas recogidas). Su color es el de la instancia (`variante`).",
+   "nivel": "objeto",
+   "contiene": [
+    "cresta y barba rojas",
+    "alas plegadas y cola levantada",
+    "patas amarillas con dedos",
+    "color por instancia"
+   ],
+   "animado": "según la pose: camina con pasos cortos, picotea el suelo, aletea; siempre respira y gira la cabeza",
+   "gente": false,
+   "distancia_m": [
+    2,
+    25
+   ],
+   "poses": [
+    "posado",
+    "caminar",
+    "comer",
+    "volar"
+   ],
+   "usa": [],
+   "kits": [
+    "forma",
+    "tela",
+    "fauna"
+   ],
+   "personaje": {
+    "grupo": "animal"
+   },
+   "modulo": "objetos/gallina.js",
    "reglas": null
   },
   {
