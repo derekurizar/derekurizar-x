@@ -55,7 +55,7 @@ for (const tipo of TIPOS) {
     for (const p of p1) { const g = p.geo.index ? p.geo.toNonIndexed() : p.geo, a = g.attributes.position.array;
       for (let k = 0; k < a.length; k++) if (!Number.isFinite(a[k])) r.nan++;
       r.tris += a.length / 9; if (!O.grupos[p.grupo]) r.sin_grupo.push(p.grupo || "(ninguno)");
-      if (propio(p.grupo || "")) { g.computeBoundingBox(); b.union(g.boundingBox); } }
+      if (propio(p.grupo || "") && !/^ala_/.test(p.grupo || "")) { g.computeBoundingBox(); b.union(g.boundingBox); } }   // las alas de un ave van plegadas: su caja es la del cuerpo
     r.caja = [b.min.toArray(), b.max.toArray()]; r.medidas = O.medidas;
     r.tinte3 = p1.filter((p) => p.tinte3).length; r.pieles = O.variantes3 ? O.variantes3(ctx).length : 0;
     r.sin_paleta = O.partes(ctxDe(false)).length > 0;   // sin paleta (y sin su `rostro`) se arma igual, en los tonos del estilo

@@ -4,7 +4,7 @@
 // comer (picotea) y volar (aletea).
 (function (MAQ) {
   MAQ.OBJETOS.gallina = MAQ.FAUNA.ave({
-    medidas: { largo_m: 0.46, ancho_m: 0.24, alto_m: 0.46 }, zancada: 0.16, aleteo: 0.3,
+    medidas: { largo_m: 0.52, ancho_m: 0.24, alto_m: 0.47 }, zancada: 0.16, aleteo: 0.3,
     tronco: [[-0.13, 0.26, 0.04, 0.05, 0.05], [-0.08, 0.25, 0.085, 0.09, 0.09], [0.0, 0.24, 0.1, 0.1, 0.105], [0.08, 0.25, 0.09, 0.095, 0.1], [0.13, 0.27, 0.055, 0.065, 0.07]],
     cuello: [[0.1, 0.29, 0.05], [0.13, 0.34, 0.04], [0.15, 0.38, 0.035]],
     cabeza: { r: 0.04, color: "tinte", pico: { largo: 0.036, alto: 0.022, ancho: 0.02, color: "mostaza" }, cresta: "rojo_vivo", barba: "rojo_vivo" },
