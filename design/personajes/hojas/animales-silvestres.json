@@ -1,0 +1,13 @@
+{
+  "titulo": "Personajes 3D · animales silvestres",
+  "sub": "Tapir, guacamaya roja, tucán real y pavo ocelado, más el jaguar del piloto: cada uno con su ficha verificada (medidas, forma y color por zona). El venado cola blanca no se dibujó: no hay una altura a la cruz confiable para Mesoamérica. Y la gallina, que estrenó el kit de aves.",
+  "columnas": 2,
+  "tiras": [
+    {"rotulo": "Tapir (danta)", "figuras": ["tapir", "tapir@perfil:comer"], "vista": "frente"},
+    {"rotulo": "Guacamaya roja", "figuras": ["guacamaya", "guacamaya@perfil", "guacamaya@espalda"], "vista": "frente", "paso": 1.1},
+    {"rotulo": "Tucán real", "figuras": ["tucan", "tucan@perfil", "tucan@espalda"], "vista": "frente", "paso": 0.8},
+    {"rotulo": "Pavo ocelado", "figuras": ["pavo_ocelado", "pavo_ocelado@perfil:comer", "pavo_ocelado@espalda"], "vista": "frente", "paso": 1.3},
+    {"rotulo": "A escala, con una persona", "figuras": ["tapir", "vecino_urbano", "jaguar", "pavo_ocelado", "guacamaya"], "vista": "frente", "paso": 1.9},
+    {"rotulo": "Gallina · posada, picoteando y de otros colores", "figuras": ["gallina", "gallina@perfil:comer", "gallina", "gallina"], "vista": "frente", "paso": 0.7}
+  ]
+}

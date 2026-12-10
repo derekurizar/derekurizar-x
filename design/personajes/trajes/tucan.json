@@ -1,0 +1,601 @@
+{
+  "id": "tucan",
+  "titulo": "Tucán real o tucán pico iris (Ramphastos sulfuratus)",
+  "grupo": "fauna",
+  "periodo": "actual",
+  "quien": "animal",
+  "uso": "silvestre",
+  "especie": "Ramphastos sulfuratus",
+  "alcance": "Forma, medidas y color de la especie, con las medias que Cornell compila para sus dos subespecies (R. s. sulfuratus y R. s. brevicarinatus). Guatemala está en la distribución y dos de las tres fotos son de Petén, pero ninguna fuente leída dice en texto qué subespecie corresponde a cada región del país.",
+  "piezas": [
+    {
+      "pieza": "pico",
+      "descripcion": "Enorme, en forma de banano, curvado hacia abajo y muy liviano (hueco); ocupa todo el frente de la cabeza y mide cerca de un tercio del largo total del ave. Verde (verde amarillento, más amarillo en el lomo de la maxila). Por zonas: una cuña naranja en el costado de la maxila, a lo largo del borde cortante; el último cuarto del pico, en las dos mandíbulas, rojo granate; la mandíbula (abajo) verde en el tercio de la base y azul celeste pálido en el resto, hasta la punta roja; una línea negra fina, de unos 2 mm, bordea la base. Sin dientes de sierra en el filo.",
+      "colores": [
+        {
+          "donde": "maxila: lomo (culmen) y costados",
+          "color": "verde amarillento claro"
+        },
+        {
+          "donde": "maxila: cuña lateral junto al borde cortante",
+          "color": "naranja"
+        },
+        {
+          "donde": "último cuarto del pico (las dos mandíbulas)",
+          "color": "rojo granate"
+        },
+        {
+          "donde": "mandíbula: tercio de la base",
+          "color": "verde amarillento"
+        },
+        {
+          "donde": "mandíbula: resto, hasta la punta roja",
+          "color": "azul celeste pálido"
+        },
+        {
+          "donde": "línea que bordea la base",
+          "color": "negro"
+        }
+      ],
+      "motivos": [
+        "cuña naranja",
+        "punta roja",
+        "línea negra en la base"
+      ],
+      "evidencia": [
+        "t4",
+        "t11",
+        "t14",
+        "t22",
+        "t13",
+        "t24",
+        "tf1",
+        "tf2"
+      ]
+    },
+    {
+      "pieza": "cara_y_pecho",
+      "descripcion": "Babero amarillo vivo: mejillas, región del oído, garganta y parte alta del pecho, más una manchita entre el ojo y la fosa nasal. El borde inferior del amarillo, curvo, lleva una banda roja de 5 a 12 mm (angosta; casi no se nota de lejos).",
+      "colores": [
+        {
+          "donde": "mejillas, garganta y pecho alto",
+          "color": "amarillo vivo (amarillo limón)"
+        },
+        {
+          "donde": "banda en el borde inferior del babero",
+          "color": "rojo vivo"
+        }
+      ],
+      "motivos": [
+        "babero amarillo",
+        "banda roja angosta bajo el babero"
+      ],
+      "evidencia": [
+        "t1",
+        "t3",
+        "t14",
+        "t19",
+        "t22",
+        "t23",
+        "t25",
+        "tf1",
+        "tf2"
+      ]
+    },
+    {
+      "pieza": "ojo",
+      "descripcion": "Piel desnuda alrededor del ojo verde a verde amarillenta (amarillo limón por arriba y por detrás); iris de amarillo oliva a verde.",
+      "colores": [
+        {
+          "donde": "piel alrededor del ojo y lores",
+          "color": "verde / verde amarillento"
+        },
+        {
+          "donde": "iris",
+          "color": "amarillo oliva a verde"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "t4",
+        "t19",
+        "t22",
+        "tf1",
+        "tf2"
+      ]
+    },
+    {
+      "pieza": "cuerpo",
+      "descripcion": "Casi todo negro: coronilla, nuca (con un lavado granate), espalda, alas, vientre y cola, con brillo verdoso. Macho y hembra del mismo color; el macho es algo más grande, sobre todo de pico.",
+      "colores": [
+        {
+          "donde": "coronilla, espalda, alas, vientre",
+          "color": "negro (brillo verdoso)"
+        },
+        {
+          "donde": "nuca",
+          "color": "negro con lavado granate"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "t1",
+        "t2",
+        "t14",
+        "t19",
+        "t22",
+        "t23",
+        "t15",
+        "tf1",
+        "tf2"
+      ]
+    },
+    {
+      "pieza": "alas",
+      "descripcion": "Anchas, cortas y redondeadas, negras, hechas para volar entre los árboles.",
+      "colores": [
+        {
+          "donde": "alas",
+          "color": "negro"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "t2",
+        "t17",
+        "tf2",
+        "tf3"
+      ]
+    },
+    {
+      "pieza": "cola",
+      "descripcion": "Larga y de punta recta (cuadrada), negra. Cobertoras de arriba de la cola (la rabadilla) blancas; cobertoras de debajo, rojo vivo.",
+      "colores": [
+        {
+          "donde": "plumas de la cola",
+          "color": "negro"
+        },
+        {
+          "donde": "cobertoras de arriba (rabadilla)",
+          "color": "blanco"
+        },
+        {
+          "donde": "cobertoras de abajo",
+          "color": "rojo vivo"
+        }
+      ],
+      "motivos": [
+        "rabadilla blanca",
+        "rojo bajo la cola"
+      ],
+      "evidencia": [
+        "t2",
+        "t14",
+        "t17",
+        "t19",
+        "t22",
+        "t23",
+        "t25",
+        "tf1",
+        "tf2"
+      ]
+    },
+    {
+      "pieza": "patas",
+      "descripcion": "Azules (azul grisáceo pálido, algo verdoso en la parte alta del tarso), con uñas negras; dos dedos hacia adelante y dos hacia atrás.",
+      "colores": [
+        {
+          "donde": "tarsos y dedos",
+          "color": "azul grisáceo pálido"
+        },
+        {
+          "donde": "uñas",
+          "color": "negro"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "t4",
+        "t16",
+        "t19",
+        "t25",
+        "tf1",
+        "tf2"
+      ]
+    }
+  ],
+  "proporciones": [
+    {
+      "rasgo": "el pico mide cerca de un tercio del largo total del ave (cálculo con Cornell: culmen 120–157 mm / largo 520–554 mm = 0.23–0.28 sin contar la curva; ADW, Rainforest Alliance y World Land Trust dicen «un tercio»)",
+      "evidencia": [
+        "t6",
+        "t1",
+        "t13",
+        "t22",
+        "t24",
+        "tf2"
+      ]
+    },
+    {
+      "rasgo": "pico más alto que ancho y más largo que la cabeza; ocupa todo el frente de la cara",
+      "evidencia": [
+        "t14",
+        "tf1",
+        "tf2"
+      ]
+    },
+    {
+      "rasgo": "cola ≈ 15–17 cm y ala plegada ≈ 19–21 cm (medias de Cornell): la cola es casi tan larga como el ala",
+      "evidencia": [
+        "t7"
+      ]
+    },
+    {
+      "rasgo": "macho más grande que la hembra, sobre todo de pico (culmen ≈ 14–16 cm frente a ≈ 12–13 cm); mismo color",
+      "evidencia": [
+        "t6",
+        "t9",
+        "t15"
+      ]
+    }
+  ],
+  "medidas": [
+    {
+      "medida": "largo_total",
+      "min": 52.0,
+      "max": 55.4,
+      "unidad": "cm (medias: hembras 52.0, machos 55.4; pico incluido)",
+      "sexo": "ambos",
+      "poblacion": "la especie (Van Tyne 1929, citado por Cornell)",
+      "evidencia": [
+        "t1",
+        "t13",
+        "t20",
+        "t23",
+        "t22"
+      ],
+      "nota": "ADW: cerca de 52 cm; SeaWorld y Britannica: cerca de 50 cm; Rainforest Alliance: 20 pulgadas (50.8 cm). World Land Trust y Wikipedia dan un rango de 42 a 55 cm (t24, t26). Para modelar: 50–55 cm de la punta del pico a la punta de la cola."
+    },
+    {
+      "medida": "largo_del_pico",
+      "min": 12.0,
+      "max": 15.7,
+      "unidad": "cm (culmen; medias por sexo y subespecie)",
+      "sexo": "ambos",
+      "poblacion": "la especie: machos 13.6–15.7 cm, hembras 12.0–13.5 cm; R. s. sulfuratus, la del norte, la de pico más largo (machos 15.0–15.7)",
+      "evidencia": [
+        "t6",
+        "t24",
+        "t27"
+      ],
+      "nota": "Cornell (medias en mm de cuatro series de museo): machos 136.1–157.4, hembras 119.9–134.7. World Land Trust y Wikipedia: 12–15 cm. SeaWorld da 20 cm (t20): no se usa."
+    },
+    {
+      "medida": "peso",
+      "min": 380.5,
+      "max": 433.1,
+      "unidad": "g (medias: hembras 380.5–401.4, machos 427.1–433.1)",
+      "sexo": "ambos",
+      "poblacion": "la especie, dos subespecies",
+      "evidencia": [
+        "t8",
+        "t18",
+        "t20"
+      ],
+      "nota": "ADW: cerca de 400 g; SeaWorld: hasta 400 g."
+    }
+  ],
+  "medidas_una_fuente": [
+    {
+      "medida": "cuerda_alar",
+      "min": 189.4,
+      "max": 208.6,
+      "unidad": "mm (medias por sexo y subespecie)",
+      "poblacion": "la especie",
+      "evidencia": [
+        "t7"
+      ],
+      "nota": "Ala plegada, no envergadura."
+    },
+    {
+      "medida": "largo_de_la_cola",
+      "min": 148.5,
+      "max": 166.2,
+      "unidad": "mm (medias por sexo y subespecie)",
+      "poblacion": "la especie",
+      "evidencia": [
+        "t7"
+      ]
+    },
+    {
+      "medida": "banda_roja_del_pecho",
+      "min": 5,
+      "max": 12,
+      "unidad": "mm de ancho",
+      "poblacion": "R. s. brevicarinatus",
+      "evidencia": [
+        "t3"
+      ]
+    }
+  ],
+  "evidencia": [
+    {
+      "id": "t1",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · Jones, R. y C. S. Griffiths (2011), Keel-billed Toucan (Ramphastos sulfuratus): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190818113609/https://neotropical.birds.cornell.edu/Species-Account/nb/species/kebtou1/appearance",
+      "cita": "The adult is mostly black with a yellow bib covering the throat and chest. Sexes are similar in color but the male is larger. Males average 554 mm in length, females average 520 mm (Van Tyne 1929).",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-df1b9b6e1c.txt",
+      "nota": "Cuenta abierta de Neotropical Birds Online (Cornell), leída en la copia de Wayback de 2019; la versión actual (Birds of the World) es de pago."
+    },
+    {
+      "id": "t2",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · Jones, R. y C. S. Griffiths (2011), Keel-billed Toucan (Ramphastos sulfuratus): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190818113609/https://neotropical.birds.cornell.edu/Species-Account/nb/species/kebtou1/appearance",
+      "cita": "The crown and hind neck are black, the latter strongly washed with maroon; upper tail-coverts are white; the rest of the upper surface including wings and tail glossy greenish black. The under tail-coverts are red (black basally) and the rest of the underparts slight1y greenish black.",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-df1b9b6e1c.txt",
+      "nota": "Descripción del adulto de R. s. brevicarinatus; «slight1y» está así en el original."
+    },
+    {
+      "id": "t3",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · Jones, R. y C. S. Griffiths (2011), Keel-billed Toucan (Ramphastos sulfuratus): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190818113609/https://neotropical.birds.cornell.edu/Species-Account/nb/species/kebtou1/appearance",
+      "cita": "The malar and auricular regions, throat, upper breast, and small spot between the eye and nostril are bright yellow (Van Tyne 1929). The convex lower margin of the yellow breast has a broad curved band, 5-12 mm wide, of bright red (Ridgeway 1914, Van Tyne 1929).",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-df1b9b6e1c.txt"
+    },
+    {
+      "id": "t4",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · Jones, R. y C. S. Griffiths (2011), Keel-billed Toucan (Ramphastos sulfuratus): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190818113609/https://neotropical.birds.cornell.edu/Species-Account/nb/species/kebtou1/appearance",
+      "cita": "The iris is olive yellow to green; the bare orbital skin yellow green about the eye to lemon yellow above and posteriorly. The bill is light greenish yellow along the culmen becoming yellow green toward the tomia and the basal third of the mandible; terminal fourth of the bill maroon. The wedge-shaped lateral area on the tomial half of the maxilla is orange; remainder of mandible pale cerulean blue. Bill margined basally by a sharply defined black line about two millimeters wide. Tarsi and toes pale grey-blue, becoming pale green on upper tarsi; claws black (Van Tyne 1929).",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-df1b9b6e1c.txt"
+    },
+    {
+      "id": "t5",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · Jones, R. y C. S. Griffiths (2011), Keel-billed Toucan (Ramphastos sulfuratus): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190818113609/https://neotropical.birds.cornell.edu/Species-Account/nb/species/kebtou1/appearance",
+      "cita": "Similar to adults but duller; red in the breast and under tail-coverts is decidedly duller, the black body feathers a dull brownish black, those of the belly tipped with red; less maroon on the nape feathers.",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-df1b9b6e1c.txt"
+    },
+    {
+      "id": "t6",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · Jones, R. y C. S. Griffiths (2011), Keel-billed Toucan (Ramphastos sulfuratus): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190818113609/https://neotropical.birds.cornell.edu/Species-Account/nb/species/kebtou1/appearance",
+      "cita": "Male Female Tarsus Male Female sulfuratus (a) 157.4 134.7 49.6 47.5 sulfuratus (b) 150.3 131.4 49 47 brevicarinatus (b) 136.1 120.4 47.7 46.4 brevicarinatus (c) 142.5 119.9 brevicarinatus (d) 137.3 124.4 49.3 48",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-df1b9b6e1c.txt",
+      "nota": "Fila «Culmen» de la tabla de medias en mm (la celda «Culmen» sale pegada al número anterior en el texto guardado). Fuentes de la tabla: a = Short y Horne 2001, b = Ridgway 1914, c = Van Tyne 1929, d = Wetmore 1968. Culmen = largo del pico por arriba."
+    },
+    {
+      "id": "t7",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · Jones, R. y C. S. Griffiths (2011), Keel-billed Toucan (Ramphastos sulfuratus): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190818113609/https://neotropical.birds.cornell.edu/Species-Account/nb/species/kebtou1/appearance",
+      "cita": "Wing Length Male Female Tail Length Male Female sulfuratus (a) 208.4 199.3 166.2 159.4 sulfuratus (b) 208.6 204.3 164.8 158 brevicarinatus (b) 200 193.2 155.2 148.5 brevicarinatus (c) 202.3 196.5 157.1 148.6 brevicarinatus (d) 197.1 189.4 156.5",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-df1b9b6e1c.txt",
+      "nota": "Medias en mm del ala plegada (cuerda) y de la cola."
+    },
+    {
+      "id": "t8",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · Jones, R. y C. S. Griffiths (2011), Keel-billed Toucan (Ramphastos sulfuratus): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190818113609/https://neotropical.birds.cornell.edu/Species-Account/nb/species/kebtou1/appearance",
+      "cita": "Mass (g) Male Female sulfuratus (a) 433.1 401.4 brevicarinatus (c) 427.1 380.5",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-df1b9b6e1c.txt"
+    },
+    {
+      "id": "t9",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · Jones, R. y C. S. Griffiths (2011), Keel-billed Toucan (Ramphastos sulfuratus): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190818113609/https://neotropical.birds.cornell.edu/Species-Account/nb/species/kebtou1/appearance",
+      "cita": "Keel-billed Toucan males on the average are larger than females, especially in bill size, but their measurements overlap (Skutch 1971).",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-df1b9b6e1c.txt"
+    },
+    {
+      "id": "t10",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · Jones, R. y C. S. Griffiths (2011), Keel-billed Toucan (Ramphastos sulfuratus): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190818113609/https://neotropical.birds.cornell.edu/Species-Account/nb/species/kebtou1/appearance",
+      "cita": "Bill does not have serrations on cutting edge (Wetmore 1968).",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-df1b9b6e1c.txt"
+    },
+    {
+      "id": "t11",
+      "fuente": "Cornell Lab of Ornithology · Birds of the World · Keel-billed Toucan (Ramphastos sulfuratus), introducción (Jones y Griffiths, 2020)",
+      "tipo": "texto",
+      "url": "https://birdsoftheworld.org/bow/species/kebtou1/cur/introduction",
+      "cita": "Su pico con un extraño dibujo verde, naranja, rojo y azul es diagnóstico.",
+      "archivo": "sesiones/_descargas/historia/birdsoftheworld-org-9ecc6b5748.txt",
+      "nota": "Solo la introducción es de acceso abierto; el sitio la sirve traducida al español."
+    },
+    {
+      "id": "t12",
+      "fuente": "Cornell Lab of Ornithology · Birds of the World · Keel-billed Toucan (Ramphastos sulfuratus), introducción (Jones y Griffiths, 2020)",
+      "tipo": "texto",
+      "url": "https://birdsoftheworld.org/bow/species/kebtou1/cur/introduction",
+      "cita": "desde el sur de México, donde es el único tucán grande, hacia el sur a través de América Central hasta el norte de Colombia y el extremo noroeste de Venezuela",
+      "archivo": "sesiones/_descargas/historia/birdsoftheworld-org-9ecc6b5748.txt"
+    },
+    {
+      "id": "t13",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Ramphastos sulfuratus",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Ramphastos_sulfuratus/",
+      "cita": "is a large (about 20 inches or 52 cm long) colorful bird, and has a bill that can grow to be up to one third the size of its body",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-3b00acd856.txt",
+      "nota": "`leer` clasifica animaldiversity.org como «no cuenta»; es el sitio del Museo de Zoología de la Universidad de Michigan."
+    },
+    {
+      "id": "t14",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Ramphastos sulfuratus",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Ramphastos_sulfuratus/",
+      "cita": "is black, and it has a bright yellow bib and cheeks. Its rump is white, and the undertail coverts are a brilliant red. The area directly around the eyes is bare, showing the pale blue skin underneath. Its bill, which takes up the entire front of its head, is green, with a bright orange blaze on the side, red on the tip of the upper mandible, and blue on the tip of the lower mandible.",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-3b00acd856.txt",
+      "nota": "ADW dice que la piel alrededor del ojo es azul pálido; Cornell, SeaWorld, Rainforest Alliance y las fotos la dan verde o verde amarillenta: se sigue a la mayoría."
+    },
+    {
+      "id": "t15",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Ramphastos sulfuratus",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Ramphastos_sulfuratus/",
+      "cita": "Males and females share the same coloration and large bill, the only difference being that the male is slightly larger than the female.",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-3b00acd856.txt"
+    },
+    {
+      "id": "t16",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Ramphastos sulfuratus",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Ramphastos_sulfuratus/",
+      "cita": "has blue legs and its toes are arranged in the zygodactyl pattern (with two toes forward and two toes back)",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-3b00acd856.txt"
+    },
+    {
+      "id": "t17",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Ramphastos sulfuratus",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Ramphastos_sulfuratus/",
+      "cita": "Its tail is long and square-shaped, and its wings are wide and short to enable flight through trees (Beletsky, 1998).",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-3b00acd856.txt"
+    },
+    {
+      "id": "t18",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Ramphastos sulfuratus",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Ramphastos_sulfuratus/",
+      "cita": "is one of the larger species of toucans, weighing about 400 grams.",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-3b00acd856.txt"
+    },
+    {
+      "id": "t19",
+      "fuente": "SeaWorld Parks & Entertainment · Animal facts: Keel-billed toucan",
+      "tipo": "texto",
+      "url": "https://seaworld.org/animals/facts/birds/keel-billed-toucan/",
+      "cita": "The keel-billed toucan is a large bird with mostly black plumage and a very large multi-colored bill. It has red and white coverts under and on top of its tail, green skin around the eyes and lore (the area between the eyes and the bill), a yellow face and throat, and blue legs.",
+      "archivo": "sesiones/_descargas/historia/seaworld-org-1b790b25c9.txt"
+    },
+    {
+      "id": "t20",
+      "fuente": "SeaWorld Parks & Entertainment · Animal facts: Keel-billed toucan",
+      "tipo": "texto",
+      "url": "https://seaworld.org/animals/facts/birds/keel-billed-toucan/",
+      "cita": "Size Approximately 50 cm (20 in); beak 20 cm (8 in.) Weight Up to 400 g (14 oz)",
+      "archivo": "sesiones/_descargas/historia/seaworld-org-1b790b25c9.txt",
+      "nota": "El pico de 20 cm no coincide con ninguna otra fuente (Cornell mide de 12 a 16 cm de culmen) y NO se usa; sí el largo y el peso."
+    },
+    {
+      "id": "t21",
+      "fuente": "SeaWorld Parks & Entertainment · Animal facts: Keel-billed toucan",
+      "tipo": "texto",
+      "url": "https://seaworld.org/animals/facts/birds/keel-billed-toucan/",
+      "cita": "This species has a very large range and can be found in Belize, Bolivia, Colombia, Costa Rica, Guatemala, Honduras, Mexico, Nicaragua, Panama, and Venezuela.",
+      "archivo": "sesiones/_descargas/historia/seaworld-org-1b790b25c9.txt"
+    },
+    {
+      "id": "t22",
+      "fuente": "Rainforest Alliance · Species profile: Keel-billed Toucan",
+      "tipo": "texto",
+      "url": "https://www.rainforest-alliance.org/species/keel-billed-toucan/",
+      "cita": "the keel-billed toucan is a large and colorful bird with black plumage, a bright yellow throat and cheeks, vibrant red feathers under its tail and a yellow-green face. Its light green, banana-shaped bill is splashed with orange and tipped with red and blue, and can grow to be a third of the size of the toucan’s 20-inch body.",
+      "archivo": "sesiones/_descargas/historia/rainforest-alliance-org-ac4e0617ff.txt",
+      "nota": "Cálculo: 20 pulgadas = 50.8 cm."
+    },
+    {
+      "id": "t23",
+      "fuente": "Encyclopaedia Britannica · keel-billed toucan",
+      "tipo": "texto",
+      "url": "https://www.britannica.com/animal/keel-billed-toucan",
+      "cita": "is the keel-billed toucan (R. sulfuratus), which is about 50 cm (20 inches) long. It is mainly black with lemon yellow on the face, throat, and chest, bright red under the tail, and multicoloured markings on the bill.",
+      "archivo": "sesiones/_descargas/historia/britannica-com-312e77122a.txt"
+    },
+    {
+      "id": "t24",
+      "fuente": "World Land Trust · Species: Keel-billed Toucan",
+      "tipo": "texto",
+      "url": "https://www.worldlandtrust.org/species/birds/keel-billed-toucan/",
+      "cita": "Their bills can be 12 – 15cm long, which accounts for around a third of the total average length of 42 – 55cm.",
+      "archivo": "sesiones/_descargas/historia/worldlandtrust-org-6dcfbfbd69.txt"
+    },
+    {
+      "id": "t25",
+      "fuente": "BirdForum Opus · Keel-billed Toucan",
+      "tipo": "texto",
+      "url": "https://www.birdforum.net/opus/Keel-billed_Toucan",
+      "cita": "Black body with bright yellow front, white rump, brilliant red undertail coverts, and blue feet.",
+      "archivo": "sesiones/_descargas/historia/birdforum-net-45213166a7.txt"
+    },
+    {
+      "id": "t26",
+      "fuente": "Wikipedia (en) · Keel-billed toucan (enciclopedia: sirve de mapa, no cuenta como fuente primaria)",
+      "tipo": "texto",
+      "url": "https://en.wikipedia.org/wiki/Keel-billed_toucan",
+      "cita": "Including its bill, the length of the keel-billed toucan ranges from around 42 to 55 cm (17 to 22 in)",
+      "archivo": "sesiones/_descargas/historia/en-wikipedia-org-014400a716.txt"
+    },
+    {
+      "id": "t27",
+      "fuente": "Wikipedia (en) · Keel-billed toucan (enciclopedia: sirve de mapa, no cuenta como fuente primaria)",
+      "tipo": "texto",
+      "url": "https://en.wikipedia.org/wiki/Keel-billed_toucan",
+      "cita": "The large and brightly coloured bill averages around 12–15 cm (4.7–5.9 in), about one third of the bird's total length.",
+      "archivo": "sesiones/_descargas/historia/en-wikipedia-org-014400a716.txt"
+    },
+    {
+      "id": "tf1",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Keel-billed_toucan_(Ramphastos_sulfuratus_sulfuratus)_Peten.jpg",
+      "autor": "Charles J. Sharp",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/tucan/tucan_tikal_peten_perfil.jpg",
+      "se_ve": "Adulto silvestre posado en una rama, visto desde abajo y de tres cuartos, con el pico de perfil hacia la izquierda. Pico enorme, más largo que la cabeza, curvado hacia abajo: maxila verde amarillenta (más amarilla en el lomo), con una cuña naranja a lo largo del borde cortante desde la base hasta más de la mitad; punta rojo granate en las dos mandíbulas; mandíbula verde en la base que pasa a azul claro hacia la punta roja; una línea negra fina rodea la base del pico. Piel verde alrededor del ojo. Mejillas, garganta y pecho amarillo vivo. Coronilla y nuca negras con lavado granate; cuerpo, alas y cola negros. Cobertoras de debajo de la cola rojas. Patas y dedos azul grisáceo claro, dos dedos adelante y dos atrás. Cola negra, larga y de punta recta.",
+      "lugar": "Parque Nacional Tikal, Petén, Guatemala (2023)",
+      "poblacion": "Silvestre, Guatemala (Petén); el fotógrafo la rotula R. s. sulfuratus"
+    },
+    {
+      "id": "tf2",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Keel-billed_toucan_(Ramphastos_sulfuratus_sulfuratus)_on_foxtail_palm_(Wodyetia_bifurcata)_Cayo.jpg",
+      "autor": "Charles J. Sharp",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/tucan/tucan_cayo_belice_palma.jpg",
+      "se_ve": "Adulto silvestre de perfil izquierdo completo, posado entre racimos de frutos de una palma. Se ve la silueta entera: pico verde con la cuña naranja en el costado de la maxila, azul claro en la mandíbula y punta granate; cara, garganta y pecho amarillos con piel verde alrededor del ojo; coronilla, nuca, espalda, alas y cola negras; cobertoras de debajo de la cola rojas; patas azules. La cola es larga y recta. A ojo sobre la foto (no es una medida): el pico es cerca de un tercio del largo total, pico incluido.",
+      "lugar": "Distrito de Cayo, Belice (2023)",
+      "poblacion": "Silvestre, Belice (Selva Maya, contigua a Petén); rotulada R. s. sulfuratus"
+    },
+    {
+      "id": "tf3",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Keel-billed_toucan_(Ramphastos_sulfuratus_sulfuratus)_in_flight_Peten.jpg",
+      "autor": "Charles J. Sharp",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/tucan/tucan_peten_vuelo.jpg",
+      "se_ve": "Adulto en vuelo, visto desde abajo y de frente, con las alas abiertas: alas negras, anchas, cortas y redondeadas, con las primarias separadas en la punta; garganta y pecho amarillos; pico verde con naranja, azul en la mandíbula y punta granate; cobertoras de debajo de la cola rojas; cola negra, de punta recta. Sirve para la silueta en vuelo.",
+      "lugar": "Petén, Guatemala (2023)",
+      "poblacion": "Silvestre, Guatemala (Petén)"
+    }
+  ],
+  "no_verificado": [
+    "Envergadura: ninguna fuente leída la da.",
+    "Qué subespecie vive en cada región de Guatemala: Cornell solo dice que hay dos y la página de sistemática no está archivada; las fotos de Petén y Belice vienen rotuladas R. s. sulfuratus por el fotógrafo, sin texto que lo respalde. Importa para el pico: sulfuratus lo tiene más largo (machos ≈ 15–16 cm) que brevicarinatus (≈ 13.6–14.3 cm).",
+    "Color de la piel alrededor del ojo: ADW dice azul pálido; Cornell (verde amarillento), SeaWorld (verde), Rainforest Alliance («yellow-green face») y las fotos dicen verde. Se dibuja verde.",
+    "Dónde va el azul del pico: Cornell lo pone en la mandíbula, entre la base verde y la punta roja; ADW dice «en la punta de la mandíbula». En las fotos la punta de las dos mandíbulas es roja y el azul queda antes: se sigue a Cornell.",
+    "El pico de 20 cm de SeaWorld y las «plumas rojas en la punta de la cola» de Wikipedia y World Land Trust: no coinciden con Cornell ni con las fotos (lo rojo son las cobertoras de debajo de la cola); no se usan.",
+    "La banda roja bajo el babero amarillo: Cornell la describe (5–12 mm) y Wikipedia la menciona, pero en las tres fotos no se distingue; dibujarla muy fina o no dibujarla.",
+    "El largo total de 42–55 cm (World Land Trust, Wikipedia): el piso de 42 cm no aparece en ninguna fuente con medición.",
+    "eBird bloquea a `leer` (Anubis), la cuenta completa de Birds of the World es de pago y las páginas de FWS y del Zoológico Nacional del Smithsonian no existen o no respondieron."
+  ],
+  "notas_de_verificacion": [
+    "Guatemala está en la distribución (t12, t21) y dos fotos son de Petén (tf1, tf3).",
+    "La descripción zona por zona del pico es de Van Tyne (1929), compilada por Cornell; ADW, Rainforest Alliance, Birds of the World y las fotos confirman los cuatro colores (verde, naranja, rojo, azul).",
+    "World Land Trust y BirdForum repiten casi a la letra a Wikipedia: cuentan como apoyo, no como medición independiente.",
+    "Las citas se extrajeron del texto guardado; solo se unieron los saltos de renglón. En las tablas de Cornell el texto guardado pega algunas celdas («151Culmen»): la cita arranca después."
+  ],
+  "estado": "verificada"
+}

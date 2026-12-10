@@ -1,0 +1,638 @@
+{
+  "id": "guacamaya",
+  "titulo": "Guacamaya roja (Ara macao cyanoptera)",
+  "grupo": "fauna",
+  "periodo": "actual",
+  "quien": "animal",
+  "uso": "silvestre",
+  "especie": "Ara macao",
+  "subespecie": "Ara macao cyanoptera",
+  "alcance": "Forma, medidas y plumaje de la especie, con lo que distingue a la subespecie del norte de Centroamérica (A. m. cyanoptera, de México al centro de Nicaragua, Guatemala incluida): cobertoras amarillas con la punta azul y poco o nada de verde, y tamaño mayor. Los largos y pesos son de la especie; lo único medido por subespecie es la cuerda alar y el pico (Wiedenfeld 1994, con un ejemplar de Guatemala).",
+  "piezas": [
+    {
+      "pieza": "cabeza_y_cuerpo",
+      "descripcion": "Rojo escarlata en cabeza, cuello, espalda alta, hombros (cobertoras menores), pecho y vientre; el rojo es más profundo por debajo. Macho y hembra iguales.",
+      "colores": [
+        {
+          "donde": "cabeza, cuello, espalda alta, hombros, pecho y vientre",
+          "color": "rojo escarlata"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "g1",
+        "g16",
+        "g21",
+        "g24",
+        "g26",
+        "g28",
+        "gf1",
+        "gf3"
+      ]
+    },
+    {
+      "pieza": "cara",
+      "descripcion": "Piel desnuda blanca (blanca rosada o cremosa) alrededor del ojo y hasta la base del pico, casi sin plumas: solo líneas finas e indistintas de plumitas. Es la marca que la separa de la guacamaya rojiverde, que lleva líneas rojas bien marcadas.",
+      "colores": [
+        {
+          "donde": "cara desnuda (lores, mejilla, alrededor del ojo)",
+          "color": "blanco / blanco rosado"
+        }
+      ],
+      "motivos": [
+        "líneas tenues de plumitas"
+      ],
+      "evidencia": [
+        "g3",
+        "g5",
+        "g16",
+        "g26",
+        "g28",
+        "gf3"
+      ]
+    },
+    {
+      "pieza": "pico",
+      "descripcion": "Grande, grueso y ganchudo. Maxila (arriba) color hueso o marfil; negra en un triángulo de la base y en la punta. Mandíbula (abajo) negra o gris oscuro.",
+      "colores": [
+        {
+          "donde": "maxila",
+          "color": "hueso / marfil claro"
+        },
+        {
+          "donde": "triángulo en la base y punta de la maxila",
+          "color": "negro"
+        },
+        {
+          "donde": "mandíbula",
+          "color": "negro a gris oscuro"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "g3",
+        "g5",
+        "g16",
+        "g21",
+        "g26",
+        "gf3"
+      ]
+    },
+    {
+      "pieza": "ojos",
+      "descripcion": "Iris amarillo pálido en el adulto; gris o pardo oscuro en el juvenil.",
+      "colores": [
+        {
+          "donde": "iris del adulto",
+          "color": "amarillo pálido"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "g3",
+        "g16",
+        "g21",
+        "g26",
+        "gf3"
+      ]
+    },
+    {
+      "pieza": "ala_cobertoras",
+      "descripcion": "Franja ancha amarilla (amarillo anaranjado) en las cobertoras medianas y mayores, entre el hombro rojo y las remeras azules. En A. m. cyanoptera las amarillas llevan la punta azul sin franja verde en medio: el ala se ve roja, amarilla y azul, con poco o nada de verde (en la subespecie sudamericana hay verde).",
+      "colores": [
+        {
+          "donde": "cobertoras medianas y mayores proximales",
+          "color": "amarillo / amarillo anaranjado"
+        },
+        {
+          "donde": "punta de las cobertoras amarillas",
+          "color": "azul (poco o nada de verde)"
+        }
+      ],
+      "motivos": [
+        "banda amarilla entre el rojo y el azul"
+      ],
+      "evidencia": [
+        "g2",
+        "g4",
+        "g10",
+        "g11",
+        "g17",
+        "g24",
+        "g30",
+        "gf1",
+        "gf2"
+      ]
+    },
+    {
+      "pieza": "ala_remeras",
+      "descripcion": "Plumas de vuelo (primarias y secundarias), álula y cobertoras mayores distales azul cobalto por arriba; por debajo, el ala es roja oscura con brillo dorado.",
+      "colores": [
+        {
+          "donde": "remeras y cobertoras primarias, por arriba",
+          "color": "azul cobalto / azul oscuro"
+        },
+        {
+          "donde": "envés del ala",
+          "color": "rojo oscuro con iridiscencia dorada"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "g2",
+        "g21",
+        "g24",
+        "g25",
+        "g30",
+        "gf1",
+        "gf2"
+      ]
+    },
+    {
+      "pieza": "rabadilla",
+      "descripcion": "Espalda baja, rabadilla y cobertoras de la cola (de arriba y de abajo) azul claro.",
+      "colores": [
+        {
+          "donde": "espalda baja, rabadilla y cobertoras de la cola",
+          "color": "azul claro"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "g16",
+        "g24",
+        "g25",
+        "g30",
+        "gf1",
+        "gf2"
+      ]
+    },
+    {
+      "pieza": "cola",
+      "descripcion": "Muy larga, puntiaguda y graduada (las plumas centrales son las más largas): la guacamaya roja es la de cola proporcionalmente más larga entre las guacamayas grandes. Roja, con azul en las puntas y en las plumas externas; por debajo, rojo oscuro con brillo dorado.",
+      "colores": [
+        {
+          "donde": "plumas centrales",
+          "color": "rojo"
+        },
+        {
+          "donde": "puntas y plumas externas",
+          "color": "azul"
+        },
+        {
+          "donde": "envés",
+          "color": "rojo oscuro con iridiscencia dorada"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "g1",
+        "g7",
+        "g16",
+        "g24",
+        "g25",
+        "g29",
+        "gf1",
+        "gf2"
+      ]
+    },
+    {
+      "pieza": "patas",
+      "descripcion": "Tarsos y dedos gris oscuro a negro; dos dedos hacia adelante y dos hacia atrás.",
+      "colores": [
+        {
+          "donde": "patas y dedos",
+          "color": "gris oscuro a negro"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "g3",
+        "g5",
+        "g21",
+        "g26",
+        "gf2"
+      ]
+    },
+    {
+      "pieza": "juvenil",
+      "descripcion": "Como el adulto, con la cola más corta y el ojo oscuro (gris o pardo) en vez de amarillo.",
+      "colores": [
+        {
+          "donde": "iris",
+          "color": "gris / pardo oscuro"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "g3",
+        "g18",
+        "g27"
+      ]
+    }
+  ],
+  "proporciones": [
+    {
+      "rasgo": "cola muy larga y graduada, del orden de la mitad del largo total o más (≈ 0.6 a ojo en la foto de perfil; Wikipedia: «more than half»; ADW: de 1/3 a 1/2)",
+      "evidencia": [
+        "g7",
+        "g29",
+        "g22",
+        "gf1"
+      ]
+    },
+    {
+      "rasgo": "pico grande y ganchudo; cara desnuda blanca que ocupa toda la mejilla",
+      "evidencia": [
+        "g7",
+        "g5",
+        "gf3"
+      ]
+    },
+    {
+      "rasgo": "sexos iguales en plumaje",
+      "evidencia": [
+        "g7",
+        "g16"
+      ]
+    },
+    {
+      "rasgo": "A. m. cyanoptera, más grande que la sudamericana: ala (cuerda) 413 mm frente a 389 mm de media",
+      "evidencia": [
+        "g10",
+        "g12",
+        "g17"
+      ]
+    }
+  ],
+  "medidas": [
+    {
+      "medida": "largo_total",
+      "min": 74.2,
+      "max": 95.0,
+      "unidad": "cm",
+      "sexo": "ambos",
+      "poblacion": "la especie (Cornell no dice de dónde son los ejemplares): hembras 79.5–95.0 cm, media 84.8 (n = 13); machos 74.2–92.0 cm, media 84.1 (n = 18)",
+      "evidencia": [
+        "g6",
+        "g15",
+        "g23",
+        "g22",
+        "g28"
+      ],
+      "nota": "World Parrot Trust: 85 cm; Oiseaux-Birds: 84–89 cm; ADW: cerca de 89 cm; Rainforest Alliance: hasta 33 pulgadas (83.8 cm). Para modelar: 85 cm del pico a la punta de la cola."
+    },
+    {
+      "medida": "peso",
+      "min": 950,
+      "max": 1200,
+      "unidad": "g",
+      "sexo": "ambos",
+      "poblacion": "la especie (n = 9)",
+      "evidencia": [
+        "g6",
+        "g15",
+        "g23",
+        "g13"
+      ],
+      "nota": "World Parrot Trust: 1,060–1,123 g; Oiseaux-Birds: 900–1,490 g; el holotipo de A. m. cyanoptera (macho, Honduras) pesó 923.6 g."
+    }
+  ],
+  "medidas_una_fuente": [
+    {
+      "medida": "cuerda_alar",
+      "valor": 413.0,
+      "unidad": "mm (media; desviación estándar 14.2)",
+      "n": 9,
+      "poblacion": "A. m. cyanoptera: México, Belice, Guatemala, Honduras y Nicaragua",
+      "evidencia": [
+        "g12"
+      ],
+      "nota": "Frente a 388.7 mm (14.5; n = 22) en A. m. macao. Es el ala plegada de la muñeca a la punta, no la envergadura. Cifra leída en la imagen de la tabla; fuente primaria única."
+    },
+    {
+      "medida": "largo_de_la_maxila",
+      "valor": 69.5,
+      "unidad": "mm (media; desviación estándar 3.0)",
+      "n": 9,
+      "poblacion": "A. m. cyanoptera",
+      "evidencia": [
+        "g12"
+      ]
+    },
+    {
+      "medida": "largo_total_cyanoptera",
+      "valor": 89,
+      "unidad": "cm",
+      "poblacion": "«la subespecie centroamericana», según Wikipedia, que marca la frase con «citation needed»",
+      "evidencia": [
+        "g29"
+      ],
+      "nota": "No usar: sin fuente. Coincide con los ≈ 89 cm que ADW da para la especie (g22)."
+    }
+  ],
+  "evidencia": [
+    {
+      "id": "g1",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online (T. S. Schulenberg, ed.) · Scarlet Macaw (Ara macao): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190323015852id_/https://neotropical.birds.cornell.edu/Species-Account/nb/species/scamac1/appearance",
+      "cita": "Adult Scarlet Macaws have feathers of the head, neck, back scapulars, lesser wing coverts, greater part of tail, and under parts, including under wing-coverts with a clear scarlet vermillion color, which is deeper on under parts, and tends to deep poppy red.",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-9d47458b66.txt",
+      "nota": "Cuenta abierta de Neotropical Birds Online (Cornell), leída en la copia de Wayback de 2019 (la versión actual, Birds of the World, es de pago). Es un borrador sin autor firmado («Authors needed...»), que cita a Ridgway (1916) y Forshaw (1989)."
+    },
+    {
+      "id": "g2",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online (T. S. Schulenberg, ed.) · Scarlet Macaw (Ara macao): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190323015852id_/https://neotropical.birds.cornell.edu/Species-Account/nb/species/scamac1/appearance",
+      "cita": "The middle and proximal greater wing-coverts are orange-yellow (between chrome and deep chrome yellow), some of them, occasionally with a terminal spot of dull greenish or blue green, particullarly the South American specimens. The distal greater coverts, alula, primary coverts and remiges have an uniform dull cobalt blue and the tertials (i.e., inner secondaries) more tinged with green.",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-9d47458b66.txt"
+    },
+    {
+      "id": "g3",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online (T. S. Schulenberg, ed.) · Scarlet Macaw (Ara macao): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190323015852id_/https://neotropical.birds.cornell.edu/Species-Account/nb/species/scamac1/appearance",
+      "cita": "The maxilla has mostly a pale brownish yellow color. The mandible, tip of maxilla, and a triangular area on lower basal portion of maxilla, are black. The iris is pale yellow in adult birds and brown on immature birds. The bare skin of the head is pale flesh color or pinkish white. Legs and feet are dusky grayish or blackish (Ridgway 1916, Forshaw 1989).",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-9d47458b66.txt"
+    },
+    {
+      "id": "g4",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online (T. S. Schulenberg, ed.) · Scarlet Macaw (Ara macao): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190323015852id_/https://neotropical.birds.cornell.edu/Species-Account/nb/species/scamac1/appearance",
+      "cita": "Wiedenfeld (1994) mentioned that Scarlet Macaws from Central America (Mexico to north western Nicaragua) have some more yellow wing covert feathers with blue color in the tip and almost none or little green (Ara macao cyanoptera) and those from Central Nicaragua to Brazil have in contrast more green on the wing covert feathers (Ara macao macao).",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-9d47458b66.txt"
+    },
+    {
+      "id": "g5",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online (T. S. Schulenberg, ed.) · Scarlet Macaw (Ara macao): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190323015852id_/https://neotropical.birds.cornell.edu/Species-Account/nb/species/scamac1/appearance",
+      "cita": "Lores are large white bare patches with isolated filoplumes. The upper mandible has light ivory color and the lower mandible is dark gray to black coloration. Tarsi and toes are black or dark gray.",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-9d47458b66.txt"
+    },
+    {
+      "id": "g6",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online (T. S. Schulenberg, ed.) · Scarlet Macaw (Ara macao): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190323015852id_/https://neotropical.birds.cornell.edu/Species-Account/nb/species/scamac1/appearance",
+      "cita": "Length: Adult females range 795-950 mm, mean 848 mm (n=13). Adult males range 742-920 mm, mean 841 mm (n=18). Mass: Adults male female range 950-1,200 g. (n=9)",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-9d47458b66.txt",
+      "nota": "La cuenta no dice de qué población son los ejemplares medidos."
+    },
+    {
+      "id": "g7",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online (T. S. Schulenberg, ed.) · Scarlet Macaw (Ara macao): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190323015852id_/https://neotropical.birds.cornell.edu/Species-Account/nb/species/scamac1/appearance",
+      "cita": "The most conspicuous characters of the Scarlet Macaw and other macaws of the genus Ara are their large body size, moderate to large and curve bill, long and graduated tail feathers, sexes with the same colormorphic plumage, exposed epidermis in the facial area and loud and croaky calls",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-9d47458b66.txt"
+    },
+    {
+      "id": "g8",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online (T. S. Schulenberg, ed.) · Scarlet Macaw (Ara macao): Systematics",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190323015853id_/https://neotropical.birds.cornell.edu/Species-Account/nb/species/scamac1/systematics",
+      "cita": "The first possible subspecies historically occurred from México, through Belize, Guatemala, El Salvador, Honduras, to central Nicaragua.",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-003ede8e19.txt"
+    },
+    {
+      "id": "g9",
+      "fuente": "Cornell Lab of Ornithology · Birds of the World · Scarlet Macaw (Ara macao), introducción (Collar, Boesman, Sharpe e Iñigo-Elias, 2020)",
+      "tipo": "texto",
+      "url": "https://birdsoftheworld.org/bow/species/scamac1/cur/introduction",
+      "cita": "Comprende dos subespecies existentes que sólo han sido reconocidas recientemente, Ara macao cyanoptera del norte de Centroamérica y Ara macao macao del centro de Nicaragua a Brasil (Wiedenfeld 1994).",
+      "archivo": "sesiones/_descargas/historia/birdsoftheworld-org-df02f16957.txt",
+      "nota": "Solo la introducción es de acceso abierto; el sitio la sirve traducida al español."
+    },
+    {
+      "id": "g10",
+      "fuente": "Wiedenfeld, D. A. (1994). A new subspecies of Scarlet Macaw and its status and conservation. Ornitología Neotropical 5: 99–104",
+      "tipo": "texto",
+      "url": "https://digitalcommons.usf.edu/cgi/viewcontent.cgi?article=1046&context=ornitologia_neotropical",
+      "cita": "differs in having yellow wing covert feathers tipped with blue, but with no green band separating the yellow from the blue tip, and in being larger than South American birds.",
+      "archivo": "sesiones/_descargas/personajes/guacamaya/wiedenfeld_1994_ornitologia_neotropical_5_99.txt",
+      "nota": "El PDF de USF Digital Commons devolvió 403 a `leer` y a curl; se bajó la copia de Wayback (20261207192909). Su capa de texto trae cada palabra duplicada, así que se pasó por OCR (tesseract) y se cotejó a ojo con la imagen de la página. El PDF está junto al .txt."
+    },
+    {
+      "id": "g11",
+      "fuente": "Wiedenfeld, D. A. (1994). A new subspecies of Scarlet Macaw and its status and conservation. Ornitología Neotropical 5: 99–104",
+      "tipo": "texto",
+      "url": "https://digitalcommons.usf.edu/cgi/viewcontent.cgi?article=1046&context=ornitologia_neotropical",
+      "cita": "Although this distinction seems minor, the overall appearance of the wing of Ara macao cyanoptera is of having a red, blue, and yellow wing, with little or no green.",
+      "archivo": "sesiones/_descargas/personajes/guacamaya/wiedenfeld_1994_ornitologia_neotropical_5_99.txt"
+    },
+    {
+      "id": "g12",
+      "fuente": "Wiedenfeld, D. A. (1994). A new subspecies of Scarlet Macaw and its status and conservation. Ornitología Neotropical 5: 99–104",
+      "tipo": "texto",
+      "url": "https://digitalcommons.usf.edu/cgi/viewcontent.cgi?article=1046&context=ornitologia_neotropical",
+      "cita": "Although individuals in the sample of Ara macao cyanoptera average larger than Ara macao macao in all four measurements in Table 1, they are significantly larger only in wing chord",
+      "archivo": "sesiones/_descargas/personajes/guacamaya/wiedenfeld_1994_ornitologia_neotropical_5_99.txt",
+      "nota": "Tabla 1 (leída en la imagen de la página 101, en mm, media y desviación estándar): cuerda alar de A. m. cyanoptera 413.0 (14.2), n = 9; de A. m. macao 388.7 (14.5), n = 22. Largo de la maxila 69.5 (3.0) frente a 67.4 (3.2). Entre los nueve ejemplares de cyanoptera hay uno de Guatemala (departamento de Izabal; «Las Amates» en el original)."
+    },
+    {
+      "id": "g13",
+      "fuente": "Wiedenfeld, D. A. (1994). A new subspecies of Scarlet Macaw and its status and conservation. Ornitología Neotropical 5: 99–104",
+      "tipo": "texto",
+      "url": "https://digitalcommons.usf.edu/cgi/viewcontent.cgi?article=1046&context=ornitologia_neotropical",
+      "cita": "duras, elevation 61 m; 923.6 g mass",
+      "archivo": "sesiones/_descargas/personajes/guacamaya/wiedenfeld_1994_ornitologia_neotropical_5_99.txt",
+      "nota": "Holotipo de A. m. cyanoptera: macho adulto de Choluteca, Honduras (1962)."
+    },
+    {
+      "id": "g14",
+      "fuente": "Wiedenfeld, D. A. (1994). A new subspecies of Scarlet Macaw and its status and conservation. Ornitología Neotropical 5: 99–104",
+      "tipo": "texto",
+      "url": "https://digitalcommons.usf.edu/cgi/viewcontent.cgi?article=1046&context=ornitologia_neotropical",
+      "cita": "in the southwestern Petén region of Guatemala",
+      "archivo": "sesiones/_descargas/personajes/guacamaya/wiedenfeld_1994_ornitologia_neotropical_5_99.txt"
+    },
+    {
+      "id": "g15",
+      "fuente": "World Parrot Trust · Parrot Encyclopedia · Scarlet Macaw (Ara macao)",
+      "tipo": "texto",
+      "url": "https://www.parrots.org/encyclopedia/scarlet-macaw",
+      "cita": "Size: 85 cm (33.1 in) Weight: 1060-1123 g (37.1-39.3 oz)",
+      "archivo": "sesiones/_descargas/historia/parrots-org-f2f73dc7f1.txt"
+    },
+    {
+      "id": "g16",
+      "fuente": "World Parrot Trust · Parrot Encyclopedia · Scarlet Macaw (Ara macao)",
+      "tipo": "texto",
+      "url": "https://www.parrots.org/encyclopedia/scarlet-macaw",
+      "cita": "A.m. macao: Both adults in general red with blue lower back to tail coverts; yellow median and secondary wing coverts, sometimes tipped with green; red tail tipped with blue. Beak horn coloured on upper mandible with black on sides at base, lower grey/black. Cere bare, face white with thin feathered red stripes. Eye yellow.",
+      "archivo": "sesiones/_descargas/historia/parrots-org-f2f73dc7f1.txt"
+    },
+    {
+      "id": "g17",
+      "fuente": "World Parrot Trust · Parrot Encyclopedia · Scarlet Macaw (Ara macao)",
+      "tipo": "texto",
+      "url": "https://www.parrots.org/encyclopedia/scarlet-macaw",
+      "cita": "A.m. cyanoptera: Both adults as in macao but median and secondary wing coverts tipped with blue; larger.",
+      "archivo": "sesiones/_descargas/historia/parrots-org-f2f73dc7f1.txt"
+    },
+    {
+      "id": "g18",
+      "fuente": "World Parrot Trust · Parrot Encyclopedia · Scarlet Macaw (Ara macao)",
+      "tipo": "texto",
+      "url": "https://www.parrots.org/encyclopedia/scarlet-macaw",
+      "cita": "Immature as in adult but with shorter tail and grey eye. Beak paler grey on lower mandible.",
+      "archivo": "sesiones/_descargas/historia/parrots-org-f2f73dc7f1.txt"
+    },
+    {
+      "id": "g19",
+      "fuente": "World Parrot Trust · Parrot Encyclopedia · Scarlet Macaw (Ara macao)",
+      "tipo": "texto",
+      "url": "https://www.parrots.org/encyclopedia/scarlet-macaw",
+      "cita": "is extinct in most of Guatemala, save the Petén",
+      "archivo": "sesiones/_descargas/historia/parrots-org-f2f73dc7f1.txt"
+    },
+    {
+      "id": "g20",
+      "fuente": "World Parrot Trust · Parrot Encyclopedia · Scarlet Macaw (Ara macao)",
+      "tipo": "texto",
+      "url": "https://www.parrots.org/encyclopedia/scarlet-macaw",
+      "cita": "In Honduras, successful releases of Scarlet Macaws continue © Macaw Mountain",
+      "archivo": "sesiones/_descargas/historia/parrots-org-f2f73dc7f1.txt",
+      "nota": "Pie de foto: en Copán (de donde son las tres fotos de referencia) hay guacamayas liberadas."
+    },
+    {
+      "id": "g21",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Ara macao",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Ara_macao/",
+      "cita": "Scarlet macaws are brightly colored birds with feathers ranging in color bands from scarlet on their head and shoulders, to yellow on their back and mid wing feathers and blue on the wing tips and tail feathers. The face has short white feathers. This area surrounds the light yellow colored eyes. The long, thick beak is light on the top and dark black on the bottom. The legs and feet are also black (Aditays, 2000).",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-15bffb8c31.txt",
+      "nota": "`leer` clasifica animaldiversity.org como «no cuenta»; es el sitio del Museo de Zoología de la Universidad de Michigan."
+    },
+    {
+      "id": "g22",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Ara macao",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Ara_macao/",
+      "cita": "Body length is approximately 89 cm, with the tail comprising approximately 1/3 - 1/2 of this. Tail feathers of males may be longer than females. Also, bills of males may be slightly larger (Sick, 1993).",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-15bffb8c31.txt"
+    },
+    {
+      "id": "g23",
+      "fuente": "Oiseaux-Birds.com (Nicole Bouglouan) · Scarlet Macaw",
+      "tipo": "texto",
+      "url": "https://www.oiseaux-birds.com/card-scarlet-macaw.html",
+      "cita": "Length: 84-89 cm ; Weight: 900-1490 g",
+      "archivo": "sesiones/_descargas/historia/oiseaux-birds-com-014defaa42.txt"
+    },
+    {
+      "id": "g24",
+      "fuente": "Oiseaux-Birds.com (Nicole Bouglouan) · Scarlet Macaw",
+      "tipo": "texto",
+      "url": "https://www.oiseaux-birds.com/card-scarlet-macaw.html",
+      "cita": "Adult has mainly red plumage, except on wings, rump and tail. Rump is pale blue. On upperwing, greater and median coverts are yellow with green edges. Flight feathers are blue. Uppertail coverts are blue, and graduated tail is red, with blue-tipped feathers.",
+      "archivo": "sesiones/_descargas/historia/oiseaux-birds-com-014defaa42.txt"
+    },
+    {
+      "id": "g25",
+      "fuente": "Oiseaux-Birds.com (Nicole Bouglouan) · Scarlet Macaw",
+      "tipo": "texto",
+      "url": "https://www.oiseaux-birds.com/card-scarlet-macaw.html",
+      "cita": "On the underparts, Scarlet Macaw has red plumage. Underwing and undertail feathers are mainly darker red, with gold iridescence. Undertail coverts are blue.",
+      "archivo": "sesiones/_descargas/historia/oiseaux-birds-com-014defaa42.txt"
+    },
+    {
+      "id": "g26",
+      "fuente": "Oiseaux-Birds.com (Nicole Bouglouan) · Scarlet Macaw",
+      "tipo": "texto",
+      "url": "https://www.oiseaux-birds.com/card-scarlet-macaw.html",
+      "cita": "Head is red. We can see indistinct feathered lines on the white bare face, from base of the bill, through cheeks and around the eyes, to ear coverts. Strong, hooked bill is black, except the upper mandible which is pale grey to horn-coloured. Eyes are pale yellow. Legs and feet are dark grey to blackish.",
+      "archivo": "sesiones/_descargas/historia/oiseaux-birds-com-014defaa42.txt"
+    },
+    {
+      "id": "g27",
+      "fuente": "Oiseaux-Birds.com (Nicole Bouglouan) · Scarlet Macaw",
+      "tipo": "texto",
+      "url": "https://www.oiseaux-birds.com/card-scarlet-macaw.html",
+      "cita": "Juvenile has shorter tail than adults, and dark eyes.",
+      "archivo": "sesiones/_descargas/historia/oiseaux-birds-com-014defaa42.txt"
+    },
+    {
+      "id": "g28",
+      "fuente": "Rainforest Alliance · Species profile: Scarlet Macaw",
+      "tipo": "texto",
+      "url": "https://www.rainforest-alliance.org/species/scarlet-macaw/",
+      "cita": "the body of the scarlet macaw from beak to tail can be as long as 33 inches. This beautiful macaw has a creamy white, almost featherless face, with bright red plumage covering most of its body, wings and long tail. Brilliant blue and yellow feathers also adorn the lower wings.",
+      "archivo": "sesiones/_descargas/historia/rainforest-alliance-org-d534593f81.txt",
+      "nota": "Cálculo: 33 pulgadas = 83.8 cm."
+    },
+    {
+      "id": "g29",
+      "fuente": "Wikipedia (en) · Scarlet macaw (enciclopedia: sirve de mapa, no cuenta como fuente primaria)",
+      "tipo": "texto",
+      "url": "https://en.wikipedia.org/wiki/Scarlet_macaw",
+      "cita": "It is about 84 centimeters (33 in) long, of which more than half is the pointed, graduated tail typical of all macaws, though the scarlet macaw has a larger percentage of tail than the other large macaws.",
+      "archivo": "sesiones/_descargas/historia/en-wikipedia-org-3c97fbba26.txt"
+    },
+    {
+      "id": "g30",
+      "fuente": "Wikipedia (en) · Scarlet macaw (enciclopedia: sirve de mapa, no cuenta como fuente primaria)",
+      "tipo": "texto",
+      "url": "https://en.wikipedia.org/wiki/Scarlet_macaw",
+      "cita": "the rump and tail-covert feathers are light blue, the greater upper wing coverts are yellow, the upper sides of the flight feathers of the wings are dark blue as are the ends of the tail feathers, and the undersides of the wing and tail flight feathers are dark red with metallic gold iridescence.",
+      "archivo": "sesiones/_descargas/historia/en-wikipedia-org-3c97fbba26.txt"
+    },
+    {
+      "id": "gf1",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Scarlet_macaw_(Ara_macao_cyanopterus)_Copan.jpg",
+      "autor": "Charles J. Sharp",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/guacamaya/guacamaya_copan_perfil.jpg",
+      "se_ve": "Adulto posado, de perfil izquierdo completo, con la cola extendida en diagonal. Cabeza, cuello, pecho, vientre y hombros rojo escarlata; cara desnuda blanca alrededor del ojo y hasta el pico; maxila color hueso con la base y la punta negras, mandíbula negra. En el ala plegada: hombro rojo, luego una franja ancha amarilla (cobertoras) y, hacia atrás, azul (cobertoras mayores distales y remeras); en este ejemplar casi no se ve verde entre el amarillo y el azul. Rabadilla y cobertoras de la cola azul claro. Cola muy larga y puntiaguda, roja en el centro y azul en los lados de la base. Patas gris oscuro. A ojo sobre la foto (no es una medida): la cola es cerca de 0.6 del largo total.",
+      "lugar": "Copán, Honduras (2023)",
+      "poblacion": "Honduras (norte de Centroamérica, área de A. m. cyanoptera; el fotógrafo la rotula así). En Copán hay aves liberadas (g20): sirve para forma y color, no como registro de un ave silvestre."
+    },
+    {
+      "id": "gf2",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Scarlet_macaw_(Ara_macao_cyanopterus)_Copan_2.jpg",
+      "autor": "Charles J. Sharp",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/guacamaya/guacamaya_copan_2.jpg",
+      "se_ve": "El mismo tipo de ave posada, vista de tres cuartos desde atrás, cabeza a la derecha. Se ve el dorso del ala: cobertoras amarillas (algunas con el borde naranja rojizo y la punta azul o verde azulada), remeras azul cobalto, rabadilla azul claro y cola roja con las plumas externas azules. Cara blanca rosada con líneas finas de plumitas; ojo amarillo pálido; maxila color hueso, mandíbula negra; patas gris negruzco.",
+      "lugar": "Copán, Honduras (2023)",
+      "poblacion": "Honduras; ver gf1"
+    },
+    {
+      "id": "gf3",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Scarlet_macaw_(Ara_macao_cyanopterus)_head_Copan.jpg",
+      "autor": "Charles J. Sharp",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/guacamaya/guacamaya_copan_cabeza.jpg",
+      "se_ve": "Acercamiento de cabeza y hombro, de perfil derecho. Piel de la cara desnuda, blanca rosada y arrugada, desde la base del pico hasta detrás del ojo; iris amarillo pálido con pupila negra. Maxila grande, ganchuda, color hueso (aquí sucia), con un triángulo negro en la base y la punta oscura; mandíbula negra. Frente, coronilla, nuca y cuello rojo escarlata. En el ala: cobertoras amarillas y, en varias, una franja verde entre el amarillo y la punta azul.",
+      "lugar": "Copán, Honduras (2023)",
+      "poblacion": "Honduras; ver gf1. Este ejemplar sí muestra algo de verde entre el amarillo y el azul."
+    }
+  ],
+  "no_verificado": [
+    "Envergadura: ninguna de las fuentes fiables leídas la da (en la web circulan 90, 100–120 y 112–120 cm, sin origen). No afirmar una cifra.",
+    "Largo de la cola en centímetros: ninguna fuente. La proporción tampoco cuadra entre fuentes (ADW: de 1/3 a 1/2 del largo; Wikipedia: más de la mitad); en la foto de perfil mide ≈ 0.6 del largo total, a ojo.",
+    "Largo total y peso propios de A. m. cyanoptera: solo se sabe que es más grande (ala y pico); los 89 cm de Wikipedia no tienen fuente.",
+    "De qué población son los 31 ejemplares medidos por Cornell (742–950 mm).",
+    "Medidas tomadas a guacamayas de Guatemala: solo un ejemplar de Izabal entra en la muestra de Wiedenfeld; no hay cifras por país.",
+    "Cuánto verde llevan las cobertoras: Wiedenfeld dice «poco o nada» en cyanoptera, pero una de las fotos de Copán (aves liberadas) muestra una franja verde en varias plumas. Dibujar amarillo con punta azul; el verde, si acaso, mínimo.",
+    "Que el macho tenga la cola y el pico algo más largos (ADW, citando a Sick 1993): una sola fuente y dicho como posibilidad; Wiedenfeld no halló diferencias significativas entre sexos.",
+    "Las páginas de WCS Guatemala y de FWS sobre la guacamaya no se pudieron leer (404 o conexión rechazada); eBird bloquea a `leer` (Anubis) y la cuenta completa de Birds of the World es de pago."
+  ],
+  "notas_de_verificacion": [
+    "Guatemala está en el área histórica de A. m. cyanoptera (g8, g9); hoy sobrevive en Petén (g14, g19).",
+    "Las tres fotos son de Copán, Honduras, donde hay aves liberadas (g20): se usan para forma y color. En Commons no apareció un perfil con licencia libre de una guacamaya silvestre de Petén.",
+    "Wiedenfeld (1994) es la fuente primaria de la subespecie; Cornell y World Parrot Trust lo repiten, así que para «punta azul sin verde» y «más grande» el origen es uno solo, confirmado por dos compiladores.",
+    "Las citas se extrajeron del texto guardado; solo se unieron los saltos de renglón (y, en el OCR de Wiedenfeld, las palabras partidas con guion al final del renglón)."
+  ],
+  "estado": "verificada"
+}

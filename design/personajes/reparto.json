@@ -396,6 +396,22 @@
    ]
   },
   {
+   "tipo": "guacamaya",
+   "grupo": "animal",
+   "cuando": "una guacamaya roja posada, que camina o vuela: la selva de Petén, el ave en peligro, el tráfico de fauna",
+   "alto_m": 0.6,
+   "contiene": [
+    "rojo escarlata con la cara desnuda blanca",
+    "franja amarilla y remeras azul cobalto en el ala",
+    "rabadilla azul claro",
+    "cola muy larga, roja con puntas azules",
+    "pico hueso y negro"
+   ],
+   "traje": "guacamaya",
+   "titulo": "Guacamaya roja (Ara macao cyanoptera)",
+   "estado": "verificada"
+  },
+  {
    "tipo": "jaguar",
    "grupo": "animal",
    "cuando": "un jaguar adulto que camina, trota, bebe o está echado: la selva de Petén, un área protegida, la fauna en peligro",
@@ -423,6 +439,22 @@
    ]
   },
   {
+   "tipo": "pavo_ocelado",
+   "grupo": "animal",
+   "cuando": "un pavo ocelado macho que camina o picotea: Petén y Tikal, la fauna que solo vive en la península de Yucatán",
+   "alto_m": 0.98,
+   "contiene": [
+    "cabeza y cuello azul celeste con nódulos naranja y rojos",
+    "cuerpo verde bronce de escamas con filete dorado",
+    "panel cobre y remeras barradas en el ala",
+    "cola gris azulada con ocelos azules y punta dorada",
+    "patas rojas"
+   ],
+   "traje": "pavo_ocelado",
+   "titulo": "Pavo ocelado (Meleagris ocellata)",
+   "estado": "verificada"
+  },
+  {
    "tipo": "perro",
    "grupo": "animal",
    "cuando": "un perro mediano de calle (un chucho): el barrio, el pueblo, la casa; camina, trota, come o está echado",
@@ -433,6 +465,38 @@
     "cola hacia arriba",
     "color por instancia"
    ]
+  },
+  {
+   "tipo": "tapir",
+   "grupo": "animal",
+   "cuando": "un tapir o danta que camina, come o está echado: la selva maya, las áreas protegidas, la fauna en peligro",
+   "alto_m": 1.32,
+   "contiene": [
+    "cuerpo de barril de grupa alta, pardo oscuro",
+    "trompa corta curvada hacia abajo",
+    "orejas ovaladas con la punta blanca",
+    "mejillas y garganta crema",
+    "cola de muñón"
+   ],
+   "traje": "tapir",
+   "titulo": "Tapir centroamericano o danta (Tapirus bairdii)",
+   "estado": "verificada"
+  },
+  {
+   "tipo": "tucan",
+   "grupo": "animal",
+   "cuando": "un tucán real posado, que come o vuela: la selva, la biodiversidad, el ave que todos reconocen",
+   "alto_m": 0.47,
+   "contiene": [
+    "pico grande verde, naranja, celeste y rojo granate",
+    "babero amarillo vivo",
+    "cuerpo, alas y cola negros",
+    "rabadilla blanca y cobertoras rojas bajo la cola",
+    "patas azul grisáceo"
+   ],
+   "traje": "tucan",
+   "titulo": "Tucán real o tucán pico iris (Ramphastos sulfuratus)",
+   "estado": "verificada"
   },
   {
    "tipo": "vaca",

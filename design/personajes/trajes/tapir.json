@@ -1,0 +1,665 @@
+{
+  "id": "tapir",
+  "titulo": "Tapir centroamericano o danta (Tapirus bairdii)",
+  "grupo": "fauna",
+  "periodo": "actual",
+  "quien": "animal",
+  "uso": "silvestre",
+  "especie": "Tapirus bairdii",
+  "alcance": "Forma, medidas y pelaje de la especie entera, que es mesoamericana (del sur de México al noroeste de Colombia): las fuentes no separan subespecies ni poblaciones, así que las cifras valen para Guatemala. Ninguna fuente consultada publica medidas tomadas a tapires de Guatemala; la fuente guatemalteca (USAC) repite las de las guías de campo.",
+  "piezas": [
+    {
+      "pieza": "cuerpo",
+      "descripcion": "Macizo y en forma de barril: redondeado atrás y más estrecho hacia adelante, muy musculoso, de cuello corto y grupa alta. Es el mamífero terrestre nativo más grande del Neotrópico; «del tamaño de un burro pequeño».",
+      "colores": [],
+      "motivos": [],
+      "evidencia": [
+        "a11",
+        "a21",
+        "a6",
+        "a3",
+        "af1",
+        "af4"
+      ]
+    },
+    {
+      "pieza": "trompa",
+      "descripcion": "El hocico y el labio superior se alargan en una trompa (probóscide) corta, carnosa y flexible, curvada hacia abajo, con las fosas nasales en la punta. Es corta: se mueve mucho pero casi no se estira.",
+      "colores": [
+        {
+          "donde": "trompa",
+          "color": "pardo oscuro a negruzco, como la frente"
+        },
+        {
+          "donde": "labios",
+          "color": "blanco (reborde)"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "a3",
+        "a7",
+        "a13",
+        "a22",
+        "a25",
+        "a27",
+        "a1",
+        "af1",
+        "af2"
+      ]
+    },
+    {
+      "pieza": "orejas",
+      "descripcion": "Grandes, ovaladas o redondeadas, erguidas y poco móviles; oscuras con el borde de la punta blanco.",
+      "colores": [
+        {
+          "donde": "pabellón",
+          "color": "pardo oscuro a negruzco"
+        },
+        {
+          "donde": "borde de la punta",
+          "color": "blanco"
+        }
+      ],
+      "motivos": [
+        "ribete blanco en el borde de la oreja"
+      ],
+      "evidencia": [
+        "a1",
+        "a4",
+        "a7",
+        "a14",
+        "a20",
+        "af2",
+        "af3"
+      ]
+    },
+    {
+      "pieza": "cara_y_garganta",
+      "descripcion": "Marca clara, color crema o gris amarillento, en las mejillas y la garganta (a veces baja hasta el pecho); una mancha oscura en cada mejilla, detrás y debajo del ojo. Ojos pequeños, a ras del costado de la cabeza.",
+      "colores": [
+        {
+          "donde": "mejillas y garganta",
+          "color": "crema / gris amarillento claro"
+        },
+        {
+          "donde": "mancha de la mejilla (detrás y debajo del ojo)",
+          "color": "oscuro"
+        },
+        {
+          "donde": "frente, coronilla y hocico",
+          "color": "pardo oscuro"
+        }
+      ],
+      "motivos": [
+        "mancha oscura en la mejilla"
+      ],
+      "evidencia": [
+        "a7",
+        "a15",
+        "a20",
+        "a1",
+        "a24",
+        "a4",
+        "af1",
+        "af2",
+        "af3"
+      ]
+    },
+    {
+      "pieza": "pelaje",
+      "descripcion": "Pelo corto, ralo y cerdoso («como de cerdo») sobre una piel gruesa. Adulto de color uniforme: pardo oscuro o pardo grisáceo (una fuente: de pardo oscuro a pardo rojizo) arriba, más pálido por debajo. Sin rayas ni manchas en el adulto.",
+      "colores": [
+        {
+          "donde": "lomo, flancos y patas",
+          "color": "pardo oscuro a pardo grisáceo"
+        },
+        {
+          "donde": "partes inferiores",
+          "color": "más pálido"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "a1",
+        "a7",
+        "a19",
+        "a15",
+        "a24",
+        "af1",
+        "af4"
+      ]
+    },
+    {
+      "pieza": "crin",
+      "descripcion": "Una crin larga y angosta de pelo corto y erizado, de la coronilla a la nuca, que no siempre se nota; sin cresta en el cuello (la cresta es del tapir amazónico, no de este).",
+      "colores": [
+        {
+          "donde": "crin",
+          "color": "pardo oscuro a negruzco, como el lomo"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "a3",
+        "a15",
+        "a21",
+        "af3"
+      ]
+    },
+    {
+      "pieza": "patas",
+      "descripcion": "Cortas y fuertes (una fuente las llama cortas y esbeltas, otra robustas). Cuatro dedos en cada pata delantera (tres principales y uno externo más pequeño) y tres en cada trasera, cada dedo con su pezuña.",
+      "colores": [
+        {
+          "donde": "patas",
+          "color": "pardo oscuro, como el cuerpo"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "a3",
+        "a4",
+        "a12",
+        "a21",
+        "af1",
+        "af4"
+      ]
+    },
+    {
+      "pieza": "cola",
+      "descripcion": "Muy corta, un muñón que casi no se ve.",
+      "colores": [
+        {
+          "donde": "cola",
+          "color": "pardo oscuro, como el cuerpo"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "a2",
+        "a6",
+        "a7",
+        "a12",
+        "a18"
+      ]
+    },
+    {
+      "pieza": "cria",
+      "descripcion": "La cría no es de un solo color: pelaje pardo rojizo con rayas y manchas blancas en hileras a lo largo del cuerpo y manchas en las patas, que la camuflan; las pierde al crecer. Orejas ya con el borde blanco.",
+      "colores": [
+        {
+          "donde": "fondo",
+          "color": "pardo rojizo"
+        },
+        {
+          "donde": "rayas y manchas",
+          "color": "blanco / blanquecino"
+        }
+      ],
+      "motivos": [
+        "rayas discontinuas en hileras horizontales",
+        "manchas en las patas"
+      ],
+      "evidencia": [
+        "a19",
+        "a24",
+        "a16",
+        "af4",
+        "af5"
+      ]
+    }
+  ],
+  "proporciones": [
+    {
+      "rasgo": "cuerpo de barril, grupa alta, cuello y patas cortos",
+      "evidencia": [
+        "a11",
+        "a12",
+        "a21",
+        "af1"
+      ]
+    },
+    {
+      "rasgo": "altura a la cruz ≈ la mitad del largo cabeza–cuerpo (cálculo con HMW: 120 / 200–230 = 0.52–0.60)",
+      "evidencia": [
+        "a6",
+        "af1"
+      ]
+    },
+    {
+      "rasgo": "trompa corta que rebasa el labio inferior; no cuelga como la de un elefante",
+      "evidencia": [
+        "a3",
+        "a13",
+        "a22",
+        "af1"
+      ]
+    },
+    {
+      "rasgo": "cola de muñón: menos de 10 cm en un cuerpo de 2 m",
+      "evidencia": [
+        "a6",
+        "a10"
+      ]
+    }
+  ],
+  "medidas": [
+    {
+      "medida": "largo_cabeza_cuerpo",
+      "min": 200,
+      "max": 230,
+      "unidad": "cm",
+      "sexo": "ambos",
+      "poblacion": "toda la especie (Mesoamérica y noroeste de Colombia)",
+      "evidencia": [
+        "a6",
+        "a10",
+        "a18",
+        "a26"
+      ],
+      "nota": "HMW y el zoológico de San Diego dan 200–230 cm (misma cifra de origen: Medici 2011); Ultimate Ungulate, 198–202 cm; la USAC, «dos metros de largo»."
+    },
+    {
+      "medida": "largo_cabeza_cuerpo",
+      "min": 180,
+      "max": 250,
+      "unidad": "cm",
+      "sexo": "ambos",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "a2",
+        "a23"
+      ],
+      "nota": "Rango más ancho de ADW; National Geographic da 5–8 pies (152–244 cm) sin decir si incluye la cola."
+    },
+    {
+      "medida": "largo_cola",
+      "min": 5,
+      "max": 13,
+      "unidad": "cm",
+      "sexo": "ambos",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "a2",
+        "a18",
+        "a6",
+        "a10"
+      ],
+      "nota": "ADW: 5–13 cm; Ultimate Ungulate: 7–13 cm; HMW y San Diego: menos de 10 cm."
+    },
+    {
+      "medida": "altura_a_la_cruz",
+      "valor": 120,
+      "unidad": "cm (aproximadamente, en adultos; tope del rango)",
+      "sexo": "ambos",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "a6",
+        "a10",
+        "a18",
+        "a2"
+      ],
+      "nota": "HMW y San Diego: aprox. 120 cm; Ultimate Ungulate: hasta 120 cm; ADW da un rango de 73 a 120 cm. La USAC dice «un metro» de alto, pero medido en la grupa (a26)."
+    },
+    {
+      "medida": "peso",
+      "min": 150,
+      "max": 300,
+      "unidad": "kg",
+      "sexo": "ambos",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "a1",
+        "a23",
+        "a26"
+      ],
+      "nota": "ADW: 150–300 kg; National Geographic: 330–660 libras (150–299 kg); USAC: 150–350 kg."
+    },
+    {
+      "medida": "peso",
+      "min": 250,
+      "max": 350,
+      "unidad": "kg",
+      "sexo": "ambos",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "a6",
+        "a10",
+        "a18"
+      ],
+      "nota": "HMW y San Diego: 250–350 kg (misma cifra de origen); Ultimate Ungulate: 240–400 kg. Las fuentes no coinciden en el piso (150 o 250 kg) ni en el techo (300, 350 o 400 kg): el rango que todas admiten es 250–300 kg."
+    }
+  ],
+  "medidas_una_fuente": [
+    {
+      "medida": "peso_al_nacer",
+      "valor": 9.4,
+      "unidad": "kg",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "a5"
+      ]
+    },
+    {
+      "medida": "dimorfismo_sexual",
+      "valor": "los machos, apenas más pequeños que las hembras",
+      "unidad": "comparación (no es una medida)",
+      "poblacion": "tapires en general (no solo esta especie)",
+      "evidencia": [
+        "a17"
+      ],
+      "nota": "ADW marca «sexes alike». Para modelar: macho y hembra iguales."
+    },
+    {
+      "medida": "alto_en_la_grupa",
+      "valor": 100,
+      "unidad": "cm («un metro»)",
+      "poblacion": "la especie, según la USAC (Guatemala), que cita a Emmons (1990) y Reid (1997)",
+      "evidencia": [
+        "a26"
+      ]
+    }
+  ],
+  "evidencia": [
+    {
+      "id": "a1",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Tapirus bairdii",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Tapirus_bairdii/",
+      "cita": "Baird’s tapirs typically weigh between 150 to 300 kilograms. They are dark brown to reddish brown above and paler below with white fringes around their large ears, white lips, and sometimes a white patch on the throat and chest. Their fur is bristly and “piglike.”",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-8d9c615cbb.txt",
+      "nota": "`leer` clasifica animaldiversity.org como «no cuenta»; es el sitio del Museo de Zoología de la Universidad de Michigan y se usa como fuente académica."
+    },
+    {
+      "id": "a2",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Tapirus bairdii",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Tapirus_bairdii/",
+      "cita": "Body measurements are as follows: head and body length - 180 to 250 cm, tail length - 5 to 13 cm, shoulder height - 73 to 120 cm.",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-8d9c615cbb.txt"
+    },
+    {
+      "id": "a3",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Tapirus bairdii",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Tapirus_bairdii/",
+      "cita": "Baird’s tapirs are well muscled. A long, narrow mane is present but is not always conspicuous. Tapirs have short, slender legs, making them well adapted to rapid movement through underbrush. The snout and upper lips are projected forwards to form a short, fleshy proboscis, which is used for finding food and for detecting tactile stimuli.",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-8d9c615cbb.txt"
+    },
+    {
+      "id": "a4",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Tapirus bairdii",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Tapirus_bairdii/",
+      "cita": "Their eyes are small and flush with the side of their head while their ears are large, erect, oval, and not very mobile. The forefoot has three main digits and one smaller one while the hind foot has only three digits.",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-8d9c615cbb.txt"
+    },
+    {
+      "id": "a5",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Tapirus bairdii",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Tapirus_bairdii/",
+      "cita": "Litter size is one with an average birth mass of 9.4 kg.",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-8d9c615cbb.txt"
+    },
+    {
+      "id": "a6",
+      "fuente": "Handbook of the Mammals of the World, vol. 2 (Wilson y Mittermeier, eds., 2011), ficha «Tapirus bairdii» (familia Tapiridae, por P. Medici) · Plazi / Biodiversity Literature Repository (Zenodo)",
+      "tipo": "texto",
+      "url": "https://zenodo.org/records/5721171",
+      "cita": "Head-body 200-230 cm, tail less than 10 cm, shoulder height in adults approximately 120 cm; weight 250-350 kg. The Central American Tapir is the largest of the three Latin American species and is the largest terrestrial mammal found in the Neotropics.",
+      "archivo": "sesiones/_descargas/historia/zenodo-org-832a6bc189.txt"
+    },
+    {
+      "id": "a7",
+      "fuente": "Handbook of the Mammals of the World, vol. 2 (Wilson y Mittermeier, eds., 2011), ficha «Tapirus bairdii» (familia Tapiridae, por P. Medici) · Plazi / Biodiversity Literature Repository (Zenodo)",
+      "tipo": "texto",
+      "url": "https://zenodo.org/records/5721171",
+      "cita": "The Central American Tapir is dark brown or grayish-brown and has a distinctive cream-colored marking on its face and throat and a dark spot on each cheek, behind and below the eye. The edges of the ears are white. Like the other species of tapir, they have small stubby tails and a long, flexible proboscis.",
+      "archivo": "sesiones/_descargas/historia/zenodo-org-832a6bc189.txt"
+    },
+    {
+      "id": "a8",
+      "fuente": "Handbook of the Mammals of the World, vol. 2 (Wilson y Mittermeier, eds., 2011), ficha «Tapirus bairdii» (familia Tapiridae, por P. Medici) · Plazi / Biodiversity Literature Repository (Zenodo)",
+      "tipo": "texto",
+      "url": "https://zenodo.org/records/5721171",
+      "cita": "the current overall population estimate for this species is approximately 5000 mature individuals (Mexico, 1000; Belize, no current estimates; Guatemala, 1000; Honduras, 500; Nicaragua, 500; Costa Rica, 1000; Panama, 1000; Colombia, 250).",
+      "archivo": "sesiones/_descargas/historia/zenodo-org-832a6bc189.txt"
+    },
+    {
+      "id": "a9",
+      "fuente": "Handbook of the Mammals of the World, vol. 2 (Wilson y Mittermeier, eds., 2011), ficha «Tapirus bairdii» (familia Tapiridae, por P. Medici) · Plazi / Biodiversity Literature Repository (Zenodo)",
+      "tipo": "texto",
+      "url": "https://zenodo.org/records/5721171",
+      "cita": "In Guatemala, the Maya and Sierra de las Minas Biosphere Reserves could hold several hundred more individuals",
+      "archivo": "sesiones/_descargas/historia/zenodo-org-832a6bc189.txt"
+    },
+    {
+      "id": "a10",
+      "fuente": "San Diego Zoo Wildlife Alliance Library · Tapirs (Tapirus spp.) Fact Sheet: Physical Characteristics",
+      "tipo": "texto",
+      "url": "https://ielc.libguides.com/sdzg/factsheets/tapirs/characteristics",
+      "cita": "Attribute Lowland Tapir Central Am. Tapir Mountain Tapir Malayan Tapir Head-body length 191-242 cm (75-95 in) 200-230 cm (79-91 in) 180-200 cm (71-79 in) 250-300 cm (98-118 in) Shoulder height males: 83-118 cm (33-46 in) females: 83-113 cm (33-44 in) approx. 120 cm (47 in) 80-90 cm (31-35 in) 100-130 cm (39-51 in) Tail length less than 10 cm (4 in) Weight 180-300 kg (397-661 lb) 250-350 kg (551-772 lb)",
+      "archivo": "sesiones/_descargas/historia/ielc-libguides-com-0151c2324e.txt",
+      "nota": "Tabla de cuatro especies leída por filas: la segunda columna es el tapir centroamericano (200-230 cm; aprox. 120 cm; 250-350 kg). La hoja declara «Data source: Medici (2011)», el mismo autor de la ficha de HMW: no es una medición independiente de a6."
+    },
+    {
+      "id": "a11",
+      "fuente": "San Diego Zoo Wildlife Alliance Library · Tapirs (Tapirus spp.) Fact Sheet: Physical Characteristics",
+      "tipo": "texto",
+      "url": "https://ielc.libguides.com/sdzg/factsheets/tapirs/characteristics",
+      "cita": "Massive, barrel-shaped body – rounded in back, tapering in front",
+      "archivo": "sesiones/_descargas/historia/ielc-libguides-com-0151c2324e.txt"
+    },
+    {
+      "id": "a12",
+      "fuente": "San Diego Zoo Wildlife Alliance Library · Tapirs (Tapirus spp.) Fact Sheet: Physical Characteristics",
+      "tipo": "texto",
+      "url": "https://ielc.libguides.com/sdzg/factsheets/tapirs/characteristics",
+      "cita": "Short legs, neck and tail Four toes on each front foot. (outer toe is vestigial) Three toes on each back foot. Each toe has a long hoof.",
+      "archivo": "sesiones/_descargas/historia/ielc-libguides-com-0151c2324e.txt"
+    },
+    {
+      "id": "a13",
+      "fuente": "San Diego Zoo Wildlife Alliance Library · Tapirs (Tapirus spp.) Fact Sheet: Physical Characteristics",
+      "tipo": "texto",
+      "url": "https://ielc.libguides.com/sdzg/factsheets/tapirs/characteristics",
+      "cita": "Distinctive, flexible proboscis-like nose/snout Formed from tissues of upper lip and nose Muscle arrangement enables complex movement, but only minimal elongation",
+      "archivo": "sesiones/_descargas/historia/ielc-libguides-com-0151c2324e.txt"
+    },
+    {
+      "id": "a14",
+      "fuente": "San Diego Zoo Wildlife Alliance Library · Tapirs (Tapirus spp.) Fact Sheet: Physical Characteristics",
+      "tipo": "texto",
+      "url": "https://ielc.libguides.com/sdzg/factsheets/tapirs/characteristics",
+      "cita": "Ears short and round; tips with white border (Cozzuol et al. 2013)",
+      "archivo": "sesiones/_descargas/historia/ielc-libguides-com-0151c2324e.txt"
+    },
+    {
+      "id": "a15",
+      "fuente": "San Diego Zoo Wildlife Alliance Library · Tapirs (Tapirus spp.) Fact Sheet: Physical Characteristics",
+      "tipo": "texto",
+      "url": "https://ielc.libguides.com/sdzg/factsheets/tapirs/characteristics",
+      "cita": "Baird’s Tapir Brown Cream-colored markings on face and throat Dark spot on each cheek, behind and below the eye Brush-like mane",
+      "archivo": "sesiones/_descargas/historia/ielc-libguides-com-0151c2324e.txt"
+    },
+    {
+      "id": "a16",
+      "fuente": "San Diego Zoo Wildlife Alliance Library · Tapirs (Tapirus spp.) Fact Sheet: Physical Characteristics",
+      "tipo": "texto",
+      "url": "https://ielc.libguides.com/sdzg/factsheets/tapirs/characteristics",
+      "cita": "Baby tapirs reddish-brown with white striped/spotted coats (good camouflage)",
+      "archivo": "sesiones/_descargas/historia/ielc-libguides-com-0151c2324e.txt",
+      "nota": "Dicho de los tapires en general (todas las especies)."
+    },
+    {
+      "id": "a17",
+      "fuente": "San Diego Zoo Wildlife Alliance Library · Tapirs (Tapirus spp.) Fact Sheet: Physical Characteristics",
+      "tipo": "texto",
+      "url": "https://ielc.libguides.com/sdzg/factsheets/tapirs/characteristics",
+      "cita": "Males slightly smaller than females",
+      "archivo": "sesiones/_descargas/historia/ielc-libguides-com-0151c2324e.txt",
+      "nota": "Dicho de los tapires en general."
+    },
+    {
+      "id": "a18",
+      "fuente": "Ultimate Ungulate (Brent Huffman) · Tapirus bairdii, con datos de Eisenberg, Groves y MacKinnon (1990, Grzimek's Encyclopedia of Mammals)",
+      "tipo": "texto",
+      "url": "https://ultimateungulate.com/Perissodactyla/Tapirus_bairdii.html",
+      "cita": "Body Length: 198-202 cm / 6.5-6.7 ft. Shoulder Height: up to 120 cm / 4 ft. Tail Length: 7-13 cm / 3-5 in. Weight: 240-400 kg / 525-880 lb.",
+      "archivo": "sesiones/_descargas/historia/ultimateungulate-com-24b1bbaf4b.txt"
+    },
+    {
+      "id": "a19",
+      "fuente": "Ultimate Ungulate (Brent Huffman) · Tapirus bairdii, con datos de Eisenberg, Groves y MacKinnon (1990, Grzimek's Encyclopedia of Mammals)",
+      "tipo": "texto",
+      "url": "https://ultimateungulate.com/Perissodactyla/Tapirus_bairdii.html",
+      "cita": "The thick hide is covered with a short, bristly-haired, dark brown coat. Young animals have a reddish-brown coat brightly marked with white streaks and spots.",
+      "archivo": "sesiones/_descargas/historia/ultimateungulate-com-24b1bbaf4b.txt"
+    },
+    {
+      "id": "a20",
+      "fuente": "Ultimate Ungulate (Brent Huffman) · Tapirus bairdii, con datos de Eisenberg, Groves y MacKinnon (1990, Grzimek's Encyclopedia of Mammals)",
+      "tipo": "texto",
+      "url": "https://ultimateungulate.com/Perissodactyla/Tapirus_bairdii.html",
+      "cita": "The throat and cheeks are a light grayish-yellow, and there is usually a dark spot situated below and behind the eye. The edges of the rounded ears are white.",
+      "archivo": "sesiones/_descargas/historia/ultimateungulate-com-24b1bbaf4b.txt"
+    },
+    {
+      "id": "a21",
+      "fuente": "Ultimate Ungulate (Brent Huffman) · Tapirus bairdii, con datos de Eisenberg, Groves y MacKinnon (1990, Grzimek's Encyclopedia of Mammals)",
+      "tipo": "texto",
+      "url": "https://ultimateungulate.com/Perissodactyla/Tapirus_bairdii.html",
+      "cita": "Baird's tapir is the largest and heaviest of the New World tapir species, with a barrel-shaped body and stocky legs. There is no crest on the neck.",
+      "archivo": "sesiones/_descargas/historia/ultimateungulate-com-24b1bbaf4b.txt"
+    },
+    {
+      "id": "a22",
+      "fuente": "Ultimate Ungulate (Brent Huffman) · Tapirus bairdii, con datos de Eisenberg, Groves y MacKinnon (1990, Grzimek's Encyclopedia of Mammals)",
+      "tipo": "texto",
+      "url": "https://ultimateungulate.com/Perissodactyla/Tapirus_bairdii.html",
+      "cita": "The most noticable feature of the tapir is its prehensile nose, which looks and functions like a shortened version of an elephant's trunk.",
+      "archivo": "sesiones/_descargas/historia/ultimateungulate-com-24b1bbaf4b.txt"
+    },
+    {
+      "id": "a23",
+      "fuente": "National Geographic · Baird's tapir",
+      "tipo": "texto",
+      "url": "https://www.nationalgeographic.com/animals/mammals/facts/baird-s-tapir",
+      "cita": "Size: Five to eight feet Weight: 330 to 660 pounds",
+      "archivo": "sesiones/_descargas/historia/nationalgeographic-com-c353b327cf.txt",
+      "nota": "Cálculo: 5–8 pies = 152–244 cm; 330–660 libras = 150–299 kg. No dice si el largo incluye la cola."
+    },
+    {
+      "id": "a24",
+      "fuente": "National Geographic · Baird's tapir",
+      "tipo": "texto",
+      "url": "https://www.nationalgeographic.com/animals/mammals/facts/baird-s-tapir",
+      "cita": "While adults have dark brown fur with white patches under their muzzle, baby Baird’s tapirs are covered in stripes and spots like a cross between a fawn and a piglet.",
+      "archivo": "sesiones/_descargas/historia/nationalgeographic-com-c353b327cf.txt"
+    },
+    {
+      "id": "a25",
+      "fuente": "National Geographic · Baird's tapir",
+      "tipo": "texto",
+      "url": "https://www.nationalgeographic.com/animals/mammals/facts/baird-s-tapir",
+      "cita": "Like all tapirs, this species has a prominent proboscis, or tube-like nose.",
+      "archivo": "sesiones/_descargas/historia/nationalgeographic-com-c353b327cf.txt"
+    },
+    {
+      "id": "a26",
+      "fuente": "Universidad de San Carlos de Guatemala, Dirección General de Investigación (DIGI) · García et al. (2009), «El tapir centroamericano (Tapirus bairdii) como herramienta para el fortalecimiento del Sistema Guatemalteco de Áreas Protegidas», informe final",
+      "tipo": "texto",
+      "url": "https://digi.usac.edu.gt/bvirtual/informes/puirna/INF-2009-052.pdf",
+      "cita": "de alto medido a la altura de la grupa, y puede llegar a pesar entre 150 y 350 kilogramos (Emmons, 1990; Reid, 1997).",
+      "archivo": "sesiones/_descargas/historia/digi-usac-edu-gt-48b7778b82.txt",
+      "nota": "La oración completa empieza «Su cuerpo puede alcanzar los dos metros de largo por un metro»; en el texto extraído del PDF se intercala ahí el número de página («un metro 3 de alto»), por eso la cita arranca después. Fuente guatemalteca (USAC), que a su vez cita las guías de Emmons (1990) y Reid (1997)."
+    },
+    {
+      "id": "a27",
+      "fuente": "Universidad de San Carlos de Guatemala, Dirección General de Investigación (DIGI) · García et al. (2009), «El tapir centroamericano (Tapirus bairdii) como herramienta para el fortalecimiento del Sistema Guatemalteco de Áreas Protegidas», informe final",
+      "tipo": "texto",
+      "url": "https://digi.usac.edu.gt/bvirtual/informes/puirna/INF-2009-052.pdf",
+      "cita": "Posee el labio superior elongado en forma de proboscis.",
+      "archivo": "sesiones/_descargas/historia/digi-usac-edu-gt-48b7778b82.txt"
+    },
+    {
+      "id": "af1",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Tapir_in_Costa_Rica.jpg",
+      "autor": "zielwasser",
+      "licencia": "CC BY-SA 3.0",
+      "archivo": "sesiones/_descargas/personajes/tapir/tapir_corcovado_perfil.jpg",
+      "se_ve": "Adulto silvestre de perfil izquierdo completo, de pie en el bosque (foto de cámara trampa o de cerca). Cuerpo de barril, macizo, con el lomo arqueado y la grupa alta y redonda; cuello corto y grueso; cabeza larga que termina en una trompa corta, carnosa y curvada hacia abajo que sobresale del labio inferior. Oreja ovalada, erguida y oscura, con el borde claro apenas visible. Pelaje corto, gris pardo oscuro uniforme en lomo, flancos y patas; mejillas, garganta y pecho de un gris crema mucho más claro, con el límite bien marcado detrás de la mejilla. Ojo pequeño. Patas cortas y fuertes; la cola no se distingue. A ojo sobre la foto (no es una medida): la altura a la cruz es cerca de la mitad del largo cabeza–cuerpo.",
+      "lugar": "Parque Nacional Corcovado, península de Osa, Costa Rica (2014)",
+      "poblacion": "Silvestre, Costa Rica (misma especie que en Guatemala; no hay subespecies reconocidas en las fuentes consultadas)"
+    },
+    {
+      "id": "af2",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Baird%E2%80%99s_tapir.jpg",
+      "autor": "Paul10011993",
+      "licencia": "CC0",
+      "archivo": "sesiones/_descargas/personajes/tapir/tapir_corcovado_cc0.jpg",
+      "se_ve": "Acercamiento de la cabeza de perfil izquierdo. Las dos orejas, redondeadas y oscuras, llevan un borde blanco nítido en la punta. Frente y hocico gris pardo oscuro; mejilla y garganta gris claro; una mancha oscura pequeña en la mejilla, debajo y detrás del ojo. Trompa corta y oscura, con las fosas nasales en la punta y un reborde blanquecino en el labio. Ojo pequeño y oscuro.",
+      "lugar": "Parque Nacional Corcovado, Costa Rica (2026)",
+      "poblacion": "Silvestre, Costa Rica"
+    },
+    {
+      "id": "af3",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Baird%27s_Tapir_(Tapirus_bairdii)_(6788725593).jpg",
+      "autor": "Bernard DUPONT",
+      "licencia": "CC BY-SA 2.0",
+      "archivo": "sesiones/_descargas/personajes/tapir/tapir_belize_zoo_2008.jpg",
+      "se_ve": "Adulto de pie en el agua, visto de tres cuartos desde arriba. Orejas erguidas, oscuras, con el borde superior blanco. Coronilla y nuca casi negras, con una franja de pelo corto y erizado (la crin) entre las orejas; mejillas, garganta y lados del hocico crema pardusco; punta de la trompa negra con el labio bordeado de blanco. Cuerpo gris negruzco. No es de perfil: sirve para la cara, las orejas y la crin.",
+      "lugar": "The Belize Zoo, Belice (2008)",
+      "poblacion": "Mesoamérica (Belice), en cautiverio"
+    },
+    {
+      "id": "af4",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Baird%27s_tapir_mother_with_baby_(92151).jpg",
+      "autor": "Rhododendrites",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/tapir/tapir_madre_y_cria_alajuela.jpg",
+      "se_ve": "Hembra adulta de perfil derecho completo junto a su cría, en un sendero del bosque lluvioso. La adulta: cuerpo de barril gris pardo, grupa alta, patas cortas y gruesas con pezuñas separadas visibles, oreja redondeada con el borde claro, mejilla y garganta más pálidas, trompa corta curvada hacia abajo. La cría (ya crecida, cerca de la mitad de la alzada de la madre): pardo más cálido, con hileras de rayas cortas y manchas blanquecinas a lo largo del flanco y manchas en las patas; orejas con borde blanco. Sirve de escala adulta–cría y para la silueta de perfil.",
+      "lugar": "Provincia de Alajuela, Costa Rica (2024)",
+      "poblacion": "Silvestre, Costa Rica"
+    },
+    {
+      "id": "af5",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Baird%27s_tapir_baby_(92158).jpg",
+      "autor": "Rhododendrites",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/tapir/tapir_cria_alajuela.jpg",
+      "se_ve": "Cría de perfil izquierdo completo bajo la lluvia. Pelaje pardo con rayas blanquecinas discontinuas en hileras horizontales sobre el flanco y la grupa, y manchas claras en las cuatro patas; garganta más clara; oreja oscura con borde blanco; trompa corta. Misma silueta que el adulto, más esbelta y de patas proporcionalmente más largas.",
+      "lugar": "Provincia de Alajuela, Costa Rica (2024)",
+      "poblacion": "Silvestre, Costa Rica"
+    }
+  ],
+  "no_verificado": [
+    "Medidas tomadas a tapires de Guatemala: ninguna fuente las publica. La de la USAC (2 m de largo, 1 m en la grupa, 150–350 kg) repite a Emmons (1990) y Reid (1997).",
+    "El peso exacto: las fuentes dan 150–300, 250–350, 240–400 y 150–350 kg. No hay una sola cifra con dos fuentes independientes más allá del tramo común 250–300 kg.",
+    "El piso de la altura a la cruz (73 cm, ADW): una sola fuente; las demás solo dan «aprox. 120 cm».",
+    "Tono exacto del pelaje: «pardo oscuro a pardo rojizo» (ADW) frente a «pardo oscuro o pardo grisáceo» (HMW); en las fotos se ve gris pardo oscuro. No dibujar un tapir rojizo.",
+    "El parche blanco del pecho: ADW dice «a veces»; no se dibuja como rasgo fijo (sí la garganta y las mejillas crema).",
+    "Hasta qué edad conserva la cría las rayas: ninguna de las fuentes leídas da la cifra para esta especie.",
+    "Diferencia de tamaño entre macho y hembra: una sola fuente y dicha de los tapires en general.",
+    "Las páginas del Tapir Specialist Group de la UICN (tapirs.org), de WCS Guatemala y de The Belize Zoo no entregaron texto con `leer` (imagen, 0 caracteres o 404); el informe del taller de la UICN de 2018 en la USAC se leyó pero no describe al animal."
+  ],
+  "notas_de_verificacion": [
+    "Guatemala está en la distribución: HMW estima cerca de 1,000 individuos maduros en el país (a8) y nombra las reservas de la Biosfera Maya y Sierra de las Minas (a9).",
+    "HMW (Medici, 2011) y la hoja del zoológico de San Diego comparten origen para las medidas; las independientes de ellas son ADW, Ultimate Ungulate (Eisenberg et al. 1990) y la USAC (Emmons 1990, Reid 1997).",
+    "Ninguna foto es de Guatemala: dos de Corcovado y dos de Alajuela (Costa Rica, silvestres) y una del Zoológico de Belice. En Commons no apareció un perfil con licencia libre tomado en Guatemala.",
+    "Las citas se extrajeron del texto guardado; solo se unieron los saltos de renglón."
+  ],
+  "estado": "verificada"
+}

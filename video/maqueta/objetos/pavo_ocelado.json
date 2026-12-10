@@ -1,0 +1,52 @@
+{
+  "tipo": "pavo_ocelado",
+  "clase": "objeto",
+  "cuando": "un pavo ocelado macho que camina o picotea: Petén y Tikal, la fauna que solo vive en la península de Yucatán",
+  "parametros": {},
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 1.2,
+    "ancho_m": 0.36,
+    "alto_m": 0.98
+  },
+  "ejemplo": {
+    "objeto": "pavo_ocelado"
+  },
+  "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md), sobre el kit fauna (aves). Lo que se dibuja sale de design/personajes/trajes/pavo_ocelado.json (color por zona y medidas con dos fuentes). Macho de 95 cm de largo. Poses (actor → `pose`): posado, caminar, comer y volar.",
+  "nivel": "objeto",
+  "contiene": [
+    "cabeza y cuello azul celeste con nódulos naranja y rojos",
+    "cuerpo verde bronce de escamas con filete dorado",
+    "panel cobre y remeras barradas en el ala",
+    "cola gris azulada con ocelos azules y punta dorada",
+    "patas rojas"
+  ],
+  "animado": "según la pose: camina con pasos cortos, picotea, aletea con las patas recogidas; siempre respira y gira la cabeza",
+  "gente": false,
+  "distancia_m": [
+    3,
+    50
+  ],
+  "poses": [
+    "posado",
+    "caminar",
+    "comer",
+    "volar"
+  ],
+  "usa": [],
+  "kits": [
+    "forma",
+    "tela",
+    "fauna"
+  ],
+  "personaje": {
+    "grupo": "animal",
+    "traje": "pavo_ocelado"
+  }
+}

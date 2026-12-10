@@ -1,0 +1,763 @@
+{
+  "id": "pavo_ocelado",
+  "titulo": "Pavo ocelado (Meleagris ocellata)",
+  "grupo": "fauna",
+  "periodo": "actual",
+  "quien": "animal",
+  "uso": "silvestre",
+  "especie": "Meleagris ocellata",
+  "alcance": "Forma, medidas y plumaje de la especie, que no tiene subespecies y vive solo en la península de Yucatán, el norte de Guatemala (Petén) y Belice: las cifras de la especie son las de la población de Guatemala. Tres de las cinco fotos son de Tikal.",
+  "piezas": [
+    {
+      "pieza": "cabeza_y_cuello",
+      "descripcion": "Cabeza y parte alta del cuello sin plumas, de piel azul celeste (azul empolvado), salpicada de nódulos carnosos («verrugas») de naranja a rojo: anaranjados arriba, rojos más oscuros hacia el cuerpo; más abundantes en el macho. Sin la barba de cerdas del pavo común.",
+      "colores": [
+        {
+          "donde": "piel de cabeza y cuello",
+          "color": "azul celeste empolvado"
+        },
+        {
+          "donde": "nódulos de la cabeza",
+          "color": "naranja / amarillo anaranjado"
+        },
+        {
+          "donde": "nódulos del cuello",
+          "color": "rojo anaranjado a rojo oscuro"
+        }
+      ],
+      "motivos": [
+        "nódulos redondos sueltos"
+      ],
+      "evidencia": [
+        "p1",
+        "p7",
+        "p13",
+        "p16",
+        "p19",
+        "p27",
+        "p32",
+        "pf1",
+        "pf3"
+      ]
+    },
+    {
+      "pieza": "corona",
+      "descripcion": "Solo el macho: una corona carnosa azul, cónica, sobre la coronilla, cubierta de nódulos amarillo anaranjado; se hincha y se pone erguida en la época de cría. Además lleva un moco (carúncula) sobre la base del pico que puede colgar sobre él.",
+      "colores": [
+        {
+          "donde": "corona",
+          "color": "azul"
+        },
+        {
+          "donde": "nódulos de la corona",
+          "color": "amarillo anaranjado"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "p1",
+        "p7",
+        "p16",
+        "p27",
+        "p20",
+        "pf1",
+        "pf3"
+      ]
+    },
+    {
+      "pieza": "ojo",
+      "descripcion": "Un anillo de piel roja viva rodea el ojo (más visible en el macho en época de cría; anaranjado en la hembra según BirdLife). Iris pardo.",
+      "colores": [
+        {
+          "donde": "anillo ocular",
+          "color": "rojo vivo"
+        },
+        {
+          "donde": "iris",
+          "color": "pardo"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "p7",
+        "p16",
+        "p19",
+        "p27",
+        "p24",
+        "pf3"
+      ]
+    },
+    {
+      "pieza": "pico",
+      "descripcion": "De unos 4 cm; negruzco en la base y claro (rosado blancuzco, color hueso) hacia la punta.",
+      "colores": [
+        {
+          "donde": "base",
+          "color": "negro"
+        },
+        {
+          "donde": "punta",
+          "color": "rosado blancuzco / hueso"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "p7",
+        "p20",
+        "p24",
+        "pf3"
+      ]
+    },
+    {
+      "pieza": "cuerpo",
+      "descripcion": "Plumas del cuerpo iridiscentes, verde bronce con azul y negro: cada pluma es oscura con brillo metálico y un filete dorado o cobrizo en el borde, y juntas dibujan escamas. Pecho con una banda fina dorada en cada pluma. El macho es más brillante; mismo dibujo en la hembra.",
+      "colores": [
+        {
+          "donde": "cuello bajo, pecho, espalda y flancos",
+          "color": "verde bronce iridiscente sobre negro, con filetes dorados"
+        },
+        {
+          "donde": "espalda y hombros (según la luz)",
+          "color": "verde azulado metálico"
+        }
+      ],
+      "motivos": [
+        "escamas: pluma oscura con borde dorado"
+      ],
+      "evidencia": [
+        "p1",
+        "p5",
+        "p14",
+        "p19",
+        "p32",
+        "pf1",
+        "pf2"
+      ]
+    },
+    {
+      "pieza": "ala_cobertoras",
+      "descripcion": "Un panel grande color cobre o bronce intenso e iridiscente en el ala plegada (las cobertoras mayores de las secundarias).",
+      "colores": [
+        {
+          "donde": "cobertoras mayores",
+          "color": "cobre / bronce iridiscente"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "p3",
+        "p6",
+        "p19",
+        "p23",
+        "pf1",
+        "pf2"
+      ]
+    },
+    {
+      "pieza": "ala_remeras",
+      "descripcion": "Plumas de vuelo barradas de negro y blanco; las secundarias llevan más blanco y forman una franja blanca en el borde inferior del ala plegada.",
+      "colores": [
+        {
+          "donde": "primarias",
+          "color": "barrado negro y blanco"
+        },
+        {
+          "donde": "secundarias",
+          "color": "blanco con barras negras"
+        }
+      ],
+      "motivos": [
+        "barras"
+      ],
+      "evidencia": [
+        "p3",
+        "p6",
+        "p19",
+        "p23",
+        "pf2",
+        "pf4",
+        "pf5"
+      ]
+    },
+    {
+      "pieza": "cola",
+      "descripcion": "Plumas de la cola y cobertoras largas de encima gris azulado, con un barrado muy fino gris, pardo y negro; cerca de la punta, cada una lleva un ocelo: una mancha azul (azul verdoso o azul bronce) en forma de ojo, bordeada de negro, y después la punta ancha dorada o cobriza. De ahí el nombre.",
+      "colores": [
+        {
+          "donde": "fondo de las plumas",
+          "color": "gris azulado con barrado fino"
+        },
+        {
+          "donde": "ocelo",
+          "color": "azul / azul verdoso, bordeado de negro"
+        },
+        {
+          "donde": "punta",
+          "color": "dorado / cobre"
+        }
+      ],
+      "motivos": [
+        "ocelos azules",
+        "puntas doradas"
+      ],
+      "evidencia": [
+        "p3",
+        "p10",
+        "p15",
+        "p19",
+        "p22",
+        "p28",
+        "p30",
+        "pf1",
+        "pf2",
+        "pf5"
+      ]
+    },
+    {
+      "pieza": "patas",
+      "descripcion": "Tarsos y dedos desnudos, rojo oscuro (rojo rosado en las fotos), largos. El macho adulto lleva en cada pata un espolón largo, delgado y puntiagudo, negro; la hembra no lo tiene o lo tiene muy corto.",
+      "colores": [
+        {
+          "donde": "tarsos y dedos",
+          "color": "rojo oscuro"
+        },
+        {
+          "donde": "espolón",
+          "color": "negro"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "p2",
+        "p7",
+        "p17",
+        "p24",
+        "p25",
+        "pf1",
+        "pf4"
+      ]
+    },
+    {
+      "pieza": "hembra",
+      "descripcion": "Mismo dibujo, menos brillante: su plumaje es más verde y con menos bronce. Más pequeña, sin corona abultada, con menos nódulos y sin espolones (o muy cortos).",
+      "colores": [
+        {
+          "donde": "cuerpo",
+          "color": "verde iridiscente más apagado"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "p6",
+        "p14",
+        "p20",
+        "p25",
+        "p7",
+        "pf4"
+      ]
+    },
+    {
+      "pieza": "juvenil",
+      "descripcion": "Mucho más apagado: pardo grisáceo, sin brillo metálico, con barras; cola grisácea con una banda negra cerca de la punta.",
+      "colores": [
+        {
+          "donde": "cuerpo",
+          "color": "pardo grisáceo sin brillo"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "p20",
+        "p26",
+        "p11"
+      ]
+    }
+  ],
+  "proporciones": [
+    {
+      "rasgo": "silueta de pavo esbelto: cerca de la mitad del tamaño del pavo silvestre norteamericano, con patas más largas en proporción",
+      "evidencia": [
+        "p4",
+        "pf2"
+      ]
+    },
+    {
+      "rasgo": "cola ≈ un tercio del largo total (cálculo con Cornell: 32.8 / 100 cm en machos, 26.3 / 81 cm en hembras)",
+      "evidencia": [
+        "p8",
+        "p9",
+        "pf2"
+      ]
+    },
+    {
+      "rasgo": "tarso de 13.6 cm en un macho de 100 cm de largo (cálculo: 0.14 del largo total); 11.3 cm en una hembra de 81 cm",
+      "evidencia": [
+        "p9",
+        "p8"
+      ]
+    },
+    {
+      "rasgo": "macho con el pecho en quilla marcada; sin barba en ninguno de los dos sexos",
+      "evidencia": [
+        "p6",
+        "p2",
+        "p10"
+      ]
+    }
+  ],
+  "medidas": [
+    {
+      "medida": "largo_total",
+      "min": 90,
+      "max": 100,
+      "unidad": "cm",
+      "sexo": "machos",
+      "poblacion": "toda la especie (Yucatán, Petén y Belice)",
+      "evidencia": [
+        "p8",
+        "p19",
+        "p14",
+        "p29",
+        "p33"
+      ],
+      "nota": "Cornell (Lint 1977) y BirdLife: 100 cm; ADW: cerca de 0.9 m; Rainforest Alliance: tres pies (91 cm); World Land Trust: hasta un metro. Oiseaux-Birds da 71–92 cm para la especie (p21)."
+    },
+    {
+      "medida": "peso",
+      "min": 4.0,
+      "max": 5.0,
+      "unidad": "kg",
+      "sexo": "machos",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "p8",
+        "p14",
+        "p21",
+        "p29"
+      ],
+      "nota": "Cornell: 4–5 kg; ADW: cerca de 4.5 kg; Oiseaux-Birds: 4,000 g; Rainforest Alliance: poco más de diez libras (4.5 kg)."
+    },
+    {
+      "medida": "peso",
+      "min": 2.7,
+      "max": 4.0,
+      "unidad": "kg",
+      "sexo": "hembras",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "p8",
+        "p14",
+        "p21",
+        "p29"
+      ],
+      "nota": "Cornell: 3–4 kg; ADW: cerca de 2.7 kg; Oiseaux-Birds: 3,000 g; Rainforest Alliance: unas seis libras (2.7 kg), más en época de cría."
+    },
+    {
+      "medida": "largo_del_espolon",
+      "min": 3.8,
+      "max": 5.0,
+      "unidad": "cm (solo machos adultos)",
+      "sexo": "machos",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "p2",
+        "p17",
+        "p24"
+      ],
+      "nota": "ADW: unos 3.8 cm; Oiseaux-Birds: hasta 40 mm; Cornell: pueden pasar de 5 cm."
+    }
+  ],
+  "medidas_una_fuente": [
+    {
+      "medida": "largo_total_hembras",
+      "valor": 81,
+      "unidad": "cm",
+      "poblacion": "la especie (Lint 1977, citado por Cornell)",
+      "evidencia": [
+        "p8"
+      ]
+    },
+    {
+      "medida": "largo_de_la_cola",
+      "valor": "32.8 en machos (n = 8) y 26.3 en hembras (n = 6)",
+      "unidad": "cm (medias)",
+      "poblacion": "la especie (Ridgway y Friedmann 1946, citados por Cornell)",
+      "evidencia": [
+        "p9"
+      ]
+    },
+    {
+      "medida": "cuerda_alar",
+      "valor": "38.9 en machos (n = 8) y 34.0 en hembras (n = 6)",
+      "unidad": "cm (medias; ala plegada, no envergadura)",
+      "poblacion": "la especie",
+      "evidencia": [
+        "p9"
+      ]
+    },
+    {
+      "medida": "largo_del_tarso",
+      "valor": "13.6 en machos (n = 8) y 11.3 en hembras (n = 6)",
+      "unidad": "cm (medias)",
+      "poblacion": "la especie",
+      "evidencia": [
+        "p9"
+      ]
+    },
+    {
+      "medida": "largo_del_pico",
+      "valor": 4,
+      "unidad": "cm (aproximadamente, en adultos)",
+      "poblacion": "la especie",
+      "evidencia": [
+        "p7"
+      ]
+    }
+  ],
+  "evidencia": [
+    {
+      "id": "p1",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · McRoberts, Rich, Rodríguez-Flores, Soberanes-González y Arizmendi (2012), Ocellated Turkey (Meleagris ocellata): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190922064727/https://neotropical.birds.cornell.edu/Species-Account/nb/species/ocetur1/appearance",
+      "cita": "A large, colorful gamebird with iridescent plumage of blue, green, and bronze and a featherless powder-blue head speckled with red and orange fleshy nodules. Males possess a unique cap-like crown that enlarges during breeding season.",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-8002a7683e.txt",
+      "nota": "Cuenta abierta de Neotropical Birds Online (Cornell), leída en la copia de Wayback de 2019; la versión actual (Birds of the World) es de pago."
+    },
+    {
+      "id": "p2",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · McRoberts, Rich, Rodríguez-Flores, Soberanes-González y Arizmendi (2012), Ocellated Turkey (Meleagris ocellata): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190922064727/https://neotropical.birds.cornell.edu/Species-Account/nb/species/ocetur1/appearance",
+      "cita": "The tarsus is deep red; the males also have long, slender spurs that may be in excess of 5 cm with a sharp tip, a feature lacking in females. Beards are absent in both sexes.",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-8002a7683e.txt"
+    },
+    {
+      "id": "p3",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · McRoberts, Rich, Rodríguez-Flores, Soberanes-González y Arizmendi (2012), Ocellated Turkey (Meleagris ocellata): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190922064727/https://neotropical.birds.cornell.edu/Species-Account/nb/species/ocetur1/appearance",
+      "cita": "Wing feathers barred black-and-white with the wing coverts a rich bronze color. Tail feathers a finely barred gray-brown-black ending with a distinctive eye-spot pattern of blue encircled by black with a gold tip.",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-8002a7683e.txt"
+    },
+    {
+      "id": "p4",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · McRoberts, Rich, Rodríguez-Flores, Soberanes-González y Arizmendi (2012), Ocellated Turkey (Meleagris ocellata): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190922064727/https://neotropical.birds.cornell.edu/Species-Account/nb/species/ocetur1/appearance",
+      "cita": "The remaining body structure is similar to that of Wild Turkey, although approximately half the size.",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-8002a7683e.txt"
+    },
+    {
+      "id": "p5",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · McRoberts, Rich, Rodríguez-Flores, Soberanes-González y Arizmendi (2012), Ocellated Turkey (Meleagris ocellata): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190922064727/https://neotropical.birds.cornell.edu/Species-Account/nb/species/ocetur1/appearance",
+      "cita": "Feathers are of iridescent green, bronze, blue, and black. Breast feathers possess a narrow band of gold.",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-8002a7683e.txt"
+    },
+    {
+      "id": "p6",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · McRoberts, Rich, Rodríguez-Flores, Soberanes-González y Arizmendi (2012), Ocellated Turkey (Meleagris ocellata): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190922064727/https://neotropical.birds.cornell.edu/Species-Account/nb/species/ocetur1/appearance",
+      "cita": "Primary flight feathers have black and white barring; secondaries contain more white coloration; wing coverts of bronze. Distinction between the sexes is not as clear as Wild Turkey (Meleagris gallopavo) although female plumage is less brilliantly colored. A distinctly keeled chest is present in adult males.",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-8002a7683e.txt"
+    },
+    {
+      "id": "p7",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · McRoberts, Rich, Rodríguez-Flores, Soberanes-González y Arizmendi (2012), Ocellated Turkey (Meleagris ocellata): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190922064727/https://neotropical.birds.cornell.edu/Species-Account/nb/species/ocetur1/appearance",
+      "cita": "Head and upper neck featherless of powder-blue color dotted with orange-red nodules. Nodules become a deeper red nearer to the body and are more prominent in males. A snood is present as well as a conical crown on the head of males that becomes erect during the spring reproductive season. A ring of red-colored skin surrounds the eye. The beak is of black color near the head then becoming whitish-pink; approximately 4 cm in adults. Tarsus and toes also bare and of reddish color. Spurs, a feature only present in males, are onyx, slender and sharp and may exceed 5 cm.",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-8002a7683e.txt"
+    },
+    {
+      "id": "p8",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · McRoberts, Rich, Rodríguez-Flores, Soberanes-González y Arizmendi (2012), Ocellated Turkey (Meleagris ocellata): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190922064727/https://neotropical.birds.cornell.edu/Species-Account/nb/species/ocetur1/appearance",
+      "cita": "The weight of an adult male is approximately 4–5 kg (Leopold 1948, Lint 1977) and an adult female is slightly smaller at 3–4 kg (Lint 1977, Gonzalez et al. 1996). Lint (1977) reports adult males are 100 cm in length and adult females are 81 cm in length.",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-8002a7683e.txt"
+    },
+    {
+      "id": "p9",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · McRoberts, Rich, Rodríguez-Flores, Soberanes-González y Arizmendi (2012), Ocellated Turkey (Meleagris ocellata): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190922064727/https://neotropical.birds.cornell.edu/Species-Account/nb/species/ocetur1/appearance",
+      "cita": "Ridgway and Friedman (1946) report an average tarsus length of 11.3 cm for females (n=6) and 13.6 cm for males (n=8). Additionally, Ridgway and Friedman (1946) report an average tail length of 32.8 cm for males (n=8) and 26.3 cm for females (n=6) and an average wing length of 38.9 cm for males (n=8) and 34.0 for females (n=6).",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-8002a7683e.txt"
+    },
+    {
+      "id": "p10",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · McRoberts, Rich, Rodríguez-Flores, Soberanes-González y Arizmendi (2012), Ocellated Turkey (Meleagris ocellata): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190922064727/https://neotropical.birds.cornell.edu/Species-Account/nb/species/ocetur1/appearance",
+      "cita": "Ocellated Turkey has a blue (not red) dewlap, and lacks the beard of Wild Turkey; and rectrices of Ocellated Turkey have large, subterminal blue spots (“ocelli”), a feature not shared with Wild Turkey.",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-8002a7683e.txt"
+    },
+    {
+      "id": "p11",
+      "fuente": "Cornell Lab of Ornithology · Neotropical Birds Online · McRoberts, Rich, Rodríguez-Flores, Soberanes-González y Arizmendi (2012), Ocellated Turkey (Meleagris ocellata): Appearance",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20190922064727/https://neotropical.birds.cornell.edu/Species-Account/nb/species/ocetur1/appearance",
+      "cita": "Most notable difference between adults and juveniles is the bronze barring of wing coverts which is narrower in juveniles than that found in adults. Some residual feathers may remain on the head of juvenile turkeys.",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-8002a7683e.txt"
+    },
+    {
+      "id": "p12",
+      "fuente": "Cornell Lab of Ornithology · Birds of the World · Ocellated Turkey (Meleagris ocellata), introducción (McRoberts et al., 2020)",
+      "tipo": "texto",
+      "url": "https://birdsoftheworld.org/bow/species/ocetur1/cur/introduction",
+      "cita": "Las poblaciones se encuentran en la península mexicana de Yucatán, así como en la región del Petén de Guatemala y el norte de Belice.",
+      "archivo": "sesiones/_descargas/historia/birdsoftheworld-org-9d3302050b.txt",
+      "nota": "Solo la introducción es de acceso abierto; el sitio la sirve traducida al español."
+    },
+    {
+      "id": "p13",
+      "fuente": "Cornell Lab of Ornithology · Birds of the World · Ocellated Turkey (Meleagris ocellata), introducción (McRoberts et al., 2020)",
+      "tipo": "texto",
+      "url": "https://birdsoftheworld.org/bow/species/ocetur1/cur/introduction",
+      "cita": "La cabeza carece de plumas y la piel expuesta es azul empolvada y salpicada de nódulos naranjas y rojos.",
+      "archivo": "sesiones/_descargas/historia/birdsoftheworld-org-9d3302050b.txt"
+    },
+    {
+      "id": "p14",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Meleagris ocellata",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Meleagris_ocellata/",
+      "cita": "Males weigh about 4.5 kg and are roughly 0.9 m in length. Females weigh about 2.7 kg. The body feathers of ocellated turkeys are an iridescent bronze-green color, with those of the male being brighter than the female.",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-c91c22548c.txt",
+      "nota": "`leer` clasifica animaldiversity.org como «no cuenta»; es el sitio del Museo de Zoología de la Universidad de Michigan."
+    },
+    {
+      "id": "p15",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Meleagris ocellata",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Meleagris_ocellata/",
+      "cita": "The tail feathers are bluish-gray with blue-bronze eye spots on the ends, which give this bird its name, as oculus is Latin for eye. The tail feathers also have a bright gold tip.",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-c91c22548c.txt"
+    },
+    {
+      "id": "p16",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Meleagris ocellata",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Meleagris_ocellata/",
+      "cita": "The skin of the head and neck lacks feathers, is bright blue, and is scattered with orange-red nodules or \"warts\". Around the eye is a bright red ring of skin. Males have a blue fleshy crown on their heads with yellow-orange warts. During the breeding season, the crown enlarges and the eye-ring and warts become more visible in males.",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-c91c22548c.txt"
+    },
+    {
+      "id": "p17",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Meleagris ocellata",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Meleagris_ocellata/",
+      "cita": "Legs are a dark red color in both sexes, but adult males have spurs measuring around 3.8 cm in length.",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-c91c22548c.txt"
+    },
+    {
+      "id": "p18",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Meleagris ocellata",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Meleagris_ocellata/",
+      "cita": "Ocellated turkeys are endemic to Mexico's Yucatan Peninsula, north Guatemala, and north-west and west-central Belize.",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-c91c22548c.txt"
+    },
+    {
+      "id": "p19",
+      "fuente": "BirdLife International · Data Zone · Ocellated Turkey (Meleagris ocellata), ficha de la especie (autoridad de la Lista Roja de la UICN para aves)",
+      "tipo": "texto",
+      "url": "https://datazone.birdlife.org/species/factsheet/ocellated-turkey-meleagris-ocellata/text",
+      "cita": "100 cm. Huge terrestrial, brightly coloured turkey. Predominantly green with black, copper and gold barring. Copper greater-coverts. Black-and-white flight feathers. Tail and upper tail coverts vermiculated greyish with blue-green eye-spots tipped copper. Bare blue head and neck with red orbital ring and clumps of bright orange warts.",
+      "archivo": "sesiones/_descargas/historia/datazone-birdlife-org-cf9a13d1d4.txt"
+    },
+    {
+      "id": "p20",
+      "fuente": "BirdLife International · Data Zone · Ocellated Turkey (Meleagris ocellata), ficha de la especie (autoridad de la Lista Roja de la UICN para aves)",
+      "tipo": "texto",
+      "url": "https://datazone.birdlife.org/species/factsheet/ocellated-turkey-meleagris-ocellata/text",
+      "cita": "Male has black bill with horn nail and inflatable head wattles. Female duller with orange orbital ring and flesh coloured bill. Juvenile grey-brown without metallic sheen. Tail greyish with black subterminal band.",
+      "archivo": "sesiones/_descargas/historia/datazone-birdlife-org-cf9a13d1d4.txt"
+    },
+    {
+      "id": "p21",
+      "fuente": "Oiseaux-Birds.com (Nicole Bouglouan) · Ocellated Turkey",
+      "tipo": "texto",
+      "url": "https://www.oiseaux-birds.com/card-ocellated-turkey.html",
+      "cita": "Length: 71-92 cm Weight: M: 4000 g – F: 3000 g",
+      "archivo": "sesiones/_descargas/historia/oiseaux-birds-com-285abef53f.txt"
+    },
+    {
+      "id": "p22",
+      "fuente": "Oiseaux-Birds.com (Nicole Bouglouan) · Ocellated Turkey",
+      "tipo": "texto",
+      "url": "https://www.oiseaux-birds.com/card-ocellated-turkey.html",
+      "cita": "Tail-coverts and rectrices are bluish-grey, with distinctive blue-bronze eye-shaped spots (ocelli) on subterminal band and golden tips according to the lighting.",
+      "archivo": "sesiones/_descargas/historia/oiseaux-birds-com-285abef53f.txt"
+    },
+    {
+      "id": "p23",
+      "fuente": "Oiseaux-Birds.com (Nicole Bouglouan) · Ocellated Turkey",
+      "tipo": "texto",
+      "url": "https://www.oiseaux-birds.com/card-ocellated-turkey.html",
+      "cita": "On the wings, most of secondary wing-coverts are rich iridescent copper. Primary and secondary flight feathers show black and white barring, with more white on secondaries.",
+      "archivo": "sesiones/_descargas/historia/oiseaux-birds-com-285abef53f.txt"
+    },
+    {
+      "id": "p24",
+      "fuente": "Oiseaux-Birds.com (Nicole Bouglouan) · Ocellated Turkey",
+      "tipo": "texto",
+      "url": "https://www.oiseaux-birds.com/card-ocellated-turkey.html",
+      "cita": "The bill is blackish with pinkish-horn tip. The eyes are brown. Legs and feet are deep red. The male shows impressive spurs of up to 40 mm.",
+      "archivo": "sesiones/_descargas/historia/oiseaux-birds-com-285abef53f.txt"
+    },
+    {
+      "id": "p25",
+      "fuente": "Oiseaux-Birds.com (Nicole Bouglouan) · Ocellated Turkey",
+      "tipo": "texto",
+      "url": "https://www.oiseaux-birds.com/card-ocellated-turkey.html",
+      "cita": "The female has similar plumage but duller. Her iridescent feathers are greener with less bronze. She is smaller and lacks spurs or has very short ones.",
+      "archivo": "sesiones/_descargas/historia/oiseaux-birds-com-285abef53f.txt"
+    },
+    {
+      "id": "p26",
+      "fuente": "Oiseaux-Birds.com (Nicole Bouglouan) · Ocellated Turkey",
+      "tipo": "texto",
+      "url": "https://www.oiseaux-birds.com/card-ocellated-turkey.html",
+      "cita": "The juvenile has much duller plumage and shows pink, brown and cinnamon barring.",
+      "archivo": "sesiones/_descargas/historia/oiseaux-birds-com-285abef53f.txt"
+    },
+    {
+      "id": "p27",
+      "fuente": "University of Nebraska–Lincoln, School of Natural Resources · Madson bird collection: Ocellated Turkey",
+      "tipo": "texto",
+      "url": "https://snr.unl.edu/data/appliedecology/madsonbird/individualbird.aspx?bid=88",
+      "cita": "the head and neck are bright blue, with orange warts, a conspicuous red ring around the eye, and a forehead wattle that can be engorged during display, but otherwise hangs down over the beak. There is a protuberance on the crown that can be enlarged during display.",
+      "archivo": "sesiones/_descargas/historia/snr-unl-edu-fad19302e8.txt"
+    },
+    {
+      "id": "p28",
+      "fuente": "University of Nebraska–Lincoln, School of Natural Resources · Madson bird collection: Ocellated Turkey",
+      "tipo": "texto",
+      "url": "https://snr.unl.edu/data/appliedecology/madsonbird/individualbird.aspx?bid=88",
+      "cita": "the longer upper tail coverts and tail feathers are tipped with large iridescent bluish eyespots (ocelli), and are tipped with gold.",
+      "archivo": "sesiones/_descargas/historia/snr-unl-edu-fad19302e8.txt"
+    },
+    {
+      "id": "p29",
+      "fuente": "Rainforest Alliance · Species profile: Ocellated Turkey",
+      "tipo": "texto",
+      "url": "https://www.rainforest-alliance.org/species/ocellated-turkey/",
+      "cita": "Males weigh just over ten pounds and average three feet in length. At around six pounds, females are slightly smaller, though they gain weight during the mating season.",
+      "archivo": "sesiones/_descargas/historia/rainforest-alliance-org-3414f8f9e9.txt",
+      "nota": "Cálculo: 10 libras = 4.5 kg; 3 pies = 91 cm; 6 libras = 2.7 kg."
+    },
+    {
+      "id": "p30",
+      "fuente": "Rainforest Alliance · Species profile: Ocellated Turkey",
+      "tipo": "texto",
+      "url": "https://www.rainforest-alliance.org/species/ocellated-turkey/",
+      "cita": "Both sexes have bluish-gray tails with a well-defined, eye-shaped, blue-bronze colored spot near the end followed by bright gold tip.",
+      "archivo": "sesiones/_descargas/historia/rainforest-alliance-org-3414f8f9e9.txt"
+    },
+    {
+      "id": "p31",
+      "fuente": "American Bird Conservancy · Bird library: Ocellated Turkey",
+      "tipo": "texto",
+      "url": "https://abcbirds.org/bird/ocellated-turkey/",
+      "cita": "It’s only found on the Yucatán Peninsula, which embraces a few Mexican states, the northern half of Belize, and Guatemala’s northern Petén region.",
+      "archivo": "sesiones/_descargas/historia/abcbirds-org-1001241038.txt"
+    },
+    {
+      "id": "p32",
+      "fuente": "American Bird Conservancy · Bird library: Ocellated Turkey",
+      "tipo": "texto",
+      "url": "https://abcbirds.org/bird/ocellated-turkey/",
+      "cita": "The baby-blue head is dotted with red and orange wart-like bumps. Metallic body feathers shimmer in colors from electric blue to green, growing more vivid on wings also banded with bronzy-orange and white.",
+      "archivo": "sesiones/_descargas/historia/abcbirds-org-1001241038.txt"
+    },
+    {
+      "id": "p33",
+      "fuente": "World Land Trust · Species: Ocellated Turkey",
+      "tipo": "texto",
+      "url": "https://www.worldlandtrust.org/species/ocellated-turkey/",
+      "cita": "growing to a metre in length. They have inflatable wattles on their heads and a startling bare blue head and neck.",
+      "archivo": "sesiones/_descargas/historia/worldlandtrust-org-d52bdc663d.txt"
+    },
+    {
+      "id": "pf1",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Ocellated_turkey_(Meleagris_ocellata)_male_Peten.jpg",
+      "autor": "Charles J. Sharp",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/pavo_ocelado/pavo_macho_tikal_perfil.jpg",
+      "se_ve": "Macho silvestre de pie, de tres cuartos de frente, con la cola levantada y medio abierta en abanico. Cabeza y cuello desnudos azul celeste empolvado; un grupo de nódulos amarillo anaranjado sobre la coronilla y la frente y unos pocos rojos en el cuello; anillo rojo alrededor del ojo; pico oscuro con la punta clara. Plumas del cuello, pecho y lomo negras con brillo verde y un borde fino dorado o cobrizo, que dibujan escamas. Cobertoras del ala cobrizas; secundarias blancas barradas de negro asomando abajo. Plumas de la cola y cobertoras largas grises con barrado fino, cada una con un ocelo azul bordeado de negro y la punta ancha color cobre dorado. Patas rojo rosado, largas, con un espolón oscuro detrás del tarso.",
+      "lugar": "Parque Nacional Tikal, Petén, Guatemala (2023)",
+      "poblacion": "Silvestre, Guatemala (Petén)"
+    },
+    {
+      "id": "pf2",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Ocellated_turkey_(Meleagris_ocellata)_Orange_Walk_2.jpg",
+      "autor": "Charles J. Sharp",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/pavo_ocelado/pavo_macho_orange_walk_belice.jpg",
+      "se_ve": "Macho silvestre de perfil derecho completo, caminando sobre hierba con el cuello estirado hacia adelante y la cola cerrada. Se ve la silueta entera: cuerpo ovalado, cuello largo y delgado, cabeza pequeña, cola larga que prolonga el lomo y patas largas. Cabeza azul celeste con nódulos anaranjados en la coronilla y anillo ocular rojo. Cuello y pecho negros con filetes dorados; espalda y hombros verde azulado iridiscente; un panel grande cobrizo en el ala (cobertoras mayores); secundarias blancas con barras negras; rabadilla y cobertoras de la cola azul con bandas cobre; cola gris barrada con ocelos azules y punta cobre. Patas rojo rosado. A ojo sobre la foto (no es una medida): la cola es cerca de un tercio del largo total.",
+      "lugar": "Chan Chich, distrito de Orange Walk, Belice (2023)",
+      "poblacion": "Silvestre, Belice (Selva Maya, contigua a Petén)"
+    },
+    {
+      "id": "pf3",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Ocellated_turkey_(Meleagris_ocellata)_male_head_Peten.jpg",
+      "autor": "Charles J. Sharp",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/pavo_ocelado/pavo_macho_tikal_cabeza.jpg",
+      "se_ve": "Acercamiento de la cabeza y el cuello de un macho, de perfil izquierdo. Piel desnuda y arrugada azul celeste grisáceo. Sobre la coronilla, una protuberancia cónica azul rematada y rodeada de nódulos redondos amarillo anaranjado; más nódulos anaranjados en la frente y sobre el ojo. Anillo de piel roja alrededor del ojo; ojo pardo oscuro. En la mejilla y a lo largo del cuello, nódulos sueltos que pasan de naranja a rojo oscuro hacia abajo. Pico negruzco en la base y claro (rosado hueso) en la punta, con una carúncula pequeña (el moco) sobre la base. El cuello termina en plumas negras de borde verde azulado.",
+      "lugar": "Parque Nacional Tikal, Petén, Guatemala (2023)",
+      "poblacion": "Silvestre, Guatemala (Petén)"
+    },
+    {
+      "id": "pf4",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Ocellated_Turkey_hen_foraging_at_Xcaret.jpg",
+      "autor": "Manuelito2021consupadre",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/pavo_ocelado/pavo_hembra_xcaret.jpg",
+      "se_ve": "Hembra (según el autor) de perfil derecho, agachada comiendo. Plumaje más apagado que el del macho: cuello y pecho negros con filetes claros, hombros verde iridiscente, panel cobrizo oscuro en el ala, secundarias blancas barradas de negro, cola corta gris oscura y cerrada. Cabeza azul celeste con pocos nódulos anaranjados alrededor del ojo; sin corona abultada. Patas rojo rosado, sin espolón visible; lleva un anillo metálico en una pata.",
+      "lugar": "Parque Xcaret, Quintana Roo, México (2025)",
+      "poblacion": "Península de Yucatán, en aviario"
+    },
+    {
+      "id": "pf5",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Meleagris_ocellata.jpg",
+      "autor": "The Lilac Breasted Roller",
+      "licencia": "CC BY 2.0",
+      "archivo": "sesiones/_descargas/personajes/pavo_ocelado/pavo_tikal_2005.jpg",
+      "se_ve": "Ave de perfil derecho completo caminando sobre hierba, con la cabeza baja. Cabeza y cuello alto azul grisáceo con unos pocos nódulos anaranjados junto al ojo; cuello y pecho negros con filetes dorados; espalda verde azulado; panel cobrizo en el ala; secundarias blancas barradas; cola larga gris barrada con ocelos azules y punta cobre. Patas claras (rosado grisáceo). Por la cabeza casi sin nódulos puede ser una hembra o un macho joven; el autor no lo dice.",
+      "lugar": "Tikal, Petén, Guatemala (2005)",
+      "poblacion": "Guatemala (Petén)"
+    }
+  ],
+  "no_verificado": [
+    "Envergadura y alzada (altura de pie): ninguna fuente leída las da. La silueta sale de las fotos de perfil y de los largos de cola y tarso.",
+    "Largo total de la hembra (81 cm) y largos de cola, ala, tarso y pico: una sola fuente (Cornell, que cita a Lint 1977 y a Ridgway y Friedmann 1946).",
+    "El rango de 70–122 cm de Wikipedia y el de 71–92 cm de Oiseaux-Birds para el largo: no coinciden con las mediciones citadas por Cornell; no se usan.",
+    "Color del anillo ocular de la hembra: «anaranjado» según BirdLife; las demás fuentes solo dicen rojo y menos visible. Una sola fuente.",
+    "Color exacto de la punta de las plumas de la cola: «dorado» (Cornell, ADW, Rainforest Alliance, Nebraska) o «cobre» (BirdLife); en las fotos se ve cobre anaranjado. Vale cualquiera de los dos; no es una discrepancia de fondo.",
+    "Medidas tomadas a pavos de Guatemala: las fuentes no separan países.",
+    "La página de la National Wild Turkey Federation y las de WCS Guatemala no se pudieron leer (404 o conexión rechazada); la ficha de la Lista Roja se leyó en BirdLife, que es su autoridad para aves."
+  ],
+  "notas_de_verificacion": [
+    "Guatemala (Petén) está en la distribución según Cornell (p12), ADW (p18) y American Bird Conservancy (p31).",
+    "Rainforest Alliance repite casi a la letra a ADW en varios pasajes: cuenta como apoyo, no como medición independiente. Las mediciones primarias son las que Cornell cita (Leopold 1948, Lint 1977, Ridgway y Friedmann 1946, González et al. 1996).",
+    "La foto de la hembra es de un aviario de Quintana Roo; las otras cuatro son de aves en libertad (tres de Tikal, una de Belice).",
+    "Las citas se extrajeron del texto guardado; solo se unieron los saltos de renglón."
+  ],
+  "estado": "verificada"
+}

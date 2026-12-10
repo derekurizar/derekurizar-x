@@ -42,6 +42,7 @@
       "furgon",
       "gallina",
       "grua",
+      "guacamaya",
       "guardia",
       "jaguar",
       "lobina",
@@ -61,6 +62,7 @@
       "nina",
       "nino",
       "oficinista",
+      "pavo_ocelado",
       "perro",
       "persona",
       "piloto_bus",
@@ -70,12 +72,14 @@
       "policia",
       "quetzal",
       "santiago_atitlan_mujer",
+      "tapir",
       "taza",
       "telefono",
       "todos_santos_hombre",
       "torre",
       "tortillera",
       "tostadora",
+      "tucan",
       "vaca",
       "vecino_urbano",
       "vendedora_mercado",
@@ -267,6 +271,7 @@
     "furgon",
     "gallina",
     "grua",
+    "guacamaya",
     "guardia",
     "jaguar",
     "lobina",
@@ -286,6 +291,7 @@
     "nina",
     "nino",
     "oficinista",
+    "pavo_ocelado",
     "perro",
     "persona",
     "piloto_bus",
@@ -295,12 +301,14 @@
     "policia",
     "quetzal",
     "santiago_atitlan_mujer",
+    "tapir",
     "taza",
     "telefono",
     "todos_santos_hombre",
     "torre",
     "tortillera",
     "tostadora",
+    "tucan",
     "vaca",
     "vecino_urbano",
     "vendedora_mercado",
@@ -11519,6 +11527,7 @@
       "furgon",
       "gallina",
       "grua",
+      "guacamaya",
       "guardia",
       "jaguar",
       "lobina",
@@ -11538,6 +11547,7 @@
       "nina",
       "nino",
       "oficinista",
+      "pavo_ocelado",
       "perro",
       "persona",
       "piloto_bus",
@@ -11547,12 +11557,14 @@
       "policia",
       "quetzal",
       "santiago_atitlan_mujer",
+      "tapir",
       "taza",
       "telefono",
       "todos_santos_hombre",
       "torre",
       "tortillera",
       "tostadora",
+      "tucan",
       "vaca",
       "vecino_urbano",
       "vendedora_mercado",
@@ -11663,6 +11675,7 @@
     "furgon",
     "gallina",
     "grua",
+    "guacamaya",
     "guardia",
     "jaguar",
     "lobina",
@@ -11682,6 +11695,7 @@
     "nina",
     "nino",
     "oficinista",
+    "pavo_ocelado",
     "perro",
     "persona",
     "piloto_bus",
@@ -11691,12 +11705,14 @@
     "policia",
     "quetzal",
     "santiago_atitlan_mujer",
+    "tapir",
     "taza",
     "telefono",
     "todos_santos_hombre",
     "torre",
     "tortillera",
     "tostadora",
+    "tucan",
     "vaca",
     "vecino_urbano",
     "vendedora_mercado",
@@ -32999,6 +33015,60 @@
    "reglas": null
   },
   {
+   "tipo": "guacamaya",
+   "clase": "objeto",
+   "cuando": "una guacamaya roja posada, que camina o vuela: la selva de Petén, el ave en peligro, el tráfico de fauna",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 1.16,
+    "ancho_m": 0.22,
+    "alto_m": 0.6
+   },
+   "ejemplo": {
+    "objeto": "guacamaya"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md), sobre el kit fauna (aves). Lo que se dibuja sale de design/personajes/trajes/guacamaya.json (color por zona y medidas con dos fuentes). Mide 85 cm de largo total; la envergadura no quedó verificada. Poses (actor → `pose`): posado, caminar, comer y volar (con `lev_m` para su altura).",
+   "nivel": "objeto",
+   "contiene": [
+    "rojo escarlata con la cara desnuda blanca",
+    "franja amarilla y remeras azul cobalto en el ala",
+    "rabadilla azul claro",
+    "cola muy larga, roja con puntas azules",
+    "pico hueso y negro"
+   ],
+   "animado": "según la pose: camina con pasos cortos, picotea, aletea con las patas recogidas; siempre respira y gira la cabeza",
+   "gente": false,
+   "distancia_m": [
+    2,
+    40
+   ],
+   "poses": [
+    "posado",
+    "caminar",
+    "comer",
+    "volar"
+   ],
+   "usa": [],
+   "kits": [
+    "forma",
+    "tela",
+    "fauna"
+   ],
+   "personaje": {
+    "grupo": "animal",
+    "traje": "guacamaya"
+   },
+   "modulo": "objetos/guacamaya.js",
+   "reglas": null
+  },
+  {
    "tipo": "guardia",
    "clase": "objeto",
    "cuando": "soldado de guardia genérico sin rostro ni insignias ni armas (campaña oliva lisa, casco): de pie junto a un cerco o una instalación, o en ronda corta",
@@ -34237,6 +34307,60 @@
    "reglas": null
   },
   {
+   "tipo": "pavo_ocelado",
+   "clase": "objeto",
+   "cuando": "un pavo ocelado macho que camina o picotea: Petén y Tikal, la fauna que solo vive en la península de Yucatán",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 1.2,
+    "ancho_m": 0.36,
+    "alto_m": 0.98
+   },
+   "ejemplo": {
+    "objeto": "pavo_ocelado"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md), sobre el kit fauna (aves). Lo que se dibuja sale de design/personajes/trajes/pavo_ocelado.json (color por zona y medidas con dos fuentes). Macho de 95 cm de largo. Poses (actor → `pose`): posado, caminar, comer y volar.",
+   "nivel": "objeto",
+   "contiene": [
+    "cabeza y cuello azul celeste con nódulos naranja y rojos",
+    "cuerpo verde bronce de escamas con filete dorado",
+    "panel cobre y remeras barradas en el ala",
+    "cola gris azulada con ocelos azules y punta dorada",
+    "patas rojas"
+   ],
+   "animado": "según la pose: camina con pasos cortos, picotea, aletea con las patas recogidas; siempre respira y gira la cabeza",
+   "gente": false,
+   "distancia_m": [
+    3,
+    50
+   ],
+   "poses": [
+    "posado",
+    "caminar",
+    "comer",
+    "volar"
+   ],
+   "usa": [],
+   "kits": [
+    "forma",
+    "tela",
+    "fauna"
+   ],
+   "personaje": {
+    "grupo": "animal",
+    "traje": "pavo_ocelado"
+   },
+   "modulo": "objetos/pavo_ocelado.js",
+   "reglas": null
+  },
+  {
    "tipo": "perro",
    "clase": "objeto",
    "cuando": "un perro mediano de calle (un chucho): el barrio, el pueblo, la casa; camina, trota, come o está echado",
@@ -34724,6 +34848,61 @@
    "reglas": null
   },
   {
+   "tipo": "tapir",
+   "clase": "objeto",
+   "cuando": "un tapir o danta que camina, come o está echado: la selva maya, las áreas protegidas, la fauna en peligro",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 2.3,
+    "ancho_m": 0.72,
+    "alto_m": 1.32
+   },
+   "ejemplo": {
+    "objeto": "tapir"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md), sobre el kit fauna. Lo que se dibuja sale de design/personajes/trajes/tapir.json (medidas, forma y color con dos fuentes). Mide 2.05 m de cabeza y cuerpo y ≈ 1.2 m a la cruz. Poses (actor → `pose`): quieto, caminar, trotar, comer y echado.",
+   "nivel": "objeto",
+   "contiene": [
+    "cuerpo de barril de grupa alta, pardo oscuro",
+    "trompa corta curvada hacia abajo",
+    "orejas ovaladas con la punta blanca",
+    "mejillas y garganta crema",
+    "cola de muñón"
+   ],
+   "animado": "según la pose: camina a cuatro tiempos, trota, baja el cuello para comer, se echa; siempre respira y mira a los lados",
+   "gente": false,
+   "distancia_m": [
+    6,
+    80
+   ],
+   "poses": [
+    "quieto",
+    "caminar",
+    "trotar",
+    "comer",
+    "echado"
+   ],
+   "usa": [],
+   "kits": [
+    "forma",
+    "tela",
+    "fauna"
+   ],
+   "personaje": {
+    "grupo": "animal",
+    "traje": "tapir"
+   },
+   "modulo": "objetos/tapir.js",
+   "reglas": null
+  },
+  {
    "tipo": "taza",
    "clase": "objeto",
    "cuando": "una taza de café con su plato y vapor, en grande (el café que se toma, la receta, la medida de una preparación): con `tamano` 8 se lee junto a una persona",
@@ -35001,6 +35180,60 @@
     20
    ],
    "modulo": "objetos/tostadora.js",
+   "reglas": null
+  },
+  {
+   "tipo": "tucan",
+   "clase": "objeto",
+   "cuando": "un tucán real posado, que come o vuela: la selva, la biodiversidad, el ave que todos reconocen",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.58,
+    "ancho_m": 0.18,
+    "alto_m": 0.47
+   },
+   "ejemplo": {
+    "objeto": "tucan"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md), sobre el kit fauna (aves). Lo que se dibuja sale de design/personajes/trajes/tucan.json (el pico zona por zona, el color y las medidas con dos fuentes). Mide 53 cm con el pico (14 cm). Poses (actor → `pose`): posado, caminar, comer y volar (con `lev_m` para su altura).",
+   "nivel": "objeto",
+   "contiene": [
+    "pico grande verde, naranja, celeste y rojo granate",
+    "babero amarillo vivo",
+    "cuerpo, alas y cola negros",
+    "rabadilla blanca y cobertoras rojas bajo la cola",
+    "patas azul grisáceo"
+   ],
+   "animado": "según la pose: camina con pasos cortos, picotea, aletea con las patas recogidas; siempre respira y gira la cabeza",
+   "gente": false,
+   "distancia_m": [
+    2,
+    30
+   ],
+   "poses": [
+    "posado",
+    "caminar",
+    "comer",
+    "volar"
+   ],
+   "usa": [],
+   "kits": [
+    "forma",
+    "tela",
+    "fauna"
+   ],
+   "personaje": {
+    "grupo": "animal",
+    "traje": "tucan"
+   },
+   "modulo": "objetos/tucan.js",
    "reglas": null
   },
   {

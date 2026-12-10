@@ -1,0 +1,52 @@
+{
+  "tipo": "tucan",
+  "clase": "objeto",
+  "cuando": "un tucán real posado, que come o vuela: la selva, la biodiversidad, el ave que todos reconocen",
+  "parametros": {},
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 0.58,
+    "ancho_m": 0.18,
+    "alto_m": 0.47
+  },
+  "ejemplo": {
+    "objeto": "tucan"
+  },
+  "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md), sobre el kit fauna (aves). Lo que se dibuja sale de design/personajes/trajes/tucan.json (el pico zona por zona, el color y las medidas con dos fuentes). Mide 53 cm con el pico (14 cm). Poses (actor → `pose`): posado, caminar, comer y volar (con `lev_m` para su altura).",
+  "nivel": "objeto",
+  "contiene": [
+    "pico grande verde, naranja, celeste y rojo granate",
+    "babero amarillo vivo",
+    "cuerpo, alas y cola negros",
+    "rabadilla blanca y cobertoras rojas bajo la cola",
+    "patas azul grisáceo"
+  ],
+  "animado": "según la pose: camina con pasos cortos, picotea, aletea con las patas recogidas; siempre respira y gira la cabeza",
+  "gente": false,
+  "distancia_m": [
+    2,
+    30
+  ],
+  "poses": [
+    "posado",
+    "caminar",
+    "comer",
+    "volar"
+  ],
+  "usa": [],
+  "kits": [
+    "forma",
+    "tela",
+    "fauna"
+  ],
+  "personaje": {
+    "grupo": "animal",
+    "traje": "tucan"
+  }
+}

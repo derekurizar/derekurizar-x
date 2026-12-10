@@ -1,0 +1,53 @@
+{
+  "tipo": "tapir",
+  "clase": "objeto",
+  "cuando": "un tapir o danta que camina, come o está echado: la selva maya, las áreas protegidas, la fauna en peligro",
+  "parametros": {},
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 2.3,
+    "ancho_m": 0.72,
+    "alto_m": 1.32
+  },
+  "ejemplo": {
+    "objeto": "tapir"
+  },
+  "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md), sobre el kit fauna. Lo que se dibuja sale de design/personajes/trajes/tapir.json (medidas, forma y color con dos fuentes). Mide 2.05 m de cabeza y cuerpo y ≈ 1.2 m a la cruz. Poses (actor → `pose`): quieto, caminar, trotar, comer y echado.",
+  "nivel": "objeto",
+  "contiene": [
+    "cuerpo de barril de grupa alta, pardo oscuro",
+    "trompa corta curvada hacia abajo",
+    "orejas ovaladas con la punta blanca",
+    "mejillas y garganta crema",
+    "cola de muñón"
+  ],
+  "animado": "según la pose: camina a cuatro tiempos, trota, baja el cuello para comer, se echa; siempre respira y mira a los lados",
+  "gente": false,
+  "distancia_m": [
+    6,
+    80
+  ],
+  "poses": [
+    "quieto",
+    "caminar",
+    "trotar",
+    "comer",
+    "echado"
+  ],
+  "usa": [],
+  "kits": [
+    "forma",
+    "tela",
+    "fauna"
+  ],
+  "personaje": {
+    "grupo": "animal",
+    "traje": "tapir"
+  }
+}

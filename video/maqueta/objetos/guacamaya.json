@@ -1,0 +1,52 @@
+{
+  "tipo": "guacamaya",
+  "clase": "objeto",
+  "cuando": "una guacamaya roja posada, que camina o vuela: la selva de Petén, el ave en peligro, el tráfico de fauna",
+  "parametros": {},
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 1.16,
+    "ancho_m": 0.22,
+    "alto_m": 0.6
+  },
+  "ejemplo": {
+    "objeto": "guacamaya"
+  },
+  "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md), sobre el kit fauna (aves). Lo que se dibuja sale de design/personajes/trajes/guacamaya.json (color por zona y medidas con dos fuentes). Mide 85 cm de largo total; la envergadura no quedó verificada. Poses (actor → `pose`): posado, caminar, comer y volar (con `lev_m` para su altura).",
+  "nivel": "objeto",
+  "contiene": [
+    "rojo escarlata con la cara desnuda blanca",
+    "franja amarilla y remeras azul cobalto en el ala",
+    "rabadilla azul claro",
+    "cola muy larga, roja con puntas azules",
+    "pico hueso y negro"
+  ],
+  "animado": "según la pose: camina con pasos cortos, picotea, aletea con las patas recogidas; siempre respira y gira la cabeza",
+  "gente": false,
+  "distancia_m": [
+    2,
+    40
+  ],
+  "poses": [
+    "posado",
+    "caminar",
+    "comer",
+    "volar"
+  ],
+  "usa": [],
+  "kits": [
+    "forma",
+    "tela",
+    "fauna"
+  ],
+  "personaje": {
+    "grupo": "animal",
+    "traje": "guacamaya"
+  }
+}

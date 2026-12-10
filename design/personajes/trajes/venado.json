@@ -1,0 +1,803 @@
+{
+  "id": "venado",
+  "titulo": "Venado cola blanca (Odocoileus virginianus) de Guatemala y Mesoamérica",
+  "grupo": "fauna",
+  "periodo": "actual",
+  "quien": "animal",
+  "uso": "silvestre",
+  "especie": "Odocoileus virginianus",
+  "alcance": "Forma y color de la especie y lo que las fuentes dan para los venados del trópico mesoamericano, más pequeños y de astas más cortas que los de Norteamérica. HMW da para Guatemala las subespecies O. v. nelsoni y O. v. thomasi (y O. v. truei de Belice a Costa Rica). Ninguna fuente consultada publica medidas tomadas en Guatemala: lo más cercano son las cifras de México (FAO) y de la península de Yucatán (Rainforest Alliance), que no coinciden del todo entre sí. Por eso la ficha queda «parcial».",
+  "piezas": [
+    {
+      "pieza": "cuerpo",
+      "descripcion": "Venado mediano y esbelto: patas largas, lomo largo y recto, cuello largo y cabeza larga y angosta. Los del trópico son más pequeños y livianos que los norteños (las subespecies de Guatemala están entre las más pequeñas de México y Centroamérica).",
+      "colores": [],
+      "motivos": [],
+      "evidencia": [
+        "v2",
+        "v24",
+        "v14",
+        "v20",
+        "v27",
+        "v29",
+        "v31",
+        "vf1",
+        "vf3"
+      ]
+    },
+    {
+      "pieza": "pelaje",
+      "descripcion": "Pelo corto. Lomo, flancos y cara externa de las patas de un solo color, que va del pardo rojizo (leonado rojizo) al pardo grisáceo según la época, el lugar y el animal; algo más oscuro a lo largo del lomo. El adulto no tiene manchas.",
+      "colores": [
+        {
+          "donde": "lomo, flancos y cara externa de las patas",
+          "color": "pardo rojizo / leonado (más gris en la otra época del año)"
+        },
+        {
+          "donde": "pecho",
+          "color": "gris (en el venado de Yucatán)"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "v3",
+        "v11",
+        "v18",
+        "v23",
+        "v30",
+        "vf1",
+        "vf3",
+        "vf4"
+      ]
+    },
+    {
+      "pieza": "cabeza",
+      "descripcion": "Larga y angosta. Hocico oscuro con la nariz negra; una banda blanca detrás de la nariz, un anillo blanquecino alrededor de cada ojo, mentón blanco y un parche blanco en la garganta.",
+      "colores": [
+        {
+          "donde": "frente y hocico",
+          "color": "pardo oscuro"
+        },
+        {
+          "donde": "banda detrás de la nariz, anillo ocular, mentón y parche de la garganta",
+          "color": "blanco / blanquecino"
+        },
+        {
+          "donde": "nariz",
+          "color": "negro"
+        }
+      ],
+      "motivos": [
+        "banda blanca del hocico",
+        "anillo ocular claro",
+        "parche blanco de la garganta"
+      ],
+      "evidencia": [
+        "v3",
+        "v12",
+        "v18",
+        "v23",
+        "v24",
+        "vf3",
+        "vf4"
+      ]
+    },
+    {
+      "pieza": "orejas",
+      "descripcion": "Grandes, de cerca de la mitad del largo de la cara; pardas por fuera y blancas por dentro.",
+      "colores": [
+        {
+          "donde": "cara externa",
+          "color": "pardo, como el cuello"
+        },
+        {
+          "donde": "interior",
+          "color": "blanco"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "v2",
+        "v36",
+        "v18",
+        "vf3",
+        "vf4"
+      ]
+    },
+    {
+      "pieza": "vientre",
+      "descripcion": "Blanco en todas las partes inferiores: vientre, cara interna de las patas y muslos, mentón, garganta y envés de la cola.",
+      "colores": [
+        {
+          "donde": "vientre, cara interna de patas y muslos",
+          "color": "blanco"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "v3",
+        "v12",
+        "v18",
+        "v23",
+        "vf3",
+        "vf4"
+      ]
+    },
+    {
+      "pieza": "cola",
+      "descripcion": "Relativamente larga y ancha: parda por arriba con un fleco blanco en el borde, y blanca por debajo. Al huir la levanta recta y enseña el blanco del envés y de la grupa: de ahí el nombre.",
+      "colores": [
+        {
+          "donde": "arriba",
+          "color": "pardo (como el lomo)"
+        },
+        {
+          "donde": "borde",
+          "color": "fleco blanco"
+        },
+        {
+          "donde": "envés",
+          "color": "blanco"
+        }
+      ],
+      "motivos": [
+        "bandera blanca al levantarla"
+      ],
+      "evidencia": [
+        "v2",
+        "v35",
+        "v7",
+        "v12",
+        "v18",
+        "v23",
+        "vf1",
+        "vf3",
+        "vf5"
+      ]
+    },
+    {
+      "pieza": "astas",
+      "descripcion": "Solo el macho. Cada asta es una viga principal que se curva hacia adelante y un poco hacia adentro, de la que salen hacia arriba unas pocas puntas; se mudan cada año (en el trópico, en cualquier mes) y crecen cubiertas de terciopelo. En las formas pequeñas del sur son más cortas y con menos puntas que en las del norte, y en algunas subespecies se reducen a simples varas; con la edad ganan puntas.",
+      "colores": [
+        {
+          "donde": "astas limpias",
+          "color": "color hueso a pardo"
+        },
+        {
+          "donde": "astas en crecimiento",
+          "color": "cubiertas de terciopelo pardo"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "v5",
+        "v37",
+        "v6",
+        "v25",
+        "v28",
+        "v33",
+        "v32",
+        "v16",
+        "vf3",
+        "vf1"
+      ]
+    },
+    {
+      "pieza": "patas",
+      "descripcion": "Largas y delgadas; del color del cuerpo por fuera y blancas por dentro; pezuñas alargadas y oscuras.",
+      "colores": [
+        {
+          "donde": "cara externa",
+          "color": "pardo, como el cuerpo"
+        },
+        {
+          "donde": "cara interna",
+          "color": "blanco"
+        },
+        {
+          "donde": "pezuñas",
+          "color": "oscuro"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "v24",
+        "v12",
+        "v18",
+        "v6",
+        "vf1",
+        "vf3",
+        "vf4"
+      ]
+    },
+    {
+      "pieza": "hembra",
+      "descripcion": "Sin astas y más pequeña que el macho; mismo pelaje.",
+      "colores": [],
+      "motivos": [],
+      "evidencia": [
+        "v1",
+        "v10",
+        "v15",
+        "v16",
+        "v20",
+        "vf2",
+        "vf4"
+      ]
+    },
+    {
+      "pieza": "cria",
+      "descripcion": "El cervato nace pardo rojizo con manchas blancas pequeñas en el lomo y los flancos (unas 300), que pierde a los 3–4 meses.",
+      "colores": [
+        {
+          "donde": "fondo",
+          "color": "pardo rojizo"
+        },
+        {
+          "donde": "manchas del lomo y los flancos",
+          "color": "blanco"
+        }
+      ],
+      "motivos": [
+        "manchas blancas en hileras"
+      ],
+      "evidencia": [
+        "v4",
+        "v13",
+        "v19",
+        "v22",
+        "v26",
+        "vf2"
+      ]
+    }
+  ],
+  "proporciones": [
+    {
+      "rasgo": "más pequeño que el venado norteamericano: los de Guatemala (thomasi, nelsoni) y sus vecinos (yucatanensis, truei) están entre las subespecies más pequeñas",
+      "evidencia": [
+        "v27",
+        "v29",
+        "v14",
+        "v20",
+        "v24",
+        "v31",
+        "v33"
+      ]
+    },
+    {
+      "rasgo": "patas largas, lomo recto, cabeza larga y angosta; orejas ≈ la mitad del largo de la cara",
+      "evidencia": [
+        "v24",
+        "v2",
+        "vf1",
+        "vf3"
+      ]
+    },
+    {
+      "rasgo": "astas cortas y de pocas puntas en el trópico: en el macho adulto de Guanacaste se ven dos o tres puntas por asta, poco más altas que las orejas (foto; no hay cifra en las fuentes)",
+      "evidencia": [
+        "v28",
+        "v33",
+        "vf3"
+      ]
+    },
+    {
+      "rasgo": "hembra sin astas y más liviana (FAO, México: 27–45 kg frente a 36–57 kg del macho)",
+      "evidencia": [
+        "v20",
+        "v16"
+      ]
+    }
+  ],
+  "medidas": [
+    {
+      "medida": "peso",
+      "min": 27,
+      "max": 57,
+      "unidad": "kg",
+      "sexo": "ambos (machos 36–57, hembras 27–45)",
+      "poblacion": "México, todo el país (FAO, que cita a Leopold 1959): incluye subespecies norteñas más grandes que las de Guatemala",
+      "evidencia": [
+        "v20",
+        "v24",
+        "v34"
+      ],
+      "nota": "Rainforest Alliance da 70–80 libras (31.8–36.3 kg) para el venado de Yucatán, dentro de ese rango; Wikipedia (mapa), 35–50 kg de promedio en el trópico con hembras desde 25 kg. Las tres coinciden en el orden de magnitud (unos 30 a 55 kg) pero no en la cifra. Para Guatemala, usar el tramo bajo: 30–50 kg."
+    },
+    {
+      "medida": "largo_total_con_cola",
+      "min": 120,
+      "max": 160,
+      "unidad": "cm",
+      "sexo": "ambos",
+      "poblacion": "México, todo el país (FAO, que cita a Leopold 1959)",
+      "evidencia": [
+        "v20",
+        "v24",
+        "v21"
+      ],
+      "nota": "Rainforest Alliance: 4.5 pies (137 cm) para el venado de Yucatán; el cuadro de la FAO da 144 cm para un macho adulto (dato de Venezuela)."
+    },
+    {
+      "medida": "largo_cabeza_cuerpo",
+      "min": 115,
+      "max": 190,
+      "unidad": "cm",
+      "sexo": "ambos (machos 120–190, hembras 115–150)",
+      "poblacion": "toda la especie, de Canadá a Sudamérica (NO es la talla de Guatemala: usar el tramo bajo)",
+      "evidencia": [
+        "v1",
+        "v14",
+        "v17"
+      ],
+      "nota": "Smith: largo total del macho más grande de cada subespecie, 1,041–2,400 mm. ADW da 150–200 cm (venados norteños)."
+    },
+    {
+      "medida": "largo_cola",
+      "min": 10,
+      "max": 37,
+      "unidad": "cm",
+      "sexo": "ambos",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "v1",
+        "v14",
+        "v17"
+      ],
+      "nota": "HMW: 14–37 cm; Smith: 100–365 mm; ADW: 10–28 cm."
+    },
+    {
+      "medida": "altura_a_la_cruz",
+      "min": 53.3,
+      "max": 106.7,
+      "unidad": "cm",
+      "sexo": "machos (el más grande de cada subespecie)",
+      "poblacion": "toda la especie; el piso es la subespecie más pequeña (NO es la talla de Guatemala)",
+      "evidencia": [
+        "v14",
+        "v1",
+        "v17"
+      ],
+      "nota": "HMW: 60–105 cm en machos y 55–95 cm en hembras; ADW: 80–100 cm (venados norteños)."
+    }
+  ],
+  "medidas_una_fuente": [
+    {
+      "medida": "altura_a_la_cruz",
+      "valor": 82,
+      "unidad": "cm",
+      "poblacion": "macho adulto de América Latina según el cuadro de la FAO (dato de Brokx, Venezuela)",
+      "evidencia": [
+        "v21"
+      ]
+    },
+    {
+      "medida": "alto",
+      "valor": 91,
+      "unidad": "cm («three feet tall»; no dice si a la cruz)",
+      "poblacion": "venado de la península de Yucatán (O. v. yucatanensis)",
+      "evidencia": [
+        "v24"
+      ]
+    },
+    {
+      "medida": "largo_de_las_astas",
+      "min": 30,
+      "max": 60,
+      "unidad": "cm (promedio de adultos, con dos a cuatro puntas)",
+      "poblacion": "toda la especie (dominada por venados norteños)",
+      "evidencia": [
+        "v5"
+      ],
+      "nota": "En el trópico son más cortas y con menos puntas (v28, v33); ninguna fuente da la cifra para Mesoamérica."
+    },
+    {
+      "medida": "largo_de_la_pezuna",
+      "min": 4,
+      "max": 8,
+      "unidad": "cm",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "v6"
+      ]
+    },
+    {
+      "medida": "peso_al_nacer",
+      "min": 1.5,
+      "max": 2.5,
+      "unidad": "kg",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "v19"
+      ]
+    }
+  ],
+  "evidencia": [
+    {
+      "id": "v1",
+      "fuente": "Handbook of the Mammals of the World, vol. 2 (Wilson y Mittermeier, eds., 2011), ficha «Odocoileus virginianus» (familia Cervidae) · Plazi / Biodiversity Literature Repository (Zenodo)",
+      "tipo": "texto",
+      "url": "https://zenodo.org/records/6587451",
+      "cita": "Head—body 120-190 cm for males (adult bucks) and 115-150 cm for fenales (does), tail 14-37 cm, shoulder height 60-105 cm (bucks) and 55-95 cm (does); weight 30-130 kg (adult bucks) and 25-85 kg (adult does). The heaviest animals occur in Canada and northern USA, with records of 180-230 kg weight for exceptional bucks and 115 kg for does.",
+      "archivo": "sesiones/_descargas/historia/zenodo-org-def2764b19.txt",
+      "nota": "«fenales» está así en el texto de Plazi (errata de OCR por «females»)."
+    },
+    {
+      "id": "v2",
+      "fuente": "Handbook of the Mammals of the World, vol. 2 (Wilson y Mittermeier, eds., 2011), ficha «Odocoileus virginianus» (familia Cervidae) · Plazi / Biodiversity Literature Repository (Zenodo)",
+      "tipo": "texto",
+      "url": "https://zenodo.org/records/6587451",
+      "cita": "Generally a medium-sized deer, with a relatively long and broad tail, brown with a white fringe above, white below. The ears are large, around half the length of the face.",
+      "archivo": "sesiones/_descargas/historia/zenodo-org-def2764b19.txt"
+    },
+    {
+      "id": "v3",
+      "fuente": "Handbook of the Mammals of the World, vol. 2 (Wilson y Mittermeier, eds., 2011), ficha «Odocoileus virginianus» (familia Cervidae) · Plazi / Biodiversity Literature Repository (Zenodo)",
+      "tipo": "texto",
+      "url": "https://zenodo.org/records/6587451",
+      "cita": "The coat is mainly russet brown in summer, gray to grayish-brown in winter; the underparts and a throat patch are whitish. The rostrum is dark, with a white spot on the chin, a white band on the muzzle and a whitish eye ring.",
+      "archivo": "sesiones/_descargas/historia/zenodo-org-def2764b19.txt"
+    },
+    {
+      "id": "v4",
+      "fuente": "Handbook of the Mammals of the World, vol. 2 (Wilson y Mittermeier, eds., 2011), ficha «Odocoileus virginianus» (familia Cervidae) · Plazi / Biodiversity Literature Repository (Zenodo)",
+      "tipo": "texto",
+      "url": "https://zenodo.org/records/6587451",
+      "cita": "Newborn fawns flecked with around 300 white spots, which disappear after 3—4 months.",
+      "archivo": "sesiones/_descargas/historia/zenodo-org-def2764b19.txt"
+    },
+    {
+      "id": "v5",
+      "fuente": "Handbook of the Mammals of the World, vol. 2 (Wilson y Mittermeier, eds., 2011), ficha «Odocoileus virginianus» (familia Cervidae) · Plazi / Biodiversity Literature Repository (Zenodo)",
+      "tipo": "texto",
+      "url": "https://zenodo.org/records/6587451",
+      "cita": "Males have antlers. The main beam curves forward and slightly inward, and a few vertical tines arise directly from it; the subbasal snag is moderately long. Antlers of adults are on average 30-60 cm long, with two to four tines, but antler beams of 80 cm and antler pairs with 30-38 tines are known.",
+      "archivo": "sesiones/_descargas/historia/zenodo-org-def2764b19.txt"
+    },
+    {
+      "id": "v6",
+      "fuente": "Handbook of the Mammals of the World, vol. 2 (Wilson y Mittermeier, eds., 2011), ficha «Odocoileus virginianus» (familia Cervidae) · Plazi / Biodiversity Literature Repository (Zenodo)",
+      "tipo": "texto",
+      "url": "https://zenodo.org/records/6587451",
+      "cita": "From southern Mexico to northern South America, at tropical and equatorial latitudes, antlers are usually cast all year. Hooves are elongated, 4-8 cm long.",
+      "archivo": "sesiones/_descargas/historia/zenodo-org-def2764b19.txt"
+    },
+    {
+      "id": "v7",
+      "fuente": "Handbook of the Mammals of the World, vol. 2 (Wilson y Mittermeier, eds., 2011), ficha «Odocoileus virginianus» (familia Cervidae) · Plazi / Biodiversity Literature Repository (Zenodo)",
+      "tipo": "texto",
+      "url": "https://zenodo.org/records/6587451",
+      "cita": "In flight it raises its conspicuous tail, exposing the white underside and rump.",
+      "archivo": "sesiones/_descargas/historia/zenodo-org-def2764b19.txt"
+    },
+    {
+      "id": "v8",
+      "fuente": "Handbook of the Mammals of the World, vol. 2 (Wilson y Mittermeier, eds., 2011), ficha «Odocoileus virginianus» (familia Cervidae) · Plazi / Biodiversity Literature Repository (Zenodo)",
+      "tipo": "texto",
+      "url": "https://zenodo.org/records/6587451",
+      "cita": "O.v.nelsoniMerriam,1898-SMexico,Guatemala.",
+      "archivo": "sesiones/_descargas/historia/zenodo-org-def2764b19.txt",
+      "nota": "Lista de subespecies; el texto de Plazi viene sin espacios. Más adelante: «O.v.thomasiMerriam,1898-SEMexicoandGuatemala.» y «O.v.truerMerriam,1898fromBelizetoCostaRica.» (truei)."
+    },
+    {
+      "id": "v9",
+      "fuente": "Handbook of the Mammals of the World, vol. 2 (Wilson y Mittermeier, eds., 2011), ficha «Odocoileus virginianus» (familia Cervidae) · Plazi / Biodiversity Literature Repository (Zenodo)",
+      "tipo": "texto",
+      "url": "https://zenodo.org/records/6587451",
+      "cita": "O.v.thomasiMerriam,1898-SEMexicoandGuatemala.",
+      "archivo": "sesiones/_descargas/historia/zenodo-org-def2764b19.txt"
+    },
+    {
+      "id": "v10",
+      "fuente": "Handbook of the Mammals of the World, vol. 2 (Wilson y Mittermeier, eds., 2011), ficha «Odocoileus virginianus» (familia Cervidae) · Plazi / Biodiversity Literature Repository (Zenodo)",
+      "tipo": "texto",
+      "url": "https://zenodo.org/records/6587451",
+      "cita": "Sexual size dimorphism is very variable, with adult bucks on average 30-60% heavier than does.",
+      "archivo": "sesiones/_descargas/historia/zenodo-org-def2764b19.txt"
+    },
+    {
+      "id": "v11",
+      "fuente": "Smith, W. P. (1991). Odocoileus virginianus. Mammalian Species 388: 1–13. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/2016id_/http://www.science.smith.edu/msi/pdf/i0076-3519-388-01-0001.pdf",
+      "cita": "The summer coat, acquired in May to June, consists of short, thin, wiry hairs and varies from red-brown to bright tan; the coat is darker along the mid-dorsum and paler on the face, throat and chest.",
+      "archivo": "sesiones/_descargas/personajes/venado/smith_1991_mammalian_species_388.txt",
+      "nota": "PDF escaneado sin capa de texto: `leer` no puede con él; se bajó con curl de Wayback, se pasó por OCR (tesseract) las cuatro primeras páginas y se cotejó. El PDF está junto al .txt. Describe el pelaje del hemisferio norte."
+    },
+    {
+      "id": "v12",
+      "fuente": "Smith, W. P. (1991). Odocoileus virginianus. Mammalian Species 388: 1–13. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/2016id_/http://www.science.smith.edu/msi/pdf/i0076-3519-388-01-0001.pdf",
+      "cita": "Adults have a white nose band, orbital region and throat patch. Each side of the chin bears a black labial spot (Guthrie, 1971). All underparts including lower tail, insides of legs, venter, and chin are white",
+      "archivo": "sesiones/_descargas/personajes/venado/smith_1991_mammalian_species_388.txt"
+    },
+    {
+      "id": "v13",
+      "fuente": "Smith, W. P. (1991). Odocoileus virginianus. Mammalian Species 388: 1–13. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/2016id_/http://www.science.smith.edu/msi/pdf/i0076-3519-388-01-0001.pdf",
+      "cita": "Fawns have a reddish-brown coat with white dorsal spots that disappear at 3-4 months of age",
+      "archivo": "sesiones/_descargas/personajes/venado/smith_1991_mammalian_species_388.txt"
+    },
+    {
+      "id": "v14",
+      "fuente": "Smith, W. P. (1991). Odocoileus virginianus. Mammalian Species 388: 1–13. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/2016id_/http://www.science.smith.edu/msi/pdf/i0076-3519-388-01-0001.pdf",
+      "cita": "Subspecies with larger body size occur at greater latitudes or higher elevations, whereas smaller subspecies occur at latitudes nearer the equator or lower elevations. External body measurements (in mm) of the largest male of each subspecis range as follows: total length, 1,041-2,400; length of tail, 100-365; length of hind foot, 279-538; height at shoulder, 533-1,067 (Taylor, 1956)",
+      "archivo": "sesiones/_descargas/personajes/venado/smith_1991_mammalian_species_388.txt",
+      "nota": "«subspecis» está así en el original. Son las medidas del macho más grande de cada subespecie: el piso (1,041 mm de largo, 533 mm a la cruz) es la subespecie más pequeña; el texto no dice cuál."
+    },
+    {
+      "id": "v15",
+      "fuente": "Smith, W. P. (1991). Odocoileus virginianus. Mammalian Species 388: 1–13. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/2016id_/http://www.science.smith.edu/msi/pdf/i0076-3519-388-01-0001.pdf",
+      "cita": "Mass of adult males from the northern United States and southern Canada ranges from 90 to 135 kg and varies seasonally. Females weigh 20-40% less.",
+      "archivo": "sesiones/_descargas/personajes/venado/smith_1991_mammalian_species_388.txt"
+    },
+    {
+      "id": "v16",
+      "fuente": "Smith, W. P. (1991). Odocoileus virginianus. Mammalian Species 388: 1–13. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/2016id_/http://www.science.smith.edu/msi/pdf/i0076-3519-388-01-0001.pdf",
+      "cita": "Antlers are found on males (rarely on females) from April through February.",
+      "archivo": "sesiones/_descargas/personajes/venado/smith_1991_mammalian_species_388.txt"
+    },
+    {
+      "id": "v35",
+      "fuente": "Smith, W. P. (1991). Odocoileus virginianus. Mammalian Species 388: 1–13. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/2016id_/http://www.science.smith.edu/msi/pdf/i0076-3519-388-01-0001.pdf",
+      "cita": "The tail of O. virginianus is brown above, white below, and fringed with white laterally.",
+      "archivo": "sesiones/_descargas/personajes/venado/smith_1991_mammalian_species_388.txt",
+      "nota": "Diagnosis; cotejado en la imagen de la página 3."
+    },
+    {
+      "id": "v36",
+      "fuente": "Smith, W. P. (1991). Odocoileus virginianus. Mammalian Species 388: 1–13. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/2016id_/http://www.science.smith.edu/msi/pdf/i0076-3519-388-01-0001.pdf",
+      "cita": "Ears of O. virginianus are about 50% the length of the head",
+      "archivo": "sesiones/_descargas/personajes/venado/smith_1991_mammalian_species_388.txt"
+    },
+    {
+      "id": "v37",
+      "fuente": "Smith, W. P. (1991). Odocoileus virginianus. Mammalian Species 388: 1–13. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/2016id_/http://www.science.smith.edu/msi/pdf/i0076-3519-388-01-0001.pdf",
+      "cita": "Antlers of O. virginianus have one main beam from which tines arise vertically.",
+      "archivo": "sesiones/_descargas/personajes/venado/smith_1991_mammalian_species_388.txt"
+    },
+    {
+      "id": "v17",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Odocoileus virginianus",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Odocoileus_virginianus/",
+      "cita": "Head and body length is 150 to 200 cm, tail length is 10 to 28 cm, and height at the shoulders is between 80 and 100 cm.",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-d94bf131fe.txt",
+      "nota": "`leer` clasifica animaldiversity.org como «no cuenta»; es el sitio del Museo de Zoología de la Universidad de Michigan. Sus medidas son de venados norteños: NO usar para Guatemala."
+    },
+    {
+      "id": "v18",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Odocoileus virginianus",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Odocoileus_virginianus/",
+      "cita": "dorsal coloration differs in shading locally, seasonally, and among subspecies; however in general it is grayer in the winter and redder in the summer. White fur is located in a band behind the nose, in circles around the eyes, inside the ears, over the chin and throat, on the upper insides of the legs and beneath the tail.",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-d94bf131fe.txt"
+    },
+    {
+      "id": "v19",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Odocoileus virginianus",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Odocoileus_virginianus/",
+      "cita": "At birth, fawns are spotted with white in coloration and weight between 1.5 and 2.5 kg.",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-d94bf131fe.txt"
+    },
+    {
+      "id": "v20",
+      "fuente": "FAO · Ojasti, J. (1996), Wildlife utilization in Latin America: current situation and prospects for sustainable management (FAO Conservation Guide 25), capítulo de cérvidos",
+      "tipo": "texto",
+      "url": "https://www.fao.org/4/t0750E/t0750e0n.htm",
+      "cita": "Size and weight: White-tailed deer are usually smaller and lighter than their North American congeners, varying by subspecies and locality. The total length in Mexico ranges from 120-160 cm, with the bucks weighing 36-57 kg and the does 27-45 kg (336). The average total buck length in Venezuela is 145 cm. The does measure 135 cm, and their respective weights are 50 kg and 30 kg (81).",
+      "archivo": "sesiones/_descargas/historia/fao-org-e5b646e79d.txt",
+      "nota": "Habla de los venados cola blanca de América Latina. La referencia 336 es Leopold (1959), Wildlife of Mexico: la cifra es de todo México, que incluye subespecies norteñas más grandes que las de Guatemala."
+    },
+    {
+      "id": "v21",
+      "fuente": "FAO · Ojasti, J. (1996), Wildlife utilization in Latin America: current situation and prospects for sustainable management (FAO Conservation Guide 25), capítulo de cérvidos",
+      "tipo": "texto",
+      "url": "https://www.fao.org/4/t0750E/t0750e0n.htm",
+      "cita": "Odocoileus virginianus 50 144 82 (80) From Mexico to Bolivia and northern Brazil",
+      "archivo": "sesiones/_descargas/historia/fao-org-e5b646e79d.txt",
+      "nota": "Fila del cuadro 25 («Weights and measures refer to adult males»): peso 50 kg, largo 144 cm, altura a la cruz 82 cm. La referencia 80 es Brokx, que trabajó en Venezuela."
+    },
+    {
+      "id": "v22",
+      "fuente": "FAO · Ojasti, J. (1996), Wildlife utilization in Latin America: current situation and prospects for sustainable management (FAO Conservation Guide 25), capítulo de cérvidos",
+      "tipo": "texto",
+      "url": "https://www.fao.org/4/t0750E/t0750e0n.htm",
+      "cita": "The spots begin to disappear after two and a half months of age but can still be seen on the hindquarters up to the age of 7 months (80).",
+      "archivo": "sesiones/_descargas/historia/fao-org-e5b646e79d.txt"
+    },
+    {
+      "id": "v23",
+      "fuente": "Rainforest Alliance · Species profile: Yucatan Deer (Odocoileus virginianus yucatanensis)",
+      "tipo": "texto",
+      "url": "https://www.rainforest-alliance.org/species/yucatan-deer/",
+      "cita": "The Yucatan white-tailed deer is reddish-tan in color, with gray along its chest and white on its throat, inner thighs, abdomen, and underside of its tail. When threatened, they flip their white tail straight up to signal danger to others.",
+      "archivo": "sesiones/_descargas/historia/rainforest-alliance-org-a92336f6bc.txt"
+    },
+    {
+      "id": "v24",
+      "fuente": "Rainforest Alliance · Species profile: Yucatan Deer (Odocoileus virginianus yucatanensis)",
+      "tipo": "texto",
+      "url": "https://www.rainforest-alliance.org/species/yucatan-deer/",
+      "cita": "The Yucatan white-tailed dear is smaller than its North American relatives—just three feet tall, 4.5 feet long, and weighing just 70 – 80 pounds—yet it is considered a relatively large mammal. It has long legs, a long flat back, and a long, narrow head.",
+      "archivo": "sesiones/_descargas/historia/rainforest-alliance-org-a92336f6bc.txt",
+      "nota": "«dear» está así en el original. Cálculo: 3 pies = 91 cm (no dice si es a la cruz o con la cabeza); 4.5 pies = 137 cm; 70–80 libras = 31.8–36.3 kg. Es la subespecie de la península de Yucatán, vecina de Petén."
+    },
+    {
+      "id": "v25",
+      "fuente": "Rainforest Alliance · Species profile: Yucatan Deer (Odocoileus virginianus yucatanensis)",
+      "tipo": "texto",
+      "url": "https://www.rainforest-alliance.org/species/yucatan-deer/",
+      "cita": "Males, called “bucks,” have curved, branched antlers that are shed each year.",
+      "archivo": "sesiones/_descargas/historia/rainforest-alliance-org-a92336f6bc.txt"
+    },
+    {
+      "id": "v26",
+      "fuente": "Rainforest Alliance · Species profile: Yucatan Deer (Odocoileus virginianus yucatanensis)",
+      "tipo": "texto",
+      "url": "https://www.rainforest-alliance.org/species/yucatan-deer/",
+      "cita": "The fawns are reddish-brown at birth, and are covered with white spots to help camouflage them from predators.",
+      "archivo": "sesiones/_descargas/historia/rainforest-alliance-org-a92336f6bc.txt"
+    },
+    {
+      "id": "v27",
+      "fuente": "Mandujano, S., C. A. Delfín-Alfonso y S. Gallina (2010). Comparison of geographic distribution models of white-tailed deer Odocoileus virginianus subspecies in Mexico. Therya 1(1): 41–68",
+      "tipo": "texto",
+      "url": "https://www.redalyc.org/pdf/4023/402336259004.pdf",
+      "cita": "The largest subspecies was O. v. texanus, followed by O. v. carminis, O. v. miquihuanensis, O. v. veraecrucis, O. v. mexicanus and O. v. couesi; while the smallest subspecies were O. v. sinaloae, O. v. thomasi, O. v. yucatanensis, O. v. truei, O. v. oaxacensis, O. v. acapulcensis and O. v. nelsoni.",
+      "archivo": "sesiones/_descargas/historia/redalyc-org-49011d72f5.txt",
+      "nota": "Orden por tamaño de 13 subespecies de México según largo total, altura y astas (análisis de componentes principales); el artículo no publica las cifras."
+    },
+    {
+      "id": "v28",
+      "fuente": "Mandujano, S., C. A. Delfín-Alfonso y S. Gallina (2010). Comparison of geographic distribution models of white-tailed deer Odocoileus virginianus subspecies in Mexico. Therya 1(1): 41–68",
+      "tipo": "texto",
+      "url": "https://www.redalyc.org/pdf/4023/402336259004.pdf",
+      "cita": "The larger northern subspecies carry larger antlers, with more numerous tines, than do the smaller southern forms. For example, in O. v. acapulcensis the antlers, even in fully mature bucks, may be reduced to single spikes; in contrast, in O. v. texanus subsidiary tines are more prevalent.",
+      "archivo": "sesiones/_descargas/historia/redalyc-org-49011d72f5.txt"
+    },
+    {
+      "id": "v29",
+      "fuente": "Mandujano, S., C. A. Delfín-Alfonso y S. Gallina (2010). Comparison of geographic distribution models of white-tailed deer Odocoileus virginianus subspecies in Mexico. Therya 1(1): 41–68",
+      "tipo": "texto",
+      "url": "https://www.redalyc.org/pdf/4023/402336259004.pdf",
+      "cita": "Generally, among the subspecies of white-tailed deer, the larger forms are found in the north and the smaller forms in the south.",
+      "archivo": "sesiones/_descargas/historia/redalyc-org-49011d72f5.txt"
+    },
+    {
+      "id": "v30",
+      "fuente": "Mandujano, S., C. A. Delfín-Alfonso y S. Gallina (2010). Comparison of geographic distribution models of white-tailed deer Odocoileus virginianus subspecies in Mexico. Therya 1(1): 41–68",
+      "tipo": "texto",
+      "url": "https://www.redalyc.org/pdf/4023/402336259004.pdf",
+      "cita": "those inhabiting open habitats appear lighter in colour than those in heavily forested habitats",
+      "archivo": "sesiones/_descargas/historia/redalyc-org-49011d72f5.txt"
+    },
+    {
+      "id": "v31",
+      "fuente": "Smithsonian Tropical Research Institute (Panamá) · Q?rioso 3D: Venado cola blanca",
+      "tipo": "texto",
+      "url": "https://stri.si.edu/qrioso3d/Terrestres/White-tailed-deer.html",
+      "cita": "Las subspecies tropicales son más pequeñas y menos pesadas que las del Norte.",
+      "archivo": "sesiones/_descargas/historia/stri-si-edu-3783091617.txt",
+      "nota": "«subspecies» está así en el original. Se leyó la copia de Wayback (la página directa devolvió 429)."
+    },
+    {
+      "id": "v32",
+      "fuente": "Smithsonian Tropical Research Institute (Panamá) · Q?rioso 3D: Venado cola blanca",
+      "tipo": "texto",
+      "url": "https://stri.si.edu/qrioso3d/Terrestres/White-tailed-deer.html",
+      "cita": "Al envecejer, se van presentando más puntas en la ramificación de los cuernos.",
+      "archivo": "sesiones/_descargas/historia/stri-si-edu-3783091617.txt",
+      "nota": "«envecejer» está así en el original."
+    },
+    {
+      "id": "v33",
+      "fuente": "Memorial University of Newfoundland, Department of Biology (S. M. Carr) · Bergmann's Rule & Antler Allometry in Nearctic & Neotropical White-tailed deer",
+      "tipo": "texto",
+      "url": "https://www.mun.ca/biology/scarr/Bergmann%27s_rule_in_Odocoileus.html",
+      "cita": "As the deer spread south into Central and South America, the climate becomes progressively warmer and the selective advantage is to those subspecies with small bodies that radiate heat. Antlers become proportionately smaller, and in some subspecies are reduced to mere spikes.",
+      "archivo": "sesiones/_descargas/historia/mun-ca-6cbe0edd67.txt"
+    },
+    {
+      "id": "v34",
+      "fuente": "Wikipedia (en) · White-tailed deer (enciclopedia: sirve de mapa, no cuenta como fuente primaria)",
+      "tipo": "texto",
+      "url": "https://en.wikipedia.org/wiki/White-tailed_deer",
+      "cita": "White-tailed deer from the tropics and the Florida Keys are markedly smaller-bodied than temperate populations, averaging 35 to 50 kg (77 to 110 lb), with an occasional adult female as small as 25 kg (55 lb).",
+      "archivo": "sesiones/_descargas/historia/en-wikipedia-org-2a26ea9907.txt"
+    },
+    {
+      "id": "vf1",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:White-tailed_deer_(Odocoileus_virginianus_nelsoni)_male_with_cattle_egret_Orange_Walk.jpg",
+      "autor": "Charles J. Sharp",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/venado/venado_nelsoni_macho_orange_walk.jpg",
+      "se_ve": "Macho silvestre de perfil derecho completo, caminando sobre hierba junto a una garza ganadera. Cuerpo esbelto, lomo recto, cuello largo, cabeza larga y angosta, patas largas y delgadas. Pelaje corto pardo claro (leonado arenoso) uniforme en lomo, flancos y patas; vientre blanco apenas visible; garganta y mentón claros; hocico con la punta negra. Orejas grandes, cerca de la mitad del largo de la cara. Astas apenas en crecimiento: dos muñones cortos cubiertos de terciopelo, más bajos que las orejas. Cola levantada a medias: parda rojiza por arriba con el borde y la punta blancos. A ojo sobre la foto (no es una medida): la altura a la cruz es algo más de la mitad del largo cabeza–cuerpo.",
+      "lugar": "Distrito de Orange Walk, Belice (2023)",
+      "poblacion": "Silvestre, Belice (Selva Maya, contigua a Petén); el fotógrafo la rotula O. v. nelsoni, una de las dos subespecies que HMW da para Guatemala"
+    },
+    {
+      "id": "vf2",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:White-tailed_deer_(Odocoileus_virginianus_nelsoni)_female_with_fawns_Orange_Walk.jpg",
+      "autor": "Charles J. Sharp",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/venado/venado_nelsoni_hembra_crias_orange_walk.jpg",
+      "se_ve": "Hembra silvestre de perfil izquierdo completo, caminando, seguida de dos crías. La hembra: sin astas, pardo grisáceo claro, garganta blanquecina, orejas grandes, patas largas y finas. Las crías, de menos de la mitad de su alzada: pardo rojizo con hileras de manchas blancas pequeñas en lomo y flancos; una lleva la cola levantada, blanca por debajo y en el borde.",
+      "lugar": "Distrito de Orange Walk, Belice (2023)",
+      "poblacion": "Silvestre, Belice; rotulada O. v. nelsoni"
+    },
+    {
+      "id": "vf3",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:White-tailed_Deer_(Odocoileus_virginianus)_male_..._(52423347532).jpg",
+      "autor": "Bernard DUPONT",
+      "licencia": "CC BY-SA 2.0",
+      "archivo": "sesiones/_descargas/personajes/venado/venado_macho_guanacaste.jpg",
+      "se_ve": "Macho adulto de perfil izquierdo completo, de pie en el bosque, con la cabeza vuelta hacia la cámara. Astas pequeñas y limpias (sin terciopelo), poco más altas que las orejas, curvadas hacia adelante, con dos o tres puntas cortas visibles en cada una. Pelaje pardo grisáceo (leonado apagado) en lomo y flancos; frente y hocico más oscuros; banda blanca detrás de la nariz negra, anillo claro alrededor del ojo, mentón y parche de la garganta blancos; interior de las orejas blanquecino. Vientre y cara interna de las patas blancos. Cola colgando: parda por arriba, con el borde y el envés blancos. Patas largas y delgadas, pezuñas oscuras.",
+      "lugar": "Hacienda La Pacífica, Cañas, Guanacaste, Costa Rica (2022)",
+      "poblacion": "Costa Rica (Centroamérica); el autor no da la subespecie"
+    },
+    {
+      "id": "vf4",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Odocoileus_virginianus_truei_0zz.jpg",
+      "autor": "David J. Stang",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/venado/venado_truei_inbioparque_0.jpg",
+      "se_ve": "Hembra de perfil derecho completo, de pie, mirando a la cámara (foto con flash). Pelaje pardo rojizo vivo (canela) en lomo, flancos y cara externa de las patas; vientre, parte baja del pecho y cara interna de las patas blancos; garganta blanca; frente parda oscura; nariz negra con banda clara detrás; orejas grandes, rosadas y blanquecinas por dentro. Cuerpo esbelto, patas largas y muy delgadas.",
+      "lugar": "INBioparque, Santo Domingo de Heredia, Costa Rica (2008)",
+      "poblacion": "Costa Rica, en un parque; rotulada O. v. truei"
+    },
+    {
+      "id": "vf5",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Odocoileus_virginianus_truei_13zz.jpg",
+      "autor": "David J. Stang",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/venado/venado_truei_inbioparque_13.jpg",
+      "se_ve": "Venado visto de tres cuartos desde atrás, comiendo entre la vegetación. Lomo y grupa pardo rojizo; la cola cuelga pegada a la grupa: parda rojiza por arriba y bordeada de blanco, con el blanco asomando a los lados y debajo; cara interna de los muslos blanca; oreja grande, clara por dentro.",
+      "lugar": "INBioparque, Santo Domingo de Heredia, Costa Rica (2008)",
+      "poblacion": "Costa Rica, en un parque; rotulada O. v. truei"
+    }
+  ],
+  "no_verificado": [
+    "Medidas tomadas a venados de Guatemala: ninguna fuente las publica. No se halló tesis de la USAC ni dato de CONAP con peso o alzada.",
+    "Altura a la cruz del venado mesoamericano: solo una cifra por fuente y no comparables (82 cm, macho adulto, FAO con dato de Venezuela; «tres pies de alto», 91 cm, Rainforest Alliance para Yucatán, sin decir si es a la cruz). Es el dato que falta para dar la ficha por verificada. Para modelar: 75–90 cm, marcado como estimación.",
+    "Peso del venado mesoamericano: 36–57 kg en machos y 27–45 kg en hembras (FAO, todo México) frente a 32–36 kg (Rainforest Alliance, Yucatán): mismo orden, cifras distintas. No decir una cifra exacta en un video.",
+    "Cuántas puntas llevan las astas en Guatemala: ninguna fuente lo dice. Lo verificado es solo que en las subespecies del sur son más pequeñas y con menos puntas, y que en algunas se quedan en varas; el promedio de «dos a cuatro puntas» de HMW es de toda la especie. La foto del macho de Guanacaste muestra dos o tres por asta.",
+    "Qué subespecie hay en cada región de Guatemala: HMW dice nelsoni («S Mexico, Guatemala») y thomasi («SE Mexico and Guatemala») sin repartirlas; Mandujano et al. advierten que los límites entre subespecies se trazaron con pocos ejemplares.",
+    "Cambio de color por época en Guatemala: las fuentes describen el pelaje rojizo de verano y gris de invierno del norte, y Mandujano dice que en México varía entre lluvias y secas, sin detallar. Las fotos de Belice y Costa Rica muestran desde canela vivo hasta pardo grisáceo.",
+    "La mancha negra a cada lado del mentón (Smith 1991): una sola fuente; no se dibuja como rasgo fijo.",
+    "La ficha de la Lista Roja de la UICN no entrega texto con `leer`; el capítulo de la BUAP sobre cérvidos de México y Centroamérica (que da pesos «entre 27 y más de 100 kg» para 15 subespecies) no se pudo bajar (404 y 429)."
+  ],
+  "notas_de_verificacion": [
+    "Guatemala: HMW lista dos subespecies para el país (v8, v9) y anota que sus poblaciones están en el Apéndice III de CITES.",
+    "Que el venado del trópico es más pequeño que el norteño lo dicen seis fuentes independientes (Smith 1991, FAO, Mandujano et al. 2010, STRI, Memorial University, Rainforest Alliance): eso sí está verificado. Lo que falta es la cifra medida para la región.",
+    "Las fotos son de Belice (dos, silvestres, rotuladas O. v. nelsoni) y de Costa Rica (tres). En Commons no apareció un venado cola blanca fotografiado en Guatemala con licencia libre.",
+    "ADW y el grueso de HMW y de Smith describen venados de Estados Unidos y Canadá: sirven para la forma y el dibujo del pelaje, no para la escala.",
+    "Las citas se extrajeron del texto guardado; solo se unieron los saltos de renglón (y, en el OCR de Smith, las palabras partidas con guion al final del renglón)."
+  ],
+  "estado": "parcial"
+}

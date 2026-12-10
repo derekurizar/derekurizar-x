@@ -23,6 +23,6 @@
     "maiz": "#E6C24A", "tomate": "#C8402F", "aguacate": "#3F6B3A", "banano": "#E3C84B", "flor": "#D9698C"
   },
   "pelaje": {
-    "jaguar": "#D9A441", "jaguar_lomo": "#C98F35", "jaguar_vientre": "#F2E6C8", "jaguar_mancha": "#2A1D14", "jaguar_ojo": "#C9A227", "nariz": "#3A2520", "cerdo": "#E0A898", "pezuna": "#3A2E28", "crin": "#2A201A", "hocico_claro": "#D9B9A0", "garra": "#E8DEC6"
+    "jaguar": "#D9A441", "jaguar_lomo": "#C98F35", "jaguar_vientre": "#F2E6C8", "jaguar_mancha": "#2A1D14", "jaguar_ojo": "#C9A227", "nariz": "#3A2520", "cerdo": "#E0A898", "pezuna": "#3A2E28", "crin": "#2A201A", "hocico_claro": "#D9B9A0", "tapir": "#4A3B33", "tapir_claro": "#B9A88F", "escarlata": "#D0281E", "azul_cobalto": "#1F4FA8", "azul_rabadilla": "#5FA0D8", "pico_verde": "#A8C93A", "pico_celeste": "#9FD0E0", "piel_ojo": "#6FAE4A", "pata_azulada": "#8FA3B5", "pavo_azul": "#5FA8D8", "pavo_bronce": "#3F6B3A", "pavo_dorado": "#C9A03A", "pavo_cobre": "#B5652E", "pavo_cola": "#7F93A3", "garra": "#E8DEC6"
   }
 }

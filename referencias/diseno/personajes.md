@@ -27,7 +27,8 @@ Lo dice siempre `design/personajes/reparto.json` (o `python3 scripts/maqueta3d.p
 tiene su hoja en `design/personajes/hojas/`. Hechos: el **piloto** (dos de gente de hoy, dos de pueblo, un gobernante
 maya y el jaguar), la **gente de hoy por papel** (oficina, escuela, salud, campo, obra, transporte, tortillería, niñez y
 vejez), los **animales domésticos** (perro, vaca, caballo, mula, cerdo y gallina) y los **mayas del Clásico** (escriba,
-guerrero, jugador de pelota, tejedora y cargador; el milpero no: su herramienta no tiene evidencia del Clásico). En camino, cada ola con su hoja y sus fichas verificadas: más pueblos con traje (Sololá, Santiago Atitlán,
+guerrero, jugador de pelota, tejedora y cargador; el milpero no: su herramienta no tiene evidencia del Clásico). También los **animales silvestres** con ficha (jaguar, tapir, guacamaya roja, tucán real y pavo ocelado; el venado no: quedó
+«parcial») y la mujer de **Santiago Atitlán**. En camino, cada ola con su hoja y sus fichas verificadas: más pueblos con traje (Sololá, Santiago Atitlán,
 Quetzaltenango, Cobán, Chichicastenango, San Juan Sacatepéquez; después garífuna y xinka), mayas del Clásico (escriba,
 guerrero, jugador de pelota, tejedora, milpero, cargador) y animales (domésticos y silvestres).
 
@@ -64,6 +65,8 @@ guerrero, jugador de pelota, tejedora, milpero, cargador) y animales (doméstico
   `anciana`, `nino`, `nina`), peinados y prendas (`camisa`, `pantalon`, `falda`, `huipil`, `faja`, `cinturon`,
   `delantal`, `calzado`, `sombrero`, `gorra`, `casco`, `chaleco`, `corbata`, `lentes`, `estetoscopio`, `morral`,
   `canasto`, `rebozo`, `cinta`); lo propio de un traje va en `extra`.
+- **`fauna` (aves)**: `MAQ.FAUNA.ave(plan)` → tronco, cuello, cabeza con pico, alas que se pliegan de canto, cola y patas
+  de dos tramos, con las poses `posado`, `caminar`, `comer` y `volar`; el plumaje y el pico son motivos por zona.
 - **`fauna`**: `MAQ.FAUNA.cuadrupedo(plan)` → tronco, cuello, cabeza (la genérica: largo, ancho, hocico, orejas, cuernos;
   o una función propia), cuatro patas de dos tramos y cola de tres, con las poses `quieto`, `caminar`, `trotar`, `comer` y
   `echado`. Con `tintes`, el pelaje liso toma el color de la instancia. Un animal **doméstico** es genérico (sin raza
