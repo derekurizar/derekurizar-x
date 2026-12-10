@@ -17,7 +17,8 @@
         const SI_NO = ["mochila", "tronco", "papel", "banco", "taza", "saco"];
         const pose = p.pose_param ? Object.assign({ nombre: p.pose || null }, ...Object.entries(p.pose_param).map(([k, v]) => ({ [k]: SI_NO.indexOf(k) >= 0 ? v !== 0 : v }))) : p.pose || null;
         const fl = ctx.flota(p.objeto, 1, { tamano: p.tamano, lev: p.lev, orden: 4, semilla, pose, pose_desde: p.pose_desde, pieza: p.id,
-          color: (i, vs) => (p.protagonista ? ctx.tonos.acento : vs[p.variante % vs.length]) });
+          color: (i, vs) => (p.protagonista ? ctx.tonos.acento : vs[p.variante % vs.length]),
+          color3: p.piel === undefined || p.piel === null ? undefined : (i, vs) => vs[p.piel % vs.length] });   // un personaje: su tono de piel a pedido
         // un camino con altura por punto (m378: [x, y, s, salto, z]) o con relieve solo_caminos: el actor va a esa altura
         const movil = (t) => { const [s, v] = ctx.tray.suave(r, p.h, t), q = ctx.enCamino(p.camino, s), z = ctx.alturaEnCamino(p.camino, s);
           const lado = p.junto_a ? p.lado || 0 : 0;      // m482: el desfase lateral fijo de quien va junto a otro

@@ -5,8 +5,8 @@ PNG), datos sueltos, informes en PDF, carruseles, **videos verticales narrados**
 (16:9). Agentes orquestados investigan, verifican, escriben y producen; **la publicación es manual**.
 
 Cada flujo tiene su comando en `.claude/commands/`, su guía en `referencias/` (léela antes de tocar ese flujo) y su
-registro en `memoria/`. Dónde vive cada archivo, script, agente y maqueta: **`referencias/mapa.md`**. Este archivo lo
-carga cada agente de cada corrida: aquí van solo las reglas, las decisiones del usuario y una línea por flujo.
+registro en `memoria/`. Dónde vive cada cosa: **`referencias/mapa.md`**. Aquí, solo las reglas, las
+decisiones del usuario y una línea por flujo.
 
 ## Flujos
 
@@ -33,10 +33,9 @@ carga cada agente de cada corrida: aquí van solo las reglas, las decisiones del
 | `/agenda [hoy\|semana\|AAAA-MM-DD] [replan]` | El content manager: qué se publica cada día, dónde, a qué hora, y qué producir | `flujo-agenda.md` | `agenda/<AAAA-Wnn>/` |
 | `/analyze-improve [plataformas] [desde:…]` | Mide lo publicado (Chrome, solo lectura), lo alinea con las escenas y propone mejoras | `flujo-analisis.md` | `memoria/metricas.json` |
 
-Las guías están en `referencias/`. Sufijos comunes: `sin-voz` (voz falsa, 0 créditos, sin entrega), `fixture` (la maqueta
+Sufijos comunes: `sin-voz` (voz falsa, 0 créditos, sin entrega), `fixture` (la maqueta
 del flujo, sin web ni créditos: `make <flujo>-fixture`) y `smoke` (corrida corta con web). Los mp4 quedan fuera de git.
-`/noticias` y `/semana` se retiraron el 2026-11-14 (el usuario no publica noticieros); queda el histórico en `noticias/`
-y `memoria/noticias.json`.
+`/noticias` y `/semana` se retiraron el 2026-11-14; queda el histórico en `noticias/` y `memoria/noticias.json`.
 
 ## Reglas de oro
 
@@ -164,6 +163,9 @@ Mandan sobre el criterio de cualquier agente. La fecha dice desde cuándo; la gu
   solo); una pausa de 6–10 s a la mitad, con el amarillo que es solo suyo; nunca en videos de menos de 60 s; se guarda
   la versión sin anuncio; todo cierre «Sígueme en» muestra «Si quieres anunciarte con nosotros, mándanos mensaje.»
   (AD1–AD8, `flujo-anuncio.md`).
+
+- **2026-12-10 · personajes 3D** (`design/personajes/`): hechos en el motor; un traje de pueblo solo se dibuja verificado
+  y en su pueblo; la piel, por instancia (`referencias/diseno/personajes.md`).
 
 ## La mesa de archivo
 

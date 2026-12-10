@@ -1,0 +1,74 @@
+{
+  "tipo": "maya_gobernante",
+  "clase": "objeto",
+  "cuando": "un gobernante maya del Clásico con su atuendo ceremonial (Tikal y las tierras bajas de Petén, c. 250–900 d. C.)",
+  "parametros": {},
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 2.61
+  },
+  "ejemplo": {
+    "objeto": "maya_gobernante"
+  },
+  "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Genérico: no es el retrato de un rey. Lo que lleva sale de design/personajes/trajes/maya_gobernante.json (cada pieza con dos fuentes: estelas de Machaquilá y La Amelia, el Entierro 116 de Tikal, un vaso policromo). No dibuja lo que quedó sin verificar o sin color documentado: pintura corporal, respaldo de plumas, capa, cetro y barra ceremonial. El alto (2.61 m) incluye el tocado y el penacho. Cuerpo y poses del kit figura; la piel, el tercer color de la instancia.",
+  "nivel": "objeto",
+  "contiene": [
+    "tocado alto con máscara, banda blanca, diadema de jade y penacho de plumas de quetzal",
+    "orejeras y collar de cuentas grandes de jade",
+    "cinturón ancho con mascarita y celtas de jade",
+    "taparrabo blanco y paño de cadera de piel de jaguar",
+    "muñequeras, bandas de rodilla y ajorcas de jade",
+    "sandalias de talonera alta"
+  ],
+  "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+  "gente": true,
+  "distancia_m": [
+    3,
+    40
+  ],
+  "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+  ],
+  "usa": [
+    "persona",
+    "bicicleta"
+  ],
+  "kits": [
+    "forma",
+    "tela",
+    "figura"
+  ],
+  "personaje": {
+    "grupo": "maya_clasico",
+    "traje": "maya_gobernante",
+    "solo_si": "la voz habla de los mayas del periodo Clásico (c. 250–900 d. C.)"
+  }
+}

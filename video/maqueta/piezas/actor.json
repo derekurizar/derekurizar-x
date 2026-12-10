@@ -1,14 +1,184 @@
 {
- "tipo": "actor",
- "clase": "pieza",
- "cuando": "UN objeto que se mueve por un camino (el carro que seguimos, la persona que camina, el bus que llega) o que está quieto en un lugar",
- "parametros": {
-  "objeto": {
-   "tipo": "texto",
-   "requerido": false,
-   "descripcion": "qué es: uno de los objetos del catálogo",
-   "defecto": "carro",
-   "valores": [
+  "tipo": "actor",
+  "clase": "pieza",
+  "cuando": "UN objeto que se mueve por un camino (el carro que seguimos, la persona que camina, el bus que llega) o que está quieto en un lugar",
+  "parametros": {
+    "objeto": {
+      "tipo": "texto",
+      "requerido": false,
+      "descripcion": "qué es: uno de los objetos del catálogo",
+      "defecto": "carro",
+      "valores": [
+        "arbol",
+        "barco",
+        "bus",
+        "camion",
+        "carro",
+        "casa",
+        "moto",
+        "persona",
+        "pin",
+        "taza",
+        "telefono",
+        "torre"
+      ],
+      "valores_de": "objetos"
+    },
+    "camino": {
+      "tipo": "texto",
+      "requerido": false,
+      "descripcion": "el camino con nombre que sigue (de la receta o de una pieza: «carril-1», «autopista.carril-2», «eje»)"
+    },
+    "desde": {
+      "tipo": "lugar",
+      "requerido": false,
+      "descripcion": "con `hacia`: va en línea recta de este lugar a aquel (en vez de `camino`)"
+    },
+    "hacia": {
+      "tipo": "lugar",
+      "requerido": false,
+      "descripcion": "a dónde va cuando lleva `desde`"
+    },
+    "puntos": {
+      "tipo": "puntos",
+      "requerido": false,
+      "descripcion": "su propio recorrido (en un esquema, [x, y] en metros)",
+      "min": 2
+    },
+    "lugar": {
+      "tipo": "lugar",
+      "requerido": false,
+      "descripcion": "quieto en este lugar (en vez de un camino), mirando a `rumbo`"
+    },
+    "rumbo": {
+      "tipo": "numero",
+      "requerido": false,
+      "descripcion": "quieto: hacia dónde mira (grados; 0 = este, 90 = norte)",
+      "rango": [
+        0,
+        360
+      ],
+      "defecto": 0
+    },
+    "junto_a": {
+      "tipo": "pieza",
+      "piezas": [
+        "actor"
+      ],
+      "requerido": false,
+      "descripcion": "en vez de un camino: va AL LADO de ese otro actor (su id; declarado antes), con su mismo camino, sus claves y su velocidad: dos que caminan juntos con un solo juego de claves (la embarazada apoyada y quien la acompaña). Los `mover` van sobre el otro"
+    },
+    "lado_m": {
+      "tipo": "numero",
+      "requerido": false,
+      "rango": [
+        -5,
+        5
+      ],
+      "defecto": 0.5,
+      "descripcion": "con `junto_a`: a cuántos metros de lado va, fijo (+ = a la izquierda del otro en su marcha, − = a su derecha)"
+    },
+    "claves": {
+      "tipo": "claves",
+      "requerido": false,
+      "descripcion": "[{t, s | lugar | vel_kmh}]: dónde está o a qué velocidad va en cada segundo (s: metros desde el inicio del camino o «40%»)"
+    },
+    "tamano": {
+      "tipo": "numero",
+      "requerido": false,
+      "descripcion": "agranda el objeto para que se lea de lejos (1 = su tamaño real)",
+      "rango": [
+        1,
+        8
+      ],
+      "defecto": 1
+    },
+    "suavizado_s": {
+      "tipo": "numero",
+      "requerido": false,
+      "descripcion": "segundos de la ventana que suaviza arranques y frenadas",
+      "rango": [
+        0,
+        4
+      ],
+      "defecto": 1.0
+    },
+    "variante": {
+      "tipo": "entero",
+      "requerido": false,
+      "descripcion": "qué color de carrocería (si no es el protagonista, que va en el acento)",
+      "rango": [
+        0,
+        99
+      ]
+    },
+    "piel": {
+      "tipo": "entero",
+      "requerido": false,
+      "rango": [
+        0,
+        5
+      ],
+      "descripcion": "un personaje de la biblioteca (design/personajes/): qué tono de piel, de 0 (el más claro) a 5; sin él, el que le toca por su id"
+    },
+    "lev_m": {
+      "tipo": "numero",
+      "requerido": false,
+      "descripcion": "metros sobre el suelo (un pin que flota, un teléfono en la mano, el ave en su rama). Con lev_m su centro (lo que miden resaltar y los gates) va a su altura: lev_m + medio alto del objeto; quieto con `lugar`, publica además el lugar «<id>.posado» a esa altura para `mira` y `resaltar`",
+      "rango": [
+        0,
+        500
+      ],
+      "defecto": 0
+    },
+    "pose": {
+      "tipo": "texto",
+      "requerido": false,
+      "descripcion": "la pose que se le pide al objeto, si las tiene (una persona: caminar, cosechar, rastrillar, cargar, sorber, sentado, atender, empujar_vara, hachar, empujar, hablar, gesticular, sentado_escribir, acostado, cuclillas…; mira la ficha del objeto → poses)"
+    },
+    "pose_desde": {
+      "tipo": "numero",
+      "requerido": false,
+      "rango": [
+        0,
+        600
+      ],
+      "descripcion": "el segundo del video en que arranca la `pose` (su reloj corre desde ahí; antes, quieto en su pose de reposo): un volteo que vuelca justo con la frase"
+    },
+    "pose_param": {
+      "tipo": "mezcla",
+      "requerido": false,
+      "valores": [
+        "periodo",
+        "fase",
+        "mochila",
+        "mesa",
+        "alto",
+        "alcance",
+        "trecho",
+        "vara",
+        "tronco",
+        "papel",
+        "banco",
+        "taza",
+        "saco",
+        "pila",
+        "tazax",
+        "sobre",
+        "quieto",
+        "dobla"
+      ],
+      "descripcion": "los parámetros de la pose, números {nombre: valor} (m404): periodo y fase del ciclo (s y 0–1), mochila: 1 (la lleva en cualquier pose), mesa/alto/alcance/trecho (m), y 0 apaga un accesorio que dibuja otra pieza (banco: 0, papel: 0, tronco: 0, taza: 0, saco: 0); van con o sin `pose`; m481: `sobre` (m: la altura de lo que sostiene a quien está acostado) y `quieto: 1` (en cuclillas, las manos en las rodillas); m528: `dobla: 1` (un `camioncana` dobla su segundo remolque con las curvas del camino; sin él va rígido)"
+    }
+  },
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "usa": [
     "arbol",
     "barco",
     "bus",
@@ -21,184 +191,23 @@
     "taza",
     "telefono",
     "torre"
-   ],
-   "valores_de": "objetos"
+  ],
+  "ejemplo": {
+    "id": "mi-carro",
+    "tipo": "actor",
+    "objeto": "carro",
+    "camino": "carril-1",
+    "claves": [
+      {
+        "t": 0,
+        "s": "45%",
+        "vel_kmh": 60
+      }
+    ]
   },
-  "camino": {
-   "tipo": "texto",
-   "requerido": false,
-   "descripcion": "el camino con nombre que sigue (de la receta o de una pieza: «carril-1», «autopista.carril-2», «eje»)"
-  },
-  "desde": {
-   "tipo": "lugar",
-   "requerido": false,
-   "descripcion": "con `hacia`: va en línea recta de este lugar a aquel (en vez de `camino`)"
-  },
-  "hacia": {
-   "tipo": "lugar",
-   "requerido": false,
-   "descripcion": "a dónde va cuando lleva `desde`"
-  },
-  "puntos": {
-   "tipo": "puntos",
-   "requerido": false,
-   "descripcion": "su propio recorrido (en un esquema, [x, y] en metros)",
-   "min": 2
-  },
-  "lugar": {
-   "tipo": "lugar",
-   "requerido": false,
-   "descripcion": "quieto en este lugar (en vez de un camino), mirando a `rumbo`"
-  },
-  "rumbo": {
-   "tipo": "numero",
-   "requerido": false,
-   "descripcion": "quieto: hacia dónde mira (grados; 0 = este, 90 = norte)",
-   "rango": [
-    0,
-    360
-   ],
-   "defecto": 0
-  },
-  "junto_a": {
-   "tipo": "pieza",
-   "piezas": [
-    "actor"
-   ],
-   "requerido": false,
-   "descripcion": "en vez de un camino: va AL LADO de ese otro actor (su id; declarado antes), con su mismo camino, sus claves y su velocidad: dos que caminan juntos con un solo juego de claves (la embarazada apoyada y quien la acompaña). Los `mover` van sobre el otro"
-  },
-  "lado_m": {
-   "tipo": "numero",
-   "requerido": false,
-   "rango": [
-    -5,
-    5
-   ],
-   "defecto": 0.5,
-   "descripcion": "con `junto_a`: a cuántos metros de lado va, fijo (+ = a la izquierda del otro en su marcha, − = a su derecha)"
-  },
-  "claves": {
-   "tipo": "claves",
-   "requerido": false,
-   "descripcion": "[{t, s | lugar | vel_kmh}]: dónde está o a qué velocidad va en cada segundo (s: metros desde el inicio del camino o «40%»)"
-  },
-  "tamano": {
-   "tipo": "numero",
-   "requerido": false,
-   "descripcion": "agranda el objeto para que se lea de lejos (1 = su tamaño real)",
-   "rango": [
-    1,
-    8
-   ],
-   "defecto": 1
-  },
-  "suavizado_s": {
-   "tipo": "numero",
-   "requerido": false,
-   "descripcion": "segundos de la ventana que suaviza arranques y frenadas",
-   "rango": [
-    0,
-    4
-   ],
-   "defecto": 1.0
-  },
-  "variante": {
-   "tipo": "entero",
-   "requerido": false,
-   "descripcion": "qué color de carrocería (si no es el protagonista, que va en el acento)",
-   "rango": [
-    0,
-    99
-   ]
-  },
-  "lev_m": {
-   "tipo": "numero",
-   "requerido": false,
-   "descripcion": "metros sobre el suelo (un pin que flota, un teléfono en la mano, el ave en su rama). Con lev_m su centro (lo que miden resaltar y los gates) va a su altura: lev_m + medio alto del objeto; quieto con `lugar`, publica además el lugar «<id>.posado» a esa altura para `mira` y `resaltar`",
-   "rango": [
-    0,
-    500
-   ],
-   "defecto": 0
-  },
-  "pose": {
-   "tipo": "texto",
-   "requerido": false,
-   "descripcion": "la pose que se le pide al objeto, si las tiene (una persona: caminar, cosechar, rastrillar, cargar, sorber, sentado, atender, empujar_vara, hachar, empujar, hablar, gesticular, sentado_escribir, acostado, cuclillas…; mira la ficha del objeto → poses)"
-  },
-  "pose_desde": {
-   "tipo": "numero",
-   "requerido": false,
-   "rango": [
-    0,
-    600
-   ],
-   "descripcion": "el segundo del video en que arranca la `pose` (su reloj corre desde ahí; antes, quieto en su pose de reposo): un volteo que vuelca justo con la frase"
-  },
-  "pose_param": {
-   "tipo": "mezcla",
-   "requerido": false,
-   "valores": [
-    "periodo",
-    "fase",
-    "mochila",
-    "mesa",
-    "alto",
-    "alcance",
-    "trecho",
-    "vara",
-    "tronco",
-    "papel",
-    "banco",
-    "taza",
-    "saco",
-    "pila",
-    "tazax",
-    "sobre",
-    "quieto",
-    "dobla"
-   ],
-   "descripcion": "los parámetros de la pose, números {nombre: valor} (m404): periodo y fase del ciclo (s y 0–1), mochila: 1 (la lleva en cualquier pose), mesa/alto/alcance/trecho (m), y 0 apaga un accesorio que dibuja otra pieza (banco: 0, papel: 0, tronco: 0, taza: 0, saco: 0); van con o sin `pose`; m481: `sobre` (m: la altura de lo que sostiene a quien está acostado) y `quieto: 1` (en cuclillas, las manos en las rodillas); m528: `dobla: 1` (un `camioncana` dobla su segundo remolque con las curvas del camino; sin él va rígido)"
-  }
- },
- "escalas": [
-  "esquema",
-  "ciudad"
- ],
- "motores": [
-  "three"
- ],
- "usa": [
-  "arbol",
-  "barco",
-  "bus",
-  "camion",
-  "carro",
-  "casa",
-  "moto",
-  "persona",
-  "pin",
-  "taza",
-  "telefono",
-  "torre"
- ],
- "ejemplo": {
-  "id": "mi-carro",
-  "tipo": "actor",
-  "objeto": "carro",
-  "camino": "carril-1",
-  "claves": [
-   {
-    "t": 0,
-    "s": "45%",
-    "vel_kmh": 60
-   }
-  ]
- },
- "usa_objetos": true,
- "nivel": "objeto",
- "contiene": [],
- "animado": false,
- "gente": false
+  "usa_objetos": true,
+  "nivel": "objeto",
+  "contiene": [],
+  "animado": false,
+  "gente": false
 }

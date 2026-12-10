@@ -1,0 +1,74 @@
+{
+  "tipo": "todos_santos_hombre",
+  "clase": "objeto",
+  "cuando": "un hombre mam de Todos Santos Cuchumatán con su traje de diario; solo cuando la voz o el lugar son Todos Santos",
+  "parametros": {},
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.71
+  },
+  "ejemplo": {
+    "objeto": "todos_santos_hombre"
+  },
+  "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Lo que lleva sale de su traje verificado, design/personajes/trajes/todos_santos_hombre.json (cada pieza con dos fuentes: museo y foto con licencia). El sobrepantalón es de diario pero no todos lo llevan. No dibuja el morral ni el capixay (sin verificar) ni lo de la fiesta del 1 de noviembre (plumas, cintas, pañuelos). Zapato común de cuero: ningún calzado propio quedó verificado. Cuerpo y poses del kit figura; la piel, el tercer color de la instancia.",
+  "nivel": "objeto",
+  "contiene": [
+    "camisa de rayas finas lila con bandas rojas, bolsas y puños brocados",
+    "cuello grande brocado caído sobre los hombros",
+    "pantalón rojo oscuro de rayas blancas",
+    "sobrepantalón corto de lana negra con botones y ribete azul",
+    "faja blanca de rayas rojas",
+    "sombrero pequeño de palma con cinta ancha azul"
+  ],
+  "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+  "gente": true,
+  "distancia_m": [
+    3,
+    40
+  ],
+  "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+  ],
+  "usa": [
+    "persona",
+    "bicicleta"
+  ],
+  "kits": [
+    "forma",
+    "tela",
+    "figura"
+  ],
+  "personaje": {
+    "grupo": "pueblo",
+    "traje": "todos_santos_hombre",
+    "solo_si": "la voz o el lugar son Todos Santos Cuchumatán"
+  }
+}

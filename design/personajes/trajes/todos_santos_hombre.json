@@ -1,0 +1,127 @@
+{
+  "id": "todos_santos_hombre",
+  "titulo": "Hombre mam de Todos Santos Cuchumatán (Huehuetenango)",
+  "grupo": "pueblo",
+  "pueblo": "Todos Santos Cuchumatán",
+  "departamento": "Huehuetenango",
+  "comunidad_linguistica": "mam",
+  "quien": "hombre",
+  "uso": "diario",
+  "vigencia": "El Sam Noble Museum cuenta a Todos Santos Cuchumatán entre los pocos pueblos donde hombres y mujeres siguen vistiendo el traje (e15), y las fotos de Commons lo muestran puesto en el mercado en 1994 (e21), entre el público de la fiesta en 2008 (e20, e22) y en un niño en 2019 (e19); esta ficha no tiene evidencia fechada del uso diario posterior a 2019.",
+  "piezas": [
+    {
+      "pieza": "camisa",
+      "nombre_local": "",
+      "descripcion": "Camisa de manga larga de tela tejida, abierta al frente y cerrada con botones o broches (fotos de 2008 y 2019), con bolsas de pecho con tapa, puños y un cuello muy grande que cae abierto sobre los hombros, con las puntas al frente. El Penn Museum mide el cuello en 12 cm (camisa de 1990) y 14 cm de alto (camisa donada en 1999) y los puños en 4 cm. En las fotos de 1994 y 2019 va metida en el pantalón y ceñida con la faja. La bolsa de pecho y la costura a máquina son influencia occidental sobre una tela de telar de cintura (Sam Noble Museum).",
+      "colores": [
+        {"donde": "fondo", "color": "blanco"},
+        {"donde": "rayas finas del cuerpo y las mangas", "color": "azul y morado lila en los adultos de 2008 (de lejos la camisa se lee lila); gris, negro y azul en el niño de 2019; celeste y azul marino en la camisa del Penn Museum donada en 2014"},
+        {"donde": "bandas anchas del centro (a los lados de la abertura y al centro de la espalda)", "color": "rojas con líneas finas de otros colores (fichas del Penn; con líneas azules en la foto de 2019); moradas o magenta en los adultos de 2008"},
+        {"donde": "tapas de las bolsas del pecho", "color": "la misma tela de la banda central: roja con líneas azules en la foto de 2019"},
+        {"donde": "cuello, opción A", "color": "fondo rojo o granate con figuras verde, morado y magenta (Penn 2014-19-96; niños de 2008 y 2019; rojo o rosado en 1994)"},
+        {"donde": "cuello, opción B", "color": "azul y violeta dominantes con turquesa, verde y toques magenta (la mayoría de los adultos de 2008; el Penn describe azul, rosa, azul oscuro, verde, blanco y negro)"},
+        {"donde": "puños", "color": "brocados como el cuello"}
+      ],
+      "motivos": [
+        "Rayas finas verticales (de urdimbre) en todo el cuerpo y a lo largo de las mangas, muy juntas: en las fotos la raya y el espacio blanco tienen un ancho parecido (del orden de 2 a 3 mm, estimado sobre la foto); en la camisa de 1990 el Penn describe rayas azul/rojo/azul y verde/rojo/verde separadas unos 1 cm.",
+        "Bandas anchas verticales al centro: una a cada lado de la abertura del frente y, en la espalda, a lo largo de la costura central; el Penn las mide en 3 a 4 cm cada una, con líneas finas de otros colores dentro.",
+        "Cuello y puños brocados con figuras geométricas pequeñas en hileras horizontales: zigzag o chevrones, rombos y cuadros con forma de flor o estrella."
+      ],
+      "evidencia": ["e1", "e2", "e3", "e4", "e19", "e20", "e21", "e22"]
+    },
+    {
+      "pieza": "pantalón",
+      "nombre_local": "",
+      "descripcion": "Pantalón largo hasta el tobillo, recto y holgado, de tela de algodón rayada a lo largo de la pierna (94 y 98 cm de largo en los dos ejemplares del Penn Museum).",
+      "colores": [
+        {"donde": "fondo", "color": "rojo (rojo oscuro o carmesí en las fotos de 2008 y 2019; rojo más vivo en la de 1994)"},
+        {"donde": "rayas", "color": "blancas; el Penn anota además líneas azules, verdes y anaranjadas en el pantalón donado en 1999, que en las fotos apenas se distinguen"}
+      ],
+      "motivos": [
+        "Rayas verticales blancas y delgadas, a intervalos regulares de la cintura al tobillo: el rojo entre raya y raya mide unas 6 a 8 veces el ancho de la raya blanca (estimado sobre las fotos de 2008 y 2019); en la foto de 1994 las rayas se ven más separadas."
+      ],
+      "evidencia": ["e5", "e6", "e19", "e20", "e21"]
+    },
+    {
+      "pieza": "sobrepantalón",
+      "nombre_local": "",
+      "descripcion": "Prenda corta de lana negra que se pone encima del pantalón rojo, de la cintura a medio muslo o poco arriba de la rodilla (48 cm de largo en el ejemplar del Penn Museum). Va abierta en las piernas: en las fotos de 1994 y 2019 el pantalón rojo queda a la vista al frente de ambas piernas y la tela negra cubre la cadera, los costados y la parte de atrás. Al frente lleva un panel con dos hileras verticales de botones blancos (dos juegos de cuatro según el Penn; tres por lado en el niño de 2019). Es de diario: se ve en el mercado en 1994, entre el público de 2008 y en el niño de 2019, pero no en todos los hombres; en la foto de 2008 varios llevan solo el pantalón rojo.",
+      "colores": [
+        {"donde": "fondo", "color": "negro"},
+        {"donde": "botones del panel del frente", "color": "blancos"},
+        {"donde": "ribete de las orillas y del bajo", "color": "azul vivo (Penn 99-23-87C; se ve en el bajo en la foto de 2008)"},
+        {"donde": "lengüetas cosidas al panel del frente", "color": "azul (Penn 85-2-228; dos lengüetas en la foto de 2019)"}
+      ],
+      "motivos": [
+        "Sin rayas ni brocado: negro liso con dos columnas de botones blancos al frente y ribete azul."
+      ],
+      "evidencia": ["e7", "e8", "e9", "e19", "e20", "e21"]
+    },
+    {
+      "pieza": "sombrero",
+      "nombre_local": "",
+      "descripcion": "Sombrero pequeño de paja de palma, hecho de trenzas cosidas en espiral, de copa baja y plana por arriba (9 a 9.5 cm de alto) y ala plana, apenas levantada en la orilla; los ejemplares de museo miden entre 28 y 36 cm de diámetro. Lleva ojetes metálicos de ventilación en la copa. A diario va sin plumas: las plumas de colores y las cintas en el sombrero son del traje ceremonial de los jinetes de la carrera del 1 de noviembre (e16, e17, e18, e23). En las fotos de 1994 y 2008 varios hombres llevan en su lugar un sombrero vaquero comercial (blanco, crema o negro) o gorra.",
+      "colores": [
+        {"donde": "paja", "color": "natural, crema claro"},
+        {"donde": "cinta de la copa", "color": "azul (azul violáceo en las fotos de 2008)"},
+        {"donde": "ojetes de la cinta y de la copa", "color": "metal plateado"}
+      ],
+      "motivos": [
+        "Cinta ancha que cubre casi toda la altura de la copa: una correa de cuero con ojetes metálicos, envuelta a tramos con cinta o tejido azul, de modo que alternan tramos azules y columnas de tres o cuatro ojetes; las puntas azules cuelgan atadas atrás o a un costado (fotos de 2008)."
+      ],
+      "evidencia": ["e10", "e11", "e12", "e13", "e20", "e21", "e22"]
+    },
+    {
+      "pieza": "faja",
+      "nombre_local": "",
+      "descripcion": "Banda tejida larga que ciñe la cintura sobre la camisa metida y se ata al frente (foto de 2019); el ejemplar del Penn Museum mide 228 × 17 cm. Queda en parte tapada por el sobrepantalón.",
+      "colores": [
+        {"donde": "fondo", "color": "blanco"},
+        {"donde": "rayas a lo largo", "color": "rojas anchas (Penn y foto de 2019); el Penn anota además rayas finas azul, dorado y rojo; en la foto de 1994 la cintura se ve roja"}
+      ],
+      "motivos": [
+        "Rayas a lo largo de la banda, sin figuras."
+      ],
+      "evidencia": ["e14", "e19", "e21"]
+    }
+  ],
+  "evidencia": [
+    {"id": "e1", "fuente": "Penn Museum (University of Pennsylvania), camisa 99-23-87A, Todos Santos Cuchumatán, donada en 1999", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/390464", "cita": "Long sleeve man's shirt in four panels. Open at the neck with a large, 14cm high embroidered collar. Shirt base is white with small, vertical, multicolored stripes. Center front and back has red bands. Collar and sleeve edges are embroidered in blue, pink, dark blue, green, white and black geometric designs.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-7edaaefe9b.txt"},
+    {"id": "e2", "fuente": "Penn Museum, camisa 98-23-14, Todos Santos Cuchumatán, hecha en 1990", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/233195", "cita": "White ground with blue/red/blue stripes and green/red/green stripes spaced approx. 1 cm. apart. Down center along seam, front and back, are two red 4 cm. warp stripes with thin orange/blue/green/white stripes. Sleeve follows pattern with 4 cm. wide red stripe along seam. Six pieces of cloth sewn at sides, sleeves, and midline. 4 cm. red embroidered cuffs. 12 cm. wide embroidered collar.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-ee10a35124.txt"},
+    {"id": "e3", "fuente": "Penn Museum, camisa 2014-19-96, Todos Santos Cuchumatán, donada en 2014", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/482011", "cita": "Man's shirt. White ground cotton cloth with light blue and navy stripes. 3 cm stripes (4) of blue and orange down center seam of front and back. Red supplementary weft collar around neck with green, purple, and magenta supplementary weft chevron designs.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-d91445364f.txt"},
+    {"id": "e4", "fuente": "Sam Noble Oklahoma Museum of Natural History (University of Oklahoma), colección Pitzer de textiles mayas: «Ethnicity and Changes in Clothing Styles»", "tipo": "texto", "url": "https://samnoblemuseum.ou.edu/collections-and-research/ethnology/mayan-textiles/pitzer-collection-of-mayan-textiles/ethnicity-and-changes-in-clothing-styles", "cita": "This man’s shirt from Todos Santos Cuchumatan, Guatemala, shows the influence of Western style in its chest pocket and machine stitching.", "archivo": "sesiones/_descargas/historia/samnoblemuseum-ou-edu-dd69eb2088.txt"},
+    {"id": "e5", "fuente": "Penn Museum, pantalón 99-23-87D, Todos Santos Cuchumatán, donado en 1999", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/390517", "cita": "Red with white, blue, green and orange vertical stripes.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-25573db001.txt"},
+    {"id": "e6", "fuente": "Penn Museum, pantalón 85-2-227, Todos Santos Cuchumatán, colección Osborne (donado en 1985)", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/201401", "cita": "Man's trousers made up of six panels. Red and white striped cotton.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-abb7f6d199.txt"},
+    {"id": "e7", "fuente": "Penn Museum, sobrepantalón 99-23-87C, Todos Santos Cuchumatán, donado en 1999", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/390516", "cita": "Man's, short, black, wool apron or pants. Slit up the side of both legs. Panel in the front has two sets of four white buttons. Bright blue trim on the sides and bottom.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-9de74c6e09.txt"},
+    {"id": "e8", "fuente": "Penn Museum, pantalón interior 68-17-4B, Todos Santos Cuchumatán, donado en 1968 (nota de campo)", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/78692", "cita": "Dark wool trousers split up the front of each leg are worn over these.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-d4799e372f.txt"},
+    {"id": "e9", "fuente": "Penn Museum, sobrepantalón 85-2-228, Todos Santos Cuchumatán, colección Osborne (donado en 1985)", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/318603", "cita": "Brown wool overtrousers. Four white buttons, two red buttons and two silver buttons at the front flap. Blue cotton tabs sewn on front flap.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-19f929f197.txt"},
+    {"id": "e10", "fuente": "Penn Museum, sombrero 99-23-87E, Todos Santos Cuchumatán, donado en 1999", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/390518", "cita": "Small man's straw hat with a wide brim and a flat top. Three, metal grommeted holes on both sides. Leather strap with metal grommets at the base. Wrapped with blue cotton binding. Leather strap tied to hat with red thread.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-6149bde165.txt"},
+    {"id": "e11", "fuente": "Penn Museum, sombrero 85-2-233, Todos Santos Cuchumatán, colección Osborne (donado en 1985)", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/133230", "cita": "Man's straw, metal venilation grommets in crown, leather band with metal grommets in form of strap and twined with blue woven band.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-60be17102e.txt"},
+    {"id": "e12", "fuente": "Ethnologisches Museum, Staatliche Museen zu Berlin (museum-digital), sombrero de Todos Santos Cuchumatán, 1968-1972", "tipo": "texto", "url": "https://smb.museum-digital.de/object/43392?lang=en", "cita": "Palmstroh mit Lederband, aus Zöpfe genäht.", "archivo": "sesiones/_descargas/historia/smb-museum-digital-de-e26a29c3ff.txt"},
+    {"id": "e13", "fuente": "Prensa Libre, «Con el sombrero bien puesto» (24 de mayo de 2015)", "tipo": "texto", "url": "https://www.prensalibre.com/?p=255483", "cita": "En Todos Santos Cuchumatán, Huehuetenango, portan con orgullo sus sombreros, que por lo general están fabricados en Quetzaltenango y Quiché.", "archivo": "sesiones/_descargas/historia/prensalibre-com-3e75bd5850.txt"},
+    {"id": "e14", "fuente": "Penn Museum, faja 99-23-87B, Todos Santos Cuchumatán, donada en 1999", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/390515", "cita": "Man's sash with a white base and wide, red stripes and thin, blue, gold and red stripes.", "archivo": "sesiones/_descargas/historia/collections-penn-museum-7907ef7ca0.txt"},
+    {"id": "e15", "fuente": "Sam Noble Oklahoma Museum of Natural History (University of Oklahoma), colección Pitzer de textiles mayas: «Gender and the Division of Labor»", "tipo": "texto", "url": "https://samnoblemuseum.ou.edu/collections-and-research/ethnology/mayan-textiles/pitzer-collection-of-mayan-textiles/gender-and-the-sexual-division-of-labor", "cita": "By far, villages where men and women both continue to wear traditional styles of clothing, such as Todos Santos Cuchumatan, San Juan Atitan, and Santiago Atitlan, are exceptions to the rule.", "archivo": "sesiones/_descargas/historia/samnoblemuseum-ou-edu-848ace3542.txt"},
+    {"id": "e16", "fuente": "Prensa Libre, «Jinetes desafían a la muerte en Todos Santos Cuchumatán» (1 de noviembre de 2014)", "tipo": "texto", "url": "https://www.prensalibre.com/?p=227757", "cita": "Vestidos con el traje ceremonial que incluye sombrero con plumas de colores, pañuelos coloridos y cintas rojas, uno a uno esperan su turno para ingresar a la pista, la cual es controlada por miembros de una cofradía.", "archivo": "sesiones/_descargas/historia/prensalibre-com-7609b6bc5a.txt"},
+    {"id": "e17", "fuente": "Prensa Libre / AFP, «En homenaje a sus difuntos, jinetes hacen la tradicional carrera de Cintas en Cuchumatán» (1 de noviembre de 2024)", "tipo": "texto", "url": "https://www.prensalibre.com/?p=20752805", "cita": "En un día frío y nublado, por casi 10 horas los jinetes con sombreros de paja adornados con cintas y plumas, corrieron a gran velocidad para mostrar su habilidad y valor para no caer de los animales, aunque algunos perdieron el equilibrio y rodaron por el suelo.", "archivo": "sesiones/_descargas/historia/prensalibre-com-45afb2a51c.txt"},
+    {"id": "e18", "fuente": "Penn Museum, plumas 85-2-234, Todos Santos Cuchumatán, colección Osborne (donadas en 1985)", "tipo": "texto", "url": "https://collections.penn.museum/collections/object/209189", "cita": "Purple, yellow and magenta feathers, tag: \"Worn on hat of man who has danced on feather day\".", "archivo": "sesiones/_descargas/historia/collections-penn-museum-33a38c9fb2.txt"},
+    {"id": "e19", "fuente": "Wikimedia Commons", "tipo": "foto", "url": "https://commons.wikimedia.org/wiki/File:Traje_de_Todos_Santos.jpg", "autor": "Irism Pérez", "licencia": "CC BY-SA 4.0", "archivo": "sesiones/_descargas/personajes/todos_santos_hombre/traje_de_todos_santos.jpg", "se_ve": "Foto de 2019 («Todos Santos 2019»), de frente y de cuerpo casi entero: un NIÑO con el traje de hombre (sirve para las piezas y los colores, no para las proporciones de un adulto). Camisa blanca con rayas finas verticales grises, negras y azules; banda central roja con líneas azules a los lados de la abertura, con botones metálicos; dos bolsas de pecho con tapa roja rayada; cuello grande granate con cuadros tipo flor en verde, morado y magenta, caído sobre los hombros; camiseta blanca debajo. Faja blanca con rayas rojas atada al frente. Sobrepantalón negro corto, abierto al frente de las piernas, con un panel frontal de dos columnas de tres botones blancos y dos lengüetas azules. Pantalón rojo carmesí con rayas verticales blancas delgadas. Sombrero de paja clara de ala corta (la copa queda fuera del cuadro). Del lado derecho de la cadera cuelga una tira blanca con brocado de colores y borlas. Los pies quedan fuera del cuadro."},
+    {"id": "e20", "fuente": "Wikimedia Commons", "tipo": "foto", "url": "https://commons.wikimedia.org/wiki/File:Guatemala_todos_santos_3170a.jpg", "autor": "Yves Picq", "licencia": "CC BY-SA 3.0", "archivo": "sesiones/_descargas/personajes/todos_santos_hombre/guatemala_todos_santos_3170a.jpg", "se_ve": "Foto de noviembre de 2008 («todos santos guatemala»), tomada desde arriba: más de 30 personas en la calle, casi todas hombres y muchachos, público de la fiesta y no jinetes. Casi todos con camisa blanca de rayas finas azul y lila (de lejos se lee lila), bandas moradas al centro del frente y de la espalda, bolsas de pecho con tapa, puños brocados y cuello grande azul, violeta y turquesa caído sobre los hombros. Pantalón rojo oscuro con rayas blancas delgadas verticales. En algunos, sobrepantalón negro con ribete azul en el bajo. Más de una docena de sombreros de paja clara de copa baja y plana y ala plana, con cinta ancha azul violáceo con ojetes metálicos y puntas azules colgando; ojetes de ventilación en la copa. También sombreros vaqueros comerciales (blancos, crema y negros) y gorras; algunos con chumpa oscura o de lona sobre la camisa. Calzado común cerrado: zapatos de cuero, botas y tenis. En dos o tres se ve una correa rayada cruzada al pecho, sin que se vea la bolsa."},
+    {"id": "e21", "fuente": "Wikimedia Commons", "tipo": "foto", "url": "https://commons.wikimedia.org/wiki/File:Todos_Santos_C._mercado.jpg", "autor": "Teogomez", "licencia": "Dominio público", "archivo": "sesiones/_descargas/personajes/todos_santos_hombre/todos_santos_c_mercado.jpg", "se_ve": "Foto de 1994 («Market in Todos Santos Cuchumatán in 1994»), de baja resolución (802 × 598): hombres de cuerpo entero en el mercado, un día corriente. Camisa clara de rayas finas con banda roja al centro y cuello rojo o rosado caído sobre los hombros, metida en el pantalón. Pantalón rojo vivo con rayas blancas verticales. Sobrepantalón negro de la cintura a poco arriba de la rodilla, abierto al frente de las piernas, con botones claros. Sombreros de paja: unos de tipo vaquero y uno, en primer plano, de copa baja con cinta de tramos azules y tachones. Sirve para la silueta completa del adulto."},
+    {"id": "e22", "fuente": "Wikimedia Commons", "tipo": "foto", "url": "https://commons.wikimedia.org/wiki/File:Guatemala_todos_santos_3145a.jpg", "autor": "Yves Picq", "licencia": "CC BY-SA 3.0", "archivo": "sesiones/_descargas/personajes/todos_santos_hombre/guatemala_todos_santos_3145a.jpg", "se_ve": "Foto de noviembre de 2008 («young boy of todos santos guatemala»): acercamiento de un niño. Sombrero de paja natural de trenza cosida en espiral, con ojetes metálicos en la copa y cinta ancha: cuero rojo con columnas de tres o cuatro ojetes metálicos, envuelto a tramos con tejido azul violáceo. Cuello grande de la camisa, brocado en hileras horizontales de rombos y zigzag en rojo, magenta, morado, verde, turquesa y blanco. Camisa blanca con rayas finas verticales azules y moradas y banda central azul y morada; camiseta blanca debajo."},
+    {"id": "e23", "fuente": "Wikimedia Commons", "tipo": "foto", "url": "https://commons.wikimedia.org/wiki/File:Guatemala_todos_santos_3009a.jpg", "autor": "Yves Picq", "licencia": "CC BY-SA 3.0", "archivo": "sesiones/_descargas/personajes/todos_santos_hombre/guatemala_todos_santos_3009a.jpg", "se_ve": "Foto de noviembre de 2008 («racer of the race of todos santos guatemala»): jinete de la carrera, traje CEREMONIAL, solo como contraste. El mismo sombrero de paja con cinta azul y ojetes, pero con un penacho de plumas amarillas, rojas y verdes y cinta azul brillante; pañuelos grandes estampados sobre los hombros y bandas rojas cruzadas al pecho encima de la camisa; cuello brocado azul y violeta; puño brocado con botón."}
+  ],
+  "no_verificado": [
+    "Morral: el Penn Museum guarda uno de Todos Santos (85-2-350, colección Osborne, donado en 1985: bolsa de fibra anillada, fondo natural con bandas rayadas y correa tejida; https://collections.penn.museum/collections/object/269145), pero ninguna foto libre muestra la bolsa; en la foto de 2008 (e20) solo se ve, en dos o tres hombres, una correa rayada cruzada al pecho. Sin segunda evidencia de colores, forma ni de que hoy sea tejido a ganchillo: no se dibuja.",
+    "Calzado: no hay calzado propio del traje verificado para hoy. El Penn Museum guarda caites de cuero con correa entre los dedos y la parte de arriba atada al tobillo (85-2-240A, colección Osborne, donados en 1985; https://collections.penn.museum/collections/object/135766), pero en la única foto donde se ven bien los pies (e20, 2008) los hombres llevan calzado comercial cerrado: zapatos de cuero, botas y tenis.",
+    "Capixay o saco de lana: el Penn Museum tiene un capixay de lana café (85-2-231) y sacos de lana (42-35-425, anterior a 1933; 85-2-238, gris con rayas azules, con la etiqueta «Used by the Principales of high cast»), pero ninguna foto los muestra en uso; en la de 2008 lo que va encima de la camisa son chumpas comerciales oscuras o de lona. No verificado como prenda de diario hoy.",
+    "Detalles de confección del pantalón que solo da una ficha del Penn Museum (99-23-87D): pasadores, bolsas, zíper, franja horizontal en la pretina y dos bolsas traseras con un diseño en «X». En las fotos la pretina queda tapada.",
+    "Ancho exacto de las rayas: los museos solo dan la separación de los grupos de rayas de una camisa de 1990 (≈ 1 cm) y el ancho de las bandas centrales (3 a 4 cm); el ancho de las rayas finas de la camisa y de las rayas blancas del pantalón es una estimación sobre las fotos.",
+    "Color del cuero de la cinta del sombrero: se ve rojo en un solo acercamiento (e22); las fichas dicen «leather» sin color.",
+    "La tira blanca con brocado de colores y borlas que cuelga de la cadera del niño en la foto de 2019 (e19): no se pudo identificar (punta de la faja, pañuelo o bolsa) ni tiene segunda evidencia.",
+    "Dónde se fabrican los sombreros (Quetzaltenango y Quiché) y que sean de palma y pino: solo lo dice Prensa Libre (e13).",
+    "Cuántos hombres llevan hoy el sobrepantalón a diario: las fotos muestran que unos sí y otros no; ninguna fuente da la proporción.",
+    "Nombres en mam de las piezas: el catálogo «Galas del Varón Maya» del MUSAC (USAC) trae términos en mam junto a Todos Santos, pero en el texto extraído no queda claro a qué pieza ni a qué pueblo corresponde cada uno.",
+    "Uso diario después de 2019: la evidencia fechada más reciente del diario es la foto de 2019; la de 2024 (e17) es de la carrera."
+  ],
+  "estado": "verificada"
+}

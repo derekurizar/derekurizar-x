@@ -97,7 +97,9 @@ Un módulo que pasa el check pero se ve pobre NO está terminado. Antes de regis
   entrégalo como **escenario** (`nivel: "escenario"`) con todo lo que hay ahí: el suelo propio, las construcciones, las
   máquinas, los objetos del oficio, la gente trabajando, el entorno inmediato. Su ficha lista ≥ 5 cosas en `contiene`.
 - **Solo lo verificado.** El brief trae lo que la referencia visual verificó de ese lugar: dibuja eso; lo demás, genérico
-  y sin afirmar (ninguna marca, ningún logo, ningún texto legible, ninguna vestimenta de un pueblo, ninguna persona real).
+  y sin afirmar (ninguna marca, ningún logo, ningún texto legible, ninguna persona real). La **vestimenta de un pueblo**
+  nunca se dibuja a mano en una pieza: sale solo de un personaje de la biblioteca con su traje verificado
+  (`referencias/diseno/personajes.md`, P3–P4).
 - **Con vida.** Algo se mueve solo, puro de `t`: gente con su pose (`persona` con `pose`; pásale `vel`), máquinas que
   giran, agua que corre, humo, luces. `animado` en la ficha lo dice.
 - **Detalle que se lee.** Piezas con varias partes y proporciones reales (medidas en metros), variación por semilla

@@ -71,6 +71,13 @@ M3D_ULTIMO = 21
 # Aquí, los gates y la orquestación lo leen del mismo sitio. Cómo añadir una entrada: referencias/diseno/maqueta3d.md.
 VOCABULARIO = os.path.join(SETS, "vocabulario.json")
 CLASES = {"pieza": "piezas", "evento": "eventos", "objeto": "objetos", "anotacion": "anotaciones", "mundo": "mundos"}   # clase → carpeta en video/maqueta/
+# LOS KITS (video/maqueta/kits/<kit>.js): código que varios módulos comparten (el cuerpo de un personaje, una tela tejida,
+# el esqueleto de un animal). Una ficha los pide con `"kits": [...]`; `modulos_de` los copia ANTES de los módulos y
+# publican su espacio en window.MAQ (MAQ.FORMA, MAQ.FIGURA…). Mismo lint que un módulo. La biblioteca de personajes
+# (design/personajes/) vive sobre ellos: su paleta (pieles, pelos, telas) llega al motor en `estilo_cfg.personajes` SOLO
+# en la maqueta que dibuja un tipo con kits (las demás ven el cfg de siempre). Guía: referencias/diseno/personajes.md.
+KITS_DIR = os.path.join(MOTOR, "kits")
+PALETA_PERSONAJES = os.path.join(RAIZ, "design", "personajes", "paleta.json")
 ESCALAS = ("pais", "ciudad", "esquema")
 # `maqueta.oficio` (entero; ausente = 1): la versión del OFICIO VISUAL con que se dibuja. Todo cambio que altere la imagen de
 # una maqueta ya entregada (motor, capa, estilos, objetos) va detrás de `oficio >= N`: una maqueta sin la clave se ve como
@@ -426,7 +433,8 @@ def zona_de(formato):
             "barra_y": g, "tit_y": g + 24, "tit_px": 64, "banda_sin": g, "cifra_fin": H - 150, "cifra_px": 130, "rotulo_px": 34,
             "cifra_ancho": min(620, W - 2 * (g + 25)), "fila_y": H - 122, "fin_marcas": H - g, "subs_y": H - 230, "subs_px": 48, "pie_y": H - 72,
             "marca_px": 32, "seguir_y": g + 24, "seguir_der": g + 25, "cierre_y": int(H * 0.2), "cierre_gap": 48, "frase_px": 64, "red_px": 48,
-            "red_txt": 38, "red_gap": 12, "sombra_arriba": 0, "sombra_abajo": 0, "centro_y": H / 2}
+            "red_txt": 38, "red_gap": 12, "sombra_arriba": 0, "sombra_abajo": 0, "centro_y": H / 2,
+            "sello_px": 48, "temario_px": 44}   # el sello y el temario de una serie (2026-12-06): sin ellas el modo pieza no escribía su proyecto
 
 
 def carpeta_de(formato):
@@ -1258,6 +1266,11 @@ def resolver(m, formato, avisos=None):
                 raise Falla("M3D1", "mundo.%s: «%s» no existe (hay: %s)" % (k, mundo[k], ", ".join(vals)))
             cfg[k] = mundo[k]
     col = {k: color(v) for k, v in colores_est.items()}
+    # la biblioteca de personajes: su paleta, solo si esta maqueta dibuja un tipo con kits
+    if kits_de(tipos_usados(S.escala, piezas, eventos, anotaciones)):
+        cfg["personajes"] = paleta_personajes()
+        if isinstance(m.get("personajes"), dict) and "rostro" in m["personajes"]:   # la hoja de aprobación compara con y sin rostro
+            cfg["personajes"]["rostro"] = 1 if m["personajes"]["rostro"] else 0
     return {
         "version": 1, "formato": formato, "W": Z["W"], "H": Z["H"], "fps": int(m.get("fps", 30)), "dur": dur, "estilo": est["id"], "paleta": m["paleta"],
         "motor": est["motor"], "blender": est.get("blender"),
@@ -3023,6 +3036,7 @@ def revisar_ficha(fi, clase, tipo, ruta_js):
         f.append("%s.json: `capas` (opcional) es la lista de capas del set que el tipo usa siempre (el pie nombra su fuente, M3D7)" % que)
     if clase == "mundo":
         f += revisar_ficha_mundo(fi, que, tipo)
+    f += revisar_kits(fi, que)
     ej = fi.get("ejemplo")
     llave = "escala" if clase == "mundo" else "tipo"
     if not isinstance(ej, dict) or (clase in ("pieza", "evento", "anotacion", "mundo") and ej.get(llave) != tipo):
@@ -3169,19 +3183,65 @@ def texto_catalogo(cat):
     return json.dumps(cat, ensure_ascii=False, indent=1) + "\n"
 
 
-def modulos_de(R):
-    """Los módulos de motor.js que usa una maqueta resuelta (su mundo, sus piezas y eventos, y lo que ellos `usa`n) → rutas relativas
-    a video/maqueta/, en orden estable."""
+def tipos_usados(escala, piezas, eventos, anotaciones=None):
+    """Los tipos del catálogo que dibuja una maqueta: su mundo, sus piezas, eventos y anotaciones, y lo que ellos `usa`n."""
     V, usados = vocabulario(), set()
-    pend = [R["mundo"]["escala"]] + [p["tipo"] for p in R["piezas"]] + [e["tipo"] for e in R["eventos"]] + [o["tipo"] for o in R.get("anotaciones") or []]
-    pend += [u for p in R["piezas"] for u in p.get("usa") or []]   # lo que una pieza resuelta dice que usa (los objetos de un flujo)
+    pend = [escala] + [p["tipo"] for p in piezas] + [e["tipo"] for e in eventos] + [o["tipo"] for o in anotaciones or []]
+    pend += [u for p in piezas for u in p.get("usa") or []]   # lo que una pieza resuelta dice que usa (los objetos de un flujo)
     while pend:
         t = pend.pop()
         if t in usados or t not in V:
             continue
         usados.add(t); pend += V[t].get("usa") or []
+    return usados
+
+
+def kits_de(usados):
+    """Los kits (video/maqueta/kits/) que piden esos tipos, en orden estable y sin repetir."""
+    V, out = vocabulario(), []
+    for t in sorted(usados):
+        for k in V[t].get("kits") or []:
+            if k not in out:
+                out.append(k)
+    return out
+
+
+def paleta_personajes():
+    """design/personajes/paleta.json → lo que el kit lee en ctx.CFG.personajes (pieles, pelos, telas…; sin `_comentario`)."""
+    try:
+        return {k: v for k, v in cargar_json(PALETA_PERSONAJES).items() if not k.startswith("_") and k != "version"}
+    except (OSError, ValueError):
+        return {}
+
+
+def revisar_kits(fi, que):
+    """`kits` de una ficha: nombres de video/maqueta/kits/<kit>.js, cada uno con el lint de un módulo."""
+    ks, f = fi.get("kits"), []
+    if ks is None:
+        return f
+    if not (isinstance(ks, list) and ks and all(isinstance(k, str) and re.fullmatch(r"[a-z][a-z0-9_]*", k) for k in ks)):
+        return ["%s.json: `kits` (opcional) es una lista de kits de video/maqueta/kits/ (sin .js)" % que]
+    for k in ks:
+        try:
+            js = cargar_texto(os.path.join(KITS_DIR, k + ".js"))
+        except OSError:
+            f.append("%s.json: el kit «%s» no existe (video/maqueta/kits/%s.js)" % (que, k, k)); continue
+        if re.search(r"#[0-9a-fA-F]{3,8}\b", re.sub(r"//[^\n]*", "", js)):
+            f.append("kits/%s.js: un color escrito a mano: los colores llegan del estilo o de la paleta (ctx.CFG.personajes)" % k)
+        if re.search(r"https?://|\bfetch\(|XMLHttpRequest|\bimport\s*\(", js):
+            f.append("kits/%s.js: un kit no usa la red ni carga nada" % k)
+        if re.search(r"Math\.random|Date\.now|performance\.now|new Date\b", js):
+            f.append("kits/%s.js: nada de azar ni reloj (usa ctx.hash)" % k)
+    return f
+
+
+def modulos_de(R):
+    """Los módulos de motor.js que usa una maqueta resuelta (su mundo, sus piezas y eventos, y lo que ellos `usa`n) → rutas relativas
+    a video/maqueta/, en orden estable: primero los kits que esos módulos piden."""
+    V = vocabulario()
+    usados = tipos_usados(R["mundo"]["escala"], R["piezas"], R["eventos"], R.get("anotaciones"))
     orden = list(CLASES)
-    return [V[t]["modulo"] for t in sorted(usados, key=lambda t: (orden.index(V[t]["clase"]), t))]
+    return ["kits/%s.js" % k for k in kits_de(usados)] + [V[t]["modulo"] for t in sorted(usados, key=lambda t: (orden.index(V[t]["clase"]), t))]
 
 
 def fmt_param(nombre, d):

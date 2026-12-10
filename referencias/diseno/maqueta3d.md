@@ -1451,3 +1451,15 @@ cuesta **≈ 12–16 veces más**: un video de 45 s en los dos formatos son ≈ 
 - `prueba` corre al final un caso corto de este motor (el fixture en `arquitecto`: `check` y un cuadro) y lo salta con
   un aviso si Blender no está. El render completo no entra (minutos): `python3 scripts/maqueta3d.py prueba
   --blender-render arquitecto|diorama|papel [--formato 9:16]`.
+
+## Los kits y la biblioteca de personajes (2026-12-10)
+
+Un módulo puede pedir **kits** (`"kits": ["forma", "tela", "figura"]` en su ficha): código compartido de
+`video/maqueta/kits/<kit>.js` que `modulos_de` copia antes que los módulos, con el mismo lint (sin colores escritos, sin
+red, sin azar). Sobre ellos vive la biblioteca de personajes (`design/personajes/`; guía: `referencias/diseno/personajes.md`):
+objetos con cuerpo torneado, vestuario por receta, telas tejidas por celdas y animales, que usan el esqueleto y las
+poses de `persona`. Para eso una parte de objeto acepta tres banderas más —`suave` (conserva sus normales), `porVertice`
+(el color de cada vértice de su atributo `color`) y `tinte3` (el tercer color de la instancia: `variantes3(ctx)`, que
+`flota` elige por instancia y semilla o con `op.color3`)— y la pieza `actor` el parámetro `piel` (0–5). Sin esas
+banderas el motor dibuja lo de siempre. La paleta `design/personajes/paleta.json` llega en `estilo_cfg.personajes` solo
+a la maqueta que dibuja un tipo con kits.

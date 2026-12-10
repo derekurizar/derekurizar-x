@@ -1,0 +1,952 @@
+{
+  "id": "jaguar",
+  "titulo": "Jaguar (Panthera onca) de Guatemala",
+  "grupo": "fauna",
+  "periodo": "actual",
+  "quien": "animal",
+  "uso": "silvestre",
+  "especie": "Panthera onca",
+  "alcance": "Forma, medidas y pelaje de la especie, con lo que las fuentes dan para Mesoamérica. Ninguna fuente consultada publica medidas tomadas a jaguares de Guatemala; la población medida más cercana es la de Belice, en la Selva Maya contigua a Petén.",
+  "piezas": [
+    {
+      "pieza": "cabeza",
+      "descripcion": "Grande, ancha y redondeada en proporción al cuerpo (más robusta que la del leopardo), maciza y de hocico ancho.",
+      "colores": [
+        {
+          "donde": "frente, mejillas y coronilla",
+          "color": "leonado con manchas negras pequeñas y sólidas"
+        },
+        {
+          "donde": "hocico, mentón y garganta",
+          "color": "blanco"
+        }
+      ],
+      "motivos": [
+        "manchas negras sólidas (no rosetas) en cabeza y cuello"
+      ],
+      "evidencia": [
+        "j3",
+        "j16",
+        "j25",
+        "j30",
+        "j35",
+        "j11",
+        "jf1",
+        "jf3"
+      ]
+    },
+    {
+      "pieza": "orejas",
+      "descripcion": "Pequeñas, cortas y redondeadas; negras por detrás con una mancha central pequeña blanca o crema.",
+      "colores": [
+        {
+          "donde": "dorso",
+          "color": "negro con mancha central blanca o crema"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "j7",
+        "j24",
+        "j35",
+        "jf2"
+      ]
+    },
+    {
+      "pieza": "ojos",
+      "descripcion": "Iris de dorado a amarillo rojizo (otra fuente: de amarillo dorado a amarillo verdoso claro); pupila redonda.",
+      "colores": [
+        {
+          "donde": "iris",
+          "color": "amarillo dorado"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "j16",
+        "j35",
+        "jf3"
+      ]
+    },
+    {
+      "pieza": "cuerpo",
+      "descripcion": "Robusto, compacto y musculoso, de pecho profundo; más pesado y macizo que el del leopardo.",
+      "colores": [],
+      "motivos": [],
+      "evidencia": [
+        "j1",
+        "j3",
+        "j14",
+        "j15",
+        "j25",
+        "j36",
+        "j41",
+        "jf1"
+      ]
+    },
+    {
+      "pieza": "patas",
+      "descripcion": "Relativamente cortas y macizas (las más cortas en proporción al cuerpo entre los grandes felinos del género Panthera), con manos y almohadillas grandes y anchas.",
+      "colores": [
+        {
+          "donde": "cara externa",
+          "color": "leonado con manchas negras sólidas"
+        },
+        {
+          "donde": "cara interna",
+          "color": "blanquecino con manchas negras"
+        }
+      ],
+      "motivos": [
+        "manchas sólidas en las extremidades"
+      ],
+      "evidencia": [
+        "j3",
+        "j15",
+        "j25",
+        "j30",
+        "j35",
+        "j34",
+        "jf1"
+      ]
+    },
+    {
+      "pieza": "cola",
+      "descripcion": "Corta en proporción al cuerpo, gruesa y que se afina hacia la punta; más corta que la del leopardo.",
+      "colores": [
+        {
+          "donde": "arriba",
+          "color": "leonado con manchas negras en la primera mitad"
+        },
+        {
+          "donde": "final",
+          "color": "dos o tres anillos negros y la punta negra"
+        },
+        {
+          "donde": "envés",
+          "color": "blanco"
+        }
+      ],
+      "motivos": [
+        "manchas",
+        "anillos negros hacia el final",
+        "punta negra"
+      ],
+      "evidencia": [
+        "j1",
+        "j11",
+        "j19",
+        "j30",
+        "j35",
+        "j43",
+        "jf1",
+        "jf2"
+      ]
+    },
+    {
+      "pieza": "pelaje_fondo",
+      "descripcion": "Pelo corto. Color de fondo de amarillo pálido a leonado o amarillo rojizo, casi uniforme en el lomo, que palidece hacia mejillas, costados del cuello y parte baja de los flancos.",
+      "colores": [
+        {
+          "donde": "lomo y flancos",
+          "color": "amarillo pálido a leonado / amarillo rojizo"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "j9",
+        "j17",
+        "j23",
+        "j27",
+        "j39",
+        "j7",
+        "jf1",
+        "jf4"
+      ]
+    },
+    {
+      "pieza": "vientre",
+      "descripcion": "Blanquecino en garganta, vientre, cara interna de las patas y envés de la cola, con manchas o borrones negros grandes e irregulares.",
+      "colores": [
+        {
+          "donde": "garganta, vientre y cara interna de las patas",
+          "color": "blanquecino"
+        },
+        {
+          "donde": "manchas",
+          "color": "negro"
+        }
+      ],
+      "motivos": [
+        "borrones negros grandes"
+      ],
+      "evidencia": [
+        "j9",
+        "j11",
+        "j19",
+        "j24",
+        "j30",
+        "j27",
+        "jf1",
+        "jf3"
+      ]
+    },
+    {
+      "pieza": "rosetas",
+      "descripcion": "En hombros, lomo y flancos las manchas forman rosetas: un anillo negro interrumpido que encierra uno o varios puntos negros pequeños (el leopardo normalmente no los tiene); el interior de la roseta es algo más oscuro que el fondo. Tienden a ordenarse en hileras longitudinales en los flancos. El dibujo es muy variable y distinto en el lado derecho y el izquierdo del mismo animal.",
+      "colores": [
+        {
+          "donde": "anillo y puntos",
+          "color": "negro"
+        },
+        {
+          "donde": "interior",
+          "color": "leonado algo más oscuro que el fondo"
+        }
+      ],
+      "motivos": [
+        "roseta de anillo roto con 1 o más puntos dentro"
+      ],
+      "evidencia": [
+        "j2",
+        "j10",
+        "j18",
+        "j21",
+        "j23",
+        "j34",
+        "j41",
+        "j30",
+        "jf1",
+        "jf4"
+      ]
+    },
+    {
+      "pieza": "linea_dorsal",
+      "descripcion": "A lo largo del centro del lomo las manchas se alargan y tienden a unirse; a veces forman una línea negra continua.",
+      "colores": [
+        {
+          "donde": "línea media del lomo",
+          "color": "negro"
+        }
+      ],
+      "motivos": [
+        "manchas alargadas que se funden"
+      ],
+      "evidencia": [
+        "j10",
+        "j23"
+      ]
+    }
+  ],
+  "distingue_del_leopardo": [
+    {
+      "rasgo": "más grande y pesado, de cuerpo más compacto y robusto",
+      "evidencia": [
+        "j1",
+        "j41",
+        "j34"
+      ]
+    },
+    {
+      "rasgo": "cabeza más ancha y robusta; pecho más profundo; manos más grandes",
+      "evidencia": [
+        "j1",
+        "j15"
+      ]
+    },
+    {
+      "rasgo": "patas más cortas y gruesas",
+      "evidencia": [
+        "j15",
+        "j34"
+      ]
+    },
+    {
+      "rasgo": "cola más corta",
+      "evidencia": [
+        "j1",
+        "j15",
+        "j34"
+      ]
+    },
+    {
+      "rasgo": "rosetas con puntos negros dentro (el leopardo no suele tenerlos)",
+      "evidencia": [
+        "j2",
+        "j18",
+        "j41",
+        "j23"
+      ]
+    }
+  ],
+  "medidas": [
+    {
+      "medida": "largo_cabeza_cuerpo",
+      "min": 112,
+      "max": 185,
+      "unidad": "cm",
+      "sexo": "ambos",
+      "poblacion": "toda la especie (toda su distribución)",
+      "evidencia": [
+        "j1",
+        "j13",
+        "j46"
+      ],
+      "nota": "El zoológico de San Diego y el Museo de Florida citan a Seymour (1989): misma cifra de origen."
+    },
+    {
+      "medida": "largo_cabeza_cuerpo",
+      "min": 110,
+      "max": 170,
+      "unidad": "cm",
+      "sexo": "ambos",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "j29",
+        "j33",
+        "j22"
+      ],
+      "nota": "UICN Cat Specialist Group e ISEC dan 110–170 cm; el Handbook of the Mammals of the World, 116–170 cm."
+    },
+    {
+      "medida": "largo_cola",
+      "min": 45,
+      "max": 75,
+      "unidad": "cm",
+      "sexo": "ambos",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "j1",
+        "j13",
+        "j42"
+      ],
+      "nota": "Felidae Conservation Fund: 43–75 cm."
+    },
+    {
+      "medida": "largo_cola",
+      "min": 44,
+      "max": 80,
+      "unidad": "cm",
+      "sexo": "ambos",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "j22",
+        "j29",
+        "j33"
+      ]
+    },
+    {
+      "medida": "largo_total_con_cola",
+      "min": 150,
+      "max": 240,
+      "unidad": "cm",
+      "sexo": "ambos",
+      "poblacion": "toda la especie (adultos)",
+      "evidencia": [
+        "j37",
+        "j4"
+      ],
+      "nota": "FWS: 1.5 a 2.4 m de la nariz a la punta de la cola. Seymour: hembras 1.57–2.19 m, machos 1.72–2.41 m, promedio general 1.82 m, récord 2.7 m."
+    },
+    {
+      "medida": "altura_a_la_cruz",
+      "min": 68,
+      "max": 75,
+      "unidad": "cm",
+      "sexo": "ambos",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "j6",
+        "j26",
+        "j33"
+      ],
+      "nota": "Seymour: cerca de 0.68 a 0.75 m; ADW: hasta 75 cm; ISEC: 66–74 cm. Rangos más anchos en otras fuentes: 45–76 cm (Felidae Conservation Fund, j42) y 57–81 cm (Wikipedia, j44)."
+    },
+    {
+      "medida": "peso",
+      "min": 36,
+      "max": 158,
+      "unidad": "kg",
+      "sexo": "ambos",
+      "poblacion": "toda la especie; los extremos son excepcionales",
+      "evidencia": [
+        "j1",
+        "j38",
+        "j42",
+        "j46"
+      ],
+      "nota": "Rango habitual según el zoológico de San Diego: 57–113 kg (j13). UICN Cat SG: 36–148 kg (j29)."
+    },
+    {
+      "medida": "peso_promedio_machos",
+      "valor": 57.2,
+      "unidad": "kg",
+      "sexo": "machos",
+      "n": 6,
+      "poblacion": "Belice (Mesoamérica; la población medida más cercana a Petén)",
+      "evidencia": [
+        "j8",
+        "j28"
+      ],
+      "nota": "Seymour (1989), con dato de Rabinowitz (1986): seis machos de Belice promediaron 57.2 kg. ADW da para «Honduras» 57 kg en machos: misma magnitud, otra etiqueta de país. Las dos coinciden en que el macho mesoamericano ronda los 57 kg."
+    },
+    {
+      "medida": "peso_promedio_machos",
+      "valor": 95.0,
+      "unidad": "kg",
+      "sexo": "machos",
+      "n": 9,
+      "poblacion": "Venezuela (contraste: NO usar para Guatemala)",
+      "evidencia": [
+        "j8",
+        "j38"
+      ]
+    },
+    {
+      "medida": "peso_promedio_machos",
+      "valor": 94.8,
+      "unidad": "kg",
+      "sexo": "machos",
+      "n": 6,
+      "poblacion": "Brasil (contraste: NO usar para Guatemala)",
+      "evidencia": [
+        "j8",
+        "j38"
+      ]
+    },
+    {
+      "medida": "dimorfismo_sexual",
+      "min": 10,
+      "max": 20,
+      "unidad": "% (las hembras, más pequeñas que los machos)",
+      "sexo": "hembras frente a machos",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "j5",
+        "j20",
+        "j28"
+      ]
+    },
+    {
+      "medida": "tamano_relativo_centroamerica",
+      "valor": "alrededor de la mitad del tamaño de los del Pantanal y los Llanos",
+      "unidad": "comparación de las fuentes (no es una medida)",
+      "sexo": "ambos",
+      "poblacion": "Centroamérica frente al Pantanal (Brasil) y los Llanos (Venezuela)",
+      "evidencia": [
+        "j22",
+        "j31",
+        "j28"
+      ],
+      "nota": "HMW: los jaguares de Centroamérica son cerca de la mitad de los del Pantanal y los Llanos; UICN Cat SG: los más pequeños están en la Amazonía, Centro y Norteamérica; ADW: 57 kg frente a 100 kg en machos."
+    }
+  ],
+  "medidas_una_fuente": [
+    {
+      "medida": "peso_promedio_hembras",
+      "valor": 42,
+      "unidad": "kg",
+      "poblacion": "«Honduras» según ADW",
+      "evidencia": [
+        "j28"
+      ],
+      "nota": "Sin segunda fuente. Wikipedia dice que las hembras más pequeñas de Mesoamérica pesan cerca de 36 kg (j45): otra cifra, no la confirma."
+    },
+    {
+      "medida": "peso_machos_adultos",
+      "min": 37,
+      "max": 121,
+      "unidad": "kg",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "j22"
+      ]
+    },
+    {
+      "medida": "peso_hembras_adultas",
+      "min": 31,
+      "max": 100,
+      "unidad": "kg",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "j22"
+      ]
+    },
+    {
+      "medida": "peso_machos",
+      "min": 63,
+      "max": 113,
+      "unidad": "kg",
+      "poblacion": "México",
+      "evidencia": [
+        "j38"
+      ]
+    },
+    {
+      "medida": "peso_hembras",
+      "min": 45,
+      "max": 82,
+      "unidad": "kg",
+      "poblacion": "México",
+      "evidencia": [
+        "j38"
+      ]
+    },
+    {
+      "medida": "cola_frente_a_cabeza_cuerpo",
+      "valor": "no más de un tercio",
+      "unidad": "proporción",
+      "poblacion": "toda la especie",
+      "evidencia": [
+        "j6"
+      ],
+      "nota": "Los rangos del propio Seymour (cola 0.45–0.75 m; cabeza y cuerpo 1.12–1.85 m) dan ≈ 0.40 en ambos extremos (cálculo: 0.45/1.12 = 0.40; 0.75/1.85 = 0.41): la regla del tercio y los rangos no cuadran del todo. Para modelar: cola entre un tercio y dos quintos del largo cabeza–cuerpo."
+    }
+  ],
+  "evidencia": [
+    {
+      "id": "j1",
+      "fuente": "Seymour, K. L. (1989). Panthera onca. Mammalian Species 340: 1–9. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20160315233749/http://www.science.smith.edu/msi/pdf/i0076-3519-340-01-0001.pdf",
+      "cita": "It is similar in appearance to the leopard (P. pardus), but differs as follows: larger average size (length of head and body, 1.12 to 1.85 m compared to 0.91 to 1.67 m for the leopard, although the leopard may reach 1.91 m); shorter and more tapering tail (length, 0.45 to 0.75 m compared to 0.58 to 1.10 m); heavier, more compact and powerfully built body (mass, 36 to 158 kg compared to 28 to 90 kg); more robust head and larger foot pads that are more evenly rounded especially on the forefoot",
+      "archivo": "sesiones/_descargas/personajes/jaguar/seymour_1989_mammalian_species_340.txt",
+      "nota": "PDF escaneado sin capa de texto: `historia.py leer` no pudo con él; se bajó con curl de Wayback, se pasó por OCR (tesseract) y las cifras se cotejaron a ojo contra la imagen de la página. El PDF está junto al .txt."
+    },
+    {
+      "id": "j2",
+      "fuente": "Seymour, K. L. (1989). Panthera onca. Mammalian Species 340: 1–9. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20160315233749/http://www.science.smith.edu/msi/pdf/i0076-3519-340-01-0001.pdf",
+      "cita": "Rosettes are similar to those of the leopard, however the rosettes on the flank tend to enclose one or more small black spots (usually absent in the leopard).",
+      "archivo": "sesiones/_descargas/personajes/jaguar/seymour_1989_mammalian_species_340.txt"
+    },
+    {
+      "id": "j3",
+      "fuente": "Seymour, K. L. (1989). Panthera onca. Mammalian Species 340: 1–9. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20160315233749/http://www.science.smith.edu/msi/pdf/i0076-3519-340-01-0001.pdf",
+      "cita": "Jaguars are muscular with relatively short massive limbs, a deep-chested body, and a relatively large, rounded head (Fig. 1).",
+      "archivo": "sesiones/_descargas/personajes/jaguar/seymour_1989_mammalian_species_340.txt"
+    },
+    {
+      "id": "j4",
+      "fuente": "Seymour, K. L. (1989). Panthera onca. Mammalian Species 340: 1–9. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20160315233749/http://www.science.smith.edu/msi/pdf/i0076-3519-340-01-0001.pdf",
+      "cita": "Total length of adults varies greatly among subspecies, but generally ranges from 1.57 to 2.19 m for females and 1.72 to 2.41 m for males, the longest recorded being 2.7 m; overall average is 1.82 m",
+      "archivo": "sesiones/_descargas/personajes/jaguar/seymour_1989_mammalian_species_340.txt"
+    },
+    {
+      "id": "j5",
+      "fuente": "Seymour, K. L. (1989). Panthera onca. Mammalian Species 340: 1–9. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20160315233749/http://www.science.smith.edu/msi/pdf/i0076-3519-340-01-0001.pdf",
+      "cita": "Females usually are 10 to 20% smaller than males (Rich, 1976; Seymour, 1983).",
+      "archivo": "sesiones/_descargas/personajes/jaguar/seymour_1989_mammalian_species_340.txt"
+    },
+    {
+      "id": "j6",
+      "fuente": "Seymour, K. L. (1989). Panthera onca. Mammalian Species 340: 1–9. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20160315233749/http://www.science.smith.edu/msi/pdf/i0076-3519-340-01-0001.pdf",
+      "cita": "The tail is not longer than one-third of the head plus length of body (Guggisberg, 1975). Shoulder height is about 0.68 to 0.75 m (Rich, 1976).",
+      "archivo": "sesiones/_descargas/personajes/jaguar/seymour_1989_mammalian_species_340.txt"
+    },
+    {
+      "id": "j7",
+      "fuente": "Seymour, K. L. (1989). Panthera onca. Mammalian Species 340: 1–9. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20160315233749/http://www.science.smith.edu/msi/pdf/i0076-3519-340-01-0001.pdf",
+      "cita": "Ears are small, rounded, and black on the back with small white or buff central spots, as in the tiger (Cabrera and Yepes, 1960). Hair is rather short and bristly.",
+      "archivo": "sesiones/_descargas/personajes/jaguar/seymour_1989_mammalian_species_340.txt"
+    },
+    {
+      "id": "j8",
+      "fuente": "Seymour, K. L. (1989). Panthera onca. Mammalian Species 340: 1–9. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20160315233749/http://www.science.smith.edu/msi/pdf/i0076-3519-340-01-0001.pdf",
+      "cita": "In Venezuela, average mass for females is 56.3 kg (n = 3) and 95.0 kg for males (n = 9; Mondolfi and Hoogesteijn, 1986), while in Brazil the average mass for females is 77.7 kg (n = 3) and 94.8 kg for males (n = 6; Schaller and Vasconcelos, 1978). Six males from Belize averaged 57.2 kg (Rabinowitz, 1986a). Individuals weighing 130 kg to 158 kg occasionally are reported",
+      "archivo": "sesiones/_descargas/personajes/jaguar/seymour_1989_mammalian_species_340.txt"
+    },
+    {
+      "id": "j9",
+      "fuente": "Seymour, K. L. (1989). Panthera onca. Mammalian Species 340: 1–9. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20160315233749/http://www.science.smith.edu/msi/pdf/i0076-3519-340-01-0001.pdf",
+      "cita": "Overall, coloration varies from pale yellow to tan or reddish yellow. On any one individual the color is nearly uniform over the median-dorsal area, although it pales to buff or white on the cheeks, side of neck, throat, outer surfaces of legs, and lower parts of the flanks (Nelson and Goldman, 1933). Color is generally whitish on the throat, belly, and insides of limbs.",
+      "archivo": "sesiones/_descargas/personajes/jaguar/seymour_1989_mammalian_species_340.txt"
+    },
+    {
+      "id": "j10",
+      "fuente": "Seymour, K. L. (1989). Panthera onca. Mammalian Species 340: 1–9. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20160315233749/http://www.science.smith.edu/msi/pdf/i0076-3519-340-01-0001.pdf",
+      "cita": "Jaguars are profusely spotted at all ages; spots on the sides frequently form rosettes that enclose one or several dots (Nowak and Paradiso, 1983). Along the middle of the back the spots elongate and tend to merge. The spots often form more or less longitudinal rows on flanks, roughly parallel to the median stripe.",
+      "archivo": "sesiones/_descargas/personajes/jaguar/seymour_1989_mammalian_species_340.txt"
+    },
+    {
+      "id": "j11",
+      "fuente": "Seymour, K. L. (1989). Panthera onca. Mammalian Species 340: 1–9. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20160315233749/http://www.science.smith.edu/msi/pdf/i0076-3519-340-01-0001.pdf",
+      "cita": "The spots are solid on the head and neck and on the belly turn into large blotches. The tail is white underneath, with two or three black rings near the end and the tip is usually black",
+      "archivo": "sesiones/_descargas/personajes/jaguar/seymour_1989_mammalian_species_340.txt"
+    },
+    {
+      "id": "j12",
+      "fuente": "Seymour, K. L. (1989). Panthera onca. Mammalian Species 340: 1–9. American Society of Mammalogists",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20160315233749/http://www.science.smith.edu/msi/pdf/i0076-3519-340-01-0001.pdf",
+      "cita": "Fig. 1. Adult female Panthera onca goldmani in Belize.",
+      "archivo": "sesiones/_descargas/personajes/jaguar/seymour_1989_mammalian_species_340.txt"
+    },
+    {
+      "id": "j13",
+      "fuente": "San Diego Zoo Wildlife Alliance Library · Jaguar (Panthera onca) Fact Sheet: Physical Characteristics",
+      "tipo": "texto",
+      "url": "https://ielc.libguides.com/sdzg/factsheets/jaguar/characteristics",
+      "cita": "Body Weight 57-113 kg (126-249 lb) Body Length 112-185 cm (3.7-6.1 ft) Tail Length 45-75cm (1.5-2.5 ft)",
+      "archivo": "sesiones/_descargas/historia/ielc-libguides-com-d202ce6e25.txt"
+    },
+    {
+      "id": "j14",
+      "fuente": "San Diego Zoo Wildlife Alliance Library · Jaguar (Panthera onca) Fact Sheet: Physical Characteristics",
+      "tipo": "texto",
+      "url": "https://ielc.libguides.com/sdzg/factsheets/jaguar/characteristics",
+      "cita": "Body robust Largest extant (living) cat of the Americas Extinct North American cats, Smilodon and Megantereon, were larger Size variation Smaller in equatorial regions and in dense forests, larger north and south of equator Likely influenced by the size of available prey",
+      "archivo": "sesiones/_descargas/historia/ielc-libguides-com-d202ce6e25.txt"
+    },
+    {
+      "id": "j15",
+      "fuente": "San Diego Zoo Wildlife Alliance Library · Jaguar (Panthera onca) Fact Sheet: Physical Characteristics",
+      "tipo": "texto",
+      "url": "https://ielc.libguides.com/sdzg/factsheets/jaguar/characteristics",
+      "cita": "Similar to leopards though larger Chest more deep Head more broad Paws larger Tail shorter Heaviest cat that climbs well Limbs Relatively short shortest fore- and hind-limbs relative to body size of all pantherine cats Hindlimbs more narrowly set than forelimbs",
+      "archivo": "sesiones/_descargas/historia/ielc-libguides-com-d202ce6e25.txt"
+    },
+    {
+      "id": "j16",
+      "fuente": "San Diego Zoo Wildlife Alliance Library · Jaguar (Panthera onca) Fact Sheet: Physical Characteristics",
+      "tipo": "texto",
+      "url": "https://ielc.libguides.com/sdzg/factsheets/jaguar/characteristics",
+      "cita": "Head Massive Circumference usually greater than height at shoulder Sagittal crest (midline ridge) in males and older individuals Eyes Color of iris golden to reddish yellow Pupil round",
+      "archivo": "sesiones/_descargas/historia/ielc-libguides-com-d202ce6e25.txt"
+    },
+    {
+      "id": "j17",
+      "fuente": "San Diego Zoo Wildlife Alliance Library · Jaguar (Panthera onca) Fact Sheet: Physical Characteristics",
+      "tipo": "texto",
+      "url": "https://ielc.libguides.com/sdzg/factsheets/jaguar/characteristics",
+      "cita": "Background pale yellow to tan to reddish yellow Some individuals with much smaller rosettes or without spot",
+      "archivo": "sesiones/_descargas/historia/ielc-libguides-com-d202ce6e25.txt"
+    },
+    {
+      "id": "j18",
+      "fuente": "San Diego Zoo Wildlife Alliance Library · Jaguar (Panthera onca) Fact Sheet: Physical Characteristics",
+      "tipo": "texto",
+      "url": "https://ielc.libguides.com/sdzg/factsheets/jaguar/characteristics",
+      "cita": "Circular black markings in rosettes enclosing one or more small spots Spot structure used to distinguish jaguars from the leopard and cheetah Leopards lack smaller dark spots in the center of each rosette Cheetah with solid black spots; background color not visible at center",
+      "archivo": "sesiones/_descargas/historia/ielc-libguides-com-d202ce6e25.txt"
+    },
+    {
+      "id": "j19",
+      "fuente": "San Diego Zoo Wildlife Alliance Library · Jaguar (Panthera onca) Fact Sheet: Physical Characteristics",
+      "tipo": "texto",
+      "url": "https://ielc.libguides.com/sdzg/factsheets/jaguar/characteristics",
+      "cita": "Tail 2-3 black rings Ending with a black tip Ventral body whitish Throat, belly, and insides of limbs Tail white underneath",
+      "archivo": "sesiones/_descargas/historia/ielc-libguides-com-d202ce6e25.txt"
+    },
+    {
+      "id": "j20",
+      "fuente": "San Diego Zoo Wildlife Alliance Library · Jaguar (Panthera onca) Fact Sheet: Physical Characteristics",
+      "tipo": "texto",
+      "url": "https://ielc.libguides.com/sdzg/factsheets/jaguar/characteristics",
+      "cita": "Females usually 10 to 20% smaller",
+      "archivo": "sesiones/_descargas/historia/ielc-libguides-com-d202ce6e25.txt"
+    },
+    {
+      "id": "j21",
+      "fuente": "San Diego Zoo Wildlife Alliance Library · Jaguar (Panthera onca) Fact Sheet: Physical Characteristics",
+      "tipo": "texto",
+      "url": "https://ielc.libguides.com/sdzg/factsheets/jaguar/characteristics",
+      "cita": "The spots, known as rosettes, of jaguars are distinguished by a black, interrupted outer ring; the background coat color lies at the center of each spot, which may also contain one or more solid black dots.",
+      "archivo": "sesiones/_descargas/historia/ielc-libguides-com-d202ce6e25.txt"
+    },
+    {
+      "id": "j22",
+      "fuente": "Handbook of the Mammals of the World, vol. 1 (Wilson y Mittermeier, eds., 2009), ficha «Panthera onca» · Plazi / Biodiversity Literature Repository (Zenodo)",
+      "tipo": "texto",
+      "url": "https://zenodo.org/records/6772706",
+      "cita": "Head-body 116-170 cm,tail 44-80 cm. Adult males heavier (37-121 kg) than adult females (31-100 kg), and there is considerable regional variation in size. Jaguars from Central America are about half the size of cats from the Pantanal of Brazil and the Venezuelan Llanos.",
+      "archivo": "sesiones/_descargas/historia/zenodo-org-30cd7a4f16.txt"
+    },
+    {
+      "id": "j23",
+      "fuente": "Handbook of the Mammals of the World, vol. 1 (Wilson y Mittermeier, eds., 2009), ficha «Panthera onca» · Plazi / Biodiversity Literature Repository (Zenodo)",
+      "tipo": "texto",
+      "url": "https://zenodo.org/records/6772706",
+      "cita": "Background coat color varies from pale gold to a rich rusty red, and is patterned with a series of circular dark markings or rosettes that enclose one or more smaller black spots. In the similar-looking Leopard, there are no spots inside the black rosettes. A row of black spots along the middle of the Jaguar's back sometimes merges into a solid line.",
+      "archivo": "sesiones/_descargas/historia/zenodo-org-30cd7a4f16.txt"
+    },
+    {
+      "id": "j24",
+      "fuente": "Handbook of the Mammals of the World, vol. 1 (Wilson y Mittermeier, eds., 2009), ficha «Panthera onca» · Plazi / Biodiversity Literature Repository (Zenodo)",
+      "tipo": "texto",
+      "url": "https://zenodo.org/records/6772706",
+      "cita": "The underparts are whitish and marked with dark spots. The tail is marked with black spots and there are several black rings or bands on the terminal half. The ears are short and rounded, black on the back with a faint buff central spot.",
+      "archivo": "sesiones/_descargas/historia/zenodo-org-30cd7a4f16.txt"
+    },
+    {
+      "id": "j25",
+      "fuente": "Handbook of the Mammals of the World, vol. 1 (Wilson y Mittermeier, eds., 2009), ficha «Panthera onca» · Plazi / Biodiversity Literature Repository (Zenodo)",
+      "tipo": "texto",
+      "url": "https://zenodo.org/records/6772706",
+      "cita": "is a powerful, deep-chested, stocky cat with an unusually large, rounded head and short, sturdy limbs.",
+      "archivo": "sesiones/_descargas/historia/zenodo-org-30cd7a4f16.txt"
+    },
+    {
+      "id": "j26",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Panthera onca",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Panthera_onca/",
+      "cita": "Height at the shoulder may be up to 75 cm. Body length is 150 to 180 cm long with a tail of 70 to 90 cm. Jaguars weigh between 68 and 136 kilograms.",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-fb1bef6846.txt",
+      "nota": "`leer` clasifica animaldiversity.org como «no cuenta»; es el sitio del Museo de Zoología de la Universidad de Michigan. Su largo de cola (70–90 cm) y de cuerpo (150–180 cm) no coinciden con las demás fuentes y NO se usan; sí su altura a la cruz y sus pesos regionales."
+    },
+    {
+      "id": "j27",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Panthera onca",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Panthera_onca/",
+      "cita": "Base coat colors range from pale yellow to reddish brown, with black, rosette-shaped spots on the neck, body, and limbs. The belly is off white.",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-fb1bef6846.txt"
+    },
+    {
+      "id": "j28",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Panthera onca",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Panthera_onca/",
+      "cita": "The largest jaguars are found in the Brazilian Pantanal, where males average 100 kg and females 76 kg. The smallest jaguars are found in Honduras, where males average 57 kg and females 42 kg. In general, jaguars found in dense forests are smaller than those found in more open habitats, possibly because densities of large ungulate prey are greater in open habitats. Male jaguars are generally 10 to 20% larger than females.",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-fb1bef6846.txt"
+    },
+    {
+      "id": "j29",
+      "fuente": "IUCN/SSC Cat Specialist Group (UICN) · ficha «Jaguar»",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20240717045042/http://www.catsg.org/index.php?id=95",
+      "cita": "Weight: 36-148 kg Body length: 110-170 cm Tail length: 44-80 cm",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-bf0046ce34.txt",
+      "nota": "catsg.org devolvió 429; se leyó la copia de Wayback del 2024-07-17."
+    },
+    {
+      "id": "j30",
+      "fuente": "IUCN/SSC Cat Specialist Group (UICN) · ficha «Jaguar»",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20240717045042/http://www.catsg.org/index.php?id=95",
+      "cita": "It is of stocky build with an unusually large head and relatively short legs. Compared to other big cat species, the jaguar has a distinctively powerful jaw. At first sight, the coat of the jaguar resembles that of the leopard but the pattern is different: the jaguar has larger, broken-edged rosettes around one or more small black spots. The base colour of its coat is pale yellow or tawny; its white belly, throat and inside of the limbs are marked with irregular black spots. The jaguar’s tail is relatively short in relation to its head-body length, spotted, and has from the midpoint to the tip several black rings.",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-bf0046ce34.txt"
+    },
+    {
+      "id": "j31",
+      "fuente": "IUCN/SSC Cat Specialist Group (UICN) · ficha «Jaguar»",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20240717045042/http://www.catsg.org/index.php?id=95",
+      "cita": "Jaguar body size varies across their range. The smallest jaguars occur in the Amazon and Central and North America, while the largest individuals can be found in the Pantanal and in the Venezuelan Llanos.",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-bf0046ce34.txt"
+    },
+    {
+      "id": "j32",
+      "fuente": "IUCN/SSC Cat Specialist Group (UICN) · ficha «Jaguar»",
+      "tipo": "texto",
+      "url": "http://web.archive.org/web/20240717045042/http://www.catsg.org/index.php?id=95",
+      "cita": "more recent genetic and morphological analyses suggest four incompletely isolated phylogeographic groups: Mexico and Guatemala, southern Central America, northern South America north of the Amazon River and South America south of the Amazon River.",
+      "archivo": "sesiones/_descargas/historia/web-archive-org-bf0046ce34.txt"
+    },
+    {
+      "id": "j33",
+      "fuente": "International Society for Endangered Cats (ISEC) Canada · Jaguar",
+      "tipo": "texto",
+      "url": "https://wildcatconservation.org/wild-cats/south-america/jaguar/",
+      "cita": "HB Length: 110-170 cm (43-70″) Tail Length: 44-80 cm (17-31″) Height: 66-74 cm (26-29″) Weight: 36-138 kg",
+      "archivo": "sesiones/_descargas/historia/wildcatconservation-org-8e08cc67c9.txt"
+    },
+    {
+      "id": "j34",
+      "fuente": "International Society for Endangered Cats (ISEC) Canada · Jaguar",
+      "tipo": "texto",
+      "url": "https://wildcatconservation.org/wild-cats/south-america/jaguar/",
+      "cita": "Jaguars are relatively larger and heavier set than the Leopard, with a broader head and shorter, thicker legs and tail than the African cat. The short, stiff coat varies from pale gold through yellowish brown to a rusty red ground colour. The coat is marked with black spots on the head, neck, limbs, and dark blotches on the white to light buff underparts. The shoulders, back and flanks have spots, forming broken-edged rosettes that enclose one or more dots in a field darker than the ground colour.",
+      "archivo": "sesiones/_descargas/historia/wildcatconservation-org-8e08cc67c9.txt"
+    },
+    {
+      "id": "j35",
+      "fuente": "International Society for Endangered Cats (ISEC) Canada · Jaguar",
+      "tipo": "texto",
+      "url": "https://wildcatconservation.org/wild-cats/south-america/jaguar/",
+      "cita": "The head is heavy set, with a broad muzzle, and irises of golden yellow to light greenish yellow. Their ears are relatively small, short and rounded, with black back sides and white central spots. The short, stocky legs have broad footpads, and the tail is relatively short and thick, entirely spotted, and black tipped.",
+      "archivo": "sesiones/_descargas/historia/wildcatconservation-org-8e08cc67c9.txt"
+    },
+    {
+      "id": "j36",
+      "fuente": "U.S. Fish & Wildlife Service · Jaguar (Panthera onca)",
+      "tipo": "texto",
+      "url": "https://www.fws.gov/species/jaguar-panthera-onca",
+      "cita": "Jaguars are the largest cat in the Americas, with a robust head and compact, but muscular body. These cats have short limbs and tails, and powerfully-built chests and forelegs.",
+      "archivo": "sesiones/_descargas/historia/fws-gov-e854b90cc5.txt"
+    },
+    {
+      "id": "j37",
+      "fuente": "U.S. Fish & Wildlife Service · Jaguar (Panthera onca)",
+      "tipo": "texto",
+      "url": "https://www.fws.gov/species/jaguar-panthera-onca",
+      "cita": "Adult length: 5 to 8 feet (1.5 to 2.4 meters) from nose to tip of the tail",
+      "archivo": "sesiones/_descargas/historia/fws-gov-e854b90cc5.txt"
+    },
+    {
+      "id": "j38",
+      "fuente": "U.S. Fish & Wildlife Service · Jaguar (Panthera onca)",
+      "tipo": "texto",
+      "url": "https://www.fws.gov/species/jaguar-panthera-onca",
+      "cita": "Adult jaguars weigh between 80 to 348 pounds (36 to 158 kilograms), although the end weights of this range are exceptional. There is regional variation in jaguar size across the species range. In Mexico, males weigh approximately 140 to 250 pounds (63 to 113 kilograms), and females approximately 100 to 180 pounds (45 to 82 kilograms). In Venezuela, males weigh on average 209 pounds (95 kilograms) and females weigh 124 pounds (56.3 kilograms). In Brazil, males weigh on average 209 pounds (94.8 kilograms) and females 171 pounds (77.7 kilograms).",
+      "archivo": "sesiones/_descargas/historia/fws-gov-e854b90cc5.txt"
+    },
+    {
+      "id": "j39",
+      "fuente": "U.S. Fish & Wildlife Service · Jaguar (Panthera onca)",
+      "tipo": "texto",
+      "url": "https://www.fws.gov/species/jaguar-panthera-onca",
+      "cita": "Jaguar coats are typically pale yellow, tan or reddish yellow above, and generally whitish on the throat, belly, insides of the limbs and underside of the tail. At all ages, jaguars have spots, with prominent dark rosettes or blotches throughout. Spotting is highly variable and often is different on an animal's right and left sides.",
+      "archivo": "sesiones/_descargas/historia/fws-gov-e854b90cc5.txt"
+    },
+    {
+      "id": "j40",
+      "fuente": "U.S. Fish & Wildlife Service · Jaguar (Panthera onca)",
+      "tipo": "texto",
+      "url": "https://www.fws.gov/species/jaguar-panthera-onca",
+      "cita": "Currently, jaguars are found in 19 countries: Argentina, Belize, Bolivia, Brazil, Colombia, Costa Rica, Ecuador, French Guiana, Guatemala, Guyana, Honduras, Mexico, Nicaragua, Panama, Paraguay, Peru, Suriname, United States and Venezuela.",
+      "archivo": "sesiones/_descargas/historia/fws-gov-e854b90cc5.txt"
+    },
+    {
+      "id": "j41",
+      "fuente": "Panthera · Jaguar",
+      "tipo": "texto",
+      "url": "https://panthera.org/cat/jaguar",
+      "cita": "Jaguars are larger, heavier built, and stockier than leopards. Leopards are covered in smaller solid spots and rosettes, while jaguars are covered in rosettes with distinct internal spots.",
+      "archivo": "sesiones/_descargas/historia/panthera-org-2c2b803310.txt"
+    },
+    {
+      "id": "j42",
+      "fuente": "Felidae Conservation Fund · Jaguar",
+      "tipo": "texto",
+      "url": "https://felidaefund.org/learn/cats/jaguar",
+      "cita": "Weight: 36-158 kg Body Length: 112-241 cm Shoulder Height: 45-76 cm Tail Length: 43-75 cm",
+      "archivo": "sesiones/_descargas/historia/felidaefund-org-a6bba8804c.txt"
+    },
+    {
+      "id": "j43",
+      "fuente": "Felidae Conservation Fund · Jaguar",
+      "tipo": "texto",
+      "url": "https://felidaefund.org/learn/cats/jaguar",
+      "cita": "The back and sides of a jaguar are covered with large black or dark brown clusters of spots, called rosettes. These mark a background color that varies from pale yellow to tawny. The rosette pattern extends onto the white belly, throat, and insides of the limbs. The tail is marked with black spots on its first half and several black rings or bands on its second.",
+      "archivo": "sesiones/_descargas/historia/felidaefund-org-a6bba8804c.txt"
+    },
+    {
+      "id": "j44",
+      "fuente": "Wikipedia (en) · Jaguar (enciclopedia: sirve de mapa, no cuenta como fuente primaria)",
+      "tipo": "texto",
+      "url": "https://en.wikipedia.org/wiki/Jaguar",
+      "cita": "It stands 57 to 81 cm (22.4 to 31.9 in) tall at the shoulders.",
+      "archivo": "sesiones/_descargas/historia/en-wikipedia-org-0e46a2a31b.txt"
+    },
+    {
+      "id": "j45",
+      "fuente": "Wikipedia (en) · Jaguar (enciclopedia: sirve de mapa, no cuenta como fuente primaria)",
+      "tipo": "texto",
+      "url": "https://en.wikipedia.org/wiki/Jaguar",
+      "cita": "The smallest females from Middle America weigh about 36 kg (79 lb). It is sexually dimorphic, with females typically being 10–20% smaller than males. The length from the nose to the base of the tail varies from 1.12 to 1.85 m (3.7 to 6.1 ft). The tail is 45 to 75 cm (17.7 to 29.5 in) long and the shortest of any big cat.",
+      "archivo": "sesiones/_descargas/historia/en-wikipedia-org-0e46a2a31b.txt"
+    },
+    {
+      "id": "j46",
+      "fuente": "Florida Museum of Natural History (University of Florida) · Panthera onca",
+      "tipo": "texto",
+      "url": "https://www.floridamuseum.ufl.edu/florida-vertebrate-fossils/species/panthera-onca/",
+      "cita": "Modern members of this species are about 1.12 to 1.85 m (or 3.7 ft to 6 ft) in head to tail length and weigh about 36 to 158 kg (or 80 to 348 lbs). They are the third largest cat today after the lion and the tiger (Seymour, 1989).",
+      "archivo": "sesiones/_descargas/historia/floridamuseum-ufl-edu-843133a44a.txt"
+    },
+    {
+      "id": "j47",
+      "fuente": "Wildlife Conservation Society (WCS) · Jaguars",
+      "tipo": "texto",
+      "url": "https://www.wcs.org/our-work/species/jaguars",
+      "cita": "Maya Biosphere Reserve, Guatemala The threats to jaguars here include deforestation due in part to conversion to cattle pastures and retaliatory killing because of conflicts with ranchers and small landholders.",
+      "archivo": "sesiones/_descargas/historia/wcs-org-4124bb958c.txt"
+    },
+    {
+      "id": "jf1",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Jaguar_(Panthera_onca_palustris)_male_Three_Brothers_River.JPG",
+      "autor": "Charles J. Sharp",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/jaguar/jaguar_macho_three_brothers_cola_extendida.jpg",
+      "se_ve": "Macho silvestre de perfil izquierdo completo, caminando sobre arena, con la cola extendida hacia atrás. Cabeza grande y ancha, cuello grueso, tronco largo y pesado de vientre bajo, patas cortas y gruesas con manos anchas. Fondo leonado amarillento en lomo y flancos que palidece a blanco en mentón, pecho, vientre y cara interna de las patas. Flancos y lomo con rosetas grandes de anillo negro roto y uno o más puntos negros dentro; cabeza, cuello y hombro con manchas negras pequeñas y sólidas; patas con manchas sólidas grandes y barras negras en la cara interna; cola manchada con anillos negros al final y punta negra. Oreja pequeña y redondeada. A ojo sobre la foto (no es una medida): la cruz queda a ≈ 0.5 del largo cabeza–cuerpo y la cola a ≈ 0.35–0.4.",
+      "lugar": "Río Três Irmãos, Pantanal, Mato Grosso, Brasil (2015)",
+      "poblacion": "Pantanal: la población más grande de la especie; NO es un jaguar mesoamericano (sirve para forma y pelaje, no para escala)"
+    },
+    {
+      "id": "jf2",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Jaguar_(Panthera_onca_palustris)_male_Three_Brothers_River_2.jpg",
+      "autor": "Charles J. Sharp",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/jaguar/jaguar_macho_three_brothers_2.jpg",
+      "se_ve": "El mismo macho de perfil izquierdo, a paso lento, con la cola curvada hacia arriba: se ven dos o tres anillos negros cerca del final, la punta negra y el envés blanco. Cabeza baja, maciza, con manchas sólidas; rosetas con puntos en hombro, flanco y grupa; vientre y cara interna de las patas blancos con manchas y barras negras; dorso de la oreja negro.",
+      "lugar": "Río Três Irmãos, Pantanal, Mato Grosso, Brasil (2015)",
+      "poblacion": "Pantanal (Brasil); no mesoamericano"
+    },
+    {
+      "id": "jf3",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Jaguar_(53662058807).jpg",
+      "autor": "U.S. Fish and Wildlife Service Headquarters (crédito: Levi Novey/USFWS)",
+      "licencia": "Dominio público",
+      "archivo": "sesiones/_descargas/personajes/jaguar/jaguar_belize_zoo_caminando.jpg",
+      "se_ve": "Jaguar caminando de frente hacia la cámara sobre hierba. Cabeza ancha con manchas negras pequeñas y sólidas en frente y mejillas; hocico, mentón y garganta blancos; nariz oscura; ojos amarillo verdoso; bigotes blancos; orejas pequeñas y redondeadas. Lomo leonado anaranjado con rosetas; pecho y cara interna de las patas blancos con manchas negras sólidas; manos anchas; detrás asoma la punta negra de la cola. No es de perfil: sirve para la cara, el pecho y las patas delanteras.",
+      "lugar": "The Belize Zoo, Belice (2016)",
+      "poblacion": "Mesoamérica (Belice), en cautiverio"
+    },
+    {
+      "id": "jf4",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Junior-Jaguar-Belize-Zoo.jpg",
+      "autor": "Bjørn Christian Tørrissen",
+      "licencia": "CC BY-SA 3.0",
+      "archivo": "sesiones/_descargas/personajes/jaguar/jaguar_junior_belize_zoo.jpg",
+      "se_ve": "Acercamiento de tres cuartos de frente de un jaguar de tres años sobre un tronco. Fondo leonado dorado intenso; en hombro y flanco, rosetas de anillo negro grueso e interrumpido con uno a tres puntos negros dentro y centro algo más oscuro que el fondo; cabeza y cuello con manchas sólidas que en la nuca se alargan en hileras; vientre y cara interna de las patas blancos con manchas negras grandes; hocico y mentón blancos; ojos amarillo pálido; orejas redondeadas con borde oscuro. No es de perfil: sirve para el dibujo del pelaje de cerca.",
+      "lugar": "The Belize Zoo, Belice (2010)",
+      "poblacion": "Mesoamérica (Belice), en cautiverio"
+    }
+  ],
+  "no_verificado": [
+    "Medidas de jaguares de Guatemala: ninguna fuente consultada (UICN Cat SG, WCS, FWS, Panthera, ADW, Seymour 1989, HMW) da largos ni pesos medidos en Guatemala. La página de WCS Guatemala y el PDF de CONAP sobre cámaras trampa en la Reserva de la Biosfera Maya no se pudieron leer (0 caracteres con `leer`).",
+    "Largo cabeza–cuerpo, cola y altura a la cruz propios de la población mesoamericana: las fuentes solo dan rangos de toda la especie; para Mesoamérica solo hay pesos.",
+    "Peso de las hembras mesoamericanas: 42 kg («Honduras», ADW) con una sola fuente.",
+    "Que el «Honduras» de ADW sea Belice (antes Honduras Británica): es plausible porque la cifra coincide con la de Belice de Seymour, pero ninguna fuente lo dice.",
+    "Largo de cola de 70–90 cm y cuerpo de 150–180 cm (ADW): no coinciden con ninguna otra fuente; no se usan.",
+    "Ancho de la huella, c. 12.1 cm (zoológico de San Diego): una sola fuente.",
+    "Melanismo en Mesoamérica: FWS dice que los jaguares negros ocurren sobre todo en Sudamérica y que no hay ninguno al norte del istmo de Tehuantepec; una sola fuente, y el alcance de la frase no deja claro Guatemala. No modelar un jaguar negro para Guatemala.",
+    "La ficha de la Lista Roja de la UICN (iucnredlist.org) no entregó texto con `leer` (la página se arma con JavaScript); de la UICN se usó la ficha del Cat Specialist Group."
+  ],
+  "notas_de_verificacion": [
+    "Guatemala está en la distribución actual de la especie (FWS, j40) y la Reserva de la Biosfera Maya es uno de los sitios donde trabaja WCS (j47); la UICN Cat SG agrupa a México y Guatemala en un mismo grupo filogeográfico (j32).",
+    "Las dos fotos de perfil son de un macho del Pantanal (la población más grande): sirven para la silueta y el dibujo, no para la escala. Las dos del Zoológico de Belice son de animales mesoamericanos pero de frente. En Commons no apareció un perfil completo de un jaguar mesoamericano con licencia libre.",
+    "Varias fuentes repiten a Seymour (1989) (zoológico de San Diego, Museo de Florida, FWS, Wikipedia); las independientes de él para medidas son HMW (2009), UICN Cat SG, ISEC y ADW.",
+    "Las citas se extrajeron del texto guardado; solo se unieron los saltos de renglón."
+  ],
+  "estado": "verificada"
+}

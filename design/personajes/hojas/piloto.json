@@ -1,0 +1,19 @@
+{
+  "titulo": "Personajes 3D · piloto",
+  "sub": "Seis personajes, uno por familia. Los trajes y el jaguar salen de sus fichas verificadas (design/personajes/trajes/). Elige: sin rostro o con rostro mínimo · el nivel de detalle · qué corregir.",
+  "columnas": 2,
+  "tiras": [
+    {"rotulo": "De frente · SIN rostro", "figuras": ["vecino_urbano", "vendedora_mercado", "nebaj_mujer", "todos_santos_hombre"], "vista": "frente", "rostro": 0},
+    {"rotulo": "De frente · CON rostro mínimo", "figuras": ["vecino_urbano", "vendedora_mercado", "nebaj_mujer", "todos_santos_hombre"], "vista": "frente", "rostro": 1},
+    {"rotulo": "De espalda", "figuras": ["vecino_urbano", "vendedora_mercado", "nebaj_mujer", "todos_santos_hombre"], "vista": "espalda", "rostro": 1},
+    {"rotulo": "Caminando", "figuras": ["vecino_urbano", "vendedora_mercado", "nebaj_mujer", "todos_santos_hombre"], "vista": "camina", "rostro": 1},
+    {"rotulo": "Gobernante maya del Clásico", "figuras": ["maya_gobernante", "maya_gobernante@perfil", "maya_gobernante@espalda"], "vista": "frente", "rostro": 1, "paso": 1.5},
+    {"rotulo": "Jaguar · quieto, bebiendo y caminando", "figuras": ["jaguar", "jaguar@perfil:comer", "jaguar@camina"], "vista": "frente"},
+    {"rotulo": "Las figuras de hoy (izquierda) y las nuevas", "figuras": ["persona", "mujer", "vecino_urbano", "vendedora_mercado"], "vista": "frente", "rostro": 1},
+    {"rotulo": "El tono de piel va por instancia (0 a 5), nunca fijo", "figuras": ["vecino_urbano#0", "vecino_urbano#1", "vecino_urbano#2", "vecino_urbano#3", "vecino_urbano#4", "vecino_urbano#5"], "vista": "frente", "rostro": 1, "paso": 0.8},
+    {"rotulo": "Otras poses de persona · sentado, habla, atiende, carga", "figuras": ["vecino_urbano@frente:sentado", "nebaj_mujer@frente:hablar", "vendedora_mercado@frente:atender", "todos_santos_hombre@frente:cargar"], "vista": "frente", "rostro": 1, "paso": 1.3},
+    {"rotulo": "En el estilo contorno", "figuras": ["vecino_urbano", "vendedora_mercado", "nebaj_mujer", "todos_santos_hombre"], "vista": "frente", "rostro": 1, "estilo": "contorno"},
+    {"rotulo": "De noche (estilo dia, hora noche)", "figuras": ["vecino_urbano", "vendedora_mercado", "nebaj_mujer", "todos_santos_hombre"], "vista": "frente", "rostro": 1, "hora": "noche"},
+    {"rotulo": "En el estilo color", "figuras": ["maya_gobernante", "jaguar", "nebaj_mujer"], "vista": "frente", "rostro": 1, "estilo": "color", "paso": 1.7}
+  ]
+}

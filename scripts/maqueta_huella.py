@@ -156,13 +156,14 @@ def tipos_resueltos(m, V=None):
 
 
 def archivos_de(tipo, V=None):
-    """Los archivos de un tipo: el módulo .js, su ficha .json y, si existen, sus reglas .py (rutas desde la raíz)."""
+    """Los archivos de un tipo: el módulo .js, su ficha .json, los kits que pide y, si existen, sus reglas .py (rutas desde la raíz)."""
     V = V if V is not None else M3.vocabulario()
     f = V.get(tipo) or {}
     out = []
     if f.get("modulo"):
         js = os.path.join(M3.MOTOR, f["modulo"])
         out += [js, js[:-3] + ".json"]
+    out += [os.path.join(M3.KITS_DIR, k + ".js") for k in f.get("kits") or []]   # los kits que pide (video/maqueta/kits/)
     py = os.path.join(AQUI, "maqueta_tipos", tipo + ".py")
     if f.get("reglas") or os.path.isfile(py):
         out.append(os.path.join(RAIZ, f["reglas"]) if f.get("reglas") else py)

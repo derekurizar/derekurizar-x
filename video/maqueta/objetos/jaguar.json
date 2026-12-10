@@ -1,0 +1,52 @@
+{
+  "tipo": "jaguar",
+  "clase": "objeto",
+  "cuando": "un jaguar adulto que camina, trota, bebe o está echado: la selva de Petén, un área protegida, la fauna en peligro",
+  "parametros": {},
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 1.95,
+    "ancho_m": 0.46,
+    "alto_m": 0.88
+  },
+  "ejemplo": {
+    "objeto": "jaguar"
+  },
+  "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md), sobre el kit fauna. Lo que se dibuja sale de design/personajes/trajes/jaguar.json (forma, pelaje y medidas con dos fuentes cada una). Mide 1.40 m de cabeza y cuerpo, 0.55 m de cola y 0.68 m a la cruz: la parte baja del rango de la especie, porque ninguna fuente da medidas tomadas en Guatemala. Poses (actor → `pose`): quieto, caminar (por defecto si avanza), trotar, comer (el cuello abajo: bebe o come) y echado. Sin `variante`: su color es el suyo.",
+  "nivel": "objeto",
+  "contiene": [
+    "cabeza ancha y redonda con orejas pequeñas y ojos dorados",
+    "cuerpo compacto de pecho profundo, patas cortas y macizas",
+    "pelaje leonado con rosetas de puntos dentro, vientre claro",
+    "cola corta con anillos y punta negra"
+  ],
+  "animado": "según la pose: camina a cuatro tiempos con las patas ligadas al suelo, trota por diagonales, baja el cuello para beber, se echa; siempre respira, mira a los lados y mece la cola",
+  "gente": false,
+  "distancia_m": [
+    4,
+    60
+  ],
+  "poses": [
+    "quieto",
+    "caminar",
+    "trotar",
+    "comer",
+    "echado"
+  ],
+  "usa": [],
+  "kits": [
+    "forma",
+    "tela",
+    "fauna"
+  ],
+  "personaje": {
+    "grupo": "animal",
+    "traje": "jaguar"
+  }
+}

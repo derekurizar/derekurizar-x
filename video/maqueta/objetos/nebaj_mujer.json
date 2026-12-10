@@ -1,0 +1,73 @@
+{
+  "tipo": "nebaj_mujer",
+  "clase": "objeto",
+  "cuando": "una mujer ixil de Santa María Nebaj (Quiché) con su traje de diario; solo cuando la voz o el lugar son Nebaj",
+  "parametros": {},
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.62
+  },
+  "ejemplo": {
+    "objeto": "nebaj_mujer"
+  },
+  "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Lo que lleva sale de su traje verificado, design/personajes/trajes/nebaj_mujer.json (cada pieza con dos fuentes: museo y foto con licencia). La cinta en corona la llevan sobre todo las mujeres mayores. No dibuja lo ceremonial ni lo que quedó sin verificar (collar, aretes, tzute). Cuerpo y poses del kit figura (las de `persona`); la piel, el tercer color de la instancia.",
+  "nivel": "objeto",
+  "contiene": [
+    "huipil blanco con brocado de rombos y zigzag, cuello morado",
+    "corte rojo al tobillo con grupos de rayas finas y banda inferior",
+    "faja de rayas con rombos",
+    "cinta enrollada como corona con dos racimos de pompones",
+    "zapato bajo negro"
+  ],
+  "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+  "gente": true,
+  "distancia_m": [
+    3,
+    40
+  ],
+  "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+  ],
+  "usa": [
+    "persona",
+    "bicicleta"
+  ],
+  "kits": [
+    "forma",
+    "tela",
+    "figura"
+  ],
+  "personaje": {
+    "grupo": "pueblo",
+    "traje": "nebaj_mujer",
+    "solo_si": "la voz o el lugar son Santa María Nebaj o el área ixil"
+  }
+}

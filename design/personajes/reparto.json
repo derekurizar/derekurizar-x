@@ -1,0 +1,108 @@
+{
+ "version": 1,
+ "nota": "Lo escribe SOLO `python3 scripts/personajes.py reparto` desde las fichas video/maqueta/objetos/<tipo>.json (campo `personaje`) y los trajes de design/personajes/trajes/. Guía: referencias/diseno/personajes.md.",
+ "grupos": {
+  "ladino_mestizo": "Ladinos y mestizos",
+  "pueblo": "Pueblos indígenas",
+  "maya_clasico": "Mayas del Clásico",
+  "historico": "Históricos",
+  "animal": "Animales",
+  "base": "Las figuras de hoy"
+ },
+ "personajes": [
+  {
+   "tipo": "vecino_urbano",
+   "grupo": "ladino_mestizo",
+   "cuando": "un hombre de ciudad o de pueblo, de camisa y pantalón, con las poses de persona: camina, habla, se sienta, atiende",
+   "alto_m": 1.7,
+   "contiene": [
+    "camisa de botones con cuello y bolsa",
+    "pantalón de lona con cinturón",
+    "zapatos",
+    "pelo corto",
+    "manos con pulgar y orejas"
+   ]
+  },
+  {
+   "tipo": "vendedora_mercado",
+   "grupo": "ladino_mestizo",
+   "cuando": "una vendedora de mercado con gabacha y el canasto de venta en la cabeza, con las poses de persona",
+   "alto_m": 1.76,
+   "contiene": [
+    "blusa y falda a media pierna",
+    "gabacha de cuadros con peto y bolsa",
+    "canasto con fruta y verdura sobre un rodete",
+    "trenza con cinta",
+    "sandalias"
+   ]
+  },
+  {
+   "tipo": "nebaj_mujer",
+   "grupo": "pueblo",
+   "cuando": "una mujer ixil de Santa María Nebaj (Quiché) con su traje de diario; solo cuando la voz o el lugar son Nebaj",
+   "alto_m": 1.62,
+   "contiene": [
+    "huipil blanco con brocado de rombos y zigzag, cuello morado",
+    "corte rojo al tobillo con grupos de rayas finas y banda inferior",
+    "faja de rayas con rombos",
+    "cinta enrollada como corona con dos racimos de pompones",
+    "zapato bajo negro"
+   ],
+   "traje": "nebaj_mujer",
+   "titulo": "Mujer ixil de Santa María Nebaj (Quiché)",
+   "estado": "verificada",
+   "solo_si": "la voz o el lugar son Santa María Nebaj o el área ixil"
+  },
+  {
+   "tipo": "todos_santos_hombre",
+   "grupo": "pueblo",
+   "cuando": "un hombre mam de Todos Santos Cuchumatán con su traje de diario; solo cuando la voz o el lugar son Todos Santos",
+   "alto_m": 1.71,
+   "contiene": [
+    "camisa de rayas finas lila con bandas rojas, bolsas y puños brocados",
+    "cuello grande brocado caído sobre los hombros",
+    "pantalón rojo oscuro de rayas blancas",
+    "sobrepantalón corto de lana negra con botones y ribete azul",
+    "faja blanca de rayas rojas",
+    "sombrero pequeño de palma con cinta ancha azul"
+   ],
+   "traje": "todos_santos_hombre",
+   "titulo": "Hombre mam de Todos Santos Cuchumatán (Huehuetenango)",
+   "estado": "verificada",
+   "solo_si": "la voz o el lugar son Todos Santos Cuchumatán"
+  },
+  {
+   "tipo": "maya_gobernante",
+   "grupo": "maya_clasico",
+   "cuando": "un gobernante maya del Clásico con su atuendo ceremonial (Tikal y las tierras bajas de Petén, c. 250–900 d. C.)",
+   "alto_m": 2.61,
+   "contiene": [
+    "tocado alto con máscara, banda blanca, diadema de jade y penacho de plumas de quetzal",
+    "orejeras y collar de cuentas grandes de jade",
+    "cinturón ancho con mascarita y celtas de jade",
+    "taparrabo blanco y paño de cadera de piel de jaguar",
+    "muñequeras, bandas de rodilla y ajorcas de jade",
+    "sandalias de talonera alta"
+   ],
+   "traje": "maya_gobernante",
+   "titulo": "Gobernante maya del Clásico (tierras bajas de Petén)",
+   "estado": "verificada",
+   "solo_si": "la voz habla de los mayas del periodo Clásico (c. 250–900 d. C.)"
+  },
+  {
+   "tipo": "jaguar",
+   "grupo": "animal",
+   "cuando": "un jaguar adulto que camina, trota, bebe o está echado: la selva de Petén, un área protegida, la fauna en peligro",
+   "alto_m": 0.88,
+   "contiene": [
+    "cabeza ancha y redonda con orejas pequeñas y ojos dorados",
+    "cuerpo compacto de pecho profundo, patas cortas y macizas",
+    "pelaje leonado con rosetas de puntos dentro, vientre claro",
+    "cola corta con anillos y punta negra"
+   ],
+   "traje": "jaguar",
+   "titulo": "Jaguar (Panthera onca) de Guatemala",
+   "estado": "verificada"
+  }
+ ]
+}

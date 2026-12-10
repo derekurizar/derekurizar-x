@@ -99,6 +99,10 @@ Usuario, 2026-11-16: «hace falta más detalle… re usaste muchas escenas… el
 - **Cada paso, su mundo y su objeto.** No vuelvas a un mundo a mitad del video (C3D13: solo el cierre puede volver al del
   gancho). Un mismo objeto no hace de dos cosas distintas: si la casa ya fue el beneficio, la bodega y el tostador son
   otros objetos (pídelos con un brief si no existen).
+- **Personajes antes que maniquíes:** el catálogo trae personajes (los objetos cuya ficha lleva `personaje`: gente por su
+  papel, con las poses de `persona`); úsalos en vez de `persona` cuando la figura se ve de cerca. El que lleva el traje de
+  un pueblo o de otra época aparece **solo** si la voz o el lugar son ese pueblo o esa época (su ficha lo dice en
+  `personaje.solo_si`): un traje es una afirmación, como un geodato (`referencias/diseno/personajes.md`, P4).
 - **Escenas de cerca con vida:** en un mundo chico (finca, taller, muelle), gente que hace algo (objetos articulados:
   cosechar, caminar, cargar), objetos que se mueven y la cámara cerca (15–80 m); el estilo de día si hace sentido.
 - **Algo pasa en cada oración:** una acción nueva (alguien cosecha, el camión arranca, la grúa sube el contenedor, el

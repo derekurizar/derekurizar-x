@@ -753,7 +753,7 @@ function publicarCasas(id, lista) {
 // del estilo calculada en el shader (el objeto gira), su color por instancia (las partes con `tinte`) y, de noche, sus luces:
 // faros (puntos cálidos y un cono tenue en el suelo) y pilotos (que se avivan al frenar). Cada cuadro: poner(i, …) → listo().
 // El objeto da sus partes en METROS (x adelante, y arriba, z a su derecha); aquí se escalan a la unidad de la escena.
-const VERT_OBJ = `attribute vec3 color; attribute float aTinte, aLuz, aTinte2; attribute float aBr; attribute vec3 aColor2; uniform vec3 uLuz; uniform float uModo; varying vec3 vCol, vPos; varying float vLuz;
+const VERT_OBJ = `attribute vec3 color; attribute float aTinte, aLuz, aTinte2, aTinte3; attribute float aBr; attribute vec3 aColor2, aColor3; uniform vec3 uLuz; uniform float uModo; varying vec3 vCol, vPos; varying float vLuz;
   void main(){ mat4 im = mat4(1.0);
     #ifdef USE_INSTANCING
       im = instanceMatrix;
@@ -764,6 +764,7 @@ const VERT_OBJ = `attribute vec3 color; attribute float aTinte, aLuz, aTinte2; a
     #ifdef USE_INSTANCING_COLOR
       c = mix(c, c * instanceColor, aTinte);
       c = mix(c, c * aColor2, aTinte2);          // el segundo color de la instancia (partes con tinte2: el toldo aparte de la fachada)
+      c = mix(c, c * aColor3, aTinte3);          // el tercero (partes con tinte3: la piel de un personaje, design/personajes/)
     #endif
     vCol = mix(c * s, c * 1.25 * aBr, aLuz); vLuz = aLuz;   // aBr: el brillo de lo que emite, por instancia y grupo (una vitrina que titila)
     vec4 wp = modelMatrix * im * vec4(position, 1.0); vPos = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }`;
@@ -771,16 +772,19 @@ const VERT_OBJ = `attribute vec3 color; attribute float aTinte, aLuz, aTinte2; a
 const FRAG_OBJ = GLSL_COMUN + "uniform float uBrillo; varying vec3 vCol, vPos; varying float vLuz; void main(){ vec3 c = vCol * uBrillo; c *= mix(vec3(1.0), vec3(1.0) / max(uHora, vec3(0.05)), clamp(vLuz, 0.0, 1.0)); gl_FragColor = vec4(salida(niebla(c, vPos, gl_FragCoord.xy), gl_FragCoord.xy), 1.0); }";
 const SRGB = "c = mix(c * 12.92, 1.055 * pow(max(c, vec3(0.0)), vec3(0.41666)) - 0.055, step(0.0031308, c));";
 function geoObjeto(partes) {           // las partes [{geo, color, tinte, luz}] → una geometría no indexada con color, aTinte y aLuz
-  const pos = [], nor = [], col = [], tin = [], luz = [], tin2 = [];
+  // `suave: true` conserva las normales que trae la parte (un cuerpo torneado, no facetado) y `porVertice: true` toma el
+  // color de cada vértice de su atributo `color` (una tela tejida celda a celda); `tinte3`: el tercer color de la instancia
+  const pos = [], nor = [], col = [], tin = [], luz = [], tin2 = [], tin3 = [];
   for (const p of partes) {
-    const g = p.geo.index ? p.geo.toNonIndexed() : p.geo; g.computeVertexNormals();
-    const P = g.attributes.position.array, N = g.attributes.normal.array;
+    const g = p.geo.index ? p.geo.toNonIndexed() : p.geo; if (!(p.suave && g.attributes.normal)) g.computeVertexNormals();
+    const P = g.attributes.position.array, N = g.attributes.normal.array, K = p.porVertice && g.attributes.color ? g.attributes.color.array : null;
     for (let i = 0; i < P.length; i += 3) { pos.push(P[i], P[i + 1], P[i + 2]); nor.push(N[i], N[i + 1], N[i + 2]);
-      col.push(p.color.r, p.color.g, p.color.b); tin.push(p.tinte ? 1 : 0); luz.push(p.luz || 0); tin2.push(p.tinte2 ? 1 : 0); }
+      if (K) col.push(K[i], K[i + 1], K[i + 2]); else col.push(p.color.r, p.color.g, p.color.b);
+      tin.push(p.tinte ? 1 : 0); luz.push(p.luz || 0); tin2.push(p.tinte2 ? 1 : 0); tin3.push(p.tinte3 ? 1 : 0); }
   }
   const g = new THREE.BufferGeometry(), F = (a, k) => new THREE.BufferAttribute(new Float32Array(a), k);
   g.setAttribute("position", F(pos, 3)); g.setAttribute("normal", F(nor, 3)); g.setAttribute("color", F(col, 3));
-  g.setAttribute("aTinte", F(tin, 1)); g.setAttribute("aLuz", F(luz, 1)); g.setAttribute("aTinte2", F(tin2, 1));
+  g.setAttribute("aTinte", F(tin, 1)); g.setAttribute("aLuz", F(luz, 1)); g.setAttribute("aTinte2", F(tin2, 1)); g.setAttribute("aTinte3", F(tin3, 1));
   return g;
 }
 function flota(tipo, n, op = {}) {
@@ -804,14 +808,18 @@ function flota(tipo, n, op = {}) {
       const geo = geoObjeto(ps);
       geo.setAttribute("aBr", new THREE.InstancedBufferAttribute(new Float32Array(N1).fill(1), 1));
       geo.setAttribute("aColor2", new THREE.InstancedBufferAttribute(new Float32Array(N1 * 3).fill(1), 3));
+      geo.setAttribute("aColor3", new THREE.InstancedBufferAttribute(new Float32Array(N1 * 3).fill(1), 3));
       const m = new THREE.InstancedMesh(geo, mat, N1); m.frustumCulled = false; m.renderOrder = op.orden || 3; return [g, m]; });
   const im = mallas[0][1];
   const variantes = O.variantes ? O.variantes(ctx) : [TONOS.secundario];
   const variantes2 = O.variantes2 ? O.variantes2(ctx) : null;     // el segundo color (partes con `tinte2`), por instancia
+  // el tercero (partes con `tinte3`: la piel de un personaje): `op.color3(i, vs)` o, sin él, uno fijo por instancia y semilla
+  const variantes3 = O.variantes3 ? O.variantes3(ctx) : null;
   const cero = new THREE.Matrix4().makeScale(0, 0, 0);
   for (const [, m] of mallas) {
     for (let i = 0; i < N1; i++) { m.setColorAt(i, op.color ? op.color(i, variantes) : variantes[0]); m.setMatrixAt(i, cero);
-      if (variantes2) { const c2 = op.color2 ? op.color2(i, variantes2) : variantes2[(i + (op.semilla || 0)) % variantes2.length]; m.geometry.attributes.aColor2.setXYZ(i, c2.r, c2.g, c2.b); } }
+      if (variantes2) { const c2 = op.color2 ? op.color2(i, variantes2) : variantes2[(i + (op.semilla || 0)) % variantes2.length]; m.geometry.attributes.aColor2.setXYZ(i, c2.r, c2.g, c2.b); }
+      if (variantes3) { const c3 = op.color3 ? op.color3(i, variantes3) : variantes3[Math.floor(hash(i + (op.semilla || 0), 733) * variantes3.length) % variantes3.length]; m.geometry.attributes.aColor3.setXYZ(i, c3.r, c3.g, c3.b); } }
     m.instanceColor.needsUpdate = true; scene.add(m);
   }
   const mG = new THREE.Matrix4(), mP = new THREE.Matrix4(), mR = new THREE.Matrix4(), mS = new THREE.Matrix4(), eu = new THREE.Euler(), qS = new THREE.Quaternion();

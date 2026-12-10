@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "_comentario": "La paleta de la biblioteca de personajes (referencias/diseno/personajes.md). El motor la recibe en estilo_cfg.personajes solo en la maqueta que dibuja un personaje; los kits la leen con MAQ.FORMA.color(ctx, nombre) y la llevan al estilo (real en dia, color, contorno y voxel; hacia los tonos del estilo en noche y plano). Ningún módulo escribe un color: todos se nombran aquí.",
+  "rostro": 0,
+  "piel": {
+    "clara": "#E3B899", "trigo": "#D2A07A", "canela": "#BC8660", "morena": "#A36E4B", "tostada": "#8A5A3C", "oscura": "#6B432C"
+  },
+  "pelo": {
+    "negro": "#1B1612", "castano_oscuro": "#2E2019", "castano": "#4A3122", "entrecano": "#6E6A66", "cano": "#B9B4AC"
+  },
+  "tela": {
+    "blanco": "#F4F0E6", "crudo": "#E6DCC6", "negro": "#1E1B1A", "gris": "#8A8C8F", "gris_oscuro": "#4A4D52",
+    "azul_marino": "#23324F", "indigo": "#2B3A6B", "azul": "#3F6CB0", "celeste": "#8DB7DC", "mezclilla": "#44628C", "mezclilla_oscura": "#2C4063",
+    "rojo": "#B5262B", "rojo_vivo": "#D22F2F", "rojo_oscuro": "#7E1F22", "corinto": "#6A1E2E", "rosa": "#D9698C", "fucsia": "#C2307A",
+    "morado": "#6B3F8F", "lila": "#9B7BB8", "lila_claro": "#C9BEDD", "azul_violeta": "#4A4AA8", "magenta": "#C4338F", "verde": "#2F7D4F", "verde_oscuro": "#1F4D36", "verde_claro": "#7DB56A", "turquesa": "#2FA7A0",
+    "amarillo": "#E8B92F", "mostaza": "#C89A2B", "naranja": "#DE7B2A", "cafe": "#6B4A32", "cafe_claro": "#A47B55", "caqui": "#BFA878", "beige": "#D9C9A8"
+  },
+  "material": {
+    "paja": "#D9BE7A", "palma": "#CDB277", "cuero": "#7A4F30", "cuero_oscuro": "#4A2F1F", "hule": "#2B2B2B", "yute": "#B49A68", "mimbre": "#B58A4E",
+    "barro": "#A9623C", "madera": "#7A5A3C", "jade": "#4FA77C", "jade_oscuro": "#2F7D5C", "concha": "#F0E6D2", "obsidiana": "#1C1C22", "hueso": "#E8DEC6",
+    "oro": "#D9A93A", "plata": "#C6CACD", "cinabrio": "#B23A2A", "pluma_quetzal": "#1F9E6A", "pluma_quetzal_clara": "#4CC38A", "pluma_azul": "#2E6FB8",
+    "pluma_roja": "#C2332B", "pluma_amarilla": "#E8C23A", "ojo": "#1A1512", "labio": "#9A5A4A",
+    "maiz": "#E6C24A", "tomate": "#C8402F", "aguacate": "#3F6B3A", "banano": "#E3C84B", "flor": "#D9698C"
+  },
+  "pelaje": {
+    "jaguar": "#D9A441", "jaguar_lomo": "#C98F35", "jaguar_vientre": "#F2E6C8", "jaguar_mancha": "#2A1D14", "jaguar_ojo": "#C9A227", "nariz": "#3A2520", "garra": "#E8DEC6"
+  }
+}

@@ -90,6 +90,8 @@ def resolver(p, X, que):
                                                      "junto_a": p["junto_a"] if lider else None}
     r = {"objeto": p["objeto"], "camino": nombre, "h": round(p["suavizado_s"] / 2, 3), "tamano": p["tamano"],
          "variante": int(p.get("variante", MV.hash_(len(X.piezas), 41) * 1000)), "lev": p.get("lev_m", 0), "usa": [p["objeto"]]}
+    if p.get("piel") is not None:   # un personaje de design/personajes/: su tono de piel a pedido (sin él, el de su id)
+        r["piel"] = int(p["piel"])
     if lider:
         r["junto_a"] = p["junto_a"]
         r["lado"] = round(float(p.get("lado_m", 0.5) if p.get("lado_m") is not None else 0.5) / u, 4)

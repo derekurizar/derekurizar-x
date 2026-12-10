@@ -1,0 +1,729 @@
+{
+  "id": "maya_gobernante",
+  "titulo": "Gobernante maya del Clásico (tierras bajas de Petén)",
+  "grupo": "maya_clasico",
+  "periodo": "Clásico (c. 250–900 d. C.)",
+  "quien": "hombre",
+  "uso": "ceremonial",
+  "alcance": "Atuendo ceremonial genérico de un gobernante de las tierras bajas, armado con lo que coincide entre las fuentes; casi toda la evidencia es del Clásico Tardío y Terminal (600–900 d. C.). No es el retrato de un rey concreto: ninguna estela trae todas las piezas a la vez y cada ciudad y cada rito cambiaban el conjunto.",
+  "piezas": [
+    {
+      "pieza": "tocado",
+      "descripcion": "Armazón alto sobre la cabeza (en las estelas fotografiadas, más alto que la cara), con una máscara o cabeza de animal o deidad al frente, joyas, y un penacho de plumas largas de quetzal que se abre hacia arriba y hacia atrás. En la base va la insignia de mando: una banda blanca de papel de corteza ceñida a la frente con una diadema de jade o concha. En el Entierro 116 de Tikal el tocado llevaba placas de jade.",
+      "colores": [
+        {
+          "donde": "plumas",
+          "color": "verde iridiscente (cambia de verde a azul con la luz)"
+        },
+        {
+          "donde": "banda de la frente",
+          "color": "blanco"
+        },
+        {
+          "donde": "diadema y placas",
+          "color": "verde (jade) o concha"
+        }
+      ],
+      "medidas": [
+        {
+          "que": "plumas de quetzal (cobertoras de la cola del macho)",
+          "valor": "hasta c. 90–100 cm; en la subespecie del norte miden de 31 a 100.5 cm, mediana 75 cm",
+          "evidencia": [
+            "e36",
+            "e37"
+          ]
+        }
+      ],
+      "motivos": [
+        "máscara o cabeza de animal/deidad al frente",
+        "penacho de plumas largas",
+        "banda real con diadema"
+      ],
+      "evidencia": [
+        "e4",
+        "e24",
+        "e30",
+        "e33",
+        "e11",
+        "e29",
+        "f1",
+        "f2"
+      ]
+    },
+    {
+      "pieza": "orejeras",
+      "descripcion": "Orejeras grandes y redondas de jade, abiertas al centro y acampanadas por un solo lado, metidas en el lóbulo perforado y ensanchado; son el disco más visible a los lados de la cara. Del centro puede salir una cuenta tubular larga rematada en otra cuenta.",
+      "colores": [
+        {
+          "donde": "orejera y cuentas",
+          "color": "verde (jade)"
+        }
+      ],
+      "motivos": [
+        "disco con reborde",
+        "cuenta tubular al centro"
+      ],
+      "evidencia": [
+        "e1",
+        "e16",
+        "e18",
+        "e19",
+        "e11",
+        "f2",
+        "f1"
+      ]
+    },
+    {
+      "pieza": "collar_pectoral",
+      "descripcion": "Collar pesado de cuentas esféricas grandes de jade que rodea el cuello y cae sobre el pecho; el del Entierro 116 de Tikal tenía 114 cuentas de media a dos pulgadas de diámetro y pesaba ocho libras y media, con perlas en el cuello y el pecho. Variante que se ve en las estelas: debajo del collar una barra horizontal, o un collar-pectoral ancho de placas con un rostro al centro.",
+      "colores": [
+        {
+          "donde": "cuentas",
+          "color": "verde (jade)"
+        },
+        {
+          "donde": "perlas",
+          "color": "blanco"
+        }
+      ],
+      "motivos": [
+        "cuentas esféricas graduadas",
+        "barra o placa con rostro al centro"
+      ],
+      "evidencia": [
+        "e12",
+        "e1",
+        "e34",
+        "e11",
+        "f2",
+        "f1"
+      ]
+    },
+    {
+      "pieza": "cinturon",
+      "descripcion": "Cinturón ancho a la altura de la cadera con una cabeza o máscara pequeña de jade al centro (un ancestro o una deidad), de la que cuelgan placas ovaladas de jade (celtas; en el retrato temprano de Mesoweb son tres) que suenan al chocar. Las mascaritas llevan sus propias orejeras en miniatura.",
+      "colores": [
+        {
+          "donde": "máscara y celtas",
+          "color": "verde (jade)"
+        }
+      ],
+      "motivos": [
+        "máscara al centro",
+        "celtas colgantes"
+      ],
+      "evidencia": [
+        "e2",
+        "e17",
+        "e32",
+        "f1"
+      ],
+      "nota": "Tres fuentes de texto distintas. En las fotos descargadas solo se ve la banda de cintura (f1), no la máscara con sus celtas."
+    },
+    {
+      "pieza": "taparrabo_y_faldellin",
+      "descripcion": "Taparrabo de tela, por lo común blanco (también rojo o negro), a veces con las puntas decoradas; encima, un paño de cadera o faldellín de largo variable y a menudo muy decorado; el taparrabo blanco suele ir atado por encima. En la estela f1 cae al frente un delantal largo. El paño de cadera puede ser de piel de jaguar.",
+      "colores": [
+        {
+          "donde": "taparrabo y faja",
+          "color": "blanco (también rojo o negro)"
+        },
+        {
+          "donde": "paño de cadera de piel de jaguar",
+          "color": "amarillo anaranjado con manchas negras"
+        }
+      ],
+      "motivos": [
+        "puntas decoradas",
+        "fleco en el borde",
+        "manchas de jaguar"
+      ],
+      "evidencia": [
+        "e20",
+        "e6",
+        "e14",
+        "e31",
+        "f4",
+        "f3",
+        "f1"
+      ]
+    },
+    {
+      "pieza": "respaldo_de_plumas",
+      "descripcion": "Armazón que se lleva a la espalda (probablemente de madera o papel maché) cubierto de plumas largas que asoman alrededor del torso y por encima de la cabeza.",
+      "colores": [
+        {
+          "donde": "plumas",
+          "color": "verde iridiscente (quetzal)"
+        }
+      ],
+      "motivos": [
+        "abanico de plumas largas"
+      ],
+      "evidencia": [
+        "e5",
+        "e22",
+        "f1"
+      ]
+    },
+    {
+      "pieza": "brazaletes_y_ajorcas",
+      "descripcion": "Muñequeras anchas de varias hileras de cuentas, bandas bajo la rodilla y ajorcas en los tobillos; en el Entierro 116 de Tikal los brazaletes y las ajorcas eran de jade.",
+      "colores": [
+        {
+          "donde": "cuentas",
+          "color": "verde (jade)"
+        }
+      ],
+      "motivos": [
+        "hileras de cuentas",
+        "banda anudada bajo la rodilla"
+      ],
+      "evidencia": [
+        "e11",
+        "e3",
+        "f1",
+        "f3"
+      ]
+    },
+    {
+      "pieza": "sandalias",
+      "descripcion": "Sandalias de ceremonia con talonera alta que envuelve el talón y sube al tobillo, puño con adorno en el tobillo y suela plana; los dedos quedan descubiertos. Las ornamentadas se hacían a menudo de piel de jaguar.",
+      "colores": [
+        {
+          "donde": "talonera (si es de piel de jaguar)",
+          "color": "amarillo anaranjado con manchas negras"
+        }
+      ],
+      "motivos": [
+        "talonera alta",
+        "puño con adorno en el tobillo"
+      ],
+      "evidencia": [
+        "e3",
+        "e25",
+        "e26",
+        "f3"
+      ]
+    },
+    {
+      "pieza": "cetro_o_barra",
+      "descripcion": "Insignia en las manos. Una opción es el cetro maniquí: un mango que es el cuerpo de una serpiente y remata en una figurilla de un dios, que el personaje sostiene frente a sí (Trik, en 1963, lo llama «priest»). La otra es la barra ceremonial que llevan los gobernantes de las estelas de las tierras bajas del sur. De la muñeca puede colgar una bolsa de incienso.",
+      "colores": [],
+      "motivos": [
+        "figurilla de dios con pierna de serpiente",
+        "barra",
+        "bolsa de incienso"
+      ],
+      "evidencia": [
+        "e7",
+        "e15",
+        "e30",
+        "f1"
+      ],
+      "nota": "El material y el color de la barra no están documentados: la propia fuente dice que no se sabe de qué estaba hecha."
+    },
+    {
+      "pieza": "capa",
+      "opcional": true,
+      "descripcion": "Capa hasta poco arriba de la rodilla, echada sobre los hombros o atada al cuello, de tela de algodón teñida o pintada, o de piel de jaguar; las más elaboradas se reservaban a los gobernantes y a quienes tenían el papel principal en una ceremonia.",
+      "colores": [
+        {
+          "donde": "capa de piel de jaguar",
+          "color": "amarillo anaranjado con manchas negras"
+        }
+      ],
+      "motivos": [],
+      "evidencia": [
+        "e21",
+        "e27",
+        "e23"
+      ],
+      "nota": "Dos fuentes de texto distintas; ninguna foto descargada la muestra. No aparece en las estelas fotografiadas: úsese solo si la escena la pide."
+    }
+  ],
+  "colores_documentados": [
+    {
+      "material": "jade",
+      "color": "verde brillante a azul verdoso",
+      "evidencia": [
+        "e8",
+        "e35"
+      ]
+    },
+    {
+      "material": "plumas de quetzal",
+      "color": "verde iridiscente, que con la luz va de verde a azul",
+      "evidencia": [
+        "e4",
+        "e9",
+        "e30",
+        "e23"
+      ]
+    },
+    {
+      "material": "piel de jaguar",
+      "color": "amarillo anaranjado con manchas negras (véase la ficha `jaguar`)",
+      "evidencia": [
+        "e31",
+        "e13",
+        "e23",
+        "f4"
+      ],
+      "nota": "En el Entierro 116 las pieles bajo el esqueleto se identificaron como de «jaguar or ocelot»."
+    },
+    {
+      "material": "tela de algodón del taparrabo",
+      "color": "blanco por lo común; también rojo o negro",
+      "evidencia": [
+        "e20",
+        "f4"
+      ]
+    },
+    {
+      "material": "perlas y concha",
+      "color": "blanco",
+      "evidencia": [
+        "e11",
+        "e12",
+        "e34"
+      ]
+    },
+    {
+      "material": "piedra de las estelas",
+      "color": "hoy gris o crema, sin pintura; en su día estaban pintadas de colores vivos",
+      "evidencia": [
+        "e10",
+        "f1",
+        "f2"
+      ]
+    }
+  ],
+  "procedencia_de_la_evidencia": {
+    "guatemala": [
+      "Tikal (Petén): Estela 16 (año 711) y Entierro 116 del Templo I — e1–e15, e17, e34",
+      "Machaquilá (Petén): Estela 3, año 816, en el MUNAE — f1",
+      "La Amelia (Petén): Estela 1, año 807, en el MUNAE — f2, f3",
+      "El Perú-Waka’ (Petén): estela de 692 en el Cleveland Museum of Art (retrato de una mujer de la realeza) — e30",
+      "Vaso del Clásico Tardío de la región de Petén descrito por Archaeology Magazine — e28, e29",
+      "Vasija con rey sentado, Guatemala, 350–400 d. C. (Mesoweb) — e32"
+    ],
+    "no_guatemala": [
+      "Vaso del Cleveland Museum of Art 1967.203: «Mexico or Central America, Maya» — e31, f4",
+      "Bonampak (Chiapas, México), murales del Clásico Tardío: se mencionan (e39) pero no sostienen ninguna pieza de esta ficha",
+      "Palenque y Yaxchilán (Chiapas, México): los ejemplos de los artículos de sandalias y capas de Archaeology Magazine (e25–e27) son de allí; las frases citadas hablan de los mayas en general"
+    ],
+    "guatemala_pero_no_del_clasico": [
+      "San Bartolo (Petén): sus murales son del Preclásico Tardío (e38); no se usaron para el atuendo del Clásico"
+    ]
+  },
+  "evidencia": [
+    {
+      "id": "e1",
+      "fuente": "Smarthistory · Dr. Caitlin Earley, «Tikal Stela 16» (2021)",
+      "tipo": "texto",
+      "url": "https://smarthistory.org/tikal-stela-16/",
+      "cita": "In the image on the stela, the king wears large jade earspools, which are large round ear ornaments. The king’s pectoral, or chest ornament, is made up of round jade beads.",
+      "archivo": "sesiones/_descargas/historia/smarthistory-org-bfefccf1a1.txt",
+      "nota": "smarthistory.org no dejó bajar directo; `leer` guardó la copia de Wayback."
+    },
+    {
+      "id": "e2",
+      "fuente": "Smarthistory · Dr. Caitlin Earley, «Tikal Stela 16» (2021)",
+      "tipo": "texto",
+      "url": "https://smarthistory.org/tikal-stela-16/",
+      "cita": "From his hip belt dangle celts, oval-shaped jade ornaments that would have rung like bells when they came into contact with one another. The head at the center of his belt is also made of jade, and most likely represents an ancestor. Maya kings often wore representations of their ancestors on their belts to emphasize the legitimacy of their rule.",
+      "archivo": "sesiones/_descargas/historia/smarthistory-org-bfefccf1a1.txt"
+    },
+    {
+      "id": "e3",
+      "fuente": "Smarthistory · Dr. Caitlin Earley, «Tikal Stela 16» (2021)",
+      "tipo": "texto",
+      "url": "https://smarthistory.org/tikal-stela-16/",
+      "cita": "Jade kneelets (like bracelets, but worn around the knee) complement the other jade jewelry, as do the king’s elaborate sandals.",
+      "archivo": "sesiones/_descargas/historia/smarthistory-org-bfefccf1a1.txt"
+    },
+    {
+      "id": "e4",
+      "fuente": "Smarthistory · Dr. Caitlin Earley, «Tikal Stela 16» (2021)",
+      "tipo": "texto",
+      "url": "https://smarthistory.org/tikal-stela-16/",
+      "cita": "Each male bird grows two long green tail feathers, and these feathers were key parts of ceremonial dress for Maya elites. Jasaw Chan Kawiil’s headdress is covered in quetzal feathers, which splay to the top and side.",
+      "archivo": "sesiones/_descargas/historia/smarthistory-org-bfefccf1a1.txt"
+    },
+    {
+      "id": "e5",
+      "fuente": "Smarthistory · Dr. Caitlin Earley, «Tikal Stela 16» (2021)",
+      "tipo": "texto",
+      "url": "https://smarthistory.org/tikal-stela-16/",
+      "cita": "He also wears a “backrack,” likely a wooden or papier mache frame worn on the back and covered with feathers. We can see these feathers emerging all around his torso.",
+      "archivo": "sesiones/_descargas/historia/smarthistory-org-bfefccf1a1.txt"
+    },
+    {
+      "id": "e6",
+      "fuente": "Smarthistory · Dr. Caitlin Earley, «Tikal Stela 16» (2021)",
+      "tipo": "texto",
+      "url": "https://smarthistory.org/tikal-stela-16/",
+      "cita": "His hipcloth, in particular, is covered with references to warfare. The large, round objects that decorate the skirt are shields, like those carried into battle by Classic Maya warriors.",
+      "archivo": "sesiones/_descargas/historia/smarthistory-org-bfefccf1a1.txt"
+    },
+    {
+      "id": "e7",
+      "fuente": "Smarthistory · Dr. Caitlin Earley, «Tikal Stela 16» (2021)",
+      "tipo": "texto",
+      "url": "https://smarthistory.org/tikal-stela-16/",
+      "cita": "In his hands, the king holds an object that scholars call “the ceremonial bar.” It is unclear what the bar is made of, or what exactly it meant to viewers, but rulers on stelae throughout the southern Maya lowlands carry the bar in various scenes. The bag that dangles from his right wrist is an incense bag.",
+      "archivo": "sesiones/_descargas/historia/smarthistory-org-bfefccf1a1.txt"
+    },
+    {
+      "id": "e8",
+      "fuente": "Smarthistory · Dr. Caitlin Earley, «Tikal Stela 16» (2021)",
+      "tipo": "texto",
+      "url": "https://smarthistory.org/tikal-stela-16/",
+      "cita": "He wears an enormous amount of jade, the most valuable material in the Classic Maya world. The blue-green color of jade recalled the green of growing maize and the blue of rushing water, and it emphasized fertility and growth.",
+      "archivo": "sesiones/_descargas/historia/smarthistory-org-bfefccf1a1.txt"
+    },
+    {
+      "id": "e9",
+      "fuente": "Smarthistory · Dr. Caitlin Earley, «Tikal Stela 16» (2021)",
+      "tipo": "texto",
+      "url": "https://smarthistory.org/tikal-stela-16/",
+      "cita": "The iridescent color of the feathers would have shifted as the king moved in the sunlight, appearing first blue, then green. Viewers would have heard the rustle of feathers and the resonant ringing of jade pieces.",
+      "archivo": "sesiones/_descargas/historia/smarthistory-org-bfefccf1a1.txt"
+    },
+    {
+      "id": "e10",
+      "fuente": "Smarthistory · Dr. Caitlin Earley, «Tikal Stela 16» (2021)",
+      "tipo": "texto",
+      "url": "https://smarthistory.org/tikal-stela-16/",
+      "cita": "Although the detailed carving is difficult to see today (in this case, largely due to weathering), it once would have been brightly painted, which would have helped viewers “read” the image.",
+      "archivo": "sesiones/_descargas/historia/smarthistory-org-bfefccf1a1.txt"
+    },
+    {
+      "id": "e11",
+      "fuente": "Penn Museum · Expedition Magazine · Aubrey S. Trik, «The Splendid Tomb of Temple I at Tikal, Guatemala», Expedition 6(1), 1963 (Entierro 116)",
+      "tipo": "texto",
+      "url": "https://www.penn.museum/sites/expedition/the-splendid-tomb-of-temple-i-at-tikal-guatemala/",
+      "cita": "The burial contained a single male individual, fully extended on his back in the center of the dais, richly adorned with unusual quantities of jade, pearls, and shells, and surrounded by grave furniture. The jade, some of exceptionally fine color and quality, consisted of headdress plaques, tubular necklace beads, bracelets, anklets, and earplugs.",
+      "archivo": "sesiones/_descargas/historia/penn-museum-c6e16378e2.txt"
+    },
+    {
+      "id": "e12",
+      "fuente": "Penn Museum · Expedition Magazine · Aubrey S. Trik, «The Splendid Tomb of Temple I at Tikal, Guatemala», Expedition 6(1), 1963 (Entierro 116)",
+      "tipo": "texto",
+      "url": "https://www.penn.museum/sites/expedition/the-splendid-tomb-of-temple-i-at-tikal-guatemala/",
+      "cita": "Many well preserved pea-shaped and baroque pearls were found in the neck and chest area, probably originally part of the jade necklace. Across the lower chest was a surprising “collar” composed of 114 spherical jade beads, graduated in size from one-half to two inches in diameter and weighing a total of eight and one-half pounds. Fortunately, the beads had not been scattered by falling masonry but remained in their relative positions, making possible the reconstruction of a rare example of the heavy bead collar worn by Maya dignitaries shown on stelae sculptures at Tikal and other sites.",
+      "archivo": "sesiones/_descargas/historia/penn-museum-c6e16378e2.txt"
+    },
+    {
+      "id": "e13",
+      "fuente": "Penn Museum · Expedition Magazine · Aubrey S. Trik, «The Splendid Tomb of Temple I at Tikal, Guatemala», Expedition 6(1), 1963 (Entierro 116)",
+      "tipo": "texto",
+      "url": "https://www.penn.museum/sites/expedition/the-splendid-tomb-of-temple-i-at-tikal-guatemala/",
+      "cita": "Other materials, disintegrated beyond recognition, left only traces and stains to suggest apparel, possibly of textiles, leather, or feathers. A heavy, dark brown layer of finely decomposed material under the skeleton was identified as jaguar or ocelot skins by numerous groups of feline paw bones spaced along the edge.",
+      "archivo": "sesiones/_descargas/historia/penn-museum-c6e16378e2.txt"
+    },
+    {
+      "id": "e14",
+      "fuente": "Penn Museum · Expedition Magazine · Aubrey S. Trik, «The Splendid Tomb of Temple I at Tikal, Guatemala», Expedition 6(1), 1963 (Entierro 116)",
+      "tipo": "texto",
+      "url": "https://www.penn.museum/sites/expedition/the-splendid-tomb-of-temple-i-at-tikal-guatemala/",
+      "cita": "The only clothing is a wide waist band and breech cloth.",
+      "archivo": "sesiones/_descargas/historia/penn-museum-c6e16378e2.txt"
+    },
+    {
+      "id": "e15",
+      "fuente": "Penn Museum · Expedition Magazine · Aubrey S. Trik, «The Splendid Tomb of Temple I at Tikal, Guatemala», Expedition 6(1), 1963 (Entierro 116)",
+      "tipo": "texto",
+      "url": "https://www.penn.museum/sites/expedition/the-splendid-tomb-of-temple-i-at-tikal-guatemala/",
+      "cita": "Awl-like bone artifact with the “Manikin Scepter” God, one of whose legs merges into the body of a snake. On the large monuments a priest is often shown grasping the staff-like body of the snake, here much elongated, thus holding the little god before him.",
+      "archivo": "sesiones/_descargas/historia/penn-museum-c6e16378e2.txt"
+    },
+    {
+      "id": "e16",
+      "fuente": "Ancient Mesoamerica 35(2), Cambridge University Press · Morgan Clark, «The stuff of currency: Changing styles and uses of ear ornaments at Tikal» (2024)",
+      "tipo": "texto",
+      "url": "https://www.cambridge.org/core/product/0293A88E8AEA1E43B929CB672AA8629D/core-reader",
+      "cita": "Common types of ear ornaments include earflares, which are open in the center and are flared only on one end; earspools, which are open in the center and are flared on both ends (see Figure 4); and earplugs, which are solid cylinders that may be flared on one or both ends.",
+      "archivo": "sesiones/_descargas/historia/cambridge-org-8fadd861e7.txt"
+    },
+    {
+      "id": "e17",
+      "fuente": "Ancient Mesoamerica 35(2), Cambridge University Press · Morgan Clark, «The stuff of currency: Changing styles and uses of ear ornaments at Tikal» (2024)",
+      "tipo": "texto",
+      "url": "https://www.cambridge.org/core/product/0293A88E8AEA1E43B929CB672AA8629D/core-reader",
+      "cita": "In the Tikal iconographic corpus, jade earflares not only adorn the ears but also form many other elements of kingly regalia. For example, monuments at Tikal show strings of earflares around necks or raised high; other ear ornaments stud the ears of miniature jade masks on belts; and others cling to headdresses, diadems, and ornamental assemblages fixed to waistbands.",
+      "archivo": "sesiones/_descargas/historia/cambridge-org-8fadd861e7.txt"
+    },
+    {
+      "id": "e18",
+      "fuente": "Ancient Mesoamerica 35(2), Cambridge University Press · Morgan Clark, «The stuff of currency: Changing styles and uses of ear ornaments at Tikal» (2024)",
+      "tipo": "texto",
+      "url": "https://www.cambridge.org/core/product/0293A88E8AEA1E43B929CB672AA8629D/core-reader",
+      "cita": "Miniature flares are commonly found at this time, especially in association with large flares and long, narrow beads. These are often components of complex assemblages worn in the ear",
+      "archivo": "sesiones/_descargas/historia/cambridge-org-8fadd861e7.txt"
+    },
+    {
+      "id": "e19",
+      "fuente": "Ancient Mesoamerica 35(2), Cambridge University Press · Morgan Clark, «The stuff of currency: Changing styles and uses of ear ornaments at Tikal» (2024)",
+      "tipo": "texto",
+      "url": "https://www.cambridge.org/core/product/0293A88E8AEA1E43B929CB672AA8629D/core-reader",
+      "cita": "In the ancient Maya context, it is likely that extensive earlobe stretching was classed. Regardless of material, the largest ear ornaments are generally found in elite burials or monumental structure caches. The functional reason for this difference in stretching is straightforward enough: larger earlobes can display larger ear ornaments, and larger ear ornaments are more visible.",
+      "archivo": "sesiones/_descargas/historia/cambridge-org-8fadd861e7.txt"
+    },
+    {
+      "id": "e20",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "The typical male outfit is based on the simple loincloth, usually white in color although red and black cloth also was used, and some have decorated ends (fig. 13a, b). Bishop Landa makes special note of weavers’ attention to fine patterning of loincloth ends including the interweaving of colorful bird feathers (Tozzer 1941, 89). A hip cloth, of variable lengths and amount of embellishment, is wrapped over the loincloth.",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "e21",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "Mid-length and long capes usually identify nobles attending palace events whereas more elaborate ones are reserved for rulers and special officials or participants playing principal roles in certain ceremonial events",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "e22",
+      "fuente": "Michael C. Carlos Museum, Emory University · Dorie Reents-Budet, «The Ties that Bind: Ancient Maya Textiles and the Modern Tradition»",
+      "tipo": "texto",
+      "url": "https://threads-of-time.carlos.emory.edu/exhibits/show/essays/tiesbind",
+      "cita": "The painted renderings display a vast array of decorated loin and hip cloths, waist bands, shoulder and long capes, backrack assemblages, headdresses, and full-head masks.",
+      "archivo": "sesiones/_descargas/historia/threads-of-time-carlos-emory-edu-a66a2c4808.txt"
+    },
+    {
+      "id": "e23",
+      "fuente": "Archaeology Magazine (Archaeological Institute of America), julio/agosto 2020 · «From Head to Toe in the Ancient Maya World» (introducción)",
+      "tipo": "texto",
+      "url": "https://archaeology.org/collection/from-head-to-toe-in-the-ancient-maya-world/",
+      "cita": "Maya adornment incorporated a broad range of materials, from the luxurious blue-green feathers of the quetzal bird to the spotted skin of the jaguar, which was sometimes worn as a cape with head and paws still attached.",
+      "archivo": "sesiones/_descargas/historia/archaeology-org-399cf46685.txt"
+    },
+    {
+      "id": "e24",
+      "fuente": "Archaeology Magazine (Archaeological Institute of America), julio/agosto 2020 · «From Head to Toe in the Ancient Maya World» · «Headdresses»",
+      "tipo": "texto",
+      "url": "https://archaeology.org/issues/july-august-2020/collection/headdresses/from-head-to-toe-in-the-ancient-maya-world/",
+      "cita": "Maya kings and queens are typically shown wearing flamboyant headdresses bedecked with masks, quetzal feathers, and jewels as they conjure their ancestors or perform other important rites. However, the most significant element in a ruler’s headdress was among its simplest. “A bark-paper headband adorned with a diadem of jade or shell was bound to the heads of rulers the day they acceded to the throne,” says anthropologist Alyce de Carteret of the Los Angeles County Museum of Art. This simple white headband was the signature attire of Huun Ajaw, one of the mythical Maya Hero Twins.",
+      "archivo": "sesiones/_descargas/historia/archaeology-org-b59b98a481.txt"
+    },
+    {
+      "id": "e25",
+      "fuente": "Archaeology Magazine (Archaeological Institute of America), julio/agosto 2020 · «From Head to Toe in the Ancient Maya World» · «Sandals»",
+      "tipo": "texto",
+      "url": "https://archaeology.org/issues/july-august-2020/collection/sandals/from-head-to-toe-in-the-ancient-maya-world/",
+      "cita": "Maya sandals, which were typically reserved for use during travel and ceremonial events, ranged from simple, functional forms to ornate footwear that may have been used exclusively in specific contexts.",
+      "archivo": "sesiones/_descargas/historia/archaeology-org-9751f3f32b.txt"
+    },
+    {
+      "id": "e26",
+      "fuente": "Archaeology Magazine (Archaeological Institute of America), julio/agosto 2020 · «From Head to Toe in the Ancient Maya World» · «Sandals»",
+      "tipo": "texto",
+      "url": "https://archaeology.org/issues/july-august-2020/collection/sandals/from-head-to-toe-in-the-ancient-maya-world/",
+      "cita": "Ornate Maya sandals were often made from jaguar skins, and, in some cases, complete jaguar paws or bird claws—either real or replica—were incorporated into the footwear.",
+      "archivo": "sesiones/_descargas/historia/archaeology-org-9751f3f32b.txt"
+    },
+    {
+      "id": "e27",
+      "fuente": "Archaeology Magazine (Archaeological Institute of America), julio/agosto 2020 · «From Head to Toe in the Ancient Maya World» · «Capes and Cloaks»",
+      "tipo": "texto",
+      "url": "https://archaeology.org/issues/july-august-2020/collection/capes-cloaks/from-head-to-toe-in-the-ancient-maya-world/",
+      "cita": "Ancient Maya men and women wore their capes and cloaks to just above the knee, draped around their shoulders or tied around their necks. These garments were generally made of woven textiles such as cotton, which could be dyed or painted various colors and decorated with colorful threads. They could also be fashioned from more exotic materials, such as jaguar pelts, which reinforced the power and authority of those who wore them.",
+      "archivo": "sesiones/_descargas/historia/archaeology-org-6fd5d8ff53.txt"
+    },
+    {
+      "id": "e28",
+      "fuente": "Archaeology Magazine (Archaeological Institute of America), julio/agosto 2020 · «From Head to Toe in the Ancient Maya World» · «Body Art»",
+      "tipo": "texto",
+      "url": "https://archaeology.org/issues/july-august-2020/collection/body-art/from-head-to-toe-in-the-ancient-maya-world/",
+      "cita": "One of the most common of these was body painting, typically using red, white, and black paint, although there are also examples of brown and blue. Black body paint on men seems to denote roles that involve violence or penance—black paint marks the bodies of hunters, ballplayers, ritual bloodletters, those involved with sacrifice, and those undertaking ritual fasting. Shades and patterns of red and brown were employed to delineate more subtle distinctions of rank and status. On a Late Classic (A.D. 600–900) vase from Peten, a kneeling male attendant applies red pigment to the king’s backside as he prepares to perform a dance as an “old god.” The king has bold swirls of red paint on his upper body, which, says archaeologist Katharine Lukach, sets him apart from the other four figures on the vase.",
+      "archivo": "sesiones/_descargas/historia/archaeology-org-04fc9421ce.txt"
+    },
+    {
+      "id": "e29",
+      "fuente": "Archaeology Magazine (Archaeological Institute of America), julio/agosto 2020 · «From Head to Toe in the Ancient Maya World» (introducción)",
+      "tipo": "texto",
+      "url": "https://archaeology.org/collection/from-head-to-toe-in-the-ancient-maya-world/",
+      "cita": "A Late Classic (A.D. 600–900) Maya vase from the Peten region of Guatemala portrays a king and queen (above, center) preparing to perform a ceremonial dance. Both royal figures wear feather headdresses. The king’s headgear features a headband with a jade diadem that was a symbol of royal authority.",
+      "archivo": "sesiones/_descargas/historia/archaeology-org-399cf46685.txt"
+    },
+    {
+      "id": "e30",
+      "fuente": "Cleveland Museum of Art · 1967.29, «Front Face of a Stela», El Perú-Waka’ (Petén, Guatemala), 692",
+      "tipo": "texto",
+      "url": "https://www.clevelandart.org/art/1967.29",
+      "cita": "Her costume reflects her status: the headdress has a fan of green quetzal feathers and her jewelry probably refers to jade-both among the most prized of ancient materials. Jade beads also may form the net over her garment, belted with the head of a fish-like creature. Completing the costume are the scepter and shield she grasps in her hands.",
+      "archivo": "sesiones/_descargas/historia/clevelandart-org-d0189bd0d7.txt",
+      "nota": "Retrato de una mujer de la realeza (no de un gobernante hombre): vale para el tocado de plumas de quetzal, el jade y el cetro como insignias reales en Petén."
+    },
+    {
+      "id": "e31",
+      "fuente": "Cleveland Museum of Art · 1967.203, «Cylindrical Vessel with Palace Scene», 600–900",
+      "tipo": "texto",
+      "url": "https://www.clevelandart.org/art/1967.203",
+      "cita": "The scene here may commemorate a special event in the life of a Maya ruler, who stands on a stairway before his throne, his legs framed by a litter on the ground. His gesture and the jaguar pelt at the waist visually unify him with his attendants.",
+      "archivo": "sesiones/_descargas/historia/clevelandart-org-dc4c2e241f.txt",
+      "nota": "Procedencia del vaso según el museo: «Mexico or Central America, Maya»; no es específicamente de Guatemala."
+    },
+    {
+      "id": "e32",
+      "fuente": "Mesoweb · «Lords of Creation: Royal Portraits»",
+      "tipo": "texto",
+      "url": "https://mesoweb.com/lords/portraits.html",
+      "cita": "In this royal portrait on the lid of a tripod vessel (detail), an unnamed king sits upon a double-headed jaguar throne, which rests upon the personified mountain of creation. He wears the headdress of the Principal Bird Deity with the jewel of Itzamnaaj, and his face is encircled by beads. The belt head of the king represents the Maize God, and from it hang three belt plaques associated with maize fertility.",
+      "archivo": "sesiones/_descargas/historia/mesoweb-com-6a7f94f813.txt",
+      "nota": "Clásico Temprano (Guatemala, 350–400 d. C.)."
+    },
+    {
+      "id": "e33",
+      "fuente": "Mesoweb · «Lords of Creation: Royal Portraits»",
+      "tipo": "texto",
+      "url": "https://mesoweb.com/lords/portraits.html",
+      "cita": "This king wears a headdress with a mirror as its central jewel, and feather panaches cascade from each side in a style reminiscent of Teotihuacan formal dress.",
+      "archivo": "sesiones/_descargas/historia/mesoweb-com-6a7f94f813.txt"
+    },
+    {
+      "id": "e34",
+      "fuente": "Wikipedia (en) · Tikal Temple I (enciclopedia: sirve de mapa)",
+      "tipo": "texto",
+      "url": "https://en.wikipedia.org/wiki/Tikal_Temple_I",
+      "cita": "The body of the king was covered with large quantities of jade ornaments including an enormous necklace with 114 especially large beads, as depicted in sculpted portraits of the king, and weighing 3.9 kilograms (8.6 lb).",
+      "archivo": "sesiones/_descargas/historia/en-wikipedia-org-b6b71b6548.txt"
+    },
+    {
+      "id": "e35",
+      "fuente": "The Metropolitan Museum of Art · ensayo «Jade in Mesoamerica»",
+      "tipo": "texto",
+      "url": "https://www.metmuseum.org/essays/jade-in-mesoamerica",
+      "cita": "During much of the first millennium A.D., the Maya peoples of southern Mexico and adjacent Guatemala preferred jade of a bright green hue.",
+      "archivo": "sesiones/_descargas/historia/metmuseum-org-684556d809.txt",
+      "nota": "metmuseum.org devolvió 429 en la URL vieja del ensayo; `leer` guardó la copia de Wayback de esta."
+    },
+    {
+      "id": "e36",
+      "fuente": "Animal Diversity Web · University of Michigan Museum of Zoology · Pharomachrus mocinno",
+      "tipo": "texto",
+      "url": "https://animaldiversity.org/accounts/Pharomachrus_mocinno/",
+      "cita": "Males' magnificent tail can be up to as much as 3ft. (90cm) long.",
+      "archivo": "sesiones/_descargas/historia/animaldiversity-org-f1951ae350.txt"
+    },
+    {
+      "id": "e37",
+      "fuente": "Wikipedia (en) · Resplendent quetzal (enciclopedia; cita a Schulz y Eisermann 2017)",
+      "tipo": "texto",
+      "url": "https://en.wikipedia.org/wiki/Resplendent_quetzal",
+      "cita": "in the nominate subspecies, the tail streamers measure between 31 cm (12 in) and 100.5 cm (39.6 in), with the median being 75 cm (30 in) for males.",
+      "archivo": "sesiones/_descargas/historia/en-wikipedia-org-e0bb6215af.txt"
+    },
+    {
+      "id": "e38",
+      "fuente": "Wikipedia (en) · San Bartolo (Maya site) (enciclopedia: sirve de mapa)",
+      "tipo": "texto",
+      "url": "https://en.wikipedia.org/wiki/San_Bartolo_(Maya_site)",
+      "cita": "San Bartolo is a small pre-Columbian Maya archaeological site located in the Department of Petén in northern Guatemala, northeast of Tikal and roughly fifty miles from the nearest settlement.[1] San Bartolo's fame derives from its splendid Late-Preclassic mural paintings still heavily influenced by Olmec tradition and from examples of early Maya script.",
+      "archivo": "sesiones/_descargas/historia/en-wikipedia-org-9040ee58c3.txt"
+    },
+    {
+      "id": "e39",
+      "fuente": "Archaeology Magazine (Archaeological Institute of America), julio/agosto 2020 · «From Head to Toe in the Ancient Maya World» · «Headdresses»",
+      "tipo": "texto",
+      "url": "https://archaeology.org/issues/july-august-2020/collection/headdresses/from-head-to-toe-in-the-ancient-maya-world/",
+      "cita": "In a Late Classic mural at Bonampak in Chiapas that illustrates the aftermath of a great battle, the most important participants wear jaguar headdresses.",
+      "archivo": "sesiones/_descargas/historia/archaeology-org-b59b98a481.txt"
+    },
+    {
+      "id": "f1",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Estela_3_de_Machaquil%C3%A1,_museu_Nacional_d%27Arqueologia_i_Etnologia_de_Guatemala.jpg",
+      "autor": "Joanbanjo",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/maya_gobernante/machaquila_estela3_munae.jpg",
+      "se_ve": "Estela de caliza en bajorrelieve, sin color conservado. Gobernante de pie, la cara de perfil hacia la izquierda y el torso de frente. Tocado alto con un mascarón de animal al frente, del que salen hacia atrás varias plumas largas y rectas; detrás de la figura, un gran abanico de plumas largas que sube por encima de la cabeza (respaldo). Orejera redonda. Sobre hombros y pecho, un collar-pectoral ancho de placas rectangulares con un rostro al centro y, debajo, una hilera de cuentas redondas. Muñequeras anchas de varias hileras de cuentas en los dos antebrazos. Una mano sostiene un cetro rematado en una figurilla (cetro maniquí). En la cintura, una banda con paneles de bandas cruzadas; al frente cae un delantal largo y la falda lleva círculos y ganchos. No distingo en la foto una máscara de cinturón con celtas colgantes; la mitad inferior está erosionada.",
+      "pieza_fotografiada": "Estela 3 de Machaquilá (Petén, Guatemala), año 816 (Clásico Terminal). Museo Nacional de Arqueología y Etnología de Guatemala (MUNAE); fotografiada en la exposición «Mayas. El enigma de las ciudades perdidas» (MARQ, Alicante).",
+      "rotulo_en_commons": "La descripción del archivo (en catalán, tomada de la exposición) dice que es el rey Siyaj K’in Chaak II, que lleva un cetro en la mano, que el adorno de la diadema es probablemente de jade, y que lo realzan «les valuoses plomes quetzal, les grans arracades i una faldilla de pell de jaguar». Es la transcripción de quien subió la foto: no se cuenta como evidencia de texto."
+    },
+    {
+      "id": "f2",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Estela_1_de_La_Amelia_(governant),_museu_Nacional_d%27Arqueologia_i_Etnologia,_Guatemala.jpg",
+      "autor": "Joanbanjo",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/maya_gobernante/la_amelia_estela1_gobernante_munae.jpg",
+      "se_ve": "Acercamiento del busto, en bajorrelieve nítido, sin color conservado. Cara de perfil hacia la izquierda. Tocado: una banda horizontal sobre la frente, encima una cabeza de animal con el hocico hacia adelante y, arriba y atrás, un penacho de plumas. Orejera grande, redonda, como un disco con reborde, de cuyo centro sale hacia adelante una cuenta tubular rematada en otra cuenta. Collar de cuentas esféricas grandes (unas ocho a la vista) que rodea el cuello y cae sobre el pecho; debajo, una barra horizontal ancha. Muñequera en el antebrazo. A la altura del abdomen, una carita dentro de un marco. Abajo cuelga una piel de animal con una pata.",
+      "pieza_fotografiada": "Estela (panel) 1 de La Amelia (Petexbatún, Petén, Guatemala), año 807 (Clásico Terminal). MUNAE; fotografiada en la misma exposición.",
+      "rotulo_en_commons": "La descripción del archivo dice que es el rey Lachan K’awiil Ajaw Bot bailando sobre un jaguar y que, salvo el tocado, su indumentaria recuerda a la de los jugadores de pelota. Por eso de esta pieza solo se toman el tocado, la orejera, el collar y las sandalias."
+    },
+    {
+      "id": "f3",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Estela_1_de_La_Amelia_(peus),_museu_Nacional_d%27Arqueologia_i_Etnologia,_Guatemala.jpg",
+      "autor": "Joanbanjo",
+      "licencia": "CC BY-SA 4.0",
+      "archivo": "sesiones/_descargas/personajes/maya_gobernante/la_amelia_estela1_pies_sandalias_munae.jpg",
+      "se_ve": "Acercamiento de las piernas, de las rodillas a los pies. Arriba, el borde inferior de una prenda con fleco que cuelga entre los muslos. Bajo cada rodilla, una banda anudada. Sandalias con talonera alta que envuelve el talón y sube hasta el tobillo; en el tobillo, un puño con un adorno al frente y un abanico rayado; suela plana y delgada; el empeine y los dedos quedan descubiertos.",
+      "pieza_fotografiada": "La misma Estela 1 de La Amelia (Petén, Guatemala), año 807. MUNAE."
+    },
+    {
+      "id": "f4",
+      "fuente": "Wikimedia Commons",
+      "tipo": "foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Clevelandart_1967.203.jpg",
+      "autor": "Cleveland Museum of Art (Open Access)",
+      "licencia": "CC0",
+      "archivo": "sesiones/_descargas/personajes/maya_gobernante/vaso_escena_palacio_cma_1967_203.jpg",
+      "se_ve": "Vaso cilíndrico policromo de fondo naranja. Dos hombres de pie, de perfil hacia la izquierda, con el cuerpo pintado de rojo oscuro. De la cintura les cuelga hasta la pantorrilla un paño de piel de jaguar: amarillo anaranjado con manchas negras. Faja y taparrabo blancos (el blanco está erosionado), orejera de disco blanca, banda blanca en el brazo o la muñeca y un tocado de banda de tela con un penacho. Sirve para el color: rojo del cuerpo, piel de jaguar y tela blanca. No se ven jades verdes ni plumas verdes.",
+      "pieza_fotografiada": "Cleveland Museum of Art 1967.203, «Cylindrical Vessel with Palace Scene», 600–900. Procedencia según el museo: «Mexico or Central America, Maya» (no es específicamente de Guatemala)."
+    }
+  ],
+  "candidatas_commons_no_descargadas": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flickr_-_archer10_(Dennis)_-_Guatemala-1552.jpg",
+      "que": "Estela 16 de Tikal in situ (CC BY-SA 2.0, Dennis G. Jarvis): es la pieza que describe Smarthistory, pero está tan erosionada que en la foto no se distinguen las piezas."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:M%C3%A0scara_de_jade,_Guatemala,_fundaci%C3%B3_La_Ruta_Maya.jpg",
+      "que": "Máscara de mosaico de jade con concha y obsidiana, Guatemala, Fundación La Ruta Maya (CC BY-SA 4.0, Joanbanjo): muestra el verde del jade; es una máscara funeraria, no una prenda."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flower-Shaped_Earflares_LACMA_M.2007.85.1-.2.jpg",
+      "que": "Par de orejeras de jadeíta en forma de flor, «Guatemala or Mexico, Maya, 550–850», LACMA (dominio público): forma y color de una orejera real."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Tikal_Lintel_Temple_IV.jpg",
+      "que": "Dintel 3 del Templo IV de Tikal, madera de chicozapote, año 743 (CC BY-SA 2.0): gobernante entronizado; foto tras vidrio, poco legible."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Clevelandart_1990.181.jpg",
+      "que": "Vaso pintado con gobernante y escriba, norte de Petén o sur de Campeche, CMA 1990.181 (CC0): noble entronizado con un tocado enorme de cabeza de ave."
+    }
+  ],
+  "no_verificado": [
+    "Pintura corporal roja del gobernante: una sola fuente (Archaeology Magazine, e28: en un vaso de Petén el rey lleva remolinos de pintura roja en el torso). En el vaso f4 los cuerpos son rojo oscuro, pero no puedo distinguir pintura corporal del color con que el pintor da la piel. No dibujarla como dato.",
+    "Rojo de cinabrio o hematita en el atuendo o sobre el cuerpo: en el Entierro 116 el cinabrio aparece en la losa de la bóveda y en las incisiones de los huesos tallados, no en la ropa; no hallé fuente que diga con qué pigmento se pintaban el cuerpo.",
+    "El nombre «ex» para el taparrabo: ninguna de las fuentes guardadas lo usa para el Clásico.",
+    "Capa o pelerina de cuentas de jade o de plumas sobre los hombros del gobernante: no hallé segunda fuente; la capa de tela o de piel de jaguar sí está (pieza `capa`, opcional).",
+    "Materiales y colores de la barra ceremonial y del cetro: la fuente dice que no se sabe de qué estaba hecha la barra.",
+    "Color de las sandalias y de la tela del faldellín cuando no son de piel de jaguar; dibujo exacto de los tejidos.",
+    "Número y posición de las máscaras del cinturón (una al frente y otras a los lados o atrás) y número fijo de celtas: solo el retrato temprano de Mesoweb dice «tres».",
+    "Nariguera, barra nasal o pintura facial: no se buscaron con dos fuentes.",
+    "Tamaño del tocado en proporción al cuerpo: solo se ve en las estelas (más alto que la cabeza); ninguna fuente da una medida.",
+    "Que la falda de la Estela 3 de Machaquilá sea de piel de jaguar: lo dice el rótulo de la exposición transcrito en Commons; en el relieve se ven círculos y ganchos, no lo puedo confirmar a ojo.",
+    "Foto con licencia libre del collar de 114 cuentas del Entierro 116 de Tikal o de una estela de Tikal legible: no apareció en Commons.",
+    "Sitios pedidos que no se pudieron consultar: Museo Popol Vuh (UFM), Fundación La Ruta Maya y MUNAE no tienen fichas en línea que `leer` alcanzara; FAMSI, Peabody, British Museum y Dumbarton Oaks no se consultaron porque las piezas ya tenían sus dos fuentes."
+  ],
+  "notas_de_verificacion": [
+    "Las piezas principales (tocado, orejeras, collar-pectoral, cinturón, taparrabo y faldellín) tienen al menos dos fuentes de texto de editores distintos; todas menos el cinturón tienen además una foto donde la pieza se ve.",
+    "Las cuatro fotos se miraron una por una; `se_ve` describe solo lo que se distingue en la imagen descargada (1280 px).",
+    "La Estela 1 de La Amelia muestra al gobernante con prendas de jugador de pelota: de ella solo se usan tocado, orejera, collar y sandalias.",
+    "El verde del jade y el de las plumas sale de fuentes de texto (Smarthistory, Met, Cleveland Museum of Art, Archaeology Magazine): ninguna foto descargada muestra jade o plumas en color.",
+    "Las citas se extrajeron del texto guardado; solo se unieron los saltos de renglón."
+  ],
+  "estado": "verificada"
+}

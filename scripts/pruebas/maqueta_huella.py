@@ -58,7 +58,7 @@ def tipos():
     m = leer(FIXTURE)
     mios = set(HU.tipos_resueltos(m))
     por_modulo = {f["modulo"]: t for t, f in V.items() if f.get("modulo")}
-    copia = {por_modulo[x] for x in M3.modulos_de(M3.resolver(m, "9:16", []))}
+    copia = {por_modulo[x] for x in M3.modulos_de(M3.resolver(m, "9:16", [])) if not x.startswith("kits/")}   # los kits no son tipos: van con el que los pide
     sobran_objetos = {t for t in copia - mios if V[t]["clase"] == "objeto"}
     ok(copia - mios == sobran_objetos, "huella: faltan tipos que entran al proyecto: %s" % sorted(copia - mios - sobran_objetos))
     ok({"flujo", "frenar", "carro", "ambiente"} <= mios, "huella de trafico: faltan flujo/frenar/carro/ambiente: %s" % sorted(mios))
