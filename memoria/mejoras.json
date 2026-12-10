@@ -2618,7 +2618,7 @@
       "archivo": "scripts/video.py (prompt_nombres, V11)",
       "problema": "(m071 reescrita) Los nombres propios ya se pasan a whisper como `--prompt`, pero no se pudo comprobar con la voz real que eso arregle «Xela» → «Sheila» o «Zacapa» → «esa capa» (con una voz de prueba no lo arregló).",
       "propuesta": "Medirlo en la próxima corrida con voz real; si no mejora, un glosario de equivalencias fonéticas por nombre.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m239",
@@ -6853,7 +6853,7 @@
       "archivo": "scripts/maqueta_tramos.py",
       "problema": "Intermedios en crf 12–14 y la caché de tramos se borra al entregar: un retoque después de entregar vuelve a grabar todo.",
       "propuesta": "Conservar `tramos/` (opcional) tras entregar.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m624",
@@ -6886,7 +6886,7 @@
       "archivo": "scripts/maqueta_tramos.py",
       "problema": "En los entregados con tramos (dos pasadas, oficio 1) el pase de cada tramo dibuja los titulares y la capa global los dibuja otra vez encima (doble sombra). Con oficio 2 ya no pasa.",
       "propuesta": "Ocultar la capa en el pase de cada tramo cuando hay capa global (con fecha, para no cambiar lo entregado).",
-      "estado": "pendiente"
+      "estado": "descartada"
     },
     {
       "id": "m627",
@@ -7150,7 +7150,7 @@
       "archivo": "scripts/express.py · design/sets3d/express/",
       "problema": "/noticia-express no pudo tomar una solicitud de antejuicio: solo existe la plantilla de sismo y ningún tipo cubre un proceso judicial o político; se mandó a /historia.",
       "propuesta": "Un tipo `judicial` (antejuicio, captura de un funcionario, sentencia) en NX1 y en `express.py fuentes` (MP, OJ/CSJ, Congreso), con su plantilla hecha y aprobada aparte.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m651",
@@ -7216,7 +7216,7 @@
       "archivo": ".claude/workflows/video3d.js (parada elegir_gancho)",
       "problema": "Con estilo plano elegido por el director (sin parada de estilo), la pregunta de las capas del plano no llegó a los args al reanudar el gancho; se metió como correcciones_texto en la parada del cierre",
       "propuesta": "Que reanudar de elegir_gancho traiga un marcador «<capas de plano: todas|limpio>» en pistas cuando estilo=plano (capas_plano), para que no dependa de la memoria de la sesión",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m657",
@@ -7524,7 +7524,7 @@
       "archivo": ".claude/agents/video-critico.md",
       "problema": "El crítico dijo que la familia «ruptura» no era reciente y G3D2 avisó que sí lo era (uno de los últimos 2 videos 3D).",
       "propuesta": "Pasar al crítico de selección la familia de los últimos videos 3D desde el mismo cálculo de G3D2.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m685",
@@ -7634,7 +7634,7 @@
       "archivo": "scripts/validate.py (M11)",
       "problema": "make validate falla con mejoras[650,651] de flujo «anuncio», que M11 no admite (no es de esta corrida).",
       "propuesta": "Sumar «anuncio» a los flujos válidos de M11, o registrar esas mejoras con su flujo de video.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m695",
@@ -7821,7 +7821,7 @@
       "archivo": "scripts/video.py",
       "problema": "Whisper local oyó «con todo ciento» por «contó doscientos» y «cien» por «ciento» (parte 3, E11 y E13) y «x» por «Diez» (parte 1); el Scribe de ElevenLabs de las mismas tomas las dio exactas. El usuario las oyó bien (--oido 11,13).",
       "propuesta": "Antes de fallar V11 en un número, cotejar con las palabras de Scribe de esa toma: si Scribe casa con el texto, aviso y no falla.",
-      "estado": "pendiente"
+      "estado": "descartada"
     },
     {
       "id": "m712",
@@ -8096,7 +8096,7 @@
       "archivo": "scripts/pruebas/olai_video3d.py",
       "problema": "make test RAPIDO=1 falla en m531: la prueba espera «--sueltas 2» y aplicar --voz ahora imprime «--sueltas --solo 2» (cambio sin commit de otra sesión)",
       "propuesta": "Actualizar la expectativa de la prueba al texto nuevo (o volver el texto de aplicar al que la prueba espera)",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m737",
@@ -8107,7 +8107,7 @@
       "archivo": "referencias/roles/video3d-director/relieve.md",
       "problema": "Las razones publicadas de 2013–2018 suenan vigentes si no llevan año; el director usó «hace años» y el crítico tuvo que pedir los años (3C12)",
       "propuesta": "Decir en la guía que cada razón con fuente anterior al año del mapa lleva su año en la voz, y que el año salga como cifra `anio-AAAA` del hecho (para que V2 lo acepte sin rodeos)",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m738",
@@ -8294,7 +8294,7 @@
       "archivo": "scripts/validate.py",
       "problema": "M11 rechaza mejoras con flujo «anuncio» (mejoras[650], [651]) y hace fallar `producir --entregar` en un video que no tiene nada que ver.",
       "propuesta": "Sumar «anuncio» (y «express», «carrusel» si faltan) a los flujos válidos de M11 en validate.py y memoria.py.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m755",
@@ -8998,6 +8998,292 @@
       "archivo": "video/maqueta/piezas/asfaltado.js",
       "problema": "NÚCLEO (asfaltado): el lugar «<id>.frente» queda fijo aunque la fase mueva la plancha; el objeto `volteo` solo dibuja basura.",
       "propuesta": "Publicar lugares con tramos desde los eventos `fase` y un parámetro de carga en `volteo` (basura, mezcla, tierra).",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m819",
+      "fecha": "2026-12-10",
+      "flujo": "video3d",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "entregados",
+      "archivo": "scripts/video3d.py · scripts/maqueta3d.py",
+      "problema": "OFICIO_MAX es uno solo y el oficio sale de la fecha: si sube a 3, los 23 entregados de oficio 2 lo reciben al volver a renderizarse; `preparar` repetido pisa video3d.json entero con la fecha de hoy y borra estado, ruta y anuncio.",
+      "propuesta": "OFICIO_DESDE por nivel {2, 3}, guardar `oficio` en video3d.json al preparar, que `preparar` conserve fecha y estado de un TRABAJO que ya existe y un candado en los entregados.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m820",
+      "fecha": "2026-12-10",
+      "flujo": "video3d",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "entregados",
+      "archivo": "scripts/pruebas/entregados_estables.py",
+      "problema": "No hay prueba de regresión de los entregados: nadie reconstruye la maqueta de un video entregado con el código de hoy ni compara un cuadro con su mp4.",
+      "propuesta": "Prueba de datos (maqueta reconstruida frente a videos3d/*/maqueta.json) y de imagen (cuadros del mp4 entregado frente a `maqueta3d.py cuadro`, PSNR) con `make regresion-3d`, solo en los videos cuya huella cambió.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m821",
+      "fecha": "2026-12-10",
+      "flujo": "video3d",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "entregados",
+      "archivo": "scripts/maqueta_huella.py",
+      "problema": "La huella del render no vigila estilos.json, capa.css, los sets, _*.py, mezcla.py ni el catálogo de sfx, y solo avisa; los 31 entregados de oficio 1 no tienen modulos.json.",
+      "propuesta": "Sumar esos archivos a la huella y que `producir` sobre un entregado falle salvo --aceptar.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m822",
+      "fecha": "2026-12-10",
+      "flujo": "video3d",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "entregados",
+      "archivo": "video/maqueta/piezas/mapadato.js · calles.js · cabildoranchos.js",
+      "problema": "Cambios hechos sin interruptor sobre piezas que usan videos entregados (gradiente y sombreado de mapadato, bandaSuelo de calles, colores de cabildoranchos, sacudircasas).",
+      "propuesta": "Medirlos con la prueba de regresión y poner detrás de oficio 3 o de un parámetro lo que no reproduzca el mp4 entregado.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m823",
+      "fecha": "2026-12-10",
+      "flujo": "video3d",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "entregados",
+      "archivo": "scripts/video3d.py (entregar)",
+      "problema": "Una maqueta entregada puede nombrar archivos de sesiones/ (fuera de git): biosfera-maya-satelite ya no se puede volver a renderizar; cayala, alerta y zonas-en-espiral dependen de sesiones/.",
+      "propuesta": "Que `entregar` copie a la entrega lo que la maqueta nombre en sesiones/ y reescriba la ruta; prueba de que todo tipo, set y archivo citado por un entregado está en git.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m824",
+      "fecha": "2026-12-10",
+      "flujo": "video3d",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "gates",
+      "archivo": "scripts/video3d.py (estimadas)",
+      "problema": "El estimador de tiempos va sesgado: la voz real corre 3.7 % más rápido que el estimado (mediana 0.964 en 23 videos, 292 escenas; p5 0.87, p95 1.09).",
+      "propuesta": "Calibrar el estimador solo para 3D con un factor, sin tocar video.segundos_voz.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m825",
+      "fecha": "2026-12-10",
+      "flujo": "video3d",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "gates",
+      "archivo": "scripts/video3d_probar.py · scripts/video3d.py · scripts/maqueta_tramos.py",
+      "problema": "Tres `except` que tragan fallas: maqueta_marcada vuelve en silencio a los tiempos estimados, pistas_cierre esconde cualquier excepción y maqueta_tramos apaga la revisión del estilo de cada mundo.",
+      "propuesta": "Avisar en lugar de tragar.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m826",
+      "fecha": "2026-12-10",
+      "flujo": "video3d",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "pruebas",
+      "archivo": "scripts/maqueta3d.py (NEGATIVOS) · scripts/pruebas/",
+      "problema": "Gates sin prueba: el choque de dos cifras de M3D5 no tiene negativo; C3D11, C3D16, S3D7, RL1 y RL3 no aparecen en scripts/pruebas/.",
+      "propuesta": "Un negativo por gate.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m827",
+      "fecha": "2026-12-10",
+      "flujo": "video3d",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "gates",
+      "archivo": "scripts/check_workflows.py",
+      "problema": "Espejos que nadie vigila: el «≈ 7 min» de video3d.js frente a video3d_ver.PREVIA_MIN, SR_TEMARIO_PALABRAS frente a serie.TEMARIO_PALABRAS, y las constantes de maqueta_contraste frente a capa.css.",
+      "propuesta": "Sumarlos a W15 y una huella del bloque de capa.css.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m828",
+      "fecha": "2026-12-10",
+      "flujo": "video3d",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "herramienta",
+      "archivo": "scripts/video3d.py (gates_aplicar)",
+      "problema": "`aplicar` corre guion --check y tiempos en subprocesos dos o tres veces por intento y --sugerir encadena 12–20 corridas.",
+      "propuesta": "Gates dentro del mismo proceso y caché por huella de tramo.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m829",
+      "fecha": "2026-12-10",
+      "flujo": "video3d",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "workflow",
+      "archivo": ".claude/workflows/video3d.js",
+      "problema": "/tmp/v3d-digesto-<slug>.md es uno solo para todos los modos del digesto.",
+      "propuesta": "El modo en el nombre y dentro del TRABAJO.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m830",
+      "fecha": "2026-12-10",
+      "flujo": "video3d",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "constructor",
+      "archivo": "scripts/maqueta_modulo.py",
+      "problema": "El tope de 0.6 s por cuadro solo está en la prosa del rol: check avisa desde 3.0 s y no guarda la medida.",
+      "propuesta": "Avisar desde 0.6 s y guardar s_por_cuadro en check.json.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m831",
+      "fecha": "2026-12-10",
+      "flujo": "video3d",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "constructor",
+      "archivo": "scripts/maqueta_modulo.py (lint)",
+      "problema": "El lint no detecta las lecturas de cuadro.fases[id] con `in` (7 módulos) ni los 31 módulos que leen ctx.M.eventos directamente.",
+      "propuesta": "Avisos en lint().",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m832",
+      "fecha": "2026-12-10",
+      "flujo": "video3d",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "pruebas",
+      "archivo": "scripts/pruebas/ · video/maqueta/motor.js",
+      "problema": "Los canales del núcleo (ctx.fase, reloj, publicarCasas, enFranja, huecoSuelo, pasarSombras) no tienen prueba.",
+      "propuesta": "Pruebas en node como maqueta_camara.py.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m833",
+      "fecha": "2026-12-10",
+      "flujo": "video3d",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "vocabulario",
+      "archivo": "video/maqueta/piezas/*.json",
+      "problema": "18 piezas sin distancia_m en su ficha; claves muertas (nivel_ciudad, distancia_ciudad_m); actor.json con una lista vieja de 12 objetos; ctx.M, ctx.hora y ctx.MAQ sin documentar en el contrato.",
+      "propuesta": "Completar las fichas y el contrato.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m834",
+      "fecha": "2026-12-10",
+      "flujo": "video3d",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "pruebas",
+      "archivo": "Makefile · sesiones/",
+      "problema": "No hay maqueta de prueba para las sagas relieve y pueblo.",
+      "propuesta": "Fixtures relieve-fixture y pueblo-fixture.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m835",
+      "fecha": "2026-12-10",
+      "flujo": "video3d",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "refactor",
+      "archivo": "scripts/video3d.py · scripts/maqueta3d.py · video/maqueta/motor.js",
+      "problema": "Archivos gigantes: video3d.py 4,544 líneas (revisar_guion 489), maqueta3d.py 3,467 (gates_formato 377), motor.js 1,334.",
+      "propuesta": "Solo registrado (decisión del 2026-12-10): partir en video3d_aplicar/digesto/gates y maqueta_gates/render después de tener la prueba de regresión.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m836",
+      "fecha": "2026-12-10",
+      "flujo": "video",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "registro",
+      "archivo": "scripts/memoria.py (registrar_mejoras, marcar_mejora)",
+      "problema": "Las mejoras se dan por hechas sin comprobarse y la misma se registra muchas veces: la clase «estado de la voz en el chat» tiene 36 entradas (20 hechas, volvió 16 veces); no hay clase, veces, commit ni fecha de cierre.",
+      "propuesta": "Campos clase, veces, commit y fecha_hecha; sugerir parecidas y sumar veces en vez de crear un id; --marcar con --commit.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m837",
+      "fecha": "2026-12-10",
+      "flujo": "video",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "registro",
+      "archivo": "scripts/memoria.py · scripts/validate.py",
+      "problema": "flujo y area no tienen vocabulario: ≈ 300 áreas distintas (gate y gates, nucleo y núcleo) y memoria.py acepta un flujo que validate rechaza.",
+      "propuesta": "Un módulo con FLUJOS y AREAS que importen los dos, con normalizador.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m838",
+      "fecha": "2026-12-10",
+      "flujo": "video",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "fuentes",
+      "archivo": "scripts/fuentes_web.py · scripts/historia.py",
+      "problema": "Las listas de dominios aceptados están repartidas en 5 diccionarios de 2 archivos: cada fuente nueva pide editar código y entretanto se usa dominios_propios como parche.",
+      "propuesta": "Un solo design/fuentes/dominios.json {dominio: {nombre, clase, grupo}} con un subcomando para sumar.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m839",
+      "fecha": "2026-12-10",
+      "flujo": "video",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "voz",
+      "archivo": "scripts/numeros_es.py (NOTAS)",
+      "problema": "numeros_es ya anota «sigla sin lectura» en NOTAS, pero ningún guion --check lo imprime: las siglas deletreadas se descubren con la voz ya pagada.",
+      "propuesta": "Imprimir NE.NOTAS como AVISO en el guion --check de todos los flujos.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m840",
+      "fecha": "2026-12-10",
+      "flujo": "video",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "mantenimiento",
+      "archivo": "scripts/podar_intermedios.py",
+      "problema": "REGISTROS no incluye express_historia: sus sesiones nunca se podan.",
+      "propuesta": "Sumarlo.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m841",
+      "fecha": "2026-12-10",
+      "flujo": "video",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "docs",
+      "archivo": "referencias/fragmentos/voz-mcp.md · .claude/commands/youtube-long.md · scripts/check_docs.py",
+      "problema": "Guías que se contradicen con el código: voz-mcp.md dice que todos reenvían `partir` (sabias, congreso y express_historia no), omite express_historia.py; youtube-long.md usa --nodos como camino principal; check_docs --help dice D0–D7.",
+      "propuesta": "Alinearlas.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m842",
+      "fecha": "2026-12-10",
+      "flujo": "video",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "docs",
+      "archivo": "CLAUDE.md",
+      "problema": "CLAUDE.md mide 3,295 palabras con un tope de 3,300: no cabe una decisión más.",
+      "propuesta": "«La mesa de archivo» en dos líneas con puntero a flujo-mesa.md.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m843",
+      "fecha": "2026-12-10",
+      "flujo": "video",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "pruebas",
+      "archivo": "scripts/serie.py (FIXTURE_FECHA)",
+      "problema": "Las maquetas de serie corren con fecha 2026-12-04, anterior a SERIE_LARGA_DESDE y SERIE_TEMARIO_DESDE: ninguna prueba el sello, el temario ni las partes de hasta 3 min.",
+      "propuesta": "Fixture con fecha nueva.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m844",
+      "fecha": "2026-12-10",
+      "flujo": "video",
+      "pieza": "auditoria-huecos-2026-12-10",
+      "area": "refactor",
+      "archivo": "scripts/video.py · historia.py · explica.py · video3d.py",
+      "problema": "Código repetido entre flujos: 8 cmd_tiempos, 8 cmd_entregar, 5 cmd_aplicar, 4 cmd_probar con dos formas de limpiar copias.",
+      "propuesta": "Solo registrado (decisión del 2026-12-10): unificar en un módulo común.",
       "estado": "pendiente"
     }
   ]
