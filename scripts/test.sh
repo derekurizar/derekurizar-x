@@ -2713,6 +2713,7 @@ paso "video 3D: el 4:5 se mira igual que el 9:16 (m614: storyboard y hojas de es
 if [[ "$RAPIDO" == "1" ]]; then echo "SKIP   maqueta_modulo.py check en paralelo frente a uno en uno (RAPIDO=1)"; else
   paso "maqueta_modulo.py check: las hojas en paralelo dan lo mismo que de una en una (m582, render)" python3 scripts/pruebas/video3d_formatos.py --render
 fi
+paso "video 3D: la voz real no sorprende (ola 4: una cifra sale cuando entra la siguiente, el ritmo medido, VOZ± con --margen, y los gates sueltos m638 m661 m765 m775 m781 m792 m811)" python3 scripts/pruebas/video3d_voz_real.py
 paso "registro de mejoras y lo chico de la ola 3 (m767 flujo valido, m836 clase/veces/commit/reincide, m837 area canonica, m555 metros frente a millones, m784 modo hipotesis)" python3 scripts/pruebas/registro_mejoras.py
 paso "make relieve-fixture (m834: el guion entregado de los homicidios por departamento pasa RL1-RL7 y los gates con voz falsa; sin render)" make relieve-fixture
 paso "make express-fixture (m782: la alerta del 2026-12-05 pasa NX1-NX10 con el reloj fijo y voz falsa; sin render)" make express-fixture

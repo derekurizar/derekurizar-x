@@ -372,6 +372,7 @@ def _medida(M, U):
             "gente_max": max(x["gente"] for x in M)}
 
 
+MARGEN_LLENO = 0.03   # m661: a esta distancia del mínimo de M3D15 se avisa
 ESCENA_DESDE = "2026-11-17"   # m552: M3D15–M3D17 fallan en los TRABAJOS preparados desde ese día
 
 
@@ -394,6 +395,9 @@ def gates(M3, m, R):
         F("M3D15", "la escena se ve vacía: las cosas con volumen cubren ≥ %d %% del cuadro solo en %d %% del tramo (mínimo %d %%; mediana %d %%): "
           "acerca la cámara a lo que pasa o llena el lugar (un escenario completo, gente, objetos del oficio, el entorno)"
           % (round(100 * U["ocupacion"]), round(100 * r["lleno"]), round(100 * U["muestras_ok"]), round(100 * r["ocupacion"])))
+    elif r["lleno"] < U["muestras_ok"] + MARGEN_LLENO:   # m661: pasó justo y con la voz real falló en 4:5
+        aviso("M3D15", "el cuadro pasa JUSTO: las cosas con volumen cubren lo pedido en %d %% del tramo y el mínimo es %d %%. Con otro ritmo de "
+              "voz puede fallar: acerca la cámara o llena el lugar" % (round(100 * r["lleno"]), round(100 * U["muestras_ok"])))
     if r["variado"] < U["muestras_ok"]:
         F("M3D16", "poca variedad: solo en %d %% del tramo se ven ≥ %d cosas distintas con un escenario (o ≥ %d objetos) en cuadro (mínimo %d %%; "
           "mediana %d cosas): un lugar de cerca nunca es una sola cosa sobre el suelo"

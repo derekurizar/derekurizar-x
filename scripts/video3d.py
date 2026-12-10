@@ -119,6 +119,7 @@ import video3d_ver as VER  # noqa: E402  (m591: lo que el usuario ve antes de la
 
 FPS = 30
 OBJETIVO_S, TOL = 45, 0.2            # duración por defecto y tolerancia de C3D9
+TOL_AVISO = 0.15                     # m765: desde aquí sobre el objetivo, C3D9 avisa (falla en TOL)
 DURACION_MIN_S, DURACION_MAX_S = 20, 180   # C3D9: de 20 s a 3 min, como los demás videos (el tope de Shorts; usuario, 2026-11-15)
 # una parte de una serie 3D (2026-12-05, usuario): no va a YouTube; desde el 2026-12-08 dura hasta 3 min (Instagram); solo con --serie (las
 # sagas y la noticia express no llevan serie, así que no se aflojan). A YouTube va solo el video completo de la serie
@@ -164,6 +165,15 @@ OFICIO_DESDE = "2026-12-02"
 # Un TRABAJO sin la clave (los de antes del 2026-12-10) toma el nivel de su fecha. Todo cambio NUEVO de imagen o de audio va
 # detrás de `oficio >= 3`.
 OFICIOS_DESDE = {2: OFICIO_DESDE, 3: "2026-12-10"}
+# LA VOZ REAL NO SORPRENDE (2026-12-10; la clase «pasó guion --check y falló con la voz real»: m641 m661 m683 m700 m746 m750
+# m765 m768 m806 m815; en 17 videos el primer `tiempos` de `producir` salió con código 1). En los TRABAJOS preparados desde
+# VOZ_DESDE: (1) el tiempo estimado va al ritmo medido de la voz (RITMO_3D); (2) una cifra sale de pantalla cuando entra la
+# siguiente (ya no hay «dos cifras a la vez»: si no le alcanza para leerse, falla ANTES de la voz); (3) `guion --check`
+# repite los gates de lo que se ve con la voz MARGEN_VOZ más rápida y más lenta («VOZ±»: aviso; con --margen, falla).
+VOZ_DESDE = "2026-12-10"
+RITMO_3D = 0.965     # m824: la voz real dura 0.964 del estimado (mediana por video; 23 videos, 292 escenas; p5 0.87, p95 1.09)
+MARGEN_VOZ = 0.15    # ± sobre el estimado ya calibrado: cubre del percentil 5 al 95 de lo medido
+RE_GATES_VOZ = re.compile(r"^M3D(4|5|6|13|15)\b")   # los gates que dependen de CUÁNDO cae cada cosa
 TRANSICIONES_GUION = ("corte", "fundido", "oscuro", "acercamiento")   # m600: acercamiento solo con oficio 2 (C3D12)
 # C3D20 · el mapa es un momento (usuario, 2026-11-30, sobre «Chixoy hasta tu casa»: 62 de 101 s iban sobre el mapa del
 # país con líneas; «primero puede ver algo en 3D mostrando cómo es en realidad y quizá solo un momento el mapa con las
@@ -186,6 +196,7 @@ RE_DISPUTA = re.compile(r"\b(?:sigue|siguen|continua|continuan|esta|estan|queda|
                         r"|\b(?:sin|no se ha|no se han)\s+(?:resolver(?:se)?|resuelto|aclarar(?:se)?|aclarado)\b|\bnadie\s+(?:lo\s+|la\s+)?(?:ha\s+)?(?:sabe|resuelto|aclarado)\b")
 # m491 (usuario, 2026-11-27): si la voz habla de mujeres, las figuras que las representan son `mujer`, nunca `persona`
 RE_MUJERES = re.compile(r"\b(?:mujer(?:es)?|madres?|mam[aá]s?|comadronas?|embarazadas?|parturientas?|ni[nñ]as?|abuelas?|se[nñ]oras?|esposas?|hijas?|maternas?|parto|partos|viudas?|trabajadoras?|vendedoras?|tejedoras?)\b", re.I)
+RE_NEGADA = re.compile(r"\b(?:ning[uú]n[ao]?s?|sin|ni|nunca|jam[aá]s)\s+(?:\w+\s+){0,3}$", re.I)   # m811: lo que niega a quien sigue
 RE_VERBO_PASADO = re.compile(r"\b(?:era|eran|fue|fueron|hab[ií]a|hab[ií]an|hubo|estaba|estaban|ten[ií]a|ten[ií]an|\w{3,}(?:aba|aban|aron|ieron|[ií]a|[ií]an|[oó]))\b", re.I)
 
 
@@ -219,6 +230,11 @@ def entregado(trabajo, st=None):
         return False
     dentro = os.path.abspath(trabajo).startswith(os.path.join(RAIZ, "sesiones") + os.sep)
     return bool(dentro and st.get("estado") == "listo" and st.get("ruta"))
+
+
+def voz_nueva(st):
+    """¿El TRABAJO es de los preparados desde VOZ_DESDE? (las reglas de «la voz real no sorprende»)"""
+    return str((st or {}).get("fecha") or "") >= VOZ_DESDE
 
 
 def leer(p):
@@ -693,6 +709,23 @@ def mundos_de(g):
     return {"principal": g.get("mundo") or {}}
 
 
+def aplanar_textos(o):
+    """Los textos de una narración (cadena, lista o {acto: …}) en orden."""
+    if isinstance(o, str):
+        return [o]
+    if isinstance(o, dict):
+        return [t for v in o.values() for t in aplanar_textos(v)]
+    if isinstance(o, list):
+        return [t for v in o for t in aplanar_textos(v)]
+    return []
+
+
+def mundo_final_de(g, e):
+    """El mundo en que TERMINA una escena: el de su último `cambio` de mundo o, sin cambios, el suyo (m775)."""
+    cb = [x.get("mundo") for x in e.get("cambios") or [] if x.get("mundo")]
+    return cb[-1] if cb else mundo_de_escena(g, e)
+
+
 def mundo_de_escena(g, e):
     M = mundos_de(g)
     return e.get("mundo") if isinstance(g.get("mundos"), dict) else "principal" if "principal" in M else next(iter(M))
@@ -771,11 +804,12 @@ def fichas(frase):
     return [w for w in (VD._norm(x) for x in VD.dicho(frase).split()) if w]
 
 
-def estimadas(voz):
-    """Las palabras de una voz con el tiempo que tendrían (CPS ya acelerado): lo que se usa antes de grabar."""
+def estimadas(voz, ritmo=1.0):
+    """Las palabras de una voz con el tiempo que tendrían (CPS ya acelerado): lo que se usa antes de grabar. `ritmo`: el
+    factor sobre ese tiempo (RITMO_3D, y ± MARGEN_VOZ para probar la voz más rápida o más lenta)."""
     t, ws = 0.0, []
     for w in voz.split():
-        d = (len(w) + 1) / VD.CPS
+        d = ritmo * (len(w) + 1) / VD.CPS
         ws.append({"text": w, "start": round(t, 3), "end": round(t + d * 0.85, 3)})
         t += d
     return ws
@@ -1259,7 +1293,8 @@ def revisar_guion(g, st, trabajo):
         dichas = [" ".join(m.group(0).lower().split()) for m in RE_ATRIBUCION.finditer(texto)]
         for d in dichas:
             formulas.setdefault(d, []).append(e.get("n"))
-        unicas = [o.get("cifra") for o in e.get("cifras") or [] if (por_id.get(o.get("cifra")) or {}).get("una_fuente")]
+        unicas = [o.get("cifra") for o in e.get("cifras") or [] if (por_id.get(o.get("cifra")) or {}).get("una_fuente")
+                  and not re.search(r"\batribu", str((por_id.get(o.get("cifra")) or {}).get("nota") or ""), re.I)]   # m811: si la nota de la cifra ya pide atribuirla, la voz hace bien
         if any(o.get("disputa") is True for o in e.get("cifras") or []):   # m524: lo que está en disputa SÍ se atribuye en la voz
             unicas = []
         if st.get("modo") == "express":   # una noticia de última hora SÍ atribuye en la voz lo preliminar y lo de una sola fuente (NX4, NX5)
@@ -1366,9 +1401,9 @@ def revisar_guion(g, st, trabajo):
         mf = ((c.get("camara") or [{}])[-1]).get("mira")
         if not c.get("camara"):
             fallas.append("C3D10 el cierre lleva su clave de cámara: el último cuadro encuadra al protagonista")
-        elif mundo_de_escena(g, escenas[0]) != mundo_de_escena(g, c):
-            avisos.append("C3D10 el gancho abre en el mundo «%s» y el cierre está en «%s»: el bucle se nota si el último cuadro vuelve a lo que abrió"
-                          % (mundo_de_escena(g, escenas[0]), mundo_de_escena(g, c)))
+        elif mundo_de_escena(g, escenas[0]) != mundo_final_de(g, c):   # m775: el mundo del ÚLTIMO tramo (un `cambio` dentro del cierre cuenta)
+            avisos.append("C3D10 el gancho abre en el mundo «%s» y el cierre termina en «%s»: el bucle se nota si el último cuadro vuelve a lo que abrió"
+                          % (mundo_de_escena(g, escenas[0]), mundo_final_de(g, c)))
         elif m0 != mf:
             avisos.append("C3D10 el gancho mira «%s» y el cierre «%s»: el bucle se nota si el último cuadro vuelve al primero; pruébalo con "
                           "`python3 scripts/video3d.py aplicar %s --sugerir bucle` (pone ese encuadre en la última clave del cierre y lo deja "
@@ -1403,7 +1438,9 @@ def revisar_guion(g, st, trabajo):
     avisos += a_nv
     # m491: la voz habla de mujeres y las figuras del mundo son `persona`
     for e in escenas:
-        if not RE_MUJERES.search(e.get("texto") or ""):
+        tx = e.get("texto") or ""
+        # m811: «sin que lo viera ninguna mujer» habla de su AUSENCIA: no pide una figura
+        if not any(not RE_NEGADA.search(tx[:m_.start()]) for m_ in RE_MUJERES.finditer(tx)):
             continue
         mu_e = MUNDOS.get(mundo_de_escena(g, e)) or {}
         dibujo = json.dumps([mu_e.get("piezas") or [], e.get("eventos") or []], ensure_ascii=False)
@@ -1433,6 +1470,36 @@ def revisar_guion(g, st, trabajo):
     como = ("con la voz real" if n_real == len(loc) else "con la voz real de %d escenas y el resto estimado" % n_real) if n_real else "estimada"
     if not objetivo * (1 - TOL) <= medida <= objetivo * (1 + TOL):
         fallas.append("C3D9 duración %s %.0f s; el objetivo es %d s (±%d %%)" % (como, medida, objetivo, TOL * 100))
+    elif medida > objetivo * (1 + TOL_AVISO):   # m765: pasó con 72 s frente a 60 y nadie lo recortó
+        avisos.append("C3D9 duración %s %.0f s: %d %% sobre el objetivo de %d s (falla al %d %%): recorta una frase antes de grabar"
+                      % (como, medida, round(100 * (medida / objetivo - 1)), objetivo, TOL * 100))
+    # m638: la narración de corrido y las escenas dicen lo mismo, palabra por palabra (se escribe primero la narración y se
+    # reparte sin cambiar nada): una narración vieja junto a escenas retocadas pasaba el gate
+    narr = " ".join(aplanar_textos(g.get("narracion"))) if g.get("narracion") else ""
+    if narr.strip():
+        de_narr = VD.texto_llano(narr).split()
+        de_esc = VD.texto_llano(" ".join(((e.get("texto") or "") + " " + (e.get("invitacion") or "")) for e in escenas)).split()
+        if de_narr != de_esc:
+            k = next((i for i, (x, y) in enumerate(zip(de_narr, de_esc)) if x != y), min(len(de_narr), len(de_esc)))
+            avisos.append("C3D la narración (guion.narracion) y la voz de las escenas ya no dicen lo mismo desde la palabra %d: la narración sigue «…%s» y "
+                          "las escenas «…%s». Deja las dos iguales (aplicar --voz cambia las dos a la vez; m638)"
+                          % (k + 1, " ".join(de_narr[max(0, k - 2):k + 5]), " ".join(de_esc[max(0, k - 2):k + 5])))
+    # m781: un `acercamiento` es para pasar del mapa al lugar (o al revés): entre dos mundos de la misma escala es un fundido
+    # m792: `arboladotraficoosm` con `tamano` ≥ 3 (el del mapa visto de lejos) y la cámara a menos de 500 m: carros y árboles al triple
+    for a_e, b_e in zip(escenas, escenas[1:]):
+        if b_e.get("transicion") == "acercamiento":
+            ea, eb = ((MUNDOS.get(mundo_final_de(g, a_e)) or {}).get("escala") or "pais"), ((MUNDOS.get(mundo_de_escena(g, b_e)) or {}).get("escala") or "pais")
+            if ea == eb:
+                avisos.append("C3D12 escena %s: `transicion: \"acercamiento\"` une dos mundos de la misma escala (%s): el acercamiento es del mapa al "
+                              "lugar; aquí va `fundido` (m781)" % (b_e.get("n"), ea))
+    for e in escenas:
+        mu_e = MUNDOS.get(mundo_de_escena(g, e)) or {}
+        grandes = [p_.get("id") for p_ in mu_e.get("piezas") or [] if p_.get("tipo") == "arboladotraficoosm" and isinstance(p_.get("tamano"), (int, float)) and p_["tamano"] >= 3]
+        cerca = [c_ for c_ in e.get("camara") or [] if (isinstance(c_.get("dist_m"), (int, float)) and c_["dist_m"] < 500)
+                 or (isinstance(c_.get("dist_km"), (int, float)) and c_["dist_km"] < 0.5)]
+        if grandes and cerca:
+            avisos.append("C3D escena %s: la cámara baja de 500 m y «%s» (arboladotraficoosm) lleva `tamano` ≥ 3, el del mapa visto de lejos: "
+                          "carros y árboles saldrán al triple; con la cámara cerca va de 1 a 1.6 (m792)" % (e.get("n"), grandes[0]))
     tope = tope_duracion(st)
     if medida > tope + (0.5 if loc and n_real == len(loc) else 0):   # con toda la voz real, la tolerancia de `tiempos`
         fallas.append("C3D9 duración %s %.*f s: %s dura a lo más %d s (%d min)" % (
@@ -1584,8 +1651,9 @@ def revisar_mapa(st, maqueta, total, real=False):
     return fallas, avisos, linea
 
 
-def linea_de_tiempo(trabajo, loc, real):
-    """Por escena: desfase global, duración, palabras habladas y fichas de pantalla (con tiempos locales)."""
+def linea_de_tiempo(trabajo, loc, real, ritmo=1.0):
+    """Por escena: desfase global, duración, palabras habladas y fichas de pantalla (con tiempos locales). `ritmo` solo
+    cuenta con tiempos estimados."""
     out, off, avisos = [], 0.0, []
     for e in loc["escenas"]:
         if real:
@@ -1593,7 +1661,7 @@ def linea_de_tiempo(trabajo, loc, real):
             avisos += av
             dur_voz = VD.ffprobe_dur(os.path.join(trabajo, "audio", "voz_%d_r.mp3" % e["n"]))
         else:
-            habladas = estimadas(e["voz"])
+            habladas = estimadas(e["voz"], ritmo)
             dur_voz = habladas[-1]["end"] if habladas else 0.0
         pantalla = VD.alinear(e, habladas)   # ValueError = V6: lo grabado no es lo escrito
         dur = cuadro(dur_voz + e["cola"])
@@ -1771,10 +1839,12 @@ def temario_capa(capa, st, sello, x, marcas):
             o["hasta"] = a
 
 
-def construir(trabajo, g, loc, real, solo_escenas=None):
-    """maqueta.json (referencias/diseno/maqueta3d.md) desde el guion y la línea de tiempo."""
+def construir(trabajo, g, loc, real, solo_escenas=None, ritmo=1.0):
+    """maqueta.json (referencias/diseno/maqueta3d.md) desde el guion y la línea de tiempo. `ritmo` (solo con tiempos
+    estimados): la voz más rápida (< 1) o más lenta (> 1) de lo estimado, para probar el margen antes de grabar."""
     st = estado(trabajo)
-    tl, total, avisos = linea_de_tiempo(trabajo, loc, real)
+    nueva = voz_nueva(st)
+    tl, total, avisos = linea_de_tiempo(trabajo, loc, real, ritmo * (RITMO_3D if nueva else 1.0))
     por_n = {x["n"]: x for x in tl}
     g = anclar_piezas(g, por_n)   # m542: las claves de pieza con `dice`, al segundo en que la voz lo dice
     escenas = [e for e in escenas_de(g) if not solo_escenas or e["n"] in solo_escenas]
@@ -1838,6 +1908,14 @@ def construir(trabajo, g, loc, real, solo_escenas=None):
             titulares.append({"t": cuadro(t), "kicker": ti.get("kicker", ""), "texto": ti["texto"],
                               "hasta": t + ti["dura"] if fin is None else fin})
     camara.sort(key=lambda c: c["t"])
+    if nueva:   # una cifra sale cuando entra la siguiente (como los titulares): nunca hay dos a la vez. Si así no alcanza a
+        # leerse, M3D5 lo dice («dura … y se lee en …») y se arregla en el texto, antes de la voz
+        en_orden = sorted(cifras, key=lambda c: c["t"])
+        for a_, b_ in zip(en_orden, en_orden[1:]):
+            tope = cuadro(max(a_["t"], b_["t"]))   # se tocan, no se pisan (M3D5 mide el solape)
+            if a_["hasta"] > tope:
+                avisos.append("C3D la cifra «%s» sale a los %.2f s (iba hasta %.2f): entra «%s». Una cifra por vez" % (a_.get("valor"), tope, a_["hasta"], b_.get("valor")))
+                a_["hasta"] = tope
     cierre_x = next((x for x in tl if x["tipo"] == "cierre"), None)
     fin_titulares = cierre_x["off"] if cierre_x else total
     # un titular vive lo que su escena (o `hasta: N` / `dura`), nunca pisa al siguiente ni llega al cierre
@@ -2772,11 +2850,42 @@ def cmd_guion(a):
     print("→ %s y %s (tiempos %s) · C3D1–C3D%d, V2–V5 ok%s" % (rel(ruta_loc), rel(ruta), "reales: la voz no cambió" if real else "estimados",
                                                              C3D_ULTIMO, " salvo C3D20 (el mapa), que falla" if f_mapa else ""))
     rc = revisar_maqueta(ruta)
+    f_voz = []
+    if not real and not rc and not f_mapa and voz_nueva(st) and not os.environ.get("V3D_SIN_MARGEN"):
+        f_voz = margen_de_voz(trabajo, g, loc, falla_=getattr(a, "margen", False))
+    rc = rc or (1 if f_voz and getattr(a, "margen", False) else 0)
     if solo_medir:
         shutil.rmtree(sal, ignore_errors=True)
     elif not (f_mapa or rc):   # m593: la huella del motor y de los módulos (antes de la voz: la de listo_para_voz)
         huella_modulos(trabajo)
     return 1 if f_mapa or rc else 0
+
+
+def margen_de_voz(trabajo, g, loc, falla_=False):
+    """VOZ± · los gates de lo que se ve (RE_GATES_VOZ: marcas en cuadro, cifras, eventos a la vista, lo vivo en un fundido,
+    el cuadro lleno) con la voz MARGEN_VOZ más rápida y más lenta que el estimado, en memoria. → las líneas dichas. Lo
+    que solo falla con otro ritmo es lo que hoy se descubre después de pagar la voz: se arregla antes dando margen (una
+    `dura` más corta, un `dice` una palabra antes, una ventana más holgada, la cámara con `encuadre`)."""
+    dichas = []
+    for k, como in ((1.0 - MARGEN_VOZ, "más rápida"), (1.0 + MARGEN_VOZ, "más lenta")):
+        try:
+            m_k = construir(trabajo, g, loc, real=False, ritmo=k)[0]
+        except ValueError:
+            continue
+        fallas = [f for f in M3.revisar_m(json.loads(json.dumps(m_k)), ["9:16", "4:5"])[0] if RE_GATES_VOZ.match(f)]
+        vistos = set()
+        for f in fallas:
+            llave = re.sub(r"\[(9:16|4:5)\] ", "", re.sub(r"\d+(?:[.,]\d+)?", "#", f))
+            if llave in vistos:
+                continue
+            vistos.add(llave)
+            linea = "VOZ± (si la voz sale %d %% %s) %s" % (round(100 * MARGEN_VOZ), como, f)
+            dichas.append(linea)
+            print("%s %s" % ("FALLA" if falla_ else "AVISO", linea))
+    if dichas and not falla_:
+        print("AVISO VOZ± %d cosa(s) pasan con el tiempo estimado y fallarían con otro ritmo de voz: dales margen ANTES de grabar "
+              "(`guion --check --margen` las cuenta como falla; el Workflow lo corre así antes de la voz)" % len(dichas))
+    return dichas
 
 
 def cmd_oficio(a):
@@ -2830,6 +2939,8 @@ def pistas_lectura(trabajo, g, maqueta, estimado):
             if a_["hasta"] <= b_["t"] + 1e-6 and a_["hasta"] - a_["t"] >= nec - 1e-6:
                 continue
             n, i = de_cifra[k]
+            if hueco >= nec and voz_nueva(estado(trabajo)):
+                continue   # en un TRABAJO nuevo la cifra ya sale sola cuando entra la siguiente (y VOZ± dice si queda justa): m806, m815
             if hueco >= nec:
                 out.append("cifra «%s» (escena %d): la siguiente («%s») entra %.1f s después y esta se lee en %.1f s: cabe con dura=%.1f → %s"
                            % (a_.get("valor"), n, b_.get("valor"), hueco, nec, int(hueco * 10 - 0.5) / 10.0, cmd % (n, "cifras:%d" % i, "dura=%.1f" % (int(hueco * 10 - 0.5) / 10.0))))
@@ -2951,8 +3062,8 @@ def pistas_cierre(maqueta):
     """m612 · C3D10: el último cuadro casi negro. Es un AVISO (el cierre lo elige el usuario): dice lo que se va a ver."""
     try:
         r = luz_del_cierre(maqueta)
-    except Exception:  # noqa: BLE001 (una medida estimada nunca tumba el gate)
-        return []
+    except Exception as ex:  # noqa: BLE001 (una medida estimada nunca tumba el gate; pero se dice: m825, aquí se escondió m697)
+        return ["C3D10 no se pudo estimar la luz del último cuadro (%s: %s): mira el cierre en el storyboard" % (type(ex).__name__, str(ex)[:120])]
     if not r or r[0] >= CIERRE_NEGRO:
         return []
     return ["C3D10 el último cuadro queda casi negro: luminancia estimada %.1f %% (el mundo «%s» da %.1f %% y el velo del cierre lo cubre al %d %%; se avisa por "
@@ -3172,12 +3283,13 @@ def cmd_tiempos(a):
     for x in VD.V20_FALLAS:
         print("FALLA", x)
     objetivo = estado(trabajo).get("duracion_s") or OBJETIVO_S
+    antes_falla = False
     print("voz real: %.1f s (objetivo %d s) → %s" % (tiempos["total_s"], objetivo, rel(ruta)))
     tope = tope_duracion(estado(trabajo))
     if tiempos["total_s"] > tope + 0.5:
         print("FALLA C3D9 la voz real dura %.1f s: %s dura a lo más %d s (%d min); acorta la narración y regraba esas escenas"
               % (tiempos["total_s"], "una parte de serie 3D" if es_parte_3d(estado(trabajo)) else "un video 3D", tope, tope // 60))
-        return 1
+        antes_falla = True   # m780: se sigue hasta revisar la maqueta: todas las fallas juntas (una M3D quedaba oculta tras C3D9)
     if VD.serie_temario(estado(trabajo)):   # S3D8 con la voz real: el temario ≤ 9 s (falla pasados los 11)
         import serie as SR   # noqa: E402
         for n, _ in SR.temario_de(escenas_de(g)):
@@ -3186,7 +3298,7 @@ def cmd_tiempos(a):
                 print("%s S3D8 el temario (escena %d) dura %.1f s de voz real (≤ %.0f; falla a los %.0f): acórtalo (aplicar --voz) y graba solo esa escena"
                       % ("FALLA" if v > SR.TEMARIO_S[1] else "AVISO", n, v, *SR.TEMARIO_S))
                 if v > SR.TEMARIO_S[1]:
-                    return 1
+                    antes_falla = True
     f_mapa, av_mapa, l_mapa = revisar_mapa(estado(trabajo), maqueta, tiempos["total_s"], real=True)   # C3D20, con la voz real
     if l_mapa:
         print(l_mapa)
@@ -3202,7 +3314,7 @@ def cmd_tiempos(a):
             print("FALLA NX7 la voz real dura %.1f s: una noticia express dura a lo más %d s; acorta una frase con `aplicar --voz` y "
                   "regraba esa escena" % (tiempos["total_s"], NX.TECHO_REAL_S))
     rc = revisar_maqueta(ruta)
-    return 1 if VD.V20_FALLAS or f_mapa or nx_largo or rc else 0
+    return 1 if VD.V20_FALLAS or f_mapa or nx_largo or rc or antes_falla else 0
 
 
 FORMATOS = {"9:16": ("9x16", "video.mp4", (1080, 1920)), "4:5": ("4x5", "video_4x5.mp4", (1080, 1350))}
@@ -3721,7 +3833,8 @@ def gates_aplicar(pasos, con_voz):
     FALLA/ERROR). Con voz real, los gates M3D que valen son los de `tiempos` (los segundos reales); los de `guion --check`
     miden con los estimados y pueden rechazar un ajuste que con la voz real pasa (avenida-reforma, 2026-11-17)."""
     for paso in pasos:
-        r = subprocess.run([sys.executable, os.path.abspath(__file__)] + paso, cwd=RAIZ, capture_output=True, text=True)
+        r = subprocess.run([sys.executable, os.path.abspath(__file__)] + paso, cwd=RAIZ, capture_output=True, text=True,
+                           env=dict(os.environ, V3D_SIN_MARGEN="1"))   # el margen de voz no se repite en cada intento de `aplicar`
         fallas = [l.strip() for l in (r.stdout + r.stderr).splitlines() if re.search(r"\b(FALLA|ERROR)\b", l)]
         if r.returncode and con_voz and paso[0] == "guion" and fallas and all(re.search(r"FALLA M3D\d+|maqueta\.json: \d+ falla", l) for l in fallas):
             continue
@@ -4468,12 +4581,13 @@ def cmd_aplicar(a):
         with open(ruta, "w", encoding="utf-8") as f:
             f.write(original)
         _, previas = gates_aplicar(pasos, con_voz)
-        if set(fallas) < set(previas):
+        llave = lambda l: re.sub(r"\d+(?:[.,]\d+)?", "#", l)   # noqa: E731  (m807: «97.5 % y 83.4 %» cambia a «96.1 %…»: es la misma falla)
+        if not ({llave(l) for l in fallas} - {llave(l) for l in previas}) and len(fallas) < len(previas):
             with open(ruta, "w", encoding="utf-8") as f:
                 f.write(nuevo)
             gates_aplicar(pasos, con_voz)   # deja locucion.json, tiempos.json y maqueta.json con el ajuste
             print("ajuste aplicado · escena %d · %s · arregla %d falla(s); quedan %d que ya estaban:\n%s"
-                  % (a.escena, a.elemento, len(set(previas) - set(fallas)), len(fallas), "\n".join(fallas)[:2000]))
+                  % (a.escena, a.elemento, len(previas) - len(fallas), len(fallas), "\n".join(fallas)[:2000]))
             return 0
     if paso:
         print("\n".join(fallas)[:3000])
@@ -4560,6 +4674,8 @@ def main():
     s.add_argument("--breve", action="store_true", help="m586 (con --check): solo las FALLA, una vez por regla y por cosa (los dos formatos juntos), "
                    "cada una con su comando listo (encuadre o aplicar) cuando lo hay, y una línea de totales; los AVISO, contados")
     s.add_argument("--avisos", action="store_true", help="con --breve: lista también los AVISO")
+    s.add_argument("--margen", action="store_true", help="VOZ±: lo que fallaría con la voz 15 %% más rápida o más lenta cuenta como FALLA "
+                   "(sin esto, AVISO). Solo antes de la voz y en TRABAJOS desde el 2026-12-10")
     s.add_argument("--retoque", action="store_true", help="m618: en un TRABAJO ya entregado, escribe locucion, maqueta y tiempos (sin esto solo mide)")
     s = sub.add_parser("oficio", help="m640: el oficio visual del TRABAJO (1, 2 o 3); con N lo fija en video3d.json con su rastro")
     s.add_argument("trabajo")

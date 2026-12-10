@@ -48,7 +48,8 @@ CIERRES = """un candidato de cierres.json: {id, forma, texto, final, por_que} y,
 
 
 def _py(V3, *args):
-    return subprocess.run([sys.executable, os.path.abspath(V3.__file__)] + list(args), cwd=V3.RAIZ, capture_output=True, text=True)
+    return subprocess.run([sys.executable, os.path.abspath(V3.__file__)] + list(args), cwd=V3.RAIZ, capture_output=True, text=True,
+                          env=dict(os.environ, V3D_SIN_MARGEN="1"))   # probar, --lote y cierres miden con el estimado: el margen (VOZ±) es de `guion --check`
 
 
 def _rel(V3, trabajo):
@@ -184,8 +185,10 @@ def maqueta_marcada(V3, trabajo, g, clases=("camara",)):
             with contextlib.redirect_stdout(io.StringIO()):   # lo que `construir` cuenta de la voz (V16) ya lo dijo `tiempos`
                 m, T, _ = V3.construir(dst, g2, loc, real=True)
             return m, T, True
-        except ValueError:
-            pass
+        except ValueError as ex:
+            # m825: antes volvía en silencio a los tiempos estimados y los arreglos propuestos se calculaban con otro reloj
+            print("AVISO la voz grabada no casa con el guion (%s): los arreglos propuestos se miden con tiempos ESTIMADOS, no con "
+                  "la voz real; corre `tiempos` para ver la falla" % str(ex)[:160], file=sys.stderr)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
     m, T, _ = V3.construir(trabajo, g2, loc, real=False)

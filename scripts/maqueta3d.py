@@ -112,7 +112,7 @@ def sfx_de(o, of=1, clase="evento"):
 
 TIPOS_PARAM = ("numero", "entero", "texto", "bool", "lugar", "lugares", "pieza", "puntos", "lista", "posicion", "ancla", "anclas", "claves", "mezcla", "circulos", "lista_objetos", "lista_numeros")
 COMUNES = {"pieza": ("id", "tipo"), "evento": ("tipo", "t", "dur", "sfx"), "anotacion": ("tipo", "t", "hasta", "sfx"),   # campos comunes (no van en la ficha)
-           "mundo": ("escala", "lugares", "piezas", "capas", "escena", "hora", "hora_razon", "ambiente", "suelo", "mar", "notas", "sonido")}   # sonido: la cama del mundo (m608; `ambiente` es VISUAL); escena: la ficha de la escena viva (video3d.py, C3D14); suelo/mar: m298; notas: texto libre del director (m535)
+           "mundo": ("escala", "lugares", "piezas", "capas", "escena", "hora", "hora_razon", "ambiente", "suelo", "mar", "notas", "sonido", "mapa_razon")}   # mapa_razon: lo lee C3D20 en video3d.py; aquí no dibuja nada (m707, m749, m774: antes avisaba «se ignora» en cada tramo)   # sonido: la cama del mundo (m608; `ambiente` es VISUAL); escena: la ficha de la escena viva (video3d.py, C3D14); suelo/mar: m298; notas: texto libre del director (m535)
 # capas del dibujo del terreno que el guion puede apagar (mundo.capas; por defecto todas encendidas). Hoy las usa el
 # estilo `plano`: curvas de nivel, líneas del fondo del mar y retícula de paralelos y meridianos (usuario, 2026-11-15:
 # con `plano` se pregunta siempre si se quieren todas o una versión limpia)
@@ -1329,6 +1329,11 @@ def banda_titular(R, t):
 CIFRA_ENTRA_S = 0.5   # M3D5 (m606): los segundos de entrada de una cifra en los que no puede pisar una marca (oficio ≥ 2)
 
 
+CIFRA_CAR = 0.42               # m814: ancho de un carácter del valor de una cifra, en veces cifra_px (Archivo 900 al 62.5 %; medido: «2.3 MILLONES» ≈ 950 px a 190)
+CIFRA_MARGEN, CIFRA_HOLGURA = 24, 170   # px: del borde del cuadro; y lo que una cifra puede pasar de `der` sin aviso (las entregadas de 12 caracteres llegan ahí)
+CIFRA_ANCHO_DESDE = "2026-12-10"
+
+
 def caja_cifra(R, o):
     Z = R["zona"]
     ancho = min(Z["cifra_ancho"], max(Z["cifra_px"] * 0.47 * len(str(o.get("valor") or "")), Z["rotulo_px"] * 0.52 * len(str(o.get("rotulo") or ""))))
@@ -1613,6 +1618,16 @@ def gates_formato(m, R):
         nec = lectura_s(o.get("valor"), o.get("rotulo"))
         if o["hasta"] - o["t"] < nec - 1e-6:
             F("M3D5", "%s: dura %.1f s y se lee en %.1f s: alarga `hasta`" % (que, o["hasta"] - o["t"], nec))
+        # m814: el valor va en UN renglón (white-space: nowrap) a cifra_px: «US$50 millones» y «Q148.5 millones» se salían
+        # del cuadro en 9:16 y ningún gate lo veía (caja_cifra recorta el ancho al medir). Gate fechado: falla en las
+        # maquetas de un TRABAJO desde CIFRA_ANCHO_DESDE si se sale del cuadro; fuera de la zona segura, aviso
+        fin_x = Z["izq"] + Z["cifra_px"] * CIFRA_CAR * len(str(o.get("valor") or ""))
+        if fin_x > Z["W"] - CIFRA_MARGEN and str(m.get("fecha") or "") >= CIFRA_ANCHO_DESDE:
+            F("M3D5", "%s: no cabe a lo ancho en %s (≈ %d px y el cuadro mide %d): acórtala («148.5 M», la escala en el rótulo)"
+              % (que, R["formato"], round(fin_x), Z["W"]))
+        elif fin_x > Z["W"] - CIFRA_MARGEN or (fin_x > Z["der"] + CIFRA_HOLGURA and str(m.get("fecha") or "") >= CIFRA_ANCHO_DESDE):
+            R.setdefault("_avisos_formato", []).append("M3D5 %s: llega a ≈ %d px y la zona segura termina en %d: acórtala o pasa la escala al rótulo (m814)"
+                                                       % (que, round(fin_x), Z["der"]))
         caja = caja_cifra(R, o)
         for k in marcas:
             t0, t1 = max(k["t"], o["t"]), min(k["hasta"], o["hasta"])

@@ -29,7 +29,7 @@ los 340 municipios a la vez.
   UNA razón por lado (usuario: basta una, que no se alargue; RL6), un hecho de `razon: "arriba"` / `"abajo"` del
   digesto con su id en `hechos` de la escena; si es `una_fuente`, se atribuye, y si es de antes del año del mapa, lleva
   su año. **Los valores (RL7):** los 3 de cada punta (los 3 más altos y los 3 más bajos) con su valor en la voz, en la
-  frase de su nombre, y en `cifras` con su `cifra` (una cifra grande a la vez, M3D5); a los demás de los 8, el valor en
+  frase de su nombre, y en `cifras` con su `cifra` (una cifra grande a la vez, M3D5: en un TRABAJO desde el 2026-12-10 la primera sale sola cuando entra la segunda, y con dos cifras en el gancho, país y departamento, la primera tiene que alcanzar a leerse, ≈ 1.9 s, o la segunda va en la escena 2; m700); a los demás de los 8, el valor en
   la etiqueta del mapa (`sub: "27.7"` en su marca), sin decirlo. Arriba: `mapear encender` con `peores: 8`, sus nombres en etiquetas, y la razón
   mientras siguen encendidos; abajo, `mejores: 8`. Dos o tres nombres por frase, nunca la lista de corrido sin pausa; la
   razón va pegada a los que explica («Escuintla, Santa Rosa y Jutiapa están en la ruta del Pacífico…»). Nunca una causa

@@ -613,6 +613,19 @@ de `maqueta_encuadre.py` coinciden con los gates en las 3,128 cotejadas sobre la
 
 ## Concordancia: gates C3D (`video3d.py guion --check`)
 
+**La voz real no sorprende** (2026-12-10; la clase que en 17 videos detuvo `producir` en `tiempos`). En los TRABAJOS
+preparados desde `video3d.VOZ_DESDE`: el tiempo estimado va al ritmo medido de la voz (`RITMO_3D` = 0.965; 23 videos,
+292 escenas); **una cifra sale cuando entra la siguiente** (`construir` la recorta como a los titulares y lo dice: «Una
+cifra por vez»; si no alcanza a leerse, M3D5 falla antes de la voz); y `guion --check` repite M3D4, M3D5, M3D6, M3D13 y
+M3D15 con la voz ± `MARGEN_VOZ` (15 %): **AVISO VOZ±**, y **FALLA con `--margen`** (así lo corre el Workflow en «Antes
+de la voz»). `aplicar`, `probar` y `--lote` no repiten el margen (`V3D_SIN_MARGEN`). Además: `tiempos` ya no sale en
+C3D9 o S3D8 sin revisar la maqueta (todas las fallas juntas, m780); `aplicar` acepta con voz real un ajuste que quita
+fallas sin dejar nuevas, comparando por regla y no por las cifras medidas (m807); la narración y las escenas tienen que
+decir lo mismo (aviso, m638); C3D10 mira el mundo en que termina el cierre (m775); un `acercamiento` entre mundos de
+la misma escala y un `arboladotraficoosm` de `tamano` ≥ 3 con la cámara a menos de 500 m avisan (m781, m792); `mapa_razon`
+es clave del mundo sin aviso (m749); M3D15 avisa si pasa a menos de 3 puntos del mínimo (m661). Prueba:
+`scripts/pruebas/video3d_voz_real.py`.
+
 | Gate | Qué revisa |
 |---|---|
 | C3D1 | Un estilo con su razón (y nadie más declara estilo), la idea visual, el protagonista, 4 escenas o más (tope: ≈ una cada 7 s del objetivo, y nunca menos de 9: 9 hasta 69 s, 10 a 75 s, 12 a 90 s, 25 a 180 s; el `9` de `ESCENAS` y de `ESCENAS_MAX` en `video3d.js` es ese piso, no el tope: los 32 trabajos de `sesiones/video3d-*` al 2026-12-01 llevan una mediana de 10 escenas, 22 pasan de 9 y ninguno pasa de su tope), gancho primero y cierre al final |

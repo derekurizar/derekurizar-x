@@ -157,8 +157,9 @@ def forma(m):
     try:
         import maqueta3d as M3
         cat = M3.catalogo_estilos()
-    except Exception:   # noqa: BLE001
+    except Exception as ex:   # noqa: BLE001
         cat = {}
+        F("no se pudo leer el catálogo de estilos (%s: %s): el estilo de cada mundo quedó sin revisar (m825)" % (type(ex).__name__, str(ex)[:120]))
     for k, mu in mundos.items():
         if isinstance(mu, dict) and mu.get("estilo") is not None and cat and mu["estilo"] not in cat:
             F("el mundo «%s» pide el estilo «%s», que no está en design/sets3d/estilos.json (hay: %s)" % (k, mu["estilo"], ", ".join(cat)))

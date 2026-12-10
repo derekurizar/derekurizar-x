@@ -106,6 +106,16 @@ preparaste un archivo `{cifras: […]}` con su url y su cita literal, `archivo_d
 
 ## Lo que mide `guion --check` (para escribirlo bien a la primera)
 
+**La voz real no sorprende** (TRABAJOS desde el 2026-12-10). El gate mide con tiempos estimados y la voz real sale hasta
+un 13 % más rápida o un 9 % más lenta: lo que pasa justo, falla después de pagarla. Por eso: (1) **una cifra sale de
+pantalla cuando entra la siguiente** (no hace falta ponerle `dura` para que no se pisen; si entre las dos no hay tiempo
+para leer la primera, M3D5 lo dice: pon la segunda en el rótulo de la primera, parte la oración o deja una sola);
+(2) `guion --check` repite los gates de lo que se ve con la voz 15 % más rápida y más lenta y lo que solo falla así sale
+como **AVISO VOZ±**; antes de la voz el Workflow corre `guion --check --margen`, donde VOZ± es FALLA. Dale margen:
+una ventana más holgada, un `dice` una palabra antes, un evento con `dur` menor, la cámara con `encuadre`. Un rango
+en la voz va «de X a Y», nunca «entre X y mil…» (se oye como otro número), y una sigla sin lectura se avisa aquí
+(«V20 la sigla … no tiene lectura»): di el nombre llano.
+
 | Gate | Qué pide |
 |---|---|
 | C3D1 | un estilo con su razón, la idea visual, el protagonista, 4 escenas o más (tope ≈ una cada 7 s del objetivo, nunca menos de 9), gancho primero y cierre al final; el estilo dominante de los últimos videos va con confianza baja |
