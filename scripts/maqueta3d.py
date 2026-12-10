@@ -75,7 +75,7 @@ ESCALAS = ("pais", "ciudad", "esquema")
 # `maqueta.oficio` (entero; ausente = 1): la versión del OFICIO VISUAL con que se dibuja. Todo cambio que altere la imagen de
 # una maqueta ya entregada (motor, capa, estilos, objetos) va detrás de `oficio >= N`: una maqueta sin la clave se ve como
 # siempre. video3d.construir la pone en los TRABAJOS nuevos (OFICIO_DESDE). 2 = auditoría 2026-12-01 (m596–m609).
-OFICIO_MAX = 2
+OFICIO_MAX = 3   # 3 = pasada del 2026-12-10 (m819): todo cambio nuevo de imagen o de audio
 
 
 def oficio(m):
@@ -987,6 +987,7 @@ def resolver(m, formato, avisos=None):
     import types
     X = types.SimpleNamespace(m3=sys.modules[__name__], S=S, lugar=lugar, propios=propios, publicados=publicados, avisos=avisos, alt_km=alt_km, piezas=[], por_id={},
                               eventos=[], moviles={}, dur=float(m.get("duracion_s", 0) or 0),
+                              oficio=oficio(m),   # m548: una regla que corrige cómo se ve algo lo hace solo desde su oficio
                               camara=m.get("camara") or [])   # las claves de cámara tal como vienen (m472: una pieza abre su corte según la elevación)
     piezas, ids = X.piezas, set()
     # EL AMBIENTE: un esquema nace vestido (vegetación, cercas, postes, farolas: la pieza `ambiente`). Si el mundo no la

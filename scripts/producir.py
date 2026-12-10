@@ -273,9 +273,17 @@ def correr(trabajo, a, ejecutar=ejecutar, decir=_decir):
         return 0
     if clase == "3d":   # m593: si el motor o un módulo de la maqueta cambió desde su huella (modulos.json), se dice (no falla)
         import maqueta_huella as HU
-        for x in HU.avisos(trabajo):
+        cambios_huella = HU.avisos(trabajo)
+        for x in cambios_huella:
             decir(x)
         os.environ["HUELLA_DICHA"] = "1"   # `render` y `entregar` no lo repiten
+        # m821: un video YA ENTREGADO no se vuelve a producir a ciegas con un motor, un módulo, un estilo o un set distinto
+        # del que tenía al entregarse (usuario, 2026-12-01: «no hay que cambiar ningún video existente»)
+        if cambios_huella and st.get("estado") == "listo" and st.get("ruta") and not getattr(a, "aceptar", False):
+            decir("FALLA m821 · este TRABAJO ya está entregado (%s) y lo que lo dibuja cambió desde entonces. Mira si la imagen cambió: "
+                  "`python3 scripts/pruebas/entregados_estables.py mp4 --solo %s`; si sale igual o el cambio vale, repite con --aceptar"
+                  % (st["ruta"], os.path.basename(st["ruta"])))
+            return 1
     if getattr(a, "entregar", False):
         if a.hasta:
             decir("ERROR: --entregar no va con --hasta: la entrega necesita la cadena completa")
@@ -350,6 +358,8 @@ def argumentos(argv=None):
     ap.add_argument("--solo", help="pasa --solo N a `grabar`")
     ap.add_argument("--render", action="store_true", help="/youtube-long: la segunda mitad (audio → render → montar)")
     ap.add_argument("--pasos", action="store_true", help="lista la cadena de este TRABAJO y sale")
+    ap.add_argument("--aceptar", action="store_true", help="/video-3d (m821): produce un TRABAJO ya entregado aunque el motor, un módulo, "
+                    "un estilo o un set haya cambiado desde su entrega")
     ap.add_argument("--entregar", action="store_true", help="/video-3d: con la cadena completa, entregar → memoria.py --video3d → costo.py --registrar → "
                     "validate.py (m592); nunca en una maqueta, en smoke ni con voz falsa")
     return ap.parse_args(argv)

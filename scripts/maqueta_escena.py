@@ -372,6 +372,9 @@ def _medida(M, U):
             "gente_max": max(x["gente"] for x in M)}
 
 
+ESCENA_DESDE = "2026-11-17"   # m552: M3D15–M3D17 fallan en los TRABAJOS preparados desde ese día
+
+
 def gates(M3, m, R):
     """M3D15–M3D19 de un tramo de cerca → [(gate, mensaje)]."""
     if not aplica(m, R):
@@ -383,6 +386,10 @@ def gates(M3, m, R):
     of2 = M3.oficio(m) >= 2
     aviso = lambda g, msg: R.setdefault("_avisos_escena", []).append("%s %s%s" % (g, msg, "" if of2 else " (aviso en esta maqueta; con `oficio` 2 es falla)"))   # noqa: E731
     r = medir(M3, m, R)
+    # m552: la vara de la escena viva (M3D15–M3D17) nació el 2026-11-17 (el-trebol). Una maqueta de un TRABAJO anterior
+    # (`maqueta.fecha`, que pone video3d.construir) se retoca con la vara de su día: ahí son avisos
+    if str(m.get("fecha") or ESCENA_DESDE) < ESCENA_DESDE:
+        F = lambda g, msg: R.setdefault("_avisos_escena", []).append("%s %s (aviso: el TRABAJO es anterior al %s, cuando nació esta vara)" % (g, msg, ESCENA_DESDE))   # noqa: E731
     if r["lleno"] < U["muestras_ok"]:
         F("M3D15", "la escena se ve vacía: las cosas con volumen cubren ≥ %d %% del cuadro solo en %d %% del tramo (mínimo %d %%; mediana %d %%): "
           "acerca la cámara a lo que pasa o llena el lugar (un escenario completo, gente, objetos del oficio, el entorno)"

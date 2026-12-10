@@ -278,7 +278,28 @@ Paradas y cómo se reanuda (siempre con `resumeFromRunId`):
   (`.js` + ficha + reglas) quedan con su sha1 en `<TRABAJO>/modulos.json` (lo rehace `guion --check` al pasar antes de la
   voz, el de `listo_para_voz`; con la voz grabada solo suma tipos nuevos) y en `<entrega>/modulos.json` (`entregar`).
   `producir` y `render` AVISAN, sin fallar, con la lista de lo que cambió; `maqueta_huella.py guardar <TRABAJO>` acepta
-  el cambio. Lo entregado antes del 2026-12-01 no tiene huella: no avisa.
+  el cambio. Lo entregado antes del 2026-12-01 no tiene huella: no avisa. Desde el 2026-12-10 (m821) la huella guarda
+  también lo **común** (`comunes`: `estilos.json`, `capa.css`, la plantilla, los ayudantes `maqueta_tipos/_*.py`,
+  `mezcla.py`, `sonido3d.py`, el catálogo de efectos y los archivos de cada set que la maqueta nombra), y en un TRABAJO
+  **ya entregado** `producir` se detiene (FALLA m821) si algo cambió desde su entrega: se mira con
+  `entregados_estables.py mp4 --solo <id>` y se repite con `--aceptar`.
+- **Los entregados no cambian** (usuario, 2026-12-01; la red del 2026-12-10, m819–m823):
+  - **El oficio es del TRABAJO y queda congelado.** `preparar` guarda `oficio` en `video3d.json` (`video3d.oficio_de`: el
+    guardado y, si no lo trae, el de su fecha según `OFICIOS_DESDE`: 2 desde el 2026-12-02, **3 desde el 2026-12-10**).
+    Subir `maqueta3d.OFICIO_MAX` ya no arrastra a los entregados del nivel anterior. **Todo cambio nuevo de imagen o de
+    audio va detrás de `oficio >= 3`** (o de un parámetro opcional con el defecto de antes). `video3d.py oficio <TRABAJO>
+    [N]` lo dice o lo fija con su rastro (`oficio_rastro`; nunca en un entregado). Un `preparar` repetido conserva la
+    fecha, el oficio, el estado y el estilo (`--de-cero` reinicia) y no toca un TRABAJO entregado.
+  - **`guion --check` no escribe en un TRABAJO entregado** (m618): mide en una carpeta temporal; `aplicar` y `--retoque`
+    sí escriben. La maqueta lleva la `fecha` del TRABAJO y M3D15–M3D17 son avisos en los anteriores al 2026-11-17 (m552).
+  - **La prueba** (m820, `scripts/pruebas/entregados_estables.py`, `make regresion-3d`): `git` (todo lo que nombra una
+    maqueta entregada está en git y nada apunta a `sesiones/`), `datos` (`construir` da hoy la misma maqueta, clave por
+    clave), `check` (la imagen contra la base de `sesiones/_regresion/`, que se dibuja con `make regresion-3d-base`
+    **antes** de tocar el motor o un módulo; solo vuelve a dibujar los videos cuya huella cambió) y `mp4` (contra el
+    video entregado, en grueso: informa). Las dos primeras van en `make test`.
+  - **Una entrega se basta sola** (m823): `entregar` copia a `<entrega>/archivos/` lo que la maqueta nombre en `sesiones/`
+    y reescribe la ruta en la maqueta y el guion entregados. Un geodato que usan varios videos va a su set
+    (`design/sets3d/capital/zonas_limites.json`, m691).
 - **Retoque visual acotado** (m544): `args.solo_mundos` (ids, de cualquier escala) deja la crítica y sus correcciones en
   esos mundos; lo que el crítico vea en otro vuelve en `fuera_de_alcance`, sin aplicar. Sin él, el retoque es del video
   entero.

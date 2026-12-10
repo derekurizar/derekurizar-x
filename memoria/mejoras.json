@@ -6028,7 +6028,7 @@
       "archivo": "scripts/maqueta_tipos/lidar.py",
       "problema": "lidar.py busca `tamano_m` en la pieza resuelta (que trae L y M): el parche del lidar mide 360 m sobre una selva de 1,200. Arreglarlo es una línea, pero re-encuadra el video entregado mirador-lidar.",
       "propuesta": "Decidir con el usuario: leer L / M de la pieza (y fijar el valor viejo en la maqueta entregada) o dejarlo.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m549",
@@ -6072,7 +6072,7 @@
       "archivo": "scripts/maqueta_escena.py",
       "problema": "Videos entregados antes de la vara de la escena viva (el-trebol, 2026-11-17) fallan M3D15–M3D16 si se vuelve a correr `maqueta3d.py check` (10 fallas): un retoque suyo se toparía con gates que no existían.",
       "propuesta": "Que la vara aplique por fecha del TRABAJO (como OLA_I_DESDE) o anotar en videos3d.json que esas piezas se retocan con la vara de su día.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m553",
@@ -6798,7 +6798,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "`guion --check` escribe en el TRABAJO (locucion, maqueta, tiempos, voz_N_r) también en una sesión ya entregada.",
       "propuesta": "Candado si el TRABAJO está entregado, o `--sin-escribir`.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m619",
@@ -7040,7 +7040,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "El oficio 2 depende solo de video3d.json → fecha (≥ OFICIO_DESDE). Un trabajo preparado un día antes no puede subirlo: la mejora 3C14 del crítico, aprobada por el usuario, quedó SIN APLICAR y hubo que mover la fecha a mano.",
       "propuesta": "`video3d.py oficio <TRABAJO> 2` (o args.oficio en el Workflow) que escriba `oficio` en video3d.json y lo respete `construir`, con su rastro.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m641",
@@ -7601,7 +7601,7 @@
       "archivo": "design/sets3d/express/alerta.json · scripts/build_set3d.py",
       "problema": "La plantilla `alerta` usa `limites: sesiones/video3d-capital-zonas-en-espiral/osm_zonas_limites.json`, un archivo de sesiones/ (fuera de git): en otra máquina o tras podar intermedios la plantilla no dibuja las zonas.",
       "propuesta": "Copiar los límites a design/sets3d/capital-oriente/zonas_limites.json (o que build_set3d.py los publique en el set) y apuntar la plantilla ahí.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m692",
@@ -9009,7 +9009,7 @@
       "archivo": "scripts/video3d.py · scripts/maqueta3d.py",
       "problema": "OFICIO_MAX es uno solo y el oficio sale de la fecha: si sube a 3, los 23 entregados de oficio 2 lo reciben al volver a renderizarse; `preparar` repetido pisa video3d.json entero con la fecha de hoy y borra estado, ruta y anuncio.",
       "propuesta": "OFICIO_DESDE por nivel {2, 3}, guardar `oficio` en video3d.json al preparar, que `preparar` conserve fecha y estado de un TRABAJO que ya existe y un candado en los entregados.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m820",
@@ -9031,7 +9031,7 @@
       "archivo": "scripts/maqueta_huella.py",
       "problema": "La huella del render no vigila estilos.json, capa.css, los sets, _*.py, mezcla.py ni el catálogo de sfx, y solo avisa; los 31 entregados de oficio 1 no tienen modulos.json.",
       "propuesta": "Sumar esos archivos a la huella y que `producir` sobre un entregado falle salvo --aceptar.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m822",
@@ -9053,7 +9053,7 @@
       "archivo": "scripts/video3d.py (entregar)",
       "problema": "Una maqueta entregada puede nombrar archivos de sesiones/ (fuera de git): biosfera-maya-satelite ya no se puede volver a renderizar; cayala, alerta y zonas-en-espiral dependen de sesiones/.",
       "propuesta": "Que `entregar` copie a la entrega lo que la maqueta nombre en sesiones/ y reescriba la ruta; prueba de que todo tipo, set y archivo citado por un entregado está en git.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m824",

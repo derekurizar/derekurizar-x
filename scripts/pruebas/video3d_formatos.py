@@ -217,7 +217,7 @@ def prueba_entregar():
     ok(rc == 0 and "AVISO falta salida/portada_4x5.png" in salida and os.path.exists(os.path.join(d1, "portada.png")) and not os.path.exists(os.path.join(d1, "portada_4x5.png")),
        "entregar: un trabajo viejo sin portada 4:5 debía entregar con un aviso: rc %s · %s" % (rc, salida[-300:]))
     nuevo, mq = trabajo_entrega("nuevo", V3.OFICIO_DESDE)
-    ok(mq.get("oficio") == M3.OFICIO_MAX, "entregar: un trabajo preparado desde OFICIO_DESDE lleva `oficio`")
+    ok(mq.get("oficio") == 2, "entregar: un trabajo preparado desde OFICIO_DESDE lleva `oficio` 2 (m819: el de su fecha, no el máximo)")
     d2 = os.path.join(TMP, "entregado-nuevo")
     rc, salida = entregar(nuevo, d2)
     ok(rc == 1 and not os.path.exists(d2) and "FALLA falta salida/portada_4x5.png" in salida and "video3d.py portada" in salida and "--formato 4:5" in salida,
@@ -232,6 +232,29 @@ def prueba_entregar():
     rc, salida = entregar(nuevo, d2)
     ok(rc == 0 and open(os.path.join(d2, "portada_4x5.png"), "rb").read() == b"\x89PNG 4x5" and "AVISO falta" not in salida,
        "entregar: con las dos portadas, la entrega lleva portada_4x5.png: rc %s · %s" % (rc, salida[-200:]))
+
+
+def prueba_autocontenida():
+    """m823: lo que la maqueta nombre en sesiones/ se copia a <entrega>/archivos/ (y, dentro del repo, la ruta se reescribe)."""
+    origen = "sesiones/_m823_prueba/geo dato.json"
+    abs_o = os.path.join(RAIZ, origen)
+    os.makedirs(os.path.dirname(abs_o), exist_ok=True)
+    dest = os.path.join(RAIZ, "sesiones", "_m823_prueba", "entrega")
+    try:
+        open(abs_o, "w", encoding="utf-8").write("{}")
+        origen_ok = "sesiones/_m823_prueba/geo.json"
+        shutil.copyfile(abs_o, os.path.join(RAIZ, origen_ok))
+        m = {"mundos": {"a": {"piezas": [{"limites": origen_ok}, {"x": "sesiones/_fixture_video3d/guion.json"},
+                                         {"y": "design/sets3d/capital/zonas.json"}, {"z": "sesiones/no-existe/a.json"}]}}, "t": "sesiones/ es una carpeta"}
+        r, copiados = V3.entrega_autocontenida(m, dest)
+        nueva = r["mundos"]["a"]["piezas"][0]["limites"]
+        ok(copiados == [nueva] and nueva.startswith("sesiones/_m823_prueba/entrega/archivos/") and os.path.isfile(os.path.join(RAIZ, nueva)),
+           "entrega autocontenida: el archivo de sesiones/ se copia a archivos/ y la ruta se reescribe: %s" % copiados)
+        ok(r["mundos"]["a"]["piezas"][1:] == m["mundos"]["a"]["piezas"][1:] and r["t"] == m["t"],
+           "entrega autocontenida (negativo): una maqueta de prueba, un archivo de design/, uno que no existe y un texto no se tocan")
+        ok(V3.entrega_autocontenida({"a": [1, "design/x.json"]}, dest) == ({"a": [1, "design/x.json"]}, []), "entrega autocontenida: sin rutas de sesiones/, nada")
+    finally:
+        shutil.rmtree(os.path.join(RAIZ, "sesiones", "_m823_prueba"), ignore_errors=True)
 
 
 def prueba_guia():
@@ -323,6 +346,7 @@ def main():
         prueba_paralelo()
         prueba_portada()
         prueba_entregar()
+        prueba_autocontenida()
         prueba_guia()
         prueba_tanda(render)
     finally:

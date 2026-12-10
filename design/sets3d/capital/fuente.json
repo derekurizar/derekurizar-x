@@ -60,5 +60,16 @@
   "agua": "OpenStreetMap",
   "zonas": "OpenStreetMap",
   "lugares": "OpenStreetMap"
+ },
+ "extras": {
+  "zonas_limites": {
+   "archivo": "zonas_limites.json",
+   "fuente": "OpenStreetMap (Overpass API): límites admin_level 10 de las 22 zonas de la Ciudad de Guatemala",
+   "url": "https://www.openstreetmap.org/copyright",
+   "licencia": "ODbL 1.0",
+   "atribucion": "Zonas: © OpenStreetMap",
+   "descarga": "2026-12-05",
+   "nota": "m691/m823: vivía en sesiones/video3d-capital-zonas-en-espiral/osm_zonas_limites.json (fuera de git); lo usan la plantilla express «alerta» y los entregados alerta-ms13 y capital-zonas-en-espiral. `extras` no es una capa del set: ningún gate la lee."
+  }
  }
 }

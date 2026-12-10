@@ -377,6 +377,8 @@ def partir(m):
                "_tramo": {"n": n, "de": len(T), "id": tr.get("id") or tr["mundo"], "off": round(off, 4)}}
         if "oficio" in m:
             sub["oficio"] = m["oficio"]   # el oficio visual es del video entero
+        if "fecha" in m:
+            sub["fecha"] = m["fecha"]     # m552: la fecha del TRABAJO, para los gates con fecha
         if "portada" in m:
             sub["portada"] = m["portada"]   # m599: la zona propia de la portada (la copia que dibuja video3d.portada)
         if m.get("video"):
@@ -399,6 +401,8 @@ def capa_global(m):
          "capa": copy.deepcopy(m.get("capa") or {}), "_capa_global": True}
     if "oficio" in m:
         g["oficio"] = m["oficio"]
+    if "fecha" in m:
+        g["fecha"] = m["fecha"]
     if "portada" in m:
         g["portada"] = m["portada"]
     # el aviso «Esquema · no es un lugar real» solo mientras se ve un mundo esquema (no sobre el mapa real)

@@ -28,6 +28,9 @@ def _centro(pz):
     return None
 
 
+LADO_DEFECTO = 360.0   # el `defecto` de lado_m en video/maqueta/eventos/lidar.json
+
+
 def resolver(e, X, que):
     pid = e.get("pieza")
     x = y = None
@@ -47,6 +50,12 @@ def resolver(e, X, que):
                 if pz.get(k) is not None:
                     lado = float(pz[k])
                     break
+        # m548: la pieza RESUELTA no trae `tamano_m` sino L y M (lado y metro en unidades de escena): el parche medía 360 m
+        # sobre una selva de 1,200. Arreglarlo re-encuadra el video entregado mirador-lidar, así que rige desde el oficio 3
+        # (la ficha ya le puso su defecto, 360: por eso el bucle de arriba nunca corría; un `lado_m` distinto escrito en el
+        # guion sigue mandando)
+        if (lado is None or abs(float(lado) - LADO_DEFECTO) < 1e-9) and getattr(X, "oficio", 1) >= 3 and pz.get("L") is not None and pz.get("M"):
+            lado = float(pz["L"]) / float(pz["M"])
         if rumbo is None and pz.get("rumbo") is not None:
             rumbo = float(pz["rumbo"])
     if x is None:

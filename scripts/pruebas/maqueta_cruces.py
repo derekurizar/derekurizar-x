@@ -139,7 +139,7 @@ def prueba_construir():
         h_v, h_n = TR.cruces(viejo)[0], TR.cruces(nuevo)[0]
         ok("oficio" not in viejo and sorted(x["texto"] for x in h_v) == ["60 %", "Chimaltenango"],
            "construir (negativo): un TRABAJO anterior da la maqueta de siempre, con la cifra y la marca vivas en el fundido: %s" % [(x["clase"], x["texto"]) for x in h_v])
-        ok(nuevo.get("oficio") == M3.OFICIO_MAX and "60 %" not in [x["texto"] for x in h_n], "construir: en un TRABAJO nuevo la cifra «60 %%» ya no cae en el fundido: %s" % [x["texto"] for x in h_n])
+        ok(nuevo.get("oficio") == 2 and "60 %" not in [x["texto"] for x in h_n], "construir: en un TRABAJO nuevo la cifra «60 %%» ya no cae en el fundido: %s" % [x["texto"] for x in h_n])
         # lo que quede es solo lo que no cabe (la marca entra con la última palabra de la escena: sin sitio para leerse)
         for x in h_n:
             if not ok(x["clase"] == "marca", "construir: en el TRABAJO nuevo sigue en el fundido algo que sí cabía: %s" % x["msg"][:120]):
@@ -149,6 +149,7 @@ def prueba_construir():
         # y nada más cambia: quitando `oficio` y devolviendo esos `hasta`, es la misma maqueta
         igual = copy.deepcopy(nuevo)
         igual.pop("oficio")
+        igual["fecha"] = viejo.get("fecha")   # m552: la fecha del TRABAJO viaja en la maqueta (no dibuja nada)
         cambiados = 0
         for x in h_v:
             a = viejo["capa"]["cifras"][x["indice"]] if x["tramo"] is None else viejo["tramos"][x["tramo"]]["marcas"][x["indice"]]

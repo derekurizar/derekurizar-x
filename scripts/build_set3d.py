@@ -174,7 +174,7 @@ SETS = {
     # El SUR-ORIENTE de la capital (zonas 4, 9, 10, 13, 14, 15 y 16 enteras, ≈ 10.2 × 8.4 km): la plantilla express «alerta»
     # (2026-12-05) enciende las zonas 4, 9, 10 y 16 y la 16 llega a lon −90.445, fuera de `capital` (termina en −90.49).
     # Set aparte por la misma razón que capital-norte (ampliar `capital` movería las maquetas entregadas). Caja calculada
-    # de los límites admin_level 10 de OSM (sesiones/video3d-capital-zonas-en-espiral/osm_zonas_limites.json) con ≈ 500 m
+    # de los límites admin_level 10 de OSM (design/sets3d/capital/zonas_limites.json) con ≈ 500 m
     # de margen. Es el doble de área que `capital`: celda de 20 m y edificios desde 40 m² para no pasar de ≈ 5 MB.
     "capital-oriente": {
         "escala": "ciudad",

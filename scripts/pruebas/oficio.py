@@ -66,7 +66,8 @@ ok(M3.resolver(sub, "9:16")["oficio"] == 2, "resolver() de un tramo: el oficio d
 # construir: solo los TRABAJOS preparados desde OFICIO_DESDE
 FIXV = os.path.join(RAIZ, "sesiones", "_fixture_video3d")
 if os.path.exists(os.path.join(FIXV, "guion.json")):
-    for fecha, espera in (("2026-11-29", None), (V3.OFICIO_DESDE, M3.OFICIO_MAX), ("2027-01-15", M3.OFICIO_MAX)):
+    for fecha, espera in (("2026-11-29", None), (V3.OFICIO_DESDE, 2), ("2026-12-09", 2),
+                          (V3.OFICIOS_DESDE[3], 3), ("2027-01-15", M3.OFICIO_MAX)):   # m819: cada nivel con su fecha
         T = tempfile.mkdtemp(prefix="oficio-")
         try:
             os.makedirs(os.path.join(T, "base"))
@@ -83,6 +84,66 @@ if os.path.exists(os.path.join(FIXV, "guion.json")):
             shutil.rmtree(T, ignore_errors=True)
 else:
     F.append("falta sesiones/_fixture_video3d/guion.json")
+
+# m819: el oficio es del TRABAJO y queda CONGELADO: el que guardó `preparar` manda sobre la fecha; sin la clave, el nivel
+# de su fecha; nunca más que OFICIO_MAX. Subir el máximo no arrastra a los entregados del nivel anterior
+ok(V3.oficio_de({"fecha": "2026-11-29"}) == 1 and V3.oficio_de({"fecha": V3.OFICIO_DESDE}) == 2 and V3.oficio_de({"fecha": "2026-12-09"}) == 2,
+   "oficio_de: por fecha, 1 antes del 2026-12-02 y 2 hasta el 2026-12-09")
+ok(V3.oficio_de({"fecha": V3.OFICIOS_DESDE[3]}) == 3 and V3.oficio_de({"fecha": "2027-01-15"}) == M3.OFICIO_MAX, "oficio_de: 3 desde su fecha")
+ok(V3.oficio_de({"fecha": "2027-01-15", "oficio": 2}) == 2 and V3.oficio_de({"fecha": "2026-11-01", "oficio": 3}) == 3,
+   "oficio_de: el oficio guardado en video3d.json manda sobre la fecha")
+ok(V3.oficio_de({"fecha": "2027-01-15", "oficio": M3.OFICIO_MAX + 1}) == M3.OFICIO_MAX and V3.oficio_de({"fecha": "2027-01-15", "oficio": True}) == M3.OFICIO_MAX,
+   "oficio_de: un oficio guardado que no vale se ignora")
+ok(sorted(V3.OFICIOS_DESDE) == list(range(2, M3.OFICIO_MAX + 1)) and V3.OFICIOS_DESDE[2] == V3.OFICIO_DESDE
+   and all(V3.OFICIOS_DESDE[n] < V3.OFICIOS_DESDE[n + 1] for n in range(2, M3.OFICIO_MAX)), "OFICIOS_DESDE: un nivel por fecha, en orden, hasta OFICIO_MAX")
+# ningún entregado pasa del oficio de su fecha (los 23 de oficio 2 no suben a 3 aunque el máximo suba)
+de_mas = [os.path.relpath(p, RAIZ) for p in glob.glob(os.path.join(RAIZ, "videos3d", "*", "maqueta.json"))
+          if int(leer(p).get("oficio") or 1) > V3.oficio_de({"fecha": os.path.basename(os.path.dirname(p))[:10]})]
+ok(not de_mas, "maquetas entregadas con más oficio que el de su fecha: %s" % de_mas)
+# `preparar` repetido conserva la fecha, el oficio y el estado; `oficio N` lo fija con rastro
+import argparse, contextlib, io  # noqa: E402,E401
+T = tempfile.mkdtemp(prefix="oficio-prep-")
+try:
+    prep = lambda **kw: V3.cmd_preparar(argparse.Namespace(slug="prueba-oficio", tema="t", desde=None, paleta="obsidiana", musica_tema=None, duracion=60,   # noqa: E731
+                                                           trabajo=T, modo=None, serie=None, parte=None, de=None, titulo=None, dominio_propio=None,
+                                                           de_cero=kw.get("de_cero", False)))
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc = prep()
+    st = leer(os.path.join(T, "video3d.json"))
+    ok(rc == 0 and st.get("oficio") == M3.OFICIO_MAX, "preparar: un TRABAJO nuevo guarda el oficio vigente: %r" % st.get("oficio"))
+    with open(os.path.join(T, "video3d.json"), "w", encoding="utf-8") as fh:
+        json.dump(dict(st, fecha="2026-12-03", oficio=2, estado="con_voz", estilo="noche"), fh, ensure_ascii=False)
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc = prep()
+    st = leer(os.path.join(T, "video3d.json"))
+    ok(rc == 0 and (st.get("fecha"), st.get("oficio"), st.get("estado"), st.get("estilo")) == ("2026-12-03", 2, "con_voz", "noche"),
+       "preparar repetido: conserva fecha, oficio, estado y lo demás: %r" % [st.get(k) for k in ("fecha", "oficio", "estado", "estilo")])
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc = V3.cmd_oficio(argparse.Namespace(trabajo=T, nivel=3, por="prueba"))
+    st = leer(os.path.join(T, "video3d.json"))
+    ok(rc == 0 and st.get("oficio") == 3 and (st.get("oficio_rastro") or [{}])[-1].get("de") == 2, "oficio N: lo fija y deja el rastro")
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        rc = V3.cmd_oficio(argparse.Namespace(trabajo=T, nivel=M3.OFICIO_MAX + 1, por=None))
+    ok(rc == 2, "oficio N: fuera de 1…OFICIO_MAX es un uso incorrecto")
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc = prep(de_cero=True)
+    st = leer(os.path.join(T, "video3d.json"))
+    ok(rc == 0 and st.get("estado") == "preparado" and "estilo" not in st and st.get("oficio") == M3.OFICIO_MAX, "preparar --de-cero: empieza de nuevo")
+finally:
+    shutil.rmtree(T, ignore_errors=True)
+
+# m548: el lidar mide lo que su selva solo desde el oficio 3; el entregado mirador-lidar (oficio 1) sigue con su parche de 360 m
+ML = os.path.join(RAIZ, "videos3d", "2026-11-24-mirador-lidar", "maqueta.json")
+if os.path.exists(ML):
+    def lado_lidar(of):
+        m = leer(ML)
+        if of:
+            m["oficio"] = of
+        R = M3.resolver(TR.partir(m)[0][1], "9:16")
+        return [e["lado_m"] for e in R["eventos"] if e.get("tipo") == "lidar"][0]
+    ok(lado_lidar(None) == 360.0 and lado_lidar(2) == 360.0, "lidar: sin oficio 3 el parche del entregado sigue en 360 m")
+    ok(lado_lidar(3) == 1200.0, "lidar: con oficio 3 el parche mide lo que la selva (1,200 m): %r" % lado_lidar(3))
+    ok(leer(os.path.join(RAIZ, "video", "maqueta", "eventos", "lidar.json"))["parametros"]["lado_m"]["defecto"] == 360, "lidar: LADO_DEFECTO es el de la ficha")
 
 # ninguna maqueta entregada lleva la clave: si se vuelve a renderizar, sale como se entregó
 con_clave = [os.path.relpath(p, RAIZ) for p in glob.glob(os.path.join(RAIZ, "videos3d", "*", "maqueta.json"))

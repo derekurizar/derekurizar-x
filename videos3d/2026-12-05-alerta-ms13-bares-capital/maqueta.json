@@ -632,7 +632,7 @@
           ],
           "encendidas": [],
           "espiral": 0,
-          "limites": "sesiones/video3d-capital-zonas-en-espiral/osm_zonas_limites.json",
+          "limites": "design/sets3d/capital/zonas_limites.json",
           "carros": 0.9,
           "techos": 0.7,
           "vecinos": [

@@ -159,6 +159,11 @@ OLA_I_DESDE = "2026-11-30"
 # `construir` les pone `maqueta.oficio` (maqueta3d.OFICIO_MAX). Un video anterior no lo lleva: si se vuelve a renderizar,
 # sale igual que cuando se entregó (usuario, 2026-12-01: «no hay que cambiar ningún video existente»).
 OFICIO_DESDE = "2026-12-02"
+# m819 (2026-12-10) · un oficio por nivel, cada uno con su fecha, y CONGELADO en el TRABAJO: `preparar` guarda `oficio` en
+# video3d.json y nadie lo sube solo. Subir OFICIO_MAX ya no arrastra a los entregados del nivel anterior (los 23 de oficio 2).
+# Un TRABAJO sin la clave (los de antes del 2026-12-10) toma el nivel de su fecha. Todo cambio NUEVO de imagen o de audio va
+# detrás de `oficio >= 3`.
+OFICIOS_DESDE = {2: OFICIO_DESDE, 3: "2026-12-10"}
 TRANSICIONES_GUION = ("corte", "fundido", "oscuro", "acercamiento")   # m600: acercamiento solo con oficio 2 (C3D12)
 # C3D20 · el mapa es un momento (usuario, 2026-11-30, sobre «Chixoy hasta tu casa»: 62 de 101 s iban sobre el mapa del
 # país con líneas; «primero puede ver algo en 3D mostrando cómo es en realidad y quizá solo un momento el mapa con las
@@ -193,6 +198,27 @@ RE_PRESENTE = re.compile(r"\b(?:es|son|est[aá]|est[aá]n|tiene|tienen|hay|llega
 
 def de_ola_i(st):
     return str((st or {}).get("fecha") or "") >= OLA_I_DESDE
+
+
+def oficio_de(st):
+    """m819 · el oficio visual del TRABAJO: el que guardó `preparar` (o `video3d.py oficio`) y, si no lo trae, el de su fecha."""
+    st = st or {}
+    o = st.get("oficio")
+    if isinstance(o, int) and not isinstance(o, bool) and 1 <= o <= M3.OFICIO_MAX:
+        return o
+    f = str(st.get("fecha") or "")
+    return max([n for n, d in OFICIOS_DESDE.items() if f >= d and n <= M3.OFICIO_MAX] or [1])
+
+
+def entregado(trabajo, st=None):
+    """m618 · un TRABAJO ya entregado (estado listo con su ruta) que vive en sesiones/: sus archivos no se pisan sin querer.
+    Las copias de `probar` (carpeta temporal) no cuentan."""
+    try:
+        st = st if st is not None else leer(os.path.join(trabajo, "video3d.json"))
+    except (OSError, ValueError):
+        return False
+    dentro = os.path.abspath(trabajo).startswith(os.path.join(RAIZ, "sesiones") + os.sep)
+    return bool(dentro and st.get("estado") == "listo" and st.get("ruta"))
 
 
 def leer(p):
@@ -1411,7 +1437,7 @@ def revisar_guion(g, st, trabajo):
     if medida > tope + (0.5 if loc and n_real == len(loc) else 0):   # con toda la voz real, la tolerancia de `tiempos`
         fallas.append("C3D9 duración %s %.*f s: %s dura a lo más %d s (%d min)" % (
             como, 1 if n_real else 0, medida, "una parte de serie 3D" if es_parte_3d(st) else "un video 3D", tope, tope // 60))
-    of_g = M3.OFICIO_MAX if str(st.get("fecha") or "") >= OFICIO_DESDE else 1   # el oficio que `construir` le pondrá
+    of_g = oficio_de(st)   # el oficio que `construir` le pondrá (m819: el del TRABAJO, no el máximo)
     por_ficha = of_g >= 2 and any(M3.sfx_de(ev, of_g) for e in escenas for ev in e.get("eventos") or [])   # m608
     if estimado > SFX_AVISO_S and not tiene_sfx(escenas) and not por_ficha:
         avisos.append("C3D9 ≈ %.0f s sin ningún efecto de sonido: pon `sfx` (design/sfx/catalogo.json) al menos en el evento del gancho "
@@ -1875,8 +1901,10 @@ def construir(trabajo, g, loc, real, solo_escenas=None):
     maqueta = {"version": 1, "video": True, "estilo": (g.get("estilo") or {}).get("id"), "paleta": st.get("paleta"), "fps": FPS,
                "duracion_s": total, "protagonista": g.get("protagonista"), "mundo": mundo, "camara": camara,
                "eventos": sorted(eventos, key=lambda v: v["t"]), "marcas": marcas, "capa": capa}
-    if str(st.get("fecha") or "") >= OFICIO_DESDE:
-        maqueta["oficio"] = M3.OFICIO_MAX   # el oficio vigente; ausente = 1 (como se veía hasta el 2026-12-01)
+    if st.get("fecha"):
+        maqueta["fecha"] = str(st["fecha"])   # m552: los gates con fecha de la maqueta (M3D15–M3D17) miran la del TRABAJO
+    if oficio_de(st) >= 2:
+        maqueta["oficio"] = oficio_de(st)   # m819: el oficio del TRABAJO; ausente = 1 (como se veía hasta el 2026-12-01)
     if anotaciones:
         maqueta["anotaciones"] = anotaciones
     if isinstance(g.get("mundos"), dict):   # varios mundos: las escenas seguidas del mismo mundo forman un TRAMO
@@ -1952,6 +1980,9 @@ def cmd_preparar(a):
         if not origen:
             return falla("«%s» no tiene base/datos.json ni datos.json" % a.desde)
     trabajo = os.path.abspath(a.trabajo or os.path.join(RAIZ, "sesiones", "video3d-" + a.slug))
+    if entregado(trabajo) and not getattr(a, "de_cero", False):   # m819: antes de tocar nada (base/datos.json incluido)
+        return falla("«%s» ya está entregado (%s): `preparar` no lo vuelve a preparar; para rehacerlo desde cero, --de-cero"
+                     % (rel(trabajo), estado(trabajo).get("ruta")))
     os.makedirs(os.path.join(trabajo, "base"), exist_ok=True)
     os.makedirs(os.path.join(trabajo, "audio"), exist_ok=True)
     datos = os.path.join(trabajo, "base", "datos.json")
@@ -1963,12 +1994,17 @@ def cmd_preparar(a):
     # de sus normas, guatecana.com del azúcar) se declara aquí; historia.py leer / hechos la cuentan como fuente propia sin
     # tener que crear un encuadre.json a mano. Un `preparar` repetido no borra los que ya estaban
     ruta_st = os.path.join(trabajo, "video3d.json")
-    propios = []
+    propios, previo = [], {}
     if os.path.exists(ruta_st):
         try:
-            propios = [d for d in leer(ruta_st).get("dominios_propios") or [] if isinstance(d, str)]
+            previo = leer(ruta_st)
+            propios = [d for d in previo.get("dominios_propios") or [] if isinstance(d, str)]
         except (OSError, ValueError):
-            propios = []
+            propios, previo = [], {}
+    if not isinstance(previo, dict) or getattr(a, "de_cero", False):
+        previo = {}
+    # m819: un `preparar` repetido NO pisa lo que el TRABAJO ya decidió: su fecha (de ella salen los gates con fecha), su
+    # oficio, su estado, su ruta de entrega, su estilo ni su anuncio. Para empezar de cero: --de-cero
     for d in getattr(a, "dominio_propio", None) or []:
         d = re.sub(r"^https?://", "", str(d).strip().lower()).split("/")[0]
         d = d[4:] if d.startswith("www.") else d
@@ -1976,12 +2012,19 @@ def cmd_preparar(a):
             return falla("--dominio-propio «%s» no es un dominio (p. ej. eegsa.com)" % d)
         if d not in propios:
             propios.append(d)
-    escribir(ruta_st, {
-        "tipo": "video3d", "slug": a.slug, "tema": a.tema, "fecha": datetime.date.today().isoformat(), "paleta": paleta,
+    nuevo = {
+        "tipo": "video3d", "slug": a.slug, "tema": a.tema, "fecha": previo.get("fecha") or datetime.date.today().isoformat(), "paleta": paleta,
         "musica": (pista or VD.elegir_musica(paleta, None))["id"], "musica_tema": a.musica_tema, "duracion_s": a.duracion,
-        "desde": rel(os.path.abspath(a.desde)) if a.desde else None, "estado": "preparado", "modo": a.modo,
+        "desde": rel(os.path.abspath(a.desde)) if a.desde else None, "estado": previo.get("estado") or "preparado", "modo": a.modo,
         **({"dominios_propios": propios} if propios else {}),
-        **({"serie": serie} if serie else {})})
+        **({"serie": serie} if serie else {})}
+    nuevo["oficio"] = oficio_de(dict(previo, fecha=nuevo["fecha"]))
+    for k, v in previo.items():   # lo demás que el TRABAJO ya traía (estilo, capas_plano, anuncio, oficio_rastro…)
+        nuevo.setdefault(k, v)
+    escribir(ruta_st, nuevo)
+    if previo:
+        print("AVISO el TRABAJO ya existía: conserva su fecha (%s), su oficio (%d) y su estado (%s); --de-cero lo reinicia"
+              % (nuevo["fecha"], nuevo["oficio"], nuevo["estado"]))
     if serie:   # el plan de la serie: sesiones/video3d-serie-<slug>/serie.json (qué parte es cada TRABAJO)
         plan = plan or {"version": 1, "slug": a.serie, "de": a.de, "paleta": paleta, "musica_tema": a.musica_tema,
                         "fecha": datetime.date.today().isoformat(), "partes": []}
@@ -2689,6 +2732,14 @@ def cmd_guion(a):
         ahora = {x.get("n"): x.get("voz") for x in loc["escenas"]}
         cambiadas = sorted(n for n in set(antes) | set(ahora) if antes.get(n) != ahora.get(n))
         real = not cambiadas
+    # m618: en un TRABAJO ya entregado, `guion --check` mide pero NO escribe (locucion, maqueta, tiempos y la huella quedan
+    # como se entregaron); lo escrito va a una carpeta temporal. `aplicar` y --retoque sí escriben: son el retoque
+    sal, solo_medir = trabajo, False
+    if entregado(trabajo, st) and not (getattr(a, "retoque", False) or os.environ.get("V3D_RETOQUE")):
+        import tempfile
+        sal, solo_medir = tempfile.mkdtemp(prefix="v3d-check-"), True
+        print("AVISO TRABAJO entregado (%s): se mide sin escribir nada en él; para retocarlo usa `aplicar` o --retoque" % st.get("ruta"))
+        ruta_loc, ruta_t = os.path.join(sal, "locucion.json"), os.path.join(sal, "tiempos.json")
     escribir(ruta_loc, loc)
     maqueta = None
     if real:
@@ -2706,7 +2757,7 @@ def cmd_guion(a):
         if cambiadas:
             print("AVISO cambió la voz de la(s) escena(s) %s y ya había voz real: los tiempos vuelven a ser estimados; regraba con "
                   "`video3d.py voz %s --sueltas %s` y corre `tiempos`" % (", ".join(map(str, cambiadas)), rel(trabajo), " ".join(map(str, cambiadas))))
-    ruta = os.path.join(trabajo, "maqueta.json")
+    ruta = os.path.join(sal, "maqueta.json")
     escribir(ruta, maqueta)
     escribir(ruta_t, tiempos)
     for x in pistas_lectura(trabajo, g, maqueta, estimado=not real) + pistas_fundido(trabajo, g, maqueta) + pistas_plano(maqueta) + pistas_cierre(maqueta) + pistas_portada(trabajo, maqueta):
@@ -2721,9 +2772,33 @@ def cmd_guion(a):
     print("→ %s y %s (tiempos %s) · C3D1–C3D%d, V2–V5 ok%s" % (rel(ruta_loc), rel(ruta), "reales: la voz no cambió" if real else "estimados",
                                                              C3D_ULTIMO, " salvo C3D20 (el mapa), que falla" if f_mapa else ""))
     rc = revisar_maqueta(ruta)
-    if not (f_mapa or rc):   # m593: la huella del motor y de los módulos (antes de la voz: la de listo_para_voz)
+    if solo_medir:
+        shutil.rmtree(sal, ignore_errors=True)
+    elif not (f_mapa or rc):   # m593: la huella del motor y de los módulos (antes de la voz: la de listo_para_voz)
         huella_modulos(trabajo)
     return 1 if f_mapa or rc else 0
+
+
+def cmd_oficio(a):
+    """oficio TRABAJO [N] (m640, m819): dice el oficio visual del TRABAJO o lo fija en video3d.json, con su rastro. Nunca en un
+    TRABAJO entregado (cambiaría cómo se ve al volver a renderizarlo)."""
+    trabajo = os.path.abspath(a.trabajo)
+    st = estado(trabajo)
+    antes = oficio_de(st)
+    if a.nivel is None:
+        print("oficio %d (%s) · el vigente es %d (desde %s)" % (antes, "guardado en video3d.json" if "oficio" in st else "por su fecha, %s" % st.get("fecha"),
+                                                              M3.OFICIO_MAX, OFICIOS_DESDE[M3.OFICIO_MAX]))
+        return 0
+    if not 1 <= a.nivel <= M3.OFICIO_MAX:
+        print("ERROR: el oficio va de 1 a %d" % M3.OFICIO_MAX, file=sys.stderr)
+        return 2
+    if entregado(trabajo, st):
+        return falla("«%s» ya está entregado (%s): su oficio no se cambia" % (rel(trabajo), st.get("ruta")))
+    st["oficio"] = a.nivel
+    st.setdefault("oficio_rastro", []).append({"de": antes, "a": a.nivel, "fecha": datetime.date.today().isoformat(), "por": a.por or "video3d.py oficio"})
+    escribir(os.path.join(trabajo, "video3d.json"), st)
+    print("oficio %d → %d en %s · corre `guion --check` para rehacer la maqueta" % (antes, a.nivel, rel(os.path.join(trabajo, "video3d.json"))))
+    return 0
 
 
 def huella_modulos(trabajo):
@@ -3457,6 +3532,40 @@ def cmd_montar(a):
     return 1 if fallas else 0
 
 
+RE_RUTA_SESION = re.compile(r"^sesiones/(?!_fixture)[^\s\"]+\.\w{2,5}$")
+
+
+def nombre_en_entrega(ruta):
+    """m823 · el nombre con que un archivo de sesiones/ queda en <entrega>/archivos/ (la sesión va en el nombre)."""
+    return re.sub(r"[^\w.-]+", "_", "_".join(ruta.split("/")[1:]))
+
+
+def entrega_autocontenida(obj, destino):
+    """m823 · copia a <destino>/archivos/ cada archivo de sesiones/ que `obj` (una maqueta o un guion) nombre y devuelve
+    (el objeto con esas rutas reescritas hacia la entrega, [las rutas nuevas]). Lo que ya no existe se deja como está (el
+    gate de la prueba entregados_estables.py git lo dirá)."""
+    copiados = []
+
+    def paso(o):
+        if isinstance(o, dict):
+            return {k: paso(v) for k, v in o.items()}
+        if isinstance(o, list):
+            return [paso(v) for v in o]
+        if isinstance(o, str) and RE_RUTA_SESION.match(o) and os.path.isfile(os.path.join(RAIZ, o)):
+            dst = os.path.join(destino, "archivos", nombre_en_entrega(o))
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(os.path.join(RAIZ, o)):
+                shutil.copyfile(os.path.join(RAIZ, o), dst)
+            if os.path.abspath(dst).startswith(RAIZ + os.sep):
+                nueva = rel(dst)
+                if nueva not in copiados:
+                    copiados.append(nueva)
+                return nueva
+            return o
+        return o
+    return paso(obj), copiados
+
+
 def cmd_entregar(a):
     trabajo = os.path.abspath(a.trabajo)
     st, g = estado(trabajo), leer(os.path.join(trabajo, "guion.json"))
@@ -3498,8 +3607,14 @@ def cmd_entregar(a):
     for f in ("video.mp4", "video_4x5.mp4", "subtitulos.srt", "portada.png", PORTADAS["4:5"]):
         if os.path.exists(os.path.join(sal, f)):
             shutil.copyfile(os.path.join(sal, f), os.path.join(destino, f))
-    shutil.copyfile(os.path.join(trabajo, "maqueta.json"), os.path.join(destino, "maqueta.json"))
     shutil.copyfile(os.path.join(trabajo, "tiempos.json"), os.path.join(destino, "tiempos.json"))   # los cortes reales por escena (metricas.py alinear)
+    # m823: una entrega se basta sola. Lo que la maqueta nombre en sesiones/ (fuera de git: se pierde al podar intermedios o
+    # en otra máquina) se copia a <entrega>/archivos/ y la ruta se reescribe en la maqueta y en el guion ENTREGADOS
+    m_ent, copiados = entrega_autocontenida(leer(os.path.join(trabajo, "maqueta.json")), destino)
+    escribir(os.path.join(destino, "maqueta.json"), m_ent)
+    g_ent = entrega_autocontenida(g, destino)[0] if copiados else g
+    for x in copiados:
+        print("copiado a la entrega: %s" % x)
     # m593: la huella del motor y de los módulos con que se entrega (si cambiaron desde la del TRABAJO, se dice)
     import maqueta_huella as HU
     for x in ([] if os.environ.get("HUELLA_DICHA") else HU.avisos(trabajo)):
@@ -3518,7 +3633,7 @@ def cmd_entregar(a):
         cortes = sorted(x["corte"] for x in NX.items(trabajo).values() if x.get("preliminar") and NX.hora(x.get("corte")))
         nx_extra = {"evento": {"tipo": ev.get("tipo"), "que": ev.get("que"), "cuando": ev.get("cuando"), "donde": (ev.get("donde") or {}).get("nombre"),
                                "corte": cortes[-1] if cortes else None, "minutos": ev.get("minutos")}}
-    escribir(os.path.join(destino, "guion.json"), dict(g, **{
+    escribir(os.path.join(destino, "guion.json"), dict(g_ent, **{
         "tipo": "video3d", "id": "video3d-" + st["slug"], "slug": st["slug"], "tema": st["tema"], "fecha": fecha_entrega,
         "paleta": st["paleta"], "musica": st["musica"], "desde": st.get("desde"), "modo": st.get("modo"),
         **({"serie": serie_de(st)} if serie_de(st) else {}), **nx_extra,
@@ -4191,6 +4306,7 @@ def cmd_aplicar(a):
     duración de un titular) sin editar guion.json a mano ni lanzar un retoque del Workflow por un campo. Solo toca los
     elementos de una escena (nunca su voz), deja el rastro en guion.ajustes y vuelve a correr los gates (guion --check y,
     con voz real, tiempos); si fallan, deshace el cambio."""
+    os.environ["V3D_RETOQUE"] = "1"   # m618: `aplicar` ES el retoque: sus gates (guion --check en subproceso) sí escriben
     if getattr(a, "lote", None) and getattr(a, "insertar", None) is None and not getattr(a, "eliminar", None):   # m568: varias operaciones en un solo ajuste (scripts/video3d_probar.py)
         return PR.cmd_lote(sys.modules[__name__], a)
     trabajo = os.path.abspath(a.trabajo)
@@ -4406,6 +4522,8 @@ def main():
     s.add_argument("--parte", type=int, help="qué parte es este TRABAJO (1…--de)")
     s.add_argument("--de", type=int, help="cuántas partes tiene la serie (2 o 3)")
     s.add_argument("--titulo", help="el título de esta parte (por defecto, el tema)")
+    s.add_argument("--de-cero", dest="de_cero", action="store_true",
+                   help="m819: olvida el video3d.json que ya hubiera (fecha, oficio, estado, estilo); sin esto, un preparar repetido los conserva")
     s.add_argument("--dominio-propio", dest="dominio_propio", action="append", metavar="DOMINIO",
                    help="la fuente primaria propia de una empresa, gremio o asociación (eegsa.com, agies.org): historia.py la cuenta en este TRABAJO; se repite (m507)")
     s = sub.add_parser("estilo", help="qué dibuja cada estilo, cuánto se ha usado y cuál domina; --check: C3D1 sobre direccion.json")
@@ -4442,6 +4560,11 @@ def main():
     s.add_argument("--breve", action="store_true", help="m586 (con --check): solo las FALLA, una vez por regla y por cosa (los dos formatos juntos), "
                    "cada una con su comando listo (encuadre o aplicar) cuando lo hay, y una línea de totales; los AVISO, contados")
     s.add_argument("--avisos", action="store_true", help="con --breve: lista también los AVISO")
+    s.add_argument("--retoque", action="store_true", help="m618: en un TRABAJO ya entregado, escribe locucion, maqueta y tiempos (sin esto solo mide)")
+    s = sub.add_parser("oficio", help="m640: el oficio visual del TRABAJO (1, 2 o 3); con N lo fija en video3d.json con su rastro")
+    s.add_argument("trabajo")
+    s.add_argument("nivel", nargs="?", type=int)
+    s.add_argument("--por", help="quién o qué lo pidió (queda en oficio_rastro)")
     s = sub.add_parser("encuadre", help="m586: calcula (o mide) una clave de cámara con las medidas de los gates, antes de escribirla; no escribe nada",
                        description="Calcula la cámara de una clave: a qué mirar (--ver), desde qué lado (--desde), y devuelve 1–3 candidatas "
                        "ordenadas, cada una revisada con los gates de verdad del tramo en 9:16 y 4:5 (M3D3–M3D6, M3D11, M3D14–M3D21), con lo que miden, "
@@ -4533,7 +4656,7 @@ def main():
     return {"preparar": cmd_preparar, "datos": cmd_datos, "digesto": cmd_digesto, "guion": cmd_guion, "ganchos": cmd_ganchos,
             "storyboard": cmd_storyboard, "tiempos": cmd_tiempos, "render": cmd_render, "montar": cmd_montar,
             "portada": cmd_portada, "entregar": cmd_entregar, "aplicar": cmd_aplicar, "efectos": cmd_efectos,
-            "estilo": cmd_estilo, "serie": cmd_serie,
+            "estilo": cmd_estilo, "serie": cmd_serie, "oficio": cmd_oficio,
             "encuadre": lambda a: PR.cmd_encuadre(sys.modules[__name__], a), "probar": lambda a: PR.cmd_probar(sys.modules[__name__], a),
             "cierres": lambda a: PR.cmd_cierres(sys.modules[__name__], a),
             "ver": lambda a: VER.cmd_ver(sys.modules[__name__], a),

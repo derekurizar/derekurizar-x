@@ -1481,7 +1481,7 @@
           "id": "ciudad",
           "tipo": "zonasespiral",
           "vestido": "hoy",
-          "limites": "sesiones/video3d-capital-zonas-en-espiral/osm_zonas_limites.json",
+          "limites": "design/sets3d/capital/zonas_limites.json",
           "encendidas": [],
           "espiral": 0,
           "carros": 0.85,
@@ -1871,7 +1871,7 @@
           "id": "ciudad",
           "tipo": "zonasespiral",
           "vestido": "lamina",
-          "limites": "sesiones/video3d-capital-zonas-en-espiral/osm_zonas_limites.json",
+          "limites": "design/sets3d/capital/zonas_limites.json",
           "zonas": [
             "1",
             "2",

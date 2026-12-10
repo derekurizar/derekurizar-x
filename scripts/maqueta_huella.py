@@ -37,7 +37,34 @@ import maqueta3d as M3  # noqa: E402  (solo se lee: este script no lo edita)
 
 ARCHIVO = "modulos.json"
 NUCLEO = ("motor.js", "capa.js")
-VERSION = 1
+VERSION = 2
+# m821 (2026-12-10) · lo COMÚN que también cambia cómo se ve o cómo suena un video y que la huella no miraba: los estilos, la
+# hoja de la capa, la plantilla, los ayudantes compartidos de las reglas (scripts/maqueta_tipos/_*.py), la mezcla, el sonido
+# del mundo, el catálogo de efectos y los archivos de cada set que la maqueta nombra. Va en `comunes` (versión 2); un
+# registro anterior no lo trae y por eso no avisa de ello (no hay con qué comparar).
+COMUNES = ("design/sets3d/estilos.json", "video/maqueta/capa.css", "video/maqueta/plantilla.html", "video/maqueta/placa.js",
+           "scripts/mezcla.py", "scripts/sonido3d.py", "design/sfx/catalogo.json")
+
+
+def sets_de(m):
+    """Los sets de geodatos que nombra la maqueta (el del mundo único o el de cada mundo)."""
+    mundos = list((m.get("mundos") or {}).values()) if isinstance(m.get("mundos"), dict) else []
+    if isinstance(m.get("mundo"), dict):
+        mundos.append(m["mundo"])
+    return sorted({str(x["set"]) for x in mundos if isinstance(x, dict) and isinstance(x.get("set"), str)})
+
+
+def comunes_de(m):
+    """Las rutas (relativas a la raíz) de lo común de una maqueta: COMUNES, los ayudantes _*.py y los archivos de sus sets."""
+    rutas = list(COMUNES)
+    tipos = os.path.join(RAIZ, "scripts", "maqueta_tipos")
+    if os.path.isdir(tipos):
+        rutas += ["scripts/maqueta_tipos/" + f for f in sorted(os.listdir(tipos)) if f.startswith("_") and f.endswith(".py")]
+    for s in sets_de(m):
+        d = os.path.join(RAIZ, "design", "sets3d", s)
+        if os.path.isdir(d):
+            rutas += ["design/sets3d/%s/%s" % (s, f) for f in sorted(os.listdir(d)) if os.path.isfile(os.path.join(d, f))]
+    return rutas
 
 
 def sha1(ruta):
@@ -147,7 +174,8 @@ def huella(m, momento=None, V=None):
     V = V if V is not None else M3.vocabulario()
     return {"version": VERSION, "fecha": datetime.datetime.now().isoformat(timespec="seconds"), "momento": momento,
             "nucleo": {rel(os.path.join(M3.MOTOR, f)): sha1(os.path.join(M3.MOTOR, f)) for f in NUCLEO},
-            "tipos": {t: {rel(a): sha1(a) for a in archivos_de(t, V)} for t in tipos_resueltos(m, V)}}
+            "tipos": {t: {rel(a): sha1(a) for a in archivos_de(t, V)} for t in tipos_resueltos(m, V)},
+            "comunes": {r: sha1(os.path.join(RAIZ, r)) for r in comunes_de(m)}}
 
 
 def cambios(registro, V=None):
@@ -157,6 +185,10 @@ def cambios(registro, V=None):
         ahora = sha1(os.path.join(RAIZ, ruta))
         if ahora != h:
             out.append("%s (núcleo): %s" % (ruta, "ya no existe" if ahora is None else "cambió"))
+    for ruta, h in sorted((registro.get("comunes") or {}).items()):   # m821
+        ahora = sha1(os.path.join(RAIZ, ruta))
+        if ahora != h:
+            out.append("%s (común): %s" % (ruta, "ya no existe" if ahora is None else ("apareció" if h is None else "cambió")))
     for t, arch in sorted((registro.get("tipos") or {}).items()):
         for ruta, h in sorted(arch.items()):
             ahora = sha1(os.path.join(RAIZ, ruta))
@@ -181,12 +213,12 @@ def escribir(ruta, d):
 
 def registro_de(carpeta):
     """El modulos.json de un TRABAJO o de una entrega; si el TRABAJO no tiene, el de su entrega (video3d.json → ruta)."""
+    st = leer(os.path.join(carpeta, "video3d.json")) or {}
+    de_entrega = leer(os.path.join(RAIZ, st["ruta"], ARCHIVO)) if st.get("ruta") else None
+    if st.get("estado") == "listo" and de_entrega is not None:   # m821: de un TRABAJO entregado manda la huella de la entrega
+        return de_entrega
     r = leer(os.path.join(carpeta, ARCHIVO))
-    if r is None:
-        st = leer(os.path.join(carpeta, "video3d.json")) or {}
-        if st.get("ruta"):
-            r = leer(os.path.join(RAIZ, st["ruta"], ARCHIVO))
-    return r
+    return r if r is not None else de_entrega
 
 
 def guardar(trabajo, momento, solo_nuevos=False):
