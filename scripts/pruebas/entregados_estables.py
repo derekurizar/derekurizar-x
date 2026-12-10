@@ -48,7 +48,9 @@ import maqueta3d as M3  # noqa: E402
 import maqueta_huella as HU  # noqa: E402
 
 ENTREGAS = os.path.join(RAIZ, "videos3d")
-BASE = os.path.join(RAIZ, "sesiones", "_regresion")
+# REGRESION_BASE: otra carpeta para la base (p. ej. para dibujarla desde una copia limpia del repo, `git worktree`, cuando
+# otra sesión está editando el motor en este mismo árbol)
+BASE = os.environ.get("REGRESION_BASE") or os.path.join(RAIZ, "sesiones", "_regresion")
 ANCHO, ALTO = 270, 480
 PSNR_BASE = 45.0     # contra la base propia: el mismo navegador da casi el mismo cuadro
 PSNR_MP4 = 27.0      # contra el mp4 entregado, a 54×96: por debajo ya no es compresión ni un cuadro de desfase
