@@ -10,7 +10,7 @@ resuelve y propone el cambio al framework con su evidencia. El usuario aprueba c
 |---|---|
 | `.claude/commands/analyze-improve.md` | El coordinador: captura → registro y vínculo → diagnóstico → web → propuesta → reporte |
 | `referencias/analisis/captura.md` | Los fragmentos de JavaScript que leen TikTok Studio, YouTube Studio, Facebook e Instagram (solo lectura) y cómo sale el JSON por el portapapeles |
-| `scripts/metricas.py` | `importar`, `vincular`, `alinear`, `diagnostico` (AN1–AN12), `rendimiento`, `--check` (M17) |
+| `scripts/metricas.py` | `importar`, `vincular`, `alinear`, `diagnostico` (AN1–AN15), `rendimiento`, `--check` (M17) |
 | `memoria/metricas.json` | Publicaciones con su pieza, sus snapshots fechados y la última curva de retención por segundo |
 | `referencias/analisis/benchmarks.md` | Lo que dice la web por problema, con fuerza, fuente y fecha, y lo que mide el propio canal |
 | `referencias/analisis/publicacion.md` | La lista de publicación manual (caption de `caption.md`, la pregunta de audiencia de YouTube, restricciones, hora) |
@@ -109,4 +109,20 @@ La segunda medición (262 publicaciones) dejó 7 vínculos automáticos equivoca
 
 Probado contra la medición del 2026-12-11 ya revisada a mano: 253 vínculos automáticos, todos correctos, y 1 pendiente
 (el Short titulado con una fecha). Prueba: `scripts/pruebas/metricas_vinculo_caption.py`.
+
+## La retención a 10 s (2026-12-11, m860)
+
+- **AN15**: retención a 10 s bajo el tercio inferior del canal en TikTok (y nunca sobre 35 %; hace falta una base de 6
+  piezas con curva). La evidencia dice cuánto se perdió entre los 3 y los 10 s. Archivo: `referencias/promesas.md`.
+- `diagnostico` imprime la mediana a 10 s y el corte del tercio inferior; `rendimiento` y «Rendimiento real» de los
+  digestos llevan la columna «3 s → 10 s».
+- **`rendimiento --por escena2`**: las piezas por lo que dura su escena 2 (< 6 · 6–8 · 8–10 · > 10 s), con la versión
+  publicada si no es la entregada. Es la tabla que dirá si el aviso de P5 debe volverse tope: el 2026-12-11 la relación
+  era débil en la mesa (−0.22) y nula en `/video-3d` (−0.02), y un tope de 8 s habría rechazado varios de los videos con
+  más vistas (carreteras-capital, geotermica-zunil, kaminaljuyu). Por eso m860 dejó **avisos**: P5 avisa sobre 6 s
+  estimados y desde 8 s con la voz real (la falla sigue en 12 y 13 s), y C3D24 avisa en `/video-3d` cuando antes del
+  segundo 8 no pasa nada nuevo tras el evento del gancho (41.5 % frente a 38 % a los 10 s, n = 18 y 19).
+- El crítico de retención revisa P7 (la pregunta de la promesa no se contesta antes de los 10 s) como mejora.
+
+Prueba: `scripts/pruebas/retencion_10s.py`.
 

@@ -36,7 +36,8 @@ Subcomandos (TRABAJO = sesiones/<slug>/video):
         voz real ya pagada (m595): con audio/creditos.json falla; --previa la aparta en audio.real/ y graba la falsa para ver
         el video mientras vuelve el MCP; --restaurar deja la falsa en audio.falsa/ y devuelve la real a audio/
   tiempos TRABAJO              atempo 1.1 (salvo los tramos de audio/archivo_N.json, m427), alineación por palabra (V6), eventos y efectos por escena, V10 → escenas.json;
-        con la voz REAL repite V9 (el gancho: aviso de 6.0 a 6.5 s, falla por encima) y P5 (la escena 2: aviso de 12 a 13 s)
+        con la voz REAL repite V9 (el gancho: aviso de 6.0 a 6.5 s, falla por encima) y P5 (la escena 2: aviso de 8 a 13 s,
+        falla por encima; en los TRABAJOS anteriores al 2026-12-11 el aviso empieza en 12 s)
   grabar TRABAJO [--fps 30] [--solo 1,3] [--formato 4:5]   clips por escena (Playwright) + V7 + V13 (zona segura); 4:5 = 1080×1350 para el feed en clips_4x5/
   montar TRABAJO [--sin-bucle]   voz + música con ducking + efectos + loudnorm en 2 pasadas (V8), cierre en bucle (el primer
         cuadro del gancho al final, con fundido), subtitulos.srt, caption.md, portada.png y portada_cierre/giro.png
@@ -268,6 +269,23 @@ ESCENA2_AVISO_S, ESCENA2_MAX_S = 8.0, 12.0
 # y varias piezas entregadas se pasaron con la voz grabada (ganchos de 6.1–6.9 s, escenas 2 de 12.2–12.9 s). (aviso desde,
 # falla por encima de), en segundos de voz sin la cola
 GANCHO_REAL_S, ESCENA2_REAL_S = (GANCHO_VOZ_S, GANCHO_VOZ_S + 0.5), (ESCENA2_MAX_S, ESCENA2_MAX_S + 1.0)
+# P5 avisa antes (m860, /analyze-improve del 2026-12-11, 67 piezas de TikTok): la retención a los 10 s acompaña a las vistas
+# mejor que la de 3 s (correlación de rangos 0.64 frente a 0.43) y entre los 3 y los 10 s se pierden 21 puntos. En la mesa,
+# las escenas 2 de menos de 6 s (un golpe) dejaron 41 % a los 10 s y las de 8 s o más, 34–36 % (30 piezas; correlación
+# −0.22: débil). Por eso NO baja el tope: una prueba hacia atrás mostró que un tope de 8 s habría rechazado varios de los
+# videos con más vistas del canal. En los TRABAJOS preparados desde P5_AVISO_DESDE el AVISO llega antes (sobre 6 s
+# estimados y desde 8 s con la voz real); la falla sigue en 12 y 13 s. Lo que se mide después: `metricas.py rendimiento
+# --por escena2`
+P5_AVISO_DESDE = "2026-12-11"
+ESCENA2_AVISO_NUEVO_S, ESCENA2_REAL_AVISO_NUEVO_S = 6.0, 8.0
+
+
+def topes_escena2(fecha):
+    """P5 según la fecha del TRABAJO → ((aviso, máximo) estimados, (aviso, máximo) con la voz real). Sin fecha (un
+    TRABAJO de antes de m218) o anterior a P5_AVISO_DESDE: los avisos de 2026-11-03 (8 y 12 s)."""
+    if str(fecha or "") >= P5_AVISO_DESDE:
+        return (ESCENA2_AVISO_NUEVO_S, ESCENA2_MAX_S), (ESCENA2_REAL_AVISO_NUEVO_S, ESCENA2_REAL_S[1])
+    return (ESCENA2_AVISO_S, ESCENA2_MAX_S), ESCENA2_REAL_S
 # lo que un flujo no hereda de esas medidas: los mismos filtros con que quita de V1/V9 lo que no le toca (/sabias y
 # /congreso no llevan promesa: sin P5): f(línea) → True si no aplica
 NO_APLICA_REAL = []
@@ -1524,12 +1542,15 @@ def validar_promesa(g, st, tarjetas):
     # P5 la escena 2 no es una escena quieta y larga (la promesa se cae en el segundo 5–15)
     if len(escenas) > 1:
         s2 = segundos_voz(escenas[1].get("texto"))
-        if s2 > ESCENA2_MAX_S:
+        (aviso2, max2), _ = topes_escena2(st.get("fecha"))
+        if s2 > max2:
             f.append("P5 la escena 2 dura %.1f s estimados (máximo %.0f s): ahí se pierden 9–24 puntos; pártela o recórtala y "
-                     "que pague algo nuevo (un dato, una imagen) antes de los %.0f s" % (s2, ESCENA2_MAX_S, ESCENA2_AVISO_S))
-        elif s2 > ESCENA2_AVISO_S:
-            AVISOS_PROMESA.append("P5 la escena 2 dura %.1f s estimados (> %.0f s): que cambie la imagen o entre un golpe a los "
-                                  "3–4 s, o pártela" % (s2, ESCENA2_AVISO_S))
+                     "que pague algo nuevo (un dato, una imagen) antes de los %.0f s" % (s2, max2, ESCENA2_AVISO_S))
+        elif s2 > aviso2:
+            AVISOS_PROMESA.append("P5 la escena 2 dura %.1f s estimados (> %.0f s): entre los 3 y los 10 s se pierden 21 puntos y lo "
+                                  "que queda a los 10 s es lo que mejor acompaña a las vistas; que cambie la imagen o entre un golpe a "
+                                  "los 3–4 s, o pártela (las escenas 2 de menos de 6 s dejaron 41 %% a los 10 s; las de 8 s o más, "
+                                  "34–36 %%)" % (s2, aviso2))
     # P1 forma del catálogo
     forma = p.get("forma")
     if forma not in PROMESA_FORMAS:
@@ -6255,7 +6276,7 @@ def cmd_tiempos(a):
                                                     g.get("caption") or {}) if "voz" in x]
     fallas += V20_FALLAS + f_seguir
     if not st.get("piezas_sueltas"):   # V9 y P5 con la voz grabada (las piezas nuevas de /youtube-long no son un video)
-        f_real, av_real = revisar_voz_real(escenas, loc, rel(trabajo))
+        f_real, av_real = revisar_voz_real(escenas, loc, rel(trabajo), fecha=st.get("fecha"))
         fallas += f_real
         avisos += av_real
     if es_mesa(st):
@@ -6275,10 +6296,11 @@ def cmd_tiempos(a):
     return 1 if fallas else 0
 
 
-def revisar_voz_real(escenas, loc=None, trabajo="TRABAJO"):
+def revisar_voz_real(escenas, loc=None, trabajo="TRABAJO", fecha=None):
     """V9 (la voz del gancho) y P5 (la escena 2) medidos sobre la voz REAL de escenas.json (`fin_voz`: hasta la última
     palabra, sin la cola) → (fallas, avisos). El gancho: aviso entre 6.0 y 6.5 s, falla por encima (nunca por debajo del
-    tope de la oración del flujo: /sabias la deja en 6.5 s); la escena 2: aviso entre 12 y 13 s, falla por encima. Cada
+    tope de la oración del flujo: /sabias la deja en 6.5 s); la escena 2: aviso entre 12 y 13 s, falla por encima (con
+    `fecha` del TRABAJO desde P5_AVISO_DESDE: aviso desde 8 s; `topes_escena2`). Cada
     mensaje dice cuánto duró, cuánto estimaba el guion y cómo retomar SOLO esa escena. Los flujos quitan lo que no
     heredan con NO_APLICA_REAL."""
     f, av = [], []
@@ -6299,14 +6321,14 @@ def revisar_voz_real(escenas, loc=None, trabajo="TRABAJO"):
                       % (v, aviso, tope, estimado(S), retoma))
     if len(escenas) > 2 and escenas[1].get("tipo") != "cierre":
         S = escenas[1]
-        v, (aviso, tope) = S["fin_voz"], ESCENA2_REAL_S
+        v, (aviso, tope) = S["fin_voz"], topes_escena2(fecha)[1]
         retoma = ("retoma SOLO esa escena (`voz %s --solo %d`) o pártela o recórtala (guion --check → voz --pendientes) y "
                   "repite tiempos" % (trabajo, S["n"]))
         if v > tope:
-            f.append("P5 la escena 2 dura %.2f s de voz real (máximo %.0f s con la voz grabada%s): ahí se pierden 9–24 "
-                     "puntos (m056); %s" % (v, tope, estimado(S), retoma))
+            f.append("P5 la escena 2 dura %.2f s de voz real (máximo %g s con la voz grabada%s): ahí se pierden 9–24 "
+                     "puntos (m056, m860); %s" % (v, tope, estimado(S), retoma))
         elif v > aviso:
-            av.append("P5 la escena 2 dura %.2f s de voz real (va ≤ %.0f s; falla por encima de %.0f s%s): si puedes, %s"
+            av.append("P5 la escena 2 dura %.2f s de voz real (va ≤ %g s; falla por encima de %g s%s): si puedes, %s"
                       % (v, aviso, tope, estimado(S), retoma))
     aplica = lambda x: not any(no(x) for no in NO_APLICA_REAL)   # noqa: E731
     return [x for x in f if aplica(x)], [x for x in av if aplica(x)]

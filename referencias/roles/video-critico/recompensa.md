@@ -15,6 +15,18 @@ Se puntúan aparte: `recompensa` (H-C7 en modo historia, E-C7 en modo explica; e
   encuadre y comprueba que el guion lo cumple: cada tercio abre o paga algo y el nudo no se queda en contexto. En el
   largo, un capítulo que baja la tensión respecto al anterior es una falta de ritmo.
 
+## Del gancho al segundo 10 (m860, medición del 2026-12-11)
+
+En 67 piezas medidas, lo que queda a los 10 s acompaña a las vistas mejor que lo que queda a los 3 s, y entre los 3 y los
+10 s se pierden 21 puntos. Dos comprobaciones, las dos **mejora** (no bloquean):
+
+- **P7 · la pregunta no se contesta todavía.** Lee la voz y la pantalla de las escenas 1 y 2: si ya dan la respuesta de
+  `promesa.pregunta`, o la dejan adivinada, pide el arreglo (mover ese dato a su pago, o cambiar la pregunta por la que
+  de verdad sigue abierta). Adelantar la revelación entera sigue siendo la falta que bloquea de «Recompensa».
+- **La escena 2 trae algo nuevo.** Si `guion --check` avisa P5 (la escena 2 pasa de 6 s), mira si a los 3–4 s cambia la
+  imagen o entra un golpe; si es una foto quieta con una oración larga, propón partirla o abrirla con un golpe corto
+  (las escenas 2 de menos de 6 s dejaron 41 % a los 10 s; las de 8 s o más, 34–36 %).
+
 ## Lo que dice la investigación (2026-11-10; `referencias/analisis/investigacion.md`)
 
 Tres comprobaciones con evidencia sólida detrás. Las dos primeras pueden bloquear; la tercera es una mejora.

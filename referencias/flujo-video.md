@@ -112,7 +112,8 @@ cuadros, `critica.json`).
   golpes, definición y la pregunta de la adivina. V9 exige primera oración ≤ 4 s estimados, promesa ≤ 3 s si va en
   la escena 1 (si no, `en: 2`) y voz del gancho ≤ 6 s (R5; bajó de 7.5 s el 2026-11-03). **Las dos medidas se repiten en
   `tiempos` con la voz real** (2026-11-14, `video.revisar_voz_real`): el gancho avisa por encima de 6.0 s y falla por
-  encima de 6.5 s; la escena 2 (P5) avisa por encima de 12 s y falla por encima de 13 s; el mensaje trae la retoma
+  encima de 6.5 s; la escena 2 (P5) avisa desde 8 s (12 s en los TRABAJOS anteriores al 2026-12-11, m860) y falla por
+  encima de 13 s; el mensaje trae la retoma
   (`voz <TRABAJO> --solo N`). /sabias y /congreso no aplican P5. La promesa es un evento (`promesa`, con `tic`). En las
   escenas de texto el subtítulo se oculta mientras solo repite lo que ya está en pantalla (y hasta que aterriza
   la cifra): aparece para lo que no está (la promesa, la respuesta de la adivina, la explicación).

@@ -108,6 +108,7 @@ Usuario, 2026-11-16: «hace falta más detalle… re usaste muchas escenas… el
   un pueblo o de otra época aparece **solo** si la voz o el lugar son ese pueblo o esa época (su ficha lo dice en
   `personaje.solo_si`): un traje es una afirmación, como un geodato (`referencias/diseno/personajes.md`, P4).
 - **Detalle (C3D23):** un mundo de cerca trae ≥ 4 cosas distintas + una por cada 2 oraciones (tope 10): objetos del oficio, animales, vehículos, construcciones, gente por su papel.
+- **El segundo golpe (C3D24, aviso):** lo que queda a los 10 s es lo que mejor acompaña a las vistas. Después del evento del gancho, que la escena 2 traiga el suyo, distinto, anclado a sus primeras palabras (antes del segundo 8), o entre a otro mundo; nunca el mismo plano con la cámara acercándose.
 - **Escenas de cerca con vida:** en un mundo chico (finca, taller, muelle), gente que hace algo (objetos articulados:
   cosechar, caminar, cargar), objetos que se mueven y la cámara cerca (15–80 m); el estilo de día si hace sentido.
 - **Algo pasa en cada oración (C3D21, usuario 2026-12-11: «del segundo 20 al 56 solo se acerca y aleja la cámara»):** acercar o alejar la cámara no es una acción; una acción nueva (alguien cosecha, el camión arranca, la grúa sube el contenedor, el

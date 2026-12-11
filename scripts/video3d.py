@@ -124,7 +124,7 @@ DURACION_MIN_S, DURACION_MAX_S = 20, 180   # C3D9: de 20 s a 3 min, como los dem
 # una parte de una serie 3D (2026-12-05, usuario): no va a YouTube; desde el 2026-12-08 dura hasta 3 min (Instagram); solo con --serie (las
 # sagas y la noticia express no llevan serie, así que no se aflojan). A YouTube va solo el video completo de la serie
 DURACION_MAX_PARTE_S = VD.PARTE_SERIE_MAX_S
-C3D_ULTIMO = 23                      # el último gate C3D que existe (m594): lo leen el mensaje de `guion --check`, W15 de check_workflows.py (los rangos que escriben los workflows y las guías) y scripts/pruebas/rangos_gates.py (que lo coteja con este archivo)
+C3D_ULTIMO = 24                      # el último gate C3D que existe (m594): lo leen el mensaje de `guion --check`, W15 de check_workflows.py (los rangos que escriben los workflows y las guías) y scripts/pruebas/rangos_gates.py (que lo coteja con este archivo)
 ESCENAS = (4, 9)                     # contando el gancho y el cierre. El 9 NO es el tope del video: es el PISO del tope (C3D1: tope = max(9, duración objetivo // SEG_POR_ESCENA) → 9 hasta 69 s, 10 a 75 s, 12 a 90 s, 25 a 180 s)
 SEG_POR_ESCENA = 7                   # un video largo lleva las escenas que necesite: ≈ una cada 7 s del objetivo
 GANCHO_VOZ_S = 6.0                   # la voz del gancho (medido con /analyze-improve: ≤ 6 s)
@@ -198,6 +198,14 @@ PERSONAJE_CERCA_M = 40               # C3D22: a esta distancia o menos un `actor
 PIEZA_GENTE_CERCA_M = 60             # C3D22: la gente que dibuja una pieza, con la cámara a esta distancia o menos
 DETALLE_MIN, DETALLE_TOPE = 4, 10    # C3D23: cosas distintas de un mundo de cerca = 4 + una por cada 2 oraciones (tope 10)
 RE_ORACION = re.compile(r"[^.!?¡¿…]+[.!?…]+|[^.!?…]+$")
+# C3D24 · el segundo golpe (m860, /analyze-improve del 2026-12-11): en las 37 piezas de /video-3d medidas en TikTok, la
+# retención a los 10 s acompaña a las vistas (correlación de rangos 0.76; la de 3 s, 0.51: bajo 38 % → 3,883 vistas medianas,
+# sobre 43 % → 59,000). Las que traían algo nuevo en el 3D antes del segundo GOLPE2_S (un evento que no repite el del
+# gancho, o la entrada a otro mundo) dejaron 41.5 % a los 10 s (n = 18); las demás, 38 % (n = 19). Es una diferencia chica:
+# AVISO, nunca falla. La duración de la escena 2 NO se mide aquí: en /video-3d no se asocia con la retención (−0.02) y un
+# tope de 8 s habría rechazado carreteras-capital, geotermica-zunil y kaminaljuyu. El temario de una serie (S3D8) no cuenta
+GOLPE2_S = 8.0
+SIN_FIRMA = ("t", "dice", "vez", "dur", "hasta_dice", "sfx", "al")   # lo que no distingue un evento de otro: cuándo y cómo suena
 # m504, m506 (usuario, 2026-11-21: lo que no se pudo verificar no se dice): además del veto H37 de historia.py, en 3D
 # «la causa sigue en disputa», «nadie lo ha resuelto»: una disputa solo se cuenta si es un hecho verificado como tal
 # (estado en_disputa con ≥ 2 fuentes) que la escena ancla en `hechos`
@@ -709,6 +717,37 @@ def oraciones_de(texto):
 def es_personaje(objeto):
     """¿El objeto es un personaje de la biblioteca (design/personajes/: su ficha lleva `personaje`)?"""
     return bool((M3.ficha(objeto, "objeto") or {}).get("personaje"))
+
+
+def revisar_segundo_golpe(g, loc, st):
+    """C3D24 (m860): antes del segundo GOLPE2_S pasa algo nuevo en el 3D después del evento del gancho → avisos (nunca
+    falla: ver arriba). Sobre los datos del guion y los tiempos estimados de la voz, nunca sobre píxeles."""
+    avisos = []
+    escenas = escenas_de(g)
+    por_n = {x["n"]: x for x in loc or []}
+    if len(escenas) < 3:
+        return avisos
+    e1, e2 = escenas[0], escenas[1]
+    x1, x2 = por_n.get(e1.get("n", 1)), por_n.get(e2.get("n", 2))
+    if not x1 or not x2 or e2.get("tipo") == "cierre" or e2.get("temario_serie"):
+        return avisos
+    firma = lambda ev: json.dumps({k: v for k, v in ev.items() if k not in SIN_FIRMA}, sort_keys=True, ensure_ascii=False)   # noqa: E731
+    del_gancho = {firma(ev) for ev in e1.get("eventos") or [] if isinstance(ev, dict)}
+    t0, hab = x1["estimado_s"], estimadas(x2["voz"])
+
+    def cuando(o):   # una cosa sin `dice` entra al empezar la escena (C3D2)
+        pos = buscar(hab, o["dice"], o.get("vez", 1)) if o.get("dice") else None
+        return t0 + (hab[pos[0]]["start"] if pos else 0.0)
+    nuevos = [cuando(ev) for ev in e2.get("eventos") or [] if isinstance(ev, dict) and firma(ev) not in del_gancho]
+    nuevos += [cuando(cb) for cb in e2.get("cambios") or [] if isinstance(cb, dict)]
+    if mundo_de_escena(g, e2) != mundo_de_escena(g, e1):
+        nuevos.append(t0)   # se entra a otro mundo: eso ya es lo que pasa
+    if not nuevos or min(nuevos) > GOLPE2_S:
+        avisos.append("C3D24 antes del segundo %.0f no pasa nada nuevo en el 3D (%s): si la historia lo permite, la escena 2 lleva un "
+                      "evento propio, que no repita el del gancho, anclado a sus primeras palabras (`dice`), o entra a otro mundo. Lo que "
+                      "queda a los 10 s es lo que mejor acompaña a las vistas (m860)"
+                      % (GOLPE2_S, "su primer evento nuevo llega a los ≈ %.1f s" % min(nuevos) if nuevos else "la escena 2 no tiene ningún evento nuevo"))
+    return avisos
 
 
 def revisar_vida(g, MUNDOS, st):
@@ -1254,6 +1293,7 @@ def revisar_guion(g, st, trabajo):
     fallas += f3
     if len(loc) != len(escenas):
         return fallas, avisos, loc
+    avisos += revisar_segundo_golpe(g, loc, st)   # C3D24 (m860)
     secuencias, fs = secuencias_de(loc)
     fallas += fs
 

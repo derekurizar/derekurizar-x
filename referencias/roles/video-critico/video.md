@@ -56,6 +56,9 @@
   pide pausar («Pausa el video y piénsalo»: el gate la exige; tú, que suene
   natural y no regañe); una respuesta adelantada o una pregunta que no importa
   es falta.
+  **Del gancho al segundo 10** (m860, 2026-12-11; mejora, no bloquea): lo que queda a los 10 s es lo que mejor acompaña
+  a las vistas. La voz y la pantalla de las escenas 1 y 2 no contestan todavía la brecha de la promesa (P7), y si el gate
+  avisa P5 (la escena 2 pasa de 6 s), que a los 3–4 s cambie la imagen o entre un golpe.
 - **C3 · Por escena: «¿por qué seguiría viendo?».** Cada escena añade algo
   nuevo (ni la cifra ni la idea de la anterior); lo más fuerte va primero
   dentro de la escena; la voz dice **por qué importa**, no «explica» el

@@ -42,12 +42,13 @@ Subcomandos:
   diagnostico [--desde F] [--mejoras SALIDA] [--json]
                                   detectores AN1–AN12 (abajo) sobre las piezas vinculadas; --mejoras escribe el borrador
                                   {flujo: analisis, pieza, mejoras[]} para memoria.py --mejoras (la sesión lo edita antes).
-  rendimiento [--por familia|visual|cierre|animacion|flujo|duracion|promesa|plataforma|parte|estilo_fb|modo3d|estilo3d|formato3d] [--md]
+  rendimiento [--por familia|visual|cierre|animacion|flujo|duracion|promesa|plataforma|parte|estilo_fb|escena2|modo3d|estilo3d|formato3d] [--md]
                                   mediana del hold a 3 s y del tiempo medio (TikTok, y YouTube «visto») por categoría, con
                                   las vistas acumuladas y las vistas por día de vida (vistas ÷ días entre la publicación y
                                   la captura, mínimo 1: lo que compara una pieza de 2 días con una de 10); duracion = tramos
                                   < 35 s · 35–70 · 70–120 · > 120; promesa = la `forma` de la promesa; plataforma = cada
-                                  publicación en la suya; parte = el paso de una parte de serie a la siguiente; modo3d,
+                                  publicación en la suya; parte = el paso de una parte de serie a la siguiente; escena2 =
+                                  lo que dura la escena que sigue al gancho (< 6 · 6–8 · 8–10 · > 10 s; m860); modo3d,
                                   estilo3d y formato3d = solo /video-3d (la saga, el estilo dominante y el formato leído
                                   de su tema: por qué · debajo de · antes y ahora · recorrido…);
                                   video.py, historia.py, explica.py y video3d.py leen lineas_rendimiento() para el digesto.
@@ -64,6 +65,7 @@ Detectores (cada uno nombra el archivo del framework que implica):
   AN5 completado bajo para su duración (largo)                   AN11 tipo de tema (historia con protagonista vs. datos)
   AN6 plataforma con < 5 % de las vistas de la mediana de la     AN12 hora de publicación (solo con ≥ 10 por franja)
   AN13 compartidos por 1,000 vistas bajo la mitad de la mediana  AN14 Shorts: «se quedaron viendo» bajo 60 %
+  AN15 retención a 10 s bajo el tercio inferior del canal (y nunca sobre 35 %): la escena 2
       pieza (restricción, reclamo o subida fallida)
 Las referencias de la web viven en referencias/analisis/benchmarks.md; aquí solo la línea base del propio canal.
 
@@ -134,6 +136,10 @@ UMBRAL_AUTO, MARGEN_AUTO = 2.0, 1.0   # puntaje mínimo para vincular solo y ven
 CAPTION_MIN, CAPTION_PREFIJO, CAPTION_PUNTOS = 15, 40, 4.0
 RE_TITULO_FECHA = re.compile(r"^\s*(\d{1,2}\s+\w+\.?\s+\d{4}|\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{2,4})\s*$")   # «13 November 2026»
 DIM_3D = ("modo3d", "estilo3d", "formato3d")   # rendimiento: las dimensiones propias de /video-3d (m863)
+# rendimiento --por escena2 (m860): lo que dura la escena 2 de lo publicado. El 2026-12-11, en la mesa, las de menos de 6 s
+# dejaron 41 % a los 10 s y las de 8 s o más, 34–36 % (correlación −0.22); en /video-3d no hubo relación (−0.02). P5 solo
+# avisa: esta tabla es la que dirá si el tope tiene que bajar
+TRAMOS_ESCENA2 = ("< 6 s", "6–8 s", "8–10 s", "> 10 s")
 STOP = set("de del la el los las en y a o que un una al lo se es su sus por para con como mas hoy datos dato video "
            "guatemala guatemalteco guatemalteca gt shorts fue era".split())
 # archivos del framework por área (lo que cada detector implica)
@@ -149,6 +155,10 @@ ARCHIVO_ESCENA = {"tarjeta": "video/escena.html", "foto": "video/noticia.html", 
                   "noticia": "video/noticia.html", "cierre": "video/cierre.html", "gancho": "video/gancho.html"}
 ENVIOS_MIN_VISTAS, ENVIOS_MIN_PIEZAS = 300, 4   # AN13: una pieza con pocas vistas no dice nada; hace falta una base
 VISTO_MIN = 0.60                              # AN14
+# AN15 (m860, medición del 2026-12-11 sobre 67 piezas): la retención a los 10 s acompaña a las vistas mejor que la de 3 s
+# (correlación de rangos 0.64 frente a 0.43; en /video-3d, 0.76 frente a 0.51). Por tercios: bajo 35 % → 4,173 vistas
+# medianas; 35–42 % → 17,000; sobre 42 % → 39,000. Avisa bajo el tercio inferior del canal, sin pasar de HOLD10_BAJO
+HOLD10_BAJO, HOLD10_MIN_PIEZAS = 0.35, 6
 TASA_MINIMA = 0.3   # %/s: piso de la mediana de pérdida por escena (con curvas planas, la mediana ≈ 0 inflaba las razones)
 FALLAS = []
 
@@ -839,6 +849,9 @@ def diagnosticar(M, desde=None):
     holds = {k: (ultimo(x).get("hold") or {}) for k, x in tk.items()}
     base3 = mediana([h.get("3") for h in holds.values()])
     base1 = mediana([h.get("1") for h in holds.values()])
+    h10s = sorted(h["10"] for h in holds.values() if h.get("10") is not None)
+    base10 = mediana(h10s)
+    tercio10 = h10s[len(h10s) // 3] if len(h10s) >= HOLD10_MIN_PIEZAS else None   # el corte del tercio inferior
     n_plat = {pl: sum(1 for r in R.values() if pl in r["pubs"]) for pl in PLATAFORMAS}
     med_plat = {pl: mediana([ultimo(r["pubs"][pl]).get("views") for r in R.values() if pl in r["pubs"]]) for pl in PLATAFORMAS}
     # vistas por día de vida: solo se AÑADEN a la evidencia de AN6, AN11 y AN12 (los umbrales siguen sobre las acumuladas)
@@ -859,6 +872,13 @@ def diagnosticar(M, desde=None):
             H.append(hallazgo("AN2", "cuadro0", pid, "se va el %.0f%% en el primer segundo (mediana del canal %.0f%%)" % (
                 (1 - h["1"]) * 100, (1 - (base1 or 0)) * 100),
                 propuesta="Cuadro 0 con imagen reconocible (foto u objeto) y movimiento; la cifra sola sobre fondo oscuro no frena."))
+        # AN15 del gancho al segundo 10: lo que se pierde entre los 3 y los 10 s (la escena 2)
+        if tercio10 is not None and h.get("10") is not None and h["10"] < min(HOLD10_BAJO, tercio10):
+            H.append(hallazgo("AN15", "promesa", pid, "retención a 10 s %.0f%% (tercio inferior del canal: bajo %.0f%%; mediana %.0f%%)%s" % (
+                h["10"] * 100, tercio10 * 100, base10 * 100,
+                " · entre los 3 y los 10 s pierde %.0f pts" % ((h["3"] - h["10"]) * 100) if h.get("3") is not None else ""),
+                propuesta="Escena 2 de ≤ 8 s con algo nuevo en pantalla (en /video-3d, un segundo evento antes del segundo 8); la "
+                          "pregunta de la promesa no se contesta antes de los 10 s (P5, P7)."))
         filas, fuente, guion = alinear(p, x["curva"], x.get("duracion_s")) if x and x.get("curva") else ([], None, {})
         if x and aviso_duracion(p, x):   # las escenas son de otra versión: AN3 y AN4 señalarían la escena equivocada
             filas = []
@@ -1037,7 +1057,7 @@ def diagnosticar(M, desde=None):
     if franjas and min(len(v) for v in franjas.values()) >= 10:
         H.append(hallazgo("AN12", "horario", "canal", "vistas medianas por franja (acumuladas y por día de vida): " + ", ".join(
             "%s %d · %s (n=%d)" % (f, mediana([a for a, _ in v]), por_dia(mediana([b for _, b in v])), len(v)) for f, v in franjas.items())))
-    return H, {"hold3": base3, "hold1": base1, "piezas": len(R)}
+    return H, {"hold3": base3, "hold1": base1, "hold10": base10, "tercio10": tercio10, "piezas": len(R)}
 
 
 def cmd_diagnostico(a):
@@ -1046,8 +1066,9 @@ def cmd_diagnostico(a):
     if a.json:
         print(json.dumps({"base": base, "hallazgos": H}, ensure_ascii=False, indent=2))
     else:
-        print("[diagnóstico] %d piezas vinculadas · hold 3 s mediano %s · hold 1 s %s" % (
-            base["piezas"], "%.0f%%" % (base["hold3"] * 100) if base["hold3"] else "—", "%.0f%%" % (base["hold1"] * 100) if base["hold1"] else "—"))
+        print("[diagnóstico] %d piezas vinculadas · hold 3 s mediano %s · hold 1 s %s · hold 10 s %s (tercio inferior: bajo %s)" % (
+            base["piezas"], pct(base["hold3"]) if base["hold3"] else "—", pct(base["hold1"]) if base["hold1"] else "—",
+            pct(base.get("hold10")), pct(base.get("tercio10"))))
         for h in H:
             print("%-4s %-11s %-48s %s" % (h["codigo"], h["area"], h["pieza"][:48], h["evidencia"]))
     if a.mejoras:
@@ -1106,6 +1127,16 @@ def categoria(p, por):
     return [p["flujo"]]
 
 
+def tramo_escena2(p, dur_pub=None):
+    """El tramo de TRAMOS_ESCENA2 de la escena 2 de la pieza (la que sigue al gancho), con sus segundos medidos si los
+    hay; None si la pieza no tiene tres escenas o la segunda ya es el cierre."""
+    esc = escenas_de(p, dur_pub)[0]
+    if len(esc) < 3 or esc[1].get("tipo") == "cierre":
+        return None
+    d = esc[1]["t1"] - esc[1]["t0"]
+    return TRAMOS_ESCENA2[0 if d < 6 else 1 if d < 8 else 2 if d <= 10 else 3]
+
+
 def tramo_duracion(d):
     """El tramo de TRAMOS_DURACION de una duración en segundos: < 35 · 35–70 (35 ≤ d < 70) · 70–120 (70 ≤ d ≤ 120) ·
     120–180 (≤ 180) · 180–360 (≤ 360: una parte de serie larga) · > 360 (el video completo de YouTube)."""
@@ -1121,14 +1152,15 @@ def rendimiento(por="familia", M=None):
     for k, r in R.items():
         tk, yt = r["pubs"].get("tiktok"), r["pubs"].get("youtube")
         h3 = (ultimo(tk).get("hold") or {}).get("3") if tk else None
+        h10 = (ultimo(tk).get("hold") or {}).get("10") if tk else None
         avg = ultimo(tk).get("avg_s") if tk else None
         vis = ultimo(tk).get("views") if tk else None
         vy = ultimo(yt).get("viewed_pct") if yt else None
-        for c in categoria(r["p"], por):
+        for c in ([tramo_escena2(r["p"], (tk or {}).get("duracion_s"))] if por == "escena2" else categoria(r["p"], por)):
             if c:
-                tabla.setdefault(c, []).append({"h3": h3, "avg": avg, "views": vis, "vpd": vistas_dia(tk) if tk else None,
+                tabla.setdefault(c, []).append({"h3": h3, "h10": h10, "avg": avg, "views": vis, "vpd": vistas_dia(tk) if tk else None,
                                                 "dias": dias_de_vida(tk) if tk else None, "yt": vy, "pieza": r["p"]["slug"]})
-    return {c: {"n": len(xs), "hold3": mediana([x["h3"] for x in xs]), "avg_s": mediana([x["avg"] for x in xs]),
+    return {c: {"n": len(xs), "hold3": mediana([x["h3"] for x in xs]), "hold10": mediana([x["h10"] for x in xs]), "avg_s": mediana([x["avg"] for x in xs]),
                 "views": mediana([x["views"] for x in xs]), "views_dia": mediana([x["vpd"] for x in xs]),
                 "dias": mediana([x["dias"] for x in xs]), "yt_visto": mediana([x["yt"] for x in xs]),
                 "piezas": [x["pieza"] for x in xs]} for c, xs in tabla.items()}
@@ -1145,11 +1177,13 @@ def rendimiento_plataforma(M=None):
             dur = x.get("duracion_s") or r["p"].get("duracion_s")
             tabla.setdefault(pl, []).append({"views": s.get("views"), "vpd": vistas_dia(x), "dias": dias_de_vida(x), "avg": s.get("avg_s"),
                                              "rel": s["avg_s"] / dur if s.get("avg_s") and dur else None,
-                                             "comp": s.get("completion"), "h3": (s.get("hold") or {}).get("3"), "pieza": r["p"]["slug"]})
+                                             "comp": s.get("completion"), "h3": (s.get("hold") or {}).get("3"),
+                                             "h10": (s.get("hold") or {}).get("10"), "pieza": r["p"]["slug"]})
     return {pl: {"n": len(xs), "views": mediana([x["views"] for x in xs]), "views_dia": mediana([x["vpd"] for x in xs]),
                  "dias": mediana([x["dias"] for x in xs]), "avg_s": mediana([x["avg"] for x in xs]),
                  "avg_rel": mediana([x["rel"] for x in xs]), "completion": mediana([x["comp"] for x in xs]),
-                 "hold3": mediana([x["h3"] for x in xs]), "piezas": [x["pieza"] for x in xs]} for pl, xs in tabla.items()}
+                 "hold3": mediana([x["h3"] for x in xs]), "hold10": mediana([x["h10"] for x in xs]),
+                 "piezas": [x["pieza"] for x in xs]} for pl, xs in tabla.items()}
 
 
 def estilos_facebook():
@@ -1201,16 +1235,19 @@ def lineas_rendimiento(pors=("familia", "visual")):
             continue
         base = mediana([v["hold3"] for v in t.values()])
         filas = sorted(t.items(), key=lambda kv: -(kv[1]["hold3"] or 0))
-        out.append("- Por %s (TikTok: retención a 3 s · tiempo medio · vistas medianas acumuladas y, entre paréntesis, por día "
+        out.append("- Por %s (TikTok: retención a 3 s → a 10 s · tiempo medio · vistas medianas acumuladas y, entre paréntesis, por día "
                    "de vida; YouTube: «visto»): %s" % (por, " · ".join(
-            "%s %s · %.0f s · %s (%s) · YT %s (n=%d)%s" % (c, pct(v["hold3"]), v["avg_s"] or 0, int(v["views"] or 0), por_dia(v.get("views_dia")),
-                                                         pct(v["yt_visto"]), v["n"],
+            "%s %s → %s · %.0f s · %s (%s) · YT %s (n=%d)%s" % (c, pct(v["hold3"]), pct(v.get("hold10")), v["avg_s"] or 0, int(v["views"] or 0),
+                                                              por_dia(v.get("views_dia")), pct(v["yt_visto"]), v["n"],
                                                          " ▼" if base and v["hold3"] is not None and v["hold3"] < 0.8 * base and v["n"] >= 2 else "")
             for c, v in filas)))
     if out:
         out.append("- ▼ = por debajo de 0.8× la mediana con n ≥ 2: si eliges esa categoría, el `por_que` explica qué la hace distinta "
                    "esta vez. Lo que más retiene en esta cuenta: un sujeto que se reconoce (marca, persona, lugar, objeto) y "
                    "un vacío que abre una pregunta (R14).")
+        out.append("- La retención a 10 s es la que mejor acompaña a las vistas (2026-12-11, 67 piezas: bajo 35 % → 4,173 vistas "
+                   "medianas; sobre 42 % → 39,000): entre los 3 y los 10 s se pierden 21 puntos. La escena 2 dura ≤ 8 s, trae algo "
+                   "nuevo a la pantalla y no contesta todavía la pregunta de la promesa (P5, P7).")
     return out or ["- (métricas sin piezas vinculadas todavía)"]
 
 
@@ -1263,25 +1300,26 @@ def cmd_rendimiento(a):
             return 0
         print("Columnas (medianas de las publicaciones vinculadas de cada plataforma): vistas = acumuladas a la captura · "
               "vistas/día = vistas ÷ días entre la publicación y la captura (mínimo 1) · edad = esos días · avg = tiempo medio · "
-              "avg/dur = tiempo medio ÷ duración · completado · hold3 = retención a 3 s (solo con curva: TikTok)")
+              "avg/dur = tiempo medio ÷ duración · completado · hold3 y hold10 = retención a 3 y a 10 s (solo con curva: TikTok)")
         for pl, v in sorted(t.items(), key=lambda kv: -(kv[1]["views_dia"] or 0)):
-            print("%-10s n=%-2d vistas %7d  vistas/día %6s  edad %4s d  avg %7s  avg/dur %-5s completado %-5s hold3 %-5s" % (
+            print("%-10s n=%-2d vistas %7d  vistas/día %6s  edad %4s d  avg %7s  avg/dur %-5s completado %-5s hold3 %-5s hold10 %-5s" % (
                 pl, v["n"], int(v["views"] or 0), "%d" % round(v["views_dia"]) if v["views_dia"] is not None else "—",
                 "%d" % v["dias"] if v["dias"] is not None else "—", "%.1f s" % v["avg_s"] if v["avg_s"] is not None else "—",
-                pct(v["avg_rel"]), pct(v["completion"]), pct(v["hold3"])))
+                pct(v["avg_rel"]), pct(v["completion"]), pct(v["hold3"]), pct(v.get("hold10"))))
         return 0
     if a.md:
         print("\n".join(lineas_rendimiento((a.por,))))
         return 0
     t = rendimiento(a.por)
     if t:
-        print("Columnas (medianas por categoría; TikTok salvo la última): hold3 = retención a 3 s · avg = tiempo medio · "
+        print("Columnas (medianas por categoría; TikTok salvo la última): hold3 y hold10 = retención a 3 y a 10 s · avg = tiempo medio · "
               "vistas = acumuladas a la captura · vistas/día = vistas ÷ días entre la publicación y la captura (mínimo 1; lo "
               "que compara piezas de distinta edad) · edad = esos días · YT visto = «se quedaron viendo» en YouTube")
-    orden = (lambda kv: TRAMOS_DURACION.index(kv[0])) if a.por == "duracion" else (lambda kv: -(kv[1]["hold3"] or 0))
+    orden = ((lambda kv: TRAMOS_DURACION.index(kv[0])) if a.por == "duracion" else (lambda kv: TRAMOS_ESCENA2.index(kv[0])) if a.por == "escena2"
+             else (lambda kv: -(kv[1]["hold3"] or 0)))
     for c, v in sorted(t.items(), key=orden):
-        print("%-14s n=%-2d hold3 %-5s avg %5.1f s  vistas %7d  vistas/día %6s  edad %4s d  YT visto %-5s  %s" % (
-            c, v["n"], pct(v["hold3"]), v["avg_s"] or 0, int(v["views"] or 0),
+        print("%-14s n=%-2d hold3 %-5s hold10 %-5s avg %5.1f s  vistas %7d  vistas/día %6s  edad %4s d  YT visto %-5s  %s" % (
+            c, v["n"], pct(v["hold3"]), pct(v.get("hold10")), v["avg_s"] or 0, int(v["views"] or 0),
             "%d" % round(v["views_dia"]) if v["views_dia"] is not None else "—", "%d" % v["dias"] if v["dias"] is not None else "—",
             pct(v["yt_visto"]), ", ".join(v["piezas"])[:80]))
     return 0
@@ -1378,7 +1416,7 @@ def main():
     s.add_argument("--json", action="store_true")
     s = sub.add_parser("rendimiento")
     s.add_argument("--por", choices=("familia", "visual", "cierre", "animacion", "flujo", "estilo_fb", "parte", "duracion", "promesa",
-                                     "plataforma") + DIM_3D, default="familia")
+                                     "plataforma", "escena2") + DIM_3D, default="familia")
     s.add_argument("--md", action="store_true")
     a = ap.parse_args()
     if a.metricas:
