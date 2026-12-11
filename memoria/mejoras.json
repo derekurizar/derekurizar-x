@@ -9579,6 +9579,61 @@
       "problema": "Resto de m797: `guion --check` estima la voz del gancho con caracteres ÷ CPS y en /serie un estimado de 6.0 s salió en 7.2 s con la voz real; no se pudo calibrar porque en disco no queda ninguna sesión de mesa con voz real (solo de /video-3d, donde el gancho real sale 8 % más corto que el estimado).",
       "propuesta": "En la próxima /historia o /serie con voz real, guardar el par estimado/real del gancho (memoria/costos.json) y, con 5 o más, calibrar el estimador del gancho de la mesa.",
       "estado": "pendiente"
+    },
+    {
+      "id": "m848",
+      "fecha": "2026-12-11",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-11-migrante-san-marcos-ruta-norte",
+      "area": "gate c3d17",
+      "archivo": "scripts/video3d.py",
+      "problema": "C3D17 solo contaba `personas`/`n`: las piezas nuevas trailerhacinado y trenbestia dibujan su gente con `gente`/`gente_techo` y valían 0; bloqueaba el guion en Chiapas y Texas",
+      "propuesta": "Contar `gente` y `gente_techo` cuando la ficha declara gente (aplicado en la corrida con permiso del usuario); que el contrato del constructor diga que una pieza con gente use `personas` o declare su parámetro de gente",
+      "estado": "hecha"
+    },
+    {
+      "id": "m849",
+      "fecha": "2026-12-11",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-11-migrante-san-marcos-ruta-norte",
+      "area": "voz · descargar --urls",
+      "archivo": "scripts/video.py",
+      "problema": "whisper reconoció la secuencia de San Antonio solo al 71 % (cifras dichas en palabras vs. dígitos oídos) y descargar --urls la rechazó; además los créditos por --urls se estiman por caracteres (2,222 frente a 1,271 reales)",
+      "propuesta": "Normalizar números a palabras antes de comparar lo oído con la locución, y tomar price.credits cuando el estado llega al chat (aceptar --creditos por URL) para no tener que rehacer con --nodos",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m850",
+      "fecha": "2026-12-11",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-11-migrante-san-marcos-ruta-norte",
+      "area": "nucleo · motor.js",
+      "archivo": "video/maqueta/motor.js",
+      "problema": "El constructor no pudo: pose acostado/agarrado en migrante; _lugares de una pieza movida por un evento fase no la siguen; ctx.fase no da el segundo en que empezó el evento (trailerhacinado usa detener_t analítico)",
+      "propuesta": "ctx.faseDesde(pieza, nombre) con inicio y duración; que con_eventos recalcule los lugares publicados de piezas móviles; poses acostado y agarrado en el objeto migrante",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m851",
+      "fecha": "2026-12-11",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-11-migrante-san-marcos-ruta-norte",
+      "area": "camara · objetos del entorno",
+      "archivo": "scripts/maqueta3d.py",
+      "problema": "En trailer-texas un auto del patio_autos quedó pegado a la cámara y tapó medio cuadro en el pago; ningún gate M3D lo vio, solo la hoja de cuadros del mp4",
+      "propuesta": "Un gate M3D que avise cuando un objeto con volumen ocupa > 25 % del cuadro a menos de N m de la cámara (oclusión de primer plano)",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m852",
+      "fecha": "2026-12-11",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-11-migrante-san-marcos-ruta-norte",
+      "area": "cierre de una sola fuente",
+      "archivo": "referencias/roles/video3d-director/cierres.md",
+      "problema": "El cierre c1 usa 6,718 retornados de San Marcos (una_fuente, Emisoras Unidas) cuando otro eje trae cortes del IGM que no cuadran (6,043 y 53,272 totales)",
+      "propuesta": "Que cierres.md marque en la opción cuándo la cifra del cierre es una_fuente con cortes en conflicto en otro eje, para que el usuario lo sepa al elegir",
+      "estado": "pendiente"
     }
   ]
 }

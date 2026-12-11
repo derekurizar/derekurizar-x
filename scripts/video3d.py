@@ -667,6 +667,8 @@ def revisar_escenas(g, MUNDOS, trabajo):
                     P = fp.get("parametros") or {}
                     if "personas" not in P and "n" in P and pz.get("objeto", "persona") == "persona":   # el pueblo de 100: dibuja n
                         gente += int(pz.get("n", (P["n"] or {}).get("defecto", 1)) or 0)
+                    elif "personas" not in P and ("gente" in P or "gente_techo" in P):   # piezas que dibujan su gente (trailerhacinado, trenbestia)
+                        gente += sum(int(pz.get(k, (P.get(k) or {}).get("defecto", 0)) or 0) for k in ("gente", "gente_techo") if k in P)
                     else:
                         gente += int(pz.get("personas", (P.get("personas") or {}).get("defecto", 1)) or 0)
         if esc["quien"].strip().lower() not in NADIE and gente < 2:

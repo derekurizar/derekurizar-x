@@ -1,7 +1,7 @@
 {
  "tipo": "orillabalsas",
  "clase": "pieza",
- "cuando": "cruce de un río fronterizo sin puente: río café, balsas de tablas sobre dos cámaras de llanta, gente con mochila que cruza y sube la orilla",
+ "cuando": "río fronterizo sin puente: balsas de tablas sobre cámaras de llanta que un balsero impulsa (vara o remo), gente con mochila que cruza y sube la orilla",
  "parametros": {
   "lugar": {
    "tipo": "lugar",
@@ -69,10 +69,11 @@
    "requerido": false,
    "valores": [
     "vara",
-    "a_pie"
+    "a_pie",
+    "remo"
    ],
    "defecto": "vara",
-   "descripcion": "cómo empuja el balsero: vara = de pie atrás, clava una vara en el fondo y empuja; a_pie = en el agua a la cintura, empujando por detrás. Ninguna de las dos afirma cómo se hace en un lugar real"
+   "descripcion": "cómo empuja el balsero: vara = de pie atrás, clava una vara en el fondo y empuja; a_pie = en el agua a la cintura, empujando por detrás; remo = de pie atrás con un remo largo de pala que entra al agua por un costado en paladas (barre de adelante hacia atrás, sale y vuelve por el aire), sin tocar el fondo. Ninguna afirma cómo se hace en un lugar real"
   },
   "gente_orilla": {
    "tipo": "entero",
@@ -137,7 +138,7 @@
   "balsas": 3,
   "por_balsa": 3,
   "balseros": true,
-  "impulso": "vara",
+  "impulso": "remo",
   "gente_orilla": 4,
   "vendedores": 2,
   "ciclo_s": 14,
@@ -150,15 +151,16 @@
   "cañas y zacate alto en el borde del agua, matas, la franja de monte y árboles tierra adentro",
   "las balsas: ocho tablas a lo largo sobre travesaños amarrados con soga a dos cámaras de llanta negras que asoman por puntas y lados, con sacos de asiento y bultos atrás",
   "la estela de cada balsa: dos brazos cortos y curvos detrás, espuma en la popa y una ola chica en la proa",
-  "el balsero con su vara clavada en el fondo (o a pie en el agua empujando)",
+  "el balsero de pie con su vara clavada en el fondo, con un remo largo de pala que entra al agua en paladas por el costado (o a pie en el agua empujando)",
   "gente con mochila que espera en la salida, baja a la balsa, cruza sentada, baja en la llegada y sube por el sendero al monte",
   "los senderos pisoteados de cada embarcadero y el camino que entra al monte en las dos orillas",
   "pilas de bultos: sacos, fardos envueltos en nylon con su amarra y cajas",
   "el toldo de lona con sus vientos, la mesa con mercancía genérica, hielera y bancos, y los vendedores",
   "palos de amarre en cada embarcadero y un farol de palo en cada orilla",
-  "de noche: el foco del toldo y los faroles, con su charco de luz y su reflejo en el agua"
+  "de noche: el foco del toldo y los faroles, con su charco de luz y su reflejo en el agua",
+  "con remo: la salpicadura de espuma donde la pala entra y sale del agua"
  ],
- "animado": "las balsas cruzan con su estela corta y curva, atracan y vuelven vacías, el balsero clava la vara y empuja (o camina en el agua) y cruza la cubierta en cada orilla, la gente baja a la balsa, cruza sentada, desembarca y sube por el sendero hasta perderse en el monte, la gente de la orilla anda, las vetas curvas de la corriente bajan serpenteando y las balsas se mecen",
+ "animado": "las balsas cruzan con su estela corta y curva, atracan y vuelven vacías, el balsero clava la vara y empuja, rema de pie con paladas del remo largo que salpican al entrar y salir (o camina en el agua) y cruza la cubierta en cada orilla, la gente baja a la balsa, cruza sentada, desembarca y sube por el sendero hasta perderse en el monte, la gente de la orilla anda, las vetas curvas de la corriente bajan serpenteando y las balsas se mecen",
  "gente": true,
  "poses": [
   "sentado",

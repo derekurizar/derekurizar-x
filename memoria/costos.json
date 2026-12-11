@@ -12059,6 +12059,173 @@
       "entrega": "videos3d/2026-12-09-petroleo-gasolina",
       "minutos_pieza": 120.6,
       "registrado": "2026-12-09"
+    },
+    {
+      "pieza": "video3d-migrante-san-marcos-ruta-norte",
+      "flujo": "video3d",
+      "run": "sesion-06222ca9-migrante-san-marcos-ruta-norte",
+      "workflow": "sesion",
+      "fecha": "2026-12-10",
+      "inicio": "2026-12-11T05:10:59.897000+00:00",
+      "fin": "2026-12-11T05:23:50.686000+00:00",
+      "minutos": 12.8,
+      "minutos_activos": 12.8,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 428,
+        "output": 205956,
+        "cache_read": 17743051,
+        "cache_create": 770364,
+        "total": 18719799
+      },
+      "herramientas": 266,
+      "pico_alto": 1,
+      "por_rol": {
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 10720728,
+          "salida": 106255,
+          "minutos": 16.6
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 7999071,
+          "salida": 99701,
+          "minutos": 16.8
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 18719799,
+          "salida": 205956
+        }
+      },
+      "minutos_producir": 17.3,
+      "entrega": "videos3d/2026-12-11-migrante-san-marcos-ruta-norte",
+      "minutos_pieza": 163.6,
+      "registrado": "2026-12-11"
+    },
+    {
+      "pieza": "video3d-migrante-san-marcos-ruta-norte",
+      "flujo": "video3d",
+      "run": "wf_cda34bd0-2df",
+      "workflow": "video3d",
+      "fecha": "2026-12-10",
+      "inicio": "2026-12-11T05:23:59.795000+00:00",
+      "fin": "2026-12-11T07:03:35.606000+00:00",
+      "minutos": 99.6,
+      "minutos_activos": 87.8,
+      "agentes": 21,
+      "completados": 21,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 864,
+        "output": 453563,
+        "cache_read": 40464535,
+        "cache_create": 2197411,
+        "total": 43116373
+      },
+      "herramientas": 488,
+      "pico_alto": 4,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 9,
+          "tokens": 26335860,
+          "salida": 209202,
+          "minutos": 62.3
+        },
+        "historia-verificador": {
+          "agentes": 6,
+          "tokens": 5429871,
+          "salida": 73545,
+          "minutos": 12.2
+        },
+        "maqueta-constructor": {
+          "agentes": 3,
+          "tokens": 8925764,
+          "salida": 136651,
+          "minutos": 23.3
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2424878,
+          "salida": 34165,
+          "minutos": 5.7
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 15,
+          "tokens": 37686502,
+          "salida": 380018
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 5429871,
+          "salida": 73545
+        }
+      },
+      "minutos_producir": 17.3,
+      "entrega": "videos3d/2026-12-11-migrante-san-marcos-ruta-norte",
+      "minutos_pieza": 163.6,
+      "registrado": "2026-12-11"
+    },
+    {
+      "pieza": "video3d-migrante-san-marcos-ruta-norte",
+      "flujo": "video3d",
+      "run": "wf_478aff60-3f9",
+      "workflow": "video3d",
+      "fecha": "2026-12-11",
+      "inicio": "2026-12-11T07:28:49.175000+00:00",
+      "fin": "2026-12-11T07:49:13.804000+00:00",
+      "minutos": 20.4,
+      "minutos_activos": 20.4,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 174,
+        "output": 47866,
+        "cache_read": 5234264,
+        "cache_create": 442017,
+        "total": 5724321
+      },
+      "herramientas": 104,
+      "pico_alto": 0,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 3,
+          "tokens": 2521267,
+          "salida": 14265,
+          "minutos": 11.4
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 1515184,
+          "salida": 16086,
+          "minutos": 5.5
+        },
+        "maqueta-constructor": {
+          "agentes": 1,
+          "tokens": 1687870,
+          "salida": 17515,
+          "minutos": 3.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 6,
+          "tokens": 5724321,
+          "salida": 47866
+        }
+      },
+      "minutos_producir": 17.3,
+      "entrega": "videos3d/2026-12-11-migrante-san-marcos-ruta-norte",
+      "minutos_pieza": 163.6,
+      "registrado": "2026-12-11"
     }
   ]
 }

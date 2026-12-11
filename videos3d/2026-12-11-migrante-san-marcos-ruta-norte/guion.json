@@ -1,0 +1,2359 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "trailer-chiapas",
+      "secuencia": 1,
+      "protagonista": "trailer",
+      "texto": "Así cruzan México muchos migrantes de Guatemala: hacinados en un remolque cerrado.",
+      "titular": {
+        "kicker": "CHIAPAS, MÉXICO · ESQUEMA",
+        "texto": "Hacinados en un remolque cerrado"
+      },
+      "camara": [
+        {
+          "mira": "trailer.remolque",
+          "azimut": 140,
+          "elevacion": 10,
+          "dist_m": 15
+        },
+        {
+          "al": "fin",
+          "mira": "trailer.remolque",
+          "azimut": 125,
+          "elevacion": 12,
+          "dist_m": 14
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "trailer",
+          "nombre": "corte",
+          "de": 0,
+          "a": 1,
+          "sfx": "crujido"
+        },
+        {
+          "t": 0,
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "trailer"
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "hechos": [
+        "ruta-h27",
+        "visual-trailer-chiapas-h01"
+      ]
+    },
+    {
+      "n": 2,
+      "mundo": "trailer-chiapas",
+      "texto": "En diciembre de 2021, uno así volcó en Chiapas: murieron 56, y 37 de los identificados eran de Guatemala. ¿Y cuántos de San Marcos acaban en un remolque así?",
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 1,
+      "hechos": [
+        "ruta-h25",
+        "ruta-h36",
+        "ruta-h26"
+      ],
+      "camara": [
+        {
+          "dice": "murieron 56",
+          "mira": "trailer.remolque",
+          "azimut": 110,
+          "elevacion": 14,
+          "dist_m": 16
+        },
+        {
+          "dice": "¿Y cuántos de San Marcos",
+          "mira": "trailer.cabina",
+          "azimut": 70,
+          "elevacion": 12,
+          "dist_m": 15
+        },
+        {
+          "al": "fin",
+          "mira": "trailer.remolque",
+          "azimut": 60,
+          "elevacion": 12,
+          "dist_m": 16
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2021",
+          "valor": "2021",
+          "rotulo": "Chiapas, diciembre",
+          "cifra": "anio-2021",
+          "fuente": "CBS News",
+          "hasta_dice": "murieron 56"
+        },
+        {
+          "dice": "murieron 56",
+          "valor": "56",
+          "rotulo": "muertos",
+          "cifra": "ruta-c47",
+          "hasta_dice": "37 de los identificados"
+        },
+        {
+          "dice": "37 de los identificados",
+          "valor": "37",
+          "rotulo": "de los identificados eran de Guatemala",
+          "cifra": "ruta-c28",
+          "fuente": "FGR, vía Prensa Libre (EFE)"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "mundo": "aldea",
+      "texto": "El viaje empieza en una aldea de San Marcos, donde más de la mitad de la gente es pobre: el 53.7 %.",
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 2,
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "hechos": [
+        "expulsion-h11"
+      ],
+      "camara": [
+        {
+          "mira": "sierra.aldea-1",
+          "azimut": 200,
+          "elevacion": 40,
+          "dist_m": 300
+        },
+        {
+          "al": "fin",
+          "mira": "sierra.aldea-1",
+          "azimut": 215,
+          "elevacion": 30,
+          "dist_m": 160
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "sierra.aldea-1",
+          "texto": "Una aldea del altiplano",
+          "sub": "Esquema",
+          "hasta_dice": "53.7"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "53.7",
+          "valor": "53.7 %",
+          "rotulo": "de la gente de San Marcos es pobre",
+          "cifra": "expulsion-c01",
+          "dura": 3.6
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "mundo": "aldea",
+      "texto": "Y más de la mitad de sus niños pequeños, el 54.8 %, tenía desnutrición crónica.",
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 2,
+      "hechos": [
+        "expulsion-h12"
+      ],
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "sierra.aldea-1",
+          "azimut": 190,
+          "elevacion": 14,
+          "dist_m": 50
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "niños pequeños",
+          "dura": 3,
+          "tipo": "pulso",
+          "sobre": [
+            "sierra.aldea-1"
+          ],
+          "radio_m": 6
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "54.8",
+          "valor": "54.8 %",
+          "rotulo": "de los niños menores de 5, con desnutrición crónica (2014-2015)",
+          "cifra": "expulsion-c04"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "mundo": "aldea",
+      "texto": "El salario mínimo del campo, al mes, apenas pasa lo que cuesta la canasta básica de comida.",
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 2,
+      "hechos": [
+        "expulsion-h13"
+      ],
+      "camara": [
+        {
+          "dice": "apenas pasa",
+          "mira": "sierra.aldea-1",
+          "azimut": 195,
+          "elevacion": 28,
+          "dist_m": 50
+        },
+        {
+          "al": "fin",
+          "mira": "sierra.aldea-1",
+          "azimut": 180,
+          "elevacion": 28,
+          "dist_m": 55
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "El salario mínimo",
+          "valor": "Q3,875.89",
+          "rotulo": "salario mínimo agrícola al mes",
+          "cifra": "expulsion-c15",
+          "hasta_dice": "la canasta básica"
+        },
+        {
+          "dice": "la canasta básica",
+          "valor": "Q3,424.30",
+          "rotulo": "canasta básica de comida rural",
+          "cifra": "expulsion-c16",
+          "dura": 2.6
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "mundo": "aldea",
+      "texto": "En Comitancillo, un concejal lo resumió: «no hay oportunidad de empleo».",
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 2,
+      "hechos": [
+        "expulsion-h20"
+      ],
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "sierra.aldea-1",
+          "azimut": 185,
+          "elevacion": 34,
+          "dist_m": 100
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "un concejal",
+          "lugar": "sierra.aldea-1",
+          "texto": "«No hay oportunidad de empleo»",
+          "sub": "Concejal municipal, 2021",
+          "alto": 40
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "mundo": "aldea",
+      "texto": "Con coyote, el viaje cuesta de 125,000 a 150,000 quetzales.",
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 2,
+      "hechos": [
+        "expulsion-h15"
+      ],
+      "camara": [
+        {
+          "al": "fin",
+          "mira": {
+            "actor": "el-migrante"
+          },
+          "azimut": 170,
+          "elevacion": 24,
+          "dist_m": 32,
+          "mira_lev_m": 0.9
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Con coyote",
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "el-migrante",
+          "sfx": "whoosh"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "el viaje cuesta",
+          "valor": "Q125,000",
+          "rotulo": "el viaje con coyote, desde",
+          "cifra": "expulsion-c17",
+          "hasta_dice": "150,000"
+        },
+        {
+          "dice": "150,000",
+          "valor": "Q150,000",
+          "rotulo": "el viaje con coyote, hasta",
+          "cifra": "expulsion-c25",
+          "dura": 2.6
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "mundo": "aldea",
+      "texto": "La mayoría pide prestado, y la garantía es la escritura del terreno o de la casa.",
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 2,
+      "hechos": [
+        "expulsion-h16",
+        "expulsion-h17"
+      ],
+      "camara": [
+        {
+          "dice": "la garantía",
+          "mira": "sierra.aldea-1",
+          "azimut": 165,
+          "elevacion": 30,
+          "dist_m": 60
+        },
+        {
+          "al": "fin",
+          "mira": "sierra.aldea-1",
+          "azimut": 155,
+          "elevacion": 40,
+          "dist_m": 170
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "la garantía",
+          "dura": 3,
+          "tipo": "pulso",
+          "sobre": [
+            "sierra.aldea-1"
+          ],
+          "radio_m": 12
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "la escritura",
+          "lugar": "sierra.aldea-1",
+          "texto": "La casa, en garantía",
+          "alto": 14
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "mundo": "ubicacion",
+      "texto": "San Marcos queda a 49 kilómetros en línea recta de Tecún Umán, en la frontera con México.",
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 3,
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "hechos": [
+        "expulsion-h01"
+      ],
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78
+        },
+        {
+          "dice": "49 kilómetros",
+          "mira": [
+            -91.9,
+            14.9
+          ],
+          "dist_km": 480,
+          "azimut": 0,
+          "elevacion": 70,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -92.05,
+            14.55
+          ],
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 62
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "San Marcos",
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt12"
+          ],
+          "sfx": "pulso"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "San Marcos",
+          "lugar": "ubicacion.gt12",
+          "texto": "San Marcos",
+          "hasta_dice": "en línea recta"
+        },
+        {
+          "dice": "en línea recta",
+          "lugar": "ciudad-tecun-uman",
+          "texto": "Ciudad Tecún Umán",
+          "sub": "Frontera con México"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "49 kilómetros",
+          "valor": "49 km",
+          "rotulo": "en línea recta",
+          "cifra": "ruta-c42",
+          "fuente": "OpenStreetMap"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "mundo": "suchiate",
+      "texto": "Ahí la primera frontera es un río: el Suchiate, entre Tecún Umán y Ciudad Hidalgo.",
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 3,
+      "transicion": "oscuro",
+      "hechos": [
+        "expulsion-h02"
+      ],
+      "camara": [
+        {
+          "mira": "cruce.rio",
+          "azimut": 200,
+          "elevacion": 30,
+          "dist_m": 160
+        },
+        {
+          "al": "fin",
+          "mira": "cruce.rio",
+          "dist_m": 170.0,
+          "azimut": 215,
+          "elevacion": 24
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "cruce.rio",
+          "texto": "Río Suchiate",
+          "sub": "De noche · Esquema",
+          "hasta_dice": "Tecún Umán"
+        },
+        {
+          "dice": "Tecún Umán",
+          "lugar": "cruce.salida",
+          "texto": "Orilla de Guatemala",
+          "alto": 190
+        },
+        {
+          "dice": "Ciudad Hidalgo",
+          "lugar": "cruce.llegada",
+          "texto": "Orilla de México",
+          "dura": 1.8
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "mundo": "suchiate",
+      "texto": "Se cruza en balsas de cámaras de llanta y tablas que empuja un lanchero con un remo.",
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 3,
+      "hechos": [
+        "ruta-h01",
+        "visual-suchiate-h02"
+      ],
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "cruce.rio",
+          "azimut": 225,
+          "elevacion": 24,
+          "dist_m": 38
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "mundo": "suchiate",
+      "texto": "Muchos cruzan de noche, por miedo a los retenes de la carretera a Tapachula.",
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 3,
+      "hechos": [
+        "ruta-h03"
+      ],
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "cruce.llegada",
+          "azimut": 250,
+          "elevacion": 36,
+          "dist_m": 70
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "mundo": "mapa-sur",
+      "texto": "Desde el río, la frontera de Texas queda a 1,421 kilómetros en línea recta.",
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 4,
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "camara": [
+        {
+          "mira": [
+            -95.2,
+            20.4
+          ],
+          "dist_km": 1600,
+          "azimut": 0,
+          "elevacion": 80
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -97.9,
+            25.0
+          ],
+          "dist_km": 1400,
+          "azimut": 0,
+          "elevacion": 80
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "la frontera de Texas",
+          "dur": 3.0,
+          "tipo": "trazar",
+          "trazo": "recta",
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "1,421 kilómetros",
+          "lugar": "reynosa",
+          "texto": "Reynosa",
+          "sub": "Frente a Texas",
+          "alto": 8
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "1,421 kilómetros",
+          "valor": "1,421 km",
+          "rotulo": "en línea recta",
+          "cifra": "ruta-c36",
+          "fuente": "OpenStreetMap"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "mundo": "mapa-sur",
+      "texto": "El primer tramo lo marcaba un cartel en un albergue de Tapachula: Arriaga e Ixtepec.",
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 4,
+      "hechos": [
+        "ruta-h07"
+      ],
+      "camara": [
+        {
+          "dice": "en un albergue",
+          "mira": [
+            -93.3,
+            15.7
+          ],
+          "dist_km": 760,
+          "azimut": 0,
+          "elevacion": 68
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -93.5,
+            15.9
+          ],
+          "dist_km": 740,
+          "azimut": 0,
+          "elevacion": 66
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Tapachula",
+          "hasta_dice": "Ixtepec",
+          "tipo": "trazar",
+          "trazo": "tramo-sur",
+          "sfx": "tic"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Tapachula",
+          "lugar": "tapachula",
+          "texto": "Tapachula"
+        },
+        {
+          "dice": "Arriaga",
+          "lugar": "arriaga",
+          "texto": "Arriaga"
+        },
+        {
+          "dice": "Arriaga",
+          "lugar": "ixtepec",
+          "texto": "Ixtepec"
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "mundo": "bestia",
+      "texto": "Ahí esperaba La Bestia, el tren de carga: de Arriaga a Ixtepec tardaba hasta 14 horas.",
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 5,
+      "transicion": "oscuro",
+      "hechos": [
+        "ruta-h09"
+      ],
+      "camara": [
+        {
+          "mira": "tren.techo",
+          "azimut": 325,
+          "elevacion": 18,
+          "dist_m": 55
+        },
+        {
+          "al": "fin",
+          "mira": "tren.techo",
+          "azimut": 335,
+          "elevacion": 16,
+          "dist_m": 42
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "La Bestia",
+          "dur": 10,
+          "tipo": "fase",
+          "pieza": "tren",
+          "nombre": "avanzar",
+          "de": 0,
+          "a": 1,
+          "sfx": "grave"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "tren.techo",
+          "texto": "La Bestia",
+          "sub": "Tren de carga · Esquema",
+          "alto": 10,
+          "hasta_dice": "14 horas"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "de Arriaga a Ixtepec",
+          "valor": "14 h",
+          "rotulo": "hasta, de Arriaga a Ixtepec",
+          "cifra": "ruta-c08",
+          "fuente": "El Financiero",
+          "dura": 3.0
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "mundo": "bestia",
+      "texto": "Se viajaba en el techo, y en Ixtepec el tren no tenía horario: a veces pasaban días.",
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 5,
+      "hechos": [
+        "ruta-h10"
+      ],
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "tren.techo",
+          "azimut": 285,
+          "elevacion": 40,
+          "dist_m": 110
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "en el techo",
+          "dura": 3,
+          "tipo": "pulso",
+          "sobre": [
+            "tren.techo"
+          ],
+          "radio_m": 10
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "no tenía horario",
+          "lugar": "tren.techo",
+          "texto": "Sin horario",
+          "sub": "A veces, días de espera",
+          "alto": 10,
+          "dura": 2.6
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "mundo": "mapa-norte",
+      "texto": "En 2023, un incendio en la estación migratoria de Ciudad Juárez mató a 40 migrantes; 19 eran guatemaltecos.",
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 6,
+      "hechos": [
+        "ruta-h29"
+      ],
+      "camara": [
+        {
+          "mira": "ciudad-juarez",
+          "dist_km": 900,
+          "azimut": 0,
+          "elevacion": 68
+        },
+        {
+          "al": "fin",
+          "mira": "ciudad-juarez",
+          "dist_km": 720,
+          "azimut": 0,
+          "elevacion": 66
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "Ciudad Juárez",
+          "dura": 4,
+          "tipo": "pulso",
+          "sobre": [
+            "ciudad-juarez"
+          ],
+          "radio_m": 25000
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Ciudad Juárez",
+          "lugar": "ciudad-juarez",
+          "texto": "Ciudad Juárez",
+          "sub": "Estación migratoria"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "un incendio",
+          "valor": "40",
+          "rotulo": "migrantes muertos",
+          "cifra": "ruta-c29",
+          "hasta_dice": "19 eran"
+        },
+        {
+          "dice": "19 eran",
+          "valor": "19",
+          "rotulo": "guatemaltecos",
+          "cifra": "ruta-c30",
+          "dura": 2.2
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "n": 18,
+      "mundo": "mapa-norte",
+      "texto": "Y en Camargo, Tamaulipas, en enero de 2021 aparecieron 19 cuerpos calcinados.",
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 6,
+      "hechos": [
+        "ruta-h16"
+      ],
+      "camara": [
+        {
+          "dice": "aparecieron",
+          "mira": "camargo",
+          "dist_km": 800,
+          "azimut": 0,
+          "elevacion": 66,
+          "para": true
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "aparecieron",
+          "dura": 4,
+          "tipo": "pulso",
+          "sobre": [
+            "camargo"
+          ],
+          "radio_m": 25000
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "aparecieron",
+          "lugar": "camargo",
+          "texto": "Camargo, Tamaulipas",
+          "alto": 40
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2021",
+          "valor": "2021",
+          "rotulo": "enero",
+          "cifra": "anio-2021",
+          "fuente": "CBS News",
+          "hasta_dice": "19 cuerpos"
+        },
+        {
+          "dice": "19 cuerpos",
+          "valor": "19",
+          "rotulo": "cuerpos calcinados",
+          "cifra": "ruta-c20"
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "mundo": "mapa-norte",
+      "texto": "16 eran guatemaltecos, y las autoridades sospechaban que la mayoría eran de Comitancillo.",
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 6,
+      "hechos": [
+        "ruta-h34",
+        "ruta-h20"
+      ],
+      "camara": [
+        {
+          "dice": "16 eran",
+          "mira": "camargo",
+          "dist_km": 800,
+          "azimut": 0,
+          "elevacion": 66
+        },
+        {
+          "dice": "la mayoría",
+          "mira": [
+            -91.9,
+            15.6
+          ],
+          "dist_km": 800,
+          "azimut": 0,
+          "elevacion": 66,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -91.9,
+            15.5
+          ],
+          "dist_km": 780,
+          "azimut": 0,
+          "elevacion": 66
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "la mayoría",
+          "dura": 4,
+          "tipo": "pulso",
+          "sobre": [
+            "comitancillo"
+          ],
+          "radio_m": 25000
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "de Comitancillo",
+          "lugar": "comitancillo",
+          "texto": "Comitancillo",
+          "sub": "San Marcos",
+          "alto": 60
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "16 eran",
+          "valor": "16",
+          "rotulo": "guatemaltecos",
+          "cifra": "ruta-c44",
+          "dura": 2.4
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "mundo": "desierto",
+      "texto": "En la frontera con Estados Unidos, la Patrulla Fronteriza registró 895 muertes en 2022; 95 eran guatemaltecos.",
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 7,
+      "transicion": "corte",
+      "hechos": [
+        "frontera-h15"
+      ],
+      "camara": [
+        {
+          "mira": "valla.grupo",
+          "azimut": 200,
+          "elevacion": 26,
+          "dist_m": 160
+        },
+        {
+          "al": "fin",
+          "mira": "valla.grupo",
+          "azimut": 230,
+          "elevacion": 18,
+          "dist_m": 60
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "valla.valla",
+          "texto": "Frontera México–EE. UU.",
+          "sub": "Esquema",
+          "alto": 134,
+          "hasta_dice": "895 muertes"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "registró",
+          "valor": "895",
+          "rotulo": "muertes en la frontera sur, año fiscal 2022",
+          "cifra": "frontera-c09",
+          "hasta_dice": "95 eran"
+        },
+        {
+          "dice": "95 eran",
+          "valor": "95",
+          "rotulo": "guatemaltecos",
+          "cifra": "frontera-c11",
+          "dura": 2.2
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "mundo": "desierto",
+      "texto": "Un migrante contó que su guía se perdió en el desierto: 5 días sin agua ni comida, hasta que los encontró Migración.",
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 7,
+      "hechos": [
+        "ruta-h12"
+      ],
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "valla.grupo",
+          "azimut": 160,
+          "elevacion": 20,
+          "dist_m": 55
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "5 días",
+          "valor": "5 días",
+          "rotulo": "sin agua ni comida",
+          "cifra": "ruta-c10",
+          "fuente": "El Financiero"
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "mundo": "trailer-texas",
+      "texto": "Del otro lado, el tráiler otra vez: en junio de 2022, uno apareció abandonado en San Antonio, Texas, con 67 personas dentro.",
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 8,
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "hechos": [
+        "frontera-h07",
+        "frontera-h01"
+      ],
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "azimut": 135,
+          "elevacion": 32,
+          "dist_m": 30,
+          "mira_lev_m": 2.1
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "azimut": 115,
+          "elevacion": 32,
+          "dist_m": 28,
+          "mira_lev_m": 2.1
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "trailer-sa.remolque",
+          "texto": "Texas, EE. UU.",
+          "sub": "Esquema",
+          "hasta_dice": "67 personas"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2022",
+          "valor": "2022",
+          "rotulo": "junio",
+          "cifra": "anio-2022",
+          "fuente": "AP",
+          "hasta_dice": "67 personas"
+        },
+        {
+          "dice": "67 personas",
+          "valor": "67",
+          "rotulo": "personas dentro",
+          "cifra": "frontera-c04",
+          "fuente": "AP"
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "mundo": "trailer-texas",
+      "texto": "Murieron 53: 22 eran guatemaltecos, y 12, de San Marcos.",
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 8,
+      "hechos": [
+        "frontera-h02",
+        "frontera-h04"
+      ],
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "azimut": 125,
+          "elevacion": 28,
+          "dist_m": 26,
+          "mira_lev_m": 2.1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "Murieron 53",
+          "valor": "53",
+          "rotulo": "muertos",
+          "cifra": "frontera-c01",
+          "dura": 1.8
+        },
+        {
+          "dice": "22 eran",
+          "valor": "22",
+          "rotulo": "guatemaltecos",
+          "cifra": "frontera-c02",
+          "hasta_dice": "12, de San Marcos"
+        },
+        {
+          "dice": "12, de San Marcos",
+          "valor": "12",
+          "rotulo": "de San Marcos",
+          "cifra": "frontera-c03",
+          "fuente": "Minex, vía AGN"
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "mundo": "trailer-chiapas",
+      "texto": "Hasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país: de vuelta al punto de partida.",
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 9,
+      "transicion": "corte",
+      "hechos": [
+        "frontera-h19"
+      ],
+      "final": "6,718 sanmarquenses devueltos hasta noviembre de 2025: de vuelta al punto de partida.",
+      "camara": [
+        {
+          "mira": "trailer.remolque",
+          "azimut": 230,
+          "elevacion": 12,
+          "dist_m": 15
+        },
+        {
+          "dice": "fueron devueltos",
+          "mira": "trailer.remolque",
+          "azimut": 210,
+          "elevacion": 11,
+          "dist_m": 14
+        },
+        {
+          "al": "fin",
+          "mira": "trailer.remolque",
+          "azimut": 140,
+          "elevacion": 10,
+          "dist_m": 15
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "fueron devueltos",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "trailer",
+          "nombre": "corte",
+          "de": 1,
+          "a": 0
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "de vuelta",
+          "dura": 3,
+          "tipo": "pulso",
+          "sobre": [
+            "trailer.remolque"
+          ],
+          "radio_m": 8
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "dia",
+    "elegido_por_usuario": true,
+    "confianza": "alta",
+    "razon": "El video se cuenta de cerca, tramo por tramo, y lo duro se entiende viéndolo a la luz en que pasó: el tráiler de Chiapas volcó a media tarde (ruta-h25) y el de San Antonio apareció bajo el sol de Texas (frontera-h07); el desierto es calor. `dia` es el global para la aldea, el tren, los dos tráileres y el desierto. El segundo mejor, `noche`, va donde la oscuridad cuenta algo: el Suchiate (se cruza de noche por los retenes, ruta-h03) y los tres mapas (México a oscuras con solo la ruta y los puntos de muerte encendidos); como global apagaría las escenas de sol que son el hecho. `contorno` no: esto es hoy, no una reconstrucción de época; `color` no: el mapa amable de día choca con lo que se cuenta y domina los últimos videos.",
+    "por_mundo": {
+      "aldea": "dia",
+      "ubicacion": "noche",
+      "suchiate": "noche",
+      "mapa-sur": "noche",
+      "bestia": "dia",
+      "trailer-chiapas": "dia",
+      "mapa-norte": "noche",
+      "desierto": "dia",
+      "trailer-texas": "dia"
+    }
+  },
+  "idea_visual": "Una mochila que no se detiene: el mismo migrante sin rostro es lo único en acento mientras baja de la aldea de San Marcos, cruza el Suchiate de noche en una balsa de llantas, sube al techo de La Bestia y desaparece en el remolque de un tráiler, y entre tramo y tramo México a oscuras enciende, uno por uno, los lugares donde el viaje mató a guatemaltecos.",
+  "protagonista": "el-migrante",
+  "mundos": {
+    "aldea": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-pueblo",
+      "piezas": [
+        {
+          "id": "sierra",
+          "tipo": "sierravalles",
+          "lugar": [
+            0,
+            0
+          ],
+          "epoca": "hoy",
+          "valles": 3,
+          "aldeas_por_valle": 2,
+          "personas": 8,
+          "vereda": true,
+          "pulsos": 0,
+          "caminante": "el-migrante",
+          "arboles": 170,
+          "ovejas": 0,
+          "molino": false,
+          "semilla": 12
+        },
+        {
+          "id": "el-migrante",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "pose": "de_pie",
+          "lugar": "sierra.aldea-1"
+        },
+        {
+          "id": "nino-patio",
+          "tipo": "actor",
+          "objeto": "nino",
+          "pose": "de_pie",
+          "lugar": "sierra.aldea-1",
+          "lado_m": 2
+        },
+        {
+          "id": "nina-patio",
+          "tipo": "actor",
+          "objeto": "nina",
+          "pose": "cargar",
+          "lugar": "sierra.aldea-1",
+          "lado_m": -2
+        },
+        {
+          "id": "campesina-1",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "pose": "cosechar",
+          "lugar": "sierra.aldea-1",
+          "lado_m": 4.8
+        },
+        {
+          "id": "campesino-1",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "pose": "rastrillar",
+          "lugar": "sierra.aldea-1",
+          "lado_m": -4.8
+        }
+      ],
+      "protagonista": "sierra",
+      "escena": {
+        "que_pasa": "una aldea del altiplano de San Marcos donde la gente trabaja sus parcelas; un hombre con mochila sale de su casa por la vereda",
+        "quien": "campesinos y campesinas en sus parcelas, una niña y un niño junto a la casa, el migrante",
+        "con_que": "parcelas en ladera, casas de la aldea, la mochila",
+        "se_mueve": "la gente trabaja la tierra, el humo sube de las casas, el migrante baja por la vereda",
+        "sostiene": [
+          {
+            "que": "parcelas de papa y hortalizas en el altiplano",
+            "hecho": "visual-aldea-h01"
+          },
+          {
+            "que": "casas de adobe mezcladas con otros materiales",
+            "hecho": "visual-aldea-h02"
+          },
+          {
+            "que": "techos de lámina",
+            "generico": true
+          },
+          {
+            "que": "San Marcos como departamento de pobreza",
+            "hecho": "expulsion-h11"
+          },
+          {
+            "que": "la casa que se deja en garantía",
+            "hecho": "expulsion-h16"
+          },
+          {
+            "que": "forma de la sierra, cultivo concreto, humo, ropa de la gente",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "aldea genérica del altiplano: no es Comitancillo ni otra aldea concreta, es el lugar del que sale quien hace la ruta"
+      },
+      "notas": "Sin trajes de pueblo (ninguno verificado para San Marcos): campesino, campesina y migrante genéricos. Ovejas como paisaje genérico, sin voz."
+    },
+    "ubicacion": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "noche",
+      "piezas": [
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT12"
+        },
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        }
+      ],
+      "protagonista": "ubicacion",
+      "notas": "país entero → mapear encender gt12 al decir «San Marcos» → baja a ciudad-tecun-uman; ≤ 8 s"
+    },
+    "suchiate": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "noche",
+      "hora_razon": "los migrantes sin papeles prefieren cruzar el Suchiate de noche por miedo a los retenes de la carretera a Tapachula (ruta-h03); la tarifa nocturna está verificada (ruta-h33)",
+      "sonido": "amb-rio",
+      "piezas": [
+        {
+          "id": "cruce",
+          "tipo": "orillabalsas",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "ancho_rio_m": 60,
+          "balsas": 6,
+          "por_balsa": 3,
+          "balseros": true,
+          "impulso": "remo",
+          "gente_orilla": 5,
+          "vendedores": 1,
+          "ciclo_s": 10,
+          "semilla": 7
+        },
+        {
+          "id": "espera-a",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "lugar": "cruce.espera",
+          "lado_m": 2,
+          "pose": "sentado",
+          "tamano": 1.6
+        },
+        {
+          "id": "espera-b",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "lugar": "cruce.espera",
+          "lado_m": -2,
+          "pose": "de_pie",
+          "tamano": 1.6
+        }
+      ],
+      "protagonista": "cruce",
+      "escena": {
+        "que_pasa": "de noche, migrantes cruzan el río Suchiate entre Tecún Umán y Ciudad Hidalgo en balsas de cámaras de llanta y tablas que empuja un lanchero",
+        "quien": "lancheros y migrantes con mochila",
+        "con_que": "balsas de dos cámaras de llanta con tablas encima, un remo largo",
+        "se_mueve": "las balsas cruzan con tres pasajeros y vuelven vacías; la gente baja a la balsa y sube la orilla",
+        "sostiene": [
+          {
+            "que": "balsa de dos cámaras de llanta con tablas",
+            "hecho": "visual-suchiate-h01"
+          },
+          {
+            "que": "el balsero de pie con el impulso largo",
+            "hecho": "visual-suchiate-h02"
+          },
+          {
+            "que": "varios pasajeros por balsa",
+            "hecho": "visual-suchiate-h03"
+          },
+          {
+            "que": "el cruce de noche",
+            "hecho": "visual-suchiate-h04"
+          },
+          {
+            "que": "varias balsas en el río a la vez",
+            "hecho": "ruta-h04"
+          },
+          {
+            "que": "color del agua y vegetación de las orillas",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Balsas de cámaras de llanta con un remo largo (visual-suchiate-h02). Sin cifra de pasajeros en pantalla."
+    },
+    "mapa-sur": {
+      "escala": "pais",
+      "set": "norte",
+      "estilo": "noche",
+      "lugares": {
+        "arriaga": {
+          "nombre": "Arriaga",
+          "lon": -93.8949881,
+          "lat": 16.2549512,
+          "hecho": "ruta-lugar-arriaga"
+        },
+        "ixtepec": {
+          "nombre": "Ciudad Ixtepec",
+          "lon": -95.0784727,
+          "lat": 16.6165531,
+          "hecho": "ruta-lugar-ixtepec"
+        }
+      },
+      "mapa_razon": "lo que se cuenta es la distancia que cruza México de sur a norte: el primer tramo de la ruta se traza sobre el territorio y solo se entiende desde arriba",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "recta",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -92.14057,
+              14.67789
+            ],
+            [
+              -98.27795,
+              26.09284
+            ]
+          ],
+          "color": "secundario",
+          "ancho_px": 2.4,
+          "raya_m": 25000
+        },
+        {
+          "id": "tramo-sur",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -92.14057,
+              14.67789
+            ],
+            [
+              -92.26093,
+              14.90429
+            ],
+            [
+              -93.8949881,
+              16.2549512
+            ],
+            [
+              -95.0784727,
+              16.6165531
+            ]
+          ],
+          "color": "ruta",
+          "ancho_px": 3
+        }
+      ],
+      "protagonista": "tramo-sur",
+      "notas": "`recta` es la regla en línea recta Tecún Umán–Reynosa (ruta-c36, a rayas), no una ruta. `tramo-sur` une Tecún Umán, Tapachula, Arriaga e Ixtepec (ruta-h07): nada se traza más allá de Ixtepec."
+    },
+    "bestia": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-campo",
+      "piezas": [
+        {
+          "id": "tren",
+          "tipo": "trenbestia",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "vagones": 14,
+          "gente_techo": 50,
+          "fase": "esperar",
+          "vel_kmh": 8,
+          "t_centro": 6,
+          "trecho_m": 120,
+          "monte": "selva_baja",
+          "semilla": 3
+        },
+        {
+          "id": "espera-1",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "lugar": "tren.patio",
+          "lado_m": 3,
+          "pose": "sentado"
+        },
+        {
+          "id": "espera-2",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "lugar": "tren.patio",
+          "lado_m": -3,
+          "pose": "de_pie"
+        }
+      ],
+      "protagonista": "tren",
+      "escena": {
+        "que_pasa": "el tren de carga La Bestia, con migrantes sentados y de pie en el techo de los vagones, arranca lento; luego queda detenido sin horario y la gente espera arriba",
+        "quien": "migrantes con mochila sobre los vagones y junto a la vía",
+        "con_que": "tren de carga, vía, mochilas",
+        "se_mueve": "el tren arranca y avanza lento; la gente del techo se acomoda y espera",
+        "sostiene": [
+          {
+            "que": "migrantes en el techo de los vagones",
+            "hecho": "visual-bestia-h01"
+          },
+          {
+            "que": "tren de carga lento entre Arriaga e Ixtepec",
+            "hecho": "visual-bestia-h02"
+          },
+          {
+            "que": "tren sin horario con espera en el techo",
+            "hecho": "visual-bestia-h03"
+          },
+          {
+            "que": "vagones, vía, vegetación y mochilas",
+            "hecho": "ruta-h09"
+          },
+          {
+            "que": "tipo de vagones, cantidad de gente",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "En pasado: desde 2014 el flujo en los techos cayó cerca de 90 %. Ninguna cifra de gente."
+    },
+    "trailer-chiapas": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "trailer",
+          "tipo": "trailerhacinado",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "entorno": "carretera_montana",
+          "corte": 0,
+          "gente": 160,
+          "fase": 0,
+          "intermitentes": false,
+          "calor": false,
+          "frio": false,
+          "respiraderos": false,
+          "semilla": 1
+        },
+        {
+          "id": "dentro-1",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "lugar": [
+            -6.4,
+            -0.1
+          ],
+          "lev_m": 1.3,
+          "rumbo": 90,
+          "pose": "de_pie"
+        },
+        {
+          "id": "dentro-2",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "lugar": [
+            -4.9,
+            0.3
+          ],
+          "lev_m": 1.3,
+          "rumbo": 90,
+          "pose": "de_pie"
+        }
+      ],
+      "protagonista": "trailer",
+      "escena": {
+        "que_pasa": "un tractocamión con su remolque cerrado lleno de migrantes de pie, hacinados, en una carretera de montaña de Chiapas, a media tarde",
+        "quien": "migrantes de pie dentro del remolque",
+        "con_que": "tractocamión con remolque cerrado de una caja",
+        "se_mueve": "el tráiler rueda por la carretera, el costado se abre y deja ver a la gente que se balancea; al final se cierra",
+        "sostiene": [
+          {
+            "que": "tractocamión con una caja y migrantes hacinados",
+            "hecho": "visual-trailer-chiapas-h01"
+          },
+          {
+            "que": "luz de media tarde",
+            "hecho": "visual-trailer-chiapas-h03"
+          },
+          {
+            "que": "carretera que baja entre cerros",
+            "hecho": "visual-trailer-chiapas-h08"
+          },
+          {
+            "que": "color, marca y cantidad de figuras",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Nunca el choque, el muro ni cuerpos; sin intermitentes (sin fuente). Gente ilustrativa, sin cifra a bordo en pantalla.",
+      "hora_razon": "el tráiler de Chiapa de Corzo volcó cerca de las 3:30 de la tarde (ruta-h25)"
+    },
+    "mapa-norte": {
+      "escala": "pais",
+      "set": "norte",
+      "estilo": "noche",
+      "lugares": {
+        "camargo": {
+          "nombre": "Camargo",
+          "lon": -98.863037,
+          "lat": 26.1804429,
+          "hecho": "ruta-lugar-camargo"
+        }
+      },
+      "mapa_razon": "lo que se cuenta son lugares repartidos a lo largo del norte de México y su lazo con San Marcos: Camargo junto a Texas, Comitancillo al sur y Ciudad Juárez al oeste solo se leen juntos desde arriba",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        }
+      ],
+      "protagonista": "frontera",
+      "notas": "pulso sobre camargo, luego pulso sobre comitancillo (Comitancillo, San Marcos, en el set norte), luego pulso sobre ciudad-juarez; un evento por frase. Ninguna línea de ruta en este mundo."
+    },
+    "desierto": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "valla",
+          "tipo": "vallafrontera",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "largo_m": 900,
+          "alto_m": 6,
+          "patrullas": 2,
+          "agentes": 3,
+          "grupo": 6,
+          "llegada_s": 14,
+          "suelo": "arido",
+          "bus": false,
+          "semilla": 5
+        },
+        {
+          "id": "grupo-a",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "lugar": "valla.grupo",
+          "lado_m": 4,
+          "pose": "sentado"
+        },
+        {
+          "id": "grupo-b",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "lugar": "valla.grupo",
+          "lado_m": -4,
+          "pose": "de_pie"
+        }
+      ],
+      "protagonista": "valla",
+      "escena": {
+        "que_pasa": "un grupo de migrantes con mochila espera junto a una valla de la frontera en el desierto; llegan patrullas y los agentes caminan hacia ellos",
+        "quien": "migrantes con mochila y agentes de la Patrulla Fronteriza",
+        "con_que": "valla de bolardos, camino de patrulla, camionetas genéricas",
+        "se_mueve": "el grupo espera y se voltea; las patrullas llegan por el camino y los agentes bajan",
+        "sostiene": [
+          {
+            "que": "una valla de bolardos de acero",
+            "hecho": "visual-desierto-h01"
+          },
+          {
+            "que": "camino de patrulla junto a la valla",
+            "hecho": "visual-desierto-h02"
+          },
+          {
+            "que": "agentes que patrullan el desierto",
+            "hecho": "visual-desierto-h04"
+          },
+          {
+            "que": "el desierto como tramo mortal",
+            "hecho": "visual-desierto-h05"
+          },
+          {
+            "que": "el grupo que encuentra Migración",
+            "hecho": "visual-desierto-h07"
+          },
+          {
+            "que": "cuántos agentes, patrullas y migrantes; modelo de las camionetas; vegetación",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Una valla cualquiera de la frontera, no la de Sásabe; cantidades ilustrativas."
+    },
+    "trailer-texas": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "trailer-sa",
+          "tipo": "trailerhacinado",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "entorno": "patio_autos",
+          "corte": 0,
+          "gente": 0,
+          "fase": 1,
+          "intermitentes": false,
+          "calor": true,
+          "frio": true,
+          "respiraderos": false,
+          "semilla": 3
+        }
+      ],
+      "protagonista": "trailer-sa",
+      "escena": {
+        "que_pasa": "un tráiler con remolque refrigerado cerrado, abandonado junto a depósitos de autos en las afueras de San Antonio, bajo el sol, con el equipo de frío sin funcionar",
+        "quien": "nadie",
+        "con_que": "tractocamión con remolque refrigerado, patio de autos, vía de tren",
+        "se_mueve": "la reverberación del calor y la cámara que llega de lejos",
+        "sostiene": [
+          {
+            "que": "tráiler junto a depósitos de autos bajo el sol",
+            "hecho": "visual-trailer-texas-h01"
+          },
+          {
+            "que": "remolque refrigerado con el frío sin funcionar",
+            "hecho": "visual-trailer-texas-h02"
+          },
+          {
+            "que": "calor extremo, cielo despejado",
+            "hecho": "visual-trailer-texas-h05"
+          },
+          {
+            "que": "marca, color y rótulos del tráiler y de los depósitos",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Sin gente, cuerpos ni socorristas; sin hora afirmada (solo sol de día)."
+    }
+  },
+  "pie": "Relieve: Mapzen · Divisiones: geoBoundaries · Frontera: Natural Earth · Lugares: © OpenStreetMap · Fuentes: INE, OIM, CBP, IGM",
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g1",
+    "familia": "ruptura",
+    "elegido_por": "usuario"
+  },
+  "narracion": "Así cruzan México muchos migrantes de Guatemala: hacinados en un remolque cerrado. En diciembre de 2021, uno así volcó en Chiapas: murieron 56, y 37 de los identificados eran de Guatemala. ¿Y cuántos de San Marcos acaban en un remolque así? El viaje empieza en una aldea de San Marcos, donde más de la mitad de la gente es pobre: el 53.7 %. Y más de la mitad de sus niños pequeños, el 54.8 %, tenía desnutrición crónica. El salario mínimo del campo, al mes, apenas pasa lo que cuesta la canasta básica de comida. En Comitancillo, un concejal lo resumió: «no hay oportunidad de empleo». Con coyote, el viaje cuesta de 125,000 a 150,000 quetzales. La mayoría pide prestado, y la garantía es la escritura del terreno o de la casa. San Marcos queda a 49 kilómetros en línea recta de Tecún Umán, en la frontera con México. Ahí la primera frontera es un río: el Suchiate, entre Tecún Umán y Ciudad Hidalgo. Se cruza en balsas de cámaras de llanta y tablas que empuja un lanchero con un remo. Muchos cruzan de noche, por miedo a los retenes de la carretera a Tapachula. Desde el río, la frontera de Texas queda a 1,421 kilómetros en línea recta. El primer tramo lo marcaba un cartel en un albergue de Tapachula: Arriaga e Ixtepec. Ahí esperaba La Bestia, el tren de carga: de Arriaga a Ixtepec tardaba hasta 14 horas. Se viajaba en el techo, y en Ixtepec el tren no tenía horario: a veces pasaban días. En 2023, un incendio en la estación migratoria de Ciudad Juárez mató a 40 migrantes; 19 eran guatemaltecos. Y en Camargo, Tamaulipas, en enero de 2021 aparecieron 19 cuerpos calcinados. 16 eran guatemaltecos, y las autoridades sospechaban que la mayoría eran de Comitancillo. En la frontera con Estados Unidos, la Patrulla Fronteriza registró 895 muertes en 2022; 95 eran guatemaltecos. Un migrante contó que su guía se perdió en el desierto: 5 días sin agua ni comida, hasta que los encontró Migración. Del otro lado, el tráiler otra vez: en junio de 2022, uno apareció abandonado en San Antonio, Texas, con 67 personas dentro. Murieron 53: 22 eran guatemaltecos, y 12, de San Marcos. Hasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país: de vuelta al punto de partida.",
+  "promesa": {
+    "pregunta": "¿Y cuántos de San Marcos acaban en un remolque así?",
+    "abre": 2,
+    "paga": 23
+  },
+  "no_afirmar": [
+    "ninguna línea continua de ruta de San Marcos a Estados Unidos: solo se traza el tramo documentado Tecún Umán–Tapachula–Arriaga–Ixtepec (ruta-h07); al norte, solo puntos",
+    "no se dibuja el choque del tráiler de Chiapas, ni cuerpos, ni el incendio de Ciudad Juárez, ni la masacre de Camargo: solo puntos en el mapa y escenas quietas",
+    "no se nombra a ninguna víctima ni a un migrante con nombre: «un migrante de San Marcos» es quien hace la ruta documentada",
+    "no se afirma que la familia de Comitancillo dirigía el coyotaje de Camargo (expulsion-h22 en disputa)",
+    "no se dice que el migrante de cada escena sea el mismo de un caso real: es una figura",
+    "no se dibuja el traje de un pueblo de San Marcos (no hay ninguno verificado en el catálogo)",
+    "no se dice por dónde cruzó el tráiler de San Antonio ni que el migrante de la aldea iba en él",
+    "las 11 víctimas de Comitancillo solo con «según Prensa Libre» y disputa: true (ruta-h19 en_disputa)",
+    "no se lee en pantalla cuánta gente va en el tren, la balsa o el remolque salvo las cifras verificadas (más de 160; 67)",
+    "el tren con migrantes en el techo no se presenta como lo de hoy: va en pasado (desde 2014 el flujo cayó cerca de 90 %)",
+    "ninguna intermitente ni luz de emergencia en el tráiler de Chiapas: no hay fuente",
+    "la valla del desierto no es la de Sásabe ni el grupo es de San Marcos: una valla cualquiera de la frontera",
+    "el tráiler de San Antonio se ve solo, sin gente ni cuerpos, sin hora afirmada"
+  ],
+  "caption": {
+    "tiktok": "La migración desde San Marcos, tramo por tramo: el Suchiate en balsa, La Bestia y los tráileres. En San Marcos el 53.7 % es pobre y el viaje con coyote cuesta de Q125,000 a Q150,000. En el tráiler de San Antonio, Texas (2022), murieron 53: 22 guatemaltecos, 12 de San Marcos. #Guatemala #SanMarcos #migración #migrantes\n\nHasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país: de vuelta al punto de partida.",
+    "instagram": "Migrante de San Marcos: por qué se va y lo que cuesta el viaje.\n\nEn San Marcos, el 53.7 % de la gente es pobre. El salario mínimo agrícola (Q3,875.89 al mes) apenas pasa la canasta básica rural de comida (Q3,424.30 en enero de 2026). Con coyote, el viaje cuesta de Q125,000 a Q150,000, y la mayoría lo pide prestado con la escritura del terreno o de la casa en garantía.\n\nEl camino: el Suchiate en balsa, La Bestia, los tráileres. En Chiapas (diciembre de 2021) murieron 56; en San Antonio, Texas (junio de 2022), 53: 22 guatemaltecos y 12 de San Marcos.\n\nFuentes: INE, Mintrab, OIM, CBP, Minex, IGM.\n#Guatemala #SanMarcos #migración #migrantes #maqueta3d\n\nHasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país: de vuelta al punto de partida.",
+    "facebook": "Un migrante de San Marcos: por qué se va y lo duro del viaje por México.\n\nEn San Marcos, el 53.7 % de la gente es pobre, y el viaje con coyote cuesta de Q125,000 a Q150,000. En el tráiler de San Antonio, Texas (2022), murieron 53 personas: 22 guatemaltecos, 12 de San Marcos.\n\nFuentes: INE, OIM, CBP, Minex, IGM.\n\nHasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país: de vuelta al punto de partida.",
+    "shorts": "Migrante de San Marcos: de la aldea al tráiler, tramo por tramo #Shorts\n\nEn el tráiler de San Antonio, Texas (2022), murieron 53: 22 guatemaltecos y 12 de San Marcos. #Guatemala #migración\n\nHasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país: de vuelta al punto de partida."
+  },
+  "palabra_clave": "migración",
+  "ajustes": [
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "director: remo, margen de voz y ritmo",
+      "elemento": "mundos.suchiate.cruce",
+      "antes": {
+        "impulso": "vara"
+      },
+      "cambios": {
+        "impulso": "remo"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 9,
+      "quita": [],
+      "por": "director: remo, margen de voz y ritmo",
+      "elemento": "marcas:0",
+      "antes": {
+        "hasta_dice": "Tecún Umán"
+      },
+      "cambios": {
+        "hasta_dice": "en línea recta"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 9,
+      "quita": [],
+      "por": "director: remo, margen de voz y ritmo",
+      "elemento": "marcas:1",
+      "antes": {
+        "dice": "Tecún Umán"
+      },
+      "cambios": {
+        "dice": "en línea recta"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 20,
+      "quita": [],
+      "por": "director: remo, margen de voz y ritmo",
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "895 muertes"
+      },
+      "cambios": {
+        "dice": "registró"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 3,
+      "quita": [],
+      "por": "director: remo, margen de voz y ritmo",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 420
+      },
+      "cambios": {
+        "dist_m": 300
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 16,
+      "quita": [],
+      "por": "director: remo, margen de voz y ritmo",
+      "elemento": "anotaciones:0",
+      "antes": null,
+      "cambios": {
+        "dice": "en el techo",
+        "dura": 3,
+        "tipo": "pulso",
+        "sobre": [
+          "tren.techo"
+        ],
+        "radio_m": 10
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 16,
+      "quita": [],
+      "por": "director: remo, margen de voz y ritmo",
+      "elemento": "marcas:0",
+      "antes": null,
+      "cambios": {
+        "dice": "no tenía horario",
+        "lugar": "tren.techo",
+        "texto": "Sin horario",
+        "sub": "A veces, días de espera",
+        "alto": 10
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 24,
+      "quita": [],
+      "por": "director: remo, margen de voz y ritmo",
+      "elemento": "anotaciones:0",
+      "antes": null,
+      "cambios": {
+        "dice": "de vuelta",
+        "dura": 3,
+        "tipo": "pulso",
+        "sobre": [
+          "trailer.remolque"
+        ],
+        "radio_m": 8
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 4,
+      "quita": [
+        "mira_lev_m"
+      ],
+      "por": "director: remo, margen de voz y ritmo",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "sierra.aldea-1",
+        "dist_m": 45,
+        "azimut": 220,
+        "elevacion": 30,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": "sierra.aldea-1",
+        "dist_m": 50,
+        "azimut": 190,
+        "elevacion": 14
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 11,
+      "quita": [],
+      "por": "director: balsas de cerca, patio de Texas",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "cruce.rio",
+        "dist_m": 75,
+        "azimut": 225,
+        "elevacion": 34
+      },
+      "cambios": {
+        "mira": "cruce.rio",
+        "dist_m": 38,
+        "azimut": 225,
+        "elevacion": 24
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 23,
+      "quita": [],
+      "por": "director: balsas de cerca, patio de Texas",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "trailer-sa.remolque",
+        "dist_m": 13,
+        "azimut": 10,
+        "elevacion": 8
+      },
+      "cambios": {
+        "mira": "trailer-sa.remolque",
+        "dist_m": 26,
+        "azimut": 35,
+        "elevacion": 12
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 19,
+      "quita": [],
+      "por": "3C12 escena 19: cifra en disputa fuera; ruta-h20",
+      "elemento": "voz",
+      "antes": {
+        "frase": "16 eran guatemaltecos, y según Prensa Libre, 11 eran vecinos de Comitancillo."
+      },
+      "cambios": {
+        "frase": "16 eran guatemaltecos, y las autoridades sospechaban que la mayoría eran de Comitancillo."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 19,
+      "quita": [],
+      "por": "3C12 escena 19: cifra en disputa fuera; ruta-h20",
+      "elemento": "cifras:1",
+      "antes": {
+        "dice": "11 eran",
+        "valor": "11",
+        "rotulo": "vecinos de Comitancillo",
+        "cifra": "ruta-c23",
+        "fuente": "Prensa Libre",
+        "disputa": true
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 19,
+      "quita": [
+        "hasta_dice"
+      ],
+      "por": "3C12 escena 19: cifra en disputa fuera; ruta-h20",
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": null,
+        "hasta_dice": "11 eran"
+      },
+      "cambios": {
+        "dura": 2.4
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 19,
+      "quita": [],
+      "por": "3C12 escena 19: cifra en disputa fuera; ruta-h20",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": "11 eran"
+      },
+      "cambios": {
+        "dice": "la mayoría"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 19,
+      "quita": [],
+      "por": "3C12 escena 19: cifra en disputa fuera; ruta-h20",
+      "elemento": "anotaciones:0",
+      "antes": {
+        "dice": "11 eran"
+      },
+      "cambios": {
+        "dice": "la mayoría"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 19,
+      "quita": [],
+      "por": "3C12 escena 19: cifra en disputa fuera; ruta-h20",
+      "elemento": "marcas:0",
+      "antes": {
+        "dice": "vecinos de"
+      },
+      "cambios": {
+        "dice": "de Comitancillo"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 4,
+      "quita": [],
+      "por": "crítico vuelta: mejoras probadas 3C12/3C14",
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "de los niños pequeños, con desnutrición crónica"
+      },
+      "cambios": {
+        "rotulo": "de los niños menores de 5, con desnutrición crónica (2014-2015)"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 15,
+      "quita": [],
+      "por": "crítico vuelta: mejoras probadas 3C12/3C14",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "grave"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 16,
+      "quita": [],
+      "por": "crítico vuelta: mejoras probadas 3C12/3C14",
+      "elemento": "marcas:0",
+      "antes": {
+        "dura": null
+      },
+      "cambios": {
+        "dura": 2.6
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 23,
+      "quita": [
+        "hasta_dice"
+      ],
+      "por": "crítico vuelta: mejoras probadas 3C12/3C14",
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": null,
+        "hasta_dice": "22 eran"
+      },
+      "cambios": {
+        "dura": 1.8
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "crítico vuelta: mejoras probadas 3C12/3C14",
+      "elemento": "caption",
+      "antes": {
+        "instagram": "Migrante de San Marcos: por qué se va y lo que cuesta el viaje.\n\nEn San Marcos, el 53.7 % de la gente es pobre. El salario mínimo agrícola (Q3,875.89) apenas pasa la canasta básica rural de comida (Q3,424.30). Con coyote, el viaje cuesta de Q125,000 a Q150,000, casi siempre prestado con la escritura de la casa en garantía.\n\nEl camino: el Suchiate en balsa, La Bestia, los tráileres. En Chiapas (2021) murieron 56; en San Antonio (2022), 53: 22 guatemaltecos y 12 de San Marcos. Hasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país.\n\nFuentes: INE, Mintrab, OIM, CBP, Minex, IGM.\n\n#Guatemala #SanMarcos #migración #migrantes #maqueta3d"
+      },
+      "cambios": {
+        "instagram": "Migrante de San Marcos: por qué se va y lo que cuesta el viaje.\n\nEn San Marcos, el 53.7 % de la gente es pobre. El salario mínimo agrícola (Q3,875.89) apenas pasa la canasta básica rural de comida (Q3,424.30). Con coyote, el viaje cuesta de Q125,000 a Q150,000, y la mayoría lo pide prestado con la escritura del terreno o de la casa en garantía.\n\nEl camino: el Suchiate en balsa, La Bestia, los tráileres. En Chiapas (2021) murieron 56; en San Antonio (2022), 53: 22 guatemaltecos y 12 de San Marcos. Hasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país.\n\nFuentes: INE, Mintrab, OIM, CBP, Minex, IGM.\n\n#Guatemala #SanMarcos #migración #migrantes #maqueta3d"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 24,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Hasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país: de vuelta al punto de partida.",
+        "final": "6,718 sanmarquenses devueltos hasta noviembre de 2025: de vuelta al punto de partida."
+      },
+      "cambios": {
+        "texto": "Hasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país: de vuelta al punto de partida.",
+        "final": "6,718 sanmarquenses devueltos hasta noviembre de 2025: de vuelta al punto de partida."
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "m495: captions desde el guion final, terminan con el cierre c1",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "La migración desde San Marcos, tramo por tramo: el Suchiate en balsa, La Bestia y los tráileres. En San Marcos el 53.7 % es pobre y el viaje con coyote cuesta de Q125,000 a Q150,000. En el tráiler de San Antonio (2022) murieron 53: 22 guatemaltecos, 12 de San Marcos. #Guatemala #SanMarcos #migración #migrantes",
+        "instagram": "Migrante de San Marcos: por qué se va y lo que cuesta el viaje.\n\nEn San Marcos, el 53.7 % de la gente es pobre. El salario mínimo agrícola (Q3,875.89) apenas pasa la canasta básica rural de comida (Q3,424.30). Con coyote, el viaje cuesta de Q125,000 a Q150,000, y la mayoría lo pide prestado con la escritura del terreno o de la casa en garantía.\n\nEl camino: el Suchiate en balsa, La Bestia, los tráileres. En Chiapas (2021) murieron 56; en San Antonio (2022), 53: 22 guatemaltecos y 12 de San Marcos. Hasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país.\n\nFuentes: INE, Mintrab, OIM, CBP, Minex, IGM.\n\n#Guatemala #SanMarcos #migración #migrantes #maqueta3d",
+        "facebook": "Un migrante de San Marcos: por qué se va y lo duro del viaje por México.\n\nEn San Marcos, el 53.7 % de la gente es pobre, y el viaje con coyote cuesta de Q125,000 a Q150,000. En el tráiler de San Antonio, Texas (2022), murieron 53 personas: 22 guatemaltecos, 12 de San Marcos. Hasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país.\n\nFuentes: INE, OIM, CBP, Minex, IGM.",
+        "shorts": "Migrante de San Marcos: de la aldea al tráiler, tramo por tramo #Shorts\n\nEn el tráiler de San Antonio (2022) murieron 53: 22 guatemaltecos y 12 de San Marcos. #Guatemala #migración"
+      },
+      "cambios": {
+        "tiktok": "La migración desde San Marcos, tramo por tramo: el Suchiate en balsa, La Bestia y los tráileres. En San Marcos el 53.7 % es pobre y el viaje con coyote cuesta de Q125,000 a Q150,000. En el tráiler de San Antonio, Texas (2022), murieron 53: 22 guatemaltecos, 12 de San Marcos. #Guatemala #SanMarcos #migración #migrantes\n\nHasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país: de vuelta al punto de partida.",
+        "instagram": "Migrante de San Marcos: por qué se va y lo que cuesta el viaje.\n\nEn San Marcos, el 53.7 % de la gente es pobre. El salario mínimo agrícola (Q3,875.89 al mes) apenas pasa la canasta básica rural de comida (Q3,424.30 en enero de 2026). Con coyote, el viaje cuesta de Q125,000 a Q150,000, y la mayoría lo pide prestado con la escritura del terreno o de la casa en garantía.\n\nEl camino: el Suchiate en balsa, La Bestia, los tráileres. En Chiapas (diciembre de 2021) murieron 56; en San Antonio, Texas (junio de 2022), 53: 22 guatemaltecos y 12 de San Marcos.\n\nFuentes: INE, Mintrab, OIM, CBP, Minex, IGM.\n#Guatemala #SanMarcos #migración #migrantes #maqueta3d\n\nHasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país: de vuelta al punto de partida.",
+        "facebook": "Un migrante de San Marcos: por qué se va y lo duro del viaje por México.\n\nEn San Marcos, el 53.7 % de la gente es pobre, y el viaje con coyote cuesta de Q125,000 a Q150,000. En el tráiler de San Antonio, Texas (2022), murieron 53 personas: 22 guatemaltecos, 12 de San Marcos.\n\nFuentes: INE, OIM, CBP, Minex, IGM.\n\nHasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país: de vuelta al punto de partida.",
+        "shorts": "Migrante de San Marcos: de la aldea al tráiler, tramo por tramo #Shorts\n\nEn el tráiler de San Antonio, Texas (2022), murieron 53: 22 guatemaltecos y 12 de San Marcos. #Guatemala #migración\n\nHasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país: de vuelta al punto de partida."
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 24,
+      "quita": [],
+      "por": "C3D10: la última clave del cierre vuelve al encuadre del gancho",
+      "elemento": "camara:2",
+      "antes": {
+        "azimut": 180,
+        "elevacion": 12,
+        "dist_m": 14
+      },
+      "cambios": {
+        "azimut": 140,
+        "elevacion": 10,
+        "dist_m": 15
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 22,
+      "quita": [],
+      "por": "retoque usuario: auto del patio tapaba el remolque en el pago; cámara más alta para pasar por encima del patio",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 40,
+        "elevacion": 22,
+        "dist_m": 18
+      },
+      "cambios": {
+        "azimut": 40,
+        "elevacion": 36,
+        "dist_m": 30
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 22,
+      "quita": [],
+      "por": "retoque usuario: auto del patio tapaba el remolque en el pago; cámara más alta para pasar por encima del patio",
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": 20,
+        "elevacion": 8,
+        "dist_m": 13
+      },
+      "cambios": {
+        "azimut": 20,
+        "elevacion": 30,
+        "dist_m": 24
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 23,
+      "quita": [],
+      "por": "retoque usuario: auto del patio tapaba el remolque en el pago; cámara más alta para pasar por encima del patio",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 35,
+        "elevacion": 12,
+        "dist_m": 26
+      },
+      "cambios": {
+        "azimut": 35,
+        "elevacion": 40,
+        "dist_m": 34
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 22,
+      "quita": [],
+      "por": "3C11: cámara del lado de la vía, el patio detrás de la malla",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "trailer-sa.remolque",
+        "mira_lev_m": null,
+        "azimut": 40,
+        "elevacion": 36,
+        "dist_m": 30
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          0.0
+        ],
+        "mira_lev_m": 2.1,
+        "azimut": 135,
+        "elevacion": 32,
+        "dist_m": 30
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 22,
+      "quita": [],
+      "por": "3C11: cámara del lado de la vía, el patio detrás de la malla",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "trailer-sa.remolque",
+        "mira_lev_m": null,
+        "azimut": 20,
+        "elevacion": 30,
+        "dist_m": 24
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          0.0
+        ],
+        "mira_lev_m": 2.1,
+        "azimut": 115,
+        "elevacion": 32,
+        "dist_m": 28
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 23,
+      "quita": [],
+      "por": "3C11: cámara del lado de la vía, el patio detrás de la malla",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "trailer-sa.remolque",
+        "mira_lev_m": null,
+        "azimut": 35,
+        "elevacion": 40,
+        "dist_m": 34
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          0.0
+        ],
+        "mira_lev_m": 2.1,
+        "azimut": 125,
+        "elevacion": 32,
+        "dist_m": 30
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 23,
+      "quita": [],
+      "por": "3C14: el remolque más alto en el cuadro del pago",
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 32,
+        "dist_m": 30
+      },
+      "cambios": {
+        "elevacion": 28,
+        "dist_m": 26
+      }
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-migrante-san-marcos-ruta-norte",
+  "slug": "migrante-san-marcos-ruta-norte",
+  "tema": "Un migrante de San Marcos: por qué se va de Guatemala y lo duro del viaje por México hasta Estados Unidos",
+  "fecha": "2026-12-11",
+  "paleta": "cielo",
+  "musica": "cielo-2",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 170.2,
+  "creditos_voz": 1271
+}

@@ -1,0 +1,174 @@
+{
+ "tipo": "trenbestia",
+ "clase": "pieza",
+ "cuando": "tren de carga largo y genérico detenido o lento en un patio de vía entre monte bajo, con gente con mochila en el techo esperando (La Bestia)",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el medio del tren en reposo, sobre la vía principal (un lugar del mundo, o [x, y] en metros en un esquema)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde mira la locomotora (grados; 0 = este, 90 = norte). La vía del patio queda 6 m a la derecha. Para ver el tren de costado con su gente: mira = <id>.techo, azimut = rumbo (el ojo del lado izquierdo del tren) o rumbo + 180, elevación 10–25°, dist_m 35–120; la locomotora de frente: mira = <id>.locomotora, azimut = rumbo + 90 − 30"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: locomotora de 20.5 m, vagones de 13.5–15.5 m y 4.3–4.6 m de alto, trocha de 1.435 m, gente de 1.75 m)"
+  },
+  "vagones": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    6,
+    24
+   ],
+   "defecto": 12,
+   "descripcion": "cuántos vagones arrastra la locomotora (cerrados con puerta corrediza o de techo corrido sobre tolvas, alternados por la semilla; ningún tipo, empresa ni marca afirmados)"
+  },
+  "gente_techo": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    80
+   ],
+   "defecto": 30,
+   "descripcion": "gente con mochila sobre el tren: sentada sobre la mochila, de pie o acostada en el techo y, cerca de 1 de cada 12, agarrada de una escalerilla; ilustrativa, nunca una cifra"
+  },
+  "fase": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "esperar",
+    "avanzar"
+   ],
+   "defecto": "esperar",
+   "descripcion": "esperar = el tren detenido sin estación con la gente arriba; avanzar = corre a vel_kmh y su medio pasa por `lugar` en t_centro. Un evento que escriba la fase «avanzar» de la pieza (0–1; el evento genérico `fase` con nombre «avanzar») manda: lo corre trecho_m desde el reposo"
+  },
+  "vel_kmh": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    40
+   ],
+   "defecto": 8,
+   "descripcion": "la velocidad en `fase: avanzar` (km/h; ilustrativa, nunca en pantalla)"
+  },
+  "t_centro": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    120
+   ],
+   "defecto": 6,
+   "descripcion": "en `fase: avanzar`, el segundo en que el medio del tren pasa por `lugar`"
+  },
+  "trecho_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "defecto": 120,
+   "descripcion": "cuánto avanza el tren (m × tamano) cuando un evento lleva su fase «avanzar» de 0 a 1"
+  },
+  "monte": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "selva_baja",
+    "matorral"
+   ],
+   "defecto": "selva_baja",
+   "descripcion": "el monte a los lados del patio: selva_baja = árboles de 6–13 m y matas verdes tupidas; matorral = matas bajas y secas con pocos árboles (genérico, no un paisaje real)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: qué vagón es de cuál tipo y su tono, el monte, dónde va cada quien en el techo y su pose"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "migrante",
+  "persona"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "techo",
+  "azimut": -35,
+  "elevacion": 17,
+  "dist": 36
+ },
+ "ejemplo": {
+  "id": "bestia",
+  "tipo": "trenbestia",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "vagones": 12,
+  "gente_techo": 60,
+  "fase": "esperar",
+  "vel_kmh": 8,
+  "t_centro": 6,
+  "trecho_m": 120,
+  "monte": "selva_baja",
+  "semilla": 3
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la vía principal y la del patio: balasto en terraplén, durmientes de madera de tono variado, rieles con su cara brillante y un cambio con su palanca",
+  "la locomotora diésel genérica: capó largo, cabina con ventanas, nariz corta, pasillo con barandas, tanque, chimenea con su humo, faros y dos bogies de tres ejes",
+  "los vagones de carga genéricos sin rótulos: cerrados con costillas y puerta corrediza o de techo corrido sobre tres tolvas, con pasarela y escotillas en el techo, escalerillas en las cuatro esquinas, bogies de dos ejes y enganches",
+  "la gente con mochila arriba: sentada sobre la mochila, de pie, acostada y algunos agarrados de las escalerillas",
+  "el patio: grava y tierra, zacate entre las vías, una pila de durmientes viejos, rieles sueltos y una caseta de lámina con puerta y ventana",
+  "los postes de luz del patio y los postes con su cableado a lo largo de la vía",
+  "el monte bajo tropical: árboles de copa ancha, matas y zacate (o matorral seco), más tupido lejos de la vía",
+  "de noche: los faros de la locomotora con su cono en la vía, las lámparas del patio con su charco de luz y la ventana de la caseta"
+ ],
+ "animado": "el tren avanza lento (o espera quieto) con un cabeceo leve de cada vagón al andar, la chimenea de la locomotora echa humo que sube y se deshace, la gente del techo respira, cambia el peso, mira alrededor y bebe de su botella; con un evento de fase el tren arranca desde el reposo",
+ "gente": true,
+ "poses": [
+  "sentado",
+  "de_pie",
+  "acostado"
+ ],
+ "distancia_m": [
+  25,
+  260
+ ],
+ "caja_m": [
+  960,
+  240,
+  14
+ ]
+}

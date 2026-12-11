@@ -1,0 +1,3477 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "dia",
+  "paleta": "cielo",
+  "fps": 30,
+  "duracion_s": 170.1667,
+  "protagonista": "el-migrante",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "CHIAPAS, MÉXICO · ESQUEMA",
+        "texto": "Hacinados en un remolque cerrado",
+        "hasta": 5.6
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "2021",
+        "rotulo": "Chiapas, diciembre",
+        "fuente": "CBS News",
+        "t": 6.5667,
+        "hasta": 9.8333
+      },
+      {
+        "valor": "56",
+        "rotulo": "muertos",
+        "t": 9.8333,
+        "hasta": 11.6333
+      },
+      {
+        "valor": "37",
+        "rotulo": "de los identificados eran de Guatemala",
+        "fuente": "FGR, vía Prensa Libre (EFE)",
+        "t": 11.6333,
+        "hasta": 18.9
+      },
+      {
+        "valor": "53.7 %",
+        "rotulo": "de la gente de San Marcos es pobre",
+        "t": 24.2333,
+        "hasta": 27.8333
+      },
+      {
+        "valor": "54.8 %",
+        "rotulo": "de los niños menores de 5, con desnutrición crónica (2014-2015)",
+        "t": 29.5,
+        "hasta": 34.2667
+      },
+      {
+        "valor": "Q3,875.89",
+        "rotulo": "salario mínimo agrícola al mes",
+        "t": 34.4333,
+        "hasta": 37.7333
+      },
+      {
+        "valor": "Q3,424.30",
+        "rotulo": "canasta básica de comida rural",
+        "t": 37.7333,
+        "hasta": 40.3333
+      },
+      {
+        "valor": "Q125,000",
+        "rotulo": "el viaje con coyote, desde",
+        "t": 45.9,
+        "hasta": 48.3667
+      },
+      {
+        "valor": "Q150,000",
+        "rotulo": "el viaje con coyote, hasta",
+        "t": 48.3667,
+        "hasta": 50.9667
+      },
+      {
+        "valor": "49 km",
+        "rotulo": "en línea recta",
+        "fuente": "OpenStreetMap",
+        "t": 56.8667,
+        "hasta": 61.9333
+      },
+      {
+        "valor": "1,421 km",
+        "rotulo": "en línea recta",
+        "fuente": "OpenStreetMap",
+        "t": 79.9,
+        "hasta": 83.4333
+      },
+      {
+        "valor": "14 h",
+        "rotulo": "hasta, de Arriaga a Ixtepec",
+        "fuente": "El Financiero",
+        "t": 92.1667,
+        "hasta": 95.1667
+      },
+      {
+        "valor": "40",
+        "rotulo": "migrantes muertos",
+        "t": 102.8,
+        "hasta": 107.9667
+      },
+      {
+        "valor": "19",
+        "rotulo": "guatemaltecos",
+        "t": 107.9667,
+        "hasta": 110.1667
+      },
+      {
+        "valor": "2021",
+        "rotulo": "enero",
+        "fuente": "CBS News",
+        "t": 112.8667,
+        "hasta": 114.6667
+      },
+      {
+        "valor": "19",
+        "rotulo": "cuerpos calcinados",
+        "t": 114.6667,
+        "hasta": 117.2
+      },
+      {
+        "valor": "16",
+        "rotulo": "guatemaltecos",
+        "t": 117.3333,
+        "hasta": 119.7333
+      },
+      {
+        "valor": "895",
+        "rotulo": "muertes en la frontera sur, año fiscal 2022",
+        "t": 126.7667,
+        "hasta": 131.2333
+      },
+      {
+        "valor": "95",
+        "rotulo": "guatemaltecos",
+        "t": 131.2333,
+        "hasta": 133.4333
+      },
+      {
+        "valor": "5 días",
+        "rotulo": "sin agua ni comida",
+        "fuente": "El Financiero",
+        "t": 137.2,
+        "hasta": 142.0
+      },
+      {
+        "valor": "2022",
+        "rotulo": "junio",
+        "fuente": "AP",
+        "t": 145.4,
+        "hasta": 149.8
+      },
+      {
+        "valor": "67",
+        "rotulo": "personas dentro",
+        "fuente": "AP",
+        "t": 149.8,
+        "hasta": 152.0333
+      },
+      {
+        "valor": "53",
+        "rotulo": "muertos",
+        "t": 152.0333,
+        "hasta": 153.8333
+      },
+      {
+        "valor": "22",
+        "rotulo": "guatemaltecos",
+        "t": 153.8667,
+        "hasta": 155.9333
+      },
+      {
+        "valor": "12",
+        "rotulo": "de San Marcos",
+        "fuente": "Minex, vía AGN",
+        "t": 155.9333,
+        "hasta": 158.5
+      }
+    ],
+    "palabras": [
+      {
+        "text": "Así",
+        "start": 0.0,
+        "end": 0.173
+      },
+      {
+        "text": "cruzan",
+        "start": 0.23,
+        "end": 0.575
+      },
+      {
+        "text": "México",
+        "start": 0.632,
+        "end": 0.976
+      },
+      {
+        "text": "muchos",
+        "start": 1.034,
+        "end": 1.378
+      },
+      {
+        "text": "migrantes",
+        "start": 1.436,
+        "end": 1.953
+      },
+      {
+        "text": "de",
+        "start": 2.01,
+        "end": 2.125
+      },
+      {
+        "text": "Guatemala:",
+        "start": 2.183,
+        "end": 2.815
+      },
+      {
+        "text": "hacinados",
+        "start": 3.289,
+        "end": 3.789
+      },
+      {
+        "text": "en",
+        "start": 3.845,
+        "end": 3.956
+      },
+      {
+        "text": "un",
+        "start": 4.012,
+        "end": 4.123
+      },
+      {
+        "text": "remolque",
+        "start": 4.178,
+        "end": 4.624
+      },
+      {
+        "text": "cerrado.",
+        "start": 4.679,
+        "end": 5.18
+      },
+      {
+        "text": "En",
+        "start": 6.027,
+        "end": 6.125
+      },
+      {
+        "text": "diciembre",
+        "start": 6.174,
+        "end": 6.613
+      },
+      {
+        "text": "de",
+        "start": 6.662,
+        "end": 6.759
+      },
+      {
+        "text": "2021,",
+        "start": 6.808,
+        "end": 7.735
+      },
+      {
+        "text": "uno",
+        "start": 8.103,
+        "end": 8.28
+      },
+      {
+        "text": "así",
+        "start": 8.338,
+        "end": 8.515
+      },
+      {
+        "text": "volcó",
+        "start": 8.575,
+        "end": 8.869
+      },
+      {
+        "text": "en",
+        "start": 8.928,
+        "end": 9.045
+      },
+      {
+        "text": "Chiapas:",
+        "start": 9.105,
+        "end": 9.635
+      },
+      {
+        "text": "murieron",
+        "start": 10.08,
+        "end": 10.484
+      },
+      {
+        "text": "56,",
+        "start": 10.535,
+        "end": 11.443
+      },
+      {
+        "text": "y",
+        "start": 11.794,
+        "end": 11.844
+      },
+      {
+        "text": "37",
+        "start": 11.894,
+        "end": 12.645
+      },
+      {
+        "text": "de",
+        "start": 12.695,
+        "end": 12.795
+      },
+      {
+        "text": "los",
+        "start": 12.845,
+        "end": 12.996
+      },
+      {
+        "text": "identificados",
+        "start": 13.046,
+        "end": 13.697
+      },
+      {
+        "text": "eran",
+        "start": 13.747,
+        "end": 13.948
+      },
+      {
+        "text": "de",
+        "start": 13.998,
+        "end": 14.098
+      },
+      {
+        "text": "Guatemala.",
+        "start": 14.148,
+        "end": 14.699
+      },
+      {
+        "text": "¿Y",
+        "start": 15.667,
+        "end": 15.718
+      },
+      {
+        "text": "cuántos",
+        "start": 15.77,
+        "end": 16.13
+      },
+      {
+        "text": "de",
+        "start": 16.182,
+        "end": 16.285
+      },
+      {
+        "text": "San",
+        "start": 16.336,
+        "end": 16.491
+      },
+      {
+        "text": "Marcos",
+        "start": 16.543,
+        "end": 16.852
+      },
+      {
+        "text": "acaban",
+        "start": 16.903,
+        "end": 17.212
+      },
+      {
+        "text": "en",
+        "start": 17.264,
+        "end": 17.366
+      },
+      {
+        "text": "un",
+        "start": 17.418,
+        "end": 17.521
+      },
+      {
+        "text": "remolque",
+        "start": 17.573,
+        "end": 17.985
+      },
+      {
+        "text": "así?",
+        "start": 18.035,
+        "end": 18.294
+      },
+      {
+        "text": "El",
+        "start": 19.333,
+        "end": 19.436
+      },
+      {
+        "text": "viaje",
+        "start": 19.487,
+        "end": 19.744
+      },
+      {
+        "text": "empieza",
+        "start": 19.795,
+        "end": 20.154
+      },
+      {
+        "text": "en",
+        "start": 20.206,
+        "end": 20.308
+      },
+      {
+        "text": "una",
+        "start": 20.36,
+        "end": 20.513
+      },
+      {
+        "text": "aldea",
+        "start": 20.565,
+        "end": 20.821
+      },
+      {
+        "text": "de",
+        "start": 20.872,
+        "end": 20.975
+      },
+      {
+        "text": "San",
+        "start": 21.027,
+        "end": 21.181
+      },
+      {
+        "text": "Marcos,",
+        "start": 21.231,
+        "end": 21.642
+      },
+      {
+        "text": "donde",
+        "start": 21.693,
+        "end": 21.951
+      },
+      {
+        "text": "más",
+        "start": 22.001,
+        "end": 22.155
+      },
+      {
+        "text": "de",
+        "start": 22.207,
+        "end": 22.31
+      },
+      {
+        "text": "la",
+        "start": 22.361,
+        "end": 22.463
+      },
+      {
+        "text": "mitad",
+        "start": 22.515,
+        "end": 22.771
+      },
+      {
+        "text": "de",
+        "start": 22.822,
+        "end": 22.925
+      },
+      {
+        "text": "la",
+        "start": 22.977,
+        "end": 23.08
+      },
+      {
+        "text": "gente",
+        "start": 23.131,
+        "end": 23.387
+      },
+      {
+        "text": "es",
+        "start": 23.439,
+        "end": 23.541
+      },
+      {
+        "text": "pobre:",
+        "start": 23.592,
+        "end": 23.951
+      },
+      {
+        "text": "el",
+        "start": 24.334,
+        "end": 24.444
+      },
+      {
+        "text": "53.7 %.",
+        "start": 24.5,
+        "end": 26.759
+      },
+      {
+        "text": "Y",
+        "start": 27.25,
+        "end": 27.302
+      },
+      {
+        "text": "más",
+        "start": 27.354,
+        "end": 27.508
+      },
+      {
+        "text": "de",
+        "start": 27.56,
+        "end": 27.664
+      },
+      {
+        "text": "la",
+        "start": 27.715,
+        "end": 27.818
+      },
+      {
+        "text": "mitad",
+        "start": 27.87,
+        "end": 28.129
+      },
+      {
+        "text": "de",
+        "start": 28.18,
+        "end": 28.284
+      },
+      {
+        "text": "sus",
+        "start": 28.335,
+        "end": 28.491
+      },
+      {
+        "text": "niños",
+        "start": 28.542,
+        "end": 28.801
+      },
+      {
+        "text": "pequeños,",
+        "start": 28.853,
+        "end": 29.369
+      },
+      {
+        "text": "el",
+        "start": 29.592,
+        "end": 29.693
+      },
+      {
+        "text": "54.8 %,",
+        "start": 29.743,
+        "end": 31.851
+      },
+      {
+        "text": "tenía",
+        "start": 32.139,
+        "end": 32.444
+      },
+      {
+        "text": "desnutrición",
+        "start": 32.505,
+        "end": 33.236
+      },
+      {
+        "text": "crónica.",
+        "start": 33.297,
+        "end": 33.845
+      },
+      {
+        "text": "El",
+        "start": 34.672,
+        "end": 34.775
+      },
+      {
+        "text": "salario",
+        "start": 34.826,
+        "end": 35.183
+      },
+      {
+        "text": "mínimo",
+        "start": 35.234,
+        "end": 35.541
+      },
+      {
+        "text": "del",
+        "start": 35.592,
+        "end": 35.745
+      },
+      {
+        "text": "campo,",
+        "start": 35.797,
+        "end": 36.154
+      },
+      {
+        "text": "al",
+        "start": 36.205,
+        "end": 36.308
+      },
+      {
+        "text": "mes,",
+        "start": 36.359,
+        "end": 36.614
+      },
+      {
+        "text": "apenas",
+        "start": 36.665,
+        "end": 36.971
+      },
+      {
+        "text": "pasa",
+        "start": 37.023,
+        "end": 37.227
+      },
+      {
+        "text": "lo",
+        "start": 37.279,
+        "end": 37.38
+      },
+      {
+        "text": "que",
+        "start": 37.431,
+        "end": 37.585
+      },
+      {
+        "text": "cuesta",
+        "start": 37.636,
+        "end": 37.942
+      },
+      {
+        "text": "la",
+        "start": 37.994,
+        "end": 38.096
+      },
+      {
+        "text": "canasta",
+        "start": 38.147,
+        "end": 38.505
+      },
+      {
+        "text": "básica",
+        "start": 38.556,
+        "end": 38.862
+      },
+      {
+        "text": "de",
+        "start": 38.913,
+        "end": 39.016
+      },
+      {
+        "text": "comida.",
+        "start": 39.067,
+        "end": 39.476
+      },
+      {
+        "text": "En",
+        "start": 40.126,
+        "end": 40.24
+      },
+      {
+        "text": "Comitancillo,",
+        "start": 40.297,
+        "end": 41.095
+      },
+      {
+        "text": "un",
+        "start": 41.153,
+        "end": 41.266
+      },
+      {
+        "text": "concejal",
+        "start": 41.324,
+        "end": 41.779
+      },
+      {
+        "text": "lo",
+        "start": 41.836,
+        "end": 41.951
+      },
+      {
+        "text": "resumió:",
+        "start": 42.007,
+        "end": 42.521
+      },
+      {
+        "text": "«no",
+        "start": 43.031,
+        "end": 43.141
+      },
+      {
+        "text": "hay",
+        "start": 43.196,
+        "end": 43.363
+      },
+      {
+        "text": "oportunidad",
+        "start": 43.418,
+        "end": 44.027
+      },
+      {
+        "text": "de",
+        "start": 44.083,
+        "end": 44.193
+      },
+      {
+        "text": "empleo».",
+        "start": 44.248,
+        "end": 44.691
+      },
+      {
+        "text": "Con",
+        "start": 45.434,
+        "end": 45.603
+      },
+      {
+        "text": "coyote,",
+        "start": 45.659,
+        "end": 46.108
+      },
+      {
+        "text": "el",
+        "start": 46.164,
+        "end": 46.276
+      },
+      {
+        "text": "viaje",
+        "start": 46.332,
+        "end": 46.612
+      },
+      {
+        "text": "cuesta",
+        "start": 46.669,
+        "end": 47.005
+      },
+      {
+        "text": "de",
+        "start": 47.061,
+        "end": 47.174
+      },
+      {
+        "text": "125,000",
+        "start": 47.229,
+        "end": 48.464
+      },
+      {
+        "text": "a",
+        "start": 48.52,
+        "end": 48.576
+      },
+      {
+        "text": "150,000",
+        "start": 48.632,
+        "end": 49.754
+      },
+      {
+        "text": "quetzales.",
+        "start": 49.81,
+        "end": 50.428
+      },
+      {
+        "text": "La",
+        "start": 51.044,
+        "end": 51.141
+      },
+      {
+        "text": "mayoría",
+        "start": 51.19,
+        "end": 51.53
+      },
+      {
+        "text": "pide",
+        "start": 51.578,
+        "end": 51.772
+      },
+      {
+        "text": "prestado,",
+        "start": 51.821,
+        "end": 52.306
+      },
+      {
+        "text": "y",
+        "start": 52.597,
+        "end": 52.647
+      },
+      {
+        "text": "la",
+        "start": 52.697,
+        "end": 52.798
+      },
+      {
+        "text": "garantía",
+        "start": 52.848,
+        "end": 53.25
+      },
+      {
+        "text": "es",
+        "start": 53.3,
+        "end": 53.4
+      },
+      {
+        "text": "la",
+        "start": 53.45,
+        "end": 53.551
+      },
+      {
+        "text": "escritura",
+        "start": 53.601,
+        "end": 54.052
+      },
+      {
+        "text": "del",
+        "start": 54.102,
+        "end": 54.252
+      },
+      {
+        "text": "terreno",
+        "start": 54.303,
+        "end": 54.654
+      },
+      {
+        "text": "o",
+        "start": 54.704,
+        "end": 54.754
+      },
+      {
+        "text": "de",
+        "start": 54.805,
+        "end": 54.905
+      },
+      {
+        "text": "la",
+        "start": 54.955,
+        "end": 55.055
+      },
+      {
+        "text": "casa.",
+        "start": 55.106,
+        "end": 55.407
+      },
+      {
+        "text": "San",
+        "start": 56.133,
+        "end": 56.291
+      },
+      {
+        "text": "Marcos",
+        "start": 56.343,
+        "end": 56.657
+      },
+      {
+        "text": "queda",
+        "start": 56.71,
+        "end": 56.971
+      },
+      {
+        "text": "a",
+        "start": 57.024,
+        "end": 57.076
+      },
+      {
+        "text": "49",
+        "start": 57.129,
+        "end": 57.967
+      },
+      {
+        "text": "kilómetros",
+        "start": 58.02,
+        "end": 58.543
+      },
+      {
+        "text": "en",
+        "start": 58.596,
+        "end": 58.701
+      },
+      {
+        "text": "línea",
+        "start": 58.753,
+        "end": 59.015
+      },
+      {
+        "text": "recta",
+        "start": 59.068,
+        "end": 59.33
+      },
+      {
+        "text": "de",
+        "start": 59.381,
+        "end": 59.487
+      },
+      {
+        "text": "Tecún",
+        "start": 59.539,
+        "end": 59.801
+      },
+      {
+        "text": "Umán,",
+        "start": 59.853,
+        "end": 60.168
+      },
+      {
+        "text": "en",
+        "start": 60.381,
+        "end": 60.481
+      },
+      {
+        "text": "la",
+        "start": 60.531,
+        "end": 60.631
+      },
+      {
+        "text": "frontera",
+        "start": 60.681,
+        "end": 61.081
+      },
+      {
+        "text": "con",
+        "start": 61.131,
+        "end": 61.281
+      },
+      {
+        "text": "México.",
+        "start": 61.331,
+        "end": 61.731
+      },
+      {
+        "text": "Ahí",
+        "start": 62.131,
+        "end": 62.307
+      },
+      {
+        "text": "la",
+        "start": 62.366,
+        "end": 62.483
+      },
+      {
+        "text": "primera",
+        "start": 62.541,
+        "end": 62.952
+      },
+      {
+        "text": "frontera",
+        "start": 63.011,
+        "end": 63.481
+      },
+      {
+        "text": "es",
+        "start": 63.539,
+        "end": 63.656
+      },
+      {
+        "text": "un",
+        "start": 63.715,
+        "end": 63.832
+      },
+      {
+        "text": "río:",
+        "start": 63.891,
+        "end": 64.184
+      },
+      {
+        "text": "el",
+        "start": 64.615,
+        "end": 64.721
+      },
+      {
+        "text": "Suchiate,",
+        "start": 64.775,
+        "end": 65.31
+      },
+      {
+        "text": "entre",
+        "start": 65.611,
+        "end": 65.913
+      },
+      {
+        "text": "Tecún",
+        "start": 65.974,
+        "end": 66.276
+      },
+      {
+        "text": "Umán",
+        "start": 66.336,
+        "end": 66.578
+      },
+      {
+        "text": "y",
+        "start": 66.639,
+        "end": 66.699
+      },
+      {
+        "text": "Ciudad",
+        "start": 66.76,
+        "end": 67.122
+      },
+      {
+        "text": "Hidalgo.",
+        "start": 67.182,
+        "end": 67.727
+      },
+      {
+        "text": "Se",
+        "start": 68.34,
+        "end": 68.435
+      },
+      {
+        "text": "cruza",
+        "start": 68.483,
+        "end": 68.721
+      },
+      {
+        "text": "en",
+        "start": 68.77,
+        "end": 68.865
+      },
+      {
+        "text": "balsas",
+        "start": 68.912,
+        "end": 69.199
+      },
+      {
+        "text": "de",
+        "start": 69.246,
+        "end": 69.341
+      },
+      {
+        "text": "cámaras",
+        "start": 69.39,
+        "end": 69.723
+      },
+      {
+        "text": "de",
+        "start": 69.771,
+        "end": 69.866
+      },
+      {
+        "text": "llanta",
+        "start": 69.914,
+        "end": 70.201
+      },
+      {
+        "text": "y",
+        "start": 70.248,
+        "end": 70.296
+      },
+      {
+        "text": "tablas",
+        "start": 70.343,
+        "end": 70.63
+      },
+      {
+        "text": "que",
+        "start": 70.677,
+        "end": 70.821
+      },
+      {
+        "text": "empuja",
+        "start": 70.868,
+        "end": 71.154
+      },
+      {
+        "text": "un",
+        "start": 71.201,
+        "end": 71.297
+      },
+      {
+        "text": "lanchero",
+        "start": 71.345,
+        "end": 71.727
+      },
+      {
+        "text": "con",
+        "start": 71.774,
+        "end": 71.917
+      },
+      {
+        "text": "un",
+        "start": 71.965,
+        "end": 72.061
+      },
+      {
+        "text": "remo.",
+        "start": 72.108,
+        "end": 72.394
+      },
+      {
+        "text": "Muchos",
+        "start": 72.859,
+        "end": 73.176
+      },
+      {
+        "text": "cruzan",
+        "start": 73.229,
+        "end": 73.547
+      },
+      {
+        "text": "de",
+        "start": 73.6,
+        "end": 73.705
+      },
+      {
+        "text": "noche,",
+        "start": 73.758,
+        "end": 74.129
+      },
+      {
+        "text": "por",
+        "start": 74.405,
+        "end": 74.553
+      },
+      {
+        "text": "miedo",
+        "start": 74.602,
+        "end": 74.85
+      },
+      {
+        "text": "a",
+        "start": 74.899,
+        "end": 74.948
+      },
+      {
+        "text": "los",
+        "start": 74.997,
+        "end": 75.145
+      },
+      {
+        "text": "retenes",
+        "start": 75.195,
+        "end": 75.54
+      },
+      {
+        "text": "de",
+        "start": 75.59,
+        "end": 75.688
+      },
+      {
+        "text": "la",
+        "start": 75.737,
+        "end": 75.836
+      },
+      {
+        "text": "carretera",
+        "start": 75.885,
+        "end": 76.33
+      },
+      {
+        "text": "a",
+        "start": 76.379,
+        "end": 76.428
+      },
+      {
+        "text": "Tapachula.",
+        "start": 76.477,
+        "end": 77.02
+      },
+      {
+        "text": "Desde",
+        "start": 77.7,
+        "end": 77.978
+      },
+      {
+        "text": "el",
+        "start": 78.035,
+        "end": 78.145
+      },
+      {
+        "text": "río,",
+        "start": 78.201,
+        "end": 78.48
+      },
+      {
+        "text": "la",
+        "start": 78.535,
+        "end": 78.646
+      },
+      {
+        "text": "frontera",
+        "start": 78.703,
+        "end": 79.148
+      },
+      {
+        "text": "de",
+        "start": 79.204,
+        "end": 79.315
+      },
+      {
+        "text": "Texas",
+        "start": 79.371,
+        "end": 79.649
+      },
+      {
+        "text": "queda",
+        "start": 79.705,
+        "end": 79.983
+      },
+      {
+        "text": "a",
+        "start": 80.039,
+        "end": 80.095
+      },
+      {
+        "text": "1,421",
+        "start": 80.15,
+        "end": 81.598
+      },
+      {
+        "text": "kilómetros",
+        "start": 81.654,
+        "end": 82.21
+      },
+      {
+        "text": "en",
+        "start": 82.266,
+        "end": 82.377
+      },
+      {
+        "text": "línea",
+        "start": 82.433,
+        "end": 82.712
+      },
+      {
+        "text": "recta.",
+        "start": 82.767,
+        "end": 83.157
+      },
+      {
+        "text": "El",
+        "start": 83.72,
+        "end": 83.814
+      },
+      {
+        "text": "primer",
+        "start": 83.861,
+        "end": 84.143
+      },
+      {
+        "text": "tramo",
+        "start": 84.191,
+        "end": 84.426
+      },
+      {
+        "text": "lo",
+        "start": 84.472,
+        "end": 84.567
+      },
+      {
+        "text": "marcaba",
+        "start": 84.614,
+        "end": 84.943
+      },
+      {
+        "text": "un",
+        "start": 84.991,
+        "end": 85.085
+      },
+      {
+        "text": "cartel",
+        "start": 85.131,
+        "end": 85.414
+      },
+      {
+        "text": "en",
+        "start": 85.461,
+        "end": 85.555
+      },
+      {
+        "text": "un",
+        "start": 85.602,
+        "end": 85.697
+      },
+      {
+        "text": "albergue",
+        "start": 85.744,
+        "end": 86.121
+      },
+      {
+        "text": "de",
+        "start": 86.168,
+        "end": 86.261
+      },
+      {
+        "text": "Tapachula:",
+        "start": 86.309,
+        "end": 86.826
+      },
+      {
+        "text": "Arriaga",
+        "start": 87.384,
+        "end": 87.863
+      },
+      {
+        "text": "e",
+        "start": 87.931,
+        "end": 88.0
+      },
+      {
+        "text": "Ixtepec.",
+        "start": 88.068,
+        "end": 88.683
+      },
+      {
+        "text": "Ahí",
+        "start": 89.433,
+        "end": 89.617
+      },
+      {
+        "text": "esperaba",
+        "start": 89.678,
+        "end": 90.168
+      },
+      {
+        "text": "La",
+        "start": 90.229,
+        "end": 90.351
+      },
+      {
+        "text": "Bestia,",
+        "start": 90.412,
+        "end": 90.902
+      },
+      {
+        "text": "el",
+        "start": 90.963,
+        "end": 91.086
+      },
+      {
+        "text": "tren",
+        "start": 91.147,
+        "end": 91.391
+      },
+      {
+        "text": "de",
+        "start": 91.453,
+        "end": 91.575
+      },
+      {
+        "text": "carga:",
+        "start": 91.636,
+        "end": 92.065
+      },
+      {
+        "text": "de",
+        "start": 92.415,
+        "end": 92.538
+      },
+      {
+        "text": "Arriaga",
+        "start": 92.6,
+        "end": 93.031
+      },
+      {
+        "text": "a",
+        "start": 93.093,
+        "end": 93.155
+      },
+      {
+        "text": "Ixtepec",
+        "start": 93.217,
+        "end": 93.649
+      },
+      {
+        "text": "tardaba",
+        "start": 93.71,
+        "end": 93.911
+      },
+      {
+        "text": "hasta",
+        "start": 93.973,
+        "end": 94.281
+      },
+      {
+        "text": "14",
+        "start": 94.343,
+        "end": 94.775
+      },
+      {
+        "text": "horas.",
+        "start": 94.837,
+        "end": 95.269
+      },
+      {
+        "text": "Se",
+        "start": 95.71,
+        "end": 95.816
+      },
+      {
+        "text": "viajaba",
+        "start": 95.87,
+        "end": 96.245
+      },
+      {
+        "text": "en",
+        "start": 96.298,
+        "end": 96.405
+      },
+      {
+        "text": "el",
+        "start": 96.459,
+        "end": 96.565
+      },
+      {
+        "text": "techo,",
+        "start": 96.619,
+        "end": 96.994
+      },
+      {
+        "text": "y",
+        "start": 97.047,
+        "end": 97.101
+      },
+      {
+        "text": "en",
+        "start": 97.155,
+        "end": 97.261
+      },
+      {
+        "text": "Ixtepec",
+        "start": 97.315,
+        "end": 97.689
+      },
+      {
+        "text": "el",
+        "start": 97.743,
+        "end": 97.85
+      },
+      {
+        "text": "tren",
+        "start": 97.904,
+        "end": 98.117
+      },
+      {
+        "text": "no",
+        "start": 98.171,
+        "end": 98.277
+      },
+      {
+        "text": "tenía",
+        "start": 98.331,
+        "end": 98.599
+      },
+      {
+        "text": "horario:",
+        "start": 98.652,
+        "end": 99.134
+      },
+      {
+        "text": "a",
+        "start": 99.531,
+        "end": 99.596
+      },
+      {
+        "text": "veces",
+        "start": 99.663,
+        "end": 99.994
+      },
+      {
+        "text": "pasaban",
+        "start": 100.215,
+        "end": 100.576
+      },
+      {
+        "text": "días.",
+        "start": 100.628,
+        "end": 100.939
+      },
+      {
+        "text": "En",
+        "start": 101.733,
+        "end": 101.844
+      },
+      {
+        "text": "2023,",
+        "start": 101.9,
+        "end": 103.005
+      },
+      {
+        "text": "un",
+        "start": 103.061,
+        "end": 103.171
+      },
+      {
+        "text": "incendio",
+        "start": 103.227,
+        "end": 103.67
+      },
+      {
+        "text": "en",
+        "start": 103.724,
+        "end": 103.835
+      },
+      {
+        "text": "la",
+        "start": 103.891,
+        "end": 104.001
+      },
+      {
+        "text": "estación",
+        "start": 104.056,
+        "end": 104.499
+      },
+      {
+        "text": "migratoria",
+        "start": 104.554,
+        "end": 105.108
+      },
+      {
+        "text": "de",
+        "start": 105.162,
+        "end": 105.273
+      },
+      {
+        "text": "Ciudad",
+        "start": 105.329,
+        "end": 105.661
+      },
+      {
+        "text": "Juárez",
+        "start": 105.716,
+        "end": 106.048
+      },
+      {
+        "text": "mató",
+        "start": 106.103,
+        "end": 106.324
+      },
+      {
+        "text": "a",
+        "start": 106.38,
+        "end": 106.435
+      },
+      {
+        "text": "40",
+        "start": 106.491,
+        "end": 106.932
+      },
+      {
+        "text": "migrantes;",
+        "start": 106.988,
+        "end": 107.597
+      },
+      {
+        "text": "19",
+        "start": 108.213,
+        "end": 108.815
+      },
+      {
+        "text": "eran",
+        "start": 108.876,
+        "end": 109.116
+      },
+      {
+        "text": "guatemaltecos.",
+        "start": 109.177,
+        "end": 110.08
+      },
+      {
+        "text": "Y",
+        "start": 110.639,
+        "end": 110.692
+      },
+      {
+        "text": "en",
+        "start": 110.746,
+        "end": 110.853
+      },
+      {
+        "text": "Camargo,",
+        "start": 110.907,
+        "end": 111.389
+      },
+      {
+        "text": "Tamaulipas,",
+        "start": 111.443,
+        "end": 112.088
+      },
+      {
+        "text": "en",
+        "start": 112.413,
+        "end": 112.533
+      },
+      {
+        "text": "enero",
+        "start": 112.593,
+        "end": 112.893
+      },
+      {
+        "text": "de",
+        "start": 112.953,
+        "end": 113.073
+      },
+      {
+        "text": "2021",
+        "start": 113.133,
+        "end": 114.152
+      },
+      {
+        "text": "aparecieron",
+        "start": 114.212,
+        "end": 114.871
+      },
+      {
+        "text": "19",
+        "start": 114.931,
+        "end": 115.531
+      },
+      {
+        "text": "cuerpos",
+        "start": 115.591,
+        "end": 116.01
+      },
+      {
+        "text": "calcinados.",
+        "start": 116.07,
+        "end": 116.79
+      },
+      {
+        "text": "16",
+        "start": 117.582,
+        "end": 118.117
+      },
+      {
+        "text": "eran",
+        "start": 118.176,
+        "end": 118.415
+      },
+      {
+        "text": "guatemaltecos,",
+        "start": 118.474,
+        "end": 119.366
+      },
+      {
+        "text": "y",
+        "start": 119.745,
+        "end": 119.795
+      },
+      {
+        "text": "las",
+        "start": 119.845,
+        "end": 119.995
+      },
+      {
+        "text": "autoridades",
+        "start": 120.045,
+        "end": 120.591
+      },
+      {
+        "text": "sospechaban",
+        "start": 120.641,
+        "end": 121.187
+      },
+      {
+        "text": "que",
+        "start": 121.237,
+        "end": 121.386
+      },
+      {
+        "text": "la",
+        "start": 121.436,
+        "end": 121.535
+      },
+      {
+        "text": "mayoría",
+        "start": 121.585,
+        "end": 121.934
+      },
+      {
+        "text": "eran",
+        "start": 121.983,
+        "end": 122.182
+      },
+      {
+        "text": "de",
+        "start": 122.232,
+        "end": 122.331
+      },
+      {
+        "text": "Comitancillo.",
+        "start": 122.381,
+        "end": 123.077
+      },
+      {
+        "text": "En",
+        "start": 123.946,
+        "end": 124.05
+      },
+      {
+        "text": "la",
+        "start": 124.103,
+        "end": 124.206
+      },
+      {
+        "text": "frontera",
+        "start": 124.259,
+        "end": 124.675
+      },
+      {
+        "text": "con",
+        "start": 124.727,
+        "end": 124.884
+      },
+      {
+        "text": "Estados",
+        "start": 124.935,
+        "end": 125.3
+      },
+      {
+        "text": "Unidos,",
+        "start": 125.353,
+        "end": 125.769
+      },
+      {
+        "text": "la",
+        "start": 125.821,
+        "end": 125.925
+      },
+      {
+        "text": "Patrulla",
+        "start": 125.977,
+        "end": 126.394
+      },
+      {
+        "text": "Fronteriza",
+        "start": 126.446,
+        "end": 126.967
+      },
+      {
+        "text": "registró",
+        "start": 127.019,
+        "end": 127.435
+      },
+      {
+        "text": "895",
+        "start": 127.488,
+        "end": 128.894
+      },
+      {
+        "text": "muertes",
+        "start": 128.946,
+        "end": 129.311
+      },
+      {
+        "text": "en",
+        "start": 129.611,
+        "end": 129.725
+      },
+      {
+        "text": "2022;",
+        "start": 129.783,
+        "end": 130.867
+      },
+      {
+        "text": "95",
+        "start": 131.485,
+        "end": 132.295
+      },
+      {
+        "text": "eran",
+        "start": 132.348,
+        "end": 132.565
+      },
+      {
+        "text": "guatemaltecos.",
+        "start": 132.618,
+        "end": 133.427
+      },
+      {
+        "text": "Un",
+        "start": 134.11,
+        "end": 134.209
+      },
+      {
+        "text": "migrante",
+        "start": 134.258,
+        "end": 134.649
+      },
+      {
+        "text": "contó",
+        "start": 134.698,
+        "end": 134.942
+      },
+      {
+        "text": "que",
+        "start": 134.991,
+        "end": 135.139
+      },
+      {
+        "text": "su",
+        "start": 135.187,
+        "end": 135.285
+      },
+      {
+        "text": "guía",
+        "start": 135.334,
+        "end": 135.529
+      },
+      {
+        "text": "se",
+        "start": 135.579,
+        "end": 135.677
+      },
+      {
+        "text": "perdió",
+        "start": 135.726,
+        "end": 136.019
+      },
+      {
+        "text": "en",
+        "start": 136.069,
+        "end": 136.166
+      },
+      {
+        "text": "el",
+        "start": 136.215,
+        "end": 136.313
+      },
+      {
+        "text": "desierto:",
+        "start": 136.362,
+        "end": 136.851
+      },
+      {
+        "text": "5",
+        "start": 137.463,
+        "end": 137.746
+      },
+      {
+        "text": "días",
+        "start": 137.802,
+        "end": 138.029
+      },
+      {
+        "text": "sin",
+        "start": 138.085,
+        "end": 138.254
+      },
+      {
+        "text": "agua",
+        "start": 138.31,
+        "end": 138.537
+      },
+      {
+        "text": "ni",
+        "start": 138.593,
+        "end": 138.706
+      },
+      {
+        "text": "comida,",
+        "start": 138.762,
+        "end": 139.214
+      },
+      {
+        "text": "hasta",
+        "start": 139.27,
+        "end": 139.553
+      },
+      {
+        "text": "que",
+        "start": 139.609,
+        "end": 139.779
+      },
+      {
+        "text": "los",
+        "start": 139.836,
+        "end": 140.005
+      },
+      {
+        "text": "encontró",
+        "start": 140.061,
+        "end": 140.513
+      },
+      {
+        "text": "Migración.",
+        "start": 140.569,
+        "end": 141.191
+      },
+      {
+        "text": "Del",
+        "start": 142.433,
+        "end": 142.602
+      },
+      {
+        "text": "otro",
+        "start": 142.66,
+        "end": 142.885
+      },
+      {
+        "text": "lado,",
+        "start": 142.941,
+        "end": 143.281
+      },
+      {
+        "text": "el",
+        "start": 143.337,
+        "end": 143.45
+      },
+      {
+        "text": "tráiler",
+        "start": 143.506,
+        "end": 143.901
+      },
+      {
+        "text": "otra",
+        "start": 143.959,
+        "end": 144.184
+      },
+      {
+        "text": "vez:",
+        "start": 144.241,
+        "end": 144.523
+      },
+      {
+        "text": "en",
+        "start": 144.941,
+        "end": 145.057
+      },
+      {
+        "text": "junio",
+        "start": 145.115,
+        "end": 145.407
+      },
+      {
+        "text": "de",
+        "start": 145.465,
+        "end": 145.581
+      },
+      {
+        "text": "2022,",
+        "start": 145.64,
+        "end": 146.747
+      },
+      {
+        "text": "uno",
+        "start": 146.805,
+        "end": 146.98
+      },
+      {
+        "text": "apareció",
+        "start": 147.038,
+        "end": 147.504
+      },
+      {
+        "text": "abandonado",
+        "start": 147.562,
+        "end": 148.145
+      },
+      {
+        "text": "en",
+        "start": 148.203,
+        "end": 148.32
+      },
+      {
+        "text": "San",
+        "start": 148.378,
+        "end": 148.552
+      },
+      {
+        "text": "Antonio,",
+        "start": 148.611,
+        "end": 149.135
+      },
+      {
+        "text": "Texas,",
+        "start": 149.193,
+        "end": 149.601
+      },
+      {
+        "text": "con",
+        "start": 149.846,
+        "end": 150.005
+      },
+      {
+        "text": "67",
+        "start": 150.059,
+        "end": 150.856
+      },
+      {
+        "text": "personas",
+        "start": 150.91,
+        "end": 151.335
+      },
+      {
+        "text": "dentro.",
+        "start": 151.389,
+        "end": 151.814
+      },
+      {
+        "text": "Murieron",
+        "start": 152.259,
+        "end": 152.707
+      },
+      {
+        "text": "53:",
+        "start": 152.763,
+        "end": 153.771
+      },
+      {
+        "text": "22",
+        "start": 154.119,
+        "end": 154.681
+      },
+      {
+        "text": "eran",
+        "start": 154.743,
+        "end": 154.993
+      },
+      {
+        "text": "guatemaltecos,",
+        "start": 155.055,
+        "end": 155.991
+      },
+      {
+        "text": "y",
+        "start": 156.054,
+        "end": 156.117
+      },
+      {
+        "text": "12,",
+        "start": 156.179,
+        "end": 156.553
+      },
+      {
+        "text": "de",
+        "start": 156.616,
+        "end": 156.741
+      },
+      {
+        "text": "San",
+        "start": 156.803,
+        "end": 156.991
+      },
+      {
+        "text": "Marcos.",
+        "start": 157.052,
+        "end": 157.552
+      },
+      {
+        "text": "Hasta",
+        "start": 158.652,
+        "end": 158.915
+      },
+      {
+        "text": "noviembre",
+        "start": 158.967,
+        "end": 159.441
+      },
+      {
+        "text": "de",
+        "start": 159.494,
+        "end": 159.598
+      },
+      {
+        "text": "2025,",
+        "start": 159.651,
+        "end": 160.755
+      },
+      {
+        "text": "6,718",
+        "start": 160.807,
+        "end": 162.385
+      },
+      {
+        "text": "sanmarquenses",
+        "start": 162.436,
+        "end": 163.12
+      },
+      {
+        "text": "fueron",
+        "start": 163.479,
+        "end": 163.772
+      },
+      {
+        "text": "devueltos",
+        "start": 163.821,
+        "end": 164.259
+      },
+      {
+        "text": "al",
+        "start": 164.308,
+        "end": 164.405
+      },
+      {
+        "text": "país:",
+        "start": 164.454,
+        "end": 164.746
+      },
+      {
+        "text": "de",
+        "start": 164.988,
+        "end": 165.097
+      },
+      {
+        "text": "vuelta",
+        "start": 165.151,
+        "end": 165.478
+      },
+      {
+        "text": "al",
+        "start": 165.533,
+        "end": 165.642
+      },
+      {
+        "text": "punto",
+        "start": 165.696,
+        "end": 165.968
+      },
+      {
+        "text": "de",
+        "start": 166.023,
+        "end": 166.132
+      },
+      {
+        "text": "partida.",
+        "start": 166.186,
+        "end": 166.676
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        56.1333,
+        123.8
+      ]
+    },
+    "seguir": {
+      "t": 85.1,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen · Divisiones: geoBoundaries · Frontera: Natural Earth · Lugares: © OpenStreetMap · Fuentes: INE, OIM, CBP, IGM",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 159.7,
+      "frase": "6,718 sanmarquenses devueltos hasta noviembre de 2025: de vuelta al punto de partida.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "fecha": "2026-12-10",
+  "oficio": 3,
+  "mundos": {
+    "aldea": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-pueblo",
+      "piezas": [
+        {
+          "id": "sierra",
+          "tipo": "sierravalles",
+          "lugar": [
+            0,
+            0
+          ],
+          "epoca": "hoy",
+          "valles": 3,
+          "aldeas_por_valle": 2,
+          "personas": 8,
+          "vereda": true,
+          "pulsos": 0,
+          "caminante": "el-migrante",
+          "arboles": 170,
+          "ovejas": 0,
+          "molino": false,
+          "semilla": 12
+        },
+        {
+          "id": "el-migrante",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "pose": "de_pie",
+          "lugar": "sierra.aldea-1"
+        },
+        {
+          "id": "nino-patio",
+          "tipo": "actor",
+          "objeto": "nino",
+          "pose": "de_pie",
+          "lugar": "sierra.aldea-1",
+          "lado_m": 2
+        },
+        {
+          "id": "nina-patio",
+          "tipo": "actor",
+          "objeto": "nina",
+          "pose": "cargar",
+          "lugar": "sierra.aldea-1",
+          "lado_m": -2
+        },
+        {
+          "id": "campesina-1",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "pose": "cosechar",
+          "lugar": "sierra.aldea-1",
+          "lado_m": 4.8
+        },
+        {
+          "id": "campesino-1",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "pose": "rastrillar",
+          "lugar": "sierra.aldea-1",
+          "lado_m": -4.8
+        }
+      ],
+      "protagonista": "sierra",
+      "escena": {
+        "que_pasa": "una aldea del altiplano de San Marcos donde la gente trabaja sus parcelas; un hombre con mochila sale de su casa por la vereda",
+        "quien": "campesinos y campesinas en sus parcelas, una niña y un niño junto a la casa, el migrante",
+        "con_que": "parcelas en ladera, casas de la aldea, la mochila",
+        "se_mueve": "la gente trabaja la tierra, el humo sube de las casas, el migrante baja por la vereda",
+        "sostiene": [
+          {
+            "que": "parcelas de papa y hortalizas en el altiplano",
+            "hecho": "visual-aldea-h01"
+          },
+          {
+            "que": "casas de adobe mezcladas con otros materiales",
+            "hecho": "visual-aldea-h02"
+          },
+          {
+            "que": "techos de lámina",
+            "generico": true
+          },
+          {
+            "que": "San Marcos como departamento de pobreza",
+            "hecho": "expulsion-h11"
+          },
+          {
+            "que": "la casa que se deja en garantía",
+            "hecho": "expulsion-h16"
+          },
+          {
+            "que": "forma de la sierra, cultivo concreto, humo, ropa de la gente",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "aldea genérica del altiplano: no es Comitancillo ni otra aldea concreta, es el lugar del que sale quien hace la ruta"
+      },
+      "notas": "Sin trajes de pueblo (ninguno verificado para San Marcos): campesino, campesina y migrante genéricos. Ovejas como paisaje genérico, sin voz."
+    },
+    "ubicacion": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "noche",
+      "piezas": [
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT12"
+        },
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        }
+      ],
+      "protagonista": "ubicacion",
+      "notas": "país entero → mapear encender gt12 al decir «San Marcos» → baja a ciudad-tecun-uman; ≤ 8 s"
+    },
+    "suchiate": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "noche",
+      "hora_razon": "los migrantes sin papeles prefieren cruzar el Suchiate de noche por miedo a los retenes de la carretera a Tapachula (ruta-h03); la tarifa nocturna está verificada (ruta-h33)",
+      "sonido": "amb-rio",
+      "piezas": [
+        {
+          "id": "cruce",
+          "tipo": "orillabalsas",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "ancho_rio_m": 60,
+          "balsas": 6,
+          "por_balsa": 3,
+          "balseros": true,
+          "impulso": "remo",
+          "gente_orilla": 5,
+          "vendedores": 1,
+          "ciclo_s": 10,
+          "semilla": 7
+        },
+        {
+          "id": "espera-a",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "lugar": "cruce.espera",
+          "lado_m": 2,
+          "pose": "sentado",
+          "tamano": 1.6
+        },
+        {
+          "id": "espera-b",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "lugar": "cruce.espera",
+          "lado_m": -2,
+          "pose": "de_pie",
+          "tamano": 1.6
+        }
+      ],
+      "protagonista": "cruce",
+      "escena": {
+        "que_pasa": "de noche, migrantes cruzan el río Suchiate entre Tecún Umán y Ciudad Hidalgo en balsas de cámaras de llanta y tablas que empuja un lanchero",
+        "quien": "lancheros y migrantes con mochila",
+        "con_que": "balsas de dos cámaras de llanta con tablas encima, un remo largo",
+        "se_mueve": "las balsas cruzan con tres pasajeros y vuelven vacías; la gente baja a la balsa y sube la orilla",
+        "sostiene": [
+          {
+            "que": "balsa de dos cámaras de llanta con tablas",
+            "hecho": "visual-suchiate-h01"
+          },
+          {
+            "que": "el balsero de pie con el impulso largo",
+            "hecho": "visual-suchiate-h02"
+          },
+          {
+            "que": "varios pasajeros por balsa",
+            "hecho": "visual-suchiate-h03"
+          },
+          {
+            "que": "el cruce de noche",
+            "hecho": "visual-suchiate-h04"
+          },
+          {
+            "que": "varias balsas en el río a la vez",
+            "hecho": "ruta-h04"
+          },
+          {
+            "que": "color del agua y vegetación de las orillas",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Balsas de cámaras de llanta con un remo largo (visual-suchiate-h02). Sin cifra de pasajeros en pantalla."
+    },
+    "mapa-sur": {
+      "escala": "pais",
+      "set": "norte",
+      "estilo": "noche",
+      "lugares": {
+        "arriaga": {
+          "nombre": "Arriaga",
+          "lon": -93.8949881,
+          "lat": 16.2549512,
+          "hecho": "ruta-lugar-arriaga"
+        },
+        "ixtepec": {
+          "nombre": "Ciudad Ixtepec",
+          "lon": -95.0784727,
+          "lat": 16.6165531,
+          "hecho": "ruta-lugar-ixtepec"
+        }
+      },
+      "mapa_razon": "lo que se cuenta es la distancia que cruza México de sur a norte: el primer tramo de la ruta se traza sobre el territorio y solo se entiende desde arriba",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "recta",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -92.14057,
+              14.67789
+            ],
+            [
+              -98.27795,
+              26.09284
+            ]
+          ],
+          "color": "secundario",
+          "ancho_px": 2.4,
+          "raya_m": 25000
+        },
+        {
+          "id": "tramo-sur",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -92.14057,
+              14.67789
+            ],
+            [
+              -92.26093,
+              14.90429
+            ],
+            [
+              -93.8949881,
+              16.2549512
+            ],
+            [
+              -95.0784727,
+              16.6165531
+            ]
+          ],
+          "color": "ruta",
+          "ancho_px": 3
+        }
+      ],
+      "protagonista": "tramo-sur",
+      "notas": "`recta` es la regla en línea recta Tecún Umán–Reynosa (ruta-c36, a rayas), no una ruta. `tramo-sur` une Tecún Umán, Tapachula, Arriaga e Ixtepec (ruta-h07): nada se traza más allá de Ixtepec."
+    },
+    "bestia": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-campo",
+      "piezas": [
+        {
+          "id": "tren",
+          "tipo": "trenbestia",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "vagones": 14,
+          "gente_techo": 50,
+          "fase": "esperar",
+          "vel_kmh": 8,
+          "t_centro": 6,
+          "trecho_m": 120,
+          "monte": "selva_baja",
+          "semilla": 3
+        },
+        {
+          "id": "espera-1",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "lugar": "tren.patio",
+          "lado_m": 3,
+          "pose": "sentado"
+        },
+        {
+          "id": "espera-2",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "lugar": "tren.patio",
+          "lado_m": -3,
+          "pose": "de_pie"
+        }
+      ],
+      "protagonista": "tren",
+      "escena": {
+        "que_pasa": "el tren de carga La Bestia, con migrantes sentados y de pie en el techo de los vagones, arranca lento; luego queda detenido sin horario y la gente espera arriba",
+        "quien": "migrantes con mochila sobre los vagones y junto a la vía",
+        "con_que": "tren de carga, vía, mochilas",
+        "se_mueve": "el tren arranca y avanza lento; la gente del techo se acomoda y espera",
+        "sostiene": [
+          {
+            "que": "migrantes en el techo de los vagones",
+            "hecho": "visual-bestia-h01"
+          },
+          {
+            "que": "tren de carga lento entre Arriaga e Ixtepec",
+            "hecho": "visual-bestia-h02"
+          },
+          {
+            "que": "tren sin horario con espera en el techo",
+            "hecho": "visual-bestia-h03"
+          },
+          {
+            "que": "vagones, vía, vegetación y mochilas",
+            "hecho": "ruta-h09"
+          },
+          {
+            "que": "tipo de vagones, cantidad de gente",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "En pasado: desde 2014 el flujo en los techos cayó cerca de 90 %. Ninguna cifra de gente."
+    },
+    "trailer-chiapas": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "trailer",
+          "tipo": "trailerhacinado",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "entorno": "carretera_montana",
+          "corte": 0,
+          "gente": 160,
+          "fase": 0,
+          "intermitentes": false,
+          "calor": false,
+          "frio": false,
+          "respiraderos": false,
+          "semilla": 1
+        },
+        {
+          "id": "dentro-1",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "lugar": [
+            -6.4,
+            -0.1
+          ],
+          "lev_m": 1.3,
+          "rumbo": 90,
+          "pose": "de_pie"
+        },
+        {
+          "id": "dentro-2",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "lugar": [
+            -4.9,
+            0.3
+          ],
+          "lev_m": 1.3,
+          "rumbo": 90,
+          "pose": "de_pie"
+        }
+      ],
+      "protagonista": "trailer",
+      "escena": {
+        "que_pasa": "un tractocamión con su remolque cerrado lleno de migrantes de pie, hacinados, en una carretera de montaña de Chiapas, a media tarde",
+        "quien": "migrantes de pie dentro del remolque",
+        "con_que": "tractocamión con remolque cerrado de una caja",
+        "se_mueve": "el tráiler rueda por la carretera, el costado se abre y deja ver a la gente que se balancea; al final se cierra",
+        "sostiene": [
+          {
+            "que": "tractocamión con una caja y migrantes hacinados",
+            "hecho": "visual-trailer-chiapas-h01"
+          },
+          {
+            "que": "luz de media tarde",
+            "hecho": "visual-trailer-chiapas-h03"
+          },
+          {
+            "que": "carretera que baja entre cerros",
+            "hecho": "visual-trailer-chiapas-h08"
+          },
+          {
+            "que": "color, marca y cantidad de figuras",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Nunca el choque, el muro ni cuerpos; sin intermitentes (sin fuente). Gente ilustrativa, sin cifra a bordo en pantalla.",
+      "hora_razon": "el tráiler de Chiapa de Corzo volcó cerca de las 3:30 de la tarde (ruta-h25)"
+    },
+    "mapa-norte": {
+      "escala": "pais",
+      "set": "norte",
+      "estilo": "noche",
+      "lugares": {
+        "camargo": {
+          "nombre": "Camargo",
+          "lon": -98.863037,
+          "lat": 26.1804429,
+          "hecho": "ruta-lugar-camargo"
+        }
+      },
+      "mapa_razon": "lo que se cuenta son lugares repartidos a lo largo del norte de México y su lazo con San Marcos: Camargo junto a Texas, Comitancillo al sur y Ciudad Juárez al oeste solo se leen juntos desde arriba",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        }
+      ],
+      "protagonista": "frontera",
+      "notas": "pulso sobre camargo, luego pulso sobre comitancillo (Comitancillo, San Marcos, en el set norte), luego pulso sobre ciudad-juarez; un evento por frase. Ninguna línea de ruta en este mundo."
+    },
+    "desierto": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "valla",
+          "tipo": "vallafrontera",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "largo_m": 900,
+          "alto_m": 6,
+          "patrullas": 2,
+          "agentes": 3,
+          "grupo": 6,
+          "llegada_s": 14,
+          "suelo": "arido",
+          "bus": false,
+          "semilla": 5
+        },
+        {
+          "id": "grupo-a",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "lugar": "valla.grupo",
+          "lado_m": 4,
+          "pose": "sentado"
+        },
+        {
+          "id": "grupo-b",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "lugar": "valla.grupo",
+          "lado_m": -4,
+          "pose": "de_pie"
+        }
+      ],
+      "protagonista": "valla",
+      "escena": {
+        "que_pasa": "un grupo de migrantes con mochila espera junto a una valla de la frontera en el desierto; llegan patrullas y los agentes caminan hacia ellos",
+        "quien": "migrantes con mochila y agentes de la Patrulla Fronteriza",
+        "con_que": "valla de bolardos, camino de patrulla, camionetas genéricas",
+        "se_mueve": "el grupo espera y se voltea; las patrullas llegan por el camino y los agentes bajan",
+        "sostiene": [
+          {
+            "que": "una valla de bolardos de acero",
+            "hecho": "visual-desierto-h01"
+          },
+          {
+            "que": "camino de patrulla junto a la valla",
+            "hecho": "visual-desierto-h02"
+          },
+          {
+            "que": "agentes que patrullan el desierto",
+            "hecho": "visual-desierto-h04"
+          },
+          {
+            "que": "el desierto como tramo mortal",
+            "hecho": "visual-desierto-h05"
+          },
+          {
+            "que": "el grupo que encuentra Migración",
+            "hecho": "visual-desierto-h07"
+          },
+          {
+            "que": "cuántos agentes, patrullas y migrantes; modelo de las camionetas; vegetación",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Una valla cualquiera de la frontera, no la de Sásabe; cantidades ilustrativas."
+    },
+    "trailer-texas": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "trailer-sa",
+          "tipo": "trailerhacinado",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "entorno": "patio_autos",
+          "corte": 0,
+          "gente": 0,
+          "fase": 1,
+          "intermitentes": false,
+          "calor": true,
+          "frio": true,
+          "respiraderos": false,
+          "semilla": 3
+        }
+      ],
+      "protagonista": "trailer-sa",
+      "escena": {
+        "que_pasa": "un tráiler con remolque refrigerado cerrado, abandonado junto a depósitos de autos en las afueras de San Antonio, bajo el sol, con el equipo de frío sin funcionar",
+        "quien": "nadie",
+        "con_que": "tractocamión con remolque refrigerado, patio de autos, vía de tren",
+        "se_mueve": "la reverberación del calor y la cámara que llega de lejos",
+        "sostiene": [
+          {
+            "que": "tráiler junto a depósitos de autos bajo el sol",
+            "hecho": "visual-trailer-texas-h01"
+          },
+          {
+            "que": "remolque refrigerado con el frío sin funcionar",
+            "hecho": "visual-trailer-texas-h02"
+          },
+          {
+            "que": "calor extremo, cielo despejado",
+            "hecho": "visual-trailer-texas-h05"
+          },
+          {
+            "que": "marca, color y rótulos del tráiler y de los depósitos",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Sin gente, cuerpos ni socorristas; sin hora afirmada (solo sol de día)."
+    }
+  },
+  "tramos": [
+    {
+      "id": "trailer-chiapas-1",
+      "mundo": "trailer-chiapas",
+      "desde": 0.0,
+      "hasta": 19.3333,
+      "camara": [
+        {
+          "mira": "trailer.remolque",
+          "azimut": 140,
+          "elevacion": 10,
+          "dist_m": 15,
+          "t": 0.0
+        },
+        {
+          "mira": "trailer.remolque",
+          "azimut": 125,
+          "elevacion": 12,
+          "dist_m": 14,
+          "t": 5.1667
+        },
+        {
+          "mira": "trailer.remolque",
+          "azimut": 110,
+          "elevacion": 14,
+          "dist_m": 16,
+          "t": 10.0667
+        },
+        {
+          "mira": "trailer.cabina",
+          "azimut": 70,
+          "elevacion": 12,
+          "dist_m": 15,
+          "t": 15.6667
+        },
+        {
+          "mira": "trailer.remolque",
+          "azimut": 60,
+          "elevacion": 12,
+          "dist_m": 16,
+          "t": 18.3
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "trailer",
+          "nombre": "corte",
+          "de": 0,
+          "a": 1,
+          "sfx": "crujido"
+        },
+        {
+          "t": 0.0,
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "trailer"
+        }
+      ]
+    },
+    {
+      "id": "aldea-2",
+      "mundo": "aldea",
+      "desde": 19.3333,
+      "hasta": 56.1333,
+      "camara": [
+        {
+          "mira": "sierra.aldea-1",
+          "azimut": 200,
+          "elevacion": 40,
+          "dist_m": 300,
+          "t": 19.3333
+        },
+        {
+          "mira": "sierra.aldea-1",
+          "azimut": 215,
+          "elevacion": 30,
+          "dist_m": 160,
+          "t": 26.7667
+        },
+        {
+          "mira": "sierra.aldea-1",
+          "azimut": 190,
+          "elevacion": 14,
+          "dist_m": 50,
+          "t": 33.8333
+        },
+        {
+          "mira": "sierra.aldea-1",
+          "azimut": 195,
+          "elevacion": 28,
+          "dist_m": 50,
+          "t": 36.6667
+        },
+        {
+          "mira": "sierra.aldea-1",
+          "azimut": 180,
+          "elevacion": 28,
+          "dist_m": 55,
+          "t": 39.4667
+        },
+        {
+          "mira": "sierra.aldea-1",
+          "azimut": 185,
+          "elevacion": 34,
+          "dist_m": 100,
+          "t": 44.7
+        },
+        {
+          "mira": {
+            "actor": "el-migrante"
+          },
+          "azimut": 170,
+          "elevacion": 24,
+          "dist_m": 32,
+          "mira_lev_m": 0.9,
+          "t": 50.4333
+        },
+        {
+          "mira": "sierra.aldea-1",
+          "azimut": 165,
+          "elevacion": 30,
+          "dist_m": 60,
+          "t": 52.7
+        },
+        {
+          "mira": "sierra.aldea-1",
+          "azimut": 155,
+          "elevacion": 40,
+          "dist_m": 170,
+          "t": 55.4
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "el-migrante",
+          "sfx": "whoosh",
+          "t": 45.4333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "sierra.aldea-1",
+          "texto": "Una aldea del altiplano",
+          "sub": "Esquema",
+          "t": 19.7333,
+          "hasta": 26.4333
+        },
+        {
+          "lugar": "sierra.aldea-1",
+          "texto": "«No hay oportunidad de empleo»",
+          "sub": "Concejal municipal, 2021",
+          "alto": 40,
+          "t": 40.9,
+          "hasta": 45.0667
+        },
+        {
+          "lugar": "sierra.aldea-1",
+          "texto": "La casa, en garantía",
+          "alto": 14,
+          "t": 53.2,
+          "hasta": 55.8
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "sierra.aldea-1"
+          ],
+          "radio_m": 6,
+          "t": 28.3,
+          "hasta": 31.3
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "sierra.aldea-1"
+          ],
+          "radio_m": 12,
+          "t": 52.4333,
+          "hasta": 55.4333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "ubicacion-3",
+      "mundo": "ubicacion",
+      "desde": 56.1333,
+      "hasta": 61.9333,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 56.1333
+        },
+        {
+          "mira": [
+            -91.9,
+            14.9
+          ],
+          "dist_km": 480,
+          "azimut": 0,
+          "elevacion": 70,
+          "para": true,
+          "t": 57.1333
+        },
+        {
+          "mira": [
+            -92.05,
+            14.55
+          ],
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 61.7333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt12"
+          ],
+          "sfx": "pulso",
+          "t": 56.1333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ubicacion.gt12",
+          "texto": "San Marcos",
+          "t": 56.4333,
+          "hasta": 59.7333
+        },
+        {
+          "lugar": "ciudad-tecun-uman",
+          "texto": "Ciudad Tecún Umán",
+          "sub": "Frontera con México",
+          "t": 58.3333,
+          "hasta": 61.9333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "suchiate-4",
+      "mundo": "suchiate",
+      "desde": 61.9333,
+      "hasta": 77.7,
+      "camara": [
+        {
+          "mira": "cruce.rio",
+          "azimut": 200,
+          "elevacion": 30,
+          "dist_m": 160,
+          "t": 61.9333
+        },
+        {
+          "mira": "cruce.rio",
+          "dist_m": 170.0,
+          "azimut": 215,
+          "elevacion": 24,
+          "t": 67.7333
+        },
+        {
+          "mira": "cruce.rio",
+          "azimut": 225,
+          "elevacion": 24,
+          "dist_m": 38,
+          "t": 72.4
+        },
+        {
+          "mira": "cruce.llegada",
+          "azimut": 250,
+          "elevacion": 36,
+          "dist_m": 70,
+          "t": 77.0333
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "lugar": "cruce.rio",
+          "texto": "Río Suchiate",
+          "sub": "De noche · Esquema",
+          "t": 61.9333,
+          "hasta": 66.9667
+        },
+        {
+          "lugar": "cruce.salida",
+          "texto": "Orilla de Guatemala",
+          "alto": 190,
+          "t": 65.7333,
+          "hasta": 68.0333
+        },
+        {
+          "lugar": "cruce.llegada",
+          "texto": "Orilla de México",
+          "t": 66.5,
+          "hasta": 68.3
+        }
+      ],
+      "transicion": "oscuro"
+    },
+    {
+      "id": "mapa-sur-5",
+      "mundo": "mapa-sur",
+      "desde": 77.7,
+      "hasta": 89.4333,
+      "camara": [
+        {
+          "mira": [
+            -95.2,
+            20.4
+          ],
+          "dist_km": 1600,
+          "azimut": 0,
+          "elevacion": 80,
+          "t": 77.7
+        },
+        {
+          "mira": [
+            -97.9,
+            25.0
+          ],
+          "dist_km": 1400,
+          "azimut": 0,
+          "elevacion": 80,
+          "t": 83.1667
+        },
+        {
+          "mira": [
+            -93.3,
+            15.7
+          ],
+          "dist_km": 760,
+          "azimut": 0,
+          "elevacion": 68,
+          "t": 85.4667
+        },
+        {
+          "mira": [
+            -93.5,
+            15.9
+          ],
+          "dist_km": 740,
+          "azimut": 0,
+          "elevacion": 66,
+          "t": 88.6667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3.0,
+          "tipo": "trazar",
+          "trazo": "recta",
+          "sfx": "whoosh",
+          "t": 78.5333
+        },
+        {
+          "tipo": "trazar",
+          "trazo": "tramo-sur",
+          "sfx": "tic",
+          "t": 86.3,
+          "dur": 2.375
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "reynosa",
+          "texto": "Reynosa",
+          "sub": "Frente a Texas",
+          "alto": 8,
+          "t": 79.9,
+          "hasta": 83.4333
+        },
+        {
+          "lugar": "tapachula",
+          "texto": "Tapachula",
+          "t": 86.0667,
+          "hasta": 89.4333
+        },
+        {
+          "lugar": "arriaga",
+          "texto": "Arriaga",
+          "t": 87.1333,
+          "hasta": 89.4333
+        },
+        {
+          "lugar": "ixtepec",
+          "texto": "Ixtepec",
+          "t": 87.1333,
+          "hasta": 89.4333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "bestia-6",
+      "mundo": "bestia",
+      "desde": 89.4333,
+      "hasta": 101.7333,
+      "camara": [
+        {
+          "mira": "tren.techo",
+          "azimut": 325,
+          "elevacion": 18,
+          "dist_m": 55,
+          "t": 89.4333
+        },
+        {
+          "mira": "tren.techo",
+          "azimut": 335,
+          "elevacion": 16,
+          "dist_m": 42,
+          "t": 95.2667
+        },
+        {
+          "mira": "tren.techo",
+          "azimut": 285,
+          "elevacion": 40,
+          "dist_m": 110,
+          "t": 100.9333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 10,
+          "tipo": "fase",
+          "pieza": "tren",
+          "nombre": "avanzar",
+          "de": 0,
+          "a": 1,
+          "sfx": "grave",
+          "t": 90.2333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "tren.techo",
+          "texto": "La Bestia",
+          "sub": "Tren de carga · Esquema",
+          "alto": 10,
+          "t": 89.4333,
+          "hasta": 95.6667
+        },
+        {
+          "lugar": "tren.techo",
+          "texto": "Sin horario",
+          "sub": "A veces, días de espera",
+          "alto": 10,
+          "t": 97.9333,
+          "hasta": 100.5333
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "tren.techo"
+          ],
+          "radio_m": 10,
+          "t": 96.0333,
+          "hasta": 99.0333
+        }
+      ],
+      "transicion": "oscuro"
+    },
+    {
+      "id": "mapa-norte-7",
+      "mundo": "mapa-norte",
+      "desde": 101.7333,
+      "hasta": 123.8,
+      "camara": [
+        {
+          "mira": "ciudad-juarez",
+          "dist_km": 900,
+          "azimut": 0,
+          "elevacion": 68,
+          "t": 101.7333
+        },
+        {
+          "mira": "ciudad-juarez",
+          "dist_km": 720,
+          "azimut": 0,
+          "elevacion": 66,
+          "t": 110.0667
+        },
+        {
+          "mira": "camargo",
+          "dist_km": 800,
+          "azimut": 0,
+          "elevacion": 66,
+          "para": true,
+          "t": 114.2
+        },
+        {
+          "mira": "camargo",
+          "dist_km": 800,
+          "azimut": 0,
+          "elevacion": 66,
+          "t": 117.5667
+        },
+        {
+          "mira": [
+            -91.9,
+            15.6
+          ],
+          "dist_km": 800,
+          "azimut": 0,
+          "elevacion": 66,
+          "para": true,
+          "t": 121.4333
+        },
+        {
+          "mira": [
+            -91.9,
+            15.5
+          ],
+          "dist_km": 780,
+          "azimut": 0,
+          "elevacion": 66,
+          "t": 123.0667
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "lugar": "ciudad-juarez",
+          "texto": "Ciudad Juárez",
+          "sub": "Estación migratoria",
+          "t": 105.0667,
+          "hasta": 110.3667
+        },
+        {
+          "lugar": "camargo",
+          "texto": "Camargo, Tamaulipas",
+          "alto": 40,
+          "t": 113.9667,
+          "hasta": 117.2
+        },
+        {
+          "lugar": "comitancillo",
+          "texto": "Comitancillo",
+          "sub": "San Marcos",
+          "alto": 60,
+          "t": 121.9667,
+          "hasta": 123.8
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "ciudad-juarez"
+          ],
+          "radio_m": 25000,
+          "t": 105.0667,
+          "hasta": 109.0667
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "camargo"
+          ],
+          "radio_m": 25000,
+          "t": 113.9667,
+          "hasta": 117.9667
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "comitancillo"
+          ],
+          "radio_m": 25000,
+          "t": 121.2,
+          "hasta": 123.8
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "desierto-8",
+      "mundo": "desierto",
+      "desde": 123.8,
+      "hasta": 142.4333,
+      "camara": [
+        {
+          "mira": "valla.grupo",
+          "azimut": 200,
+          "elevacion": 26,
+          "dist_m": 160,
+          "t": 123.8
+        },
+        {
+          "mira": "valla.grupo",
+          "azimut": 230,
+          "elevacion": 18,
+          "dist_m": 60,
+          "t": 133.4333
+        },
+        {
+          "mira": "valla.grupo",
+          "azimut": 160,
+          "elevacion": 20,
+          "dist_m": 55,
+          "t": 141.2
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "lugar": "valla.valla",
+          "texto": "Frontera México–EE. UU.",
+          "sub": "Esquema",
+          "alto": 134,
+          "t": 123.8,
+          "hasta": 129.7
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "id": "trailer-texas-9",
+      "mundo": "trailer-texas",
+      "desde": 142.4333,
+      "hasta": 158.5,
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "azimut": 135,
+          "elevacion": 32,
+          "dist_m": 30,
+          "mira_lev_m": 2.1,
+          "t": 142.4333
+        },
+        {
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "azimut": 115,
+          "elevacion": 32,
+          "dist_m": 28,
+          "mira_lev_m": 2.1,
+          "t": 151.8
+        },
+        {
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "azimut": 125,
+          "elevacion": 28,
+          "dist_m": 26,
+          "mira_lev_m": 2.1,
+          "t": 157.5667
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "lugar": "trailer-sa.remolque",
+          "texto": "Texas, EE. UU.",
+          "sub": "Esquema",
+          "t": 142.8333,
+          "hasta": 151.7333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "trailer-chiapas-10",
+      "mundo": "trailer-chiapas",
+      "desde": 158.5,
+      "hasta": 170.1667,
+      "camara": [
+        {
+          "mira": "trailer.remolque",
+          "azimut": 230,
+          "elevacion": 12,
+          "dist_m": 15,
+          "t": 158.5
+        },
+        {
+          "mira": "trailer.remolque",
+          "azimut": 210,
+          "elevacion": 11,
+          "dist_m": 14,
+          "t": 163.4667
+        },
+        {
+          "mira": "trailer.remolque",
+          "azimut": 140,
+          "elevacion": 10,
+          "dist_m": 15,
+          "t": 166.6667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "trailer",
+          "nombre": "corte",
+          "de": 1,
+          "a": 0,
+          "t": 163.4667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "trailer.remolque"
+          ],
+          "radio_m": 8,
+          "t": 164.7333,
+          "hasta": 167.7333
+        }
+      ],
+      "transicion": "corte"
+    }
+  ]
+}

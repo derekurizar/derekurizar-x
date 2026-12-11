@@ -1,0 +1,176 @@
+{
+ "tipo": "trailerhacinado",
+ "clase": "pieza",
+ "cuando": "tractocamión genérico de caja seca o refrigerada (`frio`) en carretera de montaña o junto a un patio de autos; con `corte` se ve la gente hacinada",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del camión completo, de la defensa a las puertas traseras (un lugar del mundo, o [x, y] en metros en un esquema); la carretera corre a lo largo del camión"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde mira la cabina (grados; 0 = este, 90 = norte). El costado que se abre es el IZQUIERDO: para verlo, azimut = rumbo + 180, elevación 10–22°, dist_m 30–60, mira en «<id>.remolque»; la cabina de frente: azimut = rumbo + 90, mira «<id>.cabina»"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: remolque de 16.2 × 2.6 m con techo a 4.1 m, tractor de 9.3 m, gente de 1.7 m)"
+  },
+  "entorno": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "carretera_montana",
+    "patio_autos"
+   ],
+   "defecto": "carretera_montana",
+   "descripcion": "carretera_montana = carretera de dos carriles con cuneta, talud y cerros con monte tropical detrás, y del lado de la cámara la defensa metálica y un llano con árboles (el camión en su carril); patio_autos = llano seco: el camión en un terreno de grava, detrás la malla ciclónica y un patio de autos en filas sobre el suelo (cabina, parabrisas y ruedas, nunca apilados) con su bodega, delante una calle con postes de luz y una vía de tren. Ninguno es un lugar real ni lleva rótulos"
+  },
+  "corte": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto se abate el costado izquierdo del remolque (0 = cerrado; 1 = abierto como rampa: se ve adentro). La fase «corte» manda (evento `fase`: {pieza, nombre: \"corte\", de: 0, a: 1}): si un evento la escribe, vale lo escrito. La gente solo se ve con el costado abierto"
+  },
+  "gente": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    200
+   ],
+   "defecto": 160,
+   "descripcion": "cuánta gente de pie hay adentro, apretada en filas (personas genéricas, sin rostro ni traje de pueblo). Ilustra, no cuenta: ninguna cifra sale de aquí"
+  },
+  "fase": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la marcha: 0 = viaja (las llantas giran, el tramo cercano corre hacia atrás —raya, postes, monte del talud—, el camión se mece y la gente se balancea); 1 = detenido (quieto); en medio, más lento. Ilustrativo, sin velocidad afirmada"
+  },
+  "detener_t": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "si se da: el segundo en que frena; en 3 s queda detenido y quieto (para la toma en que se detiene)"
+  },
+  "intermitentes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "las intermitentes de las cuatro esquinas y de los costados del cofre parpadean (cada 1 s, de día y de noche)"
+  },
+  "calor": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "la reverberación del aire: cintas tenues y onduladas que suben sobre el asfalto y la grava (calor extremo, sin cifra)"
+  },
+  "frio": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "la unidad de frío al frente del remolque (remolque refrigerado, no caja seca): carcasa con dos rejillas de condensador y persianas, arriba del frente y asomando sobre la cabina (el alerón baja), y el tanque de diésel de la unidad bajo el remolque; apagada, sin vaho ni luz"
+  },
+  "respiraderos": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "tres rejillas chicas arriba de cada costado del remolque (solo si la fuente las menciona)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: monte, autos del patio, tonos y lugar de cada persona"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "remolque",
+  "azimut": 180,
+  "elevacion": 16,
+  "dist": 46
+ },
+ "ejemplo": {
+  "id": "trailer",
+  "tipo": "trailerhacinado",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "entorno": "carretera_montana",
+  "corte": 0.9,
+  "gente": 160,
+  "fase": 0,
+  "intermitentes": false,
+  "calor": false,
+  "frio": false,
+  "respiraderos": false,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el tractor genérico: cabina con dormitorio y alerón, cofre largo con parrilla, parabrisas, espejos, escapes verticales, tanques de combustible, escalones, defensa y salpicaderas",
+  "el remolque tipo caja seca: techo, rieles, costillas, puertas traseras con barras de cierre y bisagras, patas de apoyo, bastidor, carro de ejes, defensa trasera y loderas",
+  "dieciocho llantas con dibujo, rin y birlos, que giran cuando viaja",
+  "el costado izquierdo que se abate como rampa y el interior oscuro sin ventanas: piso de tablas, paredes y techo por dentro",
+  "la gente de pie y apretada adentro, que se balancea con el camión",
+  "luces: faros, plafones ámbar de gálibo, calaveras rojas e intermitentes que parpadean",
+  "carretera de montaña: asfalto, líneas, raya central, acotamientos, cuneta, delineadores, defensa metálica, talud cortado, cerros con monte, árboles y platanillos",
+  "llano seco: terreno de grava con huellas, calle, malla ciclónica, patio de autos en filas sobre el suelo (genéricos: carrocería con defensas y calaveras, cabina de vidrio con parabrisas, medallón y techo, cuatro ruedas con rin), bodega de lámina, postes de luz con cables, vía de tren con balasto y durmientes, pasto seco y matorral",
+  "la reverberación del calor sobre el suelo (opcional) y la unidad de frío del remolque refrigerado (opcional): carcasa con rejillas y persianas sobre la cabina y su tanque de diésel"
+ ],
+ "animado": "cuando viaja, las llantas giran, la raya, los postes y el monte cercano corren hacia atrás, el camión se mece y la gente se balancea; `detener_t` frena en 3 s; el costado se abate con la fase «corte»; las intermitentes parpadean; la gente respira y se mueve un poco; el aire reverbera con `calor`",
+ "gente": true,
+ "poses": [
+  "de_pie"
+ ],
+ "distancia_m": [
+  12,
+  120
+ ],
+ "caja_m": [
+  23,
+  3,
+  4.2
+ ]
+}

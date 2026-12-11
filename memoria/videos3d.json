@@ -2926,6 +2926,81 @@
         "de": 3,
         "titulo": "Xan: los pozos dentro de la Laguna del Tigre"
       }
+    },
+    {
+      "id": "video3d-migrante-san-marcos-ruta-norte",
+      "slug": "migrante-san-marcos-ruta-norte",
+      "tema": "Un migrante de San Marcos: por qué se va de Guatemala y lo duro del viaje por México hasta Estados Unidos",
+      "fecha": "2026-12-11",
+      "ruta": "videos3d/2026-12-11-migrante-san-marcos-ruta-norte",
+      "estilo": "dia",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "esquema:carretera",
+        "pais:guatemala",
+        "pais:norte"
+      ],
+      "estilos": [
+        "dia",
+        "noche"
+      ],
+      "por_mundo": {
+        "aldea": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "ubicacion": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "suchiate": {
+          "estilo": "dia",
+          "hora": "noche"
+        },
+        "mapa-sur": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "bestia": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "trailer-chiapas": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "mapa-norte": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "desierto": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "trailer-texas": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Una mochila que no se detiene: el mismo migrante sin rostro es lo único en acento mientras baja de la aldea de San Marcos, cruza el Suchiate de noche en una balsa de llantas, sube al techo de La Bestia y desaparece en el remolque de un tráiler, y entre tramo y tramo México a oscuras enciende, uno por uno, los lugares donde el viaje mató a guatemaltecos.",
+      "gancho": {
+        "id": "g1",
+        "familia": "ruptura",
+        "elegido_por": "usuario",
+        "texto": "Así cruzan México muchos migrantes de Guatemala: hacinados en un remolque cerrado."
+      },
+      "cierre": {
+        "texto": "Hasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país: de vuelta al punto de partida.",
+        "final": "6,718 sanmarquenses devueltos hasta noviembre de 2025: de vuelta al punto de partida."
+      },
+      "paleta": "cielo",
+      "musica": "cielo-2",
+      "duracion_s": 170.2,
+      "creditos_voz": 1271,
+      "desde": null,
+      "estado": "listo"
     }
   ]
 }

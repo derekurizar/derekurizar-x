@@ -9,7 +9,9 @@
 // - LAS BALSAS: ocho tablas sobre travesaños amarrados a DOS cámaras de llanta negras, con sacos de asiento y bultos; con su estela corta y curva; cruzan, atracan,
 //   la gente baja, el balsero pasa al otro extremo y vuelven vacías; en la salida sube la siguiente tanda.
 // - EL BALSERO: de pie en la balsa con su vara que se clava en el fondo y empuja (`impulso: vara`), o en el agua a la cintura
-//   empujando por detrás (`impulso: a_pie`).
+//   empujando por detrás (`impulso: a_pie`), o de pie atrás con un REMO largo de pala que entra al agua por un costado en
+//   paladas: la pala barre de adelante hacia atrás dentro del agua, sale, vuelve por el aire y salpica al entrar y al salir
+//   (`impulso: remo`; nunca toca el fondo).
 // - LA GENTE (con mochila): espera en la orilla de salida, baja a la balsa, cruza sentada, baja en la llegada, sube la orilla
 //   y se pierde en el monte; en la ribera de llegada, bultos, gente que descansa o anda y vendedores bajo un toldo.
 // - DE NOCHE (ES.noche): el foco del toldo y los faroles de los embarcaderos, con su charco de luz y su reflejo en el agua.
@@ -177,6 +179,23 @@
         }
         return malla.geometria(a);
       };
+      // el remo largo (m, ejes propios: el puño en el origen, la caña hacia +y): puño en T, caña de 3.7 m, cuello y pala
+      // ancha de tabla con su refuerzo; el balsero lo toma por el puño y la pala entra al agua por el costado
+      const geoRemo = (() => { const a = nueva(), cP = cPalo.clone().multiplyScalar(1.12), cPa = cMadera.clone().multiplyScalar(0.92);
+        tubo(a, [0, -0.35, 0], [0, 2.95, 0], 0.03, 12, cP, cP);
+        bx(a, XL, -0.13, 0.13, -0.38, -0.33, -0.025, 0.025, cPalo);                    // el puño en T
+        bx(a, XL, -0.05, 0.05, 2.85, 3.05, -0.03, 0.03, cPa.clone().multiplyScalar(0.8)); // el cuello
+        bx(a, XL, -0.16, 0.16, 3.0, 3.8, -0.02, 0.02, cPa, { tope: cPa.clone().multiplyScalar(1.1), fondo: true }); // la pala
+        bx(a, XL, -0.025, 0.025, 2.95, 3.55, -0.03, 0.03, cPa.clone().multiplyScalar(0.7)); // la costilla de la pala
+        for (const y of [0.6, 1.4]) bx(a, XL, -0.035, 0.035, y, y + 0.08, -0.035, 0.035, cSoga);  // amarras de agarre
+        return malla.geometria(a); })();
+      // la salpicadura de la palada: un anillo de espuma chato sobre el agua (aditivo; crece y se apaga con la escala)
+      const geoSalpica = (() => { const a = nueva(), cE = cVeta.clone().lerp(cBrillo, 0.7), n = 16;
+        const pon = (x, z, k) => { a.pos.push(x, 0.035, z); a.col.push(cE.r * k, cE.g * k, cE.b * k); };
+        const q = a.pos.length / 3;
+        for (let i = 0; i <= n; i++) { const g = TAU * i / n; pon(0.35 * Math.cos(g), 0.35 * Math.sin(g), 0.05); pon(0.75 * Math.cos(g), 0.75 * Math.sin(g), 0.22); pon(1.0 * Math.cos(g), 1.0 * Math.sin(g), 0); }
+        for (let i = 0; i < n; i++) { const r0 = q + i * 3; a.idx.push(r0, r0 + 3, r0 + 4, r0, r0 + 4, r0 + 1, r0 + 1, r0 + 4, r0 + 5, r0 + 1, r0 + 5, r0 + 2); }
+        return malla.geometria(a); })();
       const geoVara = (() => { const a = nueva(); tubo(a, [0, 0, 0], [0, 1, 0], 0.035, 8, cPalo, cPalo); return malla.geometria(a); })();
       // la estela: dos brazos cortos y curvos que se abren detrás de la balsa (se afinan y se apagan), espuma revuelta en la
       // popa y una ola chica en la proa; en ejes de la balsa (x hacia donde va), sobre el agua
@@ -233,7 +252,8 @@
         const C = clamp(+p.ciclo_s || 14, 6, 30), D = clamp(0.4 * C, 6, 9), P = 2 * C + 2 * D;
         const VJ = Array.from({ length: NB }, (_, j) => (j - (NB - 1) / 2) * 10), VL = 5 * (NB - 1);
         const Hg = (u) => hOrilla(Math.abs(u) - W2);
-        const APIE = p.impulso === "a_pie", CONB = p.balseros !== false;
+        const APIE = p.impulso === "a_pie", REMO = p.impulso === "remo", CONB = p.balseros !== false;
+        const rema = new Array(NB).fill(false);   // en este cuadro: quién va remando (lo pone `en` desde t, antes de la pose)
         const suelo = nueva(), agua = nueva(), solido = nueva(), plantas = nueva(), pasto = nueva();
         // los senderos (u, v): de la llegada tierra adentro y de tierra adentro a la salida
         const SUB = [[W2 + 0.5, 0], [W2 + 9, 0], [W2 + 18, 3], [W2 + 31, 1], [W2 + 60, -6], [W2 + 100, 4], [W2 + UT - 5, 0]];
@@ -437,7 +457,8 @@
         const gB = geoBalsa(NPB, sem), matB = malla.material({}), matE = malla.material({ aditivo: true, desfase: 4 });
         mats.push(matB);
         const mk = (geo, mat, ord) => { const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; m.renderOrder = ord || 4; m.scale.setScalar(M); scene.add(m); return m; };
-        const balsas = VJ.map((vj, j) => ({ m: mk(gB, matB), e: mk(geoEstela, matE, 5), vara: CONB && !APIE ? mk(geoVara, matB) : null, vj, ph: j / NB + 0.07 * hz(j, 170), j }));
+        const balsas = VJ.map((vj, j) => ({ m: mk(gB, matB), e: mk(geoEstela, matE, 5), vara: CONB && !APIE && !REMO ? mk(geoVara, matB) : null,
+          remo: CONB && REMO ? mk(geoRemo, matB) : null, sal: CONB && REMO ? mk(geoSalpica, matE, 5) : null, vj, ph: j / NB + 0.07 * hz(j, 170), j }));
 
         // ================= la gente
         const camisas = [tonos.mal.clone(), tonos.medio.clone(), tonos.bien.clone(), lin(COL.costa).multiplyScalar(0.85), tonos.muro.clone().multiplyScalar(0.9), tonos.secundario.clone()];
@@ -453,7 +474,8 @@
         const NS = NB * NPB;
         const flSen = ctx.flota("persona", NS, { tamano: K, lev: 0, orden: 6, semilla: p.semilla % 991, color: (i) => camisas[(i * 5 + p.semilla) % camisas.length], pose: { nombre: "sentado", banco: false }, adjuntos: mochila() });
         const flPie = ctx.flota("persona", NS * 3, { tamano: K, lev: 0, orden: 6, semilla: (p.semilla + 7) % 991, color: (i) => camisas[((i / 3 | 0) * 5 + p.semilla) % camisas.length], adjuntos: mochila() });
-        const flBal = CONB ? ctx.flota("persona", NB, { tamano: K, lev: 0, orden: 6, semilla: (p.semilla + 13) % 991, color: (i) => tonos.muro.clone().lerp(tonos.asfalto, 0.25 + 0.2 * (i % 2)) }) : null;
+        const flBal = CONB ? ctx.flota("persona", NB, { tamano: K, lev: 0, orden: 6, semilla: (p.semilla + 13) % 991, color: (i) => tonos.muro.clone().lerp(tonos.asfalto, 0.25 + 0.2 * (i % 2)),
+          pose: REMO ? (i) => (rema[i] ? { nombre: "empujar", alto: 1.12 } : null) : undefined }) : null;
         // los caminos de cada pasajero (j, k): de la espera a la balsa en la salida, y de la balsa al monte en la llegada
         const RUTA = [];
         VJ.forEach((vj, j) => { for (let k = 0; k < NPB; k++) {
@@ -498,7 +520,7 @@
             ch.idx.push(q2, q2 + 1, q2 + 2, q2, q2 + 2, q2 + 3); });
           const mC = new THREE.Mesh(malla.geometria(ch), malla.material({ aditivo: true, desfase: 5 })); mC.frustumCulled = false; mC.renderOrder = 5; scene.add(mC); }
 
-        return { id: p.id, M, r, ux, uy, W, E, Hg, base0, W2, NB, NPB, C, D, P, VJ, APIE, CONB, balsas, flSen, flPie, flBal, RUTA,
+        return { id: p.id, M, r, ux, uy, W, E, Hg, base0, W2, NB, NPB, C, D, P, VJ, APIE, CONB, balsas, flSen, flPie, flBal, RUTA, REMO, rema,
           goPie, goSen, flGo, flGs, flVd, NV, TU, TV, VET, ND, NSV, NVV, cVeta, posD, colD, gD, gP, matP, mats, noche, hz };
       });
     },
@@ -550,6 +572,9 @@
           else { ub = L; mira = -1; }
           if (tau >= C + D) mira = -1;
           if (tau >= C + D - 1.4 && tau < C + D - 0.2) mira = 1;
+          // con remo: rema mientras la balsa cruza y él está quieto en su extremo (no mientras pasa la cubierta)
+          const remando = s.REMO && ((tau >= 0 && tau < C) || (tau >= C + D && tau < 2 * C + D)) && velB === 0;
+          if (s.REMO) s.rema[B.j] = remando;
           if (s.flBal) {
             const [x, y] = W(u + ub, v + vb), [dx, dy] = dirW(mira, 0);
             const h = s.APIE ? HA - 0.9 : HDK + hb, vv = s.APIE && vel > 0.05 ? vel : velB;
@@ -570,6 +595,28 @@
             dir3.set(Bp[0] - A[0], Bp[1] - A[1], Bp[2] - A[2]); const l = dir3.length() || 1; dir3.divideScalar(l);
             const ltot = l + 0.9 * s.M;
             B.vara.position.set(A[0], A[1], A[2]); B.vara.quaternion.setFromUnitVectors(Y, dir3); B.vara.scale.set(s.M, ltot, s.M);
+          }
+          // el remo: el puño en las manos del balsero; la pala entra al agua por su costado, barre de adelante hacia atrás
+          // (la palada, 0–0.6 del golpe), sale y vuelve por el aire (0.6–1). Atracada, la pala descansa alzada junto a la balsa
+          if (B.remo) {
+            const side = B.j % 2 ? -1 : 1, LB = 3.35;
+            const hU = u + ub + mira * (remando ? 0.66 : 0.3), hV = v + vb + side * 0.3, hH = HDK + hb + (remando ? 1.12 : 0.95);
+            let psi, hBl, kS = 0;
+            if (remando) {
+              const tc = tau < C ? tau : tau - C - D, Tp = 2.3, ph = fr(tc / Tp + 0.37 * B.j);
+              if (ph < 0.6) { const w = ph / 0.6; psi = 0.5 - 1.05 * suave(w); hBl = HA - 0.18; kS = Math.max(0, 1 - Math.abs(w - 0.08) / 0.16, 1 - Math.abs(w - 0.96) / 0.12); }
+              else { const w = (ph - 0.6) / 0.4; psi = -0.55 + 1.05 * suave(w); hBl = HA - 0.18 + 0.75 * Math.sin(Math.PI * w); }
+            } else { psi = 0.25; hBl = HA + 0.55; }
+            // de las manos a la pala: el largo fijo LB, la caída hBl − hH y el barrido psi (0 = de través; + = hacia adelante)
+            const dz = hBl - hH, hor = Math.sqrt(Math.max(0.05, LB * LB - dz * dz));
+            const pu = mira * Math.sin(psi) * hor, pv = side * Math.cos(psi) * hor;
+            const A = E(hU, hV, hH), Bp = E(hU + pu, hV + pv, hBl);
+            dir3.set(Bp[0] - A[0], Bp[1] - A[1], Bp[2] - A[2]).normalize();
+            B.remo.position.set(A[0], A[1], A[2]); B.remo.quaternion.setFromUnitVectors(Y, dir3);
+            if (B.sal) {
+              const S0 = E(hU + pu, hV + pv, HA); B.sal.position.set(S0[0], S0[1], S0[2]);
+              const ks = 0.25 + 0.4 * kS; B.sal.scale.set(s.M * ks, s.M, s.M * ks); B.sal.visible = kS > 0.05;
+            }
           }
           return { u, v, dir, vel, hb, n, Tn, tau };
         });
