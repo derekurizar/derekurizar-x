@@ -101,6 +101,7 @@
       "torre",
       "tortillera",
       "tostadora",
+      "triciclo",
       "tucan",
       "universitaria",
       "universitario",
@@ -361,6 +362,7 @@
     "torre",
     "tortillera",
     "tostadora",
+    "triciclo",
     "tucan",
     "universitaria",
     "universitario",
@@ -7207,13 +7209,19 @@
       3
      ],
      "defecto": 2,
-     "descripcion": "mujeres genéricas sin rostro, en este orden: 1 palmea la masa en la mesa y echa la tortilla al comal; 2 voltea en el comal y junta en el canasto (genérica: la fuente describe a una sola que hace todo); 3 en cuclillas aviva el fuego en la boca del fogón. Ninguna es una persona real; su número no es un dato"
+     "descripcion": "mujeres genéricas (personajes de la biblioteca o, con personajes: false, sin rostro), en este orden: 1 palmea la masa en la mesa y echa la tortilla al comal; 2 voltea en el comal y junta en el canasto (genérica: la fuente describe a una sola que hace todo); 3 en cuclillas aviva el fuego en la boca del fogón. Ninguna es una persona real; su número no es un dato"
     },
     "aldea": {
      "tipo": "bool",
      "requerido": false,
      "defecto": true,
      "descripcion": "las casas de la aldea alrededor (adobe y lámina, genéricas) con el humo que sale de sus techos, un vecino que hacha leña y otro de pie"
+    },
+    "personajes": {
+     "tipo": "bool",
+     "requerido": false,
+     "defecto": false,
+     "descripcion": "la gente con personajes de la biblioteca (C3D22, para verla a ≤ 40 m): la que palmea, tortillera; la del comal y la del fuego, campesina; el vecino que hacha, campesino, y el de pie, campesina; por defecto false: `mujer` y `persona` sin rostro, como en el video de las tortillas (2026-12-07)"
     },
     "semilla": {
      "tipo": "entero",
@@ -7233,6 +7241,9 @@
     "three"
    ],
    "usa": [
+    "tortillera",
+    "campesina",
+    "campesino",
     "mujer",
     "persona"
    ],
@@ -7256,7 +7267,8 @@
     "inflar": 0.7,
     "personas": 3,
     "aldea": true,
-    "semilla": 1
+    "semilla": 1,
+    "personajes": true
    },
    "nivel": "escenario",
    "contiene": [
@@ -7267,7 +7279,7 @@
     "el canasto tejido sobre un banco, con la servilleta y las tortillas apiladas una por una (la fracción, una tortilla partida)",
     "las tortillas que se mueven: la que se palmea en las manos, tres en el comal que se voltean y se inflan, la que va al canasto",
     "el tablero con ollas y jarros, la tinaja, un banco, la leña apilada adentro y afuera, el tronco de rajar",
-    "tres mujeres genéricas sin rostro: una palmea en la mesa, otra atiende el comal, otra en cuclillas aviva el fuego",
+    "tres mujeres de la biblioteca de personajes (tortillera y campesinas; sin rostro con personajes: false): una palmea en la mesa, otra atiende el comal, otra en cuclillas aviva el fuego",
     "afuera: el patio apisonado, la milpa en cuatro parcelas, árboles, la aldea de casas de adobe y lámina con el humo de sus techos, un vecino que hacha leña, y los cerros alrededor",
     "de noche: las brasas, la boca del fogón y el piso tibio, el foco de la cocina y las puertas y ventanas de la aldea"
    ],
@@ -7288,6 +7300,9 @@
     "cuclillas",
     "hachar",
     "de_pie"
+   ],
+   "kits": [
+    "gente"
    ],
    "modulo": "piezas/cocinacomal.js",
    "reglas": "scripts/maqueta_tipos/cocinacomal.py"
@@ -11643,6 +11658,7 @@
       "torre",
       "tortillera",
       "tostadora",
+      "triciclo",
       "tucan",
       "universitaria",
       "universitario",
@@ -11817,6 +11833,7 @@
     "torre",
     "tortillera",
     "tostadora",
+    "triciclo",
     "tucan",
     "universitaria",
     "universitario",
@@ -18610,6 +18627,189 @@
    ],
    "modulo": "piezas/radiobase.js",
    "reglas": "scripts/maqueta_tipos/radiobase.py"
+  },
+  {
+   "tipo": "rastrodesierto",
+   "clase": "pieza",
+   "cuando": "rastro de un grupo que cruzó a pie un llano árido: huellas que se pierden, botellas vacías, bultos tirados, el grupo agotado; fase «trazar»",
+   "parametros": {
+    "lugar": {
+     "tipo": "lugar",
+     "requerido": true,
+     "descripcion": "donde está el grupo, la cabeza del rastro (un lugar del mundo, o [x, y] en metros en un esquema); el rastro sale de ahí hacia −rumbo"
+    },
+    "rumbo": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      360
+     ],
+     "defecto": 0,
+     "descripcion": "hacia dónde iba el grupo (grados; 0 = este, 90 = norte); el rastro queda detrás, hacia rumbo + 180. Para ver el rastro perderse en el horizonte desde el grupo: mira = <id>.grupo, azimut = rumbo + 90 (± 25), elevación 8–20°, dist_m 25–60; de lado: azimut = rumbo + 180, mira = <id>.rastro"
+    },
+    "tamano": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0.6,
+      2
+     ],
+     "defecto": 1,
+     "descripcion": "escala de todo (1 = medidas reales: gente de 1.75 m, botella de medio litro de 26 cm, paso de 0.36–0.41 m)"
+    },
+    "largo_m": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      20,
+      400
+     ],
+     "defecto": 150,
+     "descripcion": "cuánto rastro hay detrás del grupo (m × tamano; ilustrativo, sin medida): más lejos, más borrado por el viento"
+    },
+    "botellas": {
+     "tipo": "entero",
+     "requerido": false,
+     "rango": [
+      0,
+      20
+     ],
+     "defecto": 8,
+     "descripcion": "botellas de agua vacías junto al rastro (de medio litro, acostadas, algunas aplastadas; una de cada cuatro, garrafón de galón), más juntas cerca del grupo; ilustra, no cuenta"
+    },
+    "bultos": {
+     "tipo": "entero",
+     "requerido": false,
+     "rango": [
+      0,
+      5
+     ],
+     "defecto": 2,
+     "descripcion": "bultos tirados junto al rastro, en este orden: mochila, costal amarrado, chamarra; ilustra, no cuenta"
+    },
+    "grupo": {
+     "tipo": "entero",
+     "requerido": false,
+     "rango": [
+      0,
+      8
+     ],
+     "defecto": 4,
+     "descripcion": "gente en la cabeza del rastro (en este orden): de pie mirando adelante (de noche, con la linterna), sentada, en cuclillas, una que camina despacio de ida y vuelta, acostada, otra de pie, otra sentada, otra en cuclillas; también cuántos caminantes dejan huella (2–6)"
+    },
+    "zopilotes": {
+     "tipo": "entero",
+     "requerido": false,
+     "rango": [
+      0,
+      4
+     ],
+     "defecto": 2,
+     "descripcion": "zopilotes que planean en círculo sobre el rastro (24–38 m de alto)"
+    },
+    "fase": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      1
+     ],
+     "defecto": 1,
+     "descripcion": "cuánto rastro se ve si ningún evento mueve la fase «trazar» (1 = todo). Con el evento `fase` (nombre «trazar», de 0 a 1) el rastro aparece desde el grupo hacia atrás, y lo tirado cuando el rastro lo alcanza"
+    },
+    "personajes": {
+     "tipo": "bool",
+     "requerido": false,
+     "defecto": true,
+     "descripcion": "el grupo con personajes de la biblioteca (migrante_joven, migrante_mujer, migrante_mayor, repartidos por la semilla); false = `persona`"
+    },
+    "semilla": {
+     "tipo": "entero",
+     "requerido": false,
+     "rango": [
+      0,
+      100000
+     ],
+     "defecto": 1,
+     "descripcion": "el azar fijo: la curva del rastro, dónde quedan botellas y bultos, matorral, piedras, costra, mesetas y el viento"
+    }
+   },
+   "escalas": [
+    "esquema"
+   ],
+   "motores": [
+    "three"
+   ],
+   "kits": [
+    "gente"
+   ],
+   "usa": [
+    "migrante_joven",
+    "migrante_mujer",
+    "migrante_mayor",
+    "persona"
+   ],
+   "base_prueba": "esquema_liso",
+   "camara_prueba": {
+    "mira": "grupo",
+    "azimut": 96,
+    "elevacion": 11,
+    "dist": 26
+   },
+   "ejemplo": {
+    "id": "rastro",
+    "tipo": "rastrodesierto",
+    "lugar": [
+     0,
+     0
+    ],
+    "rumbo": 0,
+    "tamano": 1,
+    "largo_m": 150,
+    "botellas": 8,
+    "bultos": 2,
+    "grupo": 4,
+    "zopilotes": 2,
+    "fase": 1,
+    "personajes": true,
+    "semilla": 1
+   },
+   "nivel": "escenario",
+   "contiene": [
+    "el llano de arena con manchas claras y oscuras, costra agrietada en placas y rizos de viento de través",
+    "piedras sueltas, más juntas cerca del grupo, y peñas medio enterradas",
+    "matorral bajo y reseco (matas de ramitas con follaje chico), macollas de zacate seco y palos muertos pelados",
+    "las mesetas bajas del horizonte, de tierra",
+    "la franja pisoteada del rastro, más oscura al centro",
+    "las huellas en fila de varios caminantes (pie izquierdo y derecho, suela y tacón), borradas por el viento mientras más atrás",
+    "botellas de agua vacías de medio litro, acostadas o aplastadas, con su etiqueta sin texto y su tapa, y garrafones de galón",
+    "bultos tirados: una mochila de espaldas, un costal amarrado, una chamarra con las mangas abiertas",
+    "el grupo agotado en la cabeza del rastro: de pie, sentado, en cuclillas, acostado y uno que camina despacio",
+    "el polvo que el viento arrastra a ras del suelo",
+    "zopilotes que planean en círculo",
+    "de noche: la linterna de quien está de pie, con su charco de luz en la arena"
+   ],
+   "animado": "con la fase «trazar» el rastro (franja, huellas y lo tirado) aparece desde el grupo hacia atrás; el polvo cruza a ras del suelo con el viento; los zopilotes planean en círculo ladeados; uno del grupo camina despacio de ida y vuelta",
+   "gente": true,
+   "poses": [
+    "de_pie",
+    "sentado",
+    "cuclillas",
+    "caminar",
+    "acostado"
+   ],
+   "distancia_m": [
+    12,
+    200
+   ],
+   "caja_m": [
+    600,
+    500,
+    40
+   ],
+   "modulo": "piezas/rastrodesierto.js",
+   "reglas": "scripts/maqueta_tipos/rastrodesierto.py"
   },
   {
    "tipo": "redbarrio",
@@ -37396,6 +37596,57 @@
     20
    ],
    "modulo": "objetos/tostadora.js",
+   "reglas": null
+  },
+  {
+   "tipo": "triciclo",
+   "clase": "objeto",
+   "cuando": "triciclo de carga a pedal con plataforma y bultos: comercio de orilla en la frontera (el Suchiate), reparto de mercado; con quien pedalea, pose ciclista",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 2.15,
+    "ancho_m": 1.3,
+    "alto_m": 1.4
+   },
+   "usa": [
+    "bicicleta"
+   ],
+   "ejemplo": {
+    "objeto": "triciclo"
+   },
+   "nivel": "objeto",
+   "contiene": [
+    "la bici de adelante (cuadro, rueda, horquilla, manubrio, sillín, bielas con pedales, cadena y luz) que es la misma de `bicicleta`",
+    "plataforma de seis tablas con rendija sobre largueros y travesaños, con su cabecera alta y barandas bajas con parales",
+    "eje trasero coaxial con dos ruedas de doce rayos, rin, maza y guardafangos",
+    "carga por instancia: seis cajas de cartón encintadas, seis costales de yute amarrados o carga mixta con un bulto envuelto en lona y cuerdas",
+    "reflectores de atrás y la luz de la bici, encendidos de noche"
+   ],
+   "animado": "rodar y ciclista: las tres ruedas y las bielas giran con lo recorrido (est.dist o vel × t) y la carga se mece unos milímetros con el piso; estacionado: quieto",
+   "gente": false,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "caja_m": [
+    2.2,
+    1.4,
+    1.32
+   ],
+   "poses": [
+    "rodar",
+    "estacionado",
+    "ciclista"
+   ],
+   "notas": "Genérico: sin marca, sin rótulo, sin persona real. Con quien pedalea: el triciclo con `pose: \"ciclista\"` (apaga su bici de adelante) y un actor persona o personaje con `pose: \"pedalear\"`, `junto_a` = el triciclo y `lado_m: 0` (cae en el mismo sillín y pedales: es la misma bici, MAQ.BICI). Sin ciclista, `rodar` o `estacionado` lo dibujan completo. pose_param `carga`: 0 vacío · 1 cajas · 2 costales · 3 mixta (sin él, una de las tres por semilla). El cuadro y las barandas toman el color de la instancia (`variante`; el protagonista, en el acento).",
+   "modulo": "objetos/triciclo.js",
    "reglas": null
   },
   {

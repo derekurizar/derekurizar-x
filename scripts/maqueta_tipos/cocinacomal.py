@@ -7,7 +7,7 @@ cocina) y orientada por `rumbo` (u: hacia donde mira el frente abierto; v: a su 
 - `_recorte` (con `suelo: true`): la huella del lugar; las calles y los suelos de la receta no se dibujan dentro.
 - Sus LUGARES (`_lugares`; siempre también «<id>.<lugar>»): cocina, comal, mesa, canasto, fogon, patio y aldea.
 La misma traza vive en video/maqueta/piezas/cocinacomal.js (COMAL, MESA, CANASTO, R_LUGAR).
-Resuelta: {x, y, rumbo, tamano, canasto_n, inflar, personas, aldea, semilla, usa}."""
+Resuelta: {x, y, rumbo, tamano, canasto_n, inflar, personas, aldea, semilla, usa, personajes}."""
 import math
 
 from maqueta_tipos import _relieve as RL
@@ -21,6 +21,9 @@ def resolver(p, X, que):
          "tamano": float(p.get("tamano", 1) or 1), "canasto_n": float(p.get("canasto_n", 0) or 0),
          "inflar": float(p.get("inflar", 0) or 0), "personas": int(p.get("personas", 2) or 2),
          "aldea": bool(p.get("aldea", True)), "semilla": int(p.get("semilla", 1) or 1), "usa": ["mujer", "persona"]}
+    r["personajes"] = bool(p.get("personajes", False))   # C3D22 (2026-12-11): opt-in, el video de las tortillas no cambia
+    if r["personajes"]:
+        r["usa"] = ["tortillera", "campesina", "campesino", "mujer", "persona"]
     um = float(getattr(X.S, "unidad_m", 1.0) or 1.0)
     k = r["tamano"] / um
     a = math.radians(r["rumbo"])

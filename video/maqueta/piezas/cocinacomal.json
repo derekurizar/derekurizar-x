@@ -56,13 +56,19 @@
     3
    ],
    "defecto": 2,
-   "descripcion": "mujeres genéricas sin rostro, en este orden: 1 palmea la masa en la mesa y echa la tortilla al comal; 2 voltea en el comal y junta en el canasto (genérica: la fuente describe a una sola que hace todo); 3 en cuclillas aviva el fuego en la boca del fogón. Ninguna es una persona real; su número no es un dato"
+   "descripcion": "mujeres genéricas (personajes de la biblioteca o, con personajes: false, sin rostro), en este orden: 1 palmea la masa en la mesa y echa la tortilla al comal; 2 voltea en el comal y junta en el canasto (genérica: la fuente describe a una sola que hace todo); 3 en cuclillas aviva el fuego en la boca del fogón. Ninguna es una persona real; su número no es un dato"
   },
   "aldea": {
    "tipo": "bool",
    "requerido": false,
    "defecto": true,
    "descripcion": "las casas de la aldea alrededor (adobe y lámina, genéricas) con el humo que sale de sus techos, un vecino que hacha leña y otro de pie"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "la gente con personajes de la biblioteca (C3D22, para verla a ≤ 40 m): la que palmea, tortillera; la del comal y la del fuego, campesina; el vecino que hacha, campesino, y el de pie, campesina; por defecto false: `mujer` y `persona` sin rostro, como en el video de las tortillas (2026-12-07)"
   },
   "semilla": {
    "tipo": "entero",
@@ -82,6 +88,9 @@
   "three"
  ],
  "usa": [
+  "tortillera",
+  "campesina",
+  "campesino",
   "mujer",
   "persona"
  ],
@@ -105,7 +114,8 @@
   "inflar": 0.7,
   "personas": 3,
   "aldea": true,
-  "semilla": 1
+  "semilla": 1,
+  "personajes": true
  },
  "nivel": "escenario",
  "contiene": [
@@ -116,7 +126,7 @@
   "el canasto tejido sobre un banco, con la servilleta y las tortillas apiladas una por una (la fracción, una tortilla partida)",
   "las tortillas que se mueven: la que se palmea en las manos, tres en el comal que se voltean y se inflan, la que va al canasto",
   "el tablero con ollas y jarros, la tinaja, un banco, la leña apilada adentro y afuera, el tronco de rajar",
-  "tres mujeres genéricas sin rostro: una palmea en la mesa, otra atiende el comal, otra en cuclillas aviva el fuego",
+  "tres mujeres de la biblioteca de personajes (tortillera y campesinas; sin rostro con personajes: false): una palmea en la mesa, otra atiende el comal, otra en cuclillas aviva el fuego",
   "afuera: el patio apisonado, la milpa en cuatro parcelas, árboles, la aldea de casas de adobe y lámina con el humo de sus techos, un vecino que hacha leña, y los cerros alrededor",
   "de noche: las brasas, la boca del fogón y el piso tibio, el foco de la cocina y las puertas y ventanas de la aldea"
  ],
@@ -137,5 +147,8 @@
   "cuclillas",
   "hachar",
   "de_pie"
+ ],
+ "kits": [
+  "gente"
  ]
 }

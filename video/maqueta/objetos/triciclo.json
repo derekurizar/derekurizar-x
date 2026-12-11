@@ -1,0 +1,49 @@
+{
+ "tipo": "triciclo",
+ "clase": "objeto",
+ "cuando": "triciclo de carga a pedal con plataforma y bultos: comercio de orilla en la frontera (el Suchiate), reparto de mercado; con quien pedalea, pose ciclista",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 2.15,
+  "ancho_m": 1.3,
+  "alto_m": 1.4
+ },
+ "usa": [
+  "bicicleta"
+ ],
+ "ejemplo": {
+  "objeto": "triciclo"
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "la bici de adelante (cuadro, rueda, horquilla, manubrio, sillín, bielas con pedales, cadena y luz) que es la misma de `bicicleta`",
+  "plataforma de seis tablas con rendija sobre largueros y travesaños, con su cabecera alta y barandas bajas con parales",
+  "eje trasero coaxial con dos ruedas de doce rayos, rin, maza y guardafangos",
+  "carga por instancia: seis cajas de cartón encintadas, seis costales de yute amarrados o carga mixta con un bulto envuelto en lona y cuerdas",
+  "reflectores de atrás y la luz de la bici, encendidos de noche"
+ ],
+ "animado": "rodar y ciclista: las tres ruedas y las bielas giran con lo recorrido (est.dist o vel × t) y la carga se mece unos milímetros con el piso; estacionado: quieto",
+ "gente": false,
+ "distancia_m": [
+  3,
+  40
+ ],
+ "caja_m": [
+  2.2,
+  1.4,
+  1.32
+ ],
+ "poses": [
+  "rodar",
+  "estacionado",
+  "ciclista"
+ ],
+ "notas": "Genérico: sin marca, sin rótulo, sin persona real. Con quien pedalea: el triciclo con `pose: \"ciclista\"` (apaga su bici de adelante) y un actor persona o personaje con `pose: \"pedalear\"`, `junto_a` = el triciclo y `lado_m: 0` (cae en el mismo sillín y pedales: es la misma bici, MAQ.BICI). Sin ciclista, `rodar` o `estacionado` lo dibujan completo. pose_param `carga`: 0 vacío · 1 cajas · 2 costales · 3 mixta (sin él, una de las tres por semilla). El cuadro y las barandas toman el color de la instancia (`variante`; el protagonista, en el acento)."
+}

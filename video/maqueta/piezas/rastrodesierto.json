@@ -1,0 +1,181 @@
+{
+ "tipo": "rastrodesierto",
+ "clase": "pieza",
+ "cuando": "rastro de un grupo que cruzó a pie un llano árido: huellas que se pierden, botellas vacías, bultos tirados, el grupo agotado; fase «trazar»",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "donde está el grupo, la cabeza del rastro (un lugar del mundo, o [x, y] en metros en un esquema); el rastro sale de ahí hacia −rumbo"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde iba el grupo (grados; 0 = este, 90 = norte); el rastro queda detrás, hacia rumbo + 180. Para ver el rastro perderse en el horizonte desde el grupo: mira = <id>.grupo, azimut = rumbo + 90 (± 25), elevación 8–20°, dist_m 25–60; de lado: azimut = rumbo + 180, mira = <id>.rastro"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: gente de 1.75 m, botella de medio litro de 26 cm, paso de 0.36–0.41 m)"
+  },
+  "largo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    20,
+    400
+   ],
+   "defecto": 150,
+   "descripcion": "cuánto rastro hay detrás del grupo (m × tamano; ilustrativo, sin medida): más lejos, más borrado por el viento"
+  },
+  "botellas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    20
+   ],
+   "defecto": 8,
+   "descripcion": "botellas de agua vacías junto al rastro (de medio litro, acostadas, algunas aplastadas; una de cada cuatro, garrafón de galón), más juntas cerca del grupo; ilustra, no cuenta"
+  },
+  "bultos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    5
+   ],
+   "defecto": 2,
+   "descripcion": "bultos tirados junto al rastro, en este orden: mochila, costal amarrado, chamarra; ilustra, no cuenta"
+  },
+  "grupo": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    8
+   ],
+   "defecto": 4,
+   "descripcion": "gente en la cabeza del rastro (en este orden): de pie mirando adelante (de noche, con la linterna), sentada, en cuclillas, una que camina despacio de ida y vuelta, acostada, otra de pie, otra sentada, otra en cuclillas; también cuántos caminantes dejan huella (2–6)"
+  },
+  "zopilotes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "zopilotes que planean en círculo sobre el rastro (24–38 m de alto)"
+  },
+  "fase": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto rastro se ve si ningún evento mueve la fase «trazar» (1 = todo). Con el evento `fase` (nombre «trazar», de 0 a 1) el rastro aparece desde el grupo hacia atrás, y lo tirado cuando el rastro lo alcanza"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el grupo con personajes de la biblioteca (migrante_joven, migrante_mujer, migrante_mayor, repartidos por la semilla); false = `persona`"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: la curva del rastro, dónde quedan botellas y bultos, matorral, piedras, costra, mesetas y el viento"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "gente"
+ ],
+ "usa": [
+  "migrante_joven",
+  "migrante_mujer",
+  "migrante_mayor",
+  "persona"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "grupo",
+  "azimut": 96,
+  "elevacion": 11,
+  "dist": 26
+ },
+ "ejemplo": {
+  "id": "rastro",
+  "tipo": "rastrodesierto",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "largo_m": 150,
+  "botellas": 8,
+  "bultos": 2,
+  "grupo": 4,
+  "zopilotes": 2,
+  "fase": 1,
+  "personajes": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el llano de arena con manchas claras y oscuras, costra agrietada en placas y rizos de viento de través",
+  "piedras sueltas, más juntas cerca del grupo, y peñas medio enterradas",
+  "matorral bajo y reseco (matas de ramitas con follaje chico), macollas de zacate seco y palos muertos pelados",
+  "las mesetas bajas del horizonte, de tierra",
+  "la franja pisoteada del rastro, más oscura al centro",
+  "las huellas en fila de varios caminantes (pie izquierdo y derecho, suela y tacón), borradas por el viento mientras más atrás",
+  "botellas de agua vacías de medio litro, acostadas o aplastadas, con su etiqueta sin texto y su tapa, y garrafones de galón",
+  "bultos tirados: una mochila de espaldas, un costal amarrado, una chamarra con las mangas abiertas",
+  "el grupo agotado en la cabeza del rastro: de pie, sentado, en cuclillas, acostado y uno que camina despacio",
+  "el polvo que el viento arrastra a ras del suelo",
+  "zopilotes que planean en círculo",
+  "de noche: la linterna de quien está de pie, con su charco de luz en la arena"
+ ],
+ "animado": "con la fase «trazar» el rastro (franja, huellas y lo tirado) aparece desde el grupo hacia atrás; el polvo cruza a ras del suelo con el viento; los zopilotes planean en círculo ladeados; uno del grupo camina despacio de ida y vuelta",
+ "gente": true,
+ "poses": [
+  "de_pie",
+  "sentado",
+  "cuclillas",
+  "caminar",
+  "acostado"
+ ],
+ "distancia_m": [
+  12,
+  200
+ ],
+ "caja_m": [
+  600,
+  500,
+  40
+ ]
+}

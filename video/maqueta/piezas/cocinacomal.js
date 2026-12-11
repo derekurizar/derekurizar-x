@@ -14,6 +14,8 @@
 // cocina y de los techos; la gente con su pose; un vecino hacha leña. El CANASTO cuenta: muestra `canasto_n` tortillas
 // (la fracción, una tortilla partida); con la fase «canasto» (evento `fase`, 0–1) LA FASE MANDA: muestra canasto_n × fase
 // (antes de que el evento empiece, su `de`). Igual el inflado: `inflar` (0–1) o la fase «inflar».
+// La gente (C3D22): con `personajes: true` es de la biblioteca: tortillera la que palmea, campesina las otras dos y
+// los vecinos campesino y campesina; sin él, `mujer` y `persona` sin rostro, como antes.
 // De noche: las brasas y la boca del fogón alumbran, el foco de la cocina y las ventanas de la aldea se encienden.
 (function (MAQ) {
   const TAU = 2 * Math.PI;
@@ -535,11 +537,18 @@
         const roles = [{ u: -1.78, v: -0.5, mira: [0, -1], pose: { nombre: "clasificar", mesa: 0.76, periodo: 0.6, fase: 0 } }];
         if (nP >= 2) roles.push({ u: -1.22, v: 1.5, mira: [-0.78, -0.62], pose: "atender" });
         if (nP >= 3) roles.push({ u: -2.0, v: 2.75, mira: [0, -1], pose: "cuclillas" });
-        const flCasa = ctx.flota("mujer", roles.length, { tamano: K, orden: 6, semilla: (p.semilla * 11 + np * 5) % 997, pose: (i) => roles[i].pose });
+        // C3D22: con `personajes: true` la gente es de la biblioteca design/personajes/ (la que tortea, tortillera; las
+        // otras dos, campesina; los vecinos, campesino); sin él, `mujer` y `persona` sin rostro, como antes
+        const PJ = p.personajes === true && !!MAQ.GENTE;   // opt-in: el video de las tortillas (2026-12-07) no cambia
+        const opCasa = { tamano: K, orden: 6, semilla: (p.semilla * 11 + np * 5) % 997, pose: (i) => roles[i].pose };
+        const flCasa = PJ ? MAQ.GENTE.flota(ctx, (j) => (j === 0 ? "tortillera" : "campesina"), roles.length, opCasa)
+          : ctx.flota("mujer", roles.length, opCasa);
         const vecG = [];
         if (aldea) casasA.forEach((cv, i) => { if (i === 0 || i === 3) vecG.push({ hacha: i === 0, Lc: cv.Lc, fx: cv.fx, fy: cv.fy, cv: cv.cv, cu: cv.cu }); });
-        const flVec = vecG.length ? ctx.flota("persona", vecG.length, { tamano: K, orden: 6, semilla: (p.semilla * 13 + np * 7) % 991,
-          pose: (i) => (vecG[i].hacha ? { nombre: "hachar", periodo: 2.4 + 0.4 * hz(i, 81) } : "de_pie") }) : null;
+        const opVec = { tamano: K, orden: 6, semilla: (p.semilla * 13 + np * 7) % 991,
+          pose: (i) => (vecG[i].hacha ? { nombre: "hachar", periodo: 2.4 + 0.4 * hz(i, 81) } : "de_pie") };
+        const flVec = !vecG.length ? null : PJ ? MAQ.GENTE.flota(ctx, (j) => (vecG[j].hacha ? "campesino" : "campesina"), vecG.length, opVec)
+          : ctx.flota("persona", vecG.length, opVec);
 
         // los eventos `fase` que mueven esta pieza: antes de que empiecen, su `de` (la fase manda, nada salta)
         const pend = (nombre) => ((ctx.M && ctx.M.eventos) || []).filter((e) => e.tipo === "fase" && e.pieza === p.id && e.nombre === nombre).sort((a, b) => a.t - b.t)[0] || null;
