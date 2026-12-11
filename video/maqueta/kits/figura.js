@@ -15,7 +15,7 @@
 // del `cuerpo` desde los pies (y con oficio ≥ 2, la variación por instancia de `persona`).
 // EL VESTUARIO (`prendas`: [{tipo, …}], de adentro hacia afuera): camisa, pantalon, falda, huipil, faja, cinturon,
 // delantal, calzado, sombrero, morral, canasto, rebozo, cinta y las piezas de un atuendo maya (tocado, orejeras, collar,
-// pectoral, capa, ex, ajorcas). Cada una es otra malla sobre el cuerpo, con su holgura. Un color es un nombre de la
+// pectoral, capa, ex, ajorcas) y la mochila de viaje (m849). Cada una es otra malla sobre el cuerpo, con su holgura. Un color es un nombre de la
 // paleta, «tinte» / «tinte2» (el color de la instancia: `tintes` y `tintes2` de la receta) o un MOTIVO de MAQ.TELA:
 // `motivo: (C, TL) => TL.rayas([[3, C("rojo")], [1, C("blanco")]], 18)`.
 // Lo que una receta necesita y el kit no trae va en `extra(ctx, pon, C)`: partes sueltas en cualquier grupo.
@@ -351,6 +351,39 @@
       const { T, Fm, cu, pon, tela } = K, sg = p.lado === 1 ? 1 : -1, z = sg * (cu.cadera + 0.045), q = Object.assign({ color: "crudo" }, p);
       tela(q, [{ c: [-0.1, 0.78, z], rz: 0.022, rx: 0.1 }, { c: [0, 0.78, z], rz: 0.03, rx: 0.115 }, { c: [0.1, 0.78, z], rz: 0.022, rx: 0.1 }], "torso", { sub: 4, tapa0: true, tapa1: true, frente: [0, 1, 0] });
       pon(new T.TorusGeometry(0.3, 0.011, 5, 28).scale(0.5, 1, 0.82).rotateX(sg * 0.62).translate(0.004, 1.14, sg * -0.01), p.color_correa || p.color || "crudo", "torso", { suave: true });
+    },
+    // mochila (m849): a la espalda, con sus dos correas por los hombros y la cinta de la cintura. `tamano`: grande (de viaje,
+    // de la cintura a encima de la cabeza) | mediana · `colchoneta`: el color de la colchoneta enrollada encima (false: sin
+    // ella) · `color` (tinte2 por defecto: un color por instancia) · `grupo`: dónde va (un grupo propio de la receta, colgado
+    // del torso, para que una pose la apague; por defecto el torso)
+    mochila(p, K) {
+      const { T, Fm, cu, pon } = K, g = p.grupo || "torso", gr = p.tamano !== "mediana", col = p.color || "tinte2", cc = p.color_correa || "negro";
+      const x0 = -(cu.fondo + 0.012 + (gr ? 0.15 : 0.11)), rf = gr ? 0.15 : 0.105, rz = gr ? 0.19 : 0.16, y0 = gr ? 0.84 : 1.0, y1 = gr ? 1.56 : 1.44;
+      // el cuerpo: un tubo de sección redondeada, más ancho abajo
+      pon(Fm.malla(T, [[y0, rz * 0.86, [rf * 0.8, rf * 0.8], x0], [y0 + 0.05, rz, [rf, rf], x0], [y0 + (y1 - y0) * 0.55, rz * 1.02, [rf * 1.04, rf], x0], [y1 - 0.06, rz * 0.94, [rf * 0.95, rf * 0.9], x0], [y1, rz * 0.7, [rf * 0.66, rf * 0.6], x0]],
+        { seg: 16, tapa0: true, tapa1: true }), col, g);
+      // la tapa, la bolsa de afuera y las bolsas de los lados
+      pon(Fm.esfera(T, [rf * 1.02, 0.05, rz * 0.98], [x0 - 0.01, y1 - 0.03, 0], { seg: [14, 6] }), col, g, { k: 0.85 });
+      pon(Fm.malla(T, [[y0 + 0.08, rz * 0.62, [0.05, 0.02], x0 - rf - 0.01], [y0 + 0.08 + (y1 - y0) * 0.36, rz * 0.62, [0.05, 0.02], x0 - rf - 0.01]], { seg: 12, tapa0: true, tapa1: true, lineal: true }), col, g, { k: 0.88 });
+      if (gr) for (const sg of [1, -1]) pon(Fm.malla(T, [[y0 + 0.04, 0.035, [0.08, 0.08], x0, sg * (rz + 0.02)], [y0 + 0.24, 0.035, [0.08, 0.08], x0, sg * (rz + 0.02)]], { seg: 10, tapa0: true, tapa1: true, lineal: true }), col, g, { k: 0.9 });
+      // las cintas que la abrazan
+      for (const f of gr ? [0.3, 0.62] : [0.5]) { const y = y0 + (y1 - y0) * f; pon(Fm.malla(T, [[y - 0.012, rz * 1.03 + 0.006, [rf * 1.04 + 0.006, rf + 0.006], x0], [y + 0.012, rz * 1.03 + 0.006, [rf * 1.04 + 0.006, rf + 0.006], x0]], { seg: 16, lineal: true }), cc, g); }
+      // la colchoneta enrollada encima, atravesada, con sus dos amarres
+      if (gr && p.colchoneta !== false) {
+        const yc = y1 + 0.06, xc = x0 - 0.01, rc = 0.075, lz = 0.25;
+        pon(new T.CylinderGeometry(rc, rc, 2 * lz, 16).rotateX(Math.PI / 2).translate(xc, yc, 0), p.colchoneta || "verde_oscuro", g, { suave: true });
+        for (const sg of [1, -1]) pon(new T.CylinderGeometry(rc + 0.004, rc + 0.004, 0.02, 16).rotateX(Math.PI / 2).translate(xc, yc, sg * lz * 0.6), cc, g, { suave: true });
+      }
+      // las correas: del alto de la mochila por encima del hombro, bajan por el pecho hasta la cintura
+      const fr = cu.fondo + cu.busto + 0.022;
+      for (const sg of [1, -1]) {
+        const z = sg * 0.115;
+        pon(Fm.malla(T, [{ c: [x0 + rf * 0.7, 1.39, z], rz: 0.015, rx: 0.015 }, { c: [-0.075, 1.44, z], rz: 0.015, rx: 0.015 }, { c: [0.02, 1.452, z * 1.04], rz: 0.015, rx: 0.015 },
+          { c: [0.085, 1.405, z * 1.08], rz: 0.015, rx: 0.015 }, { c: [fr, 1.28, z * 1.12], rz: 0.015, rx: 0.015 }, { c: [fr - 0.004, 1.15, z * 1.18], rz: 0.014, rx: 0.014 }, { c: [cu.fondo + cu.panza + 0.01, 1.0, z * 1.35], rz: 0.013, rx: 0.013 }],
+          { seg: 8 }), cc, g);
+      }
+      // la cinta de la cintura
+      if (gr) pon(Fm.caja(T, [0.012, 0.032, 0.05], [cu.fondo + cu.panza + 0.03, 0.967, 0]), "gris", g);   // su hebilla
     },
     // canasto: sobre la cabeza, con lo que lleva (`carga`: colores de la paleta) sobre su rodete
     canasto(p, K) {

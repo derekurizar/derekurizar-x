@@ -13,7 +13,10 @@
 //   paladas: la pala barre de adelante hacia atrás dentro del agua, sale, vuelve por el aire y salpica al entrar y al salir
 //   (`impulso: remo`; nunca toca el fondo).
 // - LA GENTE (con mochila): espera en la orilla de salida, baja a la balsa, cruza sentada, baja en la llegada, sube la orilla
-//   y se pierde en el monte; en la ribera de llegada, bultos, gente que descansa o anda y vendedores bajo un toldo.
+//   y se pierde en el monte; en la ribera de llegada, bultos, gente que descansa o anda y vendedores bajo un toldo. Con
+//   `personajes` (por defecto) es gente de la biblioteca design/personajes/: los que cruzan y esperan, migrante_joven,
+//   migrante_mujer y migrante_mayor; los balseros, pescador y campesino; los vendedores, vendedor_ambulante y
+//   vendedora_mercado (repartidos por la semilla). Con `personajes: false`, `persona` con su mochila, como antes.
 // - DE NOCHE (ES.noche): el foco del toldo y los faroles de los embarcaderos, con su charco de luz y su reflejo en el agua.
 // Sin colores escritos (ctx.tonos, ctx.COL, ctx.lin).
 (function (MAQ) {
@@ -472,10 +475,17 @@
         };
         // pasajeros: sentados (una tanda por balsa) y a pie (tres tandas por balsa: la que llega, la que espera, la que se va)
         const NS = NB * NPB;
-        const flSen = ctx.flota("persona", NS, { tamano: K, lev: 0, orden: 6, semilla: p.semilla % 991, color: (i) => camisas[(i * 5 + p.semilla) % camisas.length], pose: { nombre: "sentado", banco: false }, adjuntos: mochila() });
-        const flPie = ctx.flota("persona", NS * 3, { tamano: K, lev: 0, orden: 6, semilla: (p.semilla + 7) % 991, color: (i) => camisas[((i / 3 | 0) * 5 + p.semilla) % camisas.length], adjuntos: mochila() });
-        const flBal = CONB ? ctx.flota("persona", NB, { tamano: K, lev: 0, orden: 6, semilla: (p.semilla + 13) % 991, color: (i) => tonos.muro.clone().lerp(tonos.asfalto, 0.25 + 0.2 * (i % 2)),
-          pose: REMO ? (i) => (rema[i] ? { nombre: "empujar", alto: 1.12 } : null) : undefined }) : null;
+        // m849: con personajes, la gente de la biblioteca (un tipo por persona, por la semilla); sin ellos, `persona` como antes
+        const PJ = p.personajes !== false && !!MAQ.GENTE;
+        const mig = (j, k) => { const u = hz(j, k); return u < 0.45 ? "migrante_joven" : u < 0.78 ? "migrante_mujer" : "migrante_mayor"; };
+        const conMochila = (tipo) => (tipo === "persona" ? mochila() : null);
+        const gente = (n, reparto, op) => (PJ ? MAQ.GENTE.flota(ctx, reparto, n, Object.assign({}, op, { adjuntos: op.adjuntos ? conMochila : undefined }))
+          : ctx.flota("persona", n, Object.assign({}, op, { adjuntos: op.adjuntos ? mochila() : undefined })));
+        const flSen = gente(NS, (j) => mig(j, 191), { tamano: K, lev: 0, orden: 6, semilla: p.semilla % 991, color: (i) => camisas[(i * 5 + p.semilla) % camisas.length], pose: { nombre: "sentado", banco: false }, adjuntos: true });
+        const flPie = gente(NS * 3, (j) => mig(j, 192), { tamano: K, lev: 0, orden: 6, semilla: (p.semilla + 7) % 991, color: (i) => camisas[((i / 3 | 0) * 5 + p.semilla) % camisas.length], adjuntos: true });
+        const poseBal = REMO ? (i) => (rema[i] ? { nombre: "empujar", alto: 1.12 } : null) : undefined;
+        const flBal = !CONB ? null : gente(NB, (j) => (hz(j, 193) < 0.6 ? "pescador" : "campesino"), { tamano: K, lev: 0, orden: 6, semilla: (p.semilla + 13) % 991, color: (i) => tonos.muro.clone().lerp(tonos.asfalto, 0.25 + 0.2 * (i % 2)),
+          pose: poseBal && PJ ? (i) => poseBal(i) : poseBal });
         // los caminos de cada pasajero (j, k): de la espera a la balsa en la salida, y de la balsa al monte en la llegada
         const RUTA = [];
         VJ.forEach((vj, j) => { for (let k = 0; k < NPB; k++) {
@@ -492,10 +502,10 @@
           ["sienta", W2 + 11.2, VL + 8.2], ["anda", -W2 - 9.5, 1], ["pie", W2 + 2.2, VL + 3.5, -1, 0.2], ["sienta", -W2 - 8.7, -(VL + 5.2)], ["anda", W2 + 14, 2]].slice(0, NG);
         GO.forEach((g, i) => { if (g[0] === "sienta") bulto(g[1] - 0.05, g[2], Hg(g[1]), 1500 + i, true); });
         const goPie = GO.filter((g) => g[0] !== "sienta"), goSen = GO.filter((g) => g[0] === "sienta");
-        const flGo = goPie.length ? ctx.flota("persona", goPie.length, { tamano: K, lev: 0, orden: 6, semilla: (p.semilla + 21) % 991, color: (i) => camisas[(i + 2) % camisas.length], adjuntos: mochila() }) : null;
-        const flGs = goSen.length ? ctx.flota("persona", goSen.length, { tamano: K, lev: 0, orden: 6, semilla: (p.semilla + 25) % 991, color: (i) => camisas[(i + 4) % camisas.length], pose: { nombre: "sentado", banco: false } }) : null;
+        const flGo = goPie.length ? gente(goPie.length, (j) => mig(j, 194), { tamano: K, lev: 0, orden: 6, semilla: (p.semilla + 21) % 991, color: (i) => camisas[(i + 2) % camisas.length], adjuntos: true }) : null;
+        const flGs = goSen.length ? gente(goSen.length, (j) => mig(j, 195), { tamano: K, lev: 0, orden: 6, semilla: (p.semilla + 25) % 991, color: (i) => camisas[(i + 4) % camisas.length], pose: { nombre: "sentado", banco: false } }) : null;
         const NV = clamp(p.vendedores | 0, 0, 3);
-        const flVd = NV ? ctx.flota("persona", NV, { tamano: K, lev: 0, orden: 6, semilla: (p.semilla + 29) % 991, color: (i) => camisas[(i + 1) % camisas.length], pose: "atender" }) : null;
+        const flVd = NV ? gente(NV, (j) => (j % 2 ? "vendedor_ambulante" : "vendedora_mercado"), { tamano: K, lev: 0, orden: 6, semilla: (p.semilla + 29) % 991, color: (i) => camisas[(i + 1) % camisas.length], pose: "atender" }) : null;
 
         // ================= las luces de noche (puntos que brillan) y su charco y su reflejo
         const NLT = luces.length, gP = new THREE.BufferGeometry(), posP = new Float32Array(NLT * 3), aP = new Float32Array(NLT * 2);

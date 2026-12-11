@@ -32,8 +32,11 @@ def resolver(p, X, que):
          "largo_m": float(p["largo_m"]), "alto_m": float(p["alto_m"]), "patrullas": int(p["patrullas"]), "agentes": int(p["agentes"]),
          "grupo": int(p["grupo"]), "llegada_s": float(p["llegada_s"]), "suelo": p.get("suelo") or "arido",
          "bus": bool(p.get("bus", True)), "semilla": int(p["semilla"])}
+    r["personajes"] = bool(p.get("personajes", False))
     if r["agentes"] + r["grupo"]:
         r["usa"] = ["persona"]
+    if r["grupo"] and r["personajes"]:   # m849: el grupo con migrantes de la biblioteca (design/personajes/)
+        r["usa"] = ["migrante_joven", "migrante_mujer", "migrante_mayor", "persona"]
     if r["agentes"] and not r["patrullas"]:
         X.avisos.append("%s: hay agentes pero ninguna patrulla: los agentes ya están de pie frente al grupo desde el principio" % que)
     W = _geom(p, l, um)

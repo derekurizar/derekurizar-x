@@ -124,7 +124,7 @@ DURACION_MIN_S, DURACION_MAX_S = 20, 180   # C3D9: de 20 s a 3 min, como los dem
 # una parte de una serie 3D (2026-12-05, usuario): no va a YouTube; desde el 2026-12-08 dura hasta 3 min (Instagram); solo con --serie (las
 # sagas y la noticia express no llevan serie, así que no se aflojan). A YouTube va solo el video completo de la serie
 DURACION_MAX_PARTE_S = VD.PARTE_SERIE_MAX_S
-C3D_ULTIMO = 20                      # el último gate C3D que existe (m594): lo leen el mensaje de `guion --check`, W15 de check_workflows.py (los rangos que escriben los workflows y las guías) y scripts/pruebas/rangos_gates.py (que lo coteja con este archivo)
+C3D_ULTIMO = 23                      # el último gate C3D que existe (m594): lo leen el mensaje de `guion --check`, W15 de check_workflows.py (los rangos que escriben los workflows y las guías) y scripts/pruebas/rangos_gates.py (que lo coteja con este archivo)
 ESCENAS = (4, 9)                     # contando el gancho y el cierre. El 9 NO es el tope del video: es el PISO del tope (C3D1: tope = max(9, duración objetivo // SEG_POR_ESCENA) → 9 hasta 69 s, 10 a 75 s, 12 a 90 s, 25 a 180 s)
 SEG_POR_ESCENA = 7                   # un video largo lleva las escenas que necesite: ≈ una cada 7 s del objetivo
 GANCHO_VOZ_S = 6.0                   # la voz del gancho (medido con /analyze-improve: ≤ 6 s)
@@ -189,6 +189,15 @@ MAPA_RAZON_MIN = 30                  # una razón es una frase, no un «sí»
 # pieza `ubicacion` (los 22 departamentos) y la primera clave con el país entero (revisar_ubicacion)
 UBICAR_DESDE = "2026-12-09"          # FALLA en los TRABAJOS preparados desde ese día; AVISO en los anteriores
 UBICAR_DIST_KM = 800                 # a esa distancia (elevación ≈ 78°) el 9:16 ya muestra el país entero
+# C3D21–C3D23 · la escena vive (usuario, 2026-12-11, el migrante de San Marcos: «del segundo 20 al 56 la animación es solo
+# acercar y alejar la cámara en una misma escena»; «ayer se crearon un montón de personajes para no usar los simples»;
+# «se pueden agregar más detalles»): C3D21 algo pasa en cada oración (no solo la cámara), C3D22 de cerca se ven personajes
+# de la biblioteca y no muñecos, C3D23 un mundo de cerca trae cosas distintas en proporción a lo que la voz cuenta ahí
+VIDA_DESDE = "2026-12-10"            # FALLA en los TRABAJOS preparados desde ese día (el migrante entra); AVISO en los anteriores
+PERSONAJE_CERCA_M = 40               # C3D22: a esta distancia o menos un `actor` se ve de cerca: personaje de la biblioteca
+PIEZA_GENTE_CERCA_M = 60             # C3D22: la gente que dibuja una pieza, con la cámara a esta distancia o menos
+DETALLE_MIN, DETALLE_TOPE = 4, 10    # C3D23: cosas distintas de un mundo de cerca = 4 + una por cada 2 oraciones (tope 10)
+RE_ORACION = re.compile(r"[^.!?¡¿…]+[.!?…]+|[^.!?…]+$")
 # m504, m506 (usuario, 2026-11-21: lo que no se pudo verificar no se dice): además del veto H37 de historia.py, en 3D
 # «la causa sigue en disputa», «nadie lo ha resuelto»: una disputa solo se cuenta si es un hecho verificado como tal
 # (estado en_disputa con ≥ 2 fuentes) que la escena ancla en `hechos`
@@ -691,6 +700,119 @@ def revisar_escenas(g, MUNDOS, trabajo):
     return fallas, avisos
 
 
+def oraciones_de(texto):
+    """Las oraciones de la voz de una escena (sin pausas ni marcas): cuenta lo que la voz cuenta."""
+    plano = VD.sin_pausas(texto or "")
+    return [o.strip() for o in RE_ORACION.findall(plano) if len(re.sub(r"\W", "", o)) > 2]
+
+
+def es_personaje(objeto):
+    """¿El objeto es un personaje de la biblioteca (design/personajes/: su ficha lleva `personaje`)?"""
+    return bool((M3.ficha(objeto, "objeto") or {}).get("personaje"))
+
+
+def revisar_vida(g, MUNDOS, st):
+    """C3D21 algo pasa en cada oración · C3D22 de cerca, personajes · C3D23 detalle por mundo (usuario, 2026-12-11) →
+    (fallas, avisos). Sobre los datos del guion, nunca sobre píxeles."""
+    fallas, avisos = [], []
+    # express (una plantilla aprobada, sin constructor, una sola parada): solo avisa; lo arregla la plantilla
+    out = fallas if str((st or {}).get("fecha") or "") >= VIDA_DESDE and (st or {}).get("modo") != "express" else avisos
+    escenas = escenas_de(g)
+    claves = claves_con_dice(g)
+    mira = lambda k: json.dumps(k.get("mira"), sort_keys=True) if isinstance(k, dict) and k.get("mira") is not None else None
+    # C3D21 · algo pasa en cada oración: un evento, una clave de pieza que la voz ancla, un cambio de mundo, otro sujeto
+    prev_mundo, prev_mira = None, None
+    oraciones_mundo = {}
+    for e in escenas:
+        mid = mundo_de_escena(g, e)
+        mu = MUNDOS.get(mid) or {}
+        ors = oraciones_de(e.get("texto"))
+        oraciones_mundo[mid] = oraciones_mundo.get(mid, 0) + len(ors)
+        miras = [m for m in (mira(k) for k in e.get("camara") or []) if m]
+        texto = VD._norm(e.get("texto") or "")
+        acciones = len(e.get("eventos") or []) + len(e.get("cambios") or [])
+        acciones += sum(1 for m2, _pz, _n, _i, k in claves if m2 == mid and VD._norm(k["dice"]) in texto)
+        if mid != prev_mundo:
+            acciones += 1                                   # se entra a otro mundo: eso ya es lo que pasa
+            acciones += len(set(miras[1:]) - {miras[0]}) if miras else 0
+        else:
+            acciones += len(set(miras) - {prev_mira})       # la cámara va a otro sujeto (no solo más cerca o más lejos)
+        if miras:
+            prev_mira = miras[-1]
+        prev_mundo = mid
+        if (mu.get("escala") or "pais") not in ESCALAS_CERCA or not ors:
+            continue
+        if acciones == 0:
+            out.append("C3D21 escena %s (mundo «%s»): la cámara solo se acerca o se aleja de lo mismo y nada pasa: cada oración, una "
+                       "acción nueva en el 3D (un evento, una clave de pieza o de actor con `dice`, otro sujeto que la cámara va a ver; "
+                       "una cifra o una marca no cuentan); usuario, 2026-12-11" % (e.get("n"), mid))
+        elif len(ors) >= 3 and acciones < len(ors) - 1:
+            out.append("C3D21 escena %s (mundo «%s»): %d oraciones y %d acción(es) en el 3D: algo pasa en cada oración (un evento o una "
+                       "clave con el `dice` de esa frase)" % (e.get("n"), mid, len(ors), acciones))
+        elif acciones < len(ors):
+            avisos.append("C3D21 escena %s (mundo «%s»): %d oraciones y %d acción(es) en el 3D: la que no tiene la suya se ve igual que "
+                          "la anterior" % (e.get("n"), mid, len(ors), acciones))
+    # C3D22 · de cerca, personajes: la distancia más corta de la cámara a cada cosa del mundo (por su `mira`)
+    for mid, mu in MUNDOS.items():
+        mu = mu or {}
+        if (mu.get("escala") or "pais") not in ESCALAS_CERCA:
+            continue
+        keys = [k for e in escenas if mundo_de_escena(g, e) == mid for k in e.get("camara") or [] if isinstance(k, dict)]
+        keys += [k for e in escenas for cb in e.get("cambios") or [] if cb.get("mundo") == mid for k in cb.get("camara") or [] if isinstance(k, dict)]
+        def cerca_de(*ids):
+            ds = []
+            for k in keys:
+                m = k.get("mira")
+                tocado = (isinstance(m, dict) and m.get("actor") in ids) or (isinstance(m, str) and (m in ids or m.split(".")[0] in ids))
+                if tocado and isinstance(k.get("dist_m"), (int, float)):
+                    ds.append(k["dist_m"])
+            return min(ds) if ds else None
+        for pz in mu.get("piezas") or []:
+            if pz.get("tipo") == "actor":
+                obj = pz.get("objeto")
+                if not (M3.ficha(obj, "objeto") or {}).get("gente") or es_personaje(obj):
+                    continue
+                lug = pz.get("lugar") if isinstance(pz.get("lugar"), str) else None
+                d = cerca_de(*[x for x in (pz.get("id"), lug) if x])
+                if d is not None and d <= PERSONAJE_CERCA_M:
+                    out.append("C3D22 el mundo «%s»: el actor «%s» es `%s` (un muñeco sin rostro) y la cámara llega a %g m: de cerca va un "
+                               "personaje de la biblioteca (maqueta3d.py catalogo: los objetos con `personaje`, por su papel; "
+                               "referencias/diseno/personajes.md); usuario, 2026-12-11" % (mid, pz.get("id"), obj, d))
+            else:
+                fp = M3.ficha(pz.get("tipo"), "pieza") or {}
+                Pp = (fp.get("parametros") or {}).get("personajes")
+                activo = pz.get("personajes", (Pp or {}).get("defecto")) if Pp is not None else True   # pieza vieja: opt-in
+                if not fp.get("gente") or (activo and any(es_personaje(t) for t in fp.get("usa") or [])):
+                    continue
+                d = cerca_de(pz.get("id"))
+                if d is not None and d <= PIEZA_GENTE_CERCA_M:
+                    out.append("C3D22 el mundo «%s»: la pieza «%s» (%s) dibuja su gente con muñecos y la cámara llega a %g m: que use "
+                               "personajes de la biblioteca (`personajes: true` si la pieza lo ofrece; si no, brief al constructor)" % (mid, pz.get("id"), pz.get("tipo"), d))
+    # C3D23 · detalle: cosas distintas en el mundo, en proporción a lo que la voz cuenta ahí
+    for mid, mu in MUNDOS.items():
+        mu = mu or {}
+        if (mu.get("escala") or "pais") not in ESCALAS_CERCA or not oraciones_mundo.get(mid):
+            continue
+        cosas = set()
+        for pz in mu.get("piezas") or []:
+            if pz.get("tipo") == "actor":
+                cosas.add(("objeto", pz.get("objeto")))
+            else:
+                cosas.add(("pieza", pz.get("tipo")))
+                for campo in ("objeto", "tipos"):
+                    v = pz.get(campo)
+                    for t in ([v] if isinstance(v, str) else v if isinstance(v, list) else []):
+                        if isinstance(t, str):
+                            cosas.add(("objeto", t))
+        pide = min(DETALLE_TOPE, DETALLE_MIN + (oraciones_mundo[mid] + 1) // 2)
+        if len(cosas) < pide:
+            out.append("C3D23 el mundo «%s»: la voz cuenta %d oraciones ahí y el mundo trae %d cosa(s) distinta(s) (%s): pon al menos %d "
+                       "(objetos del oficio, animales, vehículos, construcciones, gente por su papel; lo que falte, brief al constructor); "
+                       "usuario, 2026-12-11: «más detalles a las escenas»" % (mid, oraciones_mundo[mid], len(cosas),
+                                                                               ", ".join(sorted(t for _, t in cosas if t)), pide))
+    return fallas, avisos
+
+
 def lugares_del_set(nombre_set):
     """{id: {nombre, lon, lat}} del set (design/sets3d/<set>/lugares.json; admite lista o dict)."""
     ruta = os.path.join(RAIZ, "design", "sets3d", nombre_set or "", "lugares.json")
@@ -1094,6 +1216,9 @@ def revisar_guion(g, st, trabajo):
     f_esc, a_esc = revisar_escenas(g, MUNDOS, trabajo)
     fallas += f_esc
     avisos += a_esc
+    f_vida, a_vida = revisar_vida(g, MUNDOS, st)
+    fallas += f_vida
+    avisos += a_vida
     todas = {pid: p for d in pie_m.values() for pid, p in d.items()}
     piezas, lugares, mundo = todas, {}, {}
 

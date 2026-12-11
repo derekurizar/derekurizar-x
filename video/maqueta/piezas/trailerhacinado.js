@@ -6,8 +6,9 @@
 //   patio de autos en filas sobre el suelo (genéricos sin marca, nunca apilados: carrocería, cabina con parabrisas, cuatro
 //   ruedas con rin); delante, una calle, postes y una vía de tren.
 // EL CORTE (`corte` 0–1; la fase «corte» manda): el costado izquierdo del remolque se abate hacia afuera, bisagra abajo,
-// hasta quedar como rampa, y deja ver a la gente DE PIE, APRETADA, sin ventanas (personas genéricas sin rostro ni traje;
-// `gente` ilustra, no cuenta). LA MARCHA: `fase` 0 = viaja (las ruedas giran y el tramo corre: raya, postes, monte cercano;
+// hasta quedar como rampa, y deja ver a la gente DE PIE, APRETADA, sin ventanas (con `personajes`, por defecto, gente de la
+// biblioteca design/personajes/ —migrantes sin su mochila y gente de a pie por papel—, repartida por la semilla; con
+// `personajes: false`, personas genéricas sin rostro ni traje, como antes; `gente` ilustra, no cuenta). LA MARCHA: `fase` 0 = viaja (las ruedas giran y el tramo corre: raya, postes, monte cercano;
 // el camión se mece y la gente se balancea), 1 = detenido; `detener_t` frena en 3 s desde ese segundo y lo deja quieto.
 // `intermitentes` parpadean (de día y de noche); `calor` = reverberación del aire sobre el asfalto; `frio` = la unidad de frío
 // al frente del remolque, sobre la cabina (carcasa con rejillas, apagada: sin vaho ni luz); `respiraderos` = rejillas chicas arriba del costado. De noche: faros, plafones ámbar,
@@ -523,7 +524,14 @@
           const g = hz(i, 122) < 0.5 ? (hz(i, 123) - 0.5) * 1.2 + (hz(i, 124) < 0.5 ? 0 : Math.PI) : Math.PI / 2 + (hz(i, 123) - 0.5) * 1.6 + (hz(i, 124) < 0.5 ? 0 : Math.PI);
           PUESTO.push([f, Math.min(TW - 0.22, Math.max(-TW + 0.27, l)), g, hz(i, 125) * TAU]);
         }
-        const flG = NG ? ctx.flota("persona", NG, { tamano: K * 0.97, lev: 0, orden: 6, semilla: p.semilla % 991, color: (i) => camisas[Math.floor(hash(i + sem, 126) * camisas.length) % camisas.length], pose: "de_pie" }) : null;
+        // m849: con personajes, una mezcla por la semilla (sin mochilas: van apretados; la mujer sin el niño, el mayor sin su costal)
+        const REP = [[0.3, "migrante_joven"], [0.5, "migrante_mujer"], [0.6, "migrante_mayor"], [0.75, "joven_urbano"], [0.85, "vecino_urbano"], [0.95, "vecina_urbana"], [1, "campesino"]];
+        const quien = (i) => { const u = hz(i, 127); for (const [c, t] of REP) if (u < c) return t; return "persona"; };
+        const colG = (i) => camisas[Math.floor(hash(i + sem, 126) * camisas.length) % camisas.length];
+        const flG = !NG ? null : p.personajes !== false && MAQ.GENTE
+          ? MAQ.GENTE.flota(ctx, quien, NG, { tamano: K * 0.97, lev: 0, orden: 6, semilla: p.semilla % 991, color: colG,
+            pose: (i, tc, tipo) => (tipo === "persona" ? "de_pie" : { nombre: "de_pie", carga: 0, nino: 0, costal: 0 }) })
+          : ctx.flota("persona", NG, { tamano: K * 0.97, lev: 0, orden: 6, semilla: p.semilla % 991, color: colG, pose: "de_pie" });
 
         // ======================================================================== LAS LUCES QUE BRILLAN (puntos) Y LA REVERBERACIÓN
         const NLT = luces.length, gP = new THREE.BufferGeometry(), posP = new Float32Array(NLT * 3), aP = new Float32Array(NLT * 2), colP = new Float32Array(NLT * 3);

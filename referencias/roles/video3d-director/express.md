@@ -58,7 +58,7 @@ la información **validada**. Aquí la velocidad sale de **no diseñar ni constr
 - **Los 5 cierres** (`cierres.json`) con el guion ya en 0 fallas; c1 es el del guion. Pruébalos con `python3
   scripts/video3d.py cierres <TRABAJO> --probar` (cada uno puesto en una copia que el comando crea y borra, contra todos
   los gates; m586); el que cambia una frase anclada lleva sus `anclas` (`{"frase de hoy": "frase nueva"}`).
-- **Itera** con `python3 scripts/video3d.py guion <TRABAJO> --check --breve` hasta 0 (C3D1–C3D20, NX1–NX10, V2–V5, H37, M3D),
+- **Itera** con `python3 scripts/video3d.py guion <TRABAJO> --check --breve` hasta 0 (C3D1–C3D23, NX1–NX10, V2–V5, H37, M3D),
   luego `python3 scripts/video3d.py storyboard <TRABAJO>`: ese solo comando deja la hoja del storyboard y una hoja por
   mundo con su medida, en 9:16 (`storyboard/`, `escenas/<tramo>/`) y en 4:5 (`storyboard_4x5/`, `escenas_4x5/<tramo>/`);
   no corras aparte `maqueta3d.py escena --hoja`.

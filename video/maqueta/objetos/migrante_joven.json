@@ -1,0 +1,74 @@
+{
+  "tipo": "migrante_joven",
+  "clase": "objeto",
+  "cuando": "un hombre joven que viaja con mochila grande, gorra y botella de agua: la migración, la ruta al norte, el viaje en el tren o en tráiler, la frontera",
+  "parametros": {},
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.71
+  },
+  "ejemplo": {
+    "objeto": "migrante_joven"
+  },
+  "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La ropa con tinte toma el color de la instancia (`variante`), la piel es el tercer color (un tono por instancia: nunca fijo; `piel` en el actor lo pide). Genérico: sin marca, sin rótulo, sin la vestimenta de ningún pueblo, sin persona real. Pose: `botella` (true|false) fuerza la botella de agua; sin él, ≈ la mitad la trae. Su mochila se apaga cuando es el asiento (`sentado` con `sobre_mochila: 1`) y al acostarse. Pose: `carga: 0` le quita la mochila (gente de pie apretada).",
+  "nivel": "objeto",
+  "contiene": [
+    "gorra",
+    "camisa de manga larga",
+    "pantalón de lona",
+    "tenis",
+    "mochila grande con colchoneta enrollada y sus correas",
+    "botella de agua (algunas instancias)"
+  ],
+  "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta sobre su mochila, se agarra de una escalerilla, se acuesta…)",
+  "gente": true,
+  "distancia_m": [
+    3,
+    40
+  ],
+  "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas",
+    "agarrado"
+  ],
+  "usa": [
+    "persona",
+    "bicicleta"
+  ],
+  "kits": [
+    "forma",
+    "tela",
+    "figura",
+    "gente"
+  ],
+  "personaje": {
+    "grupo": "ladino_mestizo"
+  }
+}

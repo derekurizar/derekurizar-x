@@ -33,6 +33,11 @@
 // dibuja la pieza) y cuclillas (agachada con la cadera a 0.25 m y las rodillas abiertas arriba, el torso hacia adelante y
 // las dos manos ocupadas al frente a la altura `alto` —0.4 m—, que se mueven despacio: quien atiende a alguien en el
 // suelo, quien enciende un fogón; `quieto: 1` deja las manos en las rodillas).
+// m849: agarrado (de pie sobre un peldaño de una escalerilla vertical —la de un vagón— con el cuerpo de frente a ella: las
+// dos manos arriba en los rieles, una más alta, las rodillas un poco dobladas y un balanceo leve con el traqueteo; los pies
+// en el origen —el peldaño— y la escalerilla a `alcance` m al frente —0.32—; `alto`: la mano más alta sobre el peldaño,
+// 1.8 m) y, en `sentado`, `sobre_mochila: 1`: sentada sobre su mochila tumbada en el suelo (el techo de un tren, una
+// orilla) en vez del banco; con `mochila` puesta, la de la espalda se apaga (es el asiento).
 // Todo es función pura de t, desfasada por instancia con ctx.hash(i).
 (function (MAQ) {
   const B = (T, l, h, w, x, y, z) => new T.BoxGeometry(l, h, w).translate(x, y + h / 2, z);   // caja con la base en y
@@ -47,10 +52,10 @@
   const NPILA = PILA.length;
   const ZANCADA = 1.5;                  // m por ciclo de paso (dos pasos) cuando quien la lleva da la distancia (`est.dist`)
   const ACC = ["sombrero", "costal", "rastrillo", "saco", "vaso", "delantal", "banco", "taza"].concat(PILA.map((_, k) => "pila" + k),
-    ["bici_cuadro", "bici_rueda_t", "bici_rueda_d", "bici_biela", "patin_d", "patin_i"], ["mochila", "vara", "hacha", "tronco", "papel", "lapiz"]);
+    ["bici_cuadro", "bici_rueda_t", "bici_rueda_d", "bici_biela", "patin_d", "patin_i"], ["mochila", "vara", "hacha", "tronco", "papel", "lapiz", "mochila_suelo"]);
   const ZPATIN = 3.2, SK = 0.1;          // m por ciclo de zancada al patinar (con `est.dist`) · lo que suben los patines
   const POSES = ["de_pie", "caminar", "cosechar", "rastrillar", "cargar", "sorber", "sentado", "atender", "clasificar", "descargar", "sentado_sorber", "pedalear", "patinar",
-    "empujar_vara", "hachar", "empujar", "hablar", "gesticular", "sentado_escribir", "acostado", "cuclillas"];
+    "empujar_vara", "hachar", "empujar", "hablar", "gesticular", "sentado_escribir", "acostado", "cuclillas", "agarrado"];
   const VARA = 4.2, VARA_ARRIBA = 0.6;   // la vara del balsero: largo y lo que sobresale arriba de la mano de arriba (m)
   const MANGO = 0.82;                    // el mango del hacha: de la mano izquierda (el cabo) a la cabeza (m)
   // IK de dos huesos de la PIERNA: el pie (la suela) hacia (fx, fy) del objeto con el cuerpo corrido (dx, dy) → [rz del muslo,
@@ -145,6 +150,7 @@
       // m404/m418: la mochila (en la espalda: sigue al torso), la vara del balsero y el hacha (en el marco del cuerpo: la pose
       // las pone donde están las manos), el trozo donde se hacha, la hoja sobre la mesa y el lápiz en la mano derecha
       mochila: { pivote: [-0.22, 1.1, 0], padre: "torso" },
+      mochila_suelo: { pivote: [0, 0, 0] },              // m849: la mochila tumbada donde se sienta (sentado con sobre_mochila: 1)
       vara: { pivote: [0, 0, 0], padre: "cuerpo" }, hacha: { pivote: [0, 0, 0], padre: "cuerpo" }, tronco: { pivote: [0, 0, 0] },
       papel: { pivote: [0, 0, 0] }, lapiz: { pivote: [0.005, MUNECA - 0.06, HZ], padre: "antebrazo_d" },
       // la bicicleta de `pedalear` (geometría de objetos/bicicleta.js → MAQ.BICI) y los patines de `patinar`
@@ -239,7 +245,14 @@
         for (const z of [-0.11, 0.11]) {
           P.push({ geo: B(T, 0.32, 0.03, 0.05, -0.02, HOMBRO - 0.01, z), color: mo.clone().multiplyScalar(0.7), grupo: "mochila" });
           P.push({ geo: B(T, 0.025, 0.36, 0.05, 0.15, 1.05, z), color: mo.clone().multiplyScalar(0.7), grupo: "mochila" });
-        } }
+        }
+        // m849: la MOCHILA TUMBADA de `sentado` con asiento «mochila»: de costado bajo la cadera (a lo largo de z), la tapa, dos
+        // correas que la abrazan y la colchoneta enrollada a un lado; arriba a 0.37 m, donde se apoya quien se sienta
+        P.push({ geo: B(T, 0.34, 0.33, 0.56, -0.04, 0, 0), color: mo, grupo: "mochila_suelo" });
+        P.push({ geo: B(T, 0.36, 0.04, 0.58, -0.04, 0.33, 0), color: mo.clone().multiplyScalar(0.82), grupo: "mochila_suelo" });
+        for (const z of [-0.17, 0.17]) P.push({ geo: B(T, 0.35, 0.025, 0.06, -0.04, 0.09, z), color: mo.clone().multiplyScalar(0.7), grupo: "mochila_suelo" });
+        P.push({ geo: new T.CylinderGeometry(0.075, 0.075, 0.34, 12).rotateZ(Math.PI / 2).translate(-0.04, 0.075, -0.36), color: mo.clone().lerp(tonos.arena, 0.45), grupo: "mochila_suelo" });
+      }
       // VARA del balsero (m404): a lo largo de −y desde el pivote (la mano de arriba), con VARA_ARRIBA de más por encima
       P.push({ geo: new T.CylinderGeometry(0.024, 0.03, VARA, 8).translate(0, VARA_ARRIBA - VARA / 2, 0), color: madera, grupo: "vara" });
       // HACHA (m418): el mango a lo largo de +x desde el pivote (la mano del cabo) y la cabeza de fierro con su filo abajo
@@ -376,8 +389,9 @@
         pon("brazo_i", [0.05, 0, 0.03 + b]); pon("antebrazo_i", [0, 0, 0.12]);
         pon("cabeza", [0, 0.15 * mira * (1 - r), 0.17 * r - 0.03]);
       } else if (nom === "sentado") {
-        const banco = O.banco !== false;
+        const sobreMochila = !!O.sobre_mochila, banco = O.banco !== false && !sobreMochila;
         if (banco) ve("banco");
+        if (sobreMochila) ve("mochila_suelo");
         const dy = 0.47 - CADERA, th = -0.05 + 0.01 * respira;
         pon("cuerpo", [0, 0, 0, 0, dy, 0]);
         pon("torso", [0, 0, th]);
@@ -653,7 +667,26 @@
         }
         pon("cabeza", [0, 0.14 * mira, quieto ? -0.05 : -0.3]);
       }
-      if (O.mochila) G.mochila[6] = 1;   // m404: la mochila, en cualquier pose
+      else if (nom === "agarrado") {
+        // m849: en la escalerilla. Los pies en el peldaño (el origen), un poco hacia ella; la cadera baja y se aparta (las
+        // rodillas doblan hacia la escalerilla), el torso casi derecho y apenas echado atrás, colgado de las manos; las dos
+        // manos en los rieles (la derecha más alta, o la izquierda según la instancia). El traqueteo: un vaivén corto (0.6–0.9 s)
+        // y otro lento (2.6–3.6 s) que mueven al cuerpo de lado y lo despegan apenas; desfasados por instancia.
+        const AL = typeof O.alcance === "number" && O.alcance > 0 ? O.alcance : 0.32, alto = typeof O.alto === "number" && O.alto > 0 ? O.alto : 1.8;
+        const tq = Math.sin(TAU * (t / (0.6 + 0.3 * h(i, 211)) + h(i, 212))), lento = Math.sin(TAU * (t / (2.6 + h(i, 213)) + h(i, 214)));
+        const dx = -0.02 - 0.02 * (0.5 + 0.5 * lento), dy = -0.025 + 0.008 * tq, th = 0.03 + 0.025 * lento + 0.008 * tq;
+        pon("cuerpo", [0.025 * lento + 0.008 * tq, 0, 0, dx, dy, 0]);
+        pon("torso", [0, 0.04 * lento, th]);
+        const fx = AL - 0.24;
+        const pd = ikPierna(fx, 0, dx, dy), pi = ikPierna(fx - 0.02, 0, dx, dy);
+        pon("pierna_d", [-0.03, 0, pd[0]]); pon("espinilla_d", [0, 0, pd[1]]);
+        pon("pierna_i", [0.03, 0, pi[0]]); pon("espinilla_i", [0, 0, pi[1]]);
+        const arriba = h(i, 215) < 0.5 ? "d" : "i", abajo = arriba === "d" ? "i" : "d";
+        brazo(arriba, AL - 0.02, alto, th, dy, arriba === "d" ? 0.12 : -0.12);
+        brazo(abajo, AL - 0.02, alto - 0.3, th, dy, abajo === "d" ? 0.1 : -0.1);
+        pon("cabeza", [0, 0.45 * mira, -0.08 + 0.04 * lento]);
+      }
+      if (O.mochila && !(nom === "sentado" && O.sobre_mochila)) G.mochila[6] = 1;   // m404: la mochila, en cualquier pose (m849: menos si es el asiento)
       if (of2(ctx)) oficio2(G, i, ctx, nom);   // m601: silueta y estatura
       return G;
     },

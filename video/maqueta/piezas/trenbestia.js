@@ -7,8 +7,11 @@
 // - EL TREN: se arma una vez (cada vagón su malla, con la luz horneada en el rumbo) y cada cuadro solo se coloca: su
 //   desplazamiento d(t) = vel × (t − t_centro) en `fase: avanzar`, 0 en `esperar`, o trecho_m × la fase «avanzar» de un
 //   evento (la fase manda). Al andar, cada vagón cabecea un poco (función de d, no de un acumulado).
-// - LA GENTE: objeto `migrante` (sentado sobre su mochila, de pie, agarrado de la escalerilla) y `persona` acostada con su
-//   mochila; va con su vagón. Ilustrativa: ninguna cifra.
+// - LA GENTE: con `personajes` (por defecto), personajes de la biblioteca (design/personajes/): migrante_joven,
+//   migrante_mujer y migrante_mayor repartidos por la semilla, sentados sobre su mochila, de pie, acostados y, en las
+//   escalerillas, en la pose `agarrado` (los pies en un peldaño, las manos en los rieles); sin ellos (`personajes: false`, o si
+//   la maqueta no los cargó), el objeto `migrante` y `persona` acostada con su mochila, como antes. Va con su vagón.
+//   Ilustrativa: ninguna cifra.
 // - EL PATIO Y EL MONTE: grava, zacate, pila de durmientes, rieles sueltos, caseta de lámina, postes de luz y el cableado;
 //   el monte (selva baja o matorral) más tupido lejos de la vía.
 // - DE NOCHE (ES.noche): los faros de la locomotora y su cono en la vía, las lámparas del patio con su charco de luz, la
@@ -415,16 +418,32 @@
           if (q < 0.18) ACO.push({ i: s.i, a: s.a, b: s.b * 0.75, giro: hz(j, 37) < 0.5 ? 0 : Math.PI });
           else MIG.push({ i: s.i, a: s.a, b: s.b, giro, pose: q < 0.66 ? "sentado" : "de_pie", h: carros[s.i].techo });
         }
+        const PJ = p.personajes !== false && !!MAQ.GENTE;   // m849: la gente con personajes de la biblioteca
         for (let e = 0; e < NE; e++) {   // agarrados de una escalerilla, en vagones repartidos
           const i = 1 + Math.floor((e + 0.5) * NV / NE), car = carros[Math.min(NV, i)], sa = hz(e, 38) < 0.5 ? 1 : -1, sb = hz(e, 39) < 0.5 ? 1 : -1;
-          MIG.push({ i: Math.min(NV, i), a: sa * (car.L / 2 - 0.15) - sa * 0.22, b: sb * 1.98, giro: sb > 0 ? -Math.PI / 2 : Math.PI / 2, pose: "de_pie", h: 1.65 });
+          // con personajes: al centro de la escalerilla (sus rieles a L/2 − 0.3 y L/2 − 0.75), los pies en el segundo peldaño
+          if (PJ) MIG.push({ i: Math.min(NV, i), a: sa * (car.L / 2 - 0.525), b: sb * 1.98, giro: sb > 0 ? -Math.PI / 2 : Math.PI / 2, pose: "agarrado", h: 1.87, esc: true });
+          else MIG.push({ i: Math.min(NV, i), a: sa * (car.L / 2 - 0.15) - sa * 0.22, b: sb * 1.98, giro: sb > 0 ? -Math.PI / 2 : Math.PI / 2, pose: "de_pie", h: 1.65 });
         }
         const camisas = [tonos.mal.clone(), tonos.medio.clone(), tonos.bien.clone(), lin(COL.costa).multiplyScalar(0.85), tonos.muro.clone().multiplyScalar(0.9), tonos.secundario.clone(), cTierraA.clone().multiplyScalar(0.8)];
         const objM = MAQ.OBJETOS.migrante ? "migrante" : "persona";
-        const flM = MIG.length ? ctx.flota(objM, MIG.length, { tamano: K, lev: 0, orden: 6, semilla: p.semilla % 991, color: (i) => camisas[(i * 3 + p.semilla) % camisas.length],
-          pose: objM === "migrante" ? (i) => MIG[i].pose : (i) => ({ nombre: MIG[i].pose, mochila: 1, banco: false }) }) : null;
-        const flA = ACO.length ? ctx.flota("persona", ACO.length, { tamano: K, lev: 0, orden: 6, semilla: (p.semilla + 17) % 991, color: (i) => camisas[(i * 5 + 2) % camisas.length],
-          pose: { nombre: "acostado", sobre: 0, mochila: 1 } }) : null;
+        let flM = null, flA = null;
+        if (PJ) {
+          // m849: quién es quién (por la semilla): en las escalerillas, jóvenes y algún mayor; en el techo, la mezcla
+          const quien = (j, k, esc) => { const u = hz(j, k); return esc ? (u < 0.8 ? "migrante_joven" : "migrante_mayor") : u < 0.45 ? "migrante_joven" : u < 0.75 ? "migrante_mujer" : "migrante_mayor"; };
+          const poseDe = (g, tipo) => (g.pose === "agarrado" ? { nombre: "agarrado", alcance: 0.33 }
+            : g.pose === "sentado" ? (tipo === "persona" ? { nombre: "sentado", sobre_mochila: 1, mochila: 1 } : { nombre: "sentado", sobre_mochila: 1 })
+            : tipo === "persona" ? { nombre: g.pose, mochila: 1 } : g.pose);
+          flM = MIG.length ? MAQ.GENTE.flota(ctx, (j) => quien(j, 41, MIG[j].esc), MIG.length, { tamano: K, lev: 0, orden: 6, semilla: p.semilla % 991,
+            color: (i) => camisas[(i * 3 + p.semilla) % camisas.length], pose: (i, tc, tipo) => poseDe(MIG[i], tipo) }) : null;
+          flA = ACO.length ? MAQ.GENTE.flota(ctx, (j) => quien(j + 97, 41, false), ACO.length, { tamano: K, lev: 0, orden: 6, semilla: (p.semilla + 17) % 991,
+            color: (i) => camisas[(i * 5 + 2) % camisas.length], pose: (i, tc, tipo) => ({ nombre: "acostado", sobre: 0, mochila: tipo === "persona" ? 1 : 0 }) }) : null;
+        } else {
+          flM = MIG.length ? ctx.flota(objM, MIG.length, { tamano: K, lev: 0, orden: 6, semilla: p.semilla % 991, color: (i) => camisas[(i * 3 + p.semilla) % camisas.length],
+            pose: objM === "migrante" ? (i) => MIG[i].pose : (i) => ({ nombre: MIG[i].pose, mochila: 1, banco: false }) }) : null;
+          flA = ACO.length ? ctx.flota("persona", ACO.length, { tamano: K, lev: 0, orden: 6, semilla: (p.semilla + 17) % 991, color: (i) => camisas[(i * 5 + 2) % camisas.length],
+            pose: { nombre: "acostado", sobre: 0, mochila: 1 } }) : null;
+        }
 
         // ================= las luces de noche (puntos que brillan) y su charco
         const NL = luces.length + 3, gP = new THREE.BufferGeometry(), posP = new Float32Array(NL * 3), aP = new Float32Array(NL * 2);

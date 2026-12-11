@@ -55,7 +55,10 @@ def resolver(p, X, que):
     r = {"x": round(l["x"], 2), "y": round(l["y"], 2), "rumbo": float(p["rumbo"]), "tamano": float(p["tamano"]),
          "vagones": int(p["vagones"]), "gente_techo": int(p["gente_techo"]), "fase": p.get("fase") or "esperar",
          "vel_kmh": float(p["vel_kmh"]), "t_centro": float(p["t_centro"]), "trecho_m": float(p["trecho_m"]),
-         "monte": p.get("monte") or "selva_baja", "semilla": int(p["semilla"]), "usa": ["migrante", "persona"]}
+         "monte": p.get("monte") or "selva_baja", "semilla": int(p["semilla"]), "usa": ["migrante", "persona"],
+         "personajes": bool(p.get("personajes", True))}
+    if r["personajes"]:   # m849: la gente de la biblioteca (design/personajes/)
+        r["usa"] = ["migrante_joven", "migrante_mujer", "migrante_mayor", "migrante", "persona"]
     k = r["tamano"] / um
     a = math.radians(r["rumbo"])
     ux, uy = math.cos(a), math.sin(a)

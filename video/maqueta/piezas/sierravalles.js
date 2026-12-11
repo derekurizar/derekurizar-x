@@ -928,12 +928,22 @@
             } else nuevaG({ color: p.tonos ? cMadre.clone().lerp(C("secundario"), 0.25) : null, f: fijo(madre.u + d * Math.cos(th), madre.v + d * Math.sin(th), -Math.cos(th), -Math.sin(th), ["hablar", "cuclillas", "de_pie"][r % 4]) });
           }
         }
+        // m849: con `personajes` (y en «hoy»), la gente de las aldeas es de la biblioteca (design/personajes/), por papel y sin
+        // el traje de ningún pueblo: en la milpa y con el hacha, campesinos; los demás hombres, campesino, anciano o niño; las
+        // mujeres, campesina, tortillera, anciana o niña (por la semilla). Sin él, `persona` y `mujer` como siempre
+        const PJ = p.personajes === true && !!MAQ.GENTE && hoy;
+        if (PJ) gente.forEach((g, n) => {
+          const q = g.f(0), u = hz(np * 131 + n, 260), oficio = q && ["cosechar", "rastrillar", "hachar"].indexOf(q.pose) >= 0;
+          g.tipo = MAQ.GENTE.tipo(g.tipo === "mujer" ? (u < 0.45 ? "campesina" : u < 0.65 ? "tortillera" : u < 0.82 ? "anciana" : "nina")
+            : oficio ? "campesino" : u < 0.5 ? "campesino" : u < 0.72 ? "anciano" : "nino");
+        });
         // las flotas
-        const flotas = {};
-        for (const tipo of ["persona", "mujer"]) {
+        const flotas = {}, TIPOS = PJ ? gente.map((g) => g.tipo).filter((t, k, a) => a.indexOf(t) === k) : ["persona", "mujer"];
+        for (const tipo of TIPOS) {
           const L = gente.filter((g) => g.tipo === tipo); if (!L.length) continue;
           L.forEach((g, i) => { g.i = i; });
-          flotas[tipo] = ctx.flota(tipo, L.length, { tamano: K, orden: 6, semilla: (p.semilla * 13 + np * 7 + (tipo === "mujer" ? 5 : 0)) % 991, pieza: p.id,
+          const sx = PJ ? 11 * TIPOS.indexOf(tipo) : tipo === "mujer" ? 5 : 0;
+          flotas[tipo] = ctx.flota(tipo, L.length, { tamano: K, orden: 6, semilla: (p.semilla * 13 + np * 7 + sx) % 991, pieza: p.id,
             pose: (i) => (L[i] ? L[i].pose : "de_pie"), color: (i, vs) => (L[i] && L[i].color) || vs[(i * 3 + p.semilla) % vs.length] });
           L.forEach((g) => { g.fl = flotas[tipo]; });
         }

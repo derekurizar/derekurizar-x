@@ -7,7 +7,8 @@
 // - Del lado de la patrulla: la franja raspada junto a la valla, el CAMINO DE PATRULLA de tierra con sus roderas, POSTES DE LUZ
 //   cada 60 m (encendidos de noche, con su charco de luz) y TORRES DE CÁMARA cada 240 m cuya cabeza gira despacio.
 // - El GRUPO: personas genéricas que esperan junto a la valla (de pie y algunas sentadas en piedras); se voltean cuando llegan
-//   los agentes. El grupo ilustra, no cuenta.
+//   los agentes. El grupo ilustra, no cuenta. Con `personajes: true`, el grupo es de la biblioteca design/personajes/
+//   (migrante_joven, migrante_mujer y migrante_mayor, por la semilla); sin él, `persona` como siempre.
 // - Las PATRULLAS: camionetas pick-up blancas sin logos ni barra de luces que llegan por el camino (frenan con su polvo) y se
 //   detienen junto al grupo en `llegada_s` (una cada 2.5 s); de cada una bajan agentes sin rostro, de uniforme liso de un
 //   solo tono, que caminan hasta el grupo y se quedan de pie frente a él.
@@ -338,8 +339,11 @@
         }
         // la piedra donde se sienta cada quien (en una malla propia: las fijas ya se pusieron)
         { const extra = nueva(); for (const q of GRU) if (q.sentado) gmu(extra, q.u, q.v, 0.35, 0.42, 0.26, 0.36, q.rot, cPiedra.clone().multiplyScalar(0.92)); poner(extra, { desfase: 1 }); }
-        const flGr = NG ? ctx.flota("persona", NG, { tamano: K * 1.2, lev: 0.16 * K, orden: 6, semilla: p.semilla % 991, pieza: p.id,
-          color: (i) => camisas[(i + p.semilla) % camisas.length], pose: (i) => (GRU[i] && GRU[i].sentado ? { nombre: "sentado", banco: false } : "de_pie") }) : null;
+        const opGr = { tamano: K * 1.2, lev: 0.16 * K, orden: 6, semilla: p.semilla % 991, pieza: p.id,
+          color: (i) => camisas[(i + p.semilla) % camisas.length], pose: (i) => (GRU[i] && GRU[i].sentado ? { nombre: "sentado", banco: false } : "de_pie") };
+        // m849: con `personajes`, migrantes de la biblioteca (un tipo por persona, por la semilla)
+        const migr = (j) => { const u = hz(j, 76); return u < 0.45 ? "migrante_joven" : u < 0.78 ? "migrante_mujer" : "migrante_mayor"; };
+        const flGr = !NG ? null : p.personajes === true && MAQ.GENTE ? MAQ.GENTE.flota(ctx, migr, NG, opGr) : ctx.flota("persona", NG, opGr);
         const NA = clamp(p.agentes | 0, 0, 6), AG = [];
         for (let i = 0; i < NA; i++) {
           const pi = NP ? i % NP : -1, j = NP ? Math.floor(i / NP) : i;

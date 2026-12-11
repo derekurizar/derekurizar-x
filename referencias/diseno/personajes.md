@@ -32,6 +32,9 @@ tiene su hoja en `design/personajes/hojas/`. Hechos (2026-12-10):
   Chichicastenango, Cobán, San Juan Sacatepéquez, Santa Catarina Palopó y San Antonio Aguas Calientes (una anciana: hoy
   a diario solo lo usan ellas); hombres de Todos Santos Cuchumatán, Sololá y Santiago Atitlán. Con traje «parcial» por
   decisión del usuario (P3): las mujeres de Sololá, Quetzaltenango y Patzún y el hombre de San Juan Atitán.
+- **Migrantes (3, `ladino_mestizo`, 2026-12-11):** `migrante_joven` (gorra, mochila grande con colchoneta, botella),
+  `migrante_mujer` (mochila mediana, a veces un niño a la cadera: `nino`) y `migrante_mayor` (sombrero, costal al hombro);
+  `carga: 0` les quita la carga en una multitud. Hoja: `sesiones/_personajes/migrantes_v2/`.
 - **Mayas del Clásico:** gobernante, escriba, guerrero, jugador de pelota, tejedora y cargador.
 - **Animales:** domésticos genéricos (perro, vaca, caballo, mula, cerdo, gallina) y silvestres con ficha (jaguar, tapir,
   guacamaya roja, tucán real, pavo ocelado).
@@ -76,7 +79,12 @@ Las hojas vigentes son las más recientes de cada ola (usuario, 2026-12-10); del
   lleva `"usa": ["persona", "bicicleta"]`). Complexiones (`hombre`, `mujer`, `robusto`, `robusta`, `anciano`,
   `anciana`, `nino`, `nina`), peinados y prendas (`camisa`, `pantalon`, `falda`, `huipil`, `faja`, `cinturon`,
   `delantal`, `calzado`, `sombrero`, `gorra`, `casco`, `chaleco`, `corbata`, `lentes`, `estetoscopio`, `morral`,
-  `canasto`, `rebozo`, `cinta`); lo propio de un traje va en `extra`.
+  `canasto`, `rebozo`, `cinta`, `mochila` de viaje grande o mediana); lo propio de un traje va en `extra`. Pose
+  `agarrado` (m849): de pie, en una escalerilla o un costado, con las dos manos arriba (`alcance`, `alto`); `sentado` con
+  `sobre_mochila: 1` se sienta en su mochila tumbada.
+- **`gente`**: `MAQ.GENTE.flota(ctx, reparto, n, op)` → la gente de una pieza con tipos mezclados (una `ctx.flota` por
+  tipo; lo no cargado cae en `persona`). Lo usan `trenbestia`, `trailerhacinado` y `orillabalsas` (`personajes`, por
+  defecto sí) y `sierravalles` y `vallafrontera` (`personajes: true`; por defecto como antes).
 - **`fauna` (aves)**: `MAQ.FAUNA.ave(plan)` → tronco, cuello, cabeza con pico, alas que se pliegan de canto, cola y patas
   de dos tramos, con las poses `posado`, `caminar`, `comer` y `volar`; el plumaje y el pico son motivos por zona.
 - **`fauna`**: `MAQ.FAUNA.cuadrupedo(plan)` → tronco, cuello, cabeza (la genérica: largo, ancho, hocico, orejas, cuernos;

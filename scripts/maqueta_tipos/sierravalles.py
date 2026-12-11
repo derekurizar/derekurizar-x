@@ -227,6 +227,9 @@ def resolver(p, X, que):
     sp = p.get("suelo_propio")
     r["suelo_propio"] = (not hoy) if sp is None else bool(sp)
     r["usa"] = ["persona", "mujer"] if (r["personas"] or (hoy and r["ovejas"])) else []
+    r["personajes"] = bool(p.get("personajes", False))
+    if r["personajes"] and hoy and r["usa"]:   # m849: la gente de las aldeas con personajes de la biblioteca
+        r["usa"] = ["campesino", "campesina", "tortillera", "anciano", "anciana", "nino", "nina", "persona", "mujer"]
     um = float(getattr(X.S, "unidad_m", 1.0) or 1.0)
     k = r["tamano"] / um
     a = math.radians(r["rumbo"])

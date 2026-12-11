@@ -43,7 +43,9 @@ def resolver(p, X, que):
          "ancho_rio_m": float(p["ancho_rio_m"]), "balsas": int(p["balsas"]), "por_balsa": int(p["por_balsa"]),
          "balseros": bool(p["balseros"]), "impulso": p.get("impulso") or "vara", "gente_orilla": int(p["gente_orilla"]),
          "vendedores": int(p["vendedores"]), "ciclo_s": float(p["ciclo_s"]), "semilla": int(p["semilla"]),
-         "usa": ["persona"]}
+         "usa": ["persona"], "personajes": bool(p.get("personajes", True))}
+    if r["personajes"]:   # m849: la gente de la biblioteca (design/personajes/)
+        r["usa"] = ["migrante_joven", "migrante_mujer", "migrante_mayor", "pescador", "campesino", "vendedor_ambulante", "vendedora_mercado", "persona"]
     um = float(getattr(X.S, "unidad_m", 1.0) or 1.0)
     k = r["tamano"] / um
     a = math.radians(r["rumbo"])

@@ -78,6 +78,12 @@
    "defecto": 6,
    "descripcion": "ILUSTRATIVO: personas genéricas que esperan junto a la valla, de pie y algunas sentadas en piedras; se voltean hacia los agentes cuando llegan. No cuenta a nadie ni dice qué llevan"
   },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "true = el grupo con personajes de la biblioteca (migrante_joven, migrante_mujer, migrante_mayor); por defecto, `persona` como siempre (los agentes siguen siendo `persona` de uniforme liso)"
+  },
   "llegada_s": {
    "tipo": "numero",
    "requerido": false,
@@ -123,6 +129,9 @@
   "three"
  ],
  "usa": [
+  "migrante_joven",
+  "migrante_mujer",
+  "migrante_mayor",
   "persona"
  ],
  "ejemplo": {
@@ -171,5 +180,8 @@
   740,
   320,
   13
+ ],
+ "kits": [
+  "gente"
  ]
 }

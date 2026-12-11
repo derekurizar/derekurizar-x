@@ -203,6 +203,48 @@
    ]
   },
   {
+   "tipo": "migrante_joven",
+   "grupo": "ladino_mestizo",
+   "cuando": "un hombre joven que viaja con mochila grande, gorra y botella de agua: la migración, la ruta al norte, el viaje en el tren o en tráiler, la frontera",
+   "alto_m": 1.71,
+   "contiene": [
+    "gorra",
+    "camisa de manga larga",
+    "pantalón de lona",
+    "tenis",
+    "mochila grande con colchoneta enrollada y sus correas",
+    "botella de agua (algunas instancias)"
+   ]
+  },
+  {
+   "tipo": "migrante_mayor",
+   "grupo": "ladino_mestizo",
+   "cuando": "un hombre mayor que viaja con sombrero y un costal al hombro: la migración, la ruta al norte, el viaje en el tren, la frontera, quien vuelve o se va ya grande",
+   "alto_m": 1.69,
+   "contiene": [
+    "sombrero de ala",
+    "camisa de manga larga",
+    "pantalón de tela",
+    "cinturón",
+    "zapatos",
+    "costal al hombro (en el suelo si se sienta)"
+   ]
+  },
+  {
+   "tipo": "migrante_mujer",
+   "grupo": "ladino_mestizo",
+   "cuando": "una mujer que viaja con mochila y a veces su hijo pequeño a la cadera: la migración, la ruta al norte, el tren, la frontera",
+   "alto_m": 1.58,
+   "contiene": [
+    "pelo recogido",
+    "suéter de manga larga",
+    "pantalón de lona",
+    "tenis",
+    "mochila mediana",
+    "su hijo pequeño a la cadera (algunas instancias)"
+   ]
+  },
+  {
    "tipo": "nina",
    "grupo": "ladino_mestizo",
    "cuando": "una niña de vestido y sandalias: la niñez, la desnutrición, la escuela, la familia",

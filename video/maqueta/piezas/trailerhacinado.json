@@ -58,6 +58,12 @@
    "defecto": 160,
    "descripcion": "cuánta gente de pie hay adentro, apretada en filas (personas genéricas, sin rostro ni traje de pueblo). Ilustra, no cuenta: ninguna cifra sale de aquí"
   },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la gente con personajes de la biblioteca (migrantes sin su mochila y gente de a pie por papel: joven_urbano, vecino_urbano, vecina_urbana, campesino), repartida por la semilla; false = las personas genéricas de antes"
+  },
   "fase": {
    "tipo": "numero",
    "requerido": false,
@@ -119,6 +125,13 @@
   "three"
  ],
  "usa": [
+  "migrante_joven",
+  "migrante_mujer",
+  "migrante_mayor",
+  "joven_urbano",
+  "vecino_urbano",
+  "vecina_urbana",
+  "campesino",
   "persona"
  ],
  "base_prueba": "esquema_liso",
@@ -145,7 +158,8 @@
   "calor": false,
   "frio": false,
   "respiraderos": false,
-  "semilla": 1
+  "semilla": 1,
+  "personajes": true
  },
  "nivel": "escenario",
  "contiene": [
@@ -172,5 +186,8 @@
   23,
   3,
   4.2
+ ],
+ "kits": [
+  "gente"
  ]
 }

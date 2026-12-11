@@ -29,7 +29,10 @@ def resolver(p, X, que):
          "entorno": ent, "corte": float(p["corte"]), "gente": int(p["gente"]), "fase": float(p["fase"]),
          "detener_t": None if det is None else float(det), "intermitentes": bool(p["intermitentes"]),
          "calor": bool(p["calor"]), "frio": bool(p["frio"]), "respiraderos": bool(p["respiraderos"]),
-         "semilla": int(p["semilla"]), "usa": ["persona"]}
+         "semilla": int(p["semilla"]), "usa": ["persona"],
+         "personajes": bool(p.get("personajes", True))}
+    if r["personajes"]:   # m849: la gente de la biblioteca (design/personajes/)
+        r["usa"] = ["migrante_joven", "migrante_mujer", "migrante_mayor", "joven_urbano", "vecino_urbano", "vecina_urbana", "campesino", "persona"]
     um = float(getattr(X.S, "unidad_m", 1.0) or 1.0)
     k = r["tamano"] / um
     a = math.radians(r["rumbo"])

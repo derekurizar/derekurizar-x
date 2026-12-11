@@ -31,8 +31,9 @@ const DURACION_MAX_PARTE_S = 180   // 2026-12-08: una parte de serie 3D no va a 
 const CANDIDATOS = 5, CIERRES_N = 5, BRIEFS_MAX = 12, BRIEFS_POR_MUNDO = 3, CONSTRUCTORES_MAX = 3   // encargos al constructor: ≤ 3 por mundo, ≤ 12 por video, 3 a la vez
 const BRIEFS_CORRECCION = 2   // lo que la corrección de un retoque puede pedir al constructor
 const TANDA_MUNDOS = 3, TANDA_DESDE = 5   // retoque: con 5 o más mundos de cerca, el director trabaja de 3 en 3 (una pasada con 7 llegó a 325 K de contexto)
-const VERIFICADORES_MAX = 3, PUNTAJE_ESCENA_MIN = 3
+const VERIFICADORES_MAX = 3, PUNTAJE_ESCENA_MIN = 3, PUNTAJE_DETALLE_MIN = 4   // detalle: usuario, 2026-12-11 («más detalles a las escenas»)
 const PUNTAJES_ESCENA = ['detalle', 'vida', 'realismo', 'claridad']
+const floja = (e) => PUNTAJES_ESCENA.some((k) => e[k] < (k === 'detalle' ? PUNTAJE_DETALLE_MIN : PUNTAJE_ESCENA_MIN))
 const VUELTAS_CRITICA = 2, PUNTAJE_MIN = 3
 const CONSTRUIR_VUELTAS = 2   // m583: los briefs del guion van al constructor y, si el guion sigue fallando SOLO por M3D que arregla una pieza, UNA vuelta más dentro
 const PUNTAJES = ['gancho', 'claridad', 'concordancia', 'ritmo', 'promesa', 'cierre']
@@ -433,7 +434,7 @@ if (A.desde === 'retoque_visual') {
       (ALCANCE.length ? `${ALCANCE_TXT}Mira y puntúa esos mundos; si ves algo en otro, anótalo con su \`mundo\` y gravedad mejora: no se va a corregir en este retoque. ` : '') +
       `Escribe ${trabajo}/critica.json.`,
     { agentType: 'video-critico', schema: S.critica, phase: 'Crítica', label: 'critica-retoque' })
-  const flojasR = (CR.escenas || []).filter((e) => dentro(e.mundo) && PUNTAJES_ESCENA.some((k) => e[k] < PUNTAJE_ESCENA_MIN))
+  const flojasR = (CR.escenas || []).filter((e) => dentro(e.mundo) && floja(e))
   const faltasIn = CR.faltas.filter((x) => dentro(x.mundo)), fueraR = CR.faltas.filter((x) => !dentro(x.mundo))
   if (fueraR.length) avisar(`Retoque: ${fueraR.length} falta(s) del crítico en mundos fuera del alcance (${[...new Set(fueraR.map((x) => x.mundo))].join(', ')}): no se aplican (m544).`)
   // Lo que el crítico vio se corrige aquí mismo, en UNA pasada del director y sin otra crítica (antes las mejoras volvían
@@ -499,7 +500,7 @@ if (A.desde === 'retoque_visual') {
       segunda = true
     }
   }
-  const flojasFin = escenasR.filter((e) => PUNTAJES_ESCENA.some((k) => e[k] < PUNTAJE_ESCENA_MIN))
+  const flojasFin = escenasR.filter((e) => floja(e))
   const quedaR = flojasFin.length > 0 || faltasR.some((x) => x.gravedad === 'bloquea')
   return cerrar({ trabajo, tema, veredicto: quedaR ? 'corregir' : 'retoque_listo', etapa: 'retoque_visual',
     escenas: escenasR, segunda_lectura: segunda, faltas_pendientes: faltasR.filter((x) => x.gravedad === 'bloquea'), mejoras: faltasR.filter((x) => x.gravedad === 'mejora'),
@@ -667,7 +668,7 @@ const directivaGuion = (extra) => director('guion') +
   `MODO GUION: el gancho es «${ganchoGuion}» (python3 scripts/video3d.py ganchos ${trabajo} --usar ${ganchoGuion} --por ${porGuion}); estilo «${estilo}». ${ESTILO_QUIEN}${ESTILO_MUNDOS}` +
   `Escribe PRIMERO la narración de corrido (guion.narracion), actualiza direccion.json → frases con ella y DESPUÉS repártela sin cambiar una palabra en las escenas que necesite (≥ ${ESCENAS_MIN}; ≈ una cada 7 s) con camara, eventos, marcas y cifras con anclas dice, el cierre y el caption. Cada mundo de cerca con su ficha \`escena\` (C3D14–C3D18) y su hora (C3D19). ` +
   (REFERENCIA_TXT ? `REFERENCIA VISUAL (usa sus ids en escena.sostiene; lo que no esté ahí es \`generico\` o va a no_afirmar): ${REFERENCIA_TXT} ` : '') +
-  `Corre python3 scripts/video3d.py guion ${trabajo} --check hasta 0 fallas (C3D1–C3D20, M3D1–M3D21: cada escena de cerca llena, variada y viva), luego ${STORYBOARD}, y mira la hoja del storyboard y UNA hoja por mundo. ` +
+  `Corre python3 scripts/video3d.py guion ${trabajo} --check hasta 0 fallas (C3D1–C3D23, M3D1–M3D21: cada escena de cerca llena, variada y viva), luego ${STORYBOARD}, y mira la hoja del storyboard y UNA hoja por mundo. ` +
   (construidos.length ? `Tipos del constructor: ${resumenConstruidos(construidos) || 'ninguno usable'}. ` : '') +
   `Si aparece algo que el catálogo no tiene, cuéntalo con lo que hay y devuélvelo en briefs (≤ ${BRIEFS_POR_MUNDO} por mundo, con su \`mundo\`). ` +
   'Si guion --check falla SOLO porque a un número de la voz o de la pantalla (V2, C3D5; también un año) le falta su cifra en base/datos.json, no lo esquives ni reescribas: tú no escribes en base/. Devuelve gate falla, `faltan_datos` (cada número con su escena: «1541 · escena 2») y, si preparaste un archivo {cifras: […]} con su url y cita literal, `archivo_datos`: un verificador lo revisa y suma lo que se sostenga. ' + (extra || '') +
@@ -764,9 +765,9 @@ for (let vuelta = 1; vuelta <= VUELTAS_CRITICA; vuelta++) {
     { agentType: 'video-critico', schema: S.critica, phase: 'Crítica', label: `critica-${vuelta}` }),
   (r) => {
     const f = []
-    const flojas = (r.escenas || []).filter((e) => PUNTAJES_ESCENA.some((k) => e[k] < PUNTAJE_ESCENA_MIN))
+    const flojas = (r.escenas || []).filter((e) => floja(e))
     const bloquea = r.faltas.some((x) => x.gravedad === 'bloquea') || PUNTAJES.some((k) => r.puntajes[k] < PUNTAJE_MIN) || flojas.length > 0
-    if (flojas.length && !r.faltas.some((x) => x.gravedad === 'bloquea' && x.regla === '3C11')) f.push(`las escenas ${flojas.map((e) => e.mundo).join(', ')} tienen un puntaje < ${PUNTAJE_ESCENA_MIN}: escribe su falta 3C11 que bloquea, con el arreglo`)
+    if (flojas.length && !r.faltas.some((x) => x.gravedad === 'bloquea' && x.regla === '3C11')) f.push(`las escenas ${flojas.map((e) => e.mundo).join(', ')} tienen un puntaje < ${PUNTAJE_ESCENA_MIN} (detalle < ${PUNTAJE_DETALLE_MIN}): escribe su falta 3C11 que bloquea, con el arreglo`)
     if ((r.veredicto === 'pasa') === bloquea) f.push(`veredicto ${r.veredicto} incoherente con las faltas y los puntajes`)
     for (const x of r.faltas) if (x.gravedad === 'bloquea' && x.probado === false) f.push(`la falta de la escena ${x.escena} bloquea con un arreglo que el gate rechaza: ajústalo hasta que pase o dala como mejora`)
     return f
@@ -774,10 +775,10 @@ for (let vuelta = 1; vuelta <= VUELTAS_CRITICA; vuelta++) {
   log(`Crítica ${vuelta}: ${critica.veredicto} · ${PUNTAJES.map((k) => `${k} ${critica.puntajes[k]}`).join(' · ')}`)
   if (critica.veredicto === 'pasa' || vuelta === VUELTAS_CRITICA) break
   const bloquean = critica.faltas.filter((x) => x.gravedad === 'bloquea')
-  const flojasV = (critica.escenas || []).filter((e) => PUNTAJES_ESCENA.some((k) => e[k] < PUNTAJE_ESCENA_MIN))
+  const flojasV = (critica.escenas || []).filter((e) => floja(e))
   G = await conRep('Corrección', (fallos) => rol(director(flojasV.length ? 'visual' : 'correccion') +
     `MODO CORRECCIÓN: aplica SOLO estas faltas del crítico (los arreglos probados, tal cual), sin tocar el gancho: ${JSON.stringify(bloquean)}. ` +
-    `Escenas flojas (puntaje < ${PUNTAJE_ESCENA_MIN}): ${JSON.stringify(flojasV)}: llénalas con lo que el catálogo tiene (escenarios, gente con su pose, ambiente, cámara más cerca) y, si falta un tipo, devuélvelo en briefs con su \`mundo\`. ` +
+    `Escenas flojas (puntaje < ${PUNTAJE_ESCENA_MIN}, detalle < ${PUNTAJE_DETALLE_MIN}): ${JSON.stringify(flojasV)}: llénalas con lo que el catálogo tiene (escenarios, gente con su pose, ambiente, cámara más cerca) y, si falta un tipo, devuélvelo en briefs con su \`mundo\`. ` +
     `Deja python3 scripts/video3d.py guion ${trabajo} --check en 0 y rehaz ${STORYBOARD}. ` +
     'Retorno: {archivo, gate, fallas[], escenas, estimado_s, tipos_usados[], storyboard, briefs[], aplicadas[] (escenas cambiadas)}.' +
     (fallos.length ? ` REPARACIÓN: ${fallos.join('; ')}.` : ''),
@@ -800,7 +801,7 @@ let aprobadoPor = critica.veredicto === 'pasa' ? 'critico' : null
 let quedaron = []
 if (critica.veredicto !== 'pasa') {
   const bloqueanF = critica.faltas.filter((x) => x.gravedad === 'bloquea')
-  const flojasF = (critica.escenas || []).filter((e) => PUNTAJES_ESCENA.some((k) => e[k] < PUNTAJE_ESCENA_MIN))
+  const flojasF = (critica.escenas || []).filter((e) => floja(e))
   if (bloqueanF.length && bloqueanF.every((x) => x.probado === true) && PUNTAJES.every((k) => critica.puntajes[k] > 2) && !flojasF.length) {
     FALTAN = null
     const AP = await conRep('Arreglos probados', (fallos) => rol(director('correccion') +

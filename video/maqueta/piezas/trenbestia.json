@@ -48,6 +48,12 @@
    "defecto": 30,
    "descripcion": "gente con mochila sobre el tren: sentada sobre la mochila, de pie o acostada en el techo y, cerca de 1 de cada 12, agarrada de una escalerilla; ilustrativa, nunca una cifra"
   },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la gente con personajes de la biblioteca (migrante_joven, migrante_mujer, migrante_mayor; en las escalerillas, en la pose `agarrado`); false = los muñecos de antes (migrante y persona)"
+  },
   "fase": {
    "tipo": "texto",
    "requerido": false,
@@ -116,6 +122,9 @@
   "three"
  ],
  "usa": [
+  "migrante_joven",
+  "migrante_mujer",
+  "migrante_mayor",
   "migrante",
   "persona"
  ],
@@ -142,7 +151,8 @@
   "t_centro": 6,
   "trecho_m": 120,
   "monte": "selva_baja",
-  "semilla": 3
+  "semilla": 3,
+  "personajes": true
  },
  "nivel": "escenario",
  "contiene": [
@@ -170,5 +180,8 @@
   960,
   240,
   14
+ ],
+ "kits": [
+  "gente"
  ]
 }

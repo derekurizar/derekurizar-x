@@ -95,6 +95,12 @@
    "defecto": 2,
    "descripcion": "vendedores detrás de la mesa bajo el toldo de la llegada (mercancía genérica: cajitas, botellas, fruta; sin marcas)"
   },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la gente con personajes de la biblioteca: los que cruzan y esperan, migrante_joven, migrante_mujer y migrante_mayor; los balseros, pescador y campesino; los vendedores, vendedor_ambulante y vendedora_mercado; false = `persona` con su mochila, como antes"
+  },
   "ciclo_s": {
    "tipo": "numero",
    "requerido": false,
@@ -123,6 +129,13 @@
   "three"
  ],
  "usa": [
+  "migrante_joven",
+  "migrante_mujer",
+  "migrante_mayor",
+  "pescador",
+  "campesino",
+  "vendedor_ambulante",
+  "vendedora_mercado",
   "persona"
  ],
  "ejemplo": {
@@ -142,7 +155,8 @@
   "gente_orilla": 4,
   "vendedores": 2,
   "ciclo_s": 14,
-  "semilla": 1
+  "semilla": 1,
+  "personajes": true
  },
  "nivel": "escenario",
  "contiene": [
@@ -176,5 +190,8 @@
   440,
   640,
   18
+ ],
+ "kits": [
+  "gente"
  ]
 }

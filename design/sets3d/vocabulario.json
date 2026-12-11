@@ -64,6 +64,9 @@
       "mecanico",
       "medico",
       "migrante",
+      "migrante_joven",
+      "migrante_mayor",
+      "migrante_mujer",
       "moto",
       "mujer",
       "mula",
@@ -252,9 +255,14 @@
       "tazax",
       "sobre",
       "quieto",
-      "dobla"
+      "dobla",
+      "sobre_mochila",
+      "nino",
+      "botella",
+      "costal",
+      "carga"
      ],
-     "descripcion": "los parámetros de la pose, números {nombre: valor} (m404): periodo y fase del ciclo (s y 0–1), mochila: 1 (la lleva en cualquier pose), mesa/alto/alcance/trecho (m), y 0 apaga un accesorio que dibuja otra pieza (banco: 0, papel: 0, tronco: 0, taza: 0, saco: 0); van con o sin `pose`; m481: `sobre` (m: la altura de lo que sostiene a quien está acostado) y `quieto: 1` (en cuclillas, las manos en las rodillas); m528: `dobla: 1` (un `camioncana` dobla su segundo remolque con las curvas del camino; sin él va rígido)"
+     "descripcion": "los parámetros de la pose, números {nombre: valor} (m404): periodo y fase del ciclo (s y 0–1), mochila: 1 (la lleva en cualquier pose), mesa/alto/alcance/trecho (m), y 0 apaga un accesorio que dibuja otra pieza (banco: 0, papel: 0, tronco: 0, taza: 0, saco: 0); van con o sin `pose`; m481: `sobre` (m: la altura de lo que sostiene a quien está acostado) y `quieto: 1` (en cuclillas, las manos en las rodillas); m528: `dobla: 1` (un `camioncana` dobla su segundo remolque con las curvas del camino; sin él va rígido); m849: `sobre_mochila: 1` (sentado sobre su mochila tumbada, sin banco), `alcance`/`alto` en `agarrado` (m: a qué distancia está la escalerilla y la mano más alta), y en los migrantes de la biblioteca `nino: 1|0` (migrante_mujer: su hijo a la cadera), `botella: 1|0` (migrante_joven) `costal: 0` (migrante_mayor) y `carga: 0` (sin la mochila de la espalda)"
     }
    },
    "escalas": [
@@ -316,6 +324,9 @@
     "mecanico",
     "medico",
     "migrante",
+    "migrante_joven",
+    "migrante_mayor",
+    "migrante_mujer",
     "moto",
     "mujer",
     "mula",
@@ -11595,6 +11606,9 @@
       "mecanico",
       "medico",
       "migrante",
+      "migrante_joven",
+      "migrante_mayor",
+      "migrante_mujer",
       "moto",
       "mujer",
       "mula",
@@ -11766,6 +11780,9 @@
     "mecanico",
     "medico",
     "migrante",
+    "migrante_joven",
+    "migrante_mayor",
+    "migrante_mujer",
     "moto",
     "mujer",
     "mula",
@@ -15907,6 +15924,12 @@
      "defecto": 2,
      "descripcion": "vendedores detrás de la mesa bajo el toldo de la llegada (mercancía genérica: cajitas, botellas, fruta; sin marcas)"
     },
+    "personajes": {
+     "tipo": "bool",
+     "requerido": false,
+     "defecto": true,
+     "descripcion": "la gente con personajes de la biblioteca: los que cruzan y esperan, migrante_joven, migrante_mujer y migrante_mayor; los balseros, pescador y campesino; los vendedores, vendedor_ambulante y vendedora_mercado; false = `persona` con su mochila, como antes"
+    },
     "ciclo_s": {
      "tipo": "numero",
      "requerido": false,
@@ -15935,6 +15958,13 @@
     "three"
    ],
    "usa": [
+    "migrante_joven",
+    "migrante_mujer",
+    "migrante_mayor",
+    "pescador",
+    "campesino",
+    "vendedor_ambulante",
+    "vendedora_mercado",
     "persona"
    ],
    "ejemplo": {
@@ -15954,7 +15984,8 @@
     "gente_orilla": 4,
     "vendedores": 2,
     "ciclo_s": 14,
-    "semilla": 1
+    "semilla": 1,
+    "personajes": true
    },
    "nivel": "escenario",
    "contiene": [
@@ -15988,6 +16019,9 @@
     440,
     640,
     18
+   ],
+   "kits": [
+    "gente"
    ],
    "modulo": "piezas/orillabalsas.js",
    "reglas": "scripts/maqueta_tipos/orillabalsas.py"
@@ -19687,6 +19721,12 @@
      "defecto": 6,
      "descripcion": "gente por aldea: en «hoy» trabaja la milpa, parte leña, platica en el patio y camina por la vereda; en «origen» es la gente de la madre, y de ese número salen las columnas (2–4 por aldea que se funda)"
     },
+    "personajes": {
+     "tipo": "bool",
+     "requerido": false,
+     "defecto": false,
+     "descripcion": "true = la gente de las aldeas con personajes de la biblioteca, por papel y sin traje de ningún pueblo (campesino, campesina, tortillera, anciano, anciana, niño, niña; solo en `epoca: hoy`); por defecto, `persona` y `mujer` como siempre"
+    },
     "vereda": {
      "tipo": "bool",
      "requerido": false,
@@ -19806,8 +19846,18 @@
     "three"
    ],
    "usa": [
+    "campesino",
+    "campesina",
+    "tortillera",
+    "anciano",
+    "anciana",
+    "nino",
+    "nina",
     "persona",
     "mujer"
+   ],
+   "kits": [
+    "gente"
    ],
    "base_prueba": "esquema_liso",
    "camara_prueba": {
@@ -21713,6 +21763,12 @@
      "defecto": 160,
      "descripcion": "cuánta gente de pie hay adentro, apretada en filas (personas genéricas, sin rostro ni traje de pueblo). Ilustra, no cuenta: ninguna cifra sale de aquí"
     },
+    "personajes": {
+     "tipo": "bool",
+     "requerido": false,
+     "defecto": true,
+     "descripcion": "la gente con personajes de la biblioteca (migrantes sin su mochila y gente de a pie por papel: joven_urbano, vecino_urbano, vecina_urbana, campesino), repartida por la semilla; false = las personas genéricas de antes"
+    },
     "fase": {
      "tipo": "numero",
      "requerido": false,
@@ -21774,6 +21830,13 @@
     "three"
    ],
    "usa": [
+    "migrante_joven",
+    "migrante_mujer",
+    "migrante_mayor",
+    "joven_urbano",
+    "vecino_urbano",
+    "vecina_urbana",
+    "campesino",
     "persona"
    ],
    "base_prueba": "esquema_liso",
@@ -21800,7 +21863,8 @@
     "calor": false,
     "frio": false,
     "respiraderos": false,
-    "semilla": 1
+    "semilla": 1,
+    "personajes": true
    },
    "nivel": "escenario",
    "contiene": [
@@ -21827,6 +21891,9 @@
     23,
     3,
     4.2
+   ],
+   "kits": [
+    "gente"
    ],
    "modulo": "piezas/trailerhacinado.js",
    "reglas": "scripts/maqueta_tipos/trailerhacinado.py"
@@ -22618,6 +22685,12 @@
      "defecto": 30,
      "descripcion": "gente con mochila sobre el tren: sentada sobre la mochila, de pie o acostada en el techo y, cerca de 1 de cada 12, agarrada de una escalerilla; ilustrativa, nunca una cifra"
     },
+    "personajes": {
+     "tipo": "bool",
+     "requerido": false,
+     "defecto": true,
+     "descripcion": "la gente con personajes de la biblioteca (migrante_joven, migrante_mujer, migrante_mayor; en las escalerillas, en la pose `agarrado`); false = los muñecos de antes (migrante y persona)"
+    },
     "fase": {
      "tipo": "texto",
      "requerido": false,
@@ -22686,6 +22759,9 @@
     "three"
    ],
    "usa": [
+    "migrante_joven",
+    "migrante_mujer",
+    "migrante_mayor",
     "migrante",
     "persona"
    ],
@@ -22712,7 +22788,8 @@
     "t_centro": 6,
     "trecho_m": 120,
     "monte": "selva_baja",
-    "semilla": 3
+    "semilla": 3,
+    "personajes": true
    },
    "nivel": "escenario",
    "contiene": [
@@ -22740,6 +22817,9 @@
     960,
     240,
     14
+   ],
+   "kits": [
+    "gente"
    ],
    "modulo": "piezas/trenbestia.js",
    "reglas": "scripts/maqueta_tipos/trenbestia.py"
@@ -22870,6 +22950,12 @@
      "defecto": 6,
      "descripcion": "ILUSTRATIVO: personas genéricas que esperan junto a la valla, de pie y algunas sentadas en piedras; se voltean hacia los agentes cuando llegan. No cuenta a nadie ni dice qué llevan"
     },
+    "personajes": {
+     "tipo": "bool",
+     "requerido": false,
+     "defecto": false,
+     "descripcion": "true = el grupo con personajes de la biblioteca (migrante_joven, migrante_mujer, migrante_mayor); por defecto, `persona` como siempre (los agentes siguen siendo `persona` de uniforme liso)"
+    },
     "llegada_s": {
      "tipo": "numero",
      "requerido": false,
@@ -22915,6 +23001,9 @@
     "three"
    ],
    "usa": [
+    "migrante_joven",
+    "migrante_mujer",
+    "migrante_mayor",
     "persona"
    ],
    "ejemplo": {
@@ -22963,6 +23052,9 @@
     740,
     320,
     13
+   ],
+   "kits": [
+    "gente"
    ],
    "modulo": "piezas/vallafrontera.js",
    "reglas": "scripts/maqueta_tipos/vallafrontera.py"
@@ -32125,7 +32217,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -32198,7 +32291,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -32272,7 +32366,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -32796,7 +32891,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -32869,7 +32965,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -33156,7 +33253,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -33264,7 +33362,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -33339,7 +33438,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -33477,7 +33577,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -33550,7 +33651,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -33622,7 +33724,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -33746,7 +33849,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -33819,7 +33923,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -34188,7 +34293,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -34309,7 +34415,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -34381,7 +34488,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -34456,7 +34564,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -34532,7 +34641,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -34608,7 +34718,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -34684,7 +34795,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -34758,7 +34870,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -34831,7 +34944,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -34904,7 +35018,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -34968,6 +35083,234 @@
     "cargar"
    ],
    "modulo": "objetos/migrante.js",
+   "reglas": null
+  },
+  {
+   "tipo": "migrante_joven",
+   "clase": "objeto",
+   "cuando": "un hombre joven que viaja con mochila grande, gorra y botella de agua: la migración, la ruta al norte, el viaje en el tren o en tráiler, la frontera",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.71
+   },
+   "ejemplo": {
+    "objeto": "migrante_joven"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La ropa con tinte toma el color de la instancia (`variante`), la piel es el tercer color (un tono por instancia: nunca fijo; `piel` en el actor lo pide). Genérico: sin marca, sin rótulo, sin la vestimenta de ningún pueblo, sin persona real. Pose: `botella` (true|false) fuerza la botella de agua; sin él, ≈ la mitad la trae. Su mochila se apaga cuando es el asiento (`sentado` con `sobre_mochila: 1`) y al acostarse. Pose: `carga: 0` le quita la mochila (gente de pie apretada).",
+   "nivel": "objeto",
+   "contiene": [
+    "gorra",
+    "camisa de manga larga",
+    "pantalón de lona",
+    "tenis",
+    "mochila grande con colchoneta enrollada y sus correas",
+    "botella de agua (algunas instancias)"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta sobre su mochila, se agarra de una escalerilla, se acuesta…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas",
+    "agarrado"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura",
+    "gente"
+   ],
+   "personaje": {
+    "grupo": "ladino_mestizo"
+   },
+   "modulo": "objetos/migrante_joven.js",
+   "reglas": null
+  },
+  {
+   "tipo": "migrante_mayor",
+   "clase": "objeto",
+   "cuando": "un hombre mayor que viaja con sombrero y un costal al hombro: la migración, la ruta al norte, el viaje en el tren, la frontera, quien vuelve o se va ya grande",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.69
+   },
+   "ejemplo": {
+    "objeto": "migrante_mayor"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La ropa con tinte toma el color de la instancia (`variante`), la piel es el tercer color (un tono por instancia: nunca fijo; `piel` en el actor lo pide). Genérico: sin marca, sin rótulo, sin la vestimenta de ningún pueblo, sin persona real. El costal va al hombro de pie, caminando o hablando y en el suelo a su lado si se sienta o se pone en cuclillas; `costal: 0` lo quita.",
+   "nivel": "objeto",
+   "contiene": [
+    "sombrero de ala",
+    "camisa de manga larga",
+    "pantalón de tela",
+    "cinturón",
+    "zapatos",
+    "costal al hombro (en el suelo si se sienta)"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta sobre su mochila, se agarra de una escalerilla, se acuesta…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas",
+    "agarrado"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura",
+    "gente"
+   ],
+   "personaje": {
+    "grupo": "ladino_mestizo"
+   },
+   "modulo": "objetos/migrante_mayor.js",
+   "reglas": null
+  },
+  {
+   "tipo": "migrante_mujer",
+   "clase": "objeto",
+   "cuando": "una mujer que viaja con mochila y a veces su hijo pequeño a la cadera: la migración, la ruta al norte, el tren, la frontera",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.58
+   },
+   "ejemplo": {
+    "objeto": "migrante_mujer"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La ropa con tinte toma el color de la instancia (`variante`), la piel es el tercer color (un tono por instancia: nunca fijo; `piel` en el actor lo pide). Genérico: sin marca, sin rótulo, sin la vestimenta de ningún pueblo, sin persona real. Pose: `nino: 1` le pone al niño a la cadera (de pie, caminando o hablando) y `nino: 0` lo quita; sin `nino`, ≈ 4 de cada 10 lo llevan. Sin huipil ni corte: no es de un pueblo dicho. Su mochila se apaga cuando es el asiento (`sentado` con `sobre_mochila: 1`) y al acostarse. Pose: `carga: 0` le quita la mochila (gente de pie apretada).",
+   "nivel": "objeto",
+   "contiene": [
+    "pelo recogido",
+    "suéter de manga larga",
+    "pantalón de lona",
+    "tenis",
+    "mochila mediana",
+    "su hijo pequeño a la cadera (algunas instancias)"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta sobre su mochila, se agarra de una escalerilla, se acuesta…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas",
+    "agarrado"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura",
+    "gente"
+   ],
+   "personaje": {
+    "grupo": "ladino_mestizo"
+   },
+   "modulo": "objetos/migrante_mujer.js",
    "reglas": null
   },
   {
@@ -35057,7 +35400,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -35175,7 +35519,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -35249,7 +35594,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -35321,7 +35667,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -35394,7 +35741,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -35466,7 +35814,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -35613,7 +35962,7 @@
    "ejemplo": {
     "objeto": "persona"
    },
-   "notas": "Articulada con esqueleto anidado (cuerpo → torso → cabeza, brazos con codo, piernas con rodilla; IK de dos huesos para las manos). La pose la pide el actor con su parámetro `pose` (validado contra `poses`) o una pieza con ctx.flota(\"persona\", n, {pose: nombre | (i) => nombre | {nombre, periodo, fase, saco: false, banco: false}}): el objeto sincroniza el ciclo con lo de la pieza (fase y periodo) y apaga el accesorio que ella dibuja. Sin pose: caminar si vel > 0.3 m/s o si nadie da la velocidad (lo de antes), de_pie si no. Accesorios que solo salen en su pose: sombrero de ala (cosechar, rastrillar), costal (cosechar), rastrillo (rastrillar), saco (cargar; ciclo ~6 s con fases 0.1 · 0.3 · 0.76 · 0.9, como el saco de la tostaduría), vaso para llevar (sorber), delantal (atender), banco (sentado, sentado_sorber), taza con asa (sentado_sorber); descargar reusa el saco.  sentado: cadera a 0.47 m, rodillas a 90°; trae su banco salvo `banco: false` (la terraza con sus sillas). clasificar: de pie frente a una mesa de altura `mesa` (0.85 m; la orilla a ≈ 0.4 m), torso inclinado, las manos alternan barridas cortas a la altura de la mesa (periodo 1.3–1.7 s). descargar: `alto` (1.3 m) = dónde toma el costal (la plataforma o la baranda), `alcance` (0.75 m) = a cuánto está la orilla de donde se puso, `trecho` (0.9 m) = cuánto camina con él; ciclo ~7 s: se arrima y lo toma (0–0.1), lo jala al hombro (–0.28), se voltea (–0.36), camina (–0.56), se agacha y lo deja caer al frente (–0.7), se voltea y vuelve (–0.96); el costal queda en el suelo y se va en 0.9–1; `saco: false` lo apaga. sentado_sorber: como sentado (y `banco: false`), la taza en una mesa de altura `mesa` (0.74 m) a `tazax` (0.5 m) al frente, al centro; sube a la boca 0.8 s, sorbe 1.1 s, baja 0.8 s, cada 4–6 s; `taza: false` la apaga. El objeto exporta tazaArriba(t, periodo, fase) (0 en la mesa, 1 en la boca) para que la pieza que le pasa periodo y fase apague el vapor de su plato mientras la taza no está. pedalear (m353): sentada en la bicicleta de objetos/bicicleta.js (la dibuja ella misma como accesorio: un actor con objeto persona y pose pedalear es un ciclista); ruedas y bielas giran con est.dist o con vel × t (4 m/s si nadie da la velocidad). patinar (m353): patines en línea (suben 0.1 m), zancada de empuje lateral, ciclo de 3.2 m con est.dist o de 1.3–1.5 s por reloj. descargar: los costales quedan en una pila que crece (hasta 8; `pila: 0` = el costal se va como antes). Con est.dist (metros recorridos, si quien la lleva lo da) el paso de caminar va ligado al suelo. m404/m418: empujar_vara (`vara` 4.2 m de largo; ciclo ~3.4 s, `periodo`/`fase`), hachar (con su trozo al frente a 1.05 m; `tronco: false` lo apaga), empujar (`alto` 1.1 m: dónde apoya las manos), hablar y gesticular (gesticular: más amplio y con las dos manos), sentado_escribir (`mesa` 0.74 m, hoja y lápiz; `banco: false`, `papel: false`). `mochila: true` la pone en cualquier pose. Una flota puede pedir la pose con una función (i, t) → nombre u objeto (motor.js). El actor pasa los parámetros con `pose_param` ({periodo, fase, mochila: 1, mesa, alto…}; 0 apaga un accesorio). m481: acostado (boca arriba, la cabeza hacia atrás de su eje; `sobre` = altura en m de lo que la sostiene, 0 = el suelo; la cama o el petate los dibuja la pieza; valen también los nombres acostada y recostada) y cuclillas (cadera a 0.25 m, rodillas abiertas, el torso adelante y las manos ocupadas al frente a la altura `alto` —0.4 m—; `quieto: 1` las deja en las rodillas).",
+   "notas": "Articulada con esqueleto anidado (cuerpo → torso → cabeza, brazos con codo, piernas con rodilla; IK de dos huesos para las manos). La pose la pide el actor con su parámetro `pose` (validado contra `poses`) o una pieza con ctx.flota(\"persona\", n, {pose: nombre | (i) => nombre | {nombre, periodo, fase, saco: false, banco: false}}): el objeto sincroniza el ciclo con lo de la pieza (fase y periodo) y apaga el accesorio que ella dibuja. Sin pose: caminar si vel > 0.3 m/s o si nadie da la velocidad (lo de antes), de_pie si no. Accesorios que solo salen en su pose: sombrero de ala (cosechar, rastrillar), costal (cosechar), rastrillo (rastrillar), saco (cargar; ciclo ~6 s con fases 0.1 · 0.3 · 0.76 · 0.9, como el saco de la tostaduría), vaso para llevar (sorber), delantal (atender), banco (sentado, sentado_sorber), taza con asa (sentado_sorber); descargar reusa el saco.  sentado: cadera a 0.47 m, rodillas a 90°; trae su banco salvo `banco: false` (la terraza con sus sillas). clasificar: de pie frente a una mesa de altura `mesa` (0.85 m; la orilla a ≈ 0.4 m), torso inclinado, las manos alternan barridas cortas a la altura de la mesa (periodo 1.3–1.7 s). descargar: `alto` (1.3 m) = dónde toma el costal (la plataforma o la baranda), `alcance` (0.75 m) = a cuánto está la orilla de donde se puso, `trecho` (0.9 m) = cuánto camina con él; ciclo ~7 s: se arrima y lo toma (0–0.1), lo jala al hombro (–0.28), se voltea (–0.36), camina (–0.56), se agacha y lo deja caer al frente (–0.7), se voltea y vuelve (–0.96); el costal queda en el suelo y se va en 0.9–1; `saco: false` lo apaga. sentado_sorber: como sentado (y `banco: false`), la taza en una mesa de altura `mesa` (0.74 m) a `tazax` (0.5 m) al frente, al centro; sube a la boca 0.8 s, sorbe 1.1 s, baja 0.8 s, cada 4–6 s; `taza: false` la apaga. El objeto exporta tazaArriba(t, periodo, fase) (0 en la mesa, 1 en la boca) para que la pieza que le pasa periodo y fase apague el vapor de su plato mientras la taza no está. pedalear (m353): sentada en la bicicleta de objetos/bicicleta.js (la dibuja ella misma como accesorio: un actor con objeto persona y pose pedalear es un ciclista); ruedas y bielas giran con est.dist o con vel × t (4 m/s si nadie da la velocidad). patinar (m353): patines en línea (suben 0.1 m), zancada de empuje lateral, ciclo de 3.2 m con est.dist o de 1.3–1.5 s por reloj. descargar: los costales quedan en una pila que crece (hasta 8; `pila: 0` = el costal se va como antes). Con est.dist (metros recorridos, si quien la lleva lo da) el paso de caminar va ligado al suelo. m404/m418: empujar_vara (`vara` 4.2 m de largo; ciclo ~3.4 s, `periodo`/`fase`), hachar (con su trozo al frente a 1.05 m; `tronco: false` lo apaga), empujar (`alto` 1.1 m: dónde apoya las manos), hablar y gesticular (gesticular: más amplio y con las dos manos), sentado_escribir (`mesa` 0.74 m, hoja y lápiz; `banco: false`, `papel: false`). `mochila: true` la pone en cualquier pose. Una flota puede pedir la pose con una función (i, t) → nombre u objeto (motor.js). El actor pasa los parámetros con `pose_param` ({periodo, fase, mochila: 1, mesa, alto…}; 0 apaga un accesorio). m481: acostado (boca arriba, la cabeza hacia atrás de su eje; `sobre` = altura en m de lo que la sostiene, 0 = el suelo; la cama o el petate los dibuja la pieza; valen también los nombres acostada y recostada) y cuclillas (cadera a 0.25 m, rodillas abiertas, el torso adelante y las manos ocupadas al frente a la altura `alto` —0.4 m—; `quieto: 1` las deja en las rodillas). m849: `agarrado` (de pie en un peldaño de una escalerilla vertical —la de un vagón—, de frente a ella: las dos manos arriba en los rieles, una más alta, las rodillas un poco dobladas y un vaivén leve con el traqueteo; `alcance` = a cuántos m está la escalerilla, 0.32; `alto` = la mano más alta, 1.8 m; los pies en el origen) y `sentado` con `sobre_mochila: 1` (sobre su mochila tumbada en el suelo, sin banco; la de la espalda se apaga).",
    "nivel": "objeto",
    "contiene": [],
    "animado": "según la pose: camina (piernas con rodilla y brazos), respira y mira alrededor de pie, cosecha (el brazo sube a la rama y baja al costal), rastrilla (el rastrillo va y viene), carga un saco hasta una tolva alta, descarga un costal de un camión (lo jala al hombro, se voltea, camina dos pasos, lo deja y vuelve), clasifica grano en una mesa (las manos alternan barridas cortas, la cabeza baja), sorbe un vaso cada 4–6 s, sentada sube la taza de la mesa a la boca cada 4–6 s, atiende con las manos al frente; pedalea (los pies siguen los pedales, ruedas y biela giran con lo recorrido) o patina (empuja de lado y se desliza, brazos que van y vienen); empuja la balsa con la vara (la hinca adelante, la empuja hacia atrás bajando las manos y la saca), hacha (alza el hacha y la deja caer sobre el trozo), empuja con las dos manos al frente (pasos cortos si avanza), habla o gesticula (las manos marcan las frases, la cabeza asiente), escribe sentada (la mano corre el renglón, la otra sostiene la hoja); acostada respira y mueve apenas la cabeza; en cuclillas las manos van y vienen cortas al frente",
@@ -35643,7 +35992,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "bicicleta"
@@ -35706,7 +36056,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -35778,7 +36129,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -36079,7 +36431,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -36155,7 +36508,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -36231,7 +36585,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -36307,7 +36662,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -36382,7 +36738,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -36456,7 +36813,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -36531,7 +36889,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -36606,7 +36965,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -36680,7 +37040,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -36877,7 +37238,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -36983,7 +37345,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -37145,7 +37508,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -37217,7 +37581,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -37343,7 +37708,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -37416,7 +37782,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -37489,7 +37856,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",
@@ -37562,7 +37930,8 @@
     "gesticular",
     "sentado_escribir",
     "acostado",
-    "cuclillas"
+    "cuclillas",
+    "agarrado"
    ],
    "usa": [
     "persona",

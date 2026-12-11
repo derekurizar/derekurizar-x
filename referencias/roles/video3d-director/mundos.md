@@ -103,13 +103,14 @@ Usuario, 2026-11-16: «hace falta más detalle… re usaste muchas escenas… el
 - **Cada paso, su mundo y su objeto.** No vuelvas a un mundo a mitad del video (C3D13: solo el cierre puede volver al del
   gancho). Un mismo objeto no hace de dos cosas distintas: si la casa ya fue el beneficio, la bodega y el tostador son
   otros objetos (pídelos con un brief si no existen).
-- **Personajes antes que maniquíes:** el catálogo trae personajes (los objetos cuya ficha lleva `personaje`: gente por su
-  papel, con las poses de `persona`); úsalos en vez de `persona` cuando la figura se ve de cerca. El que lleva el traje de
+- **Personajes antes que maniquíes (C3D22, usuario 2026-12-11):** el catálogo trae personajes (los objetos cuya ficha lleva `personaje`: gente por su
+  papel, con las poses de `persona`); úsalos en vez de los muñecos sin rostro cuando la figura se ve de cerca (≤ 40 m falla; una pieza con gente a ≤ 60 m, con `personajes: true` si la ofrece). El que lleva el traje de
   un pueblo o de otra época aparece **solo** si la voz o el lugar son ese pueblo o esa época (su ficha lo dice en
   `personaje.solo_si`): un traje es una afirmación, como un geodato (`referencias/diseno/personajes.md`, P4).
+- **Detalle (C3D23):** un mundo de cerca trae ≥ 4 cosas distintas + una por cada 2 oraciones (tope 10): objetos del oficio, animales, vehículos, construcciones, gente por su papel.
 - **Escenas de cerca con vida:** en un mundo chico (finca, taller, muelle), gente que hace algo (objetos articulados:
   cosechar, caminar, cargar), objetos que se mueven y la cámara cerca (15–80 m); el estilo de día si hace sentido.
-- **Algo pasa en cada oración:** una acción nueva (alguien cosecha, el camión arranca, la grúa sube el contenedor, el
+- **Algo pasa en cada oración (C3D21, usuario 2026-12-11: «del segundo 20 al 56 solo se acerca y aleja la cámara»):** acercar o alejar la cámara no es una acción; una acción nueva (alguien cosecha, el camión arranca, la grúa sube el contenedor, el
   tambor gira), no solo una marca o una cifra. Varía el encuadre: de frente, cenital, seguimiento, acercamiento.
 - **Una oración, dos lugares:** si la voz pasa de un lugar a otro dentro de una escena, usa `cambios` (`[{dice, mundo,
   transicion}]`): el mundo cambia en esa frase sin tocar la voz.

@@ -100,8 +100,14 @@ Un módulo que pasa el check pero se ve pobre NO está terminado. Antes de regis
   y sin afirmar (ninguna marca, ningún logo, ningún texto legible, ninguna persona real). La **vestimenta de un pueblo**
   nunca se dibuja a mano en una pieza: sale solo de un personaje de la biblioteca con su traje verificado
   (`referencias/diseno/personajes.md`, P3–P4).
-- **Con vida.** Algo se mueve solo, puro de `t`: gente con su pose (`persona` con `pose`; pásale `vel`), máquinas que
+- **Con vida.** Algo se mueve solo, puro de `t`: gente con su pose (pásale `vel`), máquinas que
   giran, agua que corre, humo, luces. `animado` en la ficha lo dice.
+- **La gente, de la biblioteca** (C3D22; usuario, 2026-12-11: «se crearon un montón de personajes para no usar los
+  simples»). La gente que se ve de cerca la dibujan los personajes de `design/personajes/` (por su papel: los objetos
+  con `personaje` en `maqueta3d.py catalogo`; `ctx.flota("<tipo>", n, …)` con las poses del muñeco), repartidos por
+  instancia y declarados en `usa` de la ficha; el muñeco solo para una multitud lejana o detrás de la primera fila.
+  Si tocas una pieza que ya usan videos entregados, los personajes van detrás de un parámetro `personajes` (defecto
+  false); en una pieza nueva, `personajes` con defecto true.
 - **Detalle que se lee.** Piezas con varias partes y proporciones reales (medidas en metros), variación por semilla
   (tamaño, giro, tono de cada cara), bordes y uniones (zócalos, marcos, costillas), nada de cajas lisas. Lo curvo, con
   segmentos suficientes (≥ 12 en un cilindro que se ve de cerca). Tope orientativo: ≈ 60 mil triángulos y ≤ 0.6 s por cuadro (`check` lo mide y avisa si lo pasas; m830). `check` también avisa «NÚCLEO: …» cuando una pieza que un evento gobierna no publica su estado (`MAQ.<TIPO>`) ni lee su fase, o cuando un módulo lee `ctx.cuadro.fases` o `ctx.M.eventos` directamente (m636, m831): resuélvelo en el módulo (ctx.fase, ctx.faseEscrita, publicar), no lo dejes como nota.
