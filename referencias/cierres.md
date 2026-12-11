@@ -117,6 +117,7 @@ contenido va en las conclusiones.
 | F6 | **Un remate no es un dato**: a lo más una cifra (cuántos lo viven) y nunca la del gancho. La `consecuencia` y el `legado` declaran `quien` (gente: familias, niños, nietos, conductores, presos…, tal cual en la frase) y `verbo` (lo que les pasa, conjugado, en la frase; en el legado, en presente); solo la consecuencia lleva `mecanismo` (quien, perdida, reloj, despues, espera) | gate |
 | F7 | **Rotación**: una pregunta nunca sigue a otra (si el video anterior cerró con pregunta, este cierra con remate); la `forma`, salvo `consecuencia` y `legado` (las normales) y `puente` (obligatoria en las partes de serie), no repite la de las últimas 2 piezas **del feed, de cualquier flujo** (2026-11-14), y el `mecanismo` de consecuencia no repite el del último (`video.piezas_feed`; el digesto los lista en «Cierres recientes») | gate |
 | F9 | **No anuncia el final** (medido, /analyze-improve 2026-11-03): la última escena perdió 3–5× la mediana en 7 piezas, porque la gente se va en cuanto reconoce el final. Ni «Eso fue lo más importante de hoy», «Para terminar», «En resumen», «Mañana te cuento» ni «Gracias por ver». La voz del cierre ≤ 160 caracteres (≈ 10 s) y el último cuadro vuelve al gancho (bucle) | gate (`video.py`, N8 en `noticias.py`) |
+| F10 | **La cola del cierre está a prueba** (m861, 2026-12-11; ver §6): `cierre.cola` es `corta` o `larga` y la pone `cierres --usar`, nunca el guionista. Con la cola corta, el cierre de una parte de serie (puente + invitación) va en ≤ 10 s estimados: aviso, no falla | gate (valor) · aviso |
 | F1 serie | La forma **`puente`** (`tipo` pregunta o remate) solo en una parte de `/serie` que no es la última: la frase final deja la pregunta que abre la parte siguiente (el `puente` del plan) sin anunciarla; en otro video, F1 falla. Tras ella, `cierre.invitacion` («Sígueme: en la segunda parte…», SE9) | gate (`video.reglas_cierre`) + SE6, SE9 (`serie.py`) |
 | F8 | **No afirma de más**: sin fatalismo («no hay nada que hacer», «nadie hace nada», «no tiene solución») y sin futuro de una pérdida («perderán», «morirán») salvo que `consecuencia.proyeccion` dé el id de una cifra que proyecte; lo que ya pasó va en pasado o presente («ya», «este año van») | gate |
 
@@ -178,3 +179,32 @@ más que pedirlos en la voz.
 escribe para ser enviada: nombra a quién le toca («quien tenía su ahorro ahí», «alguien de Huehuetenango») y dice la
 consecuencia para esa persona. No pide el envío (F4) ni cambia las formas del catálogo. Se vuelve regla solo si las
 métricas lo confirman (`referencias/analisis/investigacion.md` §4).
+
+## 6. La prueba A/B de la cola (m861, 2026-12-11)
+
+La segunda medición (67 piezas de TikTok) mostró que al cierre llega el 11–12 % de la audiencia y que cerca de la mitad
+se va antes del último segundo. No es por la frase de la consecuencia: mientras suena se va el 1.3 % por segundo, casi lo
+mismo que en los 8 s anteriores (1.1 %). La fuga está en la segunda mitad del cierre (3.6 %) y en los últimos 3 s
+(12.6 %), cuando la voz ya calló y «Sígueme en» sigue en pantalla. La cola de 2.8 s es una decisión del usuario
+(2026-11-18), así que se prueba antes de cambiarla:
+
+| Variante | «Sígueme en» | Cola tras la voz |
+|---|---|---|
+| `larga` (como hoy) | en la mesa, al terminar la voz (o con la invitación de una serie); en `/video-3d`, sobre la voz del cierre | 2.8 s |
+| `corta` | en la mesa, 0.6 s después de que entra la frase final, sobre la voz; en `/video-3d`, igual que hoy | 1.0 s, o lo que haga falta para que «Sígueme en» quede en pantalla al menos lo de hoy |
+
+- **Quién decide la variante:** `cierres --usar` (la mesa: `guion.cierre.cola` y `cierres.json`; `/video-3d`:
+  `guion.cierre_elegido.cola`). Le toca la que lleve menos entregas desde el 2026-12-11; con empate, la corta. Cuando
+  cada una tiene 3 entregadas, la prueba termina y todo vuelve a `larga` hasta que el usuario decida. `--cola
+  corta|larga` la fuerza; un guion que ya traía una la conserva al volver a elegir cierre.
+- **Quién entra:** `/video`, `/historia`, `/explica`, las partes de `/serie` y `/video-3d`. No entran `/sabias`,
+  `/congreso`, las noticias express ni las maquetas (`fixture`). Lo que cuenta es lo entregado: una corrida sin voz o
+  un trabajo abandonado no gastan turno.
+- **Cómo va:** `python3 scripts/cierre_ab.py estado`. `cierres --usar` imprime qué variante le tocó al video: esa línea va en el reporte al usuario.
+- **Cómo se lee:** `python3 scripts/metricas.py rendimiento --por cola` (completado y seguidores por 1,000 vistas en
+  TikTok, por variante). Con menos de 3 piezas por variante es una hipótesis.
+- Las guías de retención dicen que los segundos sin contenido al final bajan el completado, pero ninguna mide el efecto
+  de un «sígueme» (`referencias/analisis/benchmarks.md`, fuerza C): por eso decide la medición del propio canal.
+
+Prueba: `scripts/pruebas/cola_cierre_ab.py`.
+

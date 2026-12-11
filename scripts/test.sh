@@ -2670,6 +2670,7 @@ paso "ola 1 · métricas (partes de serie y largos, 3D, duracion|promesa|platafo
 paso "métricas · largos de YouTube (formato, CTR, curva_pct, capítulos) y búsqueda de TikTok (m221)" python3 scripts/pruebas/metricas_largos_busqueda.py
 paso "métricas · vínculo con evidencia y caption.md, AN7 por plataforma, dimensiones de /video-3d y versión publicada (m863)" python3 scripts/pruebas/metricas_vinculo_caption.py
 paso "retención a 10 s: AN15, rendimiento --por escena2, P5 avisa antes y C3D24 solo avisa (m860)" python3 scripts/pruebas/retencion_10s.py
+paso "la prueba A/B de la cola del cierre: la variante que toca, los tiempos de la mesa, la cola del 3D y rendimiento --por cola (m861)" python3 scripts/pruebas/cola_cierre_ab.py
 paso "mejoras de la mesa 2026-11-20 (m391–m452): cita con sello, oclusión del sello, retrato en YT15/MV3, MV13 sin romper MV8, sonidos por datos, ejemplos, minitiendas, foco" python3 scripts/pruebas/mesa_mejoras.py
 paso "plano del 16:9 (m447–m451): cifra sin respaldo verificado, planos de respaldo, hojas viejas, x/y de una sola pieza" python3 scripts/pruebas/youtube_plano.py
 paso "cierre de mejoras 2026-11-20: calendario del mismo mes (m428) y MV26, la cita con audio real se ve como grabación (m421)" python3 scripts/pruebas/mejoras_cierre_2026_11_20.py

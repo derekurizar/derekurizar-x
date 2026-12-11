@@ -1025,6 +1025,10 @@ def locucion_de(g):
         sec = e.get("secuencia")
         sigue = bool(sec) and k + 1 < len(escenas) and escenas[k + 1].get("secuencia") == sec
         cola = COLA_CIERRE if e.get("tipo") == "cierre" else (0.0 if sigue else COLA_CORTE)
+        if e.get("tipo") == "cierre" and VD.CA.cola_de(g) == "corta":
+            # m861, la variante corta de la prueba A/B: en /video-3d el velo («Sígueme en») ya entra sobre la voz del cierre
+            # (≤ 1.2 s después de empezar), así que solo baja la cola; nunca tanto que el velo dure menos de lo que pide M3D7
+            cola = round(max(VD.CA.COLA_CORTA_S, VELO_ANTES_S + 0.2 - max(0.0, VD.segundos_voz(voz, pausas=True) - 1.2)), 2)
         loc.append({"n": e.get("n", k + 1), "tipo": e.get("tipo") or "toma", "acto": e.get("acto"), "secuencia": sec,
                     "plantilla": "maqueta", "tuit": None, "pantalla": pantalla, "voz": voz, "prompt": prompt, "segmentos": segs,
                     "cola": cola, "estimado_s": round(VD.segundos_voz(voz, pausas=True) + cola, 2)})   # el estimador de todos los flujos, con las pausas (m409)
@@ -5058,6 +5062,7 @@ def main():
     s.add_argument("--usar", metavar="ID", help="pone ese cierre en guion.json (voz, frase final, narración, anclas) si pasa los gates; rastro en "
                    "guion.ajustes y guion.cierre_elegido")
     s.add_argument("--por", default="usuario", help="quién lo eligió (por defecto, usuario)")
+    s.add_argument("--cola", choices=VD.CA.VARIANTES, help="con --usar: la variante de la cola del cierre (prueba A/B m861); sin esto, la que toca")
     s = sub.add_parser("ganchos")
     s.add_argument("trabajo")
     s.add_argument("--check", action="store_true")

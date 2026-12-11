@@ -69,6 +69,7 @@ sys.path.insert(0, os.path.join(RAIZ, "scripts"))
 import numeros_es as NE  # noqa: E402
 import verificacion as VM  # noqa: E402
 import departamentos as DP  # noqa: E402  (/departamento: canon, puestos y gates D1–D9)
+import cierre_ab as CA  # noqa: E402  (m861: la prueba A/B de la cola del cierre)
 
 VOZ = {"voice_id": "8mBRP99B2Ng2QwsJMFQl", "nombre": "El Faraon 4", "modelo": "eleven_multilingual_v2", "idioma": "es"}
 REDES = [{"red": "tiktok", "nombre": "TikTok", "handle": "@derekurizargt"},
@@ -107,7 +108,7 @@ RESUMEN_SERIE_CARACTERES = (300, 480)
 CPS = 15.5           # caracteres de voz por segundo ya acelerada (medido en la prueba del hilo de crimen)
 COLA = 0.7           # aire tras la última palabra de cada escena
 COLA_SEGUIDA = 0.3   # (= TRANSICION) dentro de una secuencia de voz: la voz de la escena siguiente arranca donde acabó esta
-COLA_CIERRE = 2.8    # «Sígueme en» se queda en pantalla tras la pregunta final
+COLA_CIERRE = 2.8    # «Sígueme en» se queda en pantalla tras la pregunta final (la variante corta de la prueba m861: cierre_ab.py)
 # secuencias de voz (/historia): grupos de 2–SECUENCIA_MAX escenas consecutivas cuya voz se genera en UN nodo TTS (la
 # entonación no se reinicia en cada escena) y se corta después por escena con los tiempos de Scribe (`partir`)
 SECUENCIA_MAX, SECUENCIA_CARACTERES = 5, 1200
@@ -1737,12 +1738,47 @@ def cmd_elegir(a):
     return 0
 
 
+def cola_trabajo(trabajo, g=None):
+    """La variante de la cola del cierre de este TRABAJO (m861) → corta | larga | None (como hoy): guion.cierre.cola o, si
+    un retoque reescribió el cierre y la perdió, la que `cierres --usar` dejó en cierres.json."""
+    rg = os.path.join(trabajo, "guion.json")
+    if g is None:
+        g = leer(rg) if os.path.exists(rg) else {}
+    v = CA.cola_de(g)
+    if v is None:
+        ruta = os.path.join(trabajo, "cierres.json")
+        c = (leer(ruta) if os.path.exists(ruta) else {}).get("cola")
+        v = c if c in CA.VARIANTES else None
+    return v
+
+
+def tiempos_cierre_cola(g, ps, k_preg, k_inv, fin_voz, cola=None):
+    """Cuándo entra «Sígueme en» y cuánto dura la cola del cierre → ({"sigue": s}, cola en segundos). `ps`: las palabras
+    de la voz del cierre; `k_preg`: dónde empieza la frase final; `k_inv`: dónde empieza la invitación de /serie (len(ps)
+    si no hay). Como hoy (variante larga o sin anotar): «Sígueme en» entra con la invitación o al terminar la voz, y la
+    cola es COLA_CIERRE. Variante corta (m861): sin invitación, entra CA.SIGUE_TRAS_FINAL_S después de la frase final,
+    sobre la voz; la cola baja a CA.COLA_CORTA_S, pero nunca tanto que «Sígueme en» quede en pantalla menos que hoy."""
+    corta = (cola if cola is not None else CA.cola_de(g)) == "corta"
+    if k_inv < len(ps):
+        sigue = ps[k_inv]["start"] - 0.05
+    elif corta:
+        sigue = min(fin_voz + 0.1, max(0.2, ps[k_preg]["start"] - 0.1) + CA.SIGUE_TRAS_FINAL_S)
+    else:
+        sigue = fin_voz + 0.1
+    seg = max(CA.COLA_CORTA_S, COLA_CIERRE - (fin_voz - sigue)) if corta else COLA_CIERRE
+    return {"sigue": round(sigue, 3)}, round(min(seg, COLA_CIERRE), 3)
+
+
 def con_eleccion(entrega, trabajo, g=None):
     """Copia al guion de ENTREGA quién eligió el gancho y el cierre (gancho.elegido_por, gancho.recomendado, gancho.id y
-    lo mismo en cierre); sin elección guardada no toca nada (los trabajos viejos se entregan igual)."""
+    lo mismo en cierre) y la variante de la cola del cierre (cierre.cola, m861: de ahí la lee `metricas.py rendimiento
+    --por cola`); sin elección guardada no toca nada (los trabajos viejos se entregan igual)."""
     for clave, e in (("gancho", eleccion_gancho(trabajo, g)), ("cierre", eleccion_cierre(trabajo, g))):
         if e and isinstance(entrega.get(clave), dict):
             entrega[clave] = dict(entrega[clave], **e)
+    v = cola_trabajo(trabajo, g)
+    if v and isinstance(entrega.get("cierre"), dict):
+        entrega["cierre"] = dict(entrega["cierre"], cola=v)
     return entrega
 
 
@@ -3032,6 +3068,11 @@ def cmd_guion(a):
     if inv and not (ser_.get("parte") and ser_["parte"] < ser_.get("de", 0)):
         fallas.append("V5 cierre.invitacion («Sígueme: en la segunda parte…») es solo de una parte de /serie que no es la última")
     voz_cierre = (ct + " " + inv).strip() if inv else ct
+    if cierre.get("cola") is not None and cierre.get("cola") not in CA.VARIANTES:
+        fallas.append("F10 cierre.cola es %s (la prueba A/B de la cola, m861; la pone `cierres --usar`)" % "|".join(CA.VARIANTES))
+    elif cierre.get("cola") == "corta" and inv and segundos_voz(voz_cierre) > CA.CIERRE_SERIE_CORTA_S:
+        avisos.append("F10 con la cola corta (prueba m861), el cierre de esta parte (puente + invitación) dura ≈ %.1f s: va en ≤ %.0f s "
+                          "si se puede acortar sin perder el puente" % (segundos_voz(voz_cierre), CA.CIERRE_SERIE_CORTA_S))
     for i, e in enumerate(escenas + [{"tipo": "cierre", "tuit": None, "texto": voz_cierre}], 1):
         tipo = e.get("tipo") if e.get("tipo") in TIPOS else "cierre"
         texto = e.get("texto", "")
@@ -3176,6 +3217,8 @@ def cmd_guion(a):
                           % (i, hueco, antes, despues, RITMO_MAX_S))
         plantilla = tarjetas[e["tuit"]]["plantilla"] if tipo in CON_TUIT and e.get("tuit") in tarjetas else tipo
         cola = cola_de(tipo, secuencia_de.get(i), secuencia_de.get(i + 1))
+        if tipo == "cierre":   # m861: la variante corta de la prueba A/B de la cola (`tiempos` la afina con la voz real)
+            cola = CA.segundos_cola(g, cola)
         loc.append({"n": i, "tipo": tipo, "tuit": e.get("tuit") if tipo in CON_TUIT else None, "plantilla": plantilla,
                     "acto": e.get("acto") if tipo != "cierre" else None, "secuencia": secuencia_de.get(i), "cola": cola,
                     "resumen_serie": True if e.get("resumen_serie") else None,
@@ -4274,6 +4317,8 @@ def agregar_args_cierres(p):
     p.add_argument("--verbo", help="lo que les pasa, conjugado, tal cual en la frase final")
     p.add_argument("--por", choices=ELEGIDO_POR, help="quién eligió el cierre (se guarda para medirlo): por defecto usuario con --usar "
                    "y propio con --propio; con `auto` (se queda el del guion aprobado): --usar c1 --por critico")
+    p.add_argument("--cola", choices=CA.VARIANTES, help="con --usar: la variante de la cola del cierre (prueba A/B m861); sin esto, "
+                   "la que toca (cierre_ab.py estado)")
 
 
 def forma_obligatoria(st):
@@ -4444,6 +4489,12 @@ def cmd_cierres(a):
         if not recomendado:
             cierre.pop("recomendado", None)
         C["elegido"], C["elegido_por"], C["recomendado"] = a.usar, por, recomendado
+        # m861: la prueba A/B de la cola del cierre: a este video le toca la variante que lleve menos entregas (o --cola)
+        v_cola, nota_cola = CA.anotar(cierre, st, pedida=getattr(a, "cola", None), previa=cola_trabajo(trabajo, g))
+        if v_cola:
+            cierre["cola"] = C["cola"] = v_cola
+        if nota_cola:
+            print("→ " + nota_cola)
         escribir(ruta, C)
         escribir(rg, g)
         print("→ cierre %s en guion.json («%s») · elegido por: %s%s; corre guion --check (respaldo: guion.previo.json)"
@@ -5947,7 +5998,8 @@ def cmd_tiempos(a):
         k_e = loc["escenas"].index(e)
         sec = e.get("secuencia")
         cola = e.get("cola") if isinstance(e.get("cola"), (int, float)) else (COLA_CIERRE if cierre else COLA)
-        dur = round(ffprobe_dur(dst) + cola, 3)
+        audio_s = ffprobe_dur(dst)
+        dur = round(audio_s + cola, 3)
         pal = []
         for k, p in enumerate(ps):
             w = {"text": p["text"], "start": round(p["start"], 3), "end": round(p["end"], 3)}
@@ -5986,8 +6038,14 @@ def cmd_tiempos(a):
             NE.AVISOS.clear()
             k_inv = len(ps) - n_inv if 0 < n_inv < len(ps) - k_preg else len(ps)
             S["n_inv"] = len(ps) - k_inv
+            # m861: con la variante corta «Sígueme en» entra sobre la última oración y la cola dura menos
+            v_cola = cola_trabajo(trabajo, g)
+            t_sg, cola_c = tiempos_cierre_cola(g, ps, k_preg, k_inv, fin_voz, cola=v_cola)
+            if v_cola == "corta" and cola_c != cola:   # la locución estimó la cola corta; aquí se afina con la voz real
+                cola = S["cola"] = cola_c
+                dur = S["dur"] = round(audio_s + cola, 3)
             S["T"] = {"r": [round(x, 3) for x in rs], "r2": round(rs[1], 3), "preg": round(max(0.2, ps[k_preg]["start"] - 0.1), 3),
-                      "sigue": round((ps[k_inv]["start"] - 0.05) if k_inv < len(ps) else fin_voz + 0.1, 3),
+                      "sigue": t_sg["sigue"],
                       "fin_final": round(ps[k_inv - 1]["end"], 3)}
             ev = [(x, "r%d" % (q + 1)) for q, x in enumerate(S["T"]["r"])] + [(S["T"]["preg"], "pregunta"), (S["T"]["sigue"], "sigue")]
             sfx = [(S["T"]["preg"], "resolucion")]

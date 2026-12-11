@@ -475,7 +475,11 @@ def mutar(V3, g, c, por=""):
         err = poner_cierre(V3, g, c["cierre"])
         if err:
             return err
+        cola_previa = (g.get("cierre_elegido") or {}).get("cola") if isinstance(g.get("cierre_elegido"), dict) else None
         g["cierre_elegido"] = {"id": c["cierre"].get("id") or "propio", "por": c.get("elegido_por") or "usuario"}
+        cola = c.get("cola") or cola_previa   # m861: la variante de la cola del cierre (la pone `cierres --usar`)
+        if cola in V3.VD.CA.VARIANTES:
+            g["cierre_elegido"]["cola"] = cola
         rastro(escena=ce.get("n"), elemento="cierre", antes=antes, cambios={"texto": ce.get("texto"), "final": ce.get("final")})
         return None
     if c.get("bucle"):   # C3D10: el encuadre de la primera clave del gancho en la última del cierre (lo de `aplicar --sugerir bucle`)
@@ -686,7 +690,14 @@ def cmd_cierres(V3, a):
     if a.usar:
         if a.usar not in ids:
             return V3.falla("--usar: «%s» no está en cierres.json (hay: %s)" % (a.usar, ", ".join(ids)))
-        return cmd_lote(V3, type("A", (), {"trabajo": trabajo, "lote": json.dumps([{"cierre": a.usar, "elegido_por": a.por or "usuario"}]), "por": "el cierre que eligió %s" % (a.por or "el usuario")})())
+        # m861: la prueba A/B de la cola del cierre: la variante que toca (o --cola), o la que el guion ya tenía
+        st, g0 = V3.estado(trabajo), V3.leer(os.path.join(trabajo, "guion.json"))
+        v_cola, nota = V3.VD.CA.anotar({}, {"tipo": "video3d", "fixture": st.get("fixture"), "modo": st.get("modo")},
+                                       pedida=getattr(a, "cola", None), previa=V3.VD.CA.cola_de(g0))
+        if nota:
+            print("→ " + nota)
+        cambio = dict({"cierre": a.usar, "elegido_por": a.por or "usuario"}, **({"cola": v_cola} if v_cola else {}))
+        return cmd_lote(V3, type("A", (), {"trabajo": trabajo, "lote": json.dumps([cambio]), "por": "el cierre que eligió %s" % (a.por or "el usuario")})())
     if a.probar is None:
         for cid, c in zip(ids, cands):
             print(linea(cid, c))

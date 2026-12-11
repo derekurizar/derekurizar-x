@@ -126,3 +126,10 @@ Probado contra la medición del 2026-12-11 ya revisada a mano: 253 vínculos aut
 
 Prueba: `scripts/pruebas/retencion_10s.py`.
 
+## La prueba A/B de la cola del cierre (2026-12-11, m861)
+
+`scripts/cierre_ab.py` reparte los próximos videos entre la cola de hoy (2.8 s) y una corta (1.0 s, con «Sígueme en» sobre
+la última oración); `cierres --usar` anota la variante en el guion y la entrega la conserva. **`rendimiento --por
+cola`** compara el completado y los seguidores por 1,000 vistas de cada variante. El detalle, en
+`referencias/cierres.md` §6. Mientras cada variante tenga menos de 3 piezas medidas, el reporte lo dice como hipótesis.
+

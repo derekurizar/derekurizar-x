@@ -42,13 +42,14 @@ Subcomandos:
   diagnostico [--desde F] [--mejoras SALIDA] [--json]
                                   detectores AN1–AN12 (abajo) sobre las piezas vinculadas; --mejoras escribe el borrador
                                   {flujo: analisis, pieza, mejoras[]} para memoria.py --mejoras (la sesión lo edita antes).
-  rendimiento [--por familia|visual|cierre|animacion|flujo|duracion|promesa|plataforma|parte|estilo_fb|escena2|modo3d|estilo3d|formato3d] [--md]
+  rendimiento [--por familia|visual|cierre|animacion|flujo|duracion|promesa|plataforma|parte|estilo_fb|escena2|cola|modo3d|estilo3d|formato3d] [--md]
                                   mediana del hold a 3 s y del tiempo medio (TikTok, y YouTube «visto») por categoría, con
                                   las vistas acumuladas y las vistas por día de vida (vistas ÷ días entre la publicación y
                                   la captura, mínimo 1: lo que compara una pieza de 2 días con una de 10); duracion = tramos
                                   < 35 s · 35–70 · 70–120 · > 120; promesa = la `forma` de la promesa; plataforma = cada
                                   publicación en la suya; parte = el paso de una parte de serie a la siguiente; escena2 =
-                                  lo que dura la escena que sigue al gancho (< 6 · 6–8 · 8–10 · > 10 s; m860); modo3d,
+                                  lo que dura la escena que sigue al gancho (< 6 · 6–8 · 8–10 · > 10 s; m860); cola = la
+                                  prueba A/B de la cola del cierre (corta | larga; completado y seguidores por 1,000; m861); modo3d,
                                   estilo3d y formato3d = solo /video-3d (la saga, el estilo dominante y el formato leído
                                   de su tema: por qué · debajo de · antes y ahora · recorrido…);
                                   video.py, historia.py, explica.py y video3d.py leen lineas_rendimiento() para el digesto.
@@ -140,6 +141,9 @@ DIM_3D = ("modo3d", "estilo3d", "formato3d")   # rendimiento: las dimensiones pr
 # dejaron 41 % a los 10 s y las de 8 s o más, 34–36 % (correlación −0.22); en /video-3d no hubo relación (−0.02). P5 solo
 # avisa: esta tabla es la que dirá si el tope tiene que bajar
 TRAMOS_ESCENA2 = ("< 6 s", "6–8 s", "8–10 s", "> 10 s")
+# rendimiento --por cola (m861): la prueba A/B de la cola del cierre (scripts/cierre_ab.py). La variante va anotada en el
+# guion entregado (mesa: cierre.cola; /video-3d: cierre_elegido.cola); lo que no la trae no entra a la comparación
+COLAS = ("corta", "larga")
 STOP = set("de del la el los las en y a o que un una al lo se es su sus por para con como mas hoy datos dato video "
            "guatemala guatemalteco guatemalteca gt shorts fue era".split())
 # archivos del framework por área (lo que cada detector implica)
@@ -1127,6 +1131,16 @@ def categoria(p, por):
     return [p["flujo"]]
 
 
+def cola_cierre(p):
+    """La variante de la cola del cierre anotada en el guion entregado de la pieza → corta | larga | None."""
+    g = leer(os.path.join(RAIZ, p.get("ruta") or "", "guion.json")) or {} if p.get("ruta") else {}
+    for k in ("cierre", "cierre_elegido"):
+        v = g.get(k).get("cola") if isinstance(g.get(k), dict) else None
+        if v in COLAS:
+            return v
+    return None
+
+
 def tramo_escena2(p, dur_pub=None):
     """El tramo de TRAMOS_ESCENA2 de la escena 2 de la pieza (la que sigue al gancho), con sus segundos medidos si los
     hay; None si la pieza no tiene tres escenas o la segunda ya es el cierre."""
@@ -1156,11 +1170,16 @@ def rendimiento(por="familia", M=None):
         avg = ultimo(tk).get("avg_s") if tk else None
         vis = ultimo(tk).get("views") if tk else None
         vy = ultimo(yt).get("viewed_pct") if yt else None
-        for c in ([tramo_escena2(r["p"], (tk or {}).get("duracion_s"))] if por == "escena2" else categoria(r["p"], por)):
+        comp = ultimo(tk).get("completion") if tk else None
+        f1000 = 1000.0 * (ultimo(tk).get("follows") or 0) / vis if tk and vis else None
+        for c in ([tramo_escena2(r["p"], (tk or {}).get("duracion_s"))] if por == "escena2" else [cola_cierre(r["p"])] if por == "cola"
+                  else categoria(r["p"], por)):
             if c:
                 tabla.setdefault(c, []).append({"h3": h3, "h10": h10, "avg": avg, "views": vis, "vpd": vistas_dia(tk) if tk else None,
+                                                "comp": comp, "f1000": f1000,
                                                 "dias": dias_de_vida(tk) if tk else None, "yt": vy, "pieza": r["p"]["slug"]})
     return {c: {"n": len(xs), "hold3": mediana([x["h3"] for x in xs]), "hold10": mediana([x["h10"] for x in xs]), "avg_s": mediana([x["avg"] for x in xs]),
+                "completion": mediana([x["comp"] for x in xs]), "follows_1000": mediana([x["f1000"] for x in xs]),
                 "views": mediana([x["views"] for x in xs]), "views_dia": mediana([x["vpd"] for x in xs]),
                 "dias": mediana([x["dias"] for x in xs]), "yt_visto": mediana([x["yt"] for x in xs]),
                 "piezas": [x["pieza"] for x in xs]} for c, xs in tabla.items()}
@@ -1310,6 +1329,21 @@ def cmd_rendimiento(a):
     if a.md:
         print("\n".join(lineas_rendimiento((a.por,))))
         return 0
+    if a.por == "cola":   # la prueba A/B de la cola del cierre (m861): lo que la cola cambia es quién llega al último segundo
+        t = rendimiento("cola")
+        if not t:
+            print("(ninguna pieza entregada con la variante de la cola anotada y medida todavía: python3 scripts/cierre_ab.py estado)")
+            return 0
+        print("Prueba A/B de la cola del cierre (medianas en TikTok): completado = vieron el video completo · seg/1000 = seguidores "
+              "nuevos por 1,000 vistas · avg = tiempo medio. Con menos de 3 piezas por variante, es una hipótesis.")
+        for c in COLAS:
+            v = t.get(c)
+            if v:
+                print("%-6s n=%-2d completado %-6s seg/1000 %-5s avg %5.1f s  hold3 %-5s vistas %7d  %s" % (
+                    c, v["n"], "%.1f%%" % (v["completion"] * 100) if v["completion"] is not None else "—",
+                    "%.1f" % v["follows_1000"] if v["follows_1000"] is not None else "—", v["avg_s"] or 0, pct(v["hold3"]),
+                    int(v["views"] or 0), ", ".join(v["piezas"])[:80]))
+        return 0
     t = rendimiento(a.por)
     if t:
         print("Columnas (medianas por categoría; TikTok salvo la última): hold3 y hold10 = retención a 3 y a 10 s · avg = tiempo medio · "
@@ -1416,7 +1450,7 @@ def main():
     s.add_argument("--json", action="store_true")
     s = sub.add_parser("rendimiento")
     s.add_argument("--por", choices=("familia", "visual", "cierre", "animacion", "flujo", "estilo_fb", "parte", "duracion", "promesa",
-                                     "plataforma", "escena2") + DIM_3D, default="familia")
+                                     "plataforma", "escena2", "cola") + DIM_3D, default="familia")
     s.add_argument("--md", action="store_true")
     a = ap.parse_args()
     if a.metricas:
