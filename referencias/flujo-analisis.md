@@ -22,7 +22,7 @@ resuelve y propone el cambio al framework con su evidencia. El usuario aprueba c
 | Plataforma | Por publicación | Curva |
 |---|---|---|
 | TikTok | vistas, me gusta, comentarios, compartidos, guardados, seguidores, tiempo medio, completado, fuentes de tráfico («Para ti», «Buscar»…) y términos de búsqueda | sí, por segundo |
-| YouTube | Shorts: vistas, comentarios, «se quedaron viendo» (visto frente a deslizado), tiempo medio · largos (`formato: largo`, m221): impresiones, CTR de la miniatura, fuentes de tráfico, tiempo medio y capítulos | Shorts no; largos sí, `curva_pct` (0–100 % de la duración) |
+| YouTube | Shorts: vistas, comentarios, me gusta, compartidos, «se quedaron viendo» (visto frente a deslizado), tiempo medio · largos (`formato: largo`, m221): impresiones, CTR de la miniatura, fuentes de tráfico, tiempo medio y capítulos | largos sí, `curva_pct` (0–100 % de la duración); Shorts, opcional (se lee con la página a la vista; empieza sobre 100 % por las repeticiones) |
 | Facebook | vistas, seguidores netos, distribución (×), tiempo medio, vistas de 3 s y de 1 min | no |
 | Instagram | vistas, me gusta, comentarios, guardados, compartidos, seguidores; caption, fecha y duración por la API web | no |
 
@@ -43,7 +43,7 @@ al principio, así que en puntos absolutos toda escena temprana parecería mala.
 | AN4 | Una escena pierde > 2× la mediana (cierre aparte) | la plantilla o la animación de la escena; `referencias/cierres.md` para el cierre |
 | AN5 | Completado < 10 % en una pieza de > 90 s | `referencias/flujo-video.md` (duración) |
 | AN6 | Una publicación con < 5 % de la mediana de su plataforma | `referencias/analisis/publicacion.md` |
-| AN7 | Título publicado distinto de `caption.md` o con erratas (palabra cercana a una del guion, o que cambia entre plataformas) | `<entrega>/caption.md` |
+| AN7 | Título publicado que no sale del bloque de SU plataforma en `caption.md`: escrito a mano, con una palabra cambiada, una fecha en lugar del título, o dos publicaciones de una plataforma ligadas a la misma parte de serie | `<entrega>/caption.md` |
 | AN8 | Familia de gancho con mediana < 0.8× la del canal (n ≥ 2) | `referencias/ganchos.md` |
 | AN9 | Cuántos llegan al cierre y seguidores por 1,000 vistas (informativo) | `referencias/cierres.md` |
 | AN10 | Tiempo medio / duración ≥ 2.5× distinto entre plataformas | `referencias/flujo-video.md` |
@@ -82,3 +82,31 @@ al principio, así que en puntos absolutos toda escena temprana parecería mala.
   `forma` de la promesa y por plataforma.
 - **Vistas por día de vida**: toda comparación de vistas trae la columna por día (una pieza de 2 días no se compara en
   crudo con una de 10). Los umbrales de AN1–AN14 no cambiaron.
+
+## Vínculo con evidencia, AN7 por plataforma y /video-3d (2026-12-11, m863)
+
+La segunda medición (262 publicaciones) dejó 7 vínculos automáticos equivocados y 19 pendientes, y AN7 dio 14 avisos, los
+14 falsos. Lo que cambió:
+
+- **`vincular` nunca liga solo por duración y fecha.** Pide evidencia: el título comparte al menos una palabra de
+  contenido con la pieza, o es el comienzo de un bloque de su `caption.md` (los primeros 40 caracteres llanos). Sin eso
+  queda `pendiente` y su candidata dice «solo por duración y fecha».
+- **El `caption.md` de la entrega decide.** Un título que sale del caption de UNA sola pieza candidata es de esa pieza,
+  aunque otra de la misma duración y del mismo día puntúe parecido; y alarga la ventana de las piezas sueltas a 45 días
+  (una subida tardía o una segunda subida en Facebook).
+- **Ventana de las piezas que no son de serie: −1 a +14 días** (eran 6: las historias se publican hasta dos semanas
+  después de entregadas). Los días restan hasta el sexto; de ahí al 14 ya no restan más.
+- La frase fija «La Parte 1 está fijada en mi perfil» no cuenta como el número de la parte.
+- **AN7** compara cada título con el bloque de su plataforma (cada una lleva un caption distinto por diseño). YouTube
+  muestra el título entero, así que tiene que estar completo; las demás, el comienzo. Un título parecido pero no igual
+  dice qué palabra cambió («dinerovideo», debía decir «dinero»).
+- **`rendimiento --por modo3d|estilo3d|formato3d`**: las piezas de `/video-3d` por saga (`maqueta`, `pueblo`, `relieve`,
+  `express`), por estilo dominante y por formato (una etiqueta leída del tema: por qué · debajo de · antes y ahora ·
+  recorrido · qué pasaría si · el día que · mapa de un dato · pueblo de 100 · noticia · otro).
+- **`alinear`** lee la cámara y los eventos de los tramos de la maqueta («resaltar ×3 · 2 claves de cámara») y, si lo
+  publicado dura distinto de lo entregado, usa `sesiones/video3d-<slug>/_version_larga/` o avisa; el diagnóstico no saca
+  AN3 ni AN4 de las escenas de otra versión.
+
+Probado contra la medición del 2026-12-11 ya revisada a mano: 253 vínculos automáticos, todos correctos, y 1 pendiente
+(el Short titulado con una fecha). Prueba: `scripts/pruebas/metricas_vinculo_caption.py`.
+

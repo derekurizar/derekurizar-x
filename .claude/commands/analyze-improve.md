@@ -22,6 +22,10 @@ las plataformas, no aceptes avisos, no descargues archivos y no escribas contras
      video con la curva por segundo) → YouTube (lista → «visto» y tiempo medio) → Facebook (tabla) → Instagram
      (tarjetas → API de medios). Cada captura sale por el textarea + `cmd+a cmd+c` + `pbpaste >
      sesiones/_analisis/<hoy>/captura_<plataforma>.json`, y se comprueba que el JSON se lea.
+   - **Una plataforma a la vez, en la pestaña visible, y volcada antes de pasar a la siguiente** (la guía dice por qué).
+     Antes de lanzar el bucle de una plataforma, lee UNA publicación y comprueba que cada campo sale (los rótulos de los
+     Studios cambian): seguidores y tiempo medio en TikTok, «se quedaron viendo» en YouTube, las once columnas en
+     Facebook, guardados y compartidos en Instagram.
    - Si una plataforma pide iniciar sesión o cambió su página y el fragmento no encuentra datos tras 2 intentos,
      sáltala, dilo en el reporte y propón el arreglo del fragmento como mejora (archivo
      `referencias/analisis/captura.md`).
@@ -31,7 +35,7 @@ las plataformas, no aceptes avisos, no descargues archivos y no escribas contras
 3. **REGISTRO Y VÍNCULO**
    - `python3 scripts/metricas.py importar sesiones/_analisis/<hoy>/captura_*.json`
    - `python3 scripts/metricas.py vincular`. Por cada `PENDIENTE`, decide con el título, la fecha, la duración y los
-     candidatos que imprime: `vincular --fijar <pub> <flujo>:<id>` o `vincular --ajena <pub>` (lo que no salió del
+     candidatos que imprime: `vincular --fijar <pub> <flujo>:<id>` (admite varios pares seguidos) o `vincular --ajena <pub>` (lo que no salió del
      framework). Una segunda subida de la misma pieza se liga a la misma pieza. Termina con 0 pendientes.
 4. **DIAGNÓSTICO**
    - `python3 scripts/metricas.py diagnostico --desde <desde> --mejoras sesiones/_analisis/<hoy>/mejoras.json`.

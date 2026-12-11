@@ -19,11 +19,14 @@ Subcomandos:
                                   comments, shares, saves, follows, avg_s, completion, viewed_pct, views_3s, views_1m,
                                   distribucion, trafico, hold {1,2,3,5,10,15,30,60}}}; la misma fecha reemplaza su snapshot.
                                   Solo este script escribe memoria/metricas.json.
-  vincular [--fijar PUB FLUJO:ID] [--ajena PUB] [--dry-run]
+  vincular [--fijar PUB FLUJO:ID]… [--ajena PUB] [--dry-run]
                                   liga cada publicación a una pieza de los registros (videos, historias, sabias,
-                                  explicaciones, congreso, videos3d y el histórico de noticias) por fecha (−1…+6 días), duración (±6 s) y
-                                  palabras del título; lo anterior al primer registro queda «ajena»; lo dudoso, «pendiente»
-                                  (la sesión lo fija). Cada PARTE entregada de una serie (memoria/series.json) es una pieza
+                                  explicaciones, congreso, videos3d y el histórico de noticias) por fecha (−1…+14 días), duración (±6 s),
+                                  palabras del título y el caption.md de la entrega: un título que es el comienzo de un bloque
+                                  de ese caption decide la pieza y alarga la ventana a 45 días (una subida tardía o repetida).
+                                  Nunca liga solo por duración y fecha: sin una palabra en común ni caption queda «pendiente»
+                                  (m863). Lo anterior al primer registro queda «ajena»; lo dudoso, «pendiente» (la sesión lo
+                                  fija; --fijar se puede repetir y, si un par está mal, no escribe ninguno). Cada PARTE entregada de una serie (memoria/series.json) es una pieza
                                   «serie:<serie>-parte-N» y cada largo de memoria/youtube.json, «youtube:youtube-<serie>»:
                                   ventana de −1…+45 días; «Parte N» en el título decide la parte (otra parte queda
                                   descartada) y, sin eso, la duración; dos publicaciones de una plataforma que casan con la
@@ -33,22 +36,28 @@ Subcomandos:
                                   del guion.json entregado): retención al entrar y salir de cada escena y puntos perdidos por
                                   segundo. PIEZA = slug, id o «flujo:id». /video-3d: escenas de su guion.json con los cortes
                                   de tiempos.json (entrega o TRABAJO) o de las palabras de maqueta.json, y los eventos y
-                                  claves de cámara de cada una; un largo de YouTube, por capítulos.
+                                  claves de cámara de cada una (`tramos[]`); un largo de YouTube, por capítulos. Si lo publicado
+                                  dura distinto de lo entregado (> 6 s), usa la versión que se subió
+                                  (sesiones/video3d-<slug>/_version_larga/) o lo avisa: las escenas no son las de ese video.
   diagnostico [--desde F] [--mejoras SALIDA] [--json]
                                   detectores AN1–AN12 (abajo) sobre las piezas vinculadas; --mejoras escribe el borrador
                                   {flujo: analisis, pieza, mejoras[]} para memoria.py --mejoras (la sesión lo edita antes).
-  rendimiento [--por familia|visual|cierre|animacion|flujo|duracion|promesa|plataforma|parte|estilo_fb] [--md]
+  rendimiento [--por familia|visual|cierre|animacion|flujo|duracion|promesa|plataforma|parte|estilo_fb|modo3d|estilo3d|formato3d] [--md]
                                   mediana del hold a 3 s y del tiempo medio (TikTok, y YouTube «visto») por categoría, con
                                   las vistas acumuladas y las vistas por día de vida (vistas ÷ días entre la publicación y
                                   la captura, mínimo 1: lo que compara una pieza de 2 días con una de 10); duracion = tramos
                                   < 35 s · 35–70 · 70–120 · > 120; promesa = la `forma` de la promesa; plataforma = cada
-                                  publicación en la suya; parte = el paso de una parte de serie a la siguiente;
+                                  publicación en la suya; parte = el paso de una parte de serie a la siguiente; modo3d,
+                                  estilo3d y formato3d = solo /video-3d (la saga, el estilo dominante y el formato leído
+                                  de su tema: por qué · debajo de · antes y ahora · recorrido…);
                                   video.py, historia.py, explica.py y video3d.py leen lineas_rendimiento() para el digesto.
   --check                         M17: el esquema de memoria/metricas.json (también lo corre validate.py).
 
 Detectores (cada uno nombra el archivo del framework que implica):
   AN1 hold a 3 s bajo la línea base del canal (gancho)           AN7 título publicado con palabras que no están en
   AN2 más de 25 % se va en el primer segundo (cuadro 0)              caption.md ni en el guion (erratas, caption a mano)
+      (el título se compara con el bloque de SU plataforma; también un título que es una fecha y dos
+      publicaciones de una plataforma ligadas a la misma parte de serie)
   AN3 la escena de la promesa pierde > 1.5× la mediana           AN8 familia de gancho con hold < 0.8× la mediana
   AN4 una escena pierde > 2× la mediana del video (ritmo,        AN9 cuántos llegan al cierre y seguidores por 1,000 vistas
       animación o tarjeta)                                        AN10 tiempo medio / duración muy distinto entre plataformas
@@ -92,7 +101,10 @@ ALIAS_TRAFICO = {"para_ti": "para_ti", "for_you": "para_ti", "buscar": "buscar",
                  "busqueda_de_youtube": "busqueda_youtube", "videos_sugeridos": "sugeridos",
                  "funciones_de_navegacion": "navegacion", "fuentes_externas": "externas", "feed_de_shorts": "shorts",
                  "listas_de_reproduccion": "listas", "paginas_del_canal": "canal", "acceso_directo_o_desconocido": "directo",
-                 "pantallas_finales": "pantallas_finales", "tarjetas_y_anotaciones": "tarjetas"}
+                 "pantallas_finales": "pantallas_finales", "tarjetas_y_anotaciones": "tarjetas",
+                 # los nombres de YouTube Studio desde su analítica nueva (hub_reach, 2026-12-11; m863)
+                 "funciones_de_exploracion": "navegacion", "paginas_de_canal": "canal", "directa_o_desconocida": "directo",
+                 "sitios_o_aplicaciones_externos": "externas", "externa": "externas", "notificaciones": "notificaciones"}
 TRANSICION = 0.3   # = video.TRANSICION (sin importar video.py: este script no depende del motor de video)
 # registro → (archivo, clave de la lista, flujo, campo de la ruta)
 REGISTROS = (("videos.json", "videos", "video", "ruta_video"), ("historias.json", "historias", "historia", "ruta"),
@@ -100,7 +112,11 @@ REGISTROS = (("videos.json", "videos", "video", "ruta_video"), ("historias.json"
              ("sabias.json", "sabias", "sabias", "ruta"), ("explicaciones.json", "explicaciones", "explica", "ruta"),
              ("congreso.json", "congreso", "congreso", "ruta"), ("videos3d.json", "videos3d", "video3d", "ruta"),
              ("express_historia.json", "express_historia", "express_historia", "ruta"))
-VENTANA_DIAS = (-1, 6)       # publicada entre un día antes y seis después del registro
+# publicada entre un día antes y dos semanas después del registro. Eran 6 días (2026-11-03) y el 2026-12-11 las historias
+# publicadas 7–11 días después de entregadas quedaron sin su pieza de candidata y se ligaron solas, por duración, a una
+# parte de serie (m863). Cada día de distancia resta 0.4, como antes, hasta el piso de los 6 días: de ahí a los 14 la
+# fecha ya no resta más (la pieza sigue siendo candidata y deciden la duración, las palabras y el caption)
+VENTANA_DIAS, PESO_DIA, PISO_DIAS = (-1, 14), 0.4, 6
 # Las partes de /serie (memoria/series.json → una pieza por parte entregada, flujo «serie», id <serie>-parte-N: el mismo
 # que usa /agenda) y los largos de /youtube-long (memoria/youtube.json, flujo «youtube») se publican días o semanas
 # después de su registro (la parte N sale cuando la N+1 tiene el guion aprobado), y series.json no guarda la fecha de
@@ -112,6 +128,12 @@ TOLERANCIA_LARGO = 12.0      # un largo de YouTube solo casa con una publicació
 # rendimiento --por duracion; 2026-12-05: las partes de serie llegan a 6 min (no van a YouTube) y el largo pasa de 8
 TRAMOS_DURACION = ("< 35 s", "35–70 s", "70–120 s", "120–180 s", "180–360 s", "> 360 s")
 UMBRAL_AUTO, MARGEN_AUTO = 2.0, 1.0   # puntaje mínimo para vincular solo y ventaja sobre el segundo candidato
+# El título publicado es el comienzo del bloque de su plataforma en el caption.md de la entrega (TikTok y Facebook muestran el
+# caption entero; Instagram, su primera línea; YouTube, el título): si sus primeros CAPTION_PREFIJO caracteres llanos están
+# en caption.md, la pieza es esa (m863). Con menos de CAPTION_MIN caracteres no dice nada
+CAPTION_MIN, CAPTION_PREFIJO, CAPTION_PUNTOS = 15, 40, 4.0
+RE_TITULO_FECHA = re.compile(r"^\s*(\d{1,2}\s+\w+\.?\s+\d{4}|\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{2,4})\s*$")   # «13 November 2026»
+DIM_3D = ("modo3d", "estilo3d", "formato3d")   # rendimiento: las dimensiones propias de /video-3d (m863)
 STOP = set("de del la el los las en y a o que un una al lo se es su sus por para con como mas hoy datos dato video "
            "guatemala guatemalteco guatemalteca gt shorts fue era".split())
 # archivos del framework por área (lo que cada detector implica)
@@ -160,6 +182,12 @@ def plano(t):
 
 def palabras(t):
     return {w for w in re.findall(r"[a-z0-9ñ]+", plano(t)) if len(w) >= 3 and w not in STOP}
+
+
+def llano(t):
+    """Sin tildes, sin etiquetas y solo letras y cifras separadas por un espacio: lo que se compara entre un título
+    publicado y un caption (los saltos de línea, las comillas y los signos cambian de una plataforma a otra)."""
+    return " ".join(re.findall(r"[a-z0-9ñ]+", plano(re.sub(r"#\S+", " ", str(t or "")))))
 
 
 def fecha_de(t):
@@ -382,12 +410,15 @@ ORDINAL = {"uno": 1, "una": 1, "primera": 1, "dos": 2, "segunda": 2, "tres": 3, 
            "cinco": 5, "quinta": 5, "seis": 6, "sexta": 6, "siete": 7, "septima": 7, "ocho": 8, "octava": 8}
 RE_PARTE = re.compile(r"\b(?:parte|pt\.?)\s*(\d{1,2}|%s)\b" % "|".join(ORDINAL))
 RE_PARTE_DE = re.compile(r"(?<![\d.,/])(\d)\s*(?:/|de)\s*(\d)(?![\d.,/])")
+# la frase fija del caption de toda parte desde la 2 («¿Llegaste por aquí? La Parte 1 está fijada en mi perfil», «Empieza
+# por la Parte 1, fijada en mi perfil»): no dice qué parte es (TikTok y Facebook traen el caption entero como título; m863)
+RE_PARTE_FIJADA = re.compile(r"(?:empieza por |llegaste por aqui\W+)?(?:la )?parte (?:1|uno)\W+(?:esta )?fijada[^.]*")
 
 
 def parte_del_titulo(t, de=None):
     """El número de parte que nombra un título publicado: «Parte 3», «parte tres», «cuarta parte» o, solo si coincide con
     el total de partes `de` de la serie, «3/7» y «3 de 7» (así «1 de 3 niños» no cuenta). → int o None."""
-    t = plano(t)
+    t = RE_PARTE_FIJADA.sub(" ", plano(t))
     m = RE_PARTE.search(t)
     if m:
         return int(m.group(1)) if m.group(1).isdigit() else ORDINAL[m.group(1)]
@@ -399,6 +430,32 @@ def parte_del_titulo(t, de=None):
             if int(m.group(2)) == de and 1 <= int(m.group(1)) <= de:
                 return int(m.group(1))
     return None
+
+
+def caption_llano(p):
+    """El caption.md de la entrega, llano (una vez por pieza)."""
+    if "_cap" not in p:
+        p["_cap"] = llano(caption_de(p))
+    return p["_cap"]
+
+
+def titulo_en_caption(pub, p, texto=None):
+    """¿El título publicado es el comienzo de un bloque del caption.md de la pieza (o de `texto`, ya llano)?"""
+    t = llano(pub.get("titulo"))
+    return len(t) >= CAPTION_MIN and t[:CAPTION_PREFIJO] in (caption_llano(p) if texto is None else texto)
+
+
+def claves_de(p):
+    return p.get("claves") or (palabras(p["slug"]) | palabras(p["tema"]))
+
+
+def evidencia(pub, p):
+    """Lo que permite vincular SIN preguntar: el título sale del caption.md de la pieza o comparte con ella al menos una
+    palabra de contenido. La duración y la fecha solas no bastan: dos piezas de casi la misma duración se confunden
+    (Banco Industrial → una parte de Árbenz 1954; «Sismos en Guatemala» → debajo-del-puente-belice; m863)."""
+    if p["flujo"] == "noticias":   # histórico: un noticiero es el de su día y su título lo dice («Noticias sábado 24…»)
+        return bool(re.search(r"noticia", plano(pub.get("titulo")))) and fecha_de(pub.get("fecha_pub")) == fecha_de(p.get("fecha"))
+    return bool(titulo_en_caption(pub, p) or (palabras(pub.get("titulo")) & claves_de(p)))
 
 
 def pieza_por(clave, ps=None):
@@ -415,16 +472,18 @@ def puntaje(pub, p):
         return -1
     dias = (fp - fr).days
     suelta = p["flujo"] in SUELTAS
-    ventana = VENTANA_SERIE if suelta else VENTANA_DIAS
+    cap = titulo_en_caption(pub, p)   # una segunda subida o una subida tardía (Facebook, tres semanas después) trae el mismo caption
+    ventana = VENTANA_SERIE if (suelta or cap) else VENTANA_DIAS
     if not ventana[0] <= dias <= ventana[1]:
         return -1
-    s = 0.5 if suelta else 1.0 - 0.4 * abs(dias)
+    s = 0.5 if suelta else 1.0 - PESO_DIA * min(abs(dias), PISO_DIAS)
+    s += CAPTION_PUNTOS if cap else 0.0
     if pub.get("duracion_s") and p.get("duracion_s"):
         dd = abs(pub["duracion_s"] - p["duracion_s"])
         if p["flujo"] == "youtube" and dd > TOLERANCIA_LARGO:   # un corto (una parte, un teaser) nunca es el largo
             return -1
         s += 2.0 if dd <= 2.5 else 1.0 if dd <= TOLERANCIA_DUR else -2.0
-    comunes = palabras(pub.get("titulo")) & (p.get("claves") or (palabras(p["slug"]) | palabras(p["tema"])))
+    comunes = palabras(pub.get("titulo")) & claves_de(p)
     s += 1.5 * len(comunes)
     # el número de parte del título: dos partes de la misma serie duran casi lo mismo y pueden salir el mismo día; lo
     # único que las distingue es «Parte N» (y, si el título no lo dice, la duración: un empate queda «pendiente»)
@@ -446,13 +505,15 @@ def cmd_vincular(a):
     ps = piezas()
     por_id = {x["id"]: x for x in M["publicaciones"]}
     if a.fijar:
-        pub, clave = a.fijar
-        p = pieza_por(clave, ps)
-        if pub not in por_id or not p:
-            print("ERROR: --fijar: publicación %r o pieza %r desconocida" % (pub, clave), file=sys.stderr)
-            return 2
-        por_id[pub].update(pieza={"flujo": p["flujo"], "id": p["id"], "slug": p["slug"]}, vinculo="manual")
-        print("%s → %s:%s (manual)" % (pub, p["flujo"], p["id"]))
+        pares = [a.fijar] if isinstance(a.fijar[0], str) else a.fijar   # --fijar PUB FLUJO:ID, una o varias veces (m863)
+        for pub, clave in pares:   # primero todos se comprueban: un par malo no deja la mitad escrita
+            if pub not in por_id or not pieza_por(clave, ps):
+                print("ERROR: --fijar: publicación %r o pieza %r desconocida" % (pub, clave), file=sys.stderr)
+                return 2
+        for pub, clave in pares:
+            p = pieza_por(clave, ps)
+            por_id[pub].update(pieza={"flujo": p["flujo"], "id": p["id"], "slug": p["slug"]}, vinculo="manual")
+            print("%s → %s:%s (manual)" % (pub, p["flujo"], p["id"]))
     elif a.ajena:
         if a.ajena not in por_id:
             print("ERROR: --ajena: publicación %r desconocida" % a.ajena, file=sys.stderr)
@@ -471,11 +532,17 @@ def cmd_vincular(a):
             orden = sorted(((puntaje(x, p), p) for p in ps), key=lambda t: -t[0])
             mejor = orden[0] if orden else (-1, None)
             seg = orden[1][0] if len(orden) > 1 else -1
-            if mejor[0] >= UMBRAL_AUTO and mejor[0] - seg >= MARGEN_AUTO:
+            # el caption decide: si el título sale del caption.md de UNA sola pieza candidata, es esa, aunque otra de la
+            # misma duración y del mismo día le pise los talones en puntaje
+            con_caption = [p for s, p in orden if s >= 0 and titulo_en_caption(x, p)]
+            if len(con_caption) == 1 and mejor[1] is con_caption[0] and mejor[0] >= UMBRAL_AUTO:
+                seg = mejor[0] - MARGEN_AUTO
+            if mejor[0] >= UMBRAL_AUTO and mejor[0] - seg >= MARGEN_AUTO and evidencia(x, mejor[1]):
                 p = mejor[1]
                 x.update(pieza={"flujo": p["flujo"], "id": p["id"], "slug": p["slug"]}, vinculo="auto")
             else:
-                cand = ["%s:%s (%.1f)" % (p["flujo"], p["id"], s) for s, p in orden[:3] if s >= 0]
+                cand = ["%s:%s (%.1f%s)" % (p["flujo"], p["id"], s, "" if evidencia(x, p) else ", solo por duración y fecha")
+                        for s, p in orden[:3] if s >= 0]
                 x.update(pieza=None, vinculo="pendiente", candidatos=cand)
         # una parte de serie tiene UNA publicación por plataforma: si dos casan solas con la misma parte y su título no
         # dice «Parte N», lo más probable es que una sea la parte vecina (duran casi lo mismo): las dos quedan pendientes
@@ -504,18 +571,30 @@ def cmd_vincular(a):
 
 
 # ---------- alineación ----------
-def escenas_3d(p):
-    """/video-3d (m194): las escenas del guion entregado con sus segundos reales. Los cortes salen de `tiempos.json` (el
+def version_publicada(p, dur_pub):
+    """Si lo publicado dura distinto de lo entregado (más de TOLERANCIA_DUR) y el TRABAJO guarda la otra versión
+    (`sesiones/video3d-<slug>/_version_larga/`: lo que había antes de recortar con `aplicar --eliminar`) con esa duración,
+    su carpeta: las escenas y los segundos de lo que de verdad se subió. Si no, None."""
+    if p.get("flujo") != "video3d" or not dur_pub or not p.get("duracion_s") or abs(dur_pub - p["duracion_s"]) <= TOLERANCIA_DUR:
+        return None
+    c = "sesiones/video3d-%s/_version_larga" % p["slug"]
+    maq = leer(os.path.join(RAIZ, c, "maqueta.json")) or {}
+    return c if maq.get("duracion_s") and abs(float(maq["duracion_s"]) - dur_pub) <= TOLERANCIA_DUR else None
+
+
+def escenas_3d(p, ruta=None):
+    """/video-3d (m194): las escenas del guion entregado (o de `ruta`, otra versión) con sus segundos reales. Los cortes salen de `tiempos.json` (el
     de la entrega o el del TRABAJO, si es de la voz real y dura lo que la maqueta) o, si no hay, de las palabras de
     `maqueta.json` (`capa.palabras`, repartidas por escena con las palabras de su `texto`); sin eso, por caracteres
     (estimado). `en_3d` dice qué pasa en la escena: los eventos y cuántas claves de cámara caen en ella."""
-    ruta = p["ruta"] or ""
+    otra = bool(ruta)
+    ruta = ruta or p["ruta"] or ""
     guion = leer(os.path.join(RAIZ, ruta, "guion.json")) or {}
     maq = leer(os.path.join(RAIZ, ruta, "maqueta.json")) or {}
     esc = [e for e in guion.get("escenas") or [] if isinstance(e, dict)]
     total = float(maq.get("duracion_s") or guion.get("duracion_s") or p.get("duracion_s") or 0)
     cortes, fuente = None, None
-    for c in (os.path.join(ruta, "tiempos.json"), "sesiones/video3d-%s/tiempos.json" % p["slug"]):
+    for c in (os.path.join(ruta, "tiempos.json"),) + (() if otra else ("sesiones/video3d-%s/tiempos.json" % p["slug"],)):
         T = leer(os.path.join(RAIZ, c)) or {}
         if T.get("real") and len(T.get("escenas") or []) == len(esc) and abs(float(T.get("total_s") or 0) - total) < 0.5:
             cortes, fuente = [(float(x["off"]), float(x["off"]) + float(x["dur"])) for x in T["escenas"]], c
@@ -537,11 +616,17 @@ def escenas_3d(p):
             fuente = os.path.join(ruta, "guion.json") + " (estimado por caracteres)"
         cortes = list(zip(ini, ini[1:] + [total]))
     out = []
+    # la cámara y los eventos viven en cada tramo de la maqueta (`tramos[].camara`, con `t` en segundos del video); las
+    # maquetas de un solo mundo los traían arriba
+    tramos = [t for t in maq.get("tramos") or [] if isinstance(t, dict)]
+    evs = [v for src in [maq] + tramos for v in src.get("eventos") or [] if isinstance(v, dict)]
+    cam = [c for src in [maq] + tramos for c in src.get("camara") or [] if isinstance(c, dict)]
     for k, (e, (t0, t1)) in enumerate(zip(esc, cortes or []), 1):
         tit = e.get("titular") if isinstance(e.get("titular"), dict) else {}
         cif = next((c for c in e.get("cifras") or [] if isinstance(c, dict)), {})
-        eventos = [str(v.get("tipo")) for v in maq.get("eventos") or [] if t0 <= float(v.get("t") or 0) < t1]
-        claves = sum(1 for c in maq.get("camara") or [] if t0 <= float(c.get("t") or 0) < t1)
+        tipos = [str(v.get("tipo")) for v in sorted(evs, key=lambda v: float(v.get("t") or 0)) if t0 <= float(v.get("t") or 0) < t1]
+        eventos = ["%s ×%d" % (t, tipos.count(t)) if tipos.count(t) > 1 else t for t in dict.fromkeys(tipos)]   # «resaltar ×3»
+        claves = sum(1 for c in cam if t0 <= float(c.get("t") or 0) < t1)
         out.append({"n": int(e.get("n") or k), "tipo": e.get("tipo") or "toma", "t0": round(t0, 2), "t1": round(t1, 2),
                     "pantalla": str(tit.get("texto") or " ".join(filter(None, (cif.get("valor"), cif.get("rotulo")))))[:60],
                     "voz": re.sub(r"\s+", " ", str(e.get("texto") or ""))[:90], "animacion": None, "mecanismo": None,
@@ -549,13 +634,14 @@ def escenas_3d(p):
     return out, fuente, guion
 
 
-def escenas_de(p):
+def escenas_de(p, dur_pub=None):
     """[{n, tipo, t0, t1, pantalla, voz, animacion, mecanismo}] de la pieza: escenas.json de la sesión si existe (tiempos
-    medidos), si no el guion.json entregado (dur estimada)."""
+    medidos), si no el guion.json entregado (dur estimada). Con `dur_pub` (lo que dura la publicación), /video-3d usa la
+    versión que de verdad se subió si no es la entregada (`version_publicada`)."""
     reg = p["reg"]
     cand = []
     if p["flujo"] == "video3d":
-        return escenas_3d(p)
+        return escenas_3d(p, version_publicada(p, dur_pub))
     if p["flujo"] == "serie":   # el TRABAJO de la parte lo guarda el serie.json de la entrega
         S = leer(os.path.join(RAIZ, reg.get("carpeta") or os.path.dirname(p["ruta"] or ""), "serie.json")) or {}
         t_ = next((x.get("trabajo") for x in S.get("partes") or [] if x.get("n") == p.get("parte")), None)
@@ -613,8 +699,18 @@ def ret(curva, t):
     return curva[i] + (curva[i + 1] - curva[i]) * (t - i)
 
 
-def alinear(p, curva):
-    esc, fuente, guion = escenas_de(p)
+def aviso_duracion(p, pub):
+    """Lo publicado no dura lo que la entrega: las escenas alineadas no son las de ese video (None si casan o si
+    /video-3d guarda la versión publicada)."""
+    dp, de = (pub or {}).get("duracion_s"), p.get("duracion_s")
+    if not dp or not de or abs(dp - de) <= TOLERANCIA_DUR or version_publicada(p, dp):
+        return None
+    return ("la publicación dura %.0f s y la entrega %.0f s: se subió otra versión y los segundos de las escenas no son "
+            "los de ese video" % (dp, de))
+
+
+def alinear(p, curva, dur_pub=None):
+    esc, fuente, guion = escenas_de(p, dur_pub)
     filas = []
     for e in esc:
         r0, r1 = ret(curva, e["t0"]), ret(curva, e["t1"])
@@ -667,11 +763,15 @@ def cmd_alinear(a):
             p["flujo"], p["id"], " en %s" % a.plataforma if a.plataforma else ""), file=sys.stderr)
         return 1
     pub = max(pubs, key=lambda x: ultimo(x).get("views") or 0)
-    filas, fuente, _ = alinear(p, pub["curva"])
+    filas, fuente, _ = alinear(p, pub["curva"], pub.get("duracion_s"))
+    aviso = aviso_duracion(p, pub)
     if a.json:
-        print(json.dumps({"pieza": p["id"], "publicacion": pub["id"], "fuente": fuente, "escenas": filas}, ensure_ascii=False, indent=2))
+        print(json.dumps(dict({"pieza": p["id"], "publicacion": pub["id"], "fuente": fuente, "escenas": filas}, **({"aviso": aviso} if aviso else {})),
+                         ensure_ascii=False, indent=2))
         return 0
     print("%s:%s · %s · %s vistas · escenas de %s" % (p["flujo"], p["id"], pub["id"], int(ultimo(pub).get("views") or 0), fuente))
+    if aviso:
+        print("AVISO " + aviso)
     tasas = [f["tasa"] for f in filas[1:]] or [0]
     med = statistics.median(tasas)
     for f in filas:
@@ -691,6 +791,19 @@ def mediana(xs):
 def caption_de(p):
     ruta = os.path.join(RAIZ, p["ruta"] or "", "caption.md")
     return open(ruta, encoding="utf-8").read() if p["ruta"] and os.path.exists(ruta) else ""
+
+
+def bloques_caption(cap):
+    """caption.md → {plataforma: el texto de su bloque} («## TikTok», «## Instagram Reels (…)», «## Facebook Reels (…)»,
+    «## YouTube Shorts»). Un caption sin bloques (los de octubre) → {}: se compara con el archivo entero."""
+    out, actual = {}, None
+    for l in (cap or "").splitlines():
+        m = re.match(r"^##\s+(.*)", l)
+        if m:
+            actual = next((pl for pl in PLATAFORMAS if pl in plano(m.group(1))), None)
+        elif actual and not l.startswith("```"):
+            out[actual] = out.get(actual, "") + l + "\n"
+    return out
 
 
 def textos_guion(guion):
@@ -746,7 +859,9 @@ def diagnosticar(M, desde=None):
             H.append(hallazgo("AN2", "cuadro0", pid, "se va el %.0f%% en el primer segundo (mediana del canal %.0f%%)" % (
                 (1 - h["1"]) * 100, (1 - (base1 or 0)) * 100),
                 propuesta="Cuadro 0 con imagen reconocible (foto u objeto) y movimiento; la cifra sola sobre fondo oscuro no frena."))
-        filas, fuente, guion = alinear(p, x["curva"]) if x and x.get("curva") else ([], None, {})
+        filas, fuente, guion = alinear(p, x["curva"], x.get("duracion_s")) if x and x.get("curva") else ([], None, {})
+        if x and aviso_duracion(p, x):   # las escenas son de otra versión: AN3 y AN4 señalarían la escena equivocada
+            filas = []
         if len(filas) >= 3:
             tasas = [f["tasa"] for f in filas[1:] if f["r0"] >= 0.05]   # el final plano (casi nadie) no cuenta
             med = max(statistics.median(tasas) if tasas else 0, TASA_MINIMA)
@@ -795,42 +910,54 @@ def diagnosticar(M, desde=None):
                                   "(por día de vida: %s en %s días frente a %s)" % (
                     pl, v, med_pl, pl, por_dia(vistas_dia(pb)), dias_de_vida(pb) or "—", por_dia(med_plat_dia.get(pl))), propuesta="Revisar en %s si está restringido (edad, alcohol, reclamo de música), si falta "
                                                    "una pregunta obligatoria (YouTube: «hecho para niños») o si la subida falló." % pl))
-        # AN7 caption: ¿se usó caption.md? ¿hay erratas?
+        # AN7 caption: ¿se usó el caption de ESA plataforma? ¿hay erratas? Cada plataforma lleva su propio bloque en
+        # caption.md (m863): comparar los títulos entre plataformas dio 14 avisos falsos de 14 el 2026-12-11
         cap = caption_de(p)
-        if cap:
-            g_ = guion or (leer(os.path.join(RAIZ, p["ruta"], "guion.json")) or {})
+        if cap or p["flujo"] == "youtube":
+            g_ = guion or (leer(os.path.join(RAIZ, p["ruta"] or "", "guion.json")) or {})
+            bloques = bloques_caption(cap)
+            todo = llano(cap)
             conocido = palabras(cap) | palabras(textos_guion(g_)) | palabras(p["tema"]) | palabras(p["slug"])
-            lineas_cap = [plano(l) for l in cap.splitlines() if len(l.strip()) > 20]
-            a_mano, erratas = [], []
+            lineas_cap = [l.strip() for l in cap.splitlines() if len(l.strip()) > 20] + ([p["reg"]["titulo"]] if p["reg"].get("titulo") else [])
+            a_mano, erratas, fechas = [], [], []
             for pl, pb in sorted(r["pubs"].items()):
-                tit = re.sub(r"#\S+", " ", pb.get("titulo") or "").strip()
+                crudo = re.sub(r"#\S+", " ", pb.get("titulo") or "").strip()
+                tit = llano(crudo)
                 if not tit:
                     continue
-                if max((difflib.SequenceMatcher(None, plano(tit), l).ratio() for l in lineas_cap), default=0) < 0.6:
+                if RE_TITULO_FECHA.match(crudo):   # «13 November 2026»: el nombre que la plataforma le puso al archivo
+                    fechas.append("%s «%s»" % (pl, crudo))
+                    continue
+                propio = llano(bloques.get(pl)) or todo
+                # YouTube muestra el título entero (una línea): tiene que estar completo; las demás, el comienzo del caption
+                entero = pl == "youtube" and len(tit) <= 110
+                if (tit in propio or tit in todo) if entero else (len(tit) >= CAPTION_MIN and (tit[:CAPTION_PREFIJO] in propio or tit[:CAPTION_PREFIJO] in todo)):
+                    continue   # copiado tal cual (de su bloque o del de otra plataforma): ni a mano ni con erratas
+                mejor = max(lineas_cap, key=lambda l: difflib.SequenceMatcher(None, plano(crudo), plano(l)).ratio(), default="")
+                parecido = difflib.SequenceMatcher(None, plano(crudo), plano(mejor)).ratio() if mejor else 0
+                if parecido < 0.6:
                     a_mano.append(pl)
-                for w in sorted(palabras(tit) - conocido):
+                else:   # casi el del caption: las palabras que cambian («dinerovideo» por «dinero»)
+                    w1, w2 = tit.split(), llano(mejor).split()
+                    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, w1, w2).get_opcodes():
+                        if op == "replace" and i2 - i1 <= 2 and j2 - j1 <= 2 and any(w not in conocido for w in w1[i1:i2]):
+                            erratas.append("%s «%s» (debía decir «%s»)" % (pl, " ".join(w1[i1:i2]), " ".join(w2[j1:j2])))
+                for w in sorted(palabras(crudo) - conocido):
                     cerca = difflib.get_close_matches(w, conocido, n=1, cutoff=0.88)
                     if cerca and not w.isdigit():
                         erratas.append("%s «%s» (¿«%s»?)" % (pl, w, cerca[0]))
-            # una palabra que cambia entre plataformas en el mismo lugar del título (el autocorrector de una app)
-            tits = {pl: [w for w in re.findall(r"[a-z0-9ñ]+", plano(re.sub(r"#\S+", " ", pb.get("titulo") or "")))]
-                    for pl, pb in r["pubs"].items()}
-            for pl, ws in sorted(tits.items()):
-                for otro, ws2 in tits.items():
-                    f1, f2 = fecha_de(r["pubs"][pl].get("fecha_pub")), fecha_de(r["pubs"][otro].get("fecha_pub"))
-                    if otro == pl or (f1 and f2 and abs((f1 - f2).days) > 2):   # otra subida de la misma pieza, otro título
-                        continue
-                    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, ws, ws2).get_opcodes():
-                        if op == "replace" and i2 - i1 == 1 and j2 - j1 in (1, 2) and ws[i1] not in conocido and ws2[j2 - 1] in conocido:
-                            erratas.append("%s «%s» (en %s: «%s»)" % (pl, ws[i1], otro, " ".join(ws2[j1:j2])))
             erratas = sorted(set(erratas))
+            ruta_cap = (p["ruta"] or "") + "/caption.md"
+            if fechas:
+                H.append(hallazgo("AN7", "caption", pid, "el título publicado es una fecha, no el de caption.md: " + ", ".join(fechas), archivo=ruta_cap,
+                                  propuesta="Cambiar el título en la plataforma por el del bloque de caption.md (quedó el nombre del archivo)."))
             if erratas:
                 H.append(hallazgo("AN7", "caption", pid, "posibles erratas en el título publicado: " + ", ".join(erratas),
-                                  archivo=(p["ruta"] + "/caption.md"),
+                                  archivo=ruta_cap,
                                   propuesta="Corregir el título en la plataforma (el autocorrector cambió una palabra)."))
             if a_mano:
                 H.append(hallazgo("AN7", "caption", pid, "título escrito a mano, no el de caption.md, en: %s" % ", ".join(a_mano),
-                                  archivo=(p["ruta"] + "/caption.md"),
+                                  archivo=ruta_cap,
                                   propuesta="Publicar con el caption de caption.md (lleva las palabras que la gente busca y la "
                                             "pregunta que abre el video)."))
         # AN10 tiempo medio por plataforma
@@ -843,6 +970,19 @@ def diagnosticar(M, desde=None):
         if len(rel_) >= 2 and min(rel_.values()) > 0 and max(rel_.values()) / min(rel_.values()) >= 2.5:
             H.append(hallazgo("AN10", "duracion", pid, "tiempo medio / duración: " + ", ".join("%s %.0f%%" % (k, v * 100) for k, v in sorted(rel_.items())),
                               propuesta="El mismo corte no sirve en todas: duración por plataforma."))
+    # AN7 dos publicaciones de una plataforma ligadas a la MISMA parte de una serie: o una es otra parte con el número
+    # mal puesto, o la parte se subió dos veces (m863: dos Shorts con «(5/6)»)
+    dobles = {}
+    for x in M["publicaciones"]:
+        pz = x.get("pieza") or {}
+        if pz.get("flujo") == "serie" and x.get("vinculo") in ("auto", "manual") and not (desde and (x.get("fecha_pub") or "") < desde):
+            dobles.setdefault((pz["id"], x["plataforma"]), []).append(x)
+    for (sid, pl), xs in sorted(dobles.items()):
+        if len(xs) > 1:
+            H.append(hallazgo("AN7", "caption", "serie:%s" % sid, "%s: %d publicaciones ligadas a esta parte (%s)" % (
+                pl, len(xs), " · ".join("%s «%s»" % ((x.get("fecha_pub") or "")[:10], (x.get("titulo") or "")[:40]) for x in xs)),
+                archivo="referencias/analisis/publicacion.md",
+                propuesta="Revisar en la plataforma: si una es otra parte, corregir su número; si es la misma dos veces, dejar una."))
     # AN13 nadie lo envía: compartidos por 1,000 vistas frente a la mediana del canal en esa plataforma (Instagram dice
     # que los envíos por alcance son una de sus tres señales de Reels; referencias/analisis/investigacion.md §4)
     for pl in ("instagram", "tiktok", "facebook"):
@@ -927,8 +1067,30 @@ def cmd_diagnostico(a):
 
 
 # ---------- rendimiento (lo leen los digestos) ----------
+def formato_3d(reg):
+    """El formato de un /video-3d, leído de su modo y de cómo está dicho su tema (es una etiqueta para comparar, no un
+    campo del guion): pueblo de 100 · mapa de un dato · noticia · qué pasaría si · por qué · debajo de · antes y ahora ·
+    el día que · recorrido (de un lugar a otro, o un mecanismo por dentro) · otro."""
+    modo = {"pueblo": "pueblo de 100", "relieve": "mapa de un dato", "express": "noticia", "hipotesis": "qué pasaría si"}.get(reg.get("modo"))
+    if modo:
+        return modo
+    t = plano(reg.get("tema"))
+    for pista, nombre in (("que pasaria", "qué pasaría si"), ("el dia que", "el día que"), ("debajo de", "debajo de"), ("por que", "por qué"),
+                          ("antes y", "antes y ahora"), ("antes de", "antes y ahora"), ("de finca a", "antes y ahora"),
+                          ("ano por ano", "antes y ahora"), ("hasta", "recorrido"), ("por dentro", "recorrido"), ("como funciona", "recorrido"),
+                          ("la ruta", "recorrido")):
+        if pista in t:
+            return nombre
+    return "otro"
+
+
 def categoria(p, por):
     fr = p["frases"]
+    if por in DIM_3D:   # solo /video-3d: su registro guarda el modo (la saga) y el estilo dominante
+        if p["flujo"] != "video3d":
+            return []
+        reg = p.get("reg") or {}
+        return [{"modo3d": reg.get("modo") or "maqueta", "estilo3d": reg.get("estilo"), "formato3d": formato_3d(reg)}[por]]
     if por == "familia":
         return [fr.get("familia") or ("noticia" if p["flujo"] == "noticias" else None)]
     if por == "visual":
@@ -1203,7 +1365,7 @@ def main():
     s.add_argument("capturas", nargs="+")
     s.add_argument("--dry-run", action="store_true")
     s = sub.add_parser("vincular")
-    s.add_argument("--fijar", nargs=2, metavar=("PUB", "FLUJO:ID"))
+    s.add_argument("--fijar", nargs=2, action="append", metavar=("PUB", "FLUJO:ID"), help="se puede repetir")
     s.add_argument("--ajena", metavar="PUB")
     s.add_argument("--dry-run", action="store_true")
     s = sub.add_parser("alinear")
@@ -1216,7 +1378,7 @@ def main():
     s.add_argument("--json", action="store_true")
     s = sub.add_parser("rendimiento")
     s.add_argument("--por", choices=("familia", "visual", "cierre", "animacion", "flujo", "estilo_fb", "parte", "duracion", "promesa",
-                                     "plataforma"), default="familia")
+                                     "plataforma") + DIM_3D, default="familia")
     s.add_argument("--md", action="store_true")
     a = ap.parse_args()
     if a.metricas:
