@@ -16,6 +16,12 @@ no vuelve a buscar una fila de menos de 30 días: la actualiza o añade filas nu
 | Duración por plataforma (AN5, AN10) | No hay ningún estudio independiente de 60–90 s narrativos. Las guías ponen el punto dulce de TikTok en 24–60 s, el de Reels en 25–40 s (Reels admite 90 s; 3 min en beta) y el de Shorts en 30–58 s (Shorts admite hasta 3 min). En Facebook se ve mucho sin sonido. La regla útil: la duración es el tiempo que pide cumplir una promesa | C | [shortimize](https://www.shortimize.com/blog/video-length-sweet-spots-tiktok-reels-shorts), [reap.video](https://reap.video/blog/best-video-length-youtube-shorts-reels-tiktok), [quso.ai](https://quso.ai/blog/social-media-video-length-best-practices) · 2026-11-03 |
 | Caption y búsqueda (AN7) | El 49 % de los usuarios ya usa TikTok como buscador (Adobe). Las guías dicen que pesan las palabras clave en los primeros ≈ 100 caracteres del caption, más que los hashtags, y que también cuentan la voz y el texto en pantalla. Desde abril de 2026, TikTok muestra al creador las palabras de búsqueda asignadas a cada video. Medir con la fuente de tráfico «Buscar» | B (Adobe) / C | [riseatseven](https://riseatseven.com/blog/tiktok-seo-statistics/), [Darkroom](https://www.darkroomagency.com/observatory/tiktok-seo), [ttcalculator](https://ttcalculator.net/guides/growth/tiktok-seo-search-ranking/) · 2026-11-03 |
 | API (captura) | La API pública de TikTok no da tiempo medio ni curva por video; solo TikTok Studio (de ahí la captura con Chrome) | C | [ttcalculator](https://ttcalculator.net/guides/growth/tiktok-analytics-api-creators/) · 2026-11-03 |
+| De los 3 a los 10 s (AN3) | No hay ningún estudio de plataforma sobre ese tramo. Lo que se repite: usar esos segundos para decir qué va a resolver el video en 2–4 oraciones, no contestar la pregunta del gancho antes de los 10 s y volver a enganchar según la duración (a los 15–20 s y 40–45 s en uno de 60 s; a los 20–25 s y 50–60 s en uno de 90 s o más). Las cifras de «interrupción de patrón cada 4 s» no traen método | C | [socialk.it](https://socialk.it/es/blog/tiktok-retention-watch-time-guide) (abril de 2025, sin datos primarios), [ShortsFast](https://shortsfast.com/blog/faceless-shorts-hooks-retention-2026/) · 2026-12-11 |
+| Los últimos segundos (AN4 cierre) | Ninguna fuente mide el efecto de un «sígueme» al final sobre el completado. Lo que se repite: los segundos sin contenido al final bajan el completado («cortar en el pico», terminar en la última palabra que vale) y el llamado va antes del último cuadro, cuando todavía hay gente | C | [cut.pro](https://cut.pro/es/blog/completion-rate-metrica-clave-clip-2026), [megadigital](https://megadigital.ai/en/blog/tiktok-call-to-action/), [socialk.it](https://socialk.it/es/blog/tiktok-retention-watch-time-guide) · 2026-12-11 |
+| Series por partes (`--por parte`) | Sin datos firmes sobre la caída entre partes. Se recomienda una parte por día en días seguidos, lista de reproducción nativa y publicar la parte 2 como respuesta en video a un comentario de la parte 1; los porcentajes que circulan no tienen fuente | C | [hilo de Jeff Bullas](https://www.jeffbullas.com/thread/how-do-you-effectively-plan-and-launch-a-multi-part-video-series-on-tiktok/), [influencers-time](https://www.influencers-time.com/serialized-creator-content-scripting-series-that-earn-repeat/) · 2026-12-11 |
+| Facebook Reels (AN6, AN10) | Meta dice que su sistema predice cuánto tiempo se va a ver un reel, si se verá completo, si se le dará me gusta y si se compartirá por WhatsApp o Messenger; entre las señales están cuántas veces otros lo vieron completo, cuántas lo saltaron, su duración y si es contenido original. No dice nada de volver a subir el mismo video | A | [Meta, centro de transparencia](https://transparency.meta.com/features/explaining-ranking/fb-reels/) (actualizada el 19-jun-2026) · 2026-12-11 |
+| Facebook, contenido repetido (AN6) | Guías de terceros dicen que las resubidas y los duplicados pierden alcance; Meta no lo confirma en su página | C | [socialpilot](https://www.socialpilot.co/blog/facebook-algorithms-change), [metricool](https://metricool.com/facebook-algorithm/) · 2026-12-11 |
+| Contexto de TikTok en 2026 | Dos informes dan una caída general de vistas o impresiones en 2026 (−31 % y −48 %): las cifras no coinciden, pero una baja pareja de vistas no es por fuerza un problema del canal | C | [Tubefilter](https://tubefilter.com/2026/12/02/impressions-fell-48-on-tiktok-in-2026-it-still-beat-out-every-other-platform/) · 2026-12-11 |
 
 ## Lo que mide el propio canal (2026-11-03, 21 piezas)
 
@@ -26,3 +32,22 @@ no vuelve a buscar una fila de menos de 30 días: la actualiza o añade filas nu
 - Historias de 2:45–2:52: completado de 2.5–10 % en TikTok (tiempo medio 14–49 s), pero 47–70 % «visto» y 1:47–1:57 de
   tiempo medio en YouTube: el mismo corte rinde distinto según la plataforma.
 - Facebook: los noticieros son lo que más se ve (1.2–1.5K vistas, distribución +1.9 a +2.3×); lo demás ronda 200.
+
+## Lo que mide el propio canal (2026-12-11, 72 piezas desde el 11 de noviembre)
+
+- TikTok, 67 piezas con curva y al menos dos días publicadas: retención mediana de 82 % a 1 s, 58 % a 3 s, 38 % a 10 s
+  y 25 % a 30 s; tiempo medio de 23 s; completado de 6 %. Entre los 3 y los 10 s se pierden 21 puntos.
+- **La retención a los 10 s acompaña a las vistas mejor que la de 3 s** (correlación de rangos 0.64 frente a 0.43; en
+  las 37 de `/video-3d`, 0.76 frente a 0.51). Por tercios de retención a 10 s: bajo 35 % → 4,173 vistas medianas;
+  35–42 % → 17,000; sobre 42 % → 39,000.
+- Por flujo en TikTok (vistas medianas · retención a 10 s · seguidores por 1,000 vistas): `/video-3d` 25,000 · 40 % ·
+  1.6 (n = 37); `/historia` 18,000 · 36 % · 2.1 (n = 9); partes de `/serie` 7,084 · 35 % · 3.1 (n = 20).
+- El cierre: llega el 11–12 % de la audiencia. La frase de la consecuencia no ahuyenta (se va el 1.3 % por segundo, casi
+  lo mismo que en los 8 s anteriores, 1.1 %); la fuga está en la segunda mitad del cierre (3.6 % por segundo) y en los
+  últimos 3 s (12.6 % por segundo).
+- Duración en TikTok: 60–90 s da las vistas medianas más altas (27,500, n = 12); de 120 s para arriba, 12,500–13,500,
+  con más seguidores por 1,000 vistas (2.4–3.0 frente a 1.2).
+- Otras plataformas: Instagram, mediana de 5,099 vistas por reel (n = 62) con un máximo de 339,113; Facebook pasó de
+  ≈ 200 a seis publicaciones de 22,000–92,000 vistas desde el 6 de diciembre; YouTube Shorts, mediana de 94 vistas; el
+  largo de La Línea, 49,050 vistas con 5.0 % de clics en la miniatura y 6:07 de duración media (los otros dos largos,
+  239 y 87).

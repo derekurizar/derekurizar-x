@@ -9711,6 +9711,61 @@
       "problema": "el Suchiate de noche con la cámara alta deja balsas y gente diminutas y oscuras (claridad 3 del crítico); quedó así en la entrega",
       "propuesta": "en un mundo `noche`, la primera toma a ≤ 60 m del sujeto y un aviso de M3D cuando la gente ocupa < 2 % del cuadro de noche",
       "estado": "pendiente"
+    },
+    {
+      "id": "m860",
+      "fecha": "2026-12-11",
+      "flujo": "analisis",
+      "pieza": "analisis-2026-12-11",
+      "area": "promesa",
+      "archivo": "referencias/promesas.md (P5) · scripts/video.py (ESCENA2_MAX_S) · referencias/flujo-video3d.md · scripts/metricas.py (diagnostico, lineas_rendimiento)",
+      "problema": "La retención a los 10 s es la señal que mejor acompaña a las vistas en TikTok y el framework no la mide ni la cuida: en 67 piezas con curva (11-nov a 9-dic) la correlación de rangos con las vistas es 0.64 a los 10 s frente a 0.43 a los 3 s (en las 37 de /video-3d, 0.76 frente a 0.51). Por tercios de retención a 10 s: bajo 35 % → 4,173 vistas medianas; 35–42 % → 17,000; sobre 42 % → 39,000. Entre los 3 y los 10 s se pierden 21 puntos (mediana) y AN3 marca la escena 2 en 60 de 72 piezas. En /video-3d la escena 2 dura 7.6–9.2 s y pierde 15–22 puntos (se va el 3.9–4.3 % por segundo); en la mesa, cuando es un `golpe` de 4.8 s pierde 6.7 puntos y cuando es una foto de 9.4 s, 12.5. Las de menos vistas pierden ahí lo que les quedaba: embarazada-al-hospital pasa de 46 % a 16 % en la escena 2 (3.9–15.2 s); cafe-huehuetenango-taza, de 30 % a 20 %.",
+      "propuesta": "(1) Medir: un detector nuevo sobre la retención a 10 s (bajo el tercio inferior del canal, hoy 35 %) y esa columna en `rendimiento` y en «Rendimiento real» del digesto del gancho y del guion. (2) Escena 2: tope de 8 s medidos en todos los flujos (hoy P5 admite 12 s) y, en /video-3d, un segundo evento 3D visible antes del segundo 8 que no repita el del gancho (C3D21 ya pide que algo pase en cada oración, pero no fija el segundo golpe). (3) El crítico de retención revisa que la pregunta de la promesa no se conteste antes de los 10 s. Medición: mediana de retención a 10 s en el próximo análisis ≥ 42 % (hoy 38 %; 40 % en /video-3d) y menos de la mitad de las piezas con AN3. Fuente web (fuerza C, sin datos primarios): socialk.it, ShortsFast; la base es la medición del propio canal.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m861",
+      "fecha": "2026-12-11",
+      "flujo": "analisis",
+      "pieza": "analisis-2026-12-11",
+      "area": "cierres",
+      "archivo": "scripts/video.py (COLA_CIERRE) · scripts/video_hf.py (cierre «Sígueme en») · referencias/cierres.md · referencias/flujo-serie.md (SE8–SE9)",
+      "problema": "De quienes llegan al cierre (11–12 % de la audiencia), cerca de la mitad se va antes del último segundo, y no por la frase de la consecuencia: en 67 piezas de TikTok, durante la primera mitad del cierre se va el 1.3 % por segundo (en los 8 s anteriores, 1.1 %); en la segunda mitad, el 3.6 %; en los últimos 3 s, donde queda «Sígueme en» sin voz (COLA_CIERRE = 2.8 s), el 12.6 %. En las partes de serie el cierre dura 15.6 s (mediana) y la audiencia pasa de 11 % al entrar a 6 % a 3 s del final y 4 % en el último segundo; en /video-3d (cierre de 9.5 s), de 12 % a 10 % y 6 %. El completado mediano queda en 4.8 % (serie), 6.5 % (/video-3d) y 6.6 % (/historia). AN4 marca el cierre en 56 de 72 piezas.",
+      "propuesta": "Toca una decisión del usuario (2026-11-18: la cola de 2.8 s se queda), por eso va como prueba y no como cambio: en los próximos 6 videos, 3 con «Sígueme en» entrando sobre la última oración de la voz y una cola de 1.0 s, y 3 como hoy; comparar completado y seguidores por 1,000 vistas con `rendimiento --por cierre` (hace falta guardar la variante en el registro). En series, además, el puente y la invitación juntos en ≤ 10 s. Medición: completado mediano y retención a 3 s del final frente a la retención al entrar al cierre. Fuente web (fuerza C): cut.pro («cortar en el pico»), megadigital (el llamado antes del último cuadro); ninguna mide el efecto.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m862",
+      "fecha": "2026-12-11",
+      "flujo": "analisis",
+      "pieza": "analisis-2026-12-11",
+      "area": "captura",
+      "archivo": "referencias/analisis/captura.md",
+      "problema": "Los cuatro fragmentos de captura fallaron el 2026-12-11. TikTok: `Nuevos seguidores\\n(\\d+)` lee «1.3K» como 1 (el video de 647,000 vistas quedaba con 1 seguidor) y las filas ancladas o «en revisión» corren las columnas de la lista. YouTube Studio: la analítica cambió de página (`hub_overview`, `hub_engagement`), «Se quedaron viendo» va después del número y la duración media ya no está en la vista general: el fragmento ya no lee ningún Short. Facebook: la biblioteca sale en español («Publicada •», «Hoy a las 10:39 a. m.», «+0,4x», «16 min 11 s»): 0 filas. Instagram: los rótulos son «Veces que se guardó / compartió» y la cuadrícula trae más de 20 tarjetas (43): 0 leídas. Además, una pestaña en segundo plano detiene los iframes de TikTok y cerrar la primera pestaña del grupo disuelve el grupo y se pierde lo ya leído (hubo que repetir TikTok).",
+      "propuesta": "Reescribir los cuatro fragmentos con los que funcionaron en esta corrida (están en sesiones/_analisis/2026-12-11/fragmentos_corregidos.md), sumar la curva de retención que YouTube Studio ya da (Shorts y largos; trazo `path.line-series`, comprobado contra «73,1 % a los 0:30») y tres reglas de operación: una plataforma a la vez en la pestaña visible, volcar al terminar cada una, y no cerrar la primera pestaña del grupo. Revisar los seguidores de la captura del 2026-11-03 de los videos con más de 999 seguidores nuevos. Medición: la próxima corrida captura las cuatro plataformas sin editar un fragmento.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m863",
+      "fecha": "2026-12-11",
+      "flujo": "analisis",
+      "pieza": "analisis-2026-12-11",
+      "area": "metricas",
+      "archivo": "scripts/metricas.py (vincular, AN7, rendimiento, alinear, ALIAS_TRAFICO)",
+      "problema": "(a) vincular: de 262 publicaciones, 7 vínculos automáticos salieron mal y 19 quedaron pendientes. Las historias publicadas 5–11 días después de entregadas se ligaron por duración a partes de serie sin una sola palabra en común (Banco Industrial → arbenz-1954-parte-6 y bancafe-parte-1; Saúl Méndez → trafico-parte-5; «Sismos en Guatemala» → debajo-del-puente-belice; «Atitlán antes de los hoteles» en Facebook → atitlan-la-caldera). (b) AN7 dio 14 avisos y ninguno es una errata: compara títulos entre plataformas cuando cada plataforma lleva su propio caption; y no vio las tres reales (el largo de YouTube «…quién perdió su dinerovideo», el Short titulado «13 November 2026», dos Shorts con «(5/6)»). (c) `rendimiento --por visual` solo clasifica la mesa (foto n = 52): las 40 piezas de /video-3d, el flujo con más vistas, no tienen ninguna dimensión propia (modo, estilo, formato). (d) `alinear` escribe «0 claves de cámara» en todas las escenas 3D y no avisa cuando lo publicado dura distinto de lo entregado (capital-1776-el-trazo: 236 s en TikTok, 177 s en el registro). (e) Los nombres de tráfico que hoy muestra YouTube Studio («Funciones de exploración», «Páginas de canal», «Directa o desconocida», «Sitios o aplicaciones externos») no están en ALIAS_TRAFICO.",
+      "propuesta": "(a) Un vínculo automático por duración pide al menos una palabra de contenido en común con el título, el tema o el caption.md de la pieza; sin eso queda pendiente; ventana de /historia de −1 a +14 días; `--fijar` acepta varios pares. (b) AN7 compara cada título solo con el caption de su plataforma en caption.md y avisa de un título que es una fecha y de dos publicaciones con el mismo «(N/M)». (c) `rendimiento --por modo3d|estilo3d|formato3d`. (d) `alinear` lee las claves de cámara de la maqueta entregada y avisa si la duración publicada difiere más de 6 s (usa `_version_larga/` si existe). (e) Sumar los alias. Medición: en la próxima corrida, 0 vínculos automáticos corregidos a mano y 0 avisos AN7 falsos.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m864",
+      "fecha": "2026-12-11",
+      "flujo": "analisis",
+      "pieza": "analisis-2026-12-11",
+      "area": "publicacion",
+      "archivo": "referencias/analisis/publicacion.md",
+      "problema": "Cosas que una lista de publicación habría atrapado: el largo de Bancafé se publicó con el título «…quién perdió su dinerovideo»; un Short de la serie del tráfico quedó titulado «13 November 2026»; dos Shorts llevan «(5/6)»; Árbenz 1954 solo tiene en TikTok las partes 1 y 2 (la 2 con 665 vistas y casi ninguna en sus primeros tres días; las partes 3 a 6 no aparecen); Ron Zacapa (publicado el 5 de noviembre) figura como «Contenido en revisión · Solo yo» y el 94 % de sus 6,700 vistas vino del perfil; las primeras subidas a Facebook del 4 y 5 de diciembre quedaron en 430–719 vistas (distribución −7× a −14×) y la segunda subida de Kaminaljuyú llegó a 22,278.",
+      "propuesta": "Añadir a la lista cuatro comprobaciones a las 24 h de publicar: el título es el de caption.md de esa plataforma (nunca una fecha ni el nombre del archivo); todas las partes de una serie están en cada plataforma, con su número; ninguna publicación quedó «en revisión» o privada; y en Facebook, si la primera subida queda bajo 1,000 vistas con distribución negativa, anotar la fecha de la segunda subida. Medición: 0 títulos con errata y 0 partes faltantes en el próximo análisis. Ligada a la m224 (registrar lo publicado por plataforma), que sigue pendiente.",
+      "estado": "pendiente"
     }
   ]
 }
