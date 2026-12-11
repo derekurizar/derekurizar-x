@@ -110,6 +110,24 @@
           "cifra": "ruta-c28",
           "fuente": "FGR, vía Prensa Libre (EFE)"
         }
+      ],
+      "eventos": [
+        {
+          "dice": "volcó en Chiapas",
+          "dur": 4,
+          "tipo": "mover",
+          "actor": "bus-c",
+          "a": [
+            -70,
+            3.6
+          ]
+        },
+        {
+          "dice": "¿Y cuántos de San Marcos",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "trailer"
+        }
       ]
     },
     {
@@ -133,10 +151,13 @@
         },
         {
           "al": "fin",
-          "mira": "sierra.aldea-1",
+          "mira": [
+            -289,
+            -54
+          ],
           "azimut": 215,
-          "elevacion": 30,
-          "dist_m": 160
+          "elevacion": 26,
+          "dist_m": 70
         }
       ],
       "marcas": [
@@ -144,7 +165,8 @@
           "lugar": "sierra.aldea-1",
           "texto": "Una aldea del altiplano",
           "sub": "Esquema",
-          "hasta_dice": "53.7"
+          "hasta_dice": "53.7",
+          "alto": 180
         }
       ],
       "cifras": [
@@ -154,6 +176,28 @@
           "rotulo": "de la gente de San Marcos es pobre",
           "cifra": "expulsion-c01",
           "dura": 3.6
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "una aldea",
+          "dur": 5,
+          "tipo": "mover",
+          "actor": "mula-1",
+          "a": [
+            -287.0,
+            -52.9
+          ]
+        },
+        {
+          "dice": "una aldea",
+          "dur": 5,
+          "tipo": "mover",
+          "actor": "arriero",
+          "a": [
+            -288.5,
+            -51.9
+          ]
         }
       ]
     },
@@ -169,22 +213,25 @@
       ],
       "camara": [
         {
-          "al": "fin",
-          "mira": "sierra.aldea-1",
-          "azimut": 190,
-          "elevacion": 14,
-          "dist_m": 50
-        }
-      ],
-      "anotaciones": [
+          "dice": "sus niños",
+          "mira": {
+            "actor": "nino-patio"
+          },
+          "dist_m": 22.0,
+          "azimut": 215,
+          "elevacion": 18,
+          "mira_lev_m": 0.6
+        },
         {
-          "dice": "niños pequeños",
-          "dura": 3,
-          "tipo": "pulso",
-          "sobre": [
-            "sierra.aldea-1"
+          "al": "fin",
+          "mira": [
+            -262.5,
+            -37.5
           ],
-          "radio_m": 6
+          "dist_m": 24.0,
+          "azimut": 200,
+          "elevacion": 20,
+          "mira_lev_m": 0.8
         }
       ],
       "cifras": [
@@ -193,6 +240,28 @@
           "valor": "54.8 %",
           "rotulo": "de los niños menores de 5, con desnutrición crónica (2014-2015)",
           "cifra": "expulsion-c04"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "sus niños",
+          "dur": 2.5,
+          "tipo": "mover",
+          "actor": "nina-patio",
+          "a": [
+            -265.6,
+            -40.8
+          ]
+        },
+        {
+          "dice": "desnutrición",
+          "dur": 3.5,
+          "tipo": "fase",
+          "pieza": "cocina",
+          "nombre": "canasto",
+          "de": 0,
+          "a": 1,
+          "curva": "lineal"
         }
       ]
     },
@@ -208,18 +277,14 @@
       ],
       "camara": [
         {
-          "dice": "apenas pasa",
-          "mira": "sierra.aldea-1",
-          "azimut": 195,
-          "elevacion": 28,
-          "dist_m": 50
-        },
-        {
           "al": "fin",
-          "mira": "sierra.aldea-1",
-          "azimut": 180,
-          "elevacion": 28,
-          "dist_m": 55
+          "mira": [
+            -257,
+            -49
+          ],
+          "dist_m": 30.0,
+          "azimut": 230,
+          "elevacion": 8
         }
       ],
       "cifras": [
@@ -237,6 +302,18 @@
           "cifra": "expulsion-c16",
           "dura": 2.6
         }
+      ],
+      "eventos": [
+        {
+          "dice": "apenas pasa",
+          "dur": 3,
+          "tipo": "mover",
+          "actor": "jornalero",
+          "a": [
+            -259.0,
+            -46.9
+          ]
+        }
       ]
     },
     {
@@ -252,19 +329,37 @@
       "camara": [
         {
           "al": "fin",
-          "mira": "sierra.aldea-1",
-          "azimut": 185,
-          "elevacion": 34,
-          "dist_m": 100
+          "mira": {
+            "actor": "espera-1"
+          },
+          "azimut": 165,
+          "elevacion": 20,
+          "dist_m": 26,
+          "mira_lev_m": 0.8
         }
       ],
       "marcas": [
         {
-          "dice": "un concejal",
-          "lugar": "sierra.aldea-1",
+          "dice": "lo resumió",
+          "lugar": [
+            -267.0,
+            -56.9
+          ],
           "texto": "«No hay oportunidad de empleo»",
           "sub": "Concejal municipal, 2021",
-          "alto": 40
+          "alto": 14
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "no hay oportunidad",
+          "dur": 3,
+          "tipo": "mover",
+          "actor": "moto-1",
+          "a": [
+            -284.0,
+            -20.9
+          ]
         }
       ]
     },
@@ -280,23 +375,45 @@
       ],
       "camara": [
         {
+          "dice": "el viaje cuesta",
+          "mira": [
+            -266,
+            -40.5
+          ],
+          "azimut": 172,
+          "elevacion": 20,
+          "dist_m": 22,
+          "mira_lev_m": 0.9
+        },
+        {
           "al": "fin",
-          "mira": {
-            "actor": "el-migrante"
-          },
-          "azimut": 170,
-          "elevacion": 24,
-          "dist_m": 32,
+          "mira": [
+            -266,
+            -40.5
+          ],
+          "azimut": 178,
+          "elevacion": 20,
+          "dist_m": 22,
           "mira_lev_m": 0.9
         }
       ],
       "eventos": [
         {
-          "dice": "Con coyote",
+          "dice": "125,000",
           "dur": 0.8,
           "tipo": "aparecer",
           "pieza": "el-migrante",
           "sfx": "whoosh"
+        },
+        {
+          "dice": "150,000",
+          "dur": 2.5,
+          "tipo": "mover",
+          "actor": "el-migrante",
+          "a": [
+            -268.0,
+            -41.9
+          ]
         }
       ],
       "cifras": [
@@ -329,37 +446,33 @@
       ],
       "camara": [
         {
-          "dice": "la garantía",
-          "mira": "sierra.aldea-1",
-          "azimut": 165,
-          "elevacion": 30,
-          "dist_m": 60
-        },
-        {
           "al": "fin",
-          "mira": "sierra.aldea-1",
-          "azimut": 155,
-          "elevacion": 40,
-          "dist_m": 170
-        }
-      ],
-      "anotaciones": [
-        {
-          "dice": "la garantía",
-          "dura": 3,
-          "tipo": "pulso",
-          "sobre": [
-            "sierra.aldea-1"
-          ],
-          "radio_m": 12
+          "mira": {
+            "actor": "casa-familia"
+          },
+          "azimut": 210,
+          "elevacion": 32,
+          "dist_m": 34,
+          "mira_lev_m": 2.7
         }
       ],
       "marcas": [
         {
           "dice": "la escritura",
-          "lugar": "sierra.aldea-1",
+          "lugar": [
+            -250.0,
+            -41.9
+          ],
           "texto": "La casa, en garantía",
-          "alto": 14
+          "alto": 10
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "la garantía",
+          "dur": 3,
+          "tipo": "resaltar",
+          "pieza": "casa-familia"
         }
       ]
     },
@@ -505,10 +618,33 @@
       "camara": [
         {
           "al": "fin",
-          "mira": "cruce.rio",
-          "azimut": 225,
+          "mira": [
+            -12.1,
+            -38.9
+          ],
+          "dist_m": 60.0,
+          "azimut": 250,
           "elevacion": 24,
-          "dist_m": 38
+          "mira_lev_m": 0.9
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "un lanchero",
+          "dur": 2.5,
+          "tipo": "mover",
+          "actor": "espera-b",
+          "a": "cruce.salida"
+        },
+        {
+          "dice": "cámaras de llanta",
+          "dur": 4,
+          "tipo": "mover",
+          "actor": "triciclo-1",
+          "a": [
+            -8,
+            -45
+          ]
         }
       ]
     },
@@ -525,10 +661,25 @@
       "camara": [
         {
           "al": "fin",
-          "mira": "cruce.llegada",
-          "azimut": 250,
-          "elevacion": 36,
-          "dist_m": 70
+          "mira": [
+            1,
+            37
+          ],
+          "azimut": 245,
+          "elevacion": 32,
+          "dist_m": 50
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "retenes",
+          "dur": 2.5,
+          "tipo": "mover",
+          "actor": "sube-orilla",
+          "a": [
+            1.0,
+            40
+          ]
         }
       ]
     },
@@ -719,11 +870,31 @@
       ],
       "camara": [
         {
-          "al": "fin",
+          "dice": "en el techo",
           "mira": "tren.techo",
-          "azimut": 285,
-          "elevacion": 40,
-          "dist_m": 110
+          "azimut": 320,
+          "elevacion": 26,
+          "dist_m": 55
+        },
+        {
+          "dice": "no tenía horario",
+          "mira": {
+            "actor": "espera-1"
+          },
+          "azimut": 300,
+          "elevacion": 22,
+          "dist_m": 30,
+          "mira_lev_m": 0.8
+        },
+        {
+          "al": "fin",
+          "mira": {
+            "actor": "espera-1"
+          },
+          "azimut": 290,
+          "elevacion": 22,
+          "dist_m": 30,
+          "mira_lev_m": 0.8
         }
       ],
       "anotaciones": [
@@ -740,11 +911,36 @@
       "marcas": [
         {
           "dice": "no tenía horario",
-          "lugar": "tren.techo",
+          "lugar": [
+            -7,
+            -9
+          ],
           "texto": "Sin horario",
           "sub": "A veces, días de espera",
-          "alto": 10,
+          "alto": 6,
           "dura": 2.6
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Se viajaba",
+          "dur": 4,
+          "tipo": "mover",
+          "actor": "anda-1",
+          "a": [
+            9,
+            -7
+          ]
+        },
+        {
+          "dice": "no tenía horario",
+          "dur": 3,
+          "tipo": "mover",
+          "actor": "sube-1",
+          "a": [
+            0,
+            -6
+          ]
         }
       ]
     },
@@ -951,17 +1147,27 @@
       ],
       "camara": [
         {
-          "mira": "valla.grupo",
+          "mira": [
+            -7.0,
+            -4.5
+          ],
           "azimut": 200,
-          "elevacion": 26,
-          "dist_m": 160
+          "elevacion": 20,
+          "dist_m": 39
         },
         {
-          "al": "fin",
+          "dice": "95 eran",
           "mira": "valla.grupo",
           "azimut": 230,
           "elevacion": 18,
           "dist_m": 60
+        },
+        {
+          "al": "fin",
+          "mira": "rastro.grupo",
+          "azimut": 270,
+          "elevacion": 14,
+          "dist_m": 55
         }
       ],
       "marcas": [
@@ -988,6 +1194,18 @@
           "cifra": "frontera-c11",
           "dura": 2.2
         }
+      ],
+      "eventos": [
+        {
+          "dice": "registró",
+          "dur": 3,
+          "tipo": "mover",
+          "actor": "rezagado",
+          "a": [
+            -8,
+            -6
+          ]
+        }
       ]
     },
     {
@@ -1002,11 +1220,18 @@
       ],
       "camara": [
         {
+          "dice": "se perdió",
+          "mira": "rastro.grupo",
+          "azimut": 285,
+          "elevacion": 11,
+          "dist_m": 28
+        },
+        {
           "al": "fin",
-          "mira": "valla.grupo",
-          "azimut": 160,
-          "elevacion": 20,
-          "dist_m": 55
+          "mira": "rastro.grupo",
+          "azimut": 300,
+          "elevacion": 12,
+          "dist_m": 32
         }
       ],
       "cifras": [
@@ -1016,6 +1241,18 @@
           "rotulo": "sin agua ni comida",
           "cifra": "ruta-c10",
           "fuente": "El Financiero"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "se perdió",
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "rastro",
+          "nombre": "trazar",
+          "de": 0,
+          "a": 1,
+          "curva": "lineal"
         }
       ]
     },
@@ -1079,6 +1316,18 @@
           "cifra": "frontera-c04",
           "fuente": "AP"
         }
+      ],
+      "eventos": [
+        {
+          "dice": "apareció abandonado",
+          "dur": 5,
+          "tipo": "mover",
+          "actor": "trabajador",
+          "a": [
+            -22,
+            -6
+          ]
+        }
       ]
     },
     {
@@ -1095,14 +1344,13 @@
       "camara": [
         {
           "al": "fin",
-          "mira": [
-            0.0,
-            0.0
-          ],
-          "azimut": 125,
-          "elevacion": 28,
-          "dist_m": 26,
-          "mira_lev_m": 2.1
+          "mira": {
+            "actor": "rescate-1"
+          },
+          "dist_m": 28,
+          "azimut": 200,
+          "elevacion": 34,
+          "mira_lev_m": 0.8
         }
       ],
       "cifras": [
@@ -1126,6 +1374,32 @@
           "rotulo": "de San Marcos",
           "cifra": "frontera-c03",
           "fuente": "Minex, vía AGN"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "12, de San Marcos",
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "policia-1"
+        },
+        {
+          "dice": "12, de San Marcos",
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "policia-2"
+        },
+        {
+          "dice": "22 eran",
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "rescate-1"
+        },
+        {
+          "dice": "22 eran",
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "rescate-2"
         }
       ]
     },
@@ -1227,58 +1501,273 @@
           "personas": 8,
           "vereda": true,
           "pulsos": 0,
-          "caminante": "el-migrante",
           "arboles": 170,
           "ovejas": 0,
           "molino": false,
-          "semilla": 12
+          "semilla": 12,
+          "personajes": true
+        },
+        {
+          "id": "casa-familia",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -250.0,
+            -41.9
+          ],
+          "rumbo": 270
         },
         {
           "id": "el-migrante",
           "tipo": "actor",
-          "objeto": "migrante",
+          "objeto": "migrante_joven",
           "pose": "de_pie",
-          "lugar": "sierra.aldea-1"
+          "rumbo": 250,
+          "puntos": [
+            [
+              -264.0,
+              -39.9
+            ],
+            [
+              -268.0,
+              -41.9
+            ]
+          ]
+        },
+        {
+          "id": "madre",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "lugar": [
+            -262.5,
+            -38.699999999999996
+          ],
+          "pose": "hablar",
+          "rumbo": 200
         },
         {
           "id": "nino-patio",
           "tipo": "actor",
           "objeto": "nino",
-          "pose": "de_pie",
-          "lugar": "sierra.aldea-1",
-          "lado_m": 2
+          "lugar": [
+            -265.0,
+            -41.9
+          ],
+          "pose": "cuclillas",
+          "rumbo": 160
         },
         {
           "id": "nina-patio",
           "tipo": "actor",
           "objeto": "nina",
-          "pose": "cargar",
-          "lugar": "sierra.aldea-1",
-          "lado_m": -2
+          "pose": "caminar",
+          "rumbo": 120,
+          "puntos": [
+            [
+              -267.0,
+              -39.4
+            ],
+            [
+              -265.6,
+              -40.8
+            ]
+          ]
+        },
+        {
+          "id": "gallina-1",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": [
+            -266.0,
+            -43.4
+          ],
+          "pose": "comer",
+          "rumbo": 40
+        },
+        {
+          "id": "gallina-2",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "pose": "caminar",
+          "rumbo": 200,
+          "puntos": [
+            [
+              -263.5,
+              -43.9
+            ],
+            [
+              -265.5,
+              -44.9
+            ]
+          ]
+        },
+        {
+          "id": "perro-1",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": [
+            -269.0,
+            -41.4
+          ],
+          "pose": "echado",
+          "rumbo": 90
+        },
+        {
+          "id": "cerdo-1",
+          "tipo": "actor",
+          "objeto": "cerdo",
+          "lugar": [
+            -262.0,
+            -45.9
+          ],
+          "pose": "comer",
+          "rumbo": 300
         },
         {
           "id": "campesina-1",
           "tipo": "actor",
           "objeto": "campesina",
+          "lugar": [
+            -252.0,
+            -54.9
+          ],
           "pose": "cosechar",
-          "lugar": "sierra.aldea-1",
-          "lado_m": 4.8
+          "rumbo": 20
         },
         {
           "id": "campesino-1",
           "tipo": "actor",
           "objeto": "campesino",
+          "lugar": [
+            -249.0,
+            -51.9
+          ],
           "pose": "rastrillar",
-          "lugar": "sierra.aldea-1",
-          "lado_m": -4.8
+          "rumbo": 200
+        },
+        {
+          "id": "jornalero",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "pose": "cargar",
+          "rumbo": 150,
+          "puntos": [
+            [
+              -254.0,
+              -50.9
+            ],
+            [
+              -259.0,
+              -46.9
+            ]
+          ]
+        },
+        {
+          "id": "espera-1",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": [
+            -267.0,
+            -52.9
+          ],
+          "pose": "sentado",
+          "rumbo": 330
+        },
+        {
+          "id": "espera-2",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": [
+            -265.5,
+            -51.4
+          ],
+          "pose": "de_pie",
+          "rumbo": 300
+        },
+        {
+          "id": "espera-3",
+          "tipo": "actor",
+          "objeto": "anciano",
+          "lugar": [
+            -268.5,
+            -50.9
+          ],
+          "pose": "sentado",
+          "rumbo": 340
+        },
+        {
+          "id": "arriero",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "pose": "caminar",
+          "rumbo": 60,
+          "puntos": [
+            [
+              -294.0,
+              -56.9
+            ],
+            [
+              -288.5,
+              -51.9
+            ]
+          ]
+        },
+        {
+          "id": "mula-1",
+          "tipo": "actor",
+          "objeto": "mula",
+          "pose": "caminar",
+          "rumbo": 60,
+          "puntos": [
+            [
+              -292.5,
+              -57.9
+            ],
+            [
+              -287.0,
+              -52.9
+            ]
+          ]
+        },
+        {
+          "id": "moto-1",
+          "tipo": "actor",
+          "objeto": "moto",
+          "rumbo": 90,
+          "puntos": [
+            [
+              -274.0,
+              -57.9
+            ],
+            [
+              -262.0,
+              -59.9
+            ]
+          ]
+        },
+        {
+          "id": "cocina",
+          "tipo": "cocinacomal",
+          "lugar": [
+            -259.5,
+            -34.5
+          ],
+          "rumbo": 200,
+          "tamano": 1,
+          "canasto_n": 12,
+          "inflar": 0.7,
+          "personas": 2,
+          "aldea": false,
+          "personajes": true,
+          "semilla": 4
         }
       ],
       "protagonista": "sierra",
       "escena": {
-        "que_pasa": "una aldea del altiplano de San Marcos donde la gente trabaja sus parcelas; un hombre con mochila sale de su casa por la vereda",
-        "quien": "campesinos y campesinas en sus parcelas, una niña y un niño junto a la casa, el migrante",
-        "con_que": "parcelas en ladera, casas de la aldea, la mochila",
-        "se_mueve": "la gente trabaja la tierra, el humo sube de las casas, el migrante baja por la vereda",
+        "que_pasa": "una aldea del altiplano de San Marcos: casas de adobe y block con lámina en la ladera, parcelas que se trabajan, una mujer que tortea frente a su casa, niños en el patio y hombres sin trabajo que esperan junto al camino; un joven con mochila se despide de su casa",
+        "quien": "una mujer que tortea frente a su casa, una niña y un niño en el patio, un jornalero que carga su costal, una campesina que cosecha, un campesino que rastrilla, hombres que esperan sentados y de pie, un arriero con su mula, el migrante joven y su madre",
+        "con_que": "parcelas en ladera, casas, la casa de la familia, costal, rastrillo, mula de carga, una moto en el camino, la mochila, la cocina de adobe con fogón y comal",
+        "se_mueve": "el humo de los fogones, en la cocina las mujeres palmean y voltean tortillas en el comal y el canasto se llena, el arriero y la mula que suben, el jornalero que carga, la moto que pasa sin detenerse, el migrante que aparece y se aleja hacia la vereda",
         "sostiene": [
           {
             "que": "parcelas de papa y hortalizas en el altiplano",
@@ -1290,7 +1779,7 @@
           },
           {
             "que": "techos de lámina",
-            "generico": true
+            "hecho": "visual-aldea-h03"
           },
           {
             "que": "San Marcos como departamento de pobreza",
@@ -1301,13 +1790,21 @@
             "hecho": "expulsion-h16"
           },
           {
-            "que": "forma de la sierra, cultivo concreto, humo, ropa de la gente",
+            "que": "falta de empleo que dice el concejal",
+            "hecho": "expulsion-h20"
+          },
+          {
+            "que": "la mujer que tortea, la casa de la familia, gallinas, perro, cerdo, mula, moto, ropa y oficios de la gente",
+            "generico": true
+          },
+          {
+            "que": "forma de la sierra, cultivo concreto, humo",
             "generico": true
           }
         ],
         "ilustrativa": "aldea genérica del altiplano: no es Comitancillo ni otra aldea concreta, es el lugar del que sale quien hace la ruta"
       },
-      "notas": "Sin trajes de pueblo (ninguno verificado para San Marcos): campesino, campesina y migrante genéricos. Ovejas como paisaje genérico, sin voz."
+      "notas": "Sin trajes de pueblo (ninguno verificado para San Marcos): campesino, campesina, niños y migrante_joven genéricos. Animales, cocina y moto como vida genérica de aldea, sin voz. Retoque 2026-12-11: una acción por oración. Retoque 3: la cocina con comal (cocinacomal) reemplaza a la tortillera suelta."
     },
     "ubicacion": {
       "escala": "pais",
@@ -1358,28 +1855,130 @@
         {
           "id": "espera-a",
           "tipo": "actor",
-          "objeto": "migrante",
+          "objeto": "migrante_joven",
           "lugar": "cruce.espera",
-          "lado_m": 2,
           "pose": "sentado",
+          "lado_m": 2,
           "tamano": 1.6
         },
         {
           "id": "espera-b",
           "tipo": "actor",
-          "objeto": "migrante",
-          "lugar": "cruce.espera",
-          "lado_m": -2,
+          "objeto": "migrante_mujer",
           "pose": "de_pie",
+          "tamano": 1.6,
+          "puntos": [
+            [
+              -2,
+              -39
+            ],
+            [
+              0,
+              -31
+            ]
+          ]
+        },
+        {
+          "id": "sube-orilla",
+          "tipo": "actor",
+          "objeto": "migrante_mayor",
+          "pose": "caminar",
+          "rumbo": 0,
+          "tamano": 1.6,
+          "puntos": [
+            [
+              1.5,
+              33
+            ],
+            [
+              1.0,
+              40
+            ]
+          ]
+        },
+        {
+          "id": "vendedor-1",
+          "tipo": "actor",
+          "objeto": "vendedor_ambulante",
+          "lugar": "cruce.toldo",
+          "pose": "atender",
           "tamano": 1.6
+        },
+        {
+          "id": "perro-s",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": [
+            28,
+            36
+          ],
+          "pose": "echado",
+          "tamano": 1.4
+        },
+        {
+          "id": "triciclo-1",
+          "tipo": "actor",
+          "objeto": "triciclo",
+          "pose": "ciclista",
+          "pose_param": {
+            "carga": 3
+          },
+          "rumbo": 90,
+          "tamano": 1.4,
+          "puntos": [
+            [
+              -24,
+              -46
+            ],
+            [
+              -8,
+              -45
+            ]
+          ]
+        },
+        {
+          "id": "triciclo-1-ciclista",
+          "tipo": "actor",
+          "objeto": "comerciante",
+          "junto_a": "triciclo-1",
+          "lado_m": 0,
+          "pose": "pedalear",
+          "tamano": 1.4
+        },
+        {
+          "id": "triciclo-2",
+          "tipo": "actor",
+          "objeto": "triciclo",
+          "lugar": [
+            12,
+            -44
+          ],
+          "rumbo": 250,
+          "pose": "estacionado",
+          "pose_param": {
+            "carga": 2
+          },
+          "tamano": 1.4
+        },
+        {
+          "id": "cargador-s",
+          "tipo": "actor",
+          "objeto": "migrante_mayor",
+          "lugar": [
+            14,
+            -42
+          ],
+          "rumbo": 200,
+          "pose": "cargar",
+          "tamano": 1.4
         }
       ],
       "protagonista": "cruce",
       "escena": {
         "que_pasa": "de noche, migrantes cruzan el río Suchiate entre Tecún Umán y Ciudad Hidalgo en balsas de cámaras de llanta y tablas que empuja un lanchero",
-        "quien": "lancheros y migrantes con mochila",
-        "con_que": "balsas de dos cámaras de llanta con tablas encima, un remo largo",
-        "se_mueve": "las balsas cruzan con tres pasajeros y vuelven vacías; la gente baja a la balsa y sube la orilla",
+        "quien": "lancheros, migrantes con mochila (un joven, una mujer, un hombre mayor), un vendedor en la orilla de México; en la orilla de Guatemala, una comerciante que pedalea su triciclo de carga y un cargador",
+        "con_que": "balsas de dos cámaras de llanta con tablas encima, un remo largo, triciclos de carga con bultos en la orilla de Guatemala",
+        "se_mueve": "las balsas cruzan con tres pasajeros y vuelven vacías; una mujer baja a la balsa; un hombre mayor sube la orilla de México; el vendedor atiende; un triciclo de carga rueda por la orilla de Guatemala",
         "sostiene": [
           {
             "que": "balsa de dos cámaras de llanta con tablas",
@@ -1404,6 +2003,18 @@
           {
             "que": "color del agua y vegetación de las orillas",
             "generico": true
+          },
+          {
+            "que": "vendedores en la orilla mexicana",
+            "hecho": "visual-suchiate-h08"
+          },
+          {
+            "que": "el perro, la ropa y la edad de cada viajero",
+            "generico": true
+          },
+          {
+            "que": "triciclos con carga en la orilla guatemalteca",
+            "hecho": "visual-suchiate-h07"
           }
         ]
       },
@@ -1502,31 +2113,88 @@
           "t_centro": 6,
           "trecho_m": 120,
           "monte": "selva_baja",
-          "semilla": 3
+          "semilla": 3,
+          "personajes": true
         },
         {
           "id": "espera-1",
           "tipo": "actor",
-          "objeto": "migrante",
+          "objeto": "migrante_joven",
           "lugar": "tren.patio",
-          "lado_m": 3,
-          "pose": "sentado"
+          "pose": "sentado",
+          "lado_m": 3
         },
         {
           "id": "espera-2",
           "tipo": "actor",
-          "objeto": "migrante",
+          "objeto": "migrante_mujer",
           "lugar": "tren.patio",
-          "lado_m": -3,
-          "pose": "de_pie"
+          "pose": "de_pie",
+          "lado_m": -3
+        },
+        {
+          "id": "anda-1",
+          "tipo": "actor",
+          "objeto": "migrante_mayor",
+          "pose": "caminar",
+          "rumbo": 180,
+          "puntos": [
+            [
+              14,
+              -7
+            ],
+            [
+              9,
+              -7
+            ]
+          ]
+        },
+        {
+          "id": "vendedor-b",
+          "tipo": "actor",
+          "objeto": "vendedor_ambulante",
+          "lugar": [
+            -10,
+            -9
+          ],
+          "pose": "atender",
+          "rumbo": 90
+        },
+        {
+          "id": "perro-b",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": [
+            6,
+            -9
+          ],
+          "pose": "echado",
+          "rumbo": 200
+        },
+        {
+          "id": "sube-1",
+          "tipo": "actor",
+          "objeto": "migrante_joven",
+          "pose": "caminar",
+          "rumbo": 90,
+          "puntos": [
+            [
+              -4,
+              -12
+            ],
+            [
+              0,
+              -6
+            ]
+          ]
         }
       ],
       "protagonista": "tren",
       "escena": {
         "que_pasa": "el tren de carga La Bestia, con migrantes sentados y de pie en el techo de los vagones, arranca lento; luego queda detenido sin horario y la gente espera arriba",
-        "quien": "migrantes con mochila sobre los vagones y junto a la vía",
+        "quien": "migrantes (jóvenes, mujeres, mayores) en el techo de los vagones y junto a la vía, un vendedor en el patio",
         "con_que": "tren de carga, vía, mochilas",
-        "se_mueve": "el tren arranca y avanza lento; la gente del techo se acomoda y espera",
+        "se_mueve": "el tren arranca y avanza lento; la gente del techo se acomoda; un hombre mayor camina junto a la vía; los de abajo esperan",
         "sostiene": [
           {
             "que": "migrantes en el techo de los vagones",
@@ -1546,6 +2214,10 @@
           },
           {
             "que": "tipo de vagones, cantidad de gente",
+            "generico": true
+          },
+          {
+            "que": "el vendedor del patio, el perro y la edad de cada viajero",
             "generico": true
           }
         ]
@@ -1576,12 +2248,13 @@
           "calor": false,
           "frio": false,
           "respiraderos": false,
-          "semilla": 1
+          "semilla": 1,
+          "personajes": true
         },
         {
           "id": "dentro-1",
           "tipo": "actor",
-          "objeto": "migrante",
+          "objeto": "migrante_joven",
           "lugar": [
             -6.4,
             -0.1
@@ -1593,7 +2266,7 @@
         {
           "id": "dentro-2",
           "tipo": "actor",
-          "objeto": "migrante",
+          "objeto": "migrante_mujer",
           "lugar": [
             -4.9,
             0.3
@@ -1601,14 +2274,50 @@
           "lev_m": 1.3,
           "rumbo": 90,
           "pose": "de_pie"
+        },
+        {
+          "id": "carro-c",
+          "tipo": "actor",
+          "objeto": "carro",
+          "lugar": [
+            -28,
+            0
+          ],
+          "rumbo": 0
+        },
+        {
+          "id": "moto-c",
+          "tipo": "actor",
+          "objeto": "moto",
+          "lugar": [
+            -40,
+            0
+          ],
+          "rumbo": 0
+        },
+        {
+          "id": "bus-c",
+          "tipo": "actor",
+          "objeto": "bus",
+          "rumbo": 180,
+          "puntos": [
+            [
+              40,
+              3.6
+            ],
+            [
+              -70,
+              3.6
+            ]
+          ]
         }
       ],
       "protagonista": "trailer",
       "escena": {
         "que_pasa": "un tractocamión con su remolque cerrado lleno de migrantes de pie, hacinados, en una carretera de montaña de Chiapas, a media tarde",
         "quien": "migrantes de pie dentro del remolque",
-        "con_que": "tractocamión con remolque cerrado de una caja",
-        "se_mueve": "el tráiler rueda por la carretera, el costado se abre y deja ver a la gente que se balancea; al final se cierra",
+        "con_que": "tractocamión con remolque cerrado de una caja; otros vehículos en la carretera",
+        "se_mueve": "el tráiler rueda por la carretera con un carro y una moto detrás y un bus que viene de frente; el costado se abre y deja ver a la gente que se balancea; al final se cierra",
         "sostiene": [
           {
             "que": "tractocamión con una caja y migrantes hacinados",
@@ -1624,6 +2333,10 @@
           },
           {
             "que": "color, marca y cantidad de figuras",
+            "generico": true
+          },
+          {
+            "que": "el carro, la moto y el bus de la carretera",
             "generico": true
           }
         ]
@@ -1678,31 +2391,79 @@
           "llegada_s": 14,
           "suelo": "arido",
           "bus": false,
-          "semilla": 5
+          "semilla": 5,
+          "personajes": true
         },
         {
           "id": "grupo-a",
           "tipo": "actor",
-          "objeto": "migrante",
+          "objeto": "migrante_joven",
           "lugar": "valla.grupo",
-          "lado_m": 4,
-          "pose": "sentado"
+          "pose": "sentado",
+          "lado_m": 4
         },
         {
           "id": "grupo-b",
           "tipo": "actor",
-          "objeto": "migrante",
+          "objeto": "migrante_mujer",
           "lugar": "valla.grupo",
-          "lado_m": -4,
-          "pose": "de_pie"
+          "pose": "de_pie",
+          "lado_m": -4
+        },
+        {
+          "id": "rezagado",
+          "tipo": "actor",
+          "objeto": "migrante_mayor",
+          "pose": "caminar",
+          "rumbo": 70,
+          "puntos": [
+            [
+              -14,
+              -9
+            ],
+            [
+              -8,
+              -6
+            ]
+          ]
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.35,
+          "radio_m": 420,
+          "centro": [
+            0,
+            -150
+          ],
+          "semilla": 9
+        },
+        {
+          "id": "rastro",
+          "tipo": "rastrodesierto",
+          "lugar": [
+            -24,
+            -30
+          ],
+          "rumbo": 200,
+          "tamano": 1,
+          "largo_m": 150,
+          "botellas": 10,
+          "bultos": 3,
+          "grupo": 4,
+          "zopilotes": 0,
+          "fase": 0,
+          "personajes": true,
+          "semilla": 2
         }
       ],
       "protagonista": "valla",
       "escena": {
-        "que_pasa": "un grupo de migrantes con mochila espera junto a una valla de la frontera en el desierto; llegan patrullas y los agentes caminan hacia ellos",
-        "quien": "migrantes con mochila y agentes de la Patrulla Fronteriza",
-        "con_que": "valla de bolardos, camino de patrulla, camionetas genéricas",
-        "se_mueve": "el grupo espera y se voltea; las patrullas llegan por el camino y los agentes bajan",
+        "que_pasa": "un grupo de migrantes con mochila espera junto a una valla de la frontera en el desierto; llegan patrullas y los agentes caminan hacia ellos; lejos de la valla, el rastro de un grupo que cruzó el llano a pie se pierde en el horizonte",
+        "quien": "migrantes con mochila (un joven, una mujer, un hombre mayor que llega cansado) y agentes de la Patrulla Fronteriza",
+        "con_que": "valla de bolardos, camino de patrulla, camionetas genéricas, botellas vacías y bultos tirados en el rastro",
+        "se_mueve": "un hombre mayor llega cansado al grupo; el grupo espera y se voltea; las patrullas llegan por el camino y los agentes bajan; el rastro aparece desde el grupo hacia atrás y el polvo cruza con el viento",
         "sostiene": [
           {
             "que": "una valla de bolardos de acero",
@@ -1726,6 +2487,14 @@
           },
           {
             "que": "cuántos agentes, patrullas y migrantes; modelo de las camionetas; vegetación",
+            "generico": true
+          },
+          {
+            "que": "matorrales y piedras del llano",
+            "generico": true
+          },
+          {
+            "que": "el rastro del grupo, sus botellas y bultos, el matorral del llano",
             "generico": true
           }
         ]
@@ -1757,14 +2526,137 @@
           "frio": true,
           "respiraderos": false,
           "semilla": 3
+        },
+        {
+          "id": "trabajador",
+          "tipo": "actor",
+          "objeto": "mecanico",
+          "pose": "caminar",
+          "rumbo": 60,
+          "puntos": [
+            [
+              -14,
+              -7
+            ],
+            [
+              -7,
+              -4
+            ]
+          ]
+        },
+        {
+          "id": "carro-t1",
+          "tipo": "actor",
+          "objeto": "carro",
+          "lugar": [
+            19,
+            24
+          ],
+          "rumbo": 180
+        },
+        {
+          "id": "carro-t2",
+          "tipo": "actor",
+          "objeto": "carro",
+          "lugar": [
+            26,
+            13
+          ],
+          "rumbo": 180
+        },
+        {
+          "id": "camion-t",
+          "tipo": "actor",
+          "objeto": "camion",
+          "lugar": [
+            -40,
+            15
+          ],
+          "rumbo": 0
+        },
+        {
+          "id": "rescate-1",
+          "tipo": "actor",
+          "objeto": "medico",
+          "pose": "de_pie",
+          "rumbo": 200,
+          "puntos": [
+            [
+              15,
+              8
+            ],
+            [
+              15,
+              9
+            ]
+          ]
+        },
+        {
+          "id": "rescate-2",
+          "tipo": "actor",
+          "objeto": "enfermera",
+          "pose": "de_pie",
+          "rumbo": 200,
+          "puntos": [
+            [
+              13,
+              9
+            ],
+            [
+              13,
+              10
+            ]
+          ]
+        },
+        {
+          "id": "carro-t3",
+          "tipo": "actor",
+          "objeto": "carro",
+          "lugar": [
+            33,
+            13
+          ],
+          "rumbo": 180
+        },
+        {
+          "id": "moto-t",
+          "tipo": "actor",
+          "objeto": "moto",
+          "lugar": [
+            -30,
+            16
+          ],
+          "rumbo": 0
+        },
+        {
+          "id": "policia-1",
+          "tipo": "actor",
+          "objeto": "policia",
+          "lugar": [
+            18,
+            9.5
+          ],
+          "rumbo": 200,
+          "pose": "de_pie"
+        },
+        {
+          "id": "policia-2",
+          "tipo": "actor",
+          "objeto": "policia",
+          "lugar": [
+            10.5,
+            8.5
+          ],
+          "rumbo": 220,
+          "pose": "vigilar"
         }
       ],
       "protagonista": "trailer-sa",
       "escena": {
         "que_pasa": "un tráiler con remolque refrigerado cerrado, abandonado junto a depósitos de autos en las afueras de San Antonio, bajo el sol, con el equipo de frío sin funcionar",
-        "quien": "nadie",
-        "con_que": "tractocamión con remolque refrigerado, patio de autos, vía de tren",
-        "se_mueve": "la reverberación del calor y la cámara que llega de lejos",
+        "quien": "un trabajador del patio que se acerca y, a distancia, personal médico y de emergencia y dos policías que custodian a distancia",
+        "con_que": "tractocamión con remolque refrigerado, patio de autos, vía de tren, carros y un camión en la calle",
+        "se_mueve": "la reverberación del calor; un trabajador camina hacia el tráiler; a distancia llegan un médico y una enfermera, que se quedan de pie; dos policías aparecen a distancia y se quedan de guardia",
         "sostiene": [
           {
             "que": "tráiler junto a depósitos de autos bajo el sol",
@@ -1781,10 +2673,22 @@
           {
             "que": "marca, color y rótulos del tráiler y de los depósitos",
             "generico": true
+          },
+          {
+            "que": "un trabajador cercano que fue a ver el tráiler",
+            "hecho": "visual-trailer-texas-h04"
+          },
+          {
+            "que": "vía de tren junto al tráiler",
+            "hecho": "visual-trailer-texas-h06"
+          },
+          {
+            "que": "personal médico y de emergencia a distancia, carros y camión de la calle",
+            "generico": true
           }
         ]
       },
-      "notas": "Sin gente, cuerpos ni socorristas; sin hora afirmada (solo sol de día)."
+      "notas": "Sin cuerpos ni víctimas a la vista; la gente de rescate queda lejos del remolque y quieta (m520); sin hora afirmada (solo sol de día)."
     }
   },
   "pie": "Relieve: Mapzen · Divisiones: geoBoundaries · Frontera: Natural Earth · Lugares: © OpenStreetMap · Fuentes: INE, OIM, CBP, IGM",
@@ -2338,6 +3242,217 @@
       "cambios": {
         "elevacion": 28,
         "dist_m": 26
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 21,
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "sin agua"
+      },
+      "cambios": {
+        "dice": "se perdió"
+      },
+      "quita": [],
+      "por": "retoque: el rezagado camina cuando la voz dice que se perdió"
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 0,
+      "por": "retoque usuario 3: cocinacomal en la aldea, triciclos en el Suchiate, rastrodesierto en el desierto, policías y vehículos en Texas, una acción más en e2, e4, e11, e16, e21, e23",
+      "elemento": "mundos",
+      "antes": {},
+      "cambios": {},
+      "quita": []
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico retoque visual: 3C11 e8, 3C14 e20, 3C9 e22",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 45,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "dist_m": 32,
+        "mira_lev_m": 2.7
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 20,
+      "quita": [],
+      "por": "crítico retoque visual: 3C11 e8, 3C14 e20, 3C9 e22",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 160,
+        "elevacion": 26
+      },
+      "cambios": {
+        "dist_m": 90,
+        "elevacion": 20
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "crítico retoque visual: 3C11 e8, 3C14 e20, 3C9 e22",
+      "elemento": "mundos.trailer-texas.trabajador",
+      "antes": {
+        "puntos": [
+          [
+            -30,
+            -10
+          ],
+          [
+            -22,
+            -6
+          ]
+        ]
+      },
+      "cambios": {
+        "puntos": [
+          [
+            -14,
+            -7
+          ],
+          [
+            -7,
+            -4
+          ]
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [
+        "lugar"
+      ],
+      "por": "crítico 3C9 e4: la niña camina en «sus niños», no la gallina",
+      "elemento": "mundos.aldea.nina-patio",
+      "antes": {
+        "puntos": null,
+        "pose": "cargar",
+        "lugar": [
+          -267.0,
+          -39.4
+        ]
+      },
+      "cambios": {
+        "puntos": [
+          [
+            -267.0,
+            -39.4
+          ],
+          [
+            -265.6,
+            -40.8
+          ]
+        ],
+        "pose": "caminar"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 4,
+      "quita": [],
+      "por": "crítico 3C9 e4: la niña camina en «sus niños», no la gallina",
+      "elemento": "eventos:0",
+      "antes": {
+        "actor": "gallina-2",
+        "a": [
+          -265.5,
+          -44.9
+        ]
+      },
+      "cambios": {
+        "actor": "nina-patio",
+        "a": [
+          -265.6,
+          -40.8
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 23,
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 28.0,
+        "azimut": 185,
+        "elevacion": 22,
+        "mira_lev_m": 0.8
+      },
+      "cambios": {
+        "dist_m": 28,
+        "azimut": 200,
+        "elevacion": 34,
+        "mira_lev_m": 0.8
+      },
+      "quita": [],
+      "por": "crítico 3C11 e23: sin el carro en primer plano"
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "crítico 3C11 e23: el carro sale del primer plano",
+      "elemento": "mundos.trailer-texas.carro-t1",
+      "antes": {
+        "lugar": [
+          19,
+          13
+        ]
+      },
+      "cambios": {
+        "lugar": [
+          19,
+          24
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 8,
+      "quita": [],
+      "por": "3C11: un árbol tapaba la casa en garantía",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 32,
+        "azimut": 170,
+        "elevacion": 26
+      },
+      "cambios": {
+        "dist_m": 34,
+        "azimut": 210,
+        "elevacion": 32
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 20,
+      "quita": [],
+      "por": "3C14: el desierto abría sobre arena vacía; abrir sobre el grupo de la valla",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "valla.grupo",
+        "dist_m": 90,
+        "azimut": 200,
+        "elevacion": 20
+      },
+      "cambios": {
+        "mira": [
+          -7.0,
+          -4.5
+        ],
+        "dist_m": 39,
+        "azimut": 200,
+        "elevacion": 20
       }
     }
   ],

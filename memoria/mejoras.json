@@ -9634,6 +9634,83 @@
       "problema": "El cierre c1 usa 6,718 retornados de San Marcos (una_fuente, Emisoras Unidas) cuando otro eje trae cortes del IGM que no cuadran (6,043 y 53,272 totales)",
       "propuesta": "Que cierres.md marque en la opción cuándo la cifra del cierre es una_fuente con cortes en conflicto en otro eje, para que el usuario lo sepa al elegir",
       "estado": "pendiente"
+    },
+    {
+      "id": "m853",
+      "fecha": "2026-12-11",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-11-migrante-san-marcos-ruta-norte",
+      "area": "gate c3d21 · algo pasa en cada oracion",
+      "archivo": "scripts/video3d.py",
+      "problema": "Usuario, 2026-12-11: «del segundo 20 al 56 la animación es solo acercar y alejar la cámara»: seis oraciones de la aldea sin evento; la regla vivía solo en la guía del director y el crítico dio ritmo 3 sin bloquear",
+      "propuesta": "revisar_vida: una escena de cerca cuya cámara solo cambia la distancia al mismo sujeto, sin evento ni clave con dice ni cambios, falla (aplicado con el permiso del usuario)",
+      "estado": "hecha"
+    },
+    {
+      "id": "m854",
+      "fecha": "2026-12-11",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-11-migrante-san-marcos-ruta-norte",
+      "area": "gate c3d22 · personajes de cerca",
+      "archivo": "scripts/video3d.py",
+      "problema": "Usuario: «ayer se crearon un montón de personajes para no usar los simples»: el protagonista era el `migrante` viejo y las piezas nuevas llenaban su gente con `persona`; nada lo medía y el constructor no conocía la regla",
+      "propuesta": "C3D22: un actor muñeco a ≤ 40 m y una pieza con gente a ≤ 60 m sin personajes fallan; parámetro `personajes` opt-in en las piezas viejas (sierravalles, vallafrontera, cocinacomal) y por defecto en las nuevas; guía del constructor (aplicado)",
+      "estado": "hecha"
+    },
+    {
+      "id": "m855",
+      "fecha": "2026-12-11",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-11-migrante-san-marcos-ruta-norte",
+      "area": "gate c3d23 · detalle por mundo",
+      "archivo": "scripts/video3d.py",
+      "problema": "Usuario: «se pueden agregar más detalles a las escenas»; `maqueta3d.py escena` daba vida 100 % a la aldea contando piezas",
+      "propuesta": "C3D23: ≥ 4 cosas distintas + una por cada 2 oraciones (tope 10) por mundo de cerca; el crítico bloquea detalle < 4 (PUNTAJE_DETALLE_MIN en video3d.js) (aplicado)",
+      "estado": "hecha"
+    },
+    {
+      "id": "m856",
+      "fecha": "2026-12-11",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-11-migrante-san-marcos-ruta-norte",
+      "area": "biblioteca de personajes",
+      "archivo": "video/maqueta/objetos/",
+      "problema": "no había personajes de migrantes ni pose para agarrarse de la escalerilla del tren",
+      "propuesta": "migrante_joven, migrante_mujer, migrante_mayor (aprobados por el usuario en su hoja), la pose agarrado y sentado sobre_mochila (aplicado)",
+      "estado": "hecha"
+    },
+    {
+      "id": "m857",
+      "fecha": "2026-12-11",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-11-migrante-san-marcos-ruta-norte",
+      "area": "piezas que tiran parametros",
+      "archivo": "scripts/maqueta_tipos/*.py",
+      "problema": "cada script de tipo arma lo que recibe el motor solo con los parámetros que conoce: `personajes` llegaba en maqueta.json y no al motor (cocinacomal, y otras cinco hasta que el agente las tocó); el constructor del retoque además dejó cocinacomal con personajes por defecto, que cambiaba la entrega de las tortillas",
+      "propuesta": "que maqueta_modulo.py check pruebe que cada parámetro de la ficha llega al objeto resuelto (un parámetro de la ficha ausente en el resolver falla), y que registrar avise si cambia el defecto de una pieza que usa un video entregado",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m858",
+      "fecha": "2026-12-11",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-11-migrante-san-marcos-ruta-norte",
+      "area": "nucleo · pose_param y pedalear",
+      "archivo": "scripts/maqueta3d.py",
+      "problema": "la lista de claves de pose_param (M3D2) es cerrada: el triciclo no pudo declarar `frente`; y `pedalear` siempre dibuja la bicicleta (sin `bici: 0`)",
+      "propuesta": "que la ficha de un objeto declare sus claves de pose_param; `bici: 0` en pedalear para montar a alguien en otro vehículo a pedal",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m859",
+      "fecha": "2026-12-11",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-11-migrante-san-marcos-ruta-norte",
+      "area": "noche de cerca",
+      "archivo": "referencias/roles/video3d-director/mundos.md",
+      "problema": "el Suchiate de noche con la cámara alta deja balsas y gente diminutas y oscuras (claridad 3 del crítico); quedó así en la entrega",
+      "propuesta": "en un mundo `noche`, la primera toma a ≤ 60 m del sujeto y un aviso de M3D cuando la gente ocupa < 2 % del cuadro de noche",
+      "estado": "pendiente"
     }
   ]
 }
