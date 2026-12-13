@@ -189,6 +189,11 @@ def critica_corregir(vuelta, faltas):
     return {"archivo": T + "/critica.json", "vuelta": vuelta, "veredicto": "corregir", "puntajes": PUNTAJES, "faltas": faltas}
 
 
+def critica_escenas(detalle, vida):
+    """Una crítica que APRUEBA y puntúa un mundo de cerca (con lo que le falta): lo que dispara, o no, la fase Enriquecer."""
+    return dict(critica(), escenas=[{"mundo": "finca", "detalle": detalle, "vida": vida, "realismo": 4, "claridad": 4, "que_falta": "más gente trabajando y que la despulpadora se mueva"}])
+
+
 def marcador(v):
     return isinstance(v, str) and re.fullmatch(r"<[^<>]+>", v) is not None
 
@@ -255,6 +260,15 @@ def main():
         {"nombre": "probados-rechazados", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"),
          "respuestas": dict(R3D, **{"critica-1": critica_corregir(1, [falta_bloquea(2)]), "correccion-1": GUION, "critica-2": critica_corregir(2, [falta_bloquea(3)]),
                                     "arreglos-probados": GUION_MAL})},
+        # Enriquecer (el estándar de lo 3D, 2026-12-12): aprobado con margen → una pasada más · sin margen, no · saltada · si falla, sigue
+        {"nombre": "enriquecer", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"),
+         "respuestas": dict(R3D, **{"critica-1": critica_escenas(4, 4), "enriquecer": dict(GUION, aplicadas=[3])})},
+        {"nombre": "enriquecer-construye", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"),
+         "respuestas": dict(R3D, **{"critica-1": critica_escenas(4, 5), "enriquecer": dict(GUION, briefs=[BRIEF]), "constructor-b1": MOD_OK, "enriquecer-construido": dict(GUION, aplicadas=[2, 3])})},
+        {"nombre": "enriquecer-sin-margen", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"), "respuestas": dict(R3D, **{"critica-1": critica_escenas(5, 5)})},
+        {"nombre": "enriquecer-saltado", "archivo": "video3d.js", "args": dict(A3D, gancho="g2", sin_enriquecer=True), "respuestas": dict(R3D, **{"critica-1": critica_escenas(4, 4)})},
+        {"nombre": "enriquecer-falla", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"),
+         "respuestas": dict(R3D, **{"critica-1": critica_escenas(4, 4), "enriquecer": GUION_MAL})},
         {"nombre": "nx-parada", "archivo": "express.js", "args": ANX, "respuestas": RNX},
         {"nombre": "nx-rechazado", "archivo": "express.js", "args": ANX, "respuestas": dict(RNX, **{"guion-express": dict(GUION_NX, gate="falla", fallas=["NX7 62 s"])})},
     ])
@@ -285,6 +299,23 @@ def main():
     crit = next((x["prompt"] for x in c["llamadas"] if x["label"] == "critica-1"), "")
     ok("video3d.py efectos " + T in crit and "3C14" in crit and T + "/storyboard_4x5/hoja_4x5.jpg" in crit, "m615: la directiva del crítico pide `video3d.py efectos`, la hoja 4:5 y la regla 3C14")
     ok("REINTENTO" not in "".join(x["prompt"] for x in c["llamadas"]), "sin args.reintento ninguna directiva lleva «REINTENTO»")
+
+    # Enriquecer: aprobado con margen → el director lo sube (y el constructor, si pide briefs); sin margen o saltado, no;
+    # si el gate no queda en 0, el video sigue con el guion aprobado
+    lab = lambda n: [x["label"] for x in R[n]["llamadas"]]
+    ver = lambda n: (R[n].get("retorno") or {}).get("veredicto") or (R[n].get("error") or "")[:200]
+    e = R["enriquecer"]
+    ok(ver("enriquecer") == "elegir_cierre" and lab("enriquecer").count("enriquecer") == 1 and lab("enriquecer").index("enriquecer") == lab("enriquecer").index("critica-1") + 1,
+       "Enriquecer: tras una crítica que aprueba con margen, una pasada del director antes de los cierres: %s · %s" % (ver("enriquecer"), lab("enriquecer")))
+    pe = next((x["prompt"] for x in e["llamadas"] if x["label"] == "enriquecer"), "")
+    ok("MODO ENRIQUECER" in pe and "guion.antes_de_enriquecer.json" in pe and "más gente trabajando" in pe and "C3D25" in pe and "SIN cambiar una palabra de la voz" in pe,
+       "Enriquecer: la directiva guarda la copia, trae lo que el crítico dijo que falta y no toca la voz")
+    ok(ver("enriquecer-construye") == "elegir_cierre" and lab("enriquecer-construye")[lab("enriquecer-construye").index("enriquecer"):][:3] == ["enriquecer", "constructor-b1", "enriquecer-construido"],
+       "Enriquecer: con briefs, el constructor construye y el director lo usa: %s · %s" % (ver("enriquecer-construye"), lab("enriquecer-construye")))
+    ok(ver("enriquecer-sin-margen") == "elegir_cierre" and "enriquecer" not in lab("enriquecer-sin-margen") and ver("enriquecer-saltado") == "elegir_cierre" and "enriquecer" not in lab("enriquecer-saltado"),
+       "Enriquecer (negativo): con 5 en detalle y vida, o con args.sin_enriquecer, no corre: %s · %s" % (lab("enriquecer-sin-margen"), lab("enriquecer-saltado")))
+    ok(ver("enriquecer-falla") == "elegir_cierre" and lab("enriquecer-falla").count("enriquecer") == 2 and "cierres" in lab("enriquecer-falla"),
+       "Enriquecer (negativo): si el gate no queda en 0 tras una reparación, el video sigue con el guion aprobado: %s · %s" % (ver("enriquecer-falla"), lab("enriquecer-falla")))
 
     # 3C15 no existe: el esquema lo rechaza
     ok("ESQUEMA" in (R["3c15"].get("error") or "") and "3C15" in R["3c15"]["error"], "el esquema de la crítica rechaza la regla 3C15: %s" % (R["3c15"].get("error") or R["3c15"].get("retorno", {}).get("veredicto")))

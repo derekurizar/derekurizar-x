@@ -43,7 +43,7 @@ abras caminos que la guía no pide.
 4. **Voz.** Sigue `referencias/fragmentos/voz-mcp.md` con `<script>` = `video3d.py` y el flow «Express · <slug>»
    (`video3d.py voz <TRABAJO> --plan` imprime las llamadas; si el MCP se cae, «Si el MCP se cae a mitad» en ese
    fragmento). La escucha (V11) la corre `producir`. Con `sin-voz`: `video3d.py voz-falsa <TRABAJO>` (sin entrega).
-5. **Producir.** `python3 scripts/video3d.py producir <TRABAJO>` (`tiempos` → `escuchar` → `render` → `montar`). Si
+5. **Producir.** `python3 scripts/video3d.py producir <TRABAJO>` (`tiempos` → `escuchar` → `render` → `montar` → `revisar`: lee las tiras de movimiento de `revision/`). Si
    `tiempos` falla con NX7 (más de 60 s con la voz real), acorta una frase con `video3d.py aplicar <TRABAJO> --voz N
    --cambia "…" --por-texto "…"` y regraba esa escena; un gate M3D se ajusta con `aplicar`, nunca a mano. Mira una hoja
    de cuadros del mp4 y la portada antes de entregar.

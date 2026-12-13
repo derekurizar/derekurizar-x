@@ -7,6 +7,12 @@ se veían bien en cada cuadro de la hoja y «rebotaban» en el video. Esto saca,
 mirar el movimiento antes de entregar: ¿algo salta de sitio, parpadea, entra de golpe o se queda quieto de más?
 
     python3 scripts/video3d_tiras.py VIDEO.mp4 MAQUETA.json --salida DIR     (o `video3d.py revisar <TRABAJO>`)
+    python3 scripts/video3d_tiras.py --patron videos3d/<entrega> --por "<por qué es la vara>"
+
+`--patron` (LOS VIDEOS DE REFERENCIA): el usuario elige un video entregado como vara de calidad; se guardan hasta
+PATRON_TIRAS tiras suyas, repartidas por el video, en referencias/diseno/patron3d/<entrega>/ y se anota en
+referencias/diseno/patron3d/patron.json (este script es su único escritor). El crítico mira una antes de puntuar el
+detalle y la vida de un mundo: el 5 es ese nivel (referencias/roles/video-critico/3d.md).
 
 `plan(maqueta)` → [{desde, hasta, que: [...]}] es puro (sin ffmpeg): qué tramos de 3 s se miran y qué pasa en cada uno.
 Solo biblioteca estándar y ffmpeg. Salida: 0 ok · 1 falla · 2 uso incorrecto.
@@ -22,6 +28,9 @@ ANTES_S = 0.25    # empieza un cuarto de segundo antes de la señal: se ve de d�
 FPS = 4           # cuadros por segundo de la tira (12 cuadros)
 MAXIMO = 18       # tiras por video: con más señales, las que sobran se reparten en las que ya hay
 ANCHO = 270       # ancho de cada cuadro en la tira
+PATRON_TIRAS = 6  # tiras que se guardan de un video de referencia
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PATRON_DIR = os.path.join(RAIZ, "referencias", "diseno", "patron3d")
 
 
 def senales(m):
@@ -107,10 +116,65 @@ def revisar(video, maqueta, salida, imprimir=print):
     return 1 if malas else 0
 
 
+def repartidas(tiras, n=PATRON_TIRAS):
+    """n tiras repartidas por el video (la primera, la última y las de en medio a pasos iguales); todas si hay menos."""
+    if len(tiras) <= n:
+        return list(tiras)
+    return [tiras[int(round(i * (len(tiras) - 1) / float(n - 1)))] for i in range(n)]
+
+
+def patron(entrega, por, destino=None, imprimir=print):
+    """Registra un video entregado como referencia de calidad → 0 ok · 1 falla · 2 uso incorrecto."""
+    destino = destino or PATRON_DIR
+    entrega = os.path.abspath(entrega)
+    video, maqueta = os.path.join(entrega, "video.mp4"), os.path.join(entrega, "maqueta.json")
+    if not os.path.isfile(video) or not os.path.isfile(maqueta):
+        imprimir("FALLA patron: faltan video.mp4 o maqueta.json en %s (los mp4 quedan fuera de git: tiene que estar en esta máquina)" % entrega)
+        return 2
+    if not (por or "").strip():
+        imprimir("FALLA patron: di por qué este video es la vara (--por): lo lee el crítico")
+        return 2
+    with open(maqueta, encoding="utf-8") as fh:
+        m = json.load(fh)
+    tiras = repartidas(plan(m))
+    if not tiras:
+        imprimir("FALLA patron: la maqueta no trae señales: no hay qué mirar")
+        return 1
+    slug = os.path.basename(entrega.rstrip(os.sep))
+    carpeta = os.path.join(destino, slug)
+    for viejo in (os.listdir(carpeta) if os.path.isdir(carpeta) else []):
+        if viejo.startswith("tira_"):
+            os.remove(os.path.join(carpeta, viejo))
+    rutas = sacar(video, tiras, carpeta)
+    if not all(rutas):
+        imprimir("FALLA patron: no salieron todas las tiras (¿ffmpeg?)")
+        return 1
+    indice = os.path.join(destino, "patron.json")
+    try:
+        with open(indice, encoding="utf-8") as fh:
+            P = json.load(fh)
+    except (OSError, ValueError):
+        P = {"version": 1, "_comentario": "Los videos 3D que el usuario eligió como vara de calidad. Lo escribe solo scripts/video3d_tiras.py --patron.", "videos": []}
+    mundos = sorted({str((m.get("mundos") or {}).get(tr.get("mundo"), {}).get("escala") or "pais") for tr in m.get("tramos") or []} or {str((m.get("mundo") or {}).get("escala") or "pais")})
+    entrada = {"entrega": slug, "por_que": por.strip(), "escalas": mundos, "duracion_s": m.get("duracion_s"),
+               "tiras": [{"archivo": os.path.relpath(r, RAIZ) if r.startswith(RAIZ) else r, "desde": t["desde"], "hasta": t["hasta"], "que": t["que"][:4]} for t, r in zip(tiras, rutas)]}
+    P["videos"] = [v for v in P.get("videos") or [] if v.get("entrega") != slug] + [entrada]
+    with open(indice, "w", encoding="utf-8") as fh:
+        json.dump(P, fh, ensure_ascii=False, indent=1)
+    imprimir("patron: %s registrado como referencia con %d tiras en %s (%d video(s) en patron.json)" % (slug, len(rutas), carpeta, len(P["videos"])))
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description="Tiras de cuadros seguidos de un video 3D ya renderizado, una por cada señal, para revisar el movimiento.")
-    p.add_argument("video"); p.add_argument("maqueta"); p.add_argument("--salida", required=True, metavar="DIR")
+    p.add_argument("video", nargs="?"); p.add_argument("maqueta", nargs="?"); p.add_argument("--salida", metavar="DIR")
+    p.add_argument("--patron", metavar="ENTREGA", help="registra un video entregado (videos3d/<fecha>-<slug>) como referencia de calidad")
+    p.add_argument("--por", help="con --patron: por qué ese video es la vara (lo lee el crítico)")
     a = p.parse_args()
+    if a.patron:
+        return patron(a.patron, a.por)
+    if not (a.video and a.maqueta and a.salida):
+        print("uso: video3d_tiras.py VIDEO.mp4 MAQUETA.json --salida DIR  ·  o --patron ENTREGA --por \"…\""); return 2
     if not os.path.isfile(a.video) or not os.path.isfile(a.maqueta):
         print("no existe %s" % (a.video if not os.path.isfile(a.video) else a.maqueta)); return 2
     return revisar(a.video, a.maqueta, a.salida)

@@ -10,7 +10,7 @@ uno para todos: cada script lo reenvía aquí (`<flujo>.py producir <TRABAJO>`).
 Cadenas (según el TRABAJO: `video.json → tipo` y `realizacion`, o `youtube.json`):
   mesa      tiempos → escuchar → plano → grabar → montar → revisar → grabar-4x5 → montar-4x5 → revisar-4x5
   propio    lo mismo sin `plano` (el motor propio: trabajos viejos)
-  3d        tiempos → escuchar → render → montar                                  (/video-3d)
+  3d        tiempos → escuchar → render → montar → revisar                        (/video-3d; revisar: las tiras de movimiento)
   largo     armar → plano → grabar → proyecto → revisar                            (/youtube-long)
             y con --render: audio → render → montar   (entre los dos se miran las hojas)
 
@@ -109,7 +109,9 @@ def cadena(clase, st, trabajo, a):
     if not a.sin_escucha:
         c.append(paso("escuchar", s, ["escuchar", T], ("voz", "guion")))
     if clase == "3d":
-        return c + [paso("render", s, ["render", T], ("maqueta",), vale=True), paso("montar", s, ["montar", T], ("voz", "guion", "maqueta"))]
+        # revisar (el estándar de lo 3D, 2026-12-12): las tiras de movimiento del mp4 ya montado, que se MIRAN antes de entregar
+        return c + [paso("render", s, ["render", T], ("maqueta",), vale=True), paso("montar", s, ["montar", T], ("voz", "guion", "maqueta")),
+                    paso("revisar", s, ["revisar", T], ("voz", "guion", "maqueta"))]
     dep = ("voz", "guion", "plano") if clase == "mesa" else ("voz", "guion")
     if clase == "mesa":
         c.append(paso("plano", s, ["plano", T, "--check", "--hoja"] + (["--borrador"] if a.borrador else []), dep))

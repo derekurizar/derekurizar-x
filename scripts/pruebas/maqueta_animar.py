@@ -9,6 +9,7 @@
   salir       se prepara (crece un pelo) y termina en 0
   escalonar   nunca todos a la vez (retrasos distintos), el último no pasa de `tope`, «centro» sale del medio
   temblor     cero fuera de su ventana, se apaga, y da lo mismo dos veces (puro)
+  eventos     aparecer y desaparecer: con oficio < 4 la curva de siempre, número por número; con oficio 4, el peso del kit
   módulo      lint del kit (sin colores, sin azar ni reloj) y pureza: ninguna función guarda nada entre llamadas
 """
 import json
@@ -58,7 +59,46 @@ console.log(JSON.stringify(R));
 """
 
 
+JS_EVENTOS = r"""
+globalThis.window = globalThis; window.MAQ = { PIEZAS: {}, EVENTOS: {}, OBJETOS: {}, MUNDOS: {} };
+const dir = process.argv[1];
+require(dir + "/kits/animar.js"); require(dir + "/eventos/aparecer.js"); require(dir + "/eventos/desaparecer.js");
+const clamp = (x) => Math.min(1, Math.max(0, x)), suave = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+const corre = (ev, of, e) => { const out = []; for (let i = 0; i <= 60; i++) { const ctx = { M: of ? { oficio: of } : {}, cuadro: {}, clamp, suave }; MAQ.EVENTOS[ev].aplicar(1 + i / 60, e, ctx); out.push(ctx.cuadro.vis.x); } return out; };
+const viejo = (u) => 1 - Math.pow(1 - u, 3) * (1 - 1.4 * u * (1 - u));
+const R = {};
+for (const of of [0, 3]) { const v = corre("aparecer", of, { t: 1, dur: 0.6, pieza: "x", peso: "ligero" }); R["ap" + of] = v.every((x, i) => Math.abs(x - viejo(clamp(i / 60 / 0.6))) < 1e-12); }
+const lig = corre("aparecer", 4, { t: 1, dur: 0.6, pieza: "x", peso: "ligero" }), pes = corre("aparecer", 4, { t: 1, dur: 0.6, pieza: "x", peso: "pesado" });
+R.ligero = [Math.max(...lig), lig[60]]; R.pesado = [Math.max(...pes), pes[60]];
+const d3 = corre("desaparecer", 3, { t: 1, dur: 0.5, pieza: "x" }), d4 = corre("desaparecer", 4, { t: 1, dur: 0.5, pieza: "x" });
+R.des3 = [Math.max(...d3), d3[60], d3.every((x, i) => Math.abs(x - (1 - suave(1, 1.5, 1 + i / 60))) < 1e-12)]; R.des4 = [Math.max(...d4), d4[60]];
+console.log(JSON.stringify(R));
+"""
+
+
+def prueba_eventos():
+    """`aparecer` y `desaparecer`: con oficio < 4 (y sin oficio) dan la curva de siempre, número por número; con oficio 4
+    entran con el peso del kit (lo ligero se pasa, lo pesado no) y salen preparándose."""
+    p = subprocess.run(["node", "-e", JS_EVENTOS, os.path.join(RAIZ, "video", "maqueta")], capture_output=True, text=True)
+    if p.returncode != 0:
+        ok(False, "node no pudo correr aparecer y desaparecer: %s" % p.stderr.strip()[-300:])
+        return
+    R = json.loads(p.stdout.strip().splitlines()[-1])
+    ok(R["ap0"] and R["ap3"] and R["des3"][2] and R["des3"][0] <= 1 + 1e-12, "oficio < 4: aparecer y desaparecer dan la curva de siempre (un entregado no cambia): %s" % R)
+    ok(R["ligero"][0] > 1.08 and abs(R["ligero"][1] - 1) < 1e-9 and R["pesado"][0] <= 1 + 1e-9 and abs(R["pesado"][1] - 1) < 1e-9,
+       "oficio 4: aparecer entra con su peso (lo ligero se pasa y se asienta, lo pesado no): %s · %s" % (R["ligero"], R["pesado"]))
+    ok(R["des4"][0] > 1.03 and abs(R["des4"][1]) < 1e-9, "oficio 4: desaparecer se prepara y termina en 0: %s" % R["des4"])
+    sys.path.insert(0, os.path.join(RAIZ, "scripts"))
+    import maqueta3d as M3
+    import video3d as V3
+    V = M3.vocabulario()
+    ok(V["aparecer"].get("kits") == ["animar"] and V["desaparecer"].get("kits") == ["animar"] and "peso" in V["aparecer"]["parametros"],
+       "las fichas de aparecer y desaparecer piden el kit «animar» y aparecer trae `peso`")
+    ok(M3.OFICIO_MAX == 4 and V3.OFICIOS_DESDE.get(4) == "2026-12-12", "el oficio 4 existe desde su fecha: %s · %s" % (M3.OFICIO_MAX, V3.OFICIOS_DESDE))
+
+
 def main():
+    prueba_eventos()
     src = open(KIT, encoding="utf-8").read()
     p = subprocess.run(["node", "-e", JS, KIT], capture_output=True, text=True)
     if p.returncode != 0:

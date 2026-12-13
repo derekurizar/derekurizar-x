@@ -116,7 +116,8 @@ Un módulo que pasa el check pero se ve pobre NO está terminado. Antes de regis
   señalar la parte que la voz nombra. Un mecanismo publica ≥ 3.
 - **El movimiento, del kit.** `"kits": ["animar"]` y `MAQ.ANIMAR` (`video/maqueta/kits/animar.js`: `entrar` por peso y
   modo, `escalonar`, `seguir`, `latir`, `temblor`) en vez de una curva propia: lo que entra se pasa y se asienta según
-  su peso, lo que cae golpea y levanta algo, lo secundario llega tarde y nunca entra todo a la vez.
+  su peso, lo que cae golpea y levanta algo, lo secundario llega tarde y nunca entra todo a la vez. El polvo, el humo,
+  las chispas y las salpicaduras, del kit `particulas` (`MAQ.PARTICULAS.nube`), no de un shader propio.
 - **Abrirse es una fase.** Si el mecanismo se entiende por dentro, la pieza trae sus fases (`abrir` el corte,
   `despiece`, `rayosx`) y las mueve el evento genérico de fase: un corte del núcleo no alcanza a los módulos con
   sombreado propio.

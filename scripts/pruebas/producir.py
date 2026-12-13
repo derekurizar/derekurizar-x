@@ -74,9 +74,9 @@ def main():
         t3 = trabajo(base, "tresd", {"tipo": "video3d"})
         os.rename(os.path.join(t3, "video.json"), os.path.join(t3, "video3d.json"))   # /video-3d guarda su estado en video3d.json
         rc, e, _ = correr(t3)
-        assert rc == 0 and e.pasos() == ["tiempos", "escuchar", "render", "montar"] and e.vistos[0][0] == "video3d.py", e.vistos
+        assert rc == 0 and e.pasos() == ["tiempos", "escuchar", "render", "montar", "revisar"] and e.vistos[0][0] == "video3d.py", e.vistos
         rc, e, _ = correr(t3, "--todo", "--sin-escucha")
-        assert e.pasos() == ["tiempos", "render", "montar"], e.pasos()
+        assert e.pasos() == ["tiempos", "render", "montar", "revisar"], e.pasos()
 
         # ── nada que hacer la segunda vez; --todo lo rehace ──
         rc, e, dicho = correr(t)

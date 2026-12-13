@@ -113,11 +113,11 @@ antes solo da las rutas, lo comprobado y la recomendación; las decisiones de la
    una retoma de esa escena) ya no se corre aquí: es el segundo paso de `producir`. Con `sin-voz`: `video3d.py voz-falsa
    <TRABAJO>` y `producir --sin-escucha` (sin entrega).
 9. **Tiempos, render y montaje.** En un comando: `python3 scripts/video3d.py producir <TRABAJO>` (`tiempos` → `escuchar` →
-   `render` → `montar`, reanudable; `referencias/fragmentos/producir.md`). Con `--entregar` sigue solo con el paso 10
+   `render` → `montar` → `revisar`, reanudable; `referencias/fragmentos/producir.md`). Con `--entregar` sigue solo con el paso 10
    cuando la cadena termina bien (úsalo cuando ya viste una previa o el video no necesita otra mirada; si no, mira
    primero el resultado y entrega después con `producir <TRABAJO> --entregar`, que no rehace lo hecho). Paso a paso: `video3d.py tiempos` → `render` → `montar` (9:16 y 4:5). `montar` deja también
-   `salida/subtitulos.srt` y `salida/portada.png` (el cuadro cero sin subtítulos; la del 4:5, `salida/portada_4x5.png`). **Mira el movimiento antes de entregar** (el estándar de lo 3D, 2026-12-12): `python3 scripts/video3d.py revisar
-   <TRABAJO>` saca del mp4 las tiras de movimiento (cuadros seguidos alrededor de cada señal, en `revision/`); léelas
+   `salida/subtitulos.srt` y `salida/portada.png` (el cuadro cero sin subtítulos; la del 4:5, `salida/portada_4x5.png`). **Mira el movimiento antes de entregar** (el estándar de lo 3D, 2026-12-12): el último paso de `producir` (`python3 scripts/video3d.py revisar
+   <TRABAJO>`) saca del mp4 las tiras de movimiento (cuadros seguidos alrededor de cada señal, en `revision/`); léelas
    todas: ¿algo salta de sitio de un cuadro al siguiente, parpadea, entra de golpe o todo a la vez, o un rótulo se
    separa de su parte? Un cuadro suelto no lo dice. Mira también las dos portadas. Si un gate M3D falla con la voz real (una marca que pisa el titular,
    una clave de cámara), se ajusta lo que se VE con `video3d.py aplicar <TRABAJO> --escena N --elemento marcas:0 --set

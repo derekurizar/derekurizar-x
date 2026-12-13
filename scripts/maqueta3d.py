@@ -82,7 +82,7 @@ ESCALAS = ("pais", "ciudad", "esquema")
 # `maqueta.oficio` (entero; ausente = 1): la versión del OFICIO VISUAL con que se dibuja. Todo cambio que altere la imagen de
 # una maqueta ya entregada (motor, capa, estilos, objetos) va detrás de `oficio >= N`: una maqueta sin la clave se ve como
 # siempre. video3d.construir la pone en los TRABAJOS nuevos (OFICIO_DESDE). 2 = auditoría 2026-12-01 (m596–m609).
-OFICIO_MAX = 3   # 3 = pasada del 2026-12-10 (m819): todo cambio nuevo de imagen o de audio
+OFICIO_MAX = 4   # 3 = pasada del 2026-12-10 (m819). 4 = el estándar de lo 3D (2026-12-12): `aparecer` y `desaparecer` entran y salen con el kit «animar» (peso, sobrepaso, preparación); todo cambio nuevo de imagen o de audio va detrás de `oficio >= 4`
 
 
 def oficio(m):

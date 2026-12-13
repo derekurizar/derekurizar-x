@@ -11,6 +11,17 @@
     "actor",
     "flujo"
    ]
+  },
+  "peso": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "con oficio ≥ 4: cuánto pesa lo que entra (ligero se pasa y se asienta; pesado llega despacio y sin pasarse)",
+   "valores": [
+    "ligero",
+    "medio",
+    "pesado"
+   ],
+   "defecto": "medio"
   }
  },
  "escalas": [
@@ -25,5 +36,8 @@
   "dur": 0.6,
   "tipo": "aparecer",
   "pieza": "mi-carro"
- }
+ },
+ "kits": [
+  "animar"
+ ]
 }

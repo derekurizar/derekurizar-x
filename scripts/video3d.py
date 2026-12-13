@@ -124,7 +124,7 @@ DURACION_MIN_S, DURACION_MAX_S = 20, 180   # C3D9: de 20 s a 3 min, como los dem
 # una parte de una serie 3D (2026-12-05, usuario): no va a YouTube; desde el 2026-12-08 dura hasta 3 min (Instagram); solo con --serie (las
 # sagas y la noticia express no llevan serie, así que no se aflojan). A YouTube va solo el video completo de la serie
 DURACION_MAX_PARTE_S = VD.PARTE_SERIE_MAX_S
-C3D_ULTIMO = 24                      # el último gate C3D que existe (m594): lo leen el mensaje de `guion --check`, W15 de check_workflows.py (los rangos que escriben los workflows y las guías) y scripts/pruebas/rangos_gates.py (que lo coteja con este archivo)
+C3D_ULTIMO = 25                      # el último gate C3D que existe (m594): lo leen el mensaje de `guion --check`, W15 de check_workflows.py (los rangos que escriben los workflows y las guías) y scripts/pruebas/rangos_gates.py (que lo coteja con este archivo)
 ESCENAS = (4, 9)                     # contando el gancho y el cierre. El 9 NO es el tope del video: es el PISO del tope (C3D1: tope = max(9, duración objetivo // SEG_POR_ESCENA) → 9 hasta 69 s, 10 a 75 s, 12 a 90 s, 25 a 180 s)
 SEG_POR_ESCENA = 7                   # un video largo lleva las escenas que necesite: ≈ una cada 7 s del objetivo
 GANCHO_VOZ_S = 6.0                   # la voz del gancho (medido con /analyze-improve: ≤ 6 s)
@@ -164,7 +164,7 @@ OFICIO_DESDE = "2026-12-02"
 # video3d.json y nadie lo sube solo. Subir OFICIO_MAX ya no arrastra a los entregados del nivel anterior (los 23 de oficio 2).
 # Un TRABAJO sin la clave (los de antes del 2026-12-10) toma el nivel de su fecha. Todo cambio NUEVO de imagen o de audio va
 # detrás de `oficio >= 3`.
-OFICIOS_DESDE = {2: OFICIO_DESDE, 3: "2026-12-10"}
+OFICIOS_DESDE = {2: OFICIO_DESDE, 3: "2026-12-10", 4: "2026-12-12"}   # 4: el estándar de lo 3D (referencias/diseno/estandar3d.md)
 # LA VOZ REAL NO SORPRENDE (2026-12-10; la clase «pasó guion --check y falló con la voz real»: m641 m661 m683 m700 m746 m750
 # m765 m768 m806 m815; en 17 videos el primer `tiempos` de `producir` salió con código 1). En los TRABAJOS preparados desde
 # VOZ_DESDE: (1) el tiempo estimado va al ritmo medido de la voz (RITMO_3D); (2) una cifra sale de pantalla cuando entra la
@@ -1759,6 +1759,83 @@ def revisar_ubicacion(st, g, escenas):
     return fallas, []
 
 
+SENAL_DESDE = "2026-12-13"           # C3D25 FALLA en los TRABAJOS preparados desde ese día; AVISO en los anteriores y en express
+SENAL_LARGO = 7                      # una parte cuyo nombre trae una palabra de ≥ 7 letras (bocatoma, chimenea, subestación) falla; las cortas («línea», «presa») avisan: son palabras de todos los días
+SENALAN = ("sobre", "sigue", "en", "de", "a", "desde")   # dónde lleva su ancla una anotación (foco, etiqueta, medida, partes, flecha, cota)
+
+
+def revisar_senal(g, maqueta, st):
+    """C3D25 · lo que la voz nombra queda SEÑALADO (el estándar de lo 3D; usuario, 2026-12-12: «no se ve qué se explica»)
+    → (fallas, avisos). Sobre la maqueta ya construida, nunca sobre píxeles.
+
+    En cada mundo de cerca, las piezas publican sus partes con nombre (`_lugares`: «central.bocatoma» → «Bocatoma»). Si la
+    voz de ese mundo dice el nombre de una parte, algo la señala en ese mundo: un foco, su rótulo (`partes`), una flecha,
+    una cota, una etiqueta o una marca puestas en ella (o que la nombran), un evento sobre ella o una clave de cámara que
+    la mira. Cuándo entra cada señal lo dice su `dice` (C3D2). Un nombre largo falla; uno corto (una palabra de todos los
+    días: «línea», «presa») avisa. En los TRABAJOS anteriores a SENAL_DESDE y en express, todo es aviso."""
+    fallas, avisos = [], []
+    if not isinstance(maqueta, dict):
+        return fallas, avisos
+    estricto = str((st or {}).get("fecha") or "") >= SENAL_DESDE and (st or {}).get("modo") != "express"
+    partes = M3.TR.partir(maqueta) if M3.TR.es_tramos(maqueta) else [({"mundo": None}, maqueta)]
+    por_mundo = {}
+    for info, sub in partes:
+        mu = sub.get("mundo") or {}
+        if (mu.get("escala") or "pais") not in ESCALAS_CERCA:
+            continue
+        d = por_mundo.setdefault(info.get("mundo"), {"lug": {}, "refs": set(), "rotulos": []})
+        try:
+            R = M3.resolver(sub, "9:16")
+            d["lug"].update({k: v.get("nombre") for k, v in ((R.get("mundo") or {}).get("lugares") or {}).items() if "." in k and v.get("nombre")})
+        except Exception:    # noqa: BLE001 — una maqueta que no resuelve la dice M3D2 en el check
+            continue
+
+        def ref(v, d=d):
+            if isinstance(v, str):
+                d["refs"].add(v)
+            elif isinstance(v, dict) and isinstance(v.get("lugar"), str):
+                d["refs"].add(v["lugar"])
+        for k in sub.get("camara") or []:
+            ref(k.get("mira"))
+        for k in sub.get("marcas") or []:
+            ref(k.get("lugar"))
+            d["rotulos"].append(fichas("%s %s" % (k.get("texto", ""), k.get("sub", ""))))
+        for a in sub.get("anotaciones") or []:
+            for c in SENALAN:
+                v = a.get(c)
+                for it in (v if isinstance(v, list) else [v]):
+                    if isinstance(it, dict) and "en" in it:
+                        ref(it.get("en"))
+                        d["rotulos"].append(fichas(str(it.get("texto", ""))))
+                    else:
+                        ref(it)
+            d["rotulos"].append(fichas("%s %s %s" % (a.get("texto", ""), a.get("sub", ""), a.get("rotulo", ""))))
+        for e in sub.get("eventos") or []:
+            for v in e.values():
+                for it in (v if isinstance(v, list) else [v]):
+                    if isinstance(it, str) and "." in it:
+                        d["refs"].add(it)
+    dentro = lambda toks, lista: any(lista[i:i + len(toks)] == toks for i in range(len(lista) - len(toks) + 1))
+    for mid, d in por_mundo.items():
+        voz = [fichas(e.get("texto") or "") for e in escenas_de(g) if mid is None or mundo_de_escena(g, e) == mid]
+        vistos = set()
+        for r0, nombre in sorted(d["lug"].items()):
+            toks = fichas(nombre)
+            if not toks or tuple(toks) in vistos or max(len(t) for t in toks) < 5:
+                continue
+            vistos.add(tuple(toks))
+            if not any(dentro(toks, v) for v in voz):
+                continue
+            mismas = {r for r, n in d["lug"].items() if fichas(n) == toks}
+            if (mismas & d["refs"]) or any(r.split(".", 1)[1] in d["refs"] for r in mismas) or any(dentro(toks, rot) for rot in d["rotulos"]):
+                continue
+            msg = ("C3D25 mundo «%s»: la voz nombra «%s» (una parte de la pieza «%s») y nada la señala: ponle el foco, su rótulo, una flecha o "
+                   "una marca con el `dice` de esa frase, o que la cámara la mire (lo que se nombra se ve; usuario, 2026-12-12)"
+                   % (mid or "único", nombre, r0.split(".", 1)[0]))
+            (fallas if estricto and max(len(t) for t in toks) >= SENAL_LARGO else avisos).append(msg)
+    return fallas, avisos
+
+
 def revisar_mapa(st, maqueta, total, real=False):
     """C3D20 · el mapa es un momento (usuario, 2026-11-30) → (fallas, avisos, línea de medida).
 
@@ -3128,8 +3205,15 @@ def cmd_guion(a):
         print("AVISO", x)
     for x in f_mapa:
         print("FALLA", x)
+    f_senal, av_senal = revisar_senal(g, maqueta, st)   # C3D25: lo que la voz nombra queda señalado (sobre la maqueta construida)
+    for x in av_senal:
+        print("AVISO", x)
+    for x in f_senal:
+        print("FALLA", x)
+    f_mapa = f_mapa + f_senal
     print("→ %s y %s (tiempos %s) · C3D1–C3D%d, V2–V5 ok%s" % (rel(ruta_loc), rel(ruta), "reales: la voz no cambió" if real else "estimados",
-                                                             C3D_ULTIMO, " salvo C3D20 (el mapa), que falla" if f_mapa else ""))
+                                                             C3D_ULTIMO, " salvo %s, que falla" % " y ".join(([] if not (set(f_mapa) - set(f_senal)) else ["C3D20 (el mapa)"])
+                                                                                                             + (["C3D25 (señalar)"] if f_senal else [])) if f_mapa else ""))
     rc = revisar_maqueta(ruta)
     f_voz = []
     if not real and not rc and not f_mapa and voz_nueva(st) and not os.environ.get("V3D_SIN_MARGEN"):
@@ -5045,7 +5129,7 @@ def main():
     s.add_argument("--margen", action="store_true", help="VOZ±: lo que fallaría con la voz 15 %% más rápida o más lenta cuenta como FALLA "
                    "(sin esto, AVISO). Solo antes de la voz y en TRABAJOS desde el 2026-12-10")
     s.add_argument("--retoque", action="store_true", help="m618: en un TRABAJO ya entregado, escribe locucion, maqueta y tiempos (sin esto solo mide)")
-    s = sub.add_parser("oficio", help="m640: el oficio visual del TRABAJO (1, 2 o 3); con N lo fija en video3d.json con su rastro")
+    s = sub.add_parser("oficio", help="m640: el oficio visual del TRABAJO (de 1 a 4); con N lo fija en video3d.json con su rastro")
     s.add_argument("trabajo")
     s.add_argument("nivel", nargs="?", type=int)
     s.add_argument("--por", help="quién o qué lo pidió (queda en oficio_rastro)")

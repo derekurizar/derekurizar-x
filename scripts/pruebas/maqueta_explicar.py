@@ -6,6 +6,8 @@ que estrenan el kit «animar». Sin navegador (≈ 2 s); con --render, con él (
               eventos que piden el kit «animar»
   reglas      una maqueta con las cuatro resuelve y deja cada ancla resuelta; negativos: partes con 6 (caben 5), un nombre
               de 4 palabras, un `t` fuera de la ventana, una cota con `a` y `alto_m` a la vez y una sin ninguna de las dos
+  C3D25       sobre un video entregado: lo que la voz nombra y tiene su marca pasa; sin ella falla (negativo), antes de la
+              fecha y en express avisa, y un foco o un rótulo que la nombre lo arreglan
   dice        en el guion, el `dice` de cada parte de `partes` se vuelve su `t` (negativo: una frase que la voz no dice)
   foco        va pegado al mundo (después de #gl o #placa, z-index 2: bajo la capa de texto), con UN velo para todos los
               focos; ningún módulo escribe colores
@@ -33,6 +35,7 @@ ANOT = [
     {"tipo": "flecha", "t": 0.6, "hasta": 3.6, "de": "centro", "a": "norte", "texto": "Sube"},
     {"tipo": "cota", "t": 0.6, "hasta": 3.6, "de": "centro", "a": "norte", "rotulo": "Lejos"},
     {"tipo": "cota", "t": 0.6, "hasta": 3.6, "de": "centro", "alto_m": 30, "rotulo": "Alto"},
+    {"tipo": "lupa", "t": 0.6, "hasta": 3.6, "sobre": "centro", "radio_m": 60},
 ]
 
 
@@ -93,9 +96,44 @@ def prueba_dice():
         shutil.rmtree(T, ignore_errors=True)
 
 
+def prueba_senal():
+    """C3D25 (video3d.revisar_senal) sobre un video entregado (Chixoy, el mundo de la planta: la voz dice «bocatoma»,
+    «chimenea de equilibrio» y «casa de máquinas», y cada una tiene su marca)."""
+    import video3d as V3
+    base = os.path.join(RAIZ, "videos3d", "2026-11-25-chixoy-hasta-tu-casa")
+    g, m = M3.cargar_json(os.path.join(base, "guion.json")), M3.cargar_json(os.path.join(base, "maqueta.json"))
+    nuevo = {"fecha": V3.SENAL_DESDE}
+    f, a = V3.revisar_senal(g, m, nuevo)
+    ok(f == [] and all("C3D25" in x for x in a), "C3D25: el video entregado, con sus marcas, no falla ni con la fecha nueva (los nombres cortos solo avisan): %s · %s" % (f, a))
+    sin = copy.deepcopy(m)
+    for tr in sin["tramos"]:
+        if tr["mundo"] == "planta":
+            tr["marcas"] = [k for k in tr.get("marcas") or [] if k.get("lugar") != "central.bocatoma"]
+            for k in tr.get("camara") or []:
+                if k.get("mira") == "central.bocatoma":
+                    k["mira"] = "central.chimenea"
+    f, a = V3.revisar_senal(g, sin, nuevo)
+    ok(len(f) == 1 and "«Bocatoma»" in f[0] and "mundo «planta»" in f[0], "C3D25 (negativo): sin su marca ni la cámara, la bocatoma que la voz nombra falla: %s" % f)
+    f2, a2 = V3.revisar_senal(g, sin, {"fecha": "2026-12-01"})
+    f3, a3 = V3.revisar_senal(g, sin, dict(nuevo, modo="express"))
+    ok(f2 == [] and any("«Bocatoma»" in x for x in a2) and f3 == [] and any("«Bocatoma»" in x for x in a3), "C3D25: en un TRABAJO anterior y en express, avisa: %s · %s" % (f2, f3))
+    con = copy.deepcopy(sin)
+    tr = next(t for t in con["tramos"] if t["mundo"] == "planta")
+    tr.setdefault("anotaciones", []).append({"tipo": "foco", "t": tr["desde"] + 0.8, "hasta": tr["desde"] + 3.0, "sobre": "central.bocatoma", "radio_m": 40})
+    f, _ = V3.revisar_senal(g, con, nuevo)
+    ok(f == [], "C3D25: con el foco sobre la bocatoma ya no falla: %s" % f)
+    con2 = copy.deepcopy(sin)
+    tr = next(t for t in con2["tramos"] if t["mundo"] == "planta")
+    tr.setdefault("anotaciones", []).append({"tipo": "partes", "t": tr["desde"] + 0.8, "hasta": tr["desde"] + 4.0, "de": [{"en": "central.tuberia", "texto": "Bocatoma"}]})
+    f, _ = V3.revisar_senal(g, con2, nuevo)
+    ok(f == [], "C3D25: un rótulo que la nombra también cuenta: %s" % f)
+    ok(V3.C3D_ULTIMO == 25 and V3.SENAL_LARGO == 7, "C3D25 es el último gate y los nombres de ≥ 7 letras son los que fallan")
+
+
 def main():
+    prueba_senal()
     V = M3.vocabulario()
-    for t in ("foco", "partes", "flecha", "cota"):
+    for t in ("foco", "partes", "flecha", "cota", "lupa"):
         f = V.get(t) or {}
         ok(f.get("clase") == "anotacion" and set(f.get("motores") or []) == {"three", "blender"} and os.path.isfile(os.path.join(M3.REGLAS_DIR, t + ".py")),
            "catálogo: «%s» debía ser una anotación de three y Blender con sus reglas: %s" % (t, {k: f.get(k) for k in ("clase", "motores")}))
@@ -103,6 +141,12 @@ def main():
         f = V.get(t) or {}
         ok(f.get("clase") == "evento" and f.get("kits") == ["animar"], "catálogo: el evento «%s» pide el kit «animar»: %s" % (t, f.get("kits")))
     ok(os.path.isfile(os.path.join(M3.KITS_DIR, "animar.js")), "el kit «animar» existe")
+    f = V.get("rafaga") or {}
+    ok(f.get("clase") == "evento" and f.get("kits") == ["particulas"] and os.path.isfile(os.path.join(M3.KITS_DIR, "particulas.js")),
+       "catálogo: el evento «rafaga» pide el kit «particulas»: %s" % f.get("kits"))
+    lupa = leer("video/maqueta/anotaciones/lupa.js")
+    ok("drawImage(mundo" in lupa and "HACIA[o.hacia]" in lupa and (V.get("lupa") or {}).get("parametros", {}).get("hacia", {}).get("defecto") == "arriba-der",
+       "lupa: copia el cuadro ya dibujado y va fija a su parte (`hacia`)")
 
     R = M3.resolver(con(ANOT), "9:16")
     A = R.get("anotaciones") or []
@@ -110,7 +154,7 @@ def main():
        "reglas: el foco resuelve su ancla (y `desde`): %s" % A[:2])
     ok(len(A) == len(ANOT) and [x["texto"] for x in A[2]["de"]] == ["El centro", "La salida"] and all("x" in x["en"] for x in A[2]["de"]) and A[2]["de"][1].get("t") == 2.0
        and "t" not in A[2]["de"][0], "reglas: partes resuelve cada ancla y conserva el `t` de la que lo trae: %s" % (A[2] if len(A) > 2 else A))
-    ok(len(A) == len(ANOT) and "a" in A[4] and "alto_m" not in A[4] and A[5].get("alto_m") == 30.0 and "a" not in A[5], "reglas: la cota va a otra ancla o sube `alto_m`: %s" % A[4:])
+    ok(len(A) == len(ANOT) and "a" in A[4] and "alto_m" not in A[4] and A[5].get("alto_m") == 30.0 and "a" not in A[5] and "x" in A[6]["sobre"], "reglas: la cota va a otra ancla o sube `alto_m`: %s" % A[4:])
     seis = [{"tipo": "partes", "t": 0.6, "hasta": 5.0, "de": [{"en": "centro", "texto": "P%d" % i} for i in range(6)]}]
     ok("caben 5" in falla_de(seis), "negativo: 6 partes debían fallar (caben 5): %s" % falla_de(seis))
     largo = [{"tipo": "partes", "t": 0.6, "hasta": 5.0, "de": [{"en": "centro", "texto": "Una parte muy larga"}]}]
@@ -126,7 +170,8 @@ def main():
     ok('getElementById("gl") || document.getElementById("placa")' in foco and 'insertAdjacentElement("afterend"' in foco and foco.count('id: "foco-mascara"') == 1,
        "foco: va pegado al mundo (tras #gl o #placa) y hay un solo velo para todos los focos")
     ok(re.search(r"\.anot-foco-capa \{[^}]*z-index: 2;", css) and re.search(r"\.capa \{[^}]*z-index: 5;", css), "foco: su capa (z-index 2) queda bajo la capa de texto (z-index 5)")
-    for t in ("anotaciones/foco", "anotaciones/partes", "anotaciones/flecha", "anotaciones/cota", "eventos/entrar", "eventos/sacudir"):
+    for t in ("anotaciones/foco", "anotaciones/partes", "anotaciones/flecha", "anotaciones/cota", "anotaciones/lupa", "eventos/entrar", "eventos/sacudir", "eventos/rafaga",
+              "kits/particulas"):
         src = leer("video/maqueta/%s.js" % t)
         ok(not re.search(r"#[0-9a-fA-F]{3,8}\b|0x[0-9a-fA-F]{6}\b|rgb\(", src) and not re.search(r"Math\.random|Date\.now|performance\.now|setTimeout", src),
            "%s: sin colores escritos, azar ni reloj" % t)
@@ -142,10 +187,11 @@ def main():
                 p = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "maqueta3d.py"), "cuadro", ruta, "--t", "2.4", "--salida", os.path.join(tmp, nombre)], capture_output=True, text=True)
                 return p.returncode, os.path.join(tmp, nombre, "9x16_t002.400.png"), (p.stdout + p.stderr)[-300:]
             m = con(ANOT)
-            m["eventos"] = (m.get("eventos") or []) + [{"t": 2.0, "dur": 0.8, "tipo": "sacudir", "fuerza": 0.5}]
+            m["eventos"] = (m.get("eventos") or []) + [{"t": 2.0, "dur": 0.8, "tipo": "sacudir", "fuerza": 0.5},
+                                                      {"t": 1.9, "dur": 1.6, "tipo": "rafaga", "lugar": "centro", "de": "polvo", "radio_m": 40, "alto_m": 14, "cuantas": 90}]
             rc1, con_foco, o1 = cuadro(m, "todo")
             rc2, sin_foco, o2 = cuadro(con([a for a in ANOT if a["tipo"] != "foco"]), "sin")
-            ok(rc1 == 0 and rc2 == 0, "render: las cuatro anotaciones y `sacudir` dibujan sin error: %s · %s" % (o1, o2))
+            ok(rc1 == 0 and rc2 == 0, "render: las cinco anotaciones, `sacudir` y `rafaga` dibujan sin error: %s · %s" % (o1, o2))
             if rc1 == 0 and rc2 == 0:
                 d = MM.psnr(con_foco, sin_foco)
                 ok(d is not None and d != float("inf") and d < 35, "render: el cuadro con foco debía apagar el mundo (PSNR frente al mismo sin foco: %s dB)" % d)

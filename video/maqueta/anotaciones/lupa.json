@@ -1,0 +1,63 @@
+{
+ "tipo": "lupa",
+ "clase": "anotacion",
+ "cuando": "la voz explica una parte chica y hay que verla más grande sin mover la cámara: un recuadro redondo la amplía, unido a ella",
+ "parametros": {
+  "sobre": {
+   "tipo": "ancla",
+   "requerido": true,
+   "descripcion": "lo que se amplía: un lugar (o `<pieza>.<lugar>` de los que publica una pieza), {actor: id} o un vehículo de un flujo"
+  },
+  "radio_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuánto abarca alrededor del ancla (metros): eso es lo que se ve dentro de la lupa",
+   "rango": [
+    0.2,
+    200000
+   ],
+   "defecto": 6
+  },
+  "tam_px": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "el diámetro del recuadro en píxeles (cuanto más grande frente a lo que abarca, más amplía)",
+   "rango": [
+    180,
+    460
+   ],
+   "defecto": 320
+  },
+  "hacia": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "de qué lado de la parte queda el recuadro, siempre el mismo",
+   "valores": [
+    "arriba",
+    "arriba-der",
+    "arriba-izq",
+    "der",
+    "izq",
+    "abajo"
+   ],
+   "defecto": "arriba-der"
+  }
+ },
+ "escalas": [
+  "esquema",
+  "ciudad",
+  "pais"
+ ],
+ "motores": [
+  "three",
+  "blender"
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "hasta": 3.6,
+  "tipo": "lupa",
+  "sobre": "centro",
+  "radio_m": 60,
+  "tam_px": 320
+ }
+}

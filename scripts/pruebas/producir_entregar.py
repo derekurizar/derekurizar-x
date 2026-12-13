@@ -2,7 +2,7 @@
 """Pruebas de `producir --entregar` (m592) y de la bitácora producir.log (m590), con un ejecutor inyectado: no corre ningún
 paso de verdad, no entrega nada y no toca memoria/ (< 2 s).
 
-  cadena       /video-3d con voz real: tiempos → escuchar → render → montar y, con --entregar, entregar → memoria.py --video3d
+  cadena       /video-3d con voz real: tiempos → escuchar → render → montar → revisar y, con --entregar, entregar → memoria.py --video3d
                <entrega> → costo.py --registrar (--pieza video3d-<slug>, --trabajo, --entrega) → validate.py, en ese orden
   solo-entrega con la cadena ya hecha, `producir --entregar` no rehace nada y corre solo la entrega
   falla        un paso de la entrega que falla detiene la cadena (exit 1) y no corre los siguientes; negativo: si `montar`
@@ -85,7 +85,7 @@ def bitacora(t):
     return [json.loads(l) for l in open(p, encoding="utf-8")] if os.path.exists(p) else []
 
 
-CADENA = ["tiempos", "escuchar", "render", "montar"]
+CADENA = ["tiempos", "escuchar", "render", "montar", "revisar"]
 ENTREGAR = ["entregar", "memoria", "costo", "validate"]
 
 
@@ -95,11 +95,11 @@ def main():
     rc, e, dicho = correr(t, "--entregar")
     ok(rc == 0 and e.pasos() == CADENA + ENTREGAR, "producir --entregar corre la cadena y la entrega en orden: rc %d · %s" % (rc, e.pasos()))
     rel_t = os.path.relpath(t, RAIZ)
-    ok(e.vistos[4] == ["video3d.py", "entregar", rel_t], "entregar: %s" % e.vistos[4:5])
-    ok(e.vistos[5] == ["memoria.py", "--video3d", ENTREGA], "memoria.py --video3d <la carpeta que dejó entregar>: %s" % e.vistos[5:6])
-    ok(e.vistos[6] == ["costo.py", "--registrar", "--pieza", "video3d-prueba-entrega", "--flujo", "video3d", "--trabajo", rel_t, "--entrega", ENTREGA],
-       "costo.py --registrar con la pieza, el flujo, el TRABAJO y la entrega: %s" % e.vistos[6:7])
-    ok(e.vistos[7] == ["validate.py"], "y al final validate.py: %s" % e.vistos[7:8])
+    ok(e.vistos[5] == ["video3d.py", "entregar", rel_t], "entregar: %s" % e.vistos[5:6])
+    ok(e.vistos[6] == ["memoria.py", "--video3d", ENTREGA], "memoria.py --video3d <la carpeta que dejó entregar>: %s" % e.vistos[6:7])
+    ok(e.vistos[7] == ["costo.py", "--registrar", "--pieza", "video3d-prueba-entrega", "--flujo", "video3d", "--trabajo", rel_t, "--entrega", ENTREGA],
+       "costo.py --registrar con la pieza, el flujo, el TRABAJO y la entrega: %s" % e.vistos[7:8])
+    ok(e.vistos[8] == ["validate.py"], "y al final validate.py: %s" % e.vistos[8:9])
     ok("entregado y registrado: %s" % ENTREGA in dicho, "dice dónde quedó la entrega:\n%s" % dicho[-300:])
     b = bitacora(t)
     ok([x["paso"] for x in b] == CADENA + ["entrega-" + x for x in ENTREGAR], "producir.log: una línea por paso corrido, la entrega incluida: %s" % [x.get("paso") for x in b])
@@ -109,9 +109,9 @@ def main():
     # ── solo-entrega: la cadena ya está hecha
     rc, e, dicho = correr(t, "--entregar")
     ok(rc == 0 and e.pasos() == ENTREGAR and "nada que hacer" in dicho, "con la cadena hecha, --entregar corre solo la entrega: %s" % e.pasos())
-    ok(len(bitacora(t)) == 12, "al repetir, producir.log añade sus líneas y conserva las anteriores: %d" % len(bitacora(t)))
+    ok(len(bitacora(t)) == 13, "al repetir, producir.log añade sus líneas y conserva las anteriores: %d" % len(bitacora(t)))
     rc, e, dicho = correr(t, "--pasos", "--entregar")
-    ok(rc == 0 and not e.vistos and "montar → entregar → memoria → costo → validate" in dicho, "--pasos --entregar lista la cadena con la entrega y no corre nada: %s" % dicho)
+    ok(rc == 0 and not e.vistos and "montar → revisar → entregar → memoria → costo → validate" in dicho, "--pasos --entregar lista la cadena con la entrega y no corre nada: %s" % dicho)
 
     # ── falla: se detiene y no sigue
     t2 = trabajo("falla-costo")
@@ -120,7 +120,7 @@ def main():
     ok(bitacora(t2)[-1] == dict(bitacora(t2)[-1], paso="entrega-costo", codigo=1), "el paso que falló queda en producir.log con su código: %s" % bitacora(t2)[-1])
     t3 = trabajo("falla-montar")
     rc, e, dicho = correr(t3, "--entregar", fallan=("montar",))
-    ok(rc == 1 and e.pasos() == CADENA and "entregar" not in e.pasos(), "negativo: si montar falla, la entrega ni empieza: rc %d · %s" % (rc, e.pasos()))
+    ok(rc == 1 and e.pasos() == CADENA[:4] and "entregar" not in e.pasos(), "negativo: si montar falla, la entrega ni empieza: rc %d · %s" % (rc, e.pasos()))
     t4 = trabajo("sin-ruta")
 
     class SinRuta(Ejecutor):
@@ -158,7 +158,7 @@ def main():
     ok(rc == 0 and e.pasos() == CADENA and "falta entregar" in dicho, "sin --entregar la cadena termina en montar y dice que falta entregar: %s · %s" % (e.pasos(), dicho[-160:]))
     tm = trabajo("sin-bandera-maqueta", voz_real=False, fixture=True)
     rc, e, dicho = correr(tm, "--sin-escucha")
-    ok(rc == 0 and e.pasos() == ["tiempos", "render", "montar"], "una maqueta se sigue produciendo sin --entregar: %s" % e.pasos())
+    ok(rc == 0 and e.pasos() == ["tiempos", "render", "montar", "revisar"], "una maqueta se sigue produciendo sin --entregar: %s" % e.pasos())
 
     shutil.rmtree(TMP, ignore_errors=True)
     for x in F:

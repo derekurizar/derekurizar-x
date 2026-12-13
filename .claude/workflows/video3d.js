@@ -10,6 +10,7 @@ export const meta = {
     { title: 'Selección', detail: 'video-critico en modo selección (gancho 3D, con las hojas de cada candidato): ganador y segundo; luego el usuario elige (elegir_gancho)' },
     { title: 'Guion', detail: 'el director: ganchos --usar, narración de corrido, dirección por frase final, escenas con camara, eventos, marcas y cifras con anclas dice, caption; video3d.py guion --check (C3D, V2–V5, M3D) y storyboard; los briefs nuevos van al constructor (una vuelta más si el guion sigue fallando solo por M3D); si falta una cifra en base/datos.json, un historia-verificador la busca y la suma dentro (una vuelta)' },
     { title: 'Crítica', detail: 'video-critico en modo 3D (3C1–3C14; 3C12 coteja la nota de cada cifra: alcance, población, región; coteja también hechos y los avisos del gate; 3C14 el oficio: lo que suena con sus segundos, cada texto sobre su fondo, la cámara, el cuadro lleno y el 4:5): ¿cada movimiento cuenta lo que la voz dice?, ¿un esquema se lee como lugar real?, ¿lo que se mueve insinúa un dato sin verificar?; arreglos probados en una copia; ≤ 2 pasadas, el director corrige; si la última solo bloquea con arreglos probados, se aplican y queda aprobado (aprobado_por: arreglos_probados)' },
+    { title: 'Enriquecer', detail: 'el estándar de lo 3D (2026-12-12): si el crítico aprueba pero un mundo de cerca no llega a 5 en detalle o en vida y dice qué le falta, el director lo sube con el catálogo (personajes, entradas con peso, el foco y los rótulos de las partes) y, si hace falta, el constructor lo construye; guarda antes una copia del guion y la restaura si el gate no queda en 0; args.sin_enriquecer la salta' },
     { title: 'Cierres', detail: 'el director escribe 5 cierres (c1 = el del guion) y los prueba con video3d.py cierres --probar (cada uno puesto en una copia contra todos los gates); el usuario elige antes de la voz' },
     { title: 'Antes de la voz', detail: 'solo al reanudar con args.cierre, args.mejoras_aprobadas o args.correcciones_texto: el director pone el cierre elegido, aplica las mejoras sin probar que el usuario aprobó y sus correcciones de texto, rehace el caption desde el cierre, guion --check y storyboard; lo que pida una pieza va al constructor una vez → listo_para_voz' },
   ],
@@ -675,7 +676,7 @@ const directivaGuion = (extra) => director('guion') +
   `MODO GUION: el gancho es «${ganchoGuion}» (python3 scripts/video3d.py ganchos ${trabajo} --usar ${ganchoGuion} --por ${porGuion}); estilo «${estilo}». ${ESTILO_QUIEN}${ESTILO_MUNDOS}` +
   `Escribe PRIMERO la narración de corrido (guion.narracion), actualiza direccion.json → frases con ella y DESPUÉS repártela sin cambiar una palabra en las escenas que necesite (≥ ${ESCENAS_MIN}; ≈ una cada 7 s) con camara, eventos, marcas y cifras con anclas dice, el cierre y el caption. Cada mundo de cerca con su ficha \`escena\` (C3D14–C3D18) y su hora (C3D19). ` +
   (REFERENCIA_TXT ? `REFERENCIA VISUAL (usa sus ids en escena.sostiene; lo que no esté ahí es \`generico\` o va a no_afirmar): ${REFERENCIA_TXT} ` : '') +
-  `Corre python3 scripts/video3d.py guion ${trabajo} --check hasta 0 fallas (C3D1–C3D24, M3D1–M3D21: cada escena de cerca llena, variada y viva), luego ${STORYBOARD}, y mira la hoja del storyboard y UNA hoja por mundo. ` +
+  `Corre python3 scripts/video3d.py guion ${trabajo} --check hasta 0 fallas (C3D1–C3D25, M3D1–M3D21: cada escena de cerca llena, variada y viva), luego ${STORYBOARD}, y mira la hoja del storyboard y UNA hoja por mundo. ` +
   (construidos.length ? `Tipos del constructor: ${resumenConstruidos(construidos) || 'ninguno usable'}. ` : '') +
   `Si aparece algo que el catálogo no tiene, cuéntalo con lo que hay y devuélvelo en briefs (≤ ${BRIEFS_POR_MUNDO} por mundo, con su \`mundo\`). ` +
   'Si guion --check falla SOLO porque a un número de la voz o de la pantalla (V2, C3D5; también un año) le falta su cifra en base/datos.json, no lo esquives ni reescribas: tú no escribes en base/. Devuelve gate falla, `faltan_datos` (cada número con su escena: «1541 · escena 2») y, si preparaste un archivo {cifras: […]} con su url y cita literal, `archivo_datos`: un verificador lo revisa y suma lo que se sostenga. ' + (extra || '') +
@@ -797,6 +798,41 @@ for (let vuelta = 1; vuelta <= VUELTAS_CRITICA; vuelta++) {
       G = await conRep('Corrección (con lo construido)', (fallos) => rol(directivaGuion(`MODO CORRECCIÓN: el constructor registró lo que pediste (${resumenConstruidos(H3)}): úsalo en sus mundos, sin tocar el texto ni el gancho. ${fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : ''}`),
         { agentType: 'video3d-director', schema: S.guion, phase: 'Crítica', label: `correccion-construido-${vuelta}` }), validarGuion, 1)
     }
+  }
+}
+// ── 5b. ENRIQUECER (el estándar de lo 3D; usuario, 2026-12-12: «objetos simples, animación rígida, no se ve qué se explica»,
+// y hasta el doble de tiempo y tokens). El crítico aprobó, pero un mundo de cerca no llega a 5 en detalle o en vida y él
+// mismo dice qué le falta: una pasada más lo sube (antes solo se tocaba el mundo que reprobaba). Nunca rompe lo aprobado:
+// el director guarda una copia del guion y la restaura si el gate no queda en 0; si algo falla, se avisa y el video sigue
+// con el guion que el crítico aprobó. args.sin_enriquecer la salta.
+const conMargen = critica.veredicto === 'pasa' && !A.sin_enriquecer && !A.fixture
+  ? (critica.escenas || []).filter((e) => (e.detalle < 5 || e.vida < 5) && String(e.que_falta || '').trim()) : []
+let enriquecido = null
+if (conMargen.length) {
+  phase('Enriquecer')
+  const soloGate = (r) => r.gate !== 'ok' ? fallasDe(r, 'video3d.py guion --check') : []
+  const COPIA = `${trabajo}/guion.antes_de_enriquecer.json`
+  try {
+    let E = await conRep('Enriquecer', (fallos) => rol(director('visual') +
+      `MODO ENRIQUECER (el estándar de lo 3D: referencias/diseno/estandar3d.md). El crítico APROBÓ el guion; estos mundos de cerca todavía no llegan a 5 y él dice qué les falta: ${JSON.stringify(conMargen)}. ` +
+      `ANTES DE TOCAR NADA: cp ${trabajo}/guion.json ${COPIA}. Súbelos SIN cambiar una palabra de la voz, el gancho ni el cierre: más cosas del catálogo que hagan algo (personajes de la biblioteca con su pose, máquinas, ambiente), que lo que entra lo haga con su peso y nunca todo a la vez, y que cada parte que la voz nombra quede señalada (el foco, el rótulo de la parte con su \`dice\`, una flecha o una cota: C3D25). ` +
+      `Lo que el catálogo no tenga, en briefs (≤ ${BRIEFS_POR_MUNDO} por mundo, con su \`mundo\`; para cambiar cómo se ve una pieza que ya existe, \`modificar: true\`). Prueba cada cambio con python3 scripts/video3d.py probar ${trabajo} --cambios '<json>' antes de escribirlo. ` +
+      `Deja python3 scripts/video3d.py guion ${trabajo} --check en 0 y rehaz ${STORYBOARD}. SI NO QUEDA EN 0: cp ${COPIA} ${trabajo}/guion.json, corre el check de nuevo y devuelve gate ok con aplicadas: []. ` +
+      'Retorno: {archivo, gate, fallas[], escenas, estimado_s, tipos_usados[], storyboard, briefs[], aplicadas[] (escenas cambiadas)}.' +
+      (fallos.length ? ` REPARACIÓN: ${fallos.join('; ')}.` : ''),
+    { agentType: 'video3d-director', schema: S.guion, phase: 'Enriquecer', label: 'enriquecer' }), soloGate, 1)
+    if ((E.briefs || []).length) {
+      const HE = await construir(E.briefs, 'enriquecer', REFERENCIA_TXT)
+      if (resumenConstruidos(HE)) {
+        E = await conRep('Enriquecer (con lo construido)', (fallos) => rol(directivaGuion(`MODO CORRECCIÓN: el constructor registró lo que pediste para enriquecer (${resumenConstruidos(HE)}): úsalo en sus mundos, sin tocar el texto, el gancho ni el cierre; si el gate no queda en 0, cp ${COPIA} ${trabajo}/guion.json y devuelve gate ok con aplicadas: []. ${fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : ''}`),
+          { agentType: 'video3d-director', schema: S.guion, phase: 'Enriquecer', label: 'enriquecer-construido' }), soloGate, 1)
+      }
+    }
+    G = E
+    enriquecido = { mundos: conMargen.map((e) => e.mundo), aplicadas: E.aplicadas || [] }
+    log(`Enriquecer: ${enriquecido.mundos.join(', ')} · escenas cambiadas: ${(enriquecido.aplicadas || []).join(', ') || 'ninguna'}`)
+  } catch (e) {
+    avisar(`AVISO Enriquecer no se aplicó (${String(e.message).split('\n')[0]}): el video sigue con el guion que el crítico aprobó. Si ${trabajo}/guion.json quedó a medias, restaura ${COPIA}.`)
   }
 }
 // ── 6a. m583 · Arreglos probados (la regla de /historia): si la última crítica solo bloquea con arreglos que el crítico YA

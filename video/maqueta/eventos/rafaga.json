@@ -1,0 +1,99 @@
+{
+ "tipo": "rafaga",
+ "clase": "evento",
+ "cuando": "un golpe levanta polvo, algo arranca o se quema y echa humo, un corto suelta chispas o algo cae al agua y salpica: la ráfaga sale de un lugar y se apaga",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "de dónde sale: un lugar (o `<pieza>.<lugar>` de los que publica una pieza), o [lon, lat]"
+  },
+  "de": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "qué sale: polvo (a ras del suelo), humo (sube y se ensancha), chispas (saltan y caen, con luz) o salpica (gotas)",
+   "valores": [
+    "polvo",
+    "humo",
+    "chispas",
+    "salpica"
+   ],
+   "defecto": "polvo"
+  },
+  "radio_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "hasta dónde se abre (metros)",
+   "rango": [
+    0.5,
+    2000
+   ],
+   "defecto": 12
+  },
+  "alto_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "hasta dónde sube (metros)",
+   "rango": [
+    0.2,
+    2000
+   ],
+   "defecto": 6
+  },
+  "alto_base_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "a qué altura sobre el suelo nace (metros): el techo de algo, la boca de una chimenea",
+   "rango": [
+    0,
+    2000
+   ],
+   "defecto": 0
+  },
+  "cuantas": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "cuántas partículas",
+   "rango": [
+    6,
+    400
+   ],
+   "defecto": 60
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "otra semilla, otra ráfaga (siempre la misma para la misma)",
+   "rango": [
+    0,
+    999
+   ],
+   "defecto": 1
+  }
+ },
+ "kits": [
+  "particulas"
+ ],
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "ejemplo": {
+  "t": 0.8,
+  "dur": 1.8,
+  "tipo": "rafaga",
+  "lugar": "centro",
+  "de": "polvo",
+  "radio_m": 18,
+  "alto_m": 8,
+  "cuantas": 110
+ },
+ "camara_prueba": {
+  "azimut": 20,
+  "elevacion": 22,
+  "dist": 170
+ }
+}

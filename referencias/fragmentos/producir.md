@@ -14,7 +14,7 @@ y, al repetirlo, **reanuda ahí**: no rehace lo que ya terminó con esta voz, es
 |---|---|
 | mesa de archivo (`"realizacion": "mesa"`) | `tiempos` → `escuchar` → `plano --check --hoja` → `grabar` → `montar` → `revisar` → lo mismo en 4:5 |
 | motor propio (trabajos viejos) | lo mismo sin `plano` |
-| `/video-3d` | `tiempos` → `escuchar` → `render` → `montar` |
+| `/video-3d` | `tiempos` → `escuchar` → `render` → `montar` → `revisar` (las tiras de movimiento en `revision/`: se leen antes de entregar) |
 | `/youtube-long` | `armar` → `plano --check --hoja` → `grabar` → `proyecto` → `revisar`; y con `--render`: `audio` → `render` → `montar` |
 
 ## El ciclo

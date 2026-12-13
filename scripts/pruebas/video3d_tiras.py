@@ -6,6 +6,7 @@ Sin navegador (ffmpeg con un video sintético, ≈ 2 s):
   plan        una tira por señal, 3 s desde un cuarto de segundo antes; una señal dentro de una tira abierta va en ella;
               nunca se sale del video; con muchas señales no pasa del máximo (las tiras se alargan); sin señales, ninguna
   tiras       sobre un video sintético salen todas, con sus 12 cuadros en fila, y `tiras.json` dice qué hay en cada una
+  patron      --patron registra una entrega como referencia (≤ 6 tiras repartidas, patron.json; negativos: sin porqué, sin video)
   comando     `video3d.py revisar` existe y la guía del comando manda mirarlas antes de entregar
 """
 import json
@@ -61,6 +62,27 @@ def main():
         if rc == 0:
             w = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width", "-of", "csv=p=0", J[0]["archivo"]], capture_output=True, text=True).stdout.strip()
             ok(w == str(TI.ANCHO * int(TI.DURA_S * TI.FPS)), "tiras: 12 cuadros de %d px en fila (ancho %s)" % (TI.ANCHO, w))
+        # la referencia: una entrega de mentira con su video y su maqueta → seis tiras a lo más y su entrada en patron.json
+        ent, dest = os.path.join(tmp, "2026-01-01-prueba"), os.path.join(tmp, "patron3d")
+        os.makedirs(ent)
+        if r.returncode == 0:
+            os.replace(video, os.path.join(ent, "video.mp4"))
+        with open(os.path.join(ent, "maqueta.json"), "w", encoding="utf-8") as fh:
+            json.dump(M, fh)
+        d2 = []
+        rc = TI.patron(ent, "se entiende qué pasa en cada frase", destino=dest, imprimir=d2.append)
+        PJ = json.load(open(os.path.join(dest, "patron.json"), encoding="utf-8")) if rc == 0 else {}
+        v0 = (PJ.get("videos") or [{}])[0]
+        ok(rc == 0 and v0.get("entrega") == "2026-01-01-prueba" and 0 < len(v0.get("tiras") or []) <= TI.PATRON_TIRAS and v0.get("por_que") and v0.get("escalas"),
+           "patron: registra la entrega con sus tiras, su porqué y sus escalas: rc %s · %s · %s" % (rc, d2[-1:], v0))
+        rc = TI.patron(ent, "otra razón", destino=dest, imprimir=d2.append)
+        ok(rc == 0 and len(json.load(open(os.path.join(dest, "patron.json"), encoding="utf-8"))["videos"]) == 1, "patron: registrar de nuevo la misma entrega la reemplaza")
+        ok(TI.patron(ent, "", destino=dest, imprimir=d2.append) == 2 and TI.patron(os.path.join(tmp, "no-existe"), "x", destino=dest, imprimir=d2.append) == 2,
+           "patron (negativo): sin porqué o sin video es un uso incorrecto")
+    ok(len(TI.repartidas(list(range(20)))) == TI.PATRON_TIRAS and TI.repartidas(list(range(20)))[0] == 0 and TI.repartidas(list(range(20)))[-1] == 19 and TI.repartidas([1, 2]) == [1, 2],
+       "patron: seis tiras repartidas, con la primera y la última")
+    crit = open(os.path.join(RAIZ, "referencias", "roles", "video-critico", "3d.md"), encoding="utf-8").read()
+    ok("patron3d/patron.json" in crit, "la guía del crítico manda mirar la referencia antes de puntuar")
     v3 = open(os.path.join(RAIZ, "scripts", "video3d.py"), encoding="utf-8").read()
     cmd = open(os.path.join(RAIZ, ".claude", "commands", "video-3d.md"), encoding="utf-8").read()
     ok('"revisar": cmd_revisar' in v3 and 'sub.add_parser("revisar"' in v3 and "video3d.py revisar" in cmd and "tiras de movimiento" in cmd,

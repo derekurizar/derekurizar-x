@@ -25370,6 +25370,17 @@
       "actor",
       "flujo"
      ]
+    },
+    "peso": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "con oficio ≥ 4: cuánto pesa lo que entra (ligero se pasa y se asienta; pesado llega despacio y sin pasarse)",
+     "valores": [
+      "ligero",
+      "medio",
+      "pesado"
+     ],
+     "defecto": "medio"
     }
    },
    "escalas": [
@@ -25385,6 +25396,9 @@
     "tipo": "aparecer",
     "pieza": "mi-carro"
    },
+   "kits": [
+    "animar"
+   ],
    "modulo": "eventos/aparecer.js",
    "reglas": "scripts/maqueta_tipos/aparecer.py"
   },
@@ -26816,6 +26830,9 @@
     "tipo": "desaparecer",
     "pieza": "mi-carro"
    },
+   "kits": [
+    "animar"
+   ],
    "modulo": "eventos/desaparecer.js",
    "reglas": "scripts/maqueta_tipos/desaparecer.py"
   },
@@ -30402,6 +30419,107 @@
    },
    "modulo": "eventos/procesion.js",
    "reglas": "scripts/maqueta_tipos/procesion.py"
+  },
+  {
+   "tipo": "rafaga",
+   "clase": "evento",
+   "cuando": "un golpe levanta polvo, algo arranca o se quema y echa humo, un corto suelta chispas o algo cae al agua y salpica: la ráfaga sale de un lugar y se apaga",
+   "parametros": {
+    "lugar": {
+     "tipo": "lugar",
+     "requerido": true,
+     "descripcion": "de dónde sale: un lugar (o `<pieza>.<lugar>` de los que publica una pieza), o [lon, lat]"
+    },
+    "de": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "qué sale: polvo (a ras del suelo), humo (sube y se ensancha), chispas (saltan y caen, con luz) o salpica (gotas)",
+     "valores": [
+      "polvo",
+      "humo",
+      "chispas",
+      "salpica"
+     ],
+     "defecto": "polvo"
+    },
+    "radio_m": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "hasta dónde se abre (metros)",
+     "rango": [
+      0.5,
+      2000
+     ],
+     "defecto": 12
+    },
+    "alto_m": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "hasta dónde sube (metros)",
+     "rango": [
+      0.2,
+      2000
+     ],
+     "defecto": 6
+    },
+    "alto_base_m": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "a qué altura sobre el suelo nace (metros): el techo de algo, la boca de una chimenea",
+     "rango": [
+      0,
+      2000
+     ],
+     "defecto": 0
+    },
+    "cuantas": {
+     "tipo": "entero",
+     "requerido": false,
+     "descripcion": "cuántas partículas",
+     "rango": [
+      6,
+      400
+     ],
+     "defecto": 60
+    },
+    "semilla": {
+     "tipo": "entero",
+     "requerido": false,
+     "descripcion": "otra semilla, otra ráfaga (siempre la misma para la misma)",
+     "rango": [
+      0,
+      999
+     ],
+     "defecto": 1
+    }
+   },
+   "kits": [
+    "particulas"
+   ],
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "ejemplo": {
+    "t": 0.8,
+    "dur": 1.8,
+    "tipo": "rafaga",
+    "lugar": "centro",
+    "de": "polvo",
+    "radio_m": 18,
+    "alto_m": 8,
+    "cuantas": 110
+   },
+   "camara_prueba": {
+    "azimut": 20,
+    "elevacion": 22,
+    "dist": 170
+   },
+   "modulo": "eventos/rafaga.js",
+   "reglas": "scripts/maqueta_tipos/rafaga.py"
   },
   {
    "tipo": "recargar",
@@ -38582,6 +38700,71 @@
    },
    "modulo": "anotaciones/foco.js",
    "reglas": "scripts/maqueta_tipos/foco.py"
+  },
+  {
+   "tipo": "lupa",
+   "clase": "anotacion",
+   "cuando": "la voz explica una parte chica y hay que verla más grande sin mover la cámara: un recuadro redondo la amplía, unido a ella",
+   "parametros": {
+    "sobre": {
+     "tipo": "ancla",
+     "requerido": true,
+     "descripcion": "lo que se amplía: un lugar (o `<pieza>.<lugar>` de los que publica una pieza), {actor: id} o un vehículo de un flujo"
+    },
+    "radio_m": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "cuánto abarca alrededor del ancla (metros): eso es lo que se ve dentro de la lupa",
+     "rango": [
+      0.2,
+      200000
+     ],
+     "defecto": 6
+    },
+    "tam_px": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "el diámetro del recuadro en píxeles (cuanto más grande frente a lo que abarca, más amplía)",
+     "rango": [
+      180,
+      460
+     ],
+     "defecto": 320
+    },
+    "hacia": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "de qué lado de la parte queda el recuadro, siempre el mismo",
+     "valores": [
+      "arriba",
+      "arriba-der",
+      "arriba-izq",
+      "der",
+      "izq",
+      "abajo"
+     ],
+     "defecto": "arriba-der"
+    }
+   },
+   "escalas": [
+    "esquema",
+    "ciudad",
+    "pais"
+   ],
+   "motores": [
+    "three",
+    "blender"
+   ],
+   "ejemplo": {
+    "t": 0.6,
+    "hasta": 3.6,
+    "tipo": "lupa",
+    "sobre": "centro",
+    "radio_m": 60,
+    "tam_px": 320
+   },
+   "modulo": "anotaciones/lupa.js",
+   "reglas": "scripts/maqueta_tipos/lupa.py"
   },
   {
    "tipo": "medida",

@@ -33,6 +33,8 @@ publique sus partes como lugares (135 tipos ya lo hacen, con su altura en `lev`)
   cada cuadro: un rótulo que cambia de lado con la cámara rebota (usuario, 2026-12-12).
 - **`flecha`**: de un ancla a otra, curva, se dibuja mientras la voz lo dice; rótulo corto opcional.
 - **`cota`**: la medida entre dos anclas o `alto_m` hacia arriba, con sus topes y su rótulo (el número lleva respaldo).
+- **`lupa`**: un recuadro redondo amplía una parte chica sin mover la cámara (copia el cuadro ya dibujado), unido a ella
+  y fijo de su lado (`hacia`). Con un foco vivo, lo de dentro de la lupa sale sin apagar.
 
 Prueba: `scripts/pruebas/maqueta_explicar.py`. Ejemplo visto sobre la planta de Chixoy: el foco pasa de la bocatoma a la
 chimenea y a la casa de máquinas mientras entran sus cuatro rótulos.
@@ -53,7 +55,14 @@ Una ficha lo pide con `"kits": ["animar"]`. Funciones puras de su avance, sin co
 - **`seguir`** (lo secundario llega tarde), **`latir`** (lo vivo que está quieto), **`arco`**, **`aplastar`**, **`temblor`**.
 
 Dos eventos lo estrenan: **`entrar`** (un actor o un flujo entra con su peso) y **`sacudir`** (la cámara tiembla un
-instante y se apaga). Prueba: `scripts/pruebas/maqueta_animar.py`.
+instante y se apaga). Con `oficio` 4 (los TRABAJOS preparados desde el 2026-12-12), `aparecer` y `desaparecer` también
+entran y salen con el kit (`aparecer` trae `peso`); con un oficio menor dan la curva de siempre, número por número.
+Prueba: `scripts/pruebas/maqueta_animar.py`.
+
+**Las partículas** (`video/maqueta/kits/particulas.js`, `MAQ.PARTICULAS.nube`): polvo, humo, chispas y salpicaduras en
+un solo sitio, puras de su avance. El evento **`rafaga`** las suelta desde un lugar: es la acción secundaria de un
+impacto (va con el evento que lo causa y, si es fuerte, con `sacudir`). `crecer` (la pila de basura) conserva su
+propia caída con rebote y polvo: ya tenía peso y no se tocó.
 
 ## El detalle no es lo que cuesta
 
@@ -67,19 +76,28 @@ Un cuadro suelto no dice cómo se mueve algo: en el piloto, unos rótulos que ca
 bien en la hoja y rebotaban en el video. `python3 scripts/video3d.py revisar <TRABAJO>` saca del mp4 ya montado una tira
 de cuadros seguidos (4 por segundo, 3 s) alrededor de cada señal (anotación, marca, evento, cambio de mundo) en
 `revision/`. Se leen todas antes de entregar: ¿algo salta de sitio, parpadea, entra de golpe o todo a la vez, o un
-rótulo se separa de su parte? No es un gate: es una mirada (`scripts/video3d_tiras.py`).
+rótulo se separa de su parte? No es un gate: es una mirada (`scripts/video3d_tiras.py`), y es el último paso de `producir`.
+
+**El gate C3D25** (`guion --check`, sobre la maqueta construida): en un mundo de cerca, la parte de una pieza que la voz
+nombra tiene su señal (un foco, su rótulo, una flecha, una cota, una marca, un evento o la cámara que la mira).
+
+**La fase «Enriquecer»** del workflow: cuando el crítico aprueba pero un mundo de cerca no llega a 5 en detalle o en vida
+y dice qué le falta, el director lo sube con el catálogo y, si hace falta, el constructor lo construye. Guarda antes una
+copia del guion y la restaura si el gate no queda en 0 (`args.sin_enriquecer` la salta).
 
 El director y el crítico ya traen el estándar en sus guías (señalar lo que la voz nombra, la técnica por pregunta, el
 movimiento con peso), el constructor recibe hasta 5 encargos por mundo y 16 por video, y cada parte de `partes` se ancla
 a la palabra que la nombra con su `dice`.
 
+**Los videos de referencia** (`referencias/diseno/patron3d/`): `python3 scripts/video3d_tiras.py --patron videos3d/<entrega>
+--por "<por qué>"` guarda seis tiras de un video que el usuario elige como vara y lo anota en `patron.json`; el crítico
+mira una antes de puntuar el detalle y la vida de un mundo.
+
 ## Pendiente
 
-- Los gates de señalización sobre datos (lo que la voz nombra queda señalado; nada entra de golpe): hoy lo juzga el
-  crítico (3C9, 3C11).
-- La fase «Enriquecer» del workflow, el crítico sobre el video final y la biblioteca de videos de referencia.
-- `revisar` dentro de la cadena `producir`.
-- Partículas comunes del núcleo, la lupa (un recuadro ampliado) y que `aparecer` y `crecer` pasen al kit.
+- «Nada entra de golpe» no tiene gate sobre datos (una pieza sin evento de entrada está ahí desde el principio: no se
+  distingue de una que salta): lo juzgan el crítico (3C11) y las tiras de movimiento.
+- Un crítico (agente) sobre el video final: hoy las tiras las mira quien orquesta, con las preguntas de arriba.
 
 ## Fuentes
 
