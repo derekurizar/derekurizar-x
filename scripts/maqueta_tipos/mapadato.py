@@ -12,10 +12,27 @@ Publica cada unidad como lugar «<pieza>.<id>» (y «<id>»: gt13, gt13-soloma) 
 etiquetas y la cámara la nombran así."""
 import os
 
+from maqueta_tipos import _arcos as AR
 from maqueta_tipos import _mundo as MU
 
 _CAPA = {}
+_ARCOS = {}
 TOL_IGUAL = 0.02    # un cambio de menos del 2 % del rango cuenta como «igual»
+# oficio 5 (usuario, 2026-12-13: «se ve que tiene mucho ruido»): los límites se suavizan por ARCO compartido (_arcos.py) y
+# cada frontera se dibuja una vez. Tolerancia en km: lo que se quita es el zigzag del límite, no la forma
+OFICIO_ARCOS = 5
+EPS_KM = {"departamento": 0.45, "municipio": 0.22}
+
+
+def _suaves(X, U, nivel, depto):
+    """→ (anillos proyectados y suavizados por unidad, arcos) con cache por capa, set, nivel y departamento."""
+    k = (next(iter(_CAPA), None), getattr(X.S, "id", ""), nivel, depto)
+    if k not in _ARCOS:
+        _ARCOS.clear()
+        un = [[[X.S.xy(q[0], q[1]) for q in an] for an in u["anillos"]] for u in U]
+        # el mismo punto en lon/lat da el mismo (x, y): la topología se conserva al proyectar
+        _ARCOS[k] = AR.arcos(un, EPS_KM[nivel])
+    return _ARCOS[k]
 
 
 def capa(X, que):
@@ -63,12 +80,15 @@ def resolver(p, X, que):
             que, ", ".join(sobran[:6]), "GT01–GT22" if nivel == "departamento" else "%s-<municipio>, p. ej. %s" % (depto, U[0]["id"])))
     if antes and set(antes) != set(valores):
         raise X.m3.Falla("M3D2", "%s: `antes` trae otras unidades que `valores` (van las mismas)" % que)
+    suaves = arcos = None
+    if getattr(X, "oficio", 1) >= OFICIO_ARCOS:
+        suaves, arcos = _suaves(X, U, nivel, depto)
     vs = list(valores.values())
     lo, hi = min(vs), max(vs)
     rango = (hi - lo) or 1.0
     peor_alto = p["sentido"] == "mas_es_peor"
     out = []
-    for u in U:
+    for iu, u in enumerate(U):
         v = valores[_clave(u["id"])]
         t = (v - lo) / rango
         if not peor_alto:
@@ -81,10 +101,16 @@ def resolver(p, X, que):
         rx, ry = X.S.xy(u["rotulo"][0], u["rotulo"][1])
         out.append({"id": _clave(u["id"]), "nombre": u["nombre"], "valor": v, "t": round(t, 4), "puesto": puesto, "cambio": cambio,
                     "rx": round(rx, 2), "ry": round(ry, 2),
-                    "anillos": [[round(c, 2) for q in an for c in X.S.xy(q[0], q[1])] for an in u["anillos"]]})
+                    "anillos": ([[round(c, 2) for q in an for c in q] for an in suaves[iu]] if suaves is not None else
+                                [[round(c, 2) for q in an for c in X.S.xy(q[0], q[1])] for an in u["anillos"]])})
     lug = {u["id"]: {"x": u["rx"], "y": u["ry"], "nombre": u["nombre"], "peso": 1} for u in out}
-    return {"nivel": nivel, "departamento": depto or None, "sentido": p["sentido"], "inicio": p["inicio"], "unidades": out,
-            "_lugares": lug}
+    r = {"nivel": nivel, "departamento": depto or None, "sentido": p["sentido"], "inicio": p["inicio"], "unidades": out,
+         "_lugares": lug}
+    if arcos is not None:
+        # cada frontera una vez: sus puntos y las unidades a sus lados (índices en `unidades`; uno solo = borde del mapa)
+        r["arcos"] = [{"pts": [round(c, 2) for q in a["pts"] for c in q] + ([round(c, 2) for c in a["pts"][0]] if a["cerrado"] else []),
+                       "lados": a["lados"]} for a in arcos]
+    return r
 
 
 def unidad(pz, uid):

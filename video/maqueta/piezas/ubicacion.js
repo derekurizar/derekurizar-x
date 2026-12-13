@@ -15,7 +15,17 @@
         L.evs = L.evs.reduce((a, e) => a.concat(e.accion === "encender" ? [Object.assign({}, e, { accion: "pintar", orden: "juntos" }), e] : [e]), []);
         // el borde de cada departamento en la tinta de las líneas (no en el color del fondo, como en mapadato: aquí todos
         // van en gris claro y un borde del color del fondo no se veía): se lee la división del país antes de encender nada
-        for (const s of L.U) for (const c of s.cin) {
+        // oficio 5: cada frontera es un arco (L.B), una vez; las de adentro un poco más finas que el borde del país
+        // aquí lo que se lee son las divisiones: el relieve va más suave (sobre el gris claro competía con las líneas)
+        if (L.v5) {
+          for (const b of L.B) {
+            b.c.mat.uniforms.cColor.value.copy(ctx.lin(ctx.COL.linea));
+            // el núcleo ajusta el ancho a la distancia desde `base` en cada cuadro: el grosor se pone ahí
+            b.c.base = (ctx.CFG.frontera ? ctx.CFG.frontera.ancho : 1.5) * (b.borde ? 1.6 : 1.35);
+          }
+          for (const s of L.U) s.mat.uniforms.uRelK.value *= 0.5;
+        }
+        else for (const s of L.U) for (const c of s.cin) {
           c.mat.uniforms.cColor.value.copy(ctx.lin(ctx.COL.linea));
           c.mat.uniforms.uAncho.value = (ctx.CFG.frontera ? ctx.CFG.frontera.ancho : 1.5) * 1.1;
         }

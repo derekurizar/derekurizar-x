@@ -94,7 +94,7 @@ def prueba_eventos():
     V = M3.vocabulario()
     ok(V["aparecer"].get("kits") == ["animar"] and V["desaparecer"].get("kits") == ["animar"] and "peso" in V["aparecer"]["parametros"],
        "las fichas de aparecer y desaparecer piden el kit «animar» y aparecer trae `peso`")
-    ok(M3.OFICIO_MAX == 4 and V3.OFICIOS_DESDE.get(4) == "2026-12-12", "el oficio 4 existe desde su fecha: %s · %s" % (M3.OFICIO_MAX, V3.OFICIOS_DESDE))
+    ok(M3.OFICIO_MAX >= 4 and V3.OFICIOS_DESDE.get(4) == "2026-12-12", "el oficio 4 existe desde su fecha: %s · %s" % (M3.OFICIO_MAX, V3.OFICIOS_DESDE))
 
 
 def main():

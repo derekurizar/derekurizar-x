@@ -149,12 +149,15 @@ ok(set(R) == {"carro", "bus", "moto", "arbol", "persona", "mujer"} or F, "faltan
 with open(os.path.join(RAIZ, "video", "maqueta", "eventos", "transformar.js"), encoding="utf-8") as fh:
     ok("q.grupo === (O.formas || [])[0]" in fh.read(), "eventos/transformar.js: debe filtrar una sola carrocería del carro (m601)")
 
-# maqueta_modulo check --oficio: acepta 1 y 2 (lint, sin render), rechaza 3
+# maqueta_modulo check --oficio: acepta de 1 a OFICIO_MAX (lint, sin render; 2026-12-13: mapadato cambia con 5) y
+# rechaza el que no existe
+sys.path.insert(0, os.path.join(RAIZ, "scripts"))
+import maqueta3d as _M3  # noqa: E402
 MM = [sys.executable, os.path.join(RAIZ, "scripts", "maqueta_modulo.py"), "check", "objetos/carro", "--sin-render"]
 r = subprocess.run(MM + ["--oficio", "2"], capture_output=True, text=True)
 ok(r.returncode == 0, "maqueta_modulo check --oficio 2 --sin-render debía pasar: %s" % r.stdout[-300:])
-r = subprocess.run(MM + ["--oficio", "3"], capture_output=True, text=True)
-ok(r.returncode == 2, "maqueta_modulo check --oficio 3 debía rechazarse (rc %d)" % r.returncode)
+r = subprocess.run(MM + ["--oficio", str(_M3.OFICIO_MAX + 1)], capture_output=True, text=True)
+ok(r.returncode == 2, "maqueta_modulo check --oficio %d debía rechazarse (rc %d)" % (_M3.OFICIO_MAX + 1, r.returncode))
 
 for x in F:
     print("FALLA", x)

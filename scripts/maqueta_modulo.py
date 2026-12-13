@@ -1281,7 +1281,7 @@ def main():
         s.add_argument("--hora", help="fuerza la hora de la hoja en un estilo con horas (m380; amanecer, dia, atardecer, noche)")
         s.add_argument("--mira", help="«lon,lat» (o «x,y» en un esquema): adónde mira la cámara de la maqueta mínima (m380)")
         if nombre == "check":
-            s.add_argument("--oficio", type=int, choices=(1, 2), help="la maqueta de prueba con ese `oficio` (m601: un módulo que cambia con oficio ≥ 2 se mira con las dos hojas)")
+            s.add_argument("--oficio", type=int, choices=range(1, M3.OFICIO_MAX + 1), help="la maqueta de prueba con ese `oficio` (m601: un módulo que cambia con un oficio se mira con las dos hojas; mapadato cambia con 5)")
         if nombre == "registrar":
             s.add_argument("--redibujar", action="store_true", help="vuelve a dibujar aunque el último check haya pasado con estos mismos archivos")
         s.add_argument("--motor", help=argparse.SUPPRESS)   # pruebas: una copia de video/maqueta/ con módulos rotos a propósito

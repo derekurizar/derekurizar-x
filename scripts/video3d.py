@@ -164,7 +164,7 @@ OFICIO_DESDE = "2026-12-02"
 # video3d.json y nadie lo sube solo. Subir OFICIO_MAX ya no arrastra a los entregados del nivel anterior (los 23 de oficio 2).
 # Un TRABAJO sin la clave (los de antes del 2026-12-10) toma el nivel de su fecha. Todo cambio NUEVO de imagen o de audio va
 # detrás de `oficio >= 3`.
-OFICIOS_DESDE = {2: OFICIO_DESDE, 3: "2026-12-10", 4: "2026-12-12"}   # 4: el estándar de lo 3D (referencias/diseno/estandar3d.md)
+OFICIOS_DESDE = {2: OFICIO_DESDE, 3: "2026-12-10", 4: "2026-12-12", 5: "2026-12-13"}   # 4: el estándar de lo 3D (referencias/diseno/estandar3d.md) · 5: el mapa de /relieve sin ruido (pieza mapadato)
 # LA VOZ REAL NO SORPRENDE (2026-12-10; la clase «pasó guion --check y falló con la voz real»: m641 m661 m683 m700 m746 m750
 # m765 m768 m806 m815; en 17 videos el primer `tiempos` de `producir` salió con código 1). En los TRABAJOS preparados desde
 # VOZ_DESDE: (1) el tiempo estimado va al ritmo medido de la voz (RITMO_3D); (2) una cifra sale de pantalla cuando entra la

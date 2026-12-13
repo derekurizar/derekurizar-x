@@ -124,6 +124,13 @@ aplica); `forma` escribe `<TRABAJO>/forma.json` con las escenas posibles y los n
 - **Relieve sin barras** (usuario, 2026-11-19): el mapa visto desde arriba, cada unidad con su forma y su borde; el que
   tiene el problema se levanta como bloque (paredes y sombra) y lleva su nombre (anotación `etiqueta` en el lugar que
   publica la pieza, `mapa.gt16`). **Nunca los 340 municipios a la vez:** por municipio se entra a un departamento.
+- **El mapa sin ruido** (usuario, 2026-12-13, **oficio 5**: «relieve bajo el color» y «se ve que tiene mucho ruido»): los
+  límites se suavizan por arco compartido (`maqueta_tipos/_arcos.py`: los vecinos encajan punto por punto y cada frontera
+  se dibuja una vez, fina y encima de las caras); la cara lleva el relieve por píxel con la luz de los vecinos (en lo
+  plano, el color del dato); el gradiente va en OKLab con el extremo bajo separado del fondo; lo apagado conserva su
+  forma; `pintar`/`cambio`/`neutro` llenan cada unidad desde su rótulo, unas pocas a la vez; el bloque levantado aplana
+  su tapa, con arista clara y sombra en dos tonos. Con oficio ≤ 4, el mapa de antes. Prueba
+  `scripts/pruebas/maqueta_mapadato_oficio.py`.
 - **No solo el dato: por qué** (usuario, 2026-12-07): la voz nombra los 8 de arriba y los 8 de abajo (`forma.json →
   extremos`; por municipio, la mitad si hay menos de 16) y explica con hechos verificados por qué cada extremo está ahí
   (eje `razones` de la investigación, hechos con `razon: "arriba"|"abajo"` y `unidades`; basta 1 por lado en `hechos`,
@@ -285,7 +292,8 @@ Paradas y cómo se reanuda (siempre con `resumeFromRunId`):
   `entregados_estables.py mp4 --solo <id>` y se repite con `--aceptar`.
 - **Los entregados no cambian** (usuario, 2026-12-01; la red del 2026-12-10, m819–m823):
   - **El oficio es del TRABAJO y queda congelado.** `preparar` guarda `oficio` en `video3d.json` (`video3d.oficio_de`: el
-    guardado y, si no lo trae, el de su fecha según `OFICIOS_DESDE`: 2 desde el 2026-12-02, **3 desde el 2026-12-10**).
+    guardado y, si no lo trae, el de su fecha según `OFICIOS_DESDE`: 2 desde el 2026-12-02, **3 desde el 2026-12-10**, 4 desde el 2026-12-12,
+    5 desde el 2026-12-13: el mapa de `/relieve`).
     Subir `maqueta3d.OFICIO_MAX` ya no arrastra a los entregados del nivel anterior. **Todo cambio nuevo de imagen o de
     audio va detrás de `oficio >= 3`** (o de un parámetro opcional con el defecto de antes). `video3d.py oficio <TRABAJO>
     [N]` lo dice o lo fija con su rastro (`oficio_rastro`; nunca en un entregado). Un `preparar` repetido conserva la
