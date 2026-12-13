@@ -202,10 +202,78 @@ def arcos(unidades, eps, glitch=8):
                 k = j
             suaves.append(anillo)
         nuevos.append(suaves)
+    _vecinos_cercanos(unidades, lista)
     for a in lista:
         a.pop("_ini", None)
         a.pop("_seg", None)
     return nuevos, lista
+
+
+def _vecinos_cercanos(unidades, lista, cerca=0.6, celda=2.0):
+    """Un arco de un solo lado que corre pegado al anillo de otra unidad es frontera interior (los dos anillos trazan
+    ese tramo con vértices distintos): se le da su segundo lado. Si no, se pintaba como el contorno del país, en trazos
+    cortos y brillantes dentro del mapa (usuario, 2026-12-13)."""
+    rejilla = {}
+    for i, anillos in enumerate(unidades):
+        for an in anillos:
+            n = len(an)
+            for k in range(n):
+                a, b = an[k], an[(k + 1) % n]
+                x0, x1 = sorted((a[0], b[0]))
+                y0, y1 = sorted((a[1], b[1]))
+                for cx in range(int(math.floor((x0 - cerca) / celda)), int(math.floor((x1 + cerca) / celda)) + 1):
+                    for cy in range(int(math.floor((y0 - cerca) / celda)), int(math.floor((y1 + cerca) / celda)) + 1):
+                        rejilla.setdefault((cx, cy), []).append((i, a, b))
+
+    def dist(p, a, b):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        L = dx * dx + dy * dy or 1e-12
+        t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L))
+        return math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy)
+
+    for arc in lista:
+        if len(arc["lados"]) != 1:
+            continue
+        yo = arc["lados"][0]
+        pts = arc["pts"]
+        # puntos a lo largo del tramo, sin sus extremos (un nudo es de tres unidades: no dice nada)
+        largos = [0.0]
+        for a, b in zip(pts, pts[1:]):
+            largos.append(largos[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+        total = largos[-1]
+        if total <= 0:
+            continue
+        muestra = []
+        for f in (0.12, 0.25, 0.37, 0.5, 0.63, 0.75, 0.88):
+            d = f * total
+            k = max(0, min(len(pts) - 2, next(i for i in range(len(largos) - 1) if largos[i + 1] >= d)))
+            u = (d - largos[k]) / ((largos[k + 1] - largos[k]) or 1)
+            muestra.append((pts[k][0] + (pts[k + 1][0] - pts[k][0]) * u, pts[k][1] + (pts[k + 1][1] - pts[k][1]) * u))
+        votos = {}
+        for q in muestra:
+            mejor, md = None, cerca
+            for (i, a, b) in rejilla.get((int(math.floor(q[0] / celda)), int(math.floor(q[1] / celda))), ()):
+                if i != yo:
+                    dd = dist(q, a, b)
+                    if dd <= md:
+                        mejor, md = i, dd
+            if mejor is not None:
+                votos[mejor] = votos.get(mejor, 0) + 1
+        if votos:
+            # interior si casi todo el tramo corre pegado a ALGUNA otra unidad (cerca de un nudo puede ser de dos);
+            # su segundo lado, la más votada
+            j, v = max(votos.items(), key=lambda kv: kv[1])
+            if sum(votos.values()) >= 0.7 * len(muestra):
+                arc["lados"] = sorted([yo, j])
+                arc["solo"] = yo          # sus puntos son solo del anillo de `yo`
+    # el mismo tramo trazado por los dos lados: se dibuja el de la unidad de índice menor (si el otro lado también lo trae)
+    pares = {}
+    for arc in lista:
+        if "solo" in arc:
+            pares.setdefault(tuple(arc["lados"]), set()).add(arc["solo"])
+    for arc in lista:
+        if "solo" in arc and len(pares[tuple(arc["lados"])]) == 2 and arc["solo"] != min(arc["lados"]):
+            arc["dibujar"] = False
 
 
 def area(an):

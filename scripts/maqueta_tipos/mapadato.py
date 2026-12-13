@@ -108,8 +108,9 @@ def resolver(p, X, que):
          "_lugares": lug}
     if arcos is not None:
         # cada frontera una vez: sus puntos y las unidades a sus lados (índices en `unidades`; uno solo = borde del mapa)
+        # (un tramo que los dos vecinos trazan con vértices distintos llega dos veces: se dibuja uno, _arcos.py)
         r["arcos"] = [{"pts": [round(c, 2) for q in a["pts"] for c in q] + ([round(c, 2) for c in a["pts"][0]] if a["cerrado"] else []),
-                       "lados": a["lados"]} for a in arcos]
+                       "lados": a["lados"]} for a in arcos if a.get("dibujar", True)]
     return r
 
 

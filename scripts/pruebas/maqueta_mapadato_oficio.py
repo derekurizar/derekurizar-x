@@ -55,7 +55,14 @@ def probar_arcos(U, eps, que):
     ok(interiores, "%s: sin fronteras interiores" % que)
     for a in interiores:
         i, j = a["lados"]
+        if "solo" in a:   # trazado distinto por cada lado: sus puntos son de su anillo y corre pegado al del vecino
+            ok(all(p in pts[a["solo"]] for p in a["pts"][1:-1]), "%s: el tramo de %s junto a %s no está en su anillo" % (que, U[i]["nombre"], U[j]["nombre"]))
+            continue
         ok(all(p in pts[i] and p in pts[j] for p in a["pts"]), "%s: el arco entre %s y %s no está en los dos anillos" % (que, U[i]["nombre"], U[j]["nombre"]))
+    # dentro del mapa no queda «borde del país»: un arco de un lado no corre pegado a otra unidad
+    sueltos = [a for a in arcos if len(a["lados"]) == 1]
+    AR._vecinos_cercanos(un, sueltos)
+    ok(all(len(a["lados"]) == 1 for a in sueltos), "%s: queda un tramo interior pintado como contorno" % que)
     ok(sum(len(a["pts"]) for a in arcos) < sum(len(an) for u in un for an in u) * 4, "%s: el suavizado no debe inflar el mapa" % que)
     return suaves, arcos
 

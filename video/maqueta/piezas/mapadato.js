@@ -357,10 +357,17 @@
           return { u, m, mat, sombras, ras, tapa, rmax, techo };
         });
         // las fronteras, una vez cada una (arcos de _arcos.py): las de adentro finas; el borde del mapa un poco más
+        // En un estilo oscuro las de adentro van CLARAS y tenues (en el color del fondo, sobre caras oscuras, no se veían:
+        // usuario, 2026-12-13); en uno claro, en el color del fondo, como siempre. El borde del país o del departamento
+        // es el contorno del mapa: en el color de la frontera del estilo, y la pieza `frontera` ya no dibuja el suyo
+        // (Natural Earth no coincide con geoBoundaries: salían dos orillas desfasadas en Petén)
+        const fronteraAlfa = Math.max(0.75, CFG.frontera ? CFG.frontera.alfa : 0.8);
         const B = (p.arcos || []).map((a) => {
           const borde = a.lados.length < 2;
-          const c = ctx.cinta(denso(a.pts, false, (x, y) => S(x, y) + lev), COL.fondo, anchoF * (borde ? (muni ? 0.9 : 1.05) : (muni ? 0.5 : 0.62)), 0.85, 3, { oculta: false });
-          return { c, lados: a.lados, borde };
+          const col = borde ? COL.frontera : (G.oscuro ? COL.secundario : COL.fondo);
+          const alfa = borde ? fronteraAlfa : (G.oscuro ? 0.46 : 0.85);
+          const c = ctx.cinta(denso(a.pts, false, (x, y) => S(x, y) + lev), col, anchoF * (borde ? (muni ? 1.0 : 1.15) : (muni ? 0.75 : 0.95)), alfa, 3, { oculta: false });
+          return { c, lados: a.lados, borde, alfa };
         });
         const indice = new Map(U.map((s, i) => [s.u.id, i]));
         const colorDe = (u, modo) => modo === "cambio" ? (u.cambio > 0 ? C.acento : u.cambio < 0 ? C.cambioMejor : C.neutro) : C.grad(u.t);
@@ -434,7 +441,7 @@
           for (const o of s.ras) { o.c.mat.uniforms.uAlfa.value = aRas; o.m.position.y = e.lift; o.m.renderOrder = arriba ? 6 : 4; }
           for (const o of s.tapa) { o.c.mat.uniforms.uAlfa.value = aTapa; o.m.position.y = e.lift; }
         });
-        for (const b of B) { let a = 1; for (const i of b.lados) a = Math.min(a, alfaU[i]); b.c.mat.uniforms.uAlfa.value = (b.borde ? 0.9 : 0.8) * a; }
+        for (const b of B) { let a = 1; for (const i of b.lados) a = Math.min(a, alfaU[i]); b.c.mat.uniforms.uAlfa.value = b.alfa * a; }
       }
     },
   };
