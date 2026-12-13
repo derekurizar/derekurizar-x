@@ -1,0 +1,44 @@
+{
+ "tipo": "entrar",
+ "clase": "evento",
+ "cuando": "un actor o el tráfico entra con su peso: lo ligero se pasa y se asienta, lo pesado llega despacio y sin pasarse (en vez del crecer parejo de `aparecer`)",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "requerido": true,
+   "descripcion": "el actor o el flujo que entra (antes de su primer entrar no se ve)",
+   "piezas": [
+    "actor",
+    "flujo"
+   ]
+  },
+  "peso": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "cuánto pesa lo que entra: ligero (persona, moto), medio (carro) o pesado (camión, máquina, casa)",
+   "valores": [
+    "ligero",
+    "medio",
+    "pesado"
+   ],
+   "defecto": "medio"
+  }
+ },
+ "kits": [
+  "animar"
+ ],
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "ejemplo": {
+  "t": 1,
+  "dur": 0.6,
+  "tipo": "entrar",
+  "pieza": "mi-carro",
+  "peso": "ligero"
+ }
+}

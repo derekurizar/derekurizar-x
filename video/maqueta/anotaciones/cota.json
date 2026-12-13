@@ -1,0 +1,48 @@
+{
+ "tipo": "cota",
+ "clase": "anotacion",
+ "cuando": "cuánto mide algo: la distancia entre dos puntos o la altura de una cosa, con su línea de medida y su rótulo (el número lleva respaldo)",
+ "parametros": {
+  "de": {
+   "tipo": "ancla",
+   "requerido": true,
+   "descripcion": "donde empieza la medida: un lugar (o `<pieza>.<lugar>` de los que publica una pieza), {actor: id} o un vehículo de un flujo"
+  },
+  "a": {
+   "tipo": "ancla",
+   "requerido": false,
+   "descripcion": "donde termina (o `alto_m`)"
+  },
+  "alto_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "sin `a`: la medida sube `alto_m` metros desde el ancla (la altura de algo)",
+   "rango": [
+    0.1,
+    100000
+   ]
+  },
+  "rotulo": {
+   "tipo": "texto",
+   "requerido": true,
+   "descripcion": "lo que dice la medida («110 m», «3 cuadras»; ≤ 3 palabras)"
+  }
+ },
+ "escalas": [
+  "esquema",
+  "ciudad",
+  "pais"
+ ],
+ "motores": [
+  "three",
+  "blender"
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "hasta": 3.6,
+  "tipo": "cota",
+  "de": "centro",
+  "a": "norte",
+  "rotulo": "200 m"
+ }
+}

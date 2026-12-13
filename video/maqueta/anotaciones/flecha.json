@@ -1,0 +1,59 @@
+{
+ "tipo": "flecha",
+ "clase": "anotacion",
+ "cuando": "de aquí a allá: qué empuja a qué, por dónde va algo, qué causa qué; la flecha se dibuja mientras la voz lo dice",
+ "parametros": {
+  "de": {
+   "tipo": "ancla",
+   "requerido": true,
+   "descripcion": "de dónde sale: un lugar (o `<pieza>.<lugar>` de los que publica una pieza), {actor: id} o un vehículo de un flujo"
+  },
+  "a": {
+   "tipo": "ancla",
+   "requerido": true,
+   "descripcion": "adónde llega (su punta): un lugar (o `<pieza>.<lugar>` de los que publica una pieza), {actor: id} o un vehículo de un flujo"
+  },
+  "curva": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuánto se arquea (0 recta; 0.25 un arco suave)",
+   "rango": [
+    0,
+    0.6
+   ],
+   "defecto": 0.22
+  },
+  "dibuja_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuánto tarda en dibujarse de punta a punta",
+   "rango": [
+    0.2,
+    4
+   ],
+   "defecto": 0.7
+  },
+  "texto": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "un rótulo corto a media flecha (≤ 3 palabras)"
+  }
+ },
+ "escalas": [
+  "esquema",
+  "ciudad",
+  "pais"
+ ],
+ "motores": [
+  "three",
+  "blender"
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "hasta": 3.6,
+  "tipo": "flecha",
+  "de": "centro",
+  "a": "norte",
+  "texto": "Sube"
+ }
+}

@@ -2711,6 +2711,11 @@ paso "maqueta 3D: el peso de verdad (2026-12-12: el aviso de aligerar sale del d
 if [[ "$RAPIDO" == "1" ]]; then echo "SKIP   maqueta3d.py medir y el peso en el check, con render (RAPIDO=1)"; else
   paso "maqueta 3D: medir con render (triangulos, instancias, llamadas y ms de dibujo del trafico; el check deja peso en check.json)" python3 scripts/pruebas/maqueta_peso.py --render
 fi
+paso "maqueta 3D: el kit de explicar (2026-12-12: foco, partes, flecha y cota en el catalogo con sus reglas y negativos; el foco pegado al mundo y bajo la capa de texto; entrar y sacudir con el kit animar)" python3 scripts/pruebas/maqueta_explicar.py
+paso "maqueta 3D: el kit animar (2026-12-12: curvas de 0 a 1, sobrepaso y resorte se pasan, rebote toca el suelo, entrar por peso y modo con su golpe, salir, escalonar, temblor puro)" python3 scripts/pruebas/maqueta_animar.py
+if [[ "$RAPIDO" == "1" ]]; then echo "SKIP   el kit de explicar con render (RAPIDO=1)"; else
+  paso "maqueta 3D: el kit de explicar con render (el foco apaga el mundo; las cuatro anotaciones y sacudir dibujan)" python3 scripts/pruebas/maqueta_explicar.py --render
+fi
 paso "maqueta 3D: la capa del video dentro de cada tramo (m575, solo con oficio 2: una pasada, los clips en los mismos cuadros que en la pasada de la capa, el plan de la union frente a una union de verdad, el velo del oscuro frente a fadeblack; sin oficio, las dos pasadas de siempre)" python3 scripts/pruebas/maqueta_una_pasada.py
 if [[ "$RAPIDO" == "1" ]]; then echo "SKIP   la cache y la pasada unica de la maqueta 3D con render (RAPIDO=1)"; else
   paso "maqueta 3D: la cache con render (m576: la segunda corrida no graba nada; con una marca retocada, solo su tramo)" python3 scripts/pruebas/maqueta_render_cache.py --render

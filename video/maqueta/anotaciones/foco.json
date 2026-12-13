@@ -1,0 +1,67 @@
+{
+ "tipo": "foco",
+ "clase": "anotacion",
+ "cuando": "la voz nombra UNA parte y hay que verla: todo lo demás se apaga y esa parte queda viva (puede seguir a algo y deslizarse a la siguiente)",
+ "parametros": {
+  "sobre": {
+   "tipo": "ancla",
+   "requerido": true,
+   "descripcion": "la parte que queda viva: un lugar (o `<pieza>.<lugar>` de los que publica una pieza), {actor: id} o un vehículo de un flujo"
+  },
+  "radio_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuánto abarca el foco alrededor del ancla (metros; el círculo nunca baja de 70 px)",
+   "rango": [0.3, 200000],
+   "defecto": 8
+  },
+  "fuerza": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuánto se apaga lo demás hacia el fondo del estilo (0.35 apenas, 0.6 lo normal, 0.8 casi todo)",
+   "rango": [0.2, 0.85],
+   "defecto": 0.6
+  },
+  "desde": {
+   "tipo": "ancla",
+   "requerido": false,
+   "descripcion": "la parte anterior: el foco no se enciende de nuevo, se DESLIZA desde ahí en medio segundo (encadena focos sin parpadeo)"
+  },
+  "sale_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuánto tarda en volver a encenderse el mundo al final (0 = se corta ahí: el foco siguiente lleva `desde`)",
+   "rango": [0, 2],
+   "defecto": 0.35
+  },
+  "aro": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "el aro del borde y su latido al entrar",
+   "defecto": true
+  },
+  "late_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cada cuánto vuelve a latir el aro (0 = solo al entrar)",
+   "rango": [0, 6],
+   "defecto": 0
+  }
+ },
+ "escalas": [
+  "esquema",
+  "ciudad",
+  "pais"
+ ],
+ "motores": [
+  "three",
+  "blender"
+ ],
+ "ejemplo": {
+  "t": 0.8,
+  "hasta": 3.6,
+  "tipo": "foco",
+  "sobre": "centro",
+  "radio_m": 12
+ }
+}

@@ -27660,6 +27660,52 @@
    "reglas": "scripts/maqueta_tipos/energizarbarrio.py"
   },
   {
+   "tipo": "entrar",
+   "clase": "evento",
+   "cuando": "un actor o el tráfico entra con su peso: lo ligero se pasa y se asienta, lo pesado llega despacio y sin pasarse (en vez del crecer parejo de `aparecer`)",
+   "parametros": {
+    "pieza": {
+     "tipo": "pieza",
+     "requerido": true,
+     "descripcion": "el actor o el flujo que entra (antes de su primer entrar no se ve)",
+     "piezas": [
+      "actor",
+      "flujo"
+     ]
+    },
+    "peso": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "cuánto pesa lo que entra: ligero (persona, moto), medio (carro) o pesado (camión, máquina, casa)",
+     "valores": [
+      "ligero",
+      "medio",
+      "pesado"
+     ],
+     "defecto": "medio"
+    }
+   },
+   "kits": [
+    "animar"
+   ],
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "ejemplo": {
+    "t": 1,
+    "dur": 0.6,
+    "tipo": "entrar",
+    "pieza": "mi-carro",
+    "peso": "ligero"
+   },
+   "modulo": "eventos/entrar.js",
+   "reglas": "scripts/maqueta_tipos/entrar.py"
+  },
+  {
    "tipo": "fase",
    "clase": "evento",
    "cuando": "genérico: mover con la voz la FASE de una pieza que las lee (abrir, desnudar, bajar, sacudir, humo…): de un valor a otro en `dur`, sin escribir un evento propio",
@@ -30727,6 +30773,62 @@
    },
    "modulo": "eventos/ruptura.js",
    "reglas": "scripts/maqueta_tipos/ruptura.py"
+  },
+  {
+   "tipo": "sacudir",
+   "clase": "evento",
+   "cuando": "la cámara tiembla un instante con un golpe, una explosión, un derrumbe o el momento de un sismo, y se apaga sola",
+   "parametros": {
+    "fuerza": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "cuánto tiembla, en grados (0.2 un golpe seco, 0.5 un derrumbe, 1 un sismo fuerte)",
+     "rango": [
+      0.05,
+      1.5
+     ],
+     "defecto": 0.35
+    },
+    "frec": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "qué tan rápido vibra (Hz): 18 un golpe seco, 8 algo grande y lento",
+     "rango": [
+      5,
+      24
+     ],
+     "defecto": 14
+    },
+    "semilla": {
+     "tipo": "entero",
+     "requerido": false,
+     "descripcion": "otra semilla, otro temblor (siempre el mismo para la misma)",
+     "rango": [
+      0,
+      999
+     ],
+     "defecto": 1
+    }
+   },
+   "kits": [
+    "animar"
+   ],
+   "escalas": [
+    "esquema",
+    "ciudad",
+    "pais"
+   ],
+   "motores": [
+    "three"
+   ],
+   "ejemplo": {
+    "t": 1,
+    "dur": 0.6,
+    "tipo": "sacudir",
+    "fuerza": 0.5
+   },
+   "modulo": "eventos/sacudir.js",
+   "reglas": null
   },
   {
    "tipo": "sacudircasas",
@@ -38250,6 +38352,56 @@
    "reglas": null
   },
   {
+   "tipo": "cota",
+   "clase": "anotacion",
+   "cuando": "cuánto mide algo: la distancia entre dos puntos o la altura de una cosa, con su línea de medida y su rótulo (el número lleva respaldo)",
+   "parametros": {
+    "de": {
+     "tipo": "ancla",
+     "requerido": true,
+     "descripcion": "donde empieza la medida: un lugar (o `<pieza>.<lugar>` de los que publica una pieza), {actor: id} o un vehículo de un flujo"
+    },
+    "a": {
+     "tipo": "ancla",
+     "requerido": false,
+     "descripcion": "donde termina (o `alto_m`)"
+    },
+    "alto_m": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "sin `a`: la medida sube `alto_m` metros desde el ancla (la altura de algo)",
+     "rango": [
+      0.1,
+      100000
+     ]
+    },
+    "rotulo": {
+     "tipo": "texto",
+     "requerido": true,
+     "descripcion": "lo que dice la medida («110 m», «3 cuadras»; ≤ 3 palabras)"
+    }
+   },
+   "escalas": [
+    "esquema",
+    "ciudad",
+    "pais"
+   ],
+   "motores": [
+    "three",
+    "blender"
+   ],
+   "ejemplo": {
+    "t": 0.6,
+    "hasta": 3.6,
+    "tipo": "cota",
+    "de": "centro",
+    "a": "norte",
+    "rotulo": "200 m"
+   },
+   "modulo": "anotaciones/cota.js",
+   "reglas": "scripts/maqueta_tipos/cota.py"
+  },
+  {
    "tipo": "etiqueta",
    "clase": "anotacion",
    "cuando": "un rótulo corto que sigue a algo que se mueve («102 km/h», «Tu carro»); cada número lleva respaldo",
@@ -38288,6 +38440,148 @@
    },
    "modulo": "anotaciones/etiqueta.js",
    "reglas": "scripts/maqueta_tipos/etiqueta.py"
+  },
+  {
+   "tipo": "flecha",
+   "clase": "anotacion",
+   "cuando": "de aquí a allá: qué empuja a qué, por dónde va algo, qué causa qué; la flecha se dibuja mientras la voz lo dice",
+   "parametros": {
+    "de": {
+     "tipo": "ancla",
+     "requerido": true,
+     "descripcion": "de dónde sale: un lugar (o `<pieza>.<lugar>` de los que publica una pieza), {actor: id} o un vehículo de un flujo"
+    },
+    "a": {
+     "tipo": "ancla",
+     "requerido": true,
+     "descripcion": "adónde llega (su punta): un lugar (o `<pieza>.<lugar>` de los que publica una pieza), {actor: id} o un vehículo de un flujo"
+    },
+    "curva": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "cuánto se arquea (0 recta; 0.25 un arco suave)",
+     "rango": [
+      0,
+      0.6
+     ],
+     "defecto": 0.22
+    },
+    "dibuja_s": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "cuánto tarda en dibujarse de punta a punta",
+     "rango": [
+      0.2,
+      4
+     ],
+     "defecto": 0.7
+    },
+    "texto": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "un rótulo corto a media flecha (≤ 3 palabras)"
+    }
+   },
+   "escalas": [
+    "esquema",
+    "ciudad",
+    "pais"
+   ],
+   "motores": [
+    "three",
+    "blender"
+   ],
+   "ejemplo": {
+    "t": 0.6,
+    "hasta": 3.6,
+    "tipo": "flecha",
+    "de": "centro",
+    "a": "norte",
+    "texto": "Sube"
+   },
+   "modulo": "anotaciones/flecha.js",
+   "reglas": "scripts/maqueta_tipos/flecha.py"
+  },
+  {
+   "tipo": "foco",
+   "clase": "anotacion",
+   "cuando": "la voz nombra UNA parte y hay que verla: todo lo demás se apaga y esa parte queda viva (puede seguir a algo y deslizarse a la siguiente)",
+   "parametros": {
+    "sobre": {
+     "tipo": "ancla",
+     "requerido": true,
+     "descripcion": "la parte que queda viva: un lugar (o `<pieza>.<lugar>` de los que publica una pieza), {actor: id} o un vehículo de un flujo"
+    },
+    "radio_m": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "cuánto abarca el foco alrededor del ancla (metros; el círculo nunca baja de 70 px)",
+     "rango": [
+      0.3,
+      200000
+     ],
+     "defecto": 8
+    },
+    "fuerza": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "cuánto se apaga lo demás hacia el fondo del estilo (0.35 apenas, 0.6 lo normal, 0.8 casi todo)",
+     "rango": [
+      0.2,
+      0.85
+     ],
+     "defecto": 0.6
+    },
+    "desde": {
+     "tipo": "ancla",
+     "requerido": false,
+     "descripcion": "la parte anterior: el foco no se enciende de nuevo, se DESLIZA desde ahí en medio segundo (encadena focos sin parpadeo)"
+    },
+    "sale_s": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "cuánto tarda en volver a encenderse el mundo al final (0 = se corta ahí: el foco siguiente lleva `desde`)",
+     "rango": [
+      0,
+      2
+     ],
+     "defecto": 0.35
+    },
+    "aro": {
+     "tipo": "bool",
+     "requerido": false,
+     "descripcion": "el aro del borde y su latido al entrar",
+     "defecto": true
+    },
+    "late_s": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "cada cuánto vuelve a latir el aro (0 = solo al entrar)",
+     "rango": [
+      0,
+      6
+     ],
+     "defecto": 0
+    }
+   },
+   "escalas": [
+    "esquema",
+    "ciudad",
+    "pais"
+   ],
+   "motores": [
+    "three",
+    "blender"
+   ],
+   "ejemplo": {
+    "t": 0.8,
+    "hasta": 3.6,
+    "tipo": "foco",
+    "sobre": "centro",
+    "radio_m": 12
+   },
+   "modulo": "anotaciones/foco.js",
+   "reglas": "scripts/maqueta_tipos/foco.py"
   },
   {
    "tipo": "medida",
@@ -38342,6 +38636,90 @@
    },
    "modulo": "anotaciones/medida.js",
    "reglas": "scripts/maqueta_tipos/medida.py"
+  },
+  {
+   "tipo": "partes",
+   "clase": "anotacion",
+   "cuando": "nombrar las partes de un mecanismo o de un lugar (hasta 5): cada rótulo entra cuando la voz dice su parte, unido a ella por una línea guía",
+   "parametros": {
+    "de": {
+     "tipo": "lista_objetos",
+     "requerido": true,
+     "min": 1,
+     "descripcion": "las partes, en el orden en que la voz las nombra (≤ 5)",
+     "campos": {
+      "en": {
+       "tipo": "ancla",
+       "requerido": true,
+       "descripcion": "dónde está la parte: un lugar (o `<pieza>.<lugar>` de los que publica una pieza), {actor: id} o un vehículo de un flujo"
+      },
+      "texto": {
+       "tipo": "texto",
+       "requerido": true,
+       "descripcion": "su nombre (≤ 3 palabras)"
+      },
+      "t": {
+       "tipo": "numero",
+       "requerido": false,
+       "descripcion": "el segundo del video en que entra (cuando la voz la nombra); sin él, cada `cada_s` desde `t`"
+      }
+     }
+    },
+    "cada_s": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "cada cuánto entra la siguiente parte cuando no trae su `t`",
+     "rango": [
+      0.3,
+      6
+     ],
+     "defecto": 1.2
+    },
+    "lado": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "de qué lado van los rótulos: auto (el más cercano a cada parte), izq o der",
+     "valores": [
+      "auto",
+      "izq",
+      "der"
+     ],
+     "defecto": "auto"
+    },
+    "atenua": {
+     "tipo": "bool",
+     "requerido": false,
+     "descripcion": "los rótulos que ya entraron bajan un poco y el último queda al frente",
+     "defecto": true
+    }
+   },
+   "escalas": [
+    "esquema",
+    "ciudad",
+    "pais"
+   ],
+   "motores": [
+    "three",
+    "blender"
+   ],
+   "ejemplo": {
+    "t": 0.6,
+    "hasta": 4.6,
+    "tipo": "partes",
+    "cada_s": 0.9,
+    "de": [
+     {
+      "en": "centro",
+      "texto": "El centro"
+     },
+     {
+      "en": "norte",
+      "texto": "La salida"
+     }
+    ]
+   },
+   "modulo": "anotaciones/partes.js",
+   "reglas": "scripts/maqueta_tipos/partes.py"
   },
   {
    "tipo": "pulso",

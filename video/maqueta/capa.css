@@ -150,6 +150,15 @@ html, body { width: var(--w); height: var(--h); overflow: hidden; background: va
 .anot-linea { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
 .anot-fina { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 8 7; }
 .anot-relleno { fill: var(--ink); stroke: none; }
+/* el kit de explicar (2026-12-12): el foco va pegado al mundo (z-index 2: sobre #gl / #placa, bajo .capa), así apaga el 3D y no los rótulos */
+.anot-foco-capa { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); z-index: 2; pointer-events: none; overflow: visible; }
+.anot-foco-velo { fill: color-mix(in srgb, var(--bg) 45%, var(--sombra)); opacity: 0; }
+.anot-foco-aro { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0; }
+.anot-guia { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; opacity: 0; }
+.anot-punta { fill: var(--ink); stroke: none; opacity: 0; }
+.anot-parte { position: absolute; left: 0; top: 0; white-space: nowrap; padding: 9px 16px 8px; border-radius: var(--radio);
+  background: color-mix(in srgb, var(--tarjeta-bg) 90%, transparent); color: var(--tarjeta-ink); border: 1.5px solid color-mix(in srgb, var(--tarjeta-ink) 55%, transparent);
+  font: 800 32px/1 Archivo, sans-serif; font-variant-numeric: tabular-nums; box-shadow: 0 6px 18px color-mix(in srgb, var(--sombra) 60%, transparent); will-change: opacity; opacity: 0; }
 .anot-sombra { fill: none; stroke: var(--sombra); stroke-width: 7; stroke-linejoin: round; opacity: .55; }
 .anot-etq { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; white-space: nowrap; padding: 9px 16px 8px; border-radius: 999px;
   background: color-mix(in srgb, var(--tarjeta-bg) 88%, transparent); color: var(--tarjeta-ink); border: 1.5px solid color-mix(in srgb, var(--tarjeta-ink) 55%, transparent);

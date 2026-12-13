@@ -1458,6 +1458,14 @@ cuesta **≈ 12–16 veces más**: un video de 45 s en los dos formatos son ≈ 
   un aviso si Blender no está. El render completo no entra (minutos): `python3 scripts/maqueta3d.py prueba
   --blender-render arquitecto|diorama|papel [--formato 9:16]`.
 
+## El kit de explicar y el kit animar (2026-12-12)
+
+El estándar de lo 3D (qué exige, de dónde sale y con qué se cumple) vive en `referencias/diseno/estandar3d.md`. En corto:
+cuatro anotaciones señalan lo que la voz nombra sin tocar ningún módulo (`foco` apaga lo demás y se desliza de parte en
+parte, `partes` rotula hasta 5 con su línea guía, `flecha` y `cota`), y el kit `animar` (`video/maqueta/kits/animar.js`)
+trae las curvas y los principios del movimiento como funciones puras; lo estrenan los eventos `entrar` y `sacudir`.
+`maqueta3d.py medir MAQUETA` dice lo que pesa cada mundo (triángulos, instancias, llamadas y ms de dibujo por cuadro).
+
 ## Los kits y la biblioteca de personajes (2026-12-10)
 
 Un módulo puede pedir **kits** (`"kits": ["forma", "tela", "figura"]` en su ficha): código compartido de

@@ -1,0 +1,54 @@
+{
+ "tipo": "sacudir",
+ "clase": "evento",
+ "cuando": "la cámara tiembla un instante con un golpe, una explosión, un derrumbe o el momento de un sismo, y se apaga sola",
+ "parametros": {
+  "fuerza": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuánto tiembla, en grados (0.2 un golpe seco, 0.5 un derrumbe, 1 un sismo fuerte)",
+   "rango": [
+    0.05,
+    1.5
+   ],
+   "defecto": 0.35
+  },
+  "frec": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "qué tan rápido vibra (Hz): 18 un golpe seco, 8 algo grande y lento",
+   "rango": [
+    5,
+    24
+   ],
+   "defecto": 14
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "otra semilla, otro temblor (siempre el mismo para la misma)",
+   "rango": [
+    0,
+    999
+   ],
+   "defecto": 1
+  }
+ },
+ "kits": [
+  "animar"
+ ],
+ "escalas": [
+  "esquema",
+  "ciudad",
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "ejemplo": {
+  "t": 1,
+  "dur": 0.6,
+  "tipo": "sacudir",
+  "fuerza": 0.5
+ }
+}
