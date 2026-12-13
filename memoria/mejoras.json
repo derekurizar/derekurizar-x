@@ -8550,7 +8550,7 @@
       "archivo": "video/maqueta/motor.js / scripts/maqueta3d.py",
       "problema": "NÚCLEO: ninguna flota tiene nivel de detalle; ~5,800 instancias en 4 carriles; los vehículos a más de 3.2 km se ponen en escala 0 a mano dentro de la pieza (0.51 s/cuadro).",
       "propuesta": "Un LOD del núcleo para flotas (instancias lejanas → línea de luz o impostor) que permita carriles_por_sentido 4 sin pasar de 0.6 s por cuadro.",
-      "estado": "pendiente"
+      "estado": "descartada"
     },
     {
       "id": "m765",
@@ -9776,6 +9776,83 @@
       "estado": "hecha",
       "fecha_hecha": "2026-12-11",
       "commit": "de2f4f9"
+    },
+    {
+      "id": "m905",
+      "fecha": "2026-12-12",
+      "flujo": "video3d",
+      "pieza": "estandar-3d-2026-12-12",
+      "area": "render",
+      "archivo": "scripts/maqueta_paralelo.py",
+      "problema": "El render de /video-3d iba en fila con la máquina de 14 núcleos medio vacía; el paralelo existía apagado.",
+      "propuesta": "2 tramos a la vez por defecto (piloto: 239 s → 126 s, idéntico cuadro a cuadro); 4 queda a pedido (87 s, pero 27 % de los cuadros a ≥ 47 dB).",
+      "estado": "hecha"
+    },
+    {
+      "id": "m906",
+      "fecha": "2026-12-12",
+      "flujo": "video3d",
+      "pieza": "estandar-3d-2026-12-12",
+      "area": "constructor",
+      "archivo": "scripts/maqueta_modulo.py",
+      "problema": "El tope del constructor («60 mil triángulos», 0.6 s por cuadro de reloj) no medía el costo real: un mundo de 7.6 M de triángulos se dibuja en 7 ms y el render gasta 55–70 ms por cuadro en capturar.",
+      "propuesta": "`maqueta3d.py medir` y `peso` en el check: el aviso sale del dibujo medido en la página; sin tope de triángulos; constructores en fila continua de 5 y hasta 5 encargos por mundo y 16 por video.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m907",
+      "fecha": "2026-12-12",
+      "flujo": "video3d",
+      "pieza": "estandar-3d-2026-12-12",
+      "area": "explicar",
+      "archivo": "video/maqueta/anotaciones/",
+      "problema": "No había recursos genéricos para señalar lo que la voz nombra: `resaltar` no apagaba lo demás y no había rótulos de partes, flecha, cota ni lupa (usuario: «no se ve qué se explica»).",
+      "propuesta": "Anotaciones foco, partes, flecha, cota y lupa (three y Blender, sobre cualquier pieza que publique sus partes) y el gate C3D25.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m908",
+      "fecha": "2026-12-12",
+      "flujo": "video3d",
+      "pieza": "estandar-3d-2026-12-12",
+      "area": "animaciones",
+      "archivo": "video/maqueta/kits/animar.js",
+      "problema": "Cada módulo copiaba su curva de movimiento y casi todo entraba igual (usuario: «animación rígida»).",
+      "propuesta": "Kit animar (curvas, entrar por peso y modo, escalonar, temblor), kit particulas, eventos entrar, sacudir y rafaga, y aparecer/desaparecer con el kit desde el oficio 4.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m909",
+      "fecha": "2026-12-12",
+      "flujo": "video3d",
+      "pieza": "estandar-3d-2026-12-12",
+      "area": "revision",
+      "archivo": "scripts/video3d_tiras.py",
+      "problema": "Nadie miraba el video final en movimiento: en el piloto, unos rótulos que cambiaban de lado con la cámara pasaron la hoja de cuadros y rebotaban en el video.",
+      "propuesta": "`video3d.py revisar` (tiras de cuadros seguidos por señal) como último paso de producir; videos de referencia con `--patron`; fase Enriquecer del workflow.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m910",
+      "fecha": "2026-12-12",
+      "flujo": "video3d",
+      "pieza": "estandar-3d-2026-12-12",
+      "area": "revision",
+      "archivo": ".claude/workflows/video3d.js",
+      "problema": "Las tiras de movimiento las mira quien orquesta; no hay un crítico (agente) que revise el video ya renderizado con una rúbrica.",
+      "propuesta": "Un workflow corto tras `producir`: el crítico lee las tiras y devuelve faltas con su arreglo (`aplicar` o retoque_visual).",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m911",
+      "fecha": "2026-12-12",
+      "flujo": "video3d",
+      "pieza": "estandar-3d-2026-12-12",
+      "area": "nucleo",
+      "archivo": "video/maqueta/motor.js",
+      "problema": "Corte, despiece y rayos X no se pueden aplicar a cualquier pieza: unos 135 módulos traen su propio sombreado y un plano de corte del núcleo no los alcanza.",
+      "propuesta": "Queda como regla del constructor (fases `abrir`, `despiece`, `rayosx` en cada pieza de mecanismo); un corte genérico pediría pasar esos sombreados por GLSL_COMUN.",
+      "estado": "pendiente"
     }
   ]
 }
