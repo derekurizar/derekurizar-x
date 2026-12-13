@@ -38640,7 +38640,7 @@
   {
    "tipo": "partes",
    "clase": "anotacion",
-   "cuando": "nombrar las partes de un mecanismo o de un lugar (hasta 5): cada rótulo entra cuando la voz dice su parte, unido a ella por una línea guía",
+   "cuando": "nombrar las partes de un mecanismo o de un lugar (hasta 5): cada rótulo entra cuando la voz dice su parte y va fijo a ella, como una marca",
    "parametros": {
     "de": {
      "tipo": "lista_objetos",
@@ -38662,6 +38662,18 @@
        "tipo": "numero",
        "requerido": false,
        "descripcion": "el segundo del video en que entra (cuando la voz la nombra); sin él, cada `cada_s` desde `t`"
+      },
+      "hacia": {
+       "tipo": "texto",
+       "requerido": false,
+       "descripcion": "hacia dónde sale el rótulo de ESTA parte (si no, el `hacia` de la anotación): para que dos partes cercanas no se pisen",
+       "valores": [
+        "arriba",
+        "arriba-der",
+        "arriba-izq",
+        "der",
+        "izq"
+       ]
       }
      }
     },
@@ -38675,22 +38687,34 @@
      ],
      "defecto": 1.2
     },
-    "lado": {
-     "tipo": "texto",
-     "requerido": false,
-     "descripcion": "de qué lado van los rótulos: auto (el más cercano a cada parte), izq o der",
-     "valores": [
-      "auto",
-      "izq",
-      "der"
-     ],
-     "defecto": "auto"
-    },
     "atenua": {
      "tipo": "bool",
      "requerido": false,
-     "descripcion": "los rótulos que ya entraron bajan un poco y el último queda al frente",
+     "descripcion": "al entrar la parte siguiente, los rótulos anteriores bajan de a poco (en 0.45 s) y el último queda al frente",
      "defecto": true
+    },
+    "hacia": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "hacia dónde sale el rótulo desde su parte, siempre el mismo: arriba (como una marca), arriba-der, arriba-izq, der o izq",
+     "valores": [
+      "arriba",
+      "arriba-der",
+      "arriba-izq",
+      "der",
+      "izq"
+     ],
+     "defecto": "arriba"
+    },
+    "largo_px": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "cuánto mide la línea guía, en píxeles",
+     "rango": [
+      24,
+      220
+     ],
+     "defecto": 64
     }
    },
    "escalas": [
@@ -38714,7 +38738,8 @@
      },
      {
       "en": "norte",
-      "texto": "La salida"
+      "texto": "La salida",
+      "hacia": "arriba-der"
      }
     ]
    },

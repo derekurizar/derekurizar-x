@@ -12,7 +12,7 @@ módulo está en su ficha (`maqueta3d.py catalogo`) y el del motor en `referenci
 | Señalización (Mayer: 26 de 28 pruebas la respaldan) | Lo que la voz nombra queda señalado en el 3D | anotación `foco` |
 | En una animación la señal compite con el movimiento (de Koning y otros, 2009; Boucheix y Lowe, 2012) | La señal es dinámica y apaga lo demás: un brillo quieto no basta | `foco` (apaga, late al entrar, se desliza) |
 | Coherencia (18 de 19) y puesta en escena | Un foco a la vez; nunca todo animándose junto | `foco` con `desde`; `escalonar` del kit animar |
-| Contigüidad espacial y temporal | El rótulo va pegado a su parte y entra con la palabra | anotación `partes` (cada parte con su `t`) |
+| Contigüidad espacial y temporal | El rótulo va pegado a su parte, quieto respecto a ella, y entra con la palabra | anotación `partes` (cada parte con su `t`) |
 | La técnica se elige por la pregunta del espectador | ¿Qué hay dentro? corte. ¿Cómo encajan? despiece. ¿Cuánto mide? cota. ¿Qué empuja a qué? flecha | `cota`, `flecha`; el corte y el despiece los trae cada pieza (abajo) |
 | Doce principios de la animación (Lasseter, 1987) | Nada lineal: anticipación, sobrepaso y asentamiento, peso, acción secundaria | kit `animar` |
 | Prueba de silueta | Cada cosa se reconoce por su contorno a tamaño de teléfono | la vara del constructor |
@@ -27,9 +27,10 @@ publique sus partes como lugares (135 tipos ya lo hacen, con su altura en `lev`)
 - **`foco`**: todo se apaga hacia el fondo del estilo y la parte queda viva en un círculo, con un aro que late al entrar.
   Con `desde`, se desliza de la parte anterior a esta sin volver a encender el mundo (el anterior lleva `sale_s: 0`).
   Va pegado al mundo y bajo la capa de texto: nunca apaga un rótulo. Dos focos vivos abren dos huecos en el mismo velo.
-- **`partes`**: hasta 5 nombres (≤ 3 palabras), cada uno al lado de su parte con una línea guía en ángulo. Entran uno a
-  uno (`t` de cada parte, o cada `cada_s`); el último queda al frente y los anteriores bajan. Una parte que sale del
-  cuadro deja de rotularse.
+- **`partes`**: hasta 5 nombres (≤ 3 palabras), cada uno FIJO a su parte como una marca (`hacia`: arriba, en diagonal o a
+  un lado, siempre el mismo) y unido a ella por su línea guía. Entran uno a uno (`t` de cada parte, o cada `cada_s`) y, al
+  entrar el siguiente, los anteriores bajan de a poco. Una parte que sale del cuadro deja de rotularse. Nada se decide en
+  cada cuadro: un rótulo que cambia de lado con la cámara rebota (usuario, 2026-12-12).
 - **`flecha`**: de un ancla a otra, curva, se dibuja mientras la voz lo dice; rótulo corto opcional.
 - **`cota`**: la medida entre dos anclas o `alto_m` hacia arriba, con sus topes y su rótulo (el número lleva respaldo).
 
