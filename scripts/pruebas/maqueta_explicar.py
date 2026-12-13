@@ -6,6 +6,7 @@ que estrenan el kit «animar». Sin navegador (≈ 2 s); con --render, con él (
               eventos que piden el kit «animar»
   reglas      una maqueta con las cuatro resuelve y deja cada ancla resuelta; negativos: partes con 6 (caben 5), un nombre
               de 4 palabras, un `t` fuera de la ventana, una cota con `a` y `alto_m` a la vez y una sin ninguna de las dos
+  dice        en el guion, el `dice` de cada parte de `partes` se vuelve su `t` (negativo: una frase que la voz no dice)
   foco        va pegado al mundo (después de #gl o #placa, z-index 2: bajo la capa de texto), con UN velo para todos los
               focos; ningún módulo escribe colores
   --render    el cuadro con foco difiere del mismo cuadro sin él (apaga el mundo) y el título sale IGUAL en los dos (el
@@ -60,6 +61,38 @@ def falla_de(anot):
     return ""
 
 
+def prueba_dice():
+    """video3d.construir: en una anotación `partes` del guion, el `dice` de cada parte se vuelve su `t` (entra cuando la voz
+    la nombra) y una parte sin `dice` no lo lleva; negativo: un `dice` que la voz no dice, falla."""
+    import shutil
+    import video3d as V3
+    fix = os.path.join(RAIZ, "sesiones", "_fixture_video3d")
+    T = tempfile.mkdtemp(prefix="v3d-partes-")
+    try:
+        os.makedirs(os.path.join(T, "base")); os.makedirs(os.path.join(T, "audio"))
+        shutil.copyfile(os.path.join(fix, "datos.json"), os.path.join(T, "base", "datos.json"))
+        V3.escribir(os.path.join(T, "video3d.json"), M3.cargar_json(os.path.join(fix, "video3d.json")))
+        g = M3.cargar_json(os.path.join(fix, "guion.json"))
+        e = next(x for x in g["escenas"] if x["n"] == 2)   # «El terremoto empezó aquí, cerca de Los Amates. Fue de magnitud 7.5.»
+        lug = e["marcas"][0]["lugar"]
+        e["anotaciones"] = [{"tipo": "partes", "dice": "empezó aquí", "dura": 3.0,
+                             "de": [{"en": lug, "texto": "Uno", "dice": "empezó aquí"}, {"en": lug, "texto": "Dos", "dice": "Los Amates"}, {"en": lug, "texto": "Tres"}]}]
+        _, _, loc = V3.revisar_guion(g, V3.estado(T), T)
+        m = V3.construir(T, g, loc, real=False)[0]
+        an = [a for tr in (m.get("tramos") or [m]) for a in tr.get("anotaciones") or [] if a.get("tipo") == "partes"]
+        de = an[0]["de"] if an else []
+        ok(len(de) == 3 and all("dice" not in it for it in de) and isinstance(de[0].get("t"), (int, float)) and isinstance(de[1].get("t"), (int, float))
+           and an[0]["t"] <= de[0]["t"] < de[1]["t"] < an[0]["hasta"] and "t" not in de[2], "dice: el `dice` de cada parte se vuelve su `t`, en el orden de la voz: %s" % an)
+        e["anotaciones"][0]["de"][1]["dice"] = "esto no lo dice nadie"
+        try:
+            V3.construir(T, g, loc, real=False)
+            ok(False, "dice (negativo): una parte con un `dice` que la voz no dice debía fallar")
+        except ValueError as ex:
+            ok("la voz no dice" in str(ex), "dice (negativo): el mensaje dice qué frase falta: %s" % ex)
+    finally:
+        shutil.rmtree(T, ignore_errors=True)
+
+
 def main():
     V = M3.vocabulario()
     for t in ("foco", "partes", "flecha", "cota"):
@@ -88,6 +121,7 @@ def main():
     nada = [{"tipo": "cota", "t": 0.6, "hasta": 3.6, "de": "centro", "rotulo": "X"}]
     ok("una de las dos" in falla_de(dos) and "una de las dos" in falla_de(nada), "negativo: una cota con `a` y `alto_m`, o sin ninguna, debía fallar: %s · %s" % (falla_de(dos), falla_de(nada)))
 
+    prueba_dice()
     foco, css = leer("video/maqueta/anotaciones/foco.js"), leer("video/maqueta/capa.css")
     ok('getElementById("gl") || document.getElementById("placa")' in foco and 'insertAdjacentElement("afterend"' in foco and foco.count('id: "foco-mascara"') == 1,
        "foco: va pegado al mundo (tras #gl o #placa) y hay un solo velo para todos los focos")

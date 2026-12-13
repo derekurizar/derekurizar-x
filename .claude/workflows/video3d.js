@@ -5,7 +5,7 @@ export const meta = {
   phases: [
     { title: 'Dirección', detail: 'video3d-director: direccion.json con la idea visual, el criterio (lugar o mecanismo), los mundos que la historia necesite (cada uno con su escala: pais, ciudad o esquema; tantos como haga falta, y se puede volver a uno), el estilo con razón y confianza, el borrador de la narración y el verbo visual del catálogo por frase; lo que el catálogo no tiene va en briefs[]' },
     { title: 'Referencia visual', detail: 'un historia-verificador por mundo de cerca (≤ 3 a la vez): cómo se ve ese lugar en la realidad, qué pasa ahí, con qué, y qué no se puede afirmar → verificacion_visual_<mundo>.json (los hechos que sostienen cada escena, C3D15)' },
-    { title: 'Constructor', detail: 'un maqueta-constructor por brief (≤ 3 a la vez): módulo + ficha, maqueta_modulo.py check (lint, pureza, hojas 9:16 y 4:5) y registrar; o reutiliza un tipo del catálogo' },
+    { title: 'Constructor', detail: 'un maqueta-constructor por brief (≤ 5 a la vez): módulo + ficha, maqueta_modulo.py check (lint, pureza, hojas 9:16 y 4:5) y registrar; o reutiliza un tipo del catálogo' },
     { title: 'Ganchos', detail: 'el director en modo ganchos: 5 candidatos de familias 3D distintas (evento en el segundo cero), video3d.py ganchos --check --cuadros' },
     { title: 'Selección', detail: 'video-critico en modo selección (gancho 3D, con las hojas de cada candidato): ganador y segundo; luego el usuario elige (elegir_gancho)' },
     { title: 'Guion', detail: 'el director: ganchos --usar, narración de corrido, dirección por frase final, escenas con camara, eventos, marcas y cifras con anclas dice, caption; video3d.py guion --check (C3D, V2–V5, M3D) y storyboard; los briefs nuevos van al constructor (una vuelta más si el guion sigue fallando solo por M3D); si falta una cifra en base/datos.json, un historia-verificador la busca y la suma dentro (una vuelta)' },
@@ -28,7 +28,7 @@ const ESCENAS_MIN = 4, ESCENAS_MAX = 9
 const GANCHO_VOZ_S = 6.0
 const DURACION_MIN_S = 20, DURACION_MAX_S = 180
 const DURACION_MAX_PARTE_S = 180   // 2026-12-08: una parte de serie 3D no va a YouTube y llega a 3 min (Instagram) (W15: video3d.py)
-const CANDIDATOS = 5, CIERRES_N = 5, BRIEFS_MAX = 12, BRIEFS_POR_MUNDO = 3, CONSTRUCTORES_MAX = 5   // encargos al constructor: ≤ 3 por mundo, ≤ 12 por video, 5 a la vez en fila continua (usuario, 2026-12-12)
+const CANDIDATOS = 5, CIERRES_N = 5, BRIEFS_MAX = 16, BRIEFS_POR_MUNDO = 5, CONSTRUCTORES_MAX = 5   // encargos al constructor: ≤ 5 por mundo, ≤ 16 por video, 5 a la vez en fila continua (usuario, 2026-12-12: más detalle, hasta el doble de tiempo y tokens)
 const BRIEFS_CORRECCION = 2   // lo que la corrección de un retoque puede pedir al constructor
 const TANDA_MUNDOS = 3, TANDA_DESDE = 5   // retoque: con 5 o más mundos de cerca, el director trabaja de 3 en 3 (una pasada con 7 llegó a 325 K de contexto)
 const VERIFICADORES_MAX = 3, PUNTAJE_ESCENA_MIN = 3, PUNTAJE_DETALLE_MIN = 4   // detalle: usuario, 2026-12-11 («más detalles a las escenas»)

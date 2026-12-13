@@ -49,7 +49,7 @@ antes solo da las rutas, lo comprobado y la recomendación; las decisiones de la
    escribe los 5 ganchos (`ganchos --check --cuadros`), el `video-critico` recomienda uno, el director escribe el guion
    (`guion --check`, `storyboard`), el crítico en «Modo 3D» lo revisa (≤ 2 pasadas) y el director propone 5 cierres.
    Además: un verificador por mundo de cerca busca la **referencia visual** (cómo es ese lugar en la realidad) antes de
-   construir; el constructor recibe ≤ 3 encargos por mundo; y el crítico revisa **cada escena** (detalle, vida, realismo,
+   construir; el constructor recibe ≤ 5 encargos por mundo; y el crítico revisa **cada escena** (detalle, vida, realismo,
    claridad) con su hoja: `video3d.py storyboard <TRABAJO>` deja una por mundo con su medida, en 9:16
    (`escenas/<tramo>/hoja_9x16.jpg`) y en 4:5 (`escenas_4x5/<tramo>/hoja_4x5.jpg`), junto a las del storyboard
    (`storyboard/`, `storyboard_4x5/`); `python3 scripts/maqueta3d.py escena <TRABAJO>/maqueta.json` solo la mide.
@@ -116,8 +116,10 @@ antes solo da las rutas, lo comprobado y la recomendación; las decisiones de la
    `render` → `montar`, reanudable; `referencias/fragmentos/producir.md`). Con `--entregar` sigue solo con el paso 10
    cuando la cadena termina bien (úsalo cuando ya viste una previa o el video no necesita otra mirada; si no, mira
    primero el resultado y entrega después con `producir <TRABAJO> --entregar`, que no rehace lo hecho). Paso a paso: `video3d.py tiempos` → `render` → `montar` (9:16 y 4:5). `montar` deja también
-   `salida/subtitulos.srt` y `salida/portada.png` (el cuadro cero sin subtítulos; la del 4:5, `salida/portada_4x5.png`). Mira el resultado (una hoja de
-   cuadros del mp4) y las dos portadas antes de entregar. Si un gate M3D falla con la voz real (una marca que pisa el titular,
+   `salida/subtitulos.srt` y `salida/portada.png` (el cuadro cero sin subtítulos; la del 4:5, `salida/portada_4x5.png`). **Mira el movimiento antes de entregar** (el estándar de lo 3D, 2026-12-12): `python3 scripts/video3d.py revisar
+   <TRABAJO>` saca del mp4 las tiras de movimiento (cuadros seguidos alrededor de cada señal, en `revision/`); léelas
+   todas: ¿algo salta de sitio de un cuadro al siguiente, parpadea, entra de golpe o todo a la vez, o un rótulo se
+   separa de su parte? Un cuadro suelto no lo dice. Mira también las dos portadas. Si un gate M3D falla con la voz real (una marca que pisa el titular,
    una clave de cámara), se ajusta lo que se VE con `video3d.py aplicar <TRABAJO> --escena N --elemento marcas:0 --set
    dura=2.0 --por "<la falla>"` (rastro en `guion.ajustes`; corre `guion --check` y `tiempos` y deshace si fallan), nunca
    editando `guion.json` a mano; luego `producir` reanuda.

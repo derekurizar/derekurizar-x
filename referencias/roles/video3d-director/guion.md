@@ -15,6 +15,10 @@ de cada mundo). Aquí escribes la narración y la repartes en escenas que el mot
    `fundido_s`), cada una con su `texto`, y traduce la dirección por frase a `camara`, `eventos`, `marcas`, `cifras` y
    `anotaciones` con anclas `dice`. Lo que se ve nace en la frase que lo dice; cada cifra con su id verificado; un pin
    con distancia lleva `separada_de`. `secuencia` agrupa las escenas cuya voz se graba de corrido.
+   **Señalar** (2026-12-12): un foco por parte nombrada, con su `dice`; para pasar a la parte siguiente sin volver a
+   encender el mundo, el foco anterior lleva `sale_s: 0` y `hasta_dice` la frase de la siguiente, y el siguiente lleva
+   `desde` (la parte anterior). En la anotación de las partes, cada parte lleva su propio `dice` (entra cuando la voz
+   la nombra) y su rótulo va fijo a ella; si dos partes quedan cerca, dale a una su `hacia`.
 5. **Sonido** (m403, m413): el evento del gancho lleva su `sfx` y cada cambio de mundo también (en su primer evento o
    en la escena que abre el mundo), siempre un id de `design/sfx/catalogo.json` (nunca uno nuevo: regla 9); un video de
    más de 60 s sin ningún `sfx` sale mudo de efectos y `guion --check` lo avisa (C3D9). **Con oficio 2 (m608, los

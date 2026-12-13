@@ -56,7 +56,7 @@ cuenta mientras esa oración con lo que sí hay.
 ## Briefs (lo que el catálogo no tiene)
 
 `{"id": "b1", "mundo": "<id>", "tipo_sugerido": "…", "clase": "pieza|evento|objeto", "escala": "…", "que_se_ve": "…", "parametros": "…", "frase": "la oración literal", "similares": [{"tipo": "…", "por_que_no": "…"}]}`,
-≤ 3 por mundo (la directiva dice el tope del video). **Escenarios completos antes que objetos sueltos.** El constructor
+≤ 5 por mundo (la directiva dice el tope del video). **Escenarios completos antes que objetos sueltos.** El constructor
 lo escribe y lo registra; si te devuelve `reutilizado`, usa el tipo que ya existía.
 
 - **Antes de cada brief, los similares** (m587: de 145 encargos, 134 fueron módulos nuevos y 86 de 102 piezas se usaron

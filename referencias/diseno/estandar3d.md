@@ -61,11 +61,24 @@ Medido el 2026-12-12 (`maqueta3d.py medir`): dibujar un cuadro tarda 1–10 ms e
 millones de triángulos y 31,725 instancias; el render gasta ≈ 55–70 ms por cuadro en capturar. No hay tope de triángulos.
 `maqueta_modulo.py check` deja el peso de verdad en `peso` y avisa solo si el dibujo pasa de 25 ms por cuadro.
 
+## Mirar el movimiento
+
+Un cuadro suelto no dice cómo se mueve algo: en el piloto, unos rótulos que cambiaban de lado con la cámara se veían
+bien en la hoja y rebotaban en el video. `python3 scripts/video3d.py revisar <TRABAJO>` saca del mp4 ya montado una tira
+de cuadros seguidos (4 por segundo, 3 s) alrededor de cada señal (anotación, marca, evento, cambio de mundo) en
+`revision/`. Se leen todas antes de entregar: ¿algo salta de sitio, parpadea, entra de golpe o todo a la vez, o un
+rótulo se separa de su parte? No es un gate: es una mirada (`scripts/video3d_tiras.py`).
+
+El director y el crítico ya traen el estándar en sus guías (señalar lo que la voz nombra, la técnica por pregunta, el
+movimiento con peso), el constructor recibe hasta 5 encargos por mundo y 16 por video, y cada parte de `partes` se ancla
+a la palabra que la nombra con su `dice`.
+
 ## Pendiente
 
-- Los gates de señalización (lo que la voz nombra queda señalado; nada entra de golpe), la guía del director con la
-  técnica por pregunta y más encargos por mundo para el constructor.
-- La revisión del video ya renderizado en movimiento y la biblioteca de videos de referencia.
+- Los gates de señalización sobre datos (lo que la voz nombra queda señalado; nada entra de golpe): hoy lo juzga el
+  crítico (3C9, 3C11).
+- La fase «Enriquecer» del workflow, el crítico sobre el video final y la biblioteca de videos de referencia.
+- `revisar` dentro de la cadena `producir`.
 - Partículas comunes del núcleo, la lupa (un recuadro ampliado) y que `aparecer` y `crecer` pasen al kit.
 
 ## Fuentes

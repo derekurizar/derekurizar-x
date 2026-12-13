@@ -2081,8 +2081,13 @@ def construir(trabajo, g, loc, real, solo_escenas=None, ritmo=1.0):
                 t = max(x["off"], momento(x, o) - ADELANTO)
                 fin = fin_de(x, o)
                 fin = t + o["dura"] if fin is None else fin
+                mas = {}
+                if clase == "anotacion" and isinstance(o.get("de"), list) and any(isinstance(it, dict) and it.get("dice") for it in o["de"]):
+                    # «partes» (2026-12-12): cada parte entra cuando la voz la NOMBRA: el `dice` de la parte se vuelve su `t`
+                    mas["de"] = [dict({k: v for k, v in it.items() if k not in ("dice", "vez", "al")},
+                                      **({"t": cuadro(max(t, momento(x, it) - ADELANTO))} if it.get("dice") else {})) if isinstance(it, dict) else it for it in o["de"]]
                 dst.append(dict({k: v for k, v in o.items() if k not in ("dice", "vez", "al", "hasta_dice", "hasta", "dura", "cifra")},
-                                t=cuadro(t), hasta=cuadro(min(fin, total))))
+                                t=cuadro(t), hasta=cuadro(min(fin, total)), **mas))
         for k, v in (("c", camara), ("e", eventos), ("m", marcas), ("a", anotaciones)):
             ts = [t for kk, t in anclas_e if kk == k]
             for o, ta in zip(v[antes[k]:], ts):
@@ -3621,6 +3626,20 @@ def cmd_render(a):
     return 0
 
 
+def cmd_revisar(a):
+    """`revisar <TRABAJO>` (el estándar de lo 3D, 2026-12-12): las TIRAS DE MOVIMIENTO del video ya montado, una por cada
+    señal (anotación, marca, evento, cambio de mundo) → <TRABAJO>/revision/tira_NN.jpg. No es un gate: es lo que se MIRA
+    antes de entregar (un cuadro suelto no dice si algo salta o parpadea). scripts/video3d_tiras.py"""
+    import video3d_tiras as TI
+    trabajo = os.path.abspath(a.trabajo)
+    maqueta = os.path.join(trabajo, "maqueta.json")
+    nombre = FORMATOS[a.formato][1]
+    video = next((v for v in (os.path.join(trabajo, "salida", nombre), os.path.join(trabajo, "render3d", FORMATOS[a.formato][0], "video.mp4")) if os.path.exists(v)), None)
+    if not video or not os.path.exists(maqueta):
+        return falla("no hay video (%s) ni maqueta.json en %s: corre render y montar" % (nombre, rel(trabajo)))
+    return TI.revisar(video, maqueta, os.path.join(trabajo, "revision" + ("" if a.formato == "9:16" else "_4x5")))
+
+
 def escenas_srt(maqueta, T):
     """La entrada de video.texto_srt (el .srt de todos los flujos: por oración, 2 líneas de ≤ 42 caracteres, sin solapes):
     las fichas de pantalla de `capa.palabras` (segundos del video) repartidas por escena con los cortes de tiempos.json y
@@ -5106,6 +5125,8 @@ def main():
     s.add_argument("trabajo")
     s.add_argument("--formato", default="ambos", choices=("9:16", "4:5", "ambos"),
                    help="por defecto los dos, a la vez: storyboard/ y escenas/ (9:16), storyboard_4x5/ y escenas_4x5/ (4:5; m614)")
+    s = sub.add_parser("revisar", help="las tiras de movimiento del video ya montado, una por cada señal: lo que se mira antes de entregar (no es un gate)")
+    s.add_argument("trabajo"); s.add_argument("--formato", default="9:16", choices=("9:16", "4:5"))
     for nombre in ("render", "montar"):
         s = sub.add_parser(nombre)
         s.add_argument("trabajo")
@@ -5121,7 +5142,7 @@ def main():
         p.print_help()
         return 2
     return {"preparar": cmd_preparar, "datos": cmd_datos, "digesto": cmd_digesto, "guion": cmd_guion, "ganchos": cmd_ganchos,
-            "storyboard": cmd_storyboard, "tiempos": cmd_tiempos, "render": cmd_render, "montar": cmd_montar,
+            "storyboard": cmd_storyboard, "tiempos": cmd_tiempos, "render": cmd_render, "montar": cmd_montar, "revisar": cmd_revisar,
             "portada": cmd_portada, "entregar": cmd_entregar, "aplicar": cmd_aplicar, "efectos": cmd_efectos,
             "estilo": cmd_estilo, "serie": cmd_serie, "oficio": cmd_oficio,
             "encuadre": lambda a: PR.cmd_encuadre(sys.modules[__name__], a), "probar": lambda a: PR.cmd_probar(sys.modules[__name__], a),

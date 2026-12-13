@@ -38,6 +38,14 @@ Cada mundo de cerca lleva además su ficha `escena`, su `hora` y, si no es el gl
   mecanismo → objetos que se mueven, flujos y trazos; un lugar → la cámara que llega, una marca, un resaltado; un número →
   una cifra en la capa o una medida/etiqueta si el catálogo la tiene; una propagación → una onda. Cada frase con algo
   nuevo en pantalla (C3D7: nada nuevo en 9 s falla).
+- **Señalar lo que la voz nombra** (el estándar de lo 3D, 2026-12-12: `referencias/diseno/estandar3d.md`). En un mundo
+  de mecanismo, cada oración que nombra una parte la deja SEÑALADA: una señal quieta no le gana al movimiento, así que
+  lo demás se apaga. Las anotaciones de señalar están en el catálogo (búscalas por «foco» y por «partes»; también hay
+  una flecha y una cota): el foco apaga el mundo alrededor de la parte que la voz dice y se desliza a la siguiente, y
+  el nombre de cada parte entra con la palabra que la nombra. **Un foco a la vez.** La técnica sale de la pregunta que
+  el espectador se hace: ¿qué hay dentro? → una pieza que se abre en corte; ¿cómo encajan? → un despiece; ¿cuál de
+  todas? → el foco; ¿cuánto mide? → la cota; ¿qué empuja a qué? → la flecha. Lo que entra, entra con su peso y nunca
+  todo a la vez (el catálogo tiene la entrada con peso y la sacudida de cámara para un impacto).
 - **El estilo se decide por mundo, nunca por costumbre ni al azar** («Estilos» y «Qué estilo puede ir en cada mundo»
   del digesto dicen qué dibuja cada uno, con qué motor y cuánto se ha usado). Para cada mundo, el estilo que mejor
   cuenta SU idea; el global es el del mundo que lleva la idea visual. En `razon`: por qué ese y **por qué no el segundo

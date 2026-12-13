@@ -2712,6 +2712,7 @@ if [[ "$RAPIDO" == "1" ]]; then echo "SKIP   maqueta3d.py medir y el peso en el 
   paso "maqueta 3D: medir con render (triangulos, instancias, llamadas y ms de dibujo del trafico; el check deja peso en check.json)" python3 scripts/pruebas/maqueta_peso.py --render
 fi
 paso "maqueta 3D: el kit de explicar (2026-12-12: foco, partes, flecha y cota en el catalogo con sus reglas y negativos; el foco pegado al mundo y bajo la capa de texto; entrar y sacudir con el kit animar)" python3 scripts/pruebas/maqueta_explicar.py
+paso "video 3D: las tiras de movimiento (2026-12-12: una por senal del video ya renderizado, 3 s a 4 cuadros por segundo, nunca fuera del video ni mas del maximo; video3d.py revisar)" python3 scripts/pruebas/video3d_tiras.py
 paso "maqueta 3D: el kit animar (2026-12-12: curvas de 0 a 1, sobrepaso y resorte se pasan, rebote toca el suelo, entrar por peso y modo con su golpe, salir, escalonar, temblor puro)" python3 scripts/pruebas/maqueta_animar.py
 if [[ "$RAPIDO" == "1" ]]; then echo "SKIP   el kit de explicar con render (RAPIDO=1)"; else
   paso "maqueta 3D: el kit de explicar con render (el foco apaga el mundo; las cuatro anotaciones y sacudir dibujan)" python3 scripts/pruebas/maqueta_explicar.py --render

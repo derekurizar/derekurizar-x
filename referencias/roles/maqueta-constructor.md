@@ -111,6 +111,16 @@ Un módulo que pasa el check pero se ve pobre NO está terminado. Antes de regis
 - **Detalle que se lee.** Piezas con varias partes y proporciones reales (medidas en metros), variación por semilla
   (tamaño, giro, tono de cada cara), bordes y uniones (zócalos, marcos, costillas), nada de cajas lisas. Lo curvo, con
   segmentos suficientes (≥ 12 en un cilindro que se ve de cerca). **El detalle no es lo que cuesta** (medido el 2026-12-12: un mundo entregado de 7.6 millones de triángulos y 31,725 instancias se dibuja en 7 ms; el render gasta ≈ 55–70 ms por cuadro en capturar): no hay tope de triángulos, así que no recortes geometría por miedo al render. `check` mide el **peso de verdad** en la página (`peso`: triángulos, instancias, llamadas de dibujo y `ms_dibujo`) y avisa solo si el DIBUJO pasa de 25 ms por cuadro: ahí lo que pesa es lo que tu módulo recalcula en cada cuadro o sus llamadas de dibujo, no su malla. El tiempo de reloj de las hojas (`s_por_cuadro`) sube con la carga de la máquina: no aligeres por él. `check` también avisa «NÚCLEO: …» cuando una pieza que un evento gobierna no publica su estado (`MAQ.<TIPO>`) ni lee su fase, o cuando un módulo lee `ctx.cuadro.fases` o `ctx.M.eventos` directamente (m636, m831): resuélvelo en el módulo (ctx.fase, ctx.faseEscrita, publicar), no lo dejes como nota.
+- **Partes con nombre** (el estándar de lo 3D, 2026-12-12: `referencias/diseno/estandar3d.md`). Una pieza de mecanismo
+  publica sus partes como lugares (`_lugares`, cada una con su altura en `lev`): es lo que deja al foco y a los rótulos
+  señalar la parte que la voz nombra. Un mecanismo publica ≥ 3.
+- **El movimiento, del kit.** `"kits": ["animar"]` y `MAQ.ANIMAR` (`video/maqueta/kits/animar.js`: `entrar` por peso y
+  modo, `escalonar`, `seguir`, `latir`, `temblor`) en vez de una curva propia: lo que entra se pasa y se asienta según
+  su peso, lo que cae golpea y levanta algo, lo secundario llega tarde y nunca entra todo a la vez.
+- **Abrirse es una fase.** Si el mecanismo se entiende por dentro, la pieza trae sus fases (`abrir` el corte,
+  `despiece`, `rayosx`) y las mueve el evento genérico de fase: un corte del núcleo no alcanza a los módulos con
+  sombreado propio.
+- **La silueta.** Cada cosa se reconoce por su contorno a tamaño de teléfono: mírala en la hoja antes que el detalle.
 - **De día y de noche.** `ctx.ES.noche` enciende ventanas, faros y lámparas (partes con `luz`). `check` dibuja la hoja de la
   otra hora: las dos tienen que leerse. Las sombras reales y la de contacto las pone el núcleo.
 - **A su distancia.** La ficha declara `distancia_m` (a qué distancia se lee) y `caja_m`; pruébalo ahí, con la cámara a
