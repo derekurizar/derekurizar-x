@@ -69,6 +69,13 @@ SALIDA = os.path.join(RAIZ, "sesiones", "_modulos")
 PSNR_MIN = 45.0          # dB: por encima, el mismo cuadro (el rasterizado de la GPU puede mover ±1 nivel algún píxel)
 S_POR_CUADRO_AVISO = 3.0
 S_POR_CUADRO_TOPE = 0.6   # m830: el tope del constructor (referencias/roles/maqueta-constructor.md) vivía solo en la prosa: se avisa y queda en check.json
+# EL PESO DE VERDAD (2026-12-12): `s_por_cuadro` es tiempo de reloj de un snapshot (arrancar Chrome, capturar un PNG): sube
+# con la carga de la máquina (otros constructores, un render) y casi no con lo que el módulo dibuja. Medido en entregados
+# (`maqueta3d.py medir`): un mundo de 7.6 millones de triángulos y 31,725 instancias se dibuja en 7 ms, y un render gasta
+# ≈ 55–70 ms por cuadro en capturar. Por eso el aviso de aligerar sale del DIBUJO medido en la página (`ms_dibujo`), y
+# el tiempo de reloj solo cuenta si la página no pudo medirse. Ningún tope de triángulos: el detalle no es lo que cuesta.
+MS_DIBUJO_AVISO = 25.0    # desde aquí el dibujo le suma más de un tercio a cada cuadro del render
+MS_DIBUJO_LENTO = 60.0    # el dibujo ya tarda lo que la captura: el render de ese mundo va al doble
 SINGULAR = {v: k for k, v in M3.CLASES.items()}   # piezas → pieza
 # lo que el lint añade a maqueta3d.revisar_ficha (que ya mira #hex, red, Math.random, Date.now, performance.now, new Date)
 LINT = [
@@ -622,7 +629,7 @@ def sin_cosas(R, tipo):
 
 
 # ---------- m299 / m374 · la carpeta del check: solo se borra lo que escribe el check ----------
-ESCRIBE = ("directo", "9x16", "4x5", "otra_hora", "claro", "sin", "maqueta.json", "maqueta_check.json", "maqueta_directo.json", "maqueta_otra_hora.json",
+ESCRIBE = ("directo", "9x16", "4x5", "otra_hora", "claro", "sin", "_medir", "maqueta.json", "maqueta_check.json", "maqueta_directo.json", "maqueta_otra_hora.json",
            "maqueta_claro.json", "maqueta_sin.json", "check.json")
 
 
@@ -755,7 +762,7 @@ def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=N
         return 2, {"fallas": ["uso: <clase>/<tipo> con clase piezas|eventos|objetos|mundos y tipo en minúsculas (p. ej. eventos/onda)"]}
     clase, carpeta, tipo = p
     R = {"modulo": "%s/%s" % (carpeta, tipo), "clase": clase, "check": "falla", "fallas": [], "avisos": [], "pureza": None,
-         "s_por_cuadro": None, "hojas": [], "maqueta": None}
+         "s_por_cuadro": None, "peso": None, "hojas": [], "maqueta": None}
     if estilo and estilo not in M3.catalogo_estilos():
         return 2, {"fallas": ["--estilo «%s» no existe (hay: %s)" % (estilo, ", ".join(M3.catalogo_estilos()))]}
     fi, f = lint(clase, carpeta, tipo)
@@ -844,6 +851,18 @@ def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=N
     # 2) recorrido: la misma página dibuja antes, foco y después (más los de la hoja): foco llega tras otro seek
     # m582: las dos a la vez (cada una en su proceso y su carpeta); antes iban en fila
     ts2 = sorted(set(hoja) | {antes, foco, despues})
+    # el peso (2026-12-12): la página mide su propio dibujo y cuenta la escena, a la vez que las hojas (un hilo aparte)
+    peso = {}
+    def _pesar():
+        try:
+            peso["r"], peso["por"] = M3.medir(dict(m, _prueba={"tiempos": []}), "9:16", [antes, foco, despues], dest)
+        except Exception as ex:   # noqa: BLE001  (la medida nunca tumba el check)
+            peso["r"], peso["por"] = None, str(ex)
+    hilo_peso = None
+    if not os.environ.get("MAQUETA_MODULO_SIN_PESO"):
+        import threading
+        hilo_peso = threading.Thread(target=_pesar, daemon=True)
+        hilo_peso.start()
     A = tanda({"directo": (ruta_d, [foco], os.path.join(dest, "directo"), "9:16", False),
                "recorrido": (ruta, ts2, os.path.join(dest, "9x16"), "9:16", True)})
     rc1, s1, png1, out1 = A["directo"]
@@ -915,11 +934,10 @@ def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=N
             R["presencia"] = {"t": foco, "psnr_db": "inf" if dv == float("inf") else dv}
     por = (s2 - s1) / max(1, len(ts2) - 1)
     R["s_por_cuadro"] = round(max(por, 0.0), 2)
-    if por > S_POR_CUADRO_AVISO:
-        R["avisos"].append("lento: ≈ %.1f s por cuadro (aviso desde %.0f s): un video de 45 s son 1,350 cuadros" % (por, S_POR_CUADRO_AVISO))
-    elif por > S_POR_CUADRO_TOPE:
-        R["avisos"].append("pasa el tope del constructor: ≈ %.2f s por cuadro (tope %.1f s; medido sobre su maqueta de prueba): aligera la pieza "
-                           "(menos instancias a lo lejos, geometría fundida) o dilo en la nota NÚCLEO" % (por, S_POR_CUADRO_TOPE))
+    if hilo_peso is not None:
+        hilo_peso.join(timeout=150)
+    R["peso"] = peso.get("r")
+    R["avisos"].extend(avisos_peso(R["peso"], por, peso.get("por")))
     rc3, s3, _, out3 = B["4x5"]
     if rc3:
         R["fallas"].append("4:5: maqueta3d.py cuadro falló: %s" % (" | ".join(x for x in out3.splitlines() if "FALLA" in x) or out3.strip()[-300:]))
@@ -963,9 +981,36 @@ def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=N
     # m353: lo que pasó, con qué archivos y sobre qué maqueta: registrar lo reusa en vez de volver a dibujar (y pisar) las hojas
     with open(os.path.join(dest, "check.json"), "w", encoding="utf-8") as fh:
         json.dump({"modulo": R["modulo"], "check": R["check"], "firma": firma(carpeta, tipo), "maqueta": propia, "estilo": estilo, "hora": hora,
-                   "mira": list(mira) if mira is not None else None, "hojas": R["hojas"], "fecha": time.strftime("%Y-%m-%d %H:%M")},
+                   "mira": list(mira) if mira is not None else None, "hojas": R["hojas"], "fecha": time.strftime("%Y-%m-%d %H:%M"),
+                   "s_por_cuadro": R["s_por_cuadro"], "peso": R["peso"]},
                   fh, ensure_ascii=False, indent=1)
     return (1 if R["fallas"] else 0), R
+
+
+def avisos_peso(peso, por, por_que=None):
+    """Los avisos del costo de un módulo. Con la medida de la página (`peso`), manda el DIBUJO: avisa desde MS_DIBUJO_AVISO
+    y no pide aligerar por el reloj (que sube con la carga de la máquina). Sin ella, los topes de reloj de siempre (m830)."""
+    if isinstance(peso, dict) and isinstance(peso.get("ms_dibujo"), (int, float)):
+        ms = float(peso["ms_dibujo"])
+        if ms > MS_DIBUJO_LENTO:
+            return ["lento al dibujar: ≈ %.0f ms por cuadro (el dibujo ya tarda lo que la captura; aviso desde %.0f ms): el render de este mundo iría "
+                    "al doble. Mira qué se calcula en cada cuadro (un bucle por instancia, geometría que se rehace) y aligéralo, o dilo en la nota NÚCLEO"
+                    % (ms, MS_DIBUJO_AVISO)]
+        if ms > MS_DIBUJO_AVISO:
+            return ["pesado al dibujar: ≈ %.0f ms por cuadro (aviso desde %.0f ms: le suma más de un tercio a cada cuadro del render). Lo que cuesta "
+                    "es lo que se recalcula por cuadro y las llamadas de dibujo (%s), no los triángulos (%s): funde geometría o instancia lo repetido"
+                    % (ms, MS_DIBUJO_AVISO, format(int(peso.get("llamadas") or 0), ","), format(int(peso.get("triangulos") or 0), ","))]
+        if por > S_POR_CUADRO_AVISO:
+            return ["las hojas tardaron ≈ %.1f s por cuadro de reloj, pero el dibujo va en %.1f ms: es la máquina (otros constructores o un render a "
+                    "la vez), no el módulo. No aligeres por esto" % (por, ms)]
+        return []
+    out = ["sin la medida del dibujo (%s): el costo se juzga por el reloj" % (por_que or "la página no la devolvió")[:160]] if por_que else []
+    if por > S_POR_CUADRO_AVISO:
+        out.append("lento: ≈ %.1f s por cuadro (aviso desde %.0f s): un video de 45 s son 1,350 cuadros" % (por, S_POR_CUADRO_AVISO))
+    elif por > S_POR_CUADRO_TOPE:
+        out.append("pasa el tope del constructor: ≈ %.2f s por cuadro (tope %.1f s; medido sobre su maqueta de prueba): aligera la pieza "
+                   "(menos instancias a lo lejos, geometría fundida) o dilo en la nota NÚCLEO" % (por, S_POR_CUADRO_TOPE))
+    return out
 
 
 def check_previo(spec, salida=None):
@@ -988,7 +1033,11 @@ def imprimir(rc, R):
     if R.get("pureza"):
         print("pureza t=%s · PSNR %s dB (directo vs tras %s s)" % (R["pureza"]["t"], R["pureza"]["psnr_db"] if R["pureza"]["psnr_db"] == "inf" else "%.1f" % R["pureza"]["psnr_db"], R["pureza"]["antes"]))
     if R.get("s_por_cuadro") is not None:
-        print("tiempo ≈ %.2f s por cuadro" % R["s_por_cuadro"])
+        print("tiempo ≈ %.2f s por cuadro de reloj" % R["s_por_cuadro"])
+    if isinstance(R.get("peso"), dict):
+        P = R["peso"]
+        print("peso: %s triángulos · %s instancias · %d llamadas · %.1f ms de dibujo por cuadro" % (format(int(P.get("triangulos") or 0), ","),
+              format(int(P.get("instancias") or 0), ","), int(P.get("llamadas") or 0), float(P.get("ms_dibujo") or 0)))
     for h in R.get("hojas", []):
         print("hoja:", h)
     print("RETORNO " + json.dumps(R, ensure_ascii=False))

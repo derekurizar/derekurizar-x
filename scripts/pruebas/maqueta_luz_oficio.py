@@ -98,7 +98,11 @@ ok(re.search(r'const PIE = MU\.escala !== "pais" \? clamp\(CFG\.pie \|\| 0\) : 0
    "motor.js: el pie de malla.pared y malla.caja solo con cfg.pie y fuera del mapa")
 nuevo = js[js.index("// m603 · LUZ DE CIELO"):js.index("function proyectaSombra")] + js[js.index("// m597 · EL PIE"):js.index("const malla = {")]
 ok(not re.search(r"#[0-9A-Fa-f]{6}\b|0x[0-9A-Fa-f]{6}\b", nuevo), "motor.js: lo nuevo no escribe ningún color (todo llega del estilo)")
-ok("Date.now" not in js and "performance.now" not in js, "motor.js: nada depende del reloj")
+# 2026-12-12: el único reloj de motor.js es el de `_prueba.medir` (maqueta3d.py medir: la página mide su dibujo y no entrega
+# cuadros; un video no trae `_prueba`). Fuera de ese bloque, nada: ningún cuadro depende del reloj
+_medir = js[js.index("if (M._prueba.medir) {"):js.index("  renderAt(0);", js.index("if (M._prueba.medir) {"))] if "if (M._prueba.medir) {" in js else ""
+ok("Date.now" not in js and "performance.now" not in js.replace(_medir, "") and "throw new Error(window.__maqError)" in _medir,
+   "motor.js: nada depende del reloj (salvo la medida de `_prueba.medir`, que no entrega cuadros)")
 
 if F:
     print("FALLA maqueta_luz_oficio (%d):" % len(F))

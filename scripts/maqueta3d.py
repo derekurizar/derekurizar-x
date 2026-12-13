@@ -38,7 +38,7 @@ import build_set3d as SET3D  # noqa: E402  (lector del PNG del relieve)
 import versiones             # noqa: E402  (la versión de HyperFrames, en un solo sitio: scripts/versiones.py)
 import maqueta_tramos as TR  # noqa: E402  (varios mundos en un video: tramos)
 import maqueta_cache as CA   # noqa: E402  (m576: lo ya grabado con lo mismo no se vuelve a grabar)
-import maqueta_paralelo as PAR  # noqa: E402  (m578: varios renders de HyperFrames a la vez, solo si se pide)
+import maqueta_paralelo as PAR  # noqa: E402  (m578: varios renders de HyperFrames a la vez; 2 por defecto desde el 2026-12-12)
 import maqueta_cuadros as CU    # noqa: E402  (m581: storyboard y hojas de escenas con un snapshot por tramo)
 import maqueta_escena as ESC  # noqa: E402  (la escena viva: M3D15–M3D19)
 import maqueta_contraste as CT  # noqa: E402  (m611: el contraste de los textos de la capa sobre el mundo, dentro de M3D5)
@@ -2653,6 +2653,65 @@ def cmd_cuadro(a):
     return 0
 
 
+RE_INFO = re.compile(r"MAQ_INFO (\{[^{}]*\})")
+
+
+def medir(m, f, tiempos, carpeta):
+    """Lo que PESA una maqueta de UN mundo en el navegador (2026-12-12), sin sacar cuadros: la página dibuja `tiempos` tres
+    veces, mide el dibujo y cuenta la escena, y lo devuelve por el camino de MAQ_ERROR (motor.js, `_prueba.medir`).
+    → ({ms_dibujo, ms_max, triangulos, instancias, mallas, llamadas, triangulos_pasadas, geometrias, texturas}, "") o
+    (None, por qué no). `ms_dibujo` es la mediana del dibujo de un cuadro (JS + GPU): casi no cambia con la carga de la
+    máquina, al revés del tiempo de reloj de un snapshot (que trae el arranque de Chrome y la captura)."""
+    m = json.loads(json.dumps(m))
+    m["_prueba"] = {"tiempos": [round(float(t), 3) for t in tiempos] or [0.0], "medir": True}
+    proy = os.path.join(carpeta, "_medir", carpeta_de(f))
+    os.makedirs(proy, exist_ok=True)
+    try:
+        R = escribir_proyecto(m, f, proy)
+    except Falla as e:
+        return None, "%s %s" % e.args
+    if R["motor"] == "blender":
+        return None, "un estilo de Blender no se dibuja en el navegador: no hay nada que medir"
+    snap = os.path.abspath(os.path.join(proy, "_cuadros"))
+    shutil.rmtree(snap, ignore_errors=True)
+    p, _ = correr(HF + ["snapshot", "--at", "%g" % m["_prueba"]["tiempos"][0], "--no-end", "--browser-gpu", "--timeout", "120000", "-o", snap],
+                  proy, os.path.join(proy, "medir.log"))
+    shutil.rmtree(snap, ignore_errors=True)
+    txt = (p.stdout or "") + "\n" + (p.stderr or "")
+    mm = RE_INFO.search(txt)
+    if not mm:
+        causa = next((l.strip() for l in txt.splitlines() if "MAQ_ERROR" in l or "Snapshot failed" in l), "") or txt.strip()[-200:]
+        return None, "la página no devolvió su medida: %s" % causa[:300]
+    try:
+        return json.loads(mm.group(1)), ""
+    except ValueError:
+        return None, "la medida de la página no se pudo leer: %s" % mm.group(1)[:200]
+
+
+def cmd_medir(a):
+    """`maqueta3d.py medir MAQUETA [--t S …] [--formato F] [--salida DIR] [--json]`: cuánto pesa cada mundo (un renglón por
+    tramo si la maqueta tiene varios): triángulos, instancias, llamadas de dibujo y milisegundos de dibujo por cuadro."""
+    m = cargar_json(a.maqueta)
+    carpeta = a.salida or os.path.join(os.path.dirname(os.path.abspath(a.maqueta)), "_medir")
+    f = a.formato if a.formato in ("9:16", "4:5") else "9:16"
+    partes = TR.partir(m) if TR.es_tramos(m) else [({"id": "maqueta", "dur": float(m.get("duracion_s", 0) or 0)}, m)]
+    out, rc = [], 0
+    for info, sub in partes:
+        dur = float(info.get("dur") or sub.get("duracion_s") or 0)
+        ts = [t for t in (a.t or []) if 0 <= t <= dur] if not TR.es_tramos(m) and a.t else [round(dur * k, 2) for k in (0.25, 0.5, 0.75)]
+        r, por = medir(sub, f, ts, os.path.join(carpeta, str(info["id"])))
+        if r is None:
+            print("FALLA medir %s «%s»: %s" % (f, info["id"], por)); rc = 1
+            continue
+        out.append(dict(r, id=info["id"], formato=f))
+        if not a.json:
+            print("medir %s «%s»: %s triángulos · %s instancias · %d llamadas · %.1f ms de dibujo por cuadro (máx. %.1f)"
+                  % (f, info["id"], format(r["triangulos"], ","), format(r["instancias"], ","), r["llamadas"], r["ms_dibujo"], r["ms_max"]))
+    if a.json:
+        print(json.dumps(out, ensure_ascii=False))
+    return rc
+
+
 def fijar_vara(a, m, partes):
     """`escena MAQUETA --vara PIEZA`: el video de referencia que el usuario aprobó fija la vara de la escena viva →
     referencias/diseno/vara3d.json {pieza, fecha, regla, umbral, tramos[]}. Mide cada tramo de cerca en 9:16 y 4:5 con los
@@ -2758,7 +2817,7 @@ def cmd_render(a):
         return renderizar(m, f, os.path.join(base, "proyecto"), os.path.join(base, "video.mp4"), os.path.join(base, "render.log"),
                           cache=CA.carpeta(os.path.join(base, "proyecto")))
     # m578 · --paralelo N (o MAQUETA_PARALELO=N): los formatos y los tramos a la vez, a lo más N renders de HyperFrames (cada
-    # uno con --workers 1). Sin él (1), en fila como siempre. scripts/maqueta_paralelo.py
+    # uno con --workers 1). Sin él, PAR.DEFECTO (2 desde el 2026-12-12); con 1, en fila como antes. scripts/maqueta_paralelo.py
     n = PAR.cuantos(getattr(a, "paralelo", None))
     t0 = time.time()
     with PAR.lote(n, os.path.abspath(a.dir)):
@@ -3500,6 +3559,10 @@ def main():
     p.add_argument("--escenas", metavar="DIR", help="m581: también la hoja de cada mundo (6 cuadros por tramo, como `escena --hoja`) en DIR/<tramo>/ y su medida, "
                    "con los MISMOS snapshots (uno por tramo, a la vez entre tramos)")
     p.add_argument("--cache", metavar="DIR", help="m581: guarda el cuadro del mundo de cada tramo por su huella; el tramo que no cambió no vuelve a abrir el navegador")
+    p = sub.add_parser("medir", help="cuánto pesa cada mundo en el navegador: triángulos, instancias, llamadas y ms de dibujo por cuadro (sin sacar cuadros)")
+    p.add_argument("maqueta"); p.add_argument("--t", action="append", type=float, help="segundo que se dibuja (se repite; sin él, al 25, 50 y 75 %% del mundo)")
+    p.add_argument("--formato", default="9:16", **fmt); p.add_argument("--salida", metavar="DIR", help="dónde escribe el proyecto de medida (por defecto, _medir/ junto a la maqueta)")
+    p.add_argument("--json", action="store_true", help="la medida en JSON, una entrada por mundo")
     p = sub.add_parser("pieza", help="modo pieza: ARCHIVO.mp4 del tamaño del lienzo + ARCHIVO.efectos.json"); p.add_argument("maqueta")
     p.add_argument("--lienzo", required=True, **lz); p.add_argument("--salida", required=True, metavar="ARCHIVO.mp4")
     p.add_argument("--borrador", action="store_true", help="sin gates: para mirar, nunca para entregar")
@@ -3511,8 +3574,8 @@ def main():
     p = sub.add_parser("proyecto", help="escribe el proyecto de HyperFrames"); p.add_argument("maqueta"); p.add_argument("--dir", required=True); p.add_argument("--formato", default="ambos", **fmt)
     p = sub.add_parser("render", help="DIR/<9x16|4x5>/video.mp4 + DIR/efectos.json"); p.add_argument("maqueta"); p.add_argument("--dir", required=True); p.add_argument("--formato", default="ambos", **fmt)
     p.add_argument("--borrador", action="store_true", help="sin gates: un candidato para mirar, nunca para entregar")
-    p.add_argument("--paralelo", type=int, metavar="N", help="m578 (APAGADO por defecto): hasta N renders de HyperFrames a la vez (los formatos y los tramos; "
-                   "cada uno con --workers 1; máx. %d); el lote toma el turno de HyperFrames una vez. Sin él, $%s o 1 = en fila" % (PAR.MAXIMO, PAR.ENV))
+    p.add_argument("--paralelo", type=int, metavar="N", help="m578: hasta N renders de HyperFrames a la vez (los formatos y los tramos; "
+                   "cada uno con --workers 1; máx. %d); el lote toma el turno de HyperFrames una vez. Sin él, $%s o %d; 1 = en fila" % (PAR.MAXIMO, PAR.ENV, PAR.DEFECTO))
     p = sub.add_parser("catalogo", help="el vocabulario (piezas, eventos, objetos, mundos): legible, --registrar o --check")
     p.add_argument("--para", choices=["sesion", "realizador", "critico"], default="sesion", help="para quién (por defecto: %(default)s)")
     p.add_argument("--escala", choices=list(ESCALAS), help="solo lo de esa escala"); p.add_argument("--motor", choices=list(MOTORES), help="solo lo que dibuja ese motor")
@@ -3533,7 +3596,7 @@ def main():
     if getattr(a, "maqueta", None) and not os.path.isfile(a.maqueta):
         print("no existe %s" % a.maqueta, file=sys.stderr); return 2
     try:
-        return {"check": cmd_check, "cuadro": cmd_cuadro, "escena": cmd_escena, "proyecto": cmd_proyecto, "render": cmd_render, "pieza": cmd_pieza, "estilos": cmd_estilos, "sets": cmd_sets,
+        return {"check": cmd_check, "cuadro": cmd_cuadro, "medir": cmd_medir, "escena": cmd_escena, "proyecto": cmd_proyecto, "render": cmd_render, "pieza": cmd_pieza, "estilos": cmd_estilos, "sets": cmd_sets,
                 "prueba": cmd_prueba, "catalogo": cmd_catalogo}[a.cmd](a)
     except Falla as e:
         print("  FALLA %s %s" % e.args); return 1

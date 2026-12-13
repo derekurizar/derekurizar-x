@@ -1357,6 +1357,30 @@ window.__hf.buildReady["maqueta"] = (async () => {
         throw new Error(window.__maqError);
       }
     }
+    // MEDIR (2026-12-12; `maqueta3d.py medir`, `maqueta_modulo.py check`): con `_prueba.medir` la página no entrega cuadros.
+    // Dibuja cada segundo pedido tres veces y mide lo que tarda EL DIBUJO (sin arrancar el navegador ni capturar: lo que
+    // casi no cambia con la carga de la máquina), cuenta lo que hay en la escena (triángulos de las mallas con sus
+    // instancias, instancias, llamadas de dibujo de todas las pasadas) y lo devuelve por el camino de MAQ_ERROR: la
+    // carga «falla» con MAQ_INFO {json}. Un video no trae `_prueba`: nada cambia.
+    if (M._prueba.medir) {
+      const ts = (M._prueba.tiempos || []).length ? M._prueba.tiempos : [0], gl = renderer.getContext(), px = new Uint8Array(4), ms = [];
+      const fin = () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);   // espera a que el cuadro esté dibujado de verdad
+      renderAt(ts[0]); fin();
+      for (let v = 0; v < 3; v++) for (const t of ts) { const a = performance.now(); renderAt(t); fin(); ms.push(performance.now() - a); }
+      ms.sort((a, b) => a - b);
+      renderer.info.autoReset = false; renderer.info.reset(); renderAt(ts[ts.length - 1]); fin();
+      let tri = 0, inst = 0, mallas = 0;
+      scene.traverse((o) => {
+        if (!o.visible || !o.geometry || !(o.isMesh || o.isPoints || o.isLine)) return;
+        const g = o.geometry, n = o.isInstancedMesh ? o.count : 1, c = g.index ? g.index.count : (g.attributes.position ? g.attributes.position.count : 0);
+        mallas++; if (o.isInstancedMesh) inst += n; if (o.isMesh) tri += (c / 3) * n;
+      });
+      window.__maqError = "MAQ_INFO " + JSON.stringify({ ms_dibujo: +ms[Math.floor(ms.length / 2)].toFixed(2), ms_max: +ms[ms.length - 1].toFixed(2),
+        triangulos: Math.round(tri), instancias: inst, mallas, llamadas: renderer.info.render.calls, triangulos_pasadas: renderer.info.render.triangles,
+        geometrias: renderer.info.memory.geometries, texturas: renderer.info.memory.textures });
+      console.error(window.__maqError);
+      throw new Error(window.__maqError);
+    }
   }
   renderAt(0);
   const px = new Uint8Array(4), gl = renderer.getContext(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);   // termina el primer cuadro

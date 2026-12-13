@@ -8,8 +8,8 @@ Rápidas (sin render, < 5 s):
   2. Nadie lista tipos a mano: video3d.js, plano.js, las guías del director, del constructor, del realizador, del crítico 3D
      y del explica-editor no traen una lista de tipos del catálogo (un arreglo JS con ≥ 2 tipos, o una lista de ≥ 3 tipos
      con tilde invertida en una misma línea): todos leen `maqueta3d.py catalogo`.
-  3. video3d.js: para en elegir_gancho, devuelve cierres, usa agentRol/conReparacion/guia, lee el catálogo, ≤ 3
-     constructores a la vez; plano.js: la fase del constructor es opcional y acotada (una vez).
+  3. video3d.js: para en elegir_gancho, devuelve cierres, usa agentRol/conReparacion/guia, lee el catálogo, ≤ 5
+     constructores a la vez en fila continua; plano.js: la fase del constructor es opcional y acotada (una vez).
   4. Los dos agentes nuevos existen con su modelo y herramientas, y sus guías también.
   5. m585 · el director por modo: cada modo que piden video3d.js y express.js (guia('video3d-director', …)) tiene su archivo
      con su apartado «Herramientas» y su fila en el núcleo; ninguna directiva ni el agente mandan leer flujo-video3d.md
@@ -196,7 +196,9 @@ def workflows():
                      ("// <comun>", "bloque común"), ("storyboard", "storyboard")):
         ok(txt in v, "video3d.js: falta %s («%s»)" % (que, txt))
     m = re.search(r"\bCONSTRUCTORES_MAX = (\d+)", v)
-    ok(m and int(m.group(1)) <= 3, "video3d.js: CONSTRUCTORES_MAX ≤ 3")
+    ok(m and int(m.group(1)) <= 5, "video3d.js: CONSTRUCTORES_MAX ≤ 5 (usuario, 2026-12-12)")
+    ok("async function enFila(" in v and "await enFila(deEtapa, CONSTRUCTORES_MAX" in v and "deEtapa.slice(i, i + CONSTRUCTORES_MAX)" not in v,
+       "video3d.js: los constructores van en fila continua (enFila), no en tandas fijas")
     p = leer(".claude/workflows/plano.js")
     ok("maqueta-constructor" in p and "briefs" in p, "plano.js: la fase opcional del constructor (briefs del realizador)")
     ok(re.search(r"^const BRIEFS_MAX = [12]\b", p, re.M), "plano.js: BRIEFS_MAX (1–2) acota la fase del constructor")

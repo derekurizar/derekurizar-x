@@ -45,7 +45,7 @@ antes solo da las rutas, lo comprobado y la recomendación; las decisiones de la
    La sesión ya no escribe a mano la dirección, los ganchos, el guion ni el `maqueta.json`: el agente `video3d-director`
    escribe la **dirección visual por frase** (`direccion.json`: idea visual, criterio, escala `pais|ciudad|esquema`,
    estilo con razón y confianza, el verbo del catálogo que cuenta cada oración), un `maqueta-constructor` construye lo
-   que el catálogo no tiene (sus `briefs`, ≤ 3 a la vez; `scripts/maqueta_modulo.py check` → `registrar`), el director
+   que el catálogo no tiene (sus `briefs`, ≤ 5 a la vez; `scripts/maqueta_modulo.py check` → `registrar`), el director
    escribe los 5 ganchos (`ganchos --check --cuadros`), el `video-critico` recomienda uno, el director escribe el guion
    (`guion --check`, `storyboard`), el crítico en «Modo 3D» lo revisa (≤ 2 pasadas) y el director propone 5 cierres.
    Además: un verificador por mundo de cerca busca la **referencia visual** (cómo es ese lugar en la realidad) antes de

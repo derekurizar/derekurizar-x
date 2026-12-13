@@ -3611,8 +3611,8 @@ def cmd_render(a):
         import maqueta_huella as HU
         for x in HU.avisos(trabajo):
             print(x)
-    n = getattr(a, "paralelo", None)
-    if n and n > 1:   # m578 (apagado por defecto): los dos formatos y los tramos a la vez en UN lote (scripts/maqueta_paralelo.py)
+    n = M3.PAR.cuantos(getattr(a, "paralelo", None))   # m578: 2 por defecto desde el 2026-12-12; --paralelo 1 o MAQUETA_PARALELO=1 = en fila
+    if n > 1:   # los dos formatos y los tramos a la vez en UN lote (scripts/maqueta_paralelo.py)
         return subprocess.call([sys.executable, MAQUETA3D, "render", ruta, "--dir", os.path.join(trabajo, "render3d"), "--formato", a.formato, "--paralelo", str(n)])
     for f in formatos(a):
         rc = subprocess.call([sys.executable, MAQUETA3D, "render", ruta, "--dir", os.path.join(trabajo, "render3d"), "--formato", f])
@@ -5112,7 +5112,7 @@ def main():
         s.add_argument("--formato", default="ambos", choices=("9:16", "4:5", "ambos"))
         if nombre == "render":
             s.add_argument("--estimado", action="store_true")
-            s.add_argument("--paralelo", type=int, metavar="N", help="m578, APAGADO por defecto: hasta N renders de HyperFrames a la vez (los dos formatos y los "
+            s.add_argument("--paralelo", type=int, metavar="N", help="m578: hasta N renders de HyperFrames a la vez (los dos formatos y los "
                            "tramos, cada uno con --workers 1); sin él, en fila como siempre. Las medidas: referencias/flujo-video3d.md «Un render a la vez»")
         else:
             s.add_argument("--sin-portada", dest="sin_portada", action="store_true", help="no vuelve a dibujar salida/portada.png ni salida/portada_4x5.png")

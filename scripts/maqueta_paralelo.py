@@ -1,13 +1,15 @@
-"""maqueta_paralelo.py — el render de la maqueta 3D EN PARALELO (m578), APAGADO por defecto.
+"""maqueta_paralelo.py — el render de la maqueta 3D EN PARALELO (m578): 2 a la vez por defecto (usuario, 2026-12-12).
 
 La regla del usuario es «render con un solo proceso y uno a la vez» (CLAUDE.md, la mesa de archivo): con varios procesos
 de Chrome en UN render el video tiembla. Esto no la cambia: cada render de HyperFrames sigue con `--workers 1` (un solo
-Chrome, el que da cuadros quietos); lo que se abre, y solo si se pide, es que VARIOS de esos renders corran a la vez
-(los tramos de un video con varios mundos y los dos formatos) en vez de en fila.
+Chrome, el que da cuadros quietos); lo que se abre es que VARIOS de esos renders corran a la vez (los tramos de un video
+con varios mundos y los dos formatos) en vez de en fila. Nació apagado (2026-12-01); desde el 2026-12-12 el usuario lo
+dejó en 2 por defecto: el piloto dio la mitad del tiempo con los dos mp4 idénticos cuadro a cuadro.
 
     maqueta3d.py render MAQUETA --dir D --paralelo 3      (o MAQUETA_PARALELO=3; video3d.py render TRABAJO --paralelo 3)
 
-- `--paralelo 1` (o nada) = en fila, exactamente como siempre: ni un cuadro, ni un orden, ni un candado cambian.
+- Sin nada = `DEFECTO` (2). `--paralelo 1` (o `MAQUETA_PARALELO=1`) = en fila, exactamente como antes: ni un cuadro, ni
+  un orden, ni un candado cambian. Más de 2 solo si se pide (con 3, un tramo de mapa no sale idéntico: m633).
 - Con N > 1 el lote toma UNA vez el turno de HyperFrames (el mismo `render.lock` que usa `hyperframes render`: otra sesión
   que quiera renderizar espera a que el lote termine, como esperaba a un render suelto) y sus hijos corren con
   `HYPERFRAMES_RENDER_LOCK=off` (si no, se esperarían entre ellos). A lo más N renders de HyperFrames a la vez en todo el
@@ -25,19 +27,23 @@ import threading
 import time
 
 ENV = "MAQUETA_PARALELO"
+DEFECTO = 2                # usuario, 2026-12-12: 2 a la vez sin pedirlo; 1 = en fila
 MAXIMO = 4                 # más de 4 Chrome con WebGL a la vez no rinde más en la Mac de 14 núcleos (y aprieta la memoria)
 ENV_CANDADO = "HYPERFRAMES_RENDER_LOCK"
 _SEM = {"s": None, "n": 1}
 
 
 def cuantos(valor=None):
-    """Cuántos renders de HyperFrames a la vez: `valor` (--paralelo) o $MAQUETA_PARALELO; 1 = en fila (por defecto)."""
+    """Cuántos renders de HyperFrames a la vez: `valor` (--paralelo) o $MAQUETA_PARALELO; sin ninguno (o con algo que no
+    es un número), DEFECTO; 1 (o menos) = en fila."""
     if valor is None:
-        valor = os.environ.get(ENV, "1")
+        valor = os.environ.get(ENV)
+    if valor is None or str(valor).strip() == "":
+        return DEFECTO
     try:
         n = int(valor)
     except (TypeError, ValueError):
-        n = 1
+        return DEFECTO
     return max(1, min(MAXIMO, n))
 
 

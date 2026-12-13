@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """El render y los cuadros de la maqueta 3D sin esperas de más (m578, m580, m581), sin navegador ni Blender (≈ 20 s):
 
-  paralelo    m578 · maqueta_paralelo: 1 por defecto (y con basura), $MAQUETA_PARALELO, tope MAXIMO; en_lote en fila se
+  paralelo    m578 · maqueta_paralelo: DEFECTO (2) sin nada y con basura, 1 con 0 o 1, $MAQUETA_PARALELO, tope MAXIMO; en_lote en fila se
               detiene en la primera falla y a la vez corre de verdad junto (y una falla cancela lo que no empezó); `hueco`
               no deja más de N; el turno de HyperFrames: libre se toma, con un dueño vivo espera (negativo: con límite,
               None), con un dueño muerto se retira, y se suelta; el lote apaga el candado en los hijos y lo devuelve
   render      `maqueta3d.py render --paralelo 2` (con un grabador de mentira) graba los 3 tramos de los dos formatos y
-              deja los mismos archivos que en fila; sin --paralelo el orden es el de siempre
+              deja los mismos archivos que en fila; con --paralelo 1 el orden es el de siempre; sin nada, 2 a la vez
   placa       m580 · la placa de un tramo de Blender se adelanta (un Blender de mentira): ya está en la caché cuando le toca a
               su tramo, que va al final; con MAQUETA_PLACA_ANTES=0, no (negativo). (El «tramo que es su placa» se probó y
               se descartó: en dos pasadas el pase del tramo también dibuja los titulares; referencias/flujo-video3d.md)
@@ -162,7 +162,11 @@ def con_blender(m, n=1, sin_marcas=False):
 # ---------------------------------------------------------------- m578
 def prueba_paralelo():
     with entorno(MAQUETA_PARALELO=None):
-        ok(PAR.cuantos() == 1 and PAR.cuantos("basura") == 1 and PAR.cuantos(0) == 1, "paralelo: por defecto (y con basura o 0) debía ser 1, en fila")
+        ok(PAR.DEFECTO == 2 and PAR.cuantos() == 2 and PAR.cuantos("basura") == 2 and PAR.cuantos("") == 2,
+           "paralelo: sin nada (y con basura) debía ser DEFECTO = 2 (usuario, 2026-12-12)")
+        ok(PAR.cuantos(0) == 1 and PAR.cuantos(1) == 1 and PAR.cuantos("1") == 1, "paralelo: con 0 o 1 debía ser 1, en fila")
+    with entorno(MAQUETA_PARALELO="1"):
+        ok(PAR.cuantos() == 1, "paralelo: $MAQUETA_PARALELO=1 debía dejarlo en fila")
     with entorno(MAQUETA_PARALELO="3"):
         ok(PAR.cuantos() == 3 and PAR.cuantos(2) == 2, "paralelo: $MAQUETA_PARALELO=3 debía dar 3 y --paralelo 2 mandar sobre él")
     ok(PAR.cuantos(99) == PAR.MAXIMO, "paralelo: el tope es MAXIMO (%d)" % PAR.MAXIMO)
@@ -219,9 +223,13 @@ def prueba_render():
     with entorno(HYPERFRAMES_CACHE_DIR=TMP, MAQUETA_PARALELO=None):
         ruta = guardar(m, "fila")
         with grabando() as g:
-            rc, dicho = render(ruta, os.path.join(TMP, "fila", "render3d"), "ambos")
+            rc, dicho = render(ruta, os.path.join(TMP, "fila", "render3d"), "ambos", paralelo=1)
         ok(rc == 0 and g.lista("9:16") == ["tramo 1", "tramo 2", "tramo 3", "capa"] and g.lista("4:5") == ["tramo 1", "tramo 2", "tramo 3", "capa"]
-           and g.max_vivos == 1 and "paralelo (m578)" not in dicho, "render: sin --paralelo, en fila y en el orden de siempre: %s · a la vez %d" % (g.lista(), g.max_vivos))
+           and g.max_vivos == 1 and "paralelo (m578)" not in dicho, "render: con --paralelo 1, en fila y en el orden de siempre: %s · a la vez %d" % (g.lista(), g.max_vivos))
+        ruta = guardar(m, "defecto")
+        with grabando(espera=0.3) as g:
+            rc, dicho = render(ruta, os.path.join(TMP, "defecto", "render3d"), "ambos")
+        ok(rc == 0 and g.max_vivos >= 2 and "hasta 2 renders" in dicho, "render: sin --paralelo debían ir 2 a la vez (el defecto): a la vez %d · %s" % (g.max_vivos, dicho[-200:]))
         ruta = guardar(m, "par")
         with grabando(espera=0.3) as g:
             rc, dicho = render(ruta, os.path.join(TMP, "par", "render3d"), "ambos", paralelo=2)

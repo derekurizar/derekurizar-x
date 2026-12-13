@@ -144,7 +144,7 @@ Desde el 2026-11-15 la dirección, los ganchos, el guion y el `maqueta.json` no 
 | Fase | Quién | Qué deja |
 |---|---|---|
 | Dirección | `video3d-director` (opus; `referencias/roles/video3d-director.md` es su núcleo y `referencias/roles/video3d-director/` trae un archivo por modo) | `direccion.json`: idea visual, criterio (`lugar` o `mecanismo`), escala (`pais`, `ciudad`, `esquema`), estilo con `razon` y `confianza`, mundo, borrador y **la dirección por frase**: para cada oración, el verbo visual del catálogo que la cuenta; `briefs[]` con lo que falta |
-| Constructor | `maqueta-constructor` (opus; `referencias/roles/maqueta-constructor.md`), uno por brief, ≤ 3 a la vez | un módulo nuevo del vocabulario (`video/maqueta/<clase>/<tipo>.js` + ficha), probado con `scripts/maqueta_modulo.py check` (lint, pureza, hojas de día y de noche con la cámara que encuadra el ejemplo a su `distancia_m`; `--estilo`, `--hora`, `--mira lon,lat`; `necesita` en la ficha suma piezas al ejemplo; borra de `sesiones/_modulos/<tipo>/` solo lo suyo) y registrado (`registrar` reusa el check que pasó con los mismos archivos); o «ya existía» |
+| Constructor | `maqueta-constructor` (opus; `referencias/roles/maqueta-constructor.md`), uno por brief, ≤ 5 a la vez en fila continua (al terminar uno entra el siguiente) | un módulo nuevo del vocabulario (`video/maqueta/<clase>/<tipo>.js` + ficha), probado con `scripts/maqueta_modulo.py check` (lint, pureza, hojas de día y de noche con la cámara que encuadra el ejemplo a su `distancia_m`; `--estilo`, `--hora`, `--mira lon,lat`; `necesita` en la ficha suma piezas al ejemplo; borra de `sesiones/_modulos/<tipo>/` solo lo suyo) y registrado (`registrar` reusa el check que pasó con los mismos archivos); o «ya existía» |
 | — | el usuario | el estilo, si la confianza es baja (`elegir_estilo`, cuadros en `estilos/<id>/`) |
 | Ganchos | el director (el único que tiene el estilo, el mundo y el catálogo: más simple que darle a `video-gancho` un modo 3D) | `ganchos.json` + hojas (`ganchos --check --cuadros`) |
 | Selección | `video-critico` (selección del gancho 3D) | `seleccion.json`; luego **el usuario elige** (`elegir_gancho`) |
@@ -835,7 +835,14 @@ duración por formato en three.js (una parte de 5 min, ≈ 9–11 min por format
   (lo mismo en tular-3, orilla-hoy-4 y drenaje-hoy-5 en 9:16). No hay nada que cachear en la placa de cierre ni en el
   resaltar de lagos. Desde entonces el render informa la espera aparte («más N s esperando el render de otra sesión») y
   la espera no cuenta para el límite. Para medir un tramo, mira «rendered in … · capture …» al final de su `render.log`.
-- **Render en paralelo (m578, APAGADO por defecto; lo enciende el usuario):** `video3d.py render <TRABAJO> --paralelo N` (o
+- **Lo que cuesta es capturar, no dibujar (medido el 2026-12-12, `maqueta3d.py medir`):** dibujar un cuadro tarda 1–10 ms
+  en los mundos entregados (el Periférico, con 7.6 millones de triángulos y 31,725 instancias, 7 ms; el campo de
+  barriletes, con 718 llamadas de dibujo, 9 ms), y el render gasta ≈ 55–70 ms por cuadro, casi todo en la captura de
+  HyperFrames (un Chrome usa ≈ 2 de los 14 núcleos; la captura rápida no se activa con WebGL). Por eso el render casi no
+  cambia con el detalle, no hay tope de triángulos para el constructor y lo que acelera el render es grabar varios tramos
+  a la vez, no aligerar los mundos.
+- **Render en paralelo (m578; 2 a la vez por defecto desde el 2026-12-12, decisión del usuario; `--paralelo 1` o
+  `MAQUETA_PARALELO=1` = en fila):** `video3d.py render <TRABAJO> --paralelo N` (o
   `maqueta3d.py render … --paralelo N`, `MAQUETA_PARALELO=N`; máx. 4) corre a la vez los dos formatos y los tramos, a lo
   más N renders de HyperFrames, cada uno con `--workers 1` (la regla «un solo proceso» sigue: un Chrome por render). El
   lote toma UNA vez el turno de HyperFrames (su `render.lock`: otra sesión espera al lote entero) y sus hijos corren con
@@ -844,7 +851,12 @@ duración por formato en three.js (una parte de 5 min, ≈ 9–11 min por format
   `--paralelo 2` 118 s (los dos mp4 idénticos cuadro a cuadro), `--paralelo 3` 93 s (4:5 idéntico; en 9:16 un tramo
   de mapa salió con 125 cuadros distintos, PSNR medio 61 dB y mínimo 52 dB, en las dos corridas). Con un tramo de
   Blender (fixture de 15 s): en fila 291 s, `--paralelo 3` 239 s, con los tramos three.js a 49–67 dB (mínimo) del de
-  fila. En fila, dos corridas dan el mismo video bit a bit. El vigía no mató ningún proceso: el mayor hueco sin cuadro
+  fila. En fila, dos corridas dan el mismo video bit a bit. **Piloto a 4 (2026-12-12, mismo video):** en fila 239 s, con 2 (el
+  defecto) 126 s y los dos mp4 idénticos cuadro a cuadro, con 4 87 s (2.7 veces más rápido, ≈ 8 núcleos ocupados) pero 440
+  de 1,586 cuadros del 9:16 y 407 del 4:5 salen distintos (PSNR mínimo 47 dB): la diferencia aparece mientras vive una
+  tarjeta de la capa de texto (una marca, una cifra), sube con su entrada y se queda fija; no parpadea ni se ve, pero ya
+  no es idéntico (m633: es el rasterizado de la capa 2D bajo carga, no el WebGL). Por eso el defecto es 2 y 4 queda a
+  pedido. Partir los tramos largos no se hizo: con 2 a la vez el tramo largo no es el tope, solo lo sería con 4. El vigía no mató ningún proceso: el mayor hueco sin cuadro
   nuevo fue 0.3–0.5 s (umbral 90 s; cada `render.log` lo dice). Lectura: con 3 a la vez, la carga mueve unos píxeles (no
   se ve, pero ya no es «idéntico»); con 2, la mitad del tiempo y sin diferencias medidas. Si se enciende, `--paralelo 2`.
 - **La placa de Blender adelantada (m580, siempre):** la placa de cada tramo de Blender que falte se manda a la caché en

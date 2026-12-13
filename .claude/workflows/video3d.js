@@ -28,7 +28,7 @@ const ESCENAS_MIN = 4, ESCENAS_MAX = 9
 const GANCHO_VOZ_S = 6.0
 const DURACION_MIN_S = 20, DURACION_MAX_S = 180
 const DURACION_MAX_PARTE_S = 180   // 2026-12-08: una parte de serie 3D no va a YouTube y llega a 3 min (Instagram) (W15: video3d.py)
-const CANDIDATOS = 5, CIERRES_N = 5, BRIEFS_MAX = 12, BRIEFS_POR_MUNDO = 3, CONSTRUCTORES_MAX = 3   // encargos al constructor: ≤ 3 por mundo, ≤ 12 por video, 3 a la vez
+const CANDIDATOS = 5, CIERRES_N = 5, BRIEFS_MAX = 12, BRIEFS_POR_MUNDO = 3, CONSTRUCTORES_MAX = 5   // encargos al constructor: ≤ 3 por mundo, ≤ 12 por video, 5 a la vez en fila continua (usuario, 2026-12-12)
 const BRIEFS_CORRECCION = 2   // lo que la corrección de un retoque puede pedir al constructor
 const TANDA_MUNDOS = 3, TANDA_DESDE = 5   // retoque: con 5 o más mundos de cerca, el director trabaja de 3 en 3 (una pasada con 7 llegó a 325 K de contexto)
 const VERIFICADORES_MAX = 3, PUNTAJE_ESCENA_MIN = 3, PUNTAJE_DETALLE_MIN = 4   // detalle: usuario, 2026-12-11 («más detalles a las escenas»)
@@ -300,6 +300,15 @@ const director = (modo) => `Eres el DIRECTOR de /video-3d: ${GUIA_DIRECTOR[modo]
   `Insumo, UNA vez y guardado: mkdir -p ${trabajo}/_tmp && python3 scripts/video3d.py digesto ${trabajo} --para director --modo ${DIGESTO_DIRECTOR[modo]} > ${digestoTmp(modo)} y léelo con Read (trae lo de este paso: las cifras y, del catálogo, la ficha completa de lo que el trabajo ya usa). La ficha entera de otro tipo: python3 scripts/video3d.py digesto ${trabajo} --ficha <tipo> [<tipo>…] (todos en una llamada); un lugar: … --lugares <set> [filtro]. Nunca inventes un tipo: lo que falte va en briefs. `
 
 // ── Constructor: un maqueta-constructor por brief, ≤ CONSTRUCTORES_MAX a la vez ─────────────────────────────────────
+// FILA CONTINUA (2026-12-12): a lo más n a la vez y, al terminar uno, entra el siguiente (antes eran tandas fijas de 3 y
+// cada tanda esperaba a su constructor más lento). El resultado conserva el orden de `items`.
+async function enFila(items, n, fn) {
+  const out = new Array(items.length)
+  let i = 0
+  const obrero = async () => { while (i < items.length) { const k = i++; out[k] = await fn(items[k], k) } }
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, obrero))
+  return out
+}
 const resumenConstruidos = (hs) => hs.filter((r) => r.check === 'ok' && (r.registrado || r.reutilizado))
   .map((r) => `${r.brief} → tipo «${r.tipo}» (${r.clase}${r.reutilizado ? ', ya existía' : ', nuevo'}; ejemplo: ${JSON.stringify(r.ejemplo || {})})`).join('; ')
 const construidos = []
@@ -342,9 +351,7 @@ async function construir(briefs, etapa, referencia) {
     .catch((e) => { avisar(`AVISO: el constructor del brief ${g.briefs.map((b) => b.id).join('+')} no terminó (${String(e.message).split('\n')[0]}).`); return { brief: g.briefs.map((b) => b.id).join('+'), check: 'falla', registrado: false, reutilizado: false, fallas: ['no terminó'] } })
   for (const [n, deEtapa] of etapas.entries()) {
     const yaHechos = n ? resumenConstruidos(hechos) : ''
-    for (let i = 0; i < deEtapa.length; i += CONSTRUCTORES_MAX) {
-      hechos.push(...await Promise.all(deEtapa.slice(i, i + CONSTRUCTORES_MAX).map((g) => encargo(g, yaHechos))))
-    }
+    hechos.push(...await enFila(deEtapa, CONSTRUCTORES_MAX, (g) => encargo(g, yaHechos)))
   }
   for (const r of hechos) {
     if (r.check !== 'ok' || !(r.registrado || r.reutilizado)) avisar(`AVISO: brief ${r.brief}: no quedó un tipo usable (${(r.fallas || []).join('; ') || r.check}); el director cuenta esa frase con lo que hay.`)
