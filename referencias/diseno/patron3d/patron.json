@@ -1,0 +1,140 @@
+{
+ "version": 1,
+ "_comentario": "Los videos 3D que el usuario eligió como vara de calidad. Lo escribe solo scripts/video3d_tiras.py --patron.",
+ "videos": [
+  {
+   "entrega": "2026-11-16-volcanes-en-fila",
+   "por_que": "Elegido por el usuario el 2026-12-12 como vara de calidad de lo 3D (detalle de los objetos, movimiento y que se vea qué se explica)",
+   "escalas": [
+    "esquema",
+    "pais"
+   ],
+   "duracion_s": 83.6333,
+   "tiras": [
+    {
+     "archivo": "referencias/diseno/patron3d/2026-11-16-volcanes-en-fila/tira_01.jpg",
+     "desde": 0.0,
+     "hasta": 4.05,
+     "que": [
+      "0.0 s evento cumbres (frente)"
+     ]
+    },
+    {
+     "archivo": "referencias/diseno/patron3d/2026-11-16-volcanes-en-fila/tira_02.jpg",
+     "desde": 14.25,
+     "hasta": 18.3,
+     "que": [
+      "14.5 s marca «Fuego»",
+      "14.7 s evento resaltar",
+      "15.6 s marca «Pacaya»",
+      "15.8 s evento resaltar"
+     ]
+    },
+    {
+     "archivo": "referencias/diseno/patron3d/2026-11-16-volcanes-en-fila/tira_03.jpg",
+     "desde": 33.12,
+     "hasta": 37.17,
+     "que": [
+      "33.4 s evento resaltar (fosa)",
+      "35.6 s cambio de mundo → corte-2 (fundido)"
+     ]
+    },
+    {
+     "archivo": "referencias/diseno/patron3d/2026-11-16-volcanes-en-fila/tira_04.jpg",
+     "desde": 48.98,
+     "hasta": 53.03,
+     "que": [
+      "49.2 s marca «Volcán»",
+      "50.7 s evento resaltar (corte)"
+     ]
+    },
+    {
+     "archivo": "referencias/diseno/patron3d/2026-11-16-volcanes-en-fila/tira_05.jpg",
+     "desde": 64.18,
+     "hasta": 68.23,
+     "que": [
+      "64.4 s marca «Ipala»",
+      "64.7 s evento cumbres (trasarco)",
+      "65.3 s marca «Suchitán»",
+      "65.5 s evento cumbres (trasarco)"
+     ]
+    },
+    {
+     "archivo": "referencias/diseno/patron3d/2026-11-16-volcanes-en-fila/tira_06.jpg",
+     "desde": 75.52,
+     "hasta": 79.57,
+     "que": [
+      "75.8 s cambio de mundo → fila-4 (fundido)",
+      "75.8 s evento cumbres (frente)",
+      "78.5 s evento resaltar (fosa)"
+     ]
+    }
+   ]
+  },
+  {
+   "entrega": "2026-12-04-atitlan-la-caldera",
+   "por_que": "Elegido por el usuario el 2026-12-12 como vara de calidad de lo 3D (detalle de los objetos, movimiento y que se vea qué se explica)",
+   "escalas": [
+    "esquema"
+   ],
+   "duracion_s": 82.4333,
+   "tiras": [
+    {
+     "archivo": "referencias/diseno/patron3d/2026-12-04-atitlan-la-caldera/tira_01.jpg",
+     "desde": 0.0,
+     "hasta": 3.0,
+     "que": [
+      "0.0 s evento fase (caldera)",
+      "0.0 s evento resaltar",
+      "0.0 s evento resaltar",
+      "0.5 s marca «Río»"
+     ]
+    },
+    {
+     "archivo": "referencias/diseno/patron3d/2026-12-04-atitlan-la-caldera/tira_02.jpg",
+     "desde": 11.05,
+     "hasta": 14.05,
+     "que": [
+      "11.3 s marca «El volcán»",
+      "11.5 s evento fase (caldera)",
+      "13.3 s evento fase (caldera)"
+     ]
+    },
+    {
+     "archivo": "referencias/diseno/patron3d/2026-12-04-atitlan-la-caldera/tira_03.jpg",
+     "desde": 34.32,
+     "hasta": 37.32,
+     "que": [
+      "34.6 s evento fase (caldera)"
+     ]
+    },
+    {
+     "archivo": "referencias/diseno/patron3d/2026-12-04-atitlan-la-caldera/tira_04.jpg",
+     "desde": 46.82,
+     "hasta": 49.82,
+     "que": [
+      "47.1 s marca «Piso viejo»",
+      "47.3 s evento fase (caldera)"
+     ]
+    },
+    {
+     "archivo": "referencias/diseno/patron3d/2026-12-04-atitlan-la-caldera/tira_05.jpg",
+     "desde": 63.58,
+     "hasta": 66.58,
+     "que": [
+      "63.8 s cambio de mundo → orilla-2 (fundido)",
+      "64.2 s marca «Orilla del lago»"
+     ]
+    },
+    {
+     "archivo": "referencias/diseno/patron3d/2026-12-04-atitlan-la-caldera/tira_06.jpg",
+     "desde": 73.92,
+     "hasta": 76.92,
+     "que": [
+      "74.2 s marca «Nivel de hoy»"
+     ]
+    }
+   ]
+  }
+ ]
+}

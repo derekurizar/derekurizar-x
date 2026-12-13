@@ -9853,6 +9853,17 @@
       "problema": "Corte, despiece y rayos X no se pueden aplicar a cualquier pieza: unos 135 módulos traen su propio sombreado y un plano de corte del núcleo no los alcanza.",
       "propuesta": "Queda como regla del constructor (fases `abrir`, `despiece`, `rayosx` en cada pieza de mecanismo); un corte genérico pediría pasar esos sombreados por GLSL_COMUN.",
       "estado": "pendiente"
+    },
+    {
+      "id": "m912",
+      "fecha": "2026-12-13",
+      "flujo": "video3d",
+      "pieza": "estándar 3D: batería completa en main (2026-12-13)",
+      "area": "maqueta",
+      "archivo": "sesiones/_fixture_express/verificacion_nx.json",
+      "problema": "make express-fixture falla en NX1 y NX2 (14 fallas): cada fuente de la maqueta apunta a sesiones/video3d-alerta-ms13-bares-capital/fuentes/*.txt, una carpeta de sesión que está fuera de git y ya no existe; la prueba solo pasa en la máquina y el día en que esa sesión sigue en disco, y falla en cualquier árbol aparte",
+      "propuesta": "guardar las citas de la maqueta dentro de sesiones/_fixture_express/fuentes/ (en git, como las demás maquetas _fixture*) y apuntar ahí los `archivo` de verificacion_nx.json; scripts/pruebas/entregados_estables.py ya tiene la regla «nada apunta a sesiones/» para lo entregado: aplicarla también a las maquetas",
+      "estado": "pendiente"
     }
   ]
 }

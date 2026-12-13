@@ -331,6 +331,10 @@ def prueba_tanda(render):
         os.environ.pop("MAQUETA_MODULO_EN_FILA", None)
         R = json.loads(json.dumps(R).replace(nombre, "X"))
         R.pop("s_por_cuadro", None)
+        # el peso trae tiempo de reloj (`ms_dibujo` y lo que termine en _ms): lo del módulo (triángulos, instancias, llamadas) sí se compara
+        if isinstance(R.get("peso"), dict):
+            R["peso"] = {k: v for k, v in R["peso"].items() if not (k.startswith("ms") or k.endswith("_ms"))}
+        R["avisos"] = [a for a in R.get("avisos") or [] if " ms" not in a and "por cuadro" not in a]
         return rc, R, time.time() - t0
     rc_p, R_p, s_p = check("paralelo", False)
     rc_f, R_f, s_f = check("en-fila", True)
