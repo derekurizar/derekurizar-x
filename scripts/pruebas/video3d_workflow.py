@@ -12,7 +12,7 @@ que depende la caché al reanudar (posicional por directiva y opciones).
   reintento (m589)  una fase que agota sus reparaciones falla con «REANUDAR» y los args ya armados; con ellos solo cambia
                     la directiva de esa fase (lo anterior, igual); negativos: reintento sin etiqueta, etiqueta que no toca
                     nada (aviso); faltan_datos fuera del primer guion se reanuda con un reintento, no con otro args.datos
-  3C14 (m615)       el esquema de la crítica admite 3C14 y rechaza 3C15; el crítico recibe `video3d.py efectos` y la hoja 4:5
+  3C14 (m615)       el esquema de la crítica admite 3C14 (y 3C15, m922) y rechaza 3C16; el crítico recibe `video3d.py efectos` y la hoja 4:5
   capas (m594)      con el estilo plano, elegir_gancho trae `capas_plano` y el marcador en reanudar.pistas
   por modo (m585)   cada directiva del director nombra SOLO los archivos de su modo y pide el digesto de ese modo; ninguna manda
                     leer flujo-video3d.md; la saga llega por args.modo como guía (no como pedido del usuario); el crítico pide
@@ -219,7 +219,7 @@ def main():
         {"nombre": "reintento-sin-etiqueta", "archivo": "video3d.js", "args": dict(A3D, reintento=1), "respuestas": R3D},
         {"nombre": "reintento-que-no-toca", "archivo": "video3d.js", "args": dict(A3D, gancho="g2", reintento=2, reintento_en="no-existe"), "respuestas": R3D},
         {"nombre": "reintento-por-fase", "archivo": "video3d.js", "args": dict(A3D, gancho="g2", reintento=1, reintento_en="Crítica"), "respuestas": R3D},
-        {"nombre": "3c15", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"), "respuestas": dict(R3D, **{"critica-1": critica("3C15")})},
+        {"nombre": "3c16", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"), "respuestas": dict(R3D, **{"critica-1": critica("3C16")})},
         {"nombre": "faltan-guion", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"),
          "respuestas": dict(R3D, guion=dict(GUION_MAL, faltan_datos=["1541 · escena 2"]))},
         {"nombre": "faltan-antes-voz", "archivo": "video3d.js", "args": dict(A3D, gancho="g2", cierre="c3"),
@@ -317,8 +317,9 @@ def main():
     ok(ver("enriquecer-falla") == "elegir_cierre" and lab("enriquecer-falla").count("enriquecer") == 2 and "cierres" in lab("enriquecer-falla"),
        "Enriquecer (negativo): si el gate no queda en 0 tras una reparación, el video sigue con el guion aprobado: %s · %s" % (ver("enriquecer-falla"), lab("enriquecer-falla")))
 
-    # 3C15 no existe: el esquema lo rechaza
-    ok("ESQUEMA" in (R["3c15"].get("error") or "") and "3C15" in R["3c15"]["error"], "el esquema de la crítica rechaza la regla 3C15: %s" % (R["3c15"].get("error") or R["3c15"].get("retorno", {}).get("veredicto")))
+    # 3C16 no existe: el esquema lo rechaza (3C15, el segundo golpe de la voz, sí: m922)
+    ok("ESQUEMA" in (R["3c16"].get("error") or "") and "3C16" in R["3c16"]["error"], "el esquema de la crítica rechaza la regla 3C16: %s" % (R["3c16"].get("error") or R["3c16"].get("retorno", {}).get("veredicto")))
+    ok("EL SEGUNDO GOLPE DE LA VOZ (3C15" in crit, "m922: la directiva del crítico pide la regla 3C15 (el segundo golpe de la voz)")
 
     # reintento · la fase rechazada dice cómo forzarla
     f = R["guion-rechazado"]

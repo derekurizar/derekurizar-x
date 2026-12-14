@@ -9,6 +9,11 @@ de cada mundo). Aquí escribes la narración y la repartes en escenas que el mot
 2. **La narración de corrido primero** (≈ 15.5 caracteres por segundo con las cifras en palabras: 45 s ≈ 700
    caracteres; el objetivo está en el digesto), como una sola voz, empezando por la voz del gancho tal cual; va en
    `guion.narracion`. La voz nombra el hecho («el terremoto»), no solo sus piezas.
+   **El segundo golpe de la voz** (m922, 3C15 del crítico): la oración que sigue al gancho (en una parte 1, la que
+   sigue al temario) abre una pregunta o un contraste que el gancho dejó abierto, nunca un dato más del mismo tema
+   («Entonces, ¿adónde se va el agua?» o «Ahí, el 21.6 %; en el país entero, el 56 %», no «Unos 35 huevos en cada
+   hueco»), y no contesta todavía la pregunta del gancho (P7). Escribe dos versiones (una con pregunta, otra con
+   contraste), deja la mejor en la narración y la otra en `guion.segundo_golpe_alt`.
 3. Actualiza `direccion.json → frases` con la narración final (una entrada por oración: frase, verbo, qué se ve).
 4. Reparte la narración en las escenas que necesite (4 como mínimo; ≈ una cada 7 s del objetivo como tope) **sin cambiar
    una palabra**, cada una en su mundo (`mundo: <id>`; la primera escena de cada cambio puede llevar `transicion` y

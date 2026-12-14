@@ -21,6 +21,7 @@ no vuelve a buscar una fila de menos de 30 días: la actualiza o añade filas nu
 | Series por partes (`--por parte`) | Sin datos firmes sobre la caída entre partes. Se recomienda una parte por día en días seguidos, lista de reproducción nativa y publicar la parte 2 como respuesta en video a un comentario de la parte 1; los porcentajes que circulan no tienen fuente | C | [hilo de Jeff Bullas](https://www.jeffbullas.com/thread/how-do-you-effectively-plan-and-launch-a-multi-part-video-series-on-tiktok/), [influencers-time](https://www.influencers-time.com/serialized-creator-content-scripting-series-that-earn-repeat/) · 2026-12-11 |
 | Facebook Reels (AN6, AN10) | Meta dice que su sistema predice cuánto tiempo se va a ver un reel, si se verá completo, si se le dará me gusta y si se compartirá por WhatsApp o Messenger; entre las señales están cuántas veces otros lo vieron completo, cuántas lo saltaron, su duración y si es contenido original. No dice nada de volver a subir el mismo video | A | [Meta, centro de transparencia](https://transparency.meta.com/features/explaining-ranking/fb-reels/) (actualizada el 19-jun-2026) · 2026-12-11 |
 | Facebook, contenido repetido (AN6) | Guías de terceros dicen que las resubidas y los duplicados pierden alcance; Meta no lo confirma en su página | C | [socialpilot](https://www.socialpilot.co/blog/facebook-algorithms-change), [metricool](https://metricool.com/facebook-algorithm/) · 2026-12-11 |
+| Caída tras una racha viral · «Parte 2» en el feed | Ninguna fuente de plataforma explica la caída después de un viral ni trata las partes de una serie de forma distinta. Lo que se repite: el feed vuelve a probar cada video con un lote nuevo; la retención de los primeros segundos decide; un viral trae público fuera del tema habitual y los siguientes videos se prueban con él; un shadowban de verdad es raro y se ve como caída pareja en todo. Sobre una «parte 2» que abre sin contexto: nada medido, solo la inferencia de que pierde a quien no vio la 1 | C | [Buffer](https://buffer.com/resources//tiktok-algorithm/), [relevantaudience](https://www.relevantaudience.com/tiktok-ads/tiktok-algorithm-for-you-feed/), [nerdtechy](https://nerdtechy.com/why-did-my-tiktok-views-suddenly-drop), [smashballoon](https://smashballoon.com/why-your-tiktok-views-look-random/) · 2026-12-13 |
 | Contexto de TikTok en 2026 | Dos informes dan una caída general de vistas o impresiones en 2026 (−31 % y −48 %): las cifras no coinciden, pero una baja pareja de vistas no es por fuerza un problema del canal | C | [Tubefilter](https://tubefilter.com/2026/12/02/impressions-fell-48-on-tiktok-in-2026-it-still-beat-out-every-other-platform/) · 2026-12-11 |
 
 ## Lo que mide el propio canal (2026-11-03, 21 piezas)
@@ -51,3 +52,14 @@ no vuelve a buscar una fila de menos de 30 días: la actualiza o añade filas nu
   ≈ 200 a seis publicaciones de 22,000–92,000 vistas desde el 6 de diciembre; YouTube Shorts, mediana de 94 vistas; el
   largo de La Línea, 49,050 vistas con 5.0 % de clics en la miniatura y 6:07 de duración media (los otros dos largos,
   239 y 87).
+
+## Lo que mide el propio canal (2026-12-13, la caída desde el 9 de diciembre)
+
+- TikTok, 54 piezas con curva desde el 21-nov: antes del 9-dic (n = 42) vistas medianas 28,000, retención 83 % a 1 s,
+  60 % a 3 s, 39 % a 10 s, 22 % visto, 6.5 % completado, 4.4 compartidos por 1,000; desde el 9-dic (n = 12) 1,094 vistas,
+  82 % · 56 % · 30 % · 18 % · 3.4 % · 1.2. El primer segundo no cambió: la fuga está entre los 3 y los 10 s.
+- Siete de las doce recientes duran 128–170 s y seis son partes de dos series de 3 (presupuesto y tradiciones), todas
+  con ≈ 1,000 vistas; la serie de la capital (mismo sello y temario, una sola historia) tuvo 12,000–93,000.
+- Facebook: el mismo video de Kaminaljuyú, 572 vistas en la primera subida (5-dic) y 58,198 en la segunda (10-dic). Las
+  piezas ya probadas en TikTok rinden en Facebook; las nuevas quedan en 350–1,100 en sus primeros dos días, que era la
+  base de los 3D nuevos antes de la racha del 6 al 8 de diciembre (516–881).

@@ -608,6 +608,17 @@
           "views_3s": 218.0,
           "views_1m": 127.0,
           "distribucion": -14.2
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 516.0,
+          "likes": 26.0,
+          "comments": 1.0,
+          "follows": 4.0,
+          "avg_s": 43.0,
+          "views_3s": 266.0,
+          "views_1m": 152.0,
+          "distribucion": -13.9
         }
       ]
     },
@@ -637,6 +648,17 @@
           "views_3s": 279.0,
           "views_1m": 157.0,
           "distribucion": -10.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 572.0,
+          "likes": 31.0,
+          "comments": 2.0,
+          "follows": 3.0,
+          "avg_s": 42.0,
+          "views_3s": 315.0,
+          "views_1m": 177.0,
+          "distribucion": -10.9
         }
       ]
     },
@@ -666,6 +688,17 @@
           "views_3s": 420.0,
           "views_1m": 245.0,
           "distribucion": -7.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 881.0,
+          "likes": 58.0,
+          "comments": 0.0,
+          "follows": 1.0,
+          "avg_s": 46.0,
+          "views_3s": 505.0,
+          "views_1m": 302.0,
+          "distribucion": -6.5
         }
       ]
     },
@@ -695,6 +728,17 @@
           "views_3s": 3376.0,
           "views_1m": 0.0,
           "distribucion": -1.5
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 7582.0,
+          "likes": 217.0,
+          "comments": 2.0,
+          "follows": 28.0,
+          "avg_s": 13.0,
+          "views_3s": 3432.0,
+          "views_1m": 0.0,
+          "distribucion": -1.9
         }
       ]
     },
@@ -724,6 +768,17 @@
           "views_3s": 32442.0,
           "views_1m": 10657.0,
           "distribucion": 4.7
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 57686.0,
+          "likes": 2734.0,
+          "comments": 32.0,
+          "follows": 281.0,
+          "avg_s": 31.0,
+          "views_3s": 34455.0,
+          "views_1m": 11177.0,
+          "distribucion": 3.9
         }
       ]
     },
@@ -753,6 +808,17 @@
           "views_3s": 2926.0,
           "views_1m": 0.0,
           "distribucion": 0.5
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 6795.0,
+          "likes": 380.0,
+          "comments": 7.0,
+          "follows": 18.0,
+          "avg_s": 16.0,
+          "views_3s": 3271.0,
+          "views_1m": 0.0,
+          "distribucion": 0.1
         }
       ]
     },
@@ -782,6 +848,17 @@
           "views_3s": 25388.0,
           "views_1m": 504.0,
           "distribucion": 5.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 55960.0,
+          "likes": 4380.0,
+          "comments": 52.0,
+          "follows": 133.0,
+          "avg_s": 34.0,
+          "views_3s": 32961.0,
+          "views_1m": 11271.0,
+          "distribucion": 4.9
         }
       ]
     },
@@ -811,6 +888,17 @@
           "views_3s": 4035.0,
           "views_1m": 1624.0,
           "distribucion": -0.4
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 8736.0,
+          "likes": 362.0,
+          "comments": 5.0,
+          "follows": 26.0,
+          "avg_s": 31.0,
+          "views_3s": 4789.0,
+          "views_1m": 2053.0,
+          "distribucion": -1.0
         }
       ]
     },
@@ -840,6 +928,17 @@
           "views_3s": 2677.0,
           "views_1m": 874.0,
           "distribucion": -2.2
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 6364.0,
+          "likes": 146.0,
+          "comments": 0.0,
+          "follows": 23.0,
+          "avg_s": 27.0,
+          "views_3s": 3632.0,
+          "views_1m": 1149.0,
+          "distribucion": -2.7
         }
       ]
     },
@@ -869,6 +968,17 @@
           "views_3s": 27804.0,
           "views_1m": 9962.0,
           "distribucion": 4.7
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 62347.0,
+          "likes": 4155.0,
+          "comments": 21.0,
+          "follows": 784.0,
+          "avg_s": 55.0,
+          "views_3s": 35878.0,
+          "views_1m": 11620.0,
+          "distribucion": 4.2
         }
       ]
     },
@@ -898,6 +1008,17 @@
           "views_3s": 47413.0,
           "views_1m": 16766.0,
           "distribucion": 9.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 131750.0,
+          "likes": 7285.0,
+          "comments": 43.0,
+          "follows": 1326.0,
+          "avg_s": 53.0,
+          "views_3s": 68132.0,
+          "views_1m": 29373.0,
+          "distribucion": 8.5
         }
       ]
     },
@@ -927,6 +1048,17 @@
           "views_3s": 22778.0,
           "views_1m": 7095.0,
           "distribucion": 5.1
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 79533.0,
+          "likes": 4402.0,
+          "comments": 34.0,
+          "follows": 482.0,
+          "avg_s": 44.0,
+          "views_3s": 42668.0,
+          "views_1m": 14866.0,
+          "distribucion": 5.2
         }
       ]
     },
@@ -956,6 +1088,17 @@
           "views_3s": 520.0,
           "views_1m": 131.0,
           "distribucion": -7.3
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 1685.0,
+          "likes": 38.0,
+          "comments": 1.0,
+          "follows": 6.0,
+          "avg_s": 23.0,
+          "views_3s": 614.0,
+          "views_1m": 161.0,
+          "distribucion": -11.6
         }
       ]
     },
@@ -985,6 +1128,17 @@
           "views_3s": 252.0,
           "views_1m": 76.0,
           "distribucion": -10.2
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 1055.0,
+          "likes": 13.0,
+          "comments": 0.0,
+          "follows": 3.0,
+          "avg_s": 22.0,
+          "views_3s": 330.0,
+          "views_1m": 104.0,
+          "distribucion": -18.3
         }
       ]
     },
@@ -1014,6 +1168,17 @@
           "views_3s": 580.0,
           "views_1m": 177.0,
           "distribucion": -5.3
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 1729.0,
+          "likes": 32.0,
+          "comments": 1.0,
+          "follows": 4.0,
+          "avg_s": 30.0,
+          "views_3s": 696.0,
+          "views_1m": 224.0,
+          "distribucion": -8.9
         }
       ]
     },
@@ -1043,6 +1208,17 @@
           "views_3s": 2709.0,
           "views_1m": 648.0,
           "distribucion": -1.1
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 6579.0,
+          "likes": 320.0,
+          "comments": 2.0,
+          "follows": 30.0,
+          "avg_s": 26.0,
+          "views_3s": 3863.0,
+          "views_1m": 965.0,
+          "distribucion": -2.0
         }
       ]
     },
@@ -1072,6 +1248,17 @@
           "views_3s": 1935.0,
           "views_1m": 413.0,
           "distribucion": -0.1
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 6892.0,
+          "likes": 891.0,
+          "comments": 11.0,
+          "follows": 19.0,
+          "avg_s": 16.0,
+          "views_3s": 2808.0,
+          "views_1m": 583.0,
+          "distribucion": -2.0
         }
       ]
     },
@@ -1101,6 +1288,17 @@
           "views_3s": 13809.0,
           "views_1m": 4207.0,
           "distribucion": 8.9
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 58198.0,
+          "likes": 3398.0,
+          "comments": 58.0,
+          "follows": 141.0,
+          "avg_s": 22.0,
+          "views_3s": 34916.0,
+          "views_1m": 7277.0,
+          "distribucion": 5.3
         }
       ]
     },
@@ -1130,6 +1328,17 @@
           "views_3s": 1450.0,
           "views_1m": 258.0,
           "distribucion": -0.2
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 4568.0,
+          "likes": 286.0,
+          "comments": 5.0,
+          "follows": 14.0,
+          "avg_s": 22.0,
+          "views_3s": 2725.0,
+          "views_1m": 471.0,
+          "distribucion": -2.3
         }
       ]
     },
@@ -1159,6 +1368,191 @@
           "views_3s": 31.0,
           "views_1m": 6.0,
           "distribucion": 0.4
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 766.0,
+          "likes": 15.0,
+          "comments": 0.0,
+          "follows": 3.0,
+          "avg_s": 23.0,
+          "views_3s": 310.0,
+          "views_1m": 87.0,
+          "distribucion": -9.3
+        }
+      ]
+    },
+    {
+      "id": "facebook-202612111438",
+      "plataforma": "facebook",
+      "post_id": "202612111438",
+      "url": "",
+      "titulo": "Hidroeléctrica Chixoy: del lago de Alta Verapaz a la luz de una casa en Guatemala. El agua del embalse Pueblo Viejo recorre un túnel de 26 km hasta Quixal y hace girar 5 turbinas: 300 MW de diseño. Sale por líneas de 230 kV hacia San Agustín (El Progreso) y Guatemala Norte, se junta en la red con la de otras plantas y baja de tensión hasta 4.1 millones de usuarios (CNEE). En 2023, la cobertura eléctrica del país era de 90.55 %; en Alta Verapaz, donde está el lago, de 52.25 %, la más baja (CNEE). Maqueta 3D: la central y el barrio son esquemas; la línea es una traza esquemática entre sus subestaciones. #Guatemala #Chixoy #Electricidad #AltaVerapaz #INDE",
+      "fecha_pub": "2026-12-11T14:38",
+      "duracion_s": null,
+      "pieza": {
+        "flujo": "video3d",
+        "id": "video3d-chixoy-hasta-tu-casa",
+        "slug": "chixoy-hasta-tu-casa"
+      },
+      "vinculo": "auto",
+      "curva": [],
+      "snapshots": [
+        {
+          "fecha": "2026-12-13",
+          "views": 8119.0,
+          "likes": 560.0,
+          "comments": 12.0,
+          "follows": 10.0,
+          "avg_s": 26.0,
+          "views_3s": 4601.0,
+          "views_1m": 1421.0,
+          "distribucion": 0.7
+        }
+      ]
+    },
+    {
+      "id": "facebook-202612111733",
+      "plataforma": "facebook",
+      "post_id": "202612111733",
+      "url": "",
+      "titulo": "Migrante de San Marcos: por qué se va y lo que cuesta el viaje. En San Marcos, el 53.7 % de la gente es pobre. El salario mínimo agrícola (Q3,875.89 al mes) apenas pasa la canasta básica rural de comida (Q3,424.30 en enero de 2026). Con coyote, el viaje cuesta de Q125,000 a Q150,000, y la mayoría lo pide prestado con la escritura del terreno o de la casa en garantía. El camino: el Suchiate en balsa, La Bestia, los tráileres. En Chiapas (diciembre de 2021) murieron 56; en San Antonio, Texas (junio de 2022), 53: 22 guatemaltecos y 12 de San Marcos. Fuentes: INE, Mintrab, OIM, CBP, Minex, IGM. #Guatemala #SanMarcos #migración #migrantes #maqueta3d Hasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país: de vuelta al punto de partida.",
+      "fecha_pub": "2026-12-11T17:33",
+      "duracion_s": null,
+      "pieza": {
+        "flujo": "video3d",
+        "id": "video3d-migrante-san-marcos-ruta-norte",
+        "slug": "migrante-san-marcos-ruta-norte"
+      },
+      "vinculo": "auto",
+      "curva": [],
+      "snapshots": [
+        {
+          "fecha": "2026-12-13",
+          "views": 1118.0,
+          "likes": 36.0,
+          "comments": 0.0,
+          "follows": 1.0,
+          "avg_s": 30.0,
+          "views_3s": 620.0,
+          "views_1m": 148.0,
+          "distribucion": -4.8
+        }
+      ]
+    },
+    {
+      "id": "facebook-202612121052",
+      "plataforma": "facebook",
+      "post_id": "202612121052",
+      "url": "",
+      "titulo": "Volcán de Fuego y Volcán de Agua: a 14.9 km uno del otro, y tan distintos. El Fuego explota de 250 a 350 veces al día en condiciones normales (GVP, 2025) y lanza roca encendida hasta 300 m sobre su cumbre; según el Smithsonian, está en erupción continua desde 2002. Tiene el conducto abierto: el gas sube desde una cámara a 8 a 16 km de profundidad, y un tapón de roca se forma y se rompe en cada explosión. Los conductos del Agua, de andesita, funcionaron hace más de 10,000 años. Sus retumbos de julio de 2025 fueron resonancia en esos conductos viejos, no magma. En 1541 un lodazal bajó por sus cañadas y destruyó Ciudad Vieja sin ninguna erupción: murieron más de 600 personas. En 2001, en sus faldas vivían casi 100,000 personas. Fuentes: GVP (Smithsonian), INSIVUMEH, USGS, Chesner y Rose. #Guatemala #VolcanDeFuego #VolcanDeAgua #volcanes #maqueta3d Callado no quiere decir inofensivo: el Agua todavía puede mandar flujos de lodo.",
+      "fecha_pub": "2026-12-12T10:52",
+      "duracion_s": null,
+      "pieza": {
+        "flujo": "video3d",
+        "id": "video3d-fuego-activo-agua-no",
+        "slug": "fuego-activo-agua-no"
+      },
+      "vinculo": "manual",
+      "curva": [],
+      "snapshots": [
+        {
+          "fecha": "2026-12-13",
+          "views": 939.0,
+          "likes": 64.0,
+          "comments": 0.0,
+          "follows": 5.0,
+          "avg_s": 21.0,
+          "views_3s": 457.0,
+          "views_1m": 132.0,
+          "distribucion": -4.1
+        }
+      ]
+    },
+    {
+      "id": "facebook-202612121741",
+      "plataforma": "facebook",
+      "post_id": "202612121741",
+      "url": "",
+      "titulo": "En Monterrico, muchas tortugas nacen en un vivero, no en el nido que cavó su madre. La ley permite consumir los huevos de parlama si de cada nido se entrega el 20 % a un tortugario. Los de baule se entregan todos. Las hembras que lleguen a adultas suelen volver a esta costa, a cavar su propio nido. #Guatemala #Monterrico #tortugas #parlama #SantaRosa",
+      "fecha_pub": "2026-12-12T17:41",
+      "duracion_s": null,
+      "pieza": {
+        "flujo": "video3d",
+        "id": "video3d-tortugas-monterrico",
+        "slug": "tortugas-monterrico"
+      },
+      "vinculo": "auto",
+      "curva": [],
+      "snapshots": [
+        {
+          "fecha": "2026-12-13",
+          "views": 781.0,
+          "likes": 18.0,
+          "comments": 0.0,
+          "follows": 2.0,
+          "avg_s": 15.0,
+          "views_3s": 457.0,
+          "views_1m": 68.0,
+          "distribucion": -6.3
+        }
+      ]
+    },
+    {
+      "id": "facebook-202612131024",
+      "plataforma": "facebook",
+      "post_id": "202612131024",
+      "url": "",
+      "titulo": "Flujo piroclástico: lo más peligroso del Volcán de Fuego no sube, baja pegado a la barranca. Suele ir a más de 80 km/h (USGS): el máximo de un carro en carretera en Guatemala; en autopista, 100 (Reglamento de Tránsito). Usain Bolt promedió 37.6 km/h en su récord. Por dentro, de 200 a 700 °C, según el USGS. El 3 de junio de 2018 los pulsos bajaron por la barranca Las Lajas y llegaron a las comunidades: a un año, la Conred contaba 201 fallecidos y 229 desaparecidos. En agosto de 2026, el INSIVUMEH pidió avisar a las comunidades a 10 km a la redonda y los bomberos sacaron en buses a familias de las faldas. Contra esa nube no gana quien corre: gana quien ya se fue. Fuentes: USGS, INSIVUMEH, Conred, Reglamento de Tránsito. #Guatemala #VolcanDeFuego #FlujoPiroclastico #volcanes #Conred",
+      "fecha_pub": "2026-12-13T10:24",
+      "duracion_s": null,
+      "pieza": {
+        "flujo": "video3d",
+        "id": "video3d-flujo-piroclastico",
+        "slug": "flujo-piroclastico"
+      },
+      "vinculo": "auto",
+      "curva": [],
+      "snapshots": [
+        {
+          "fecha": "2026-12-13",
+          "views": 774.0,
+          "likes": 30.0,
+          "comments": 0.0,
+          "follows": 0.0,
+          "avg_s": 21.0,
+          "views_3s": 459.0,
+          "views_1m": 96.0,
+          "distribucion": -0.2
+        }
+      ]
+    },
+    {
+      "id": "facebook-202612131828",
+      "plataforma": "facebook",
+      "post_id": "202612131828",
+      "url": "",
+      "titulo": "Analfabetismo en Guatemala por departamento (15 años y más, proyección 2025 de Conalfa). Quiché: 29.06 % Alta Verapaz: 27.96 % Huehuetenango: 23.48 % El Progreso: 9.52 % Sacatepéquez: 7.65 % Departamento de Guatemala: 4.72 % Todo el país: 14.93 % Mujeres: 18.51 % · hombres: 11.1 % (todo el país). Donde menos se lee, las que más se quedan fuera son ellas. #Guatemala #analfabetismo #Quiché #datos",
+      "fecha_pub": "2026-12-13T18:28",
+      "duracion_s": null,
+      "pieza": {
+        "flujo": "video3d",
+        "id": "video3d-analfabetismo-por-departamento",
+        "slug": "analfabetismo-por-departamento"
+      },
+      "vinculo": "auto",
+      "curva": [],
+      "snapshots": [
+        {
+          "fecha": "2026-12-13",
+          "views": 347.0,
+          "likes": 8.0,
+          "comments": 0.0,
+          "follows": 1.0,
+          "avg_s": 17.0,
+          "views_3s": 149.0,
+          "views_1m": 22.0,
+          "distribucion": 2.8
         }
       ]
     },
@@ -1784,6 +2178,33 @@
       ]
     },
     {
+      "id": "instagram-4030550756723878081",
+      "plataforma": "instagram",
+      "post_id": "4030550756723878081",
+      "url": "https://www.instagram.com/reel/DfvZI73tWjB/",
+      "titulo": "Serie · Parte 4 de 6: El aerómetro con números",
+      "fecha_pub": "2026-11-14T17:36",
+      "duracion_s": 146.833,
+      "pieza": {
+        "flujo": "serie",
+        "id": "trafico-guatemala-parte-4",
+        "slug": "trafico-guatemala-parte-4"
+      },
+      "vinculo": "auto",
+      "curva": [],
+      "snapshots": [
+        {
+          "fecha": "2026-12-13",
+          "views": 4655.0,
+          "likes": 144.0,
+          "comments": 9.0,
+          "shares": 21.0,
+          "saves": 26.0,
+          "follows": 20.0
+        }
+      ]
+    },
+    {
       "id": "instagram-4031765892461700179",
       "plataforma": "instagram",
       "post_id": "4031765892461700179",
@@ -1803,6 +2224,15 @@
           "fecha": "2026-12-11",
           "views": 32900.0,
           "likes": 1007.0,
+          "comments": 32.0,
+          "shares": 321.0,
+          "saves": 188.0,
+          "follows": 102.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 32962.0,
+          "likes": 1006.0,
           "comments": 32.0,
           "shares": 321.0,
           "saves": 188.0,
@@ -1829,6 +2259,15 @@
         {
           "fecha": "2026-12-11",
           "views": 3057.0,
+          "likes": 182.0,
+          "comments": 0.0,
+          "shares": 28.0,
+          "saves": 37.0,
+          "follows": 16.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 3060.0,
           "likes": 182.0,
           "comments": 0.0,
           "shares": 28.0,
@@ -1861,6 +2300,15 @@
           "shares": 13.0,
           "saves": 42.0,
           "follows": 20.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 5147.0,
+          "likes": 176.0,
+          "comments": 1.0,
+          "shares": 13.0,
+          "saves": 42.0,
+          "follows": 20.0
         }
       ]
     },
@@ -1888,6 +2336,15 @@
           "shares": 36.0,
           "saves": 90.0,
           "follows": 268.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 13382.0,
+          "likes": 492.0,
+          "comments": 5.0,
+          "shares": 36.0,
+          "saves": 90.0,
+          "follows": 269.0
         }
       ]
     },
@@ -1910,6 +2367,15 @@
         {
           "fecha": "2026-12-11",
           "views": 5054.0,
+          "likes": 167.0,
+          "comments": 9.0,
+          "shares": 19.0,
+          "saves": 43.0,
+          "follows": 34.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 5065.0,
           "likes": 167.0,
           "comments": 9.0,
           "shares": 19.0,
@@ -1942,6 +2408,15 @@
           "shares": 18.0,
           "saves": 24.0,
           "follows": 38.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 3900.0,
+          "likes": 196.0,
+          "comments": 1.0,
+          "shares": 18.0,
+          "saves": 24.0,
+          "follows": 38.0
         }
       ]
     },
@@ -1969,6 +2444,15 @@
           "shares": 4759.0,
           "saves": 4589.0,
           "follows": 1725.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 341231.0,
+          "likes": 17871.0,
+          "comments": 82.0,
+          "shares": 4824.0,
+          "saves": 4607.0,
+          "follows": 1736.0
         }
       ]
     },
@@ -1991,6 +2475,15 @@
         {
           "fecha": "2026-12-11",
           "views": 5700.0,
+          "likes": 297.0,
+          "comments": 11.0,
+          "shares": 110.0,
+          "saves": 66.0,
+          "follows": 25.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 5728.0,
           "likes": 297.0,
           "comments": 11.0,
           "shares": 110.0,
@@ -2023,6 +2516,15 @@
           "shares": 307.0,
           "saves": 461.0,
           "follows": 176.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 57284.0,
+          "likes": 2090.0,
+          "comments": 23.0,
+          "shares": 308.0,
+          "saves": 462.0,
+          "follows": 178.0
         }
       ]
     },
@@ -2045,6 +2547,15 @@
         {
           "fecha": "2026-12-11",
           "views": 7757.0,
+          "likes": 362.0,
+          "comments": 6.0,
+          "shares": 25.0,
+          "saves": 55.0,
+          "follows": 11.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 7762.0,
           "likes": 362.0,
           "comments": 6.0,
           "shares": 25.0,
@@ -2077,6 +2588,42 @@
           "shares": 9.0,
           "saves": 41.0,
           "follows": 30.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 2683.0,
+          "likes": 111.0,
+          "comments": 2.0,
+          "shares": 9.0,
+          "saves": 41.0,
+          "follows": 30.0
+        }
+      ]
+    },
+    {
+      "id": "instagram-4037207219982791342",
+      "plataforma": "instagram",
+      "post_id": "4037207219982791342",
+      "url": "https://www.instagram.com/reel/DgHCpOXt3Ku/",
+      "titulo": "Serie · Parte 2 de 6: Los hermanos Dulles · Árbenz y la United Fruit",
+      "fecha_pub": "2026-11-23T21:59",
+      "duracion_s": 140.316,
+      "pieza": {
+        "flujo": "serie",
+        "id": "arbenz-1954-parte-2",
+        "slug": "arbenz-1954-parte-2"
+      },
+      "vinculo": "auto",
+      "curva": [],
+      "snapshots": [
+        {
+          "fecha": "2026-12-13",
+          "views": 2353.0,
+          "likes": 98.0,
+          "comments": 2.0,
+          "shares": 14.0,
+          "saves": 31.0,
+          "follows": 21.0
         }
       ]
     },
@@ -2099,6 +2646,15 @@
         {
           "fecha": "2026-12-11",
           "views": 6097.0,
+          "likes": 226.0,
+          "comments": 4.0,
+          "shares": 19.0,
+          "saves": 44.0,
+          "follows": 17.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 6101.0,
           "likes": 226.0,
           "comments": 4.0,
           "shares": 19.0,
@@ -2131,6 +2687,15 @@
           "shares": 30.0,
           "saves": 48.0,
           "follows": 19.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 4025.0,
+          "likes": 149.0,
+          "comments": 8.0,
+          "shares": 30.0,
+          "saves": 49.0,
+          "follows": 19.0
         }
       ]
     },
@@ -2153,6 +2718,15 @@
         {
           "fecha": "2026-12-11",
           "views": 3817.0,
+          "likes": 119.0,
+          "comments": 2.0,
+          "shares": 12.0,
+          "saves": 29.0,
+          "follows": 13.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 3824.0,
           "likes": 119.0,
           "comments": 2.0,
           "shares": 12.0,
@@ -2185,6 +2759,42 @@
           "shares": 585.0,
           "saves": 523.0,
           "follows": 320.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 46214.0,
+          "likes": 2273.0,
+          "comments": 53.0,
+          "shares": 600.0,
+          "saves": 525.0,
+          "follows": 323.0
+        }
+      ]
+    },
+    {
+      "id": "instagram-4039717416336724211",
+      "plataforma": "instagram",
+      "post_id": "4039717416336724211",
+      "url": "https://www.instagram.com/reel/DgP9ZY5tZDz/",
+      "titulo": "De un garaje con casimir inglés a una marca de trajes y cafés: la historia de Saúl E. Méndez, el sastre de Patulul, y de su hijo Emilio. #Guatemala #S",
+      "fecha_pub": "2026-11-27T09:07",
+      "duracion_s": 144.519,
+      "pieza": {
+        "flujo": "historia",
+        "id": "2026-11-16-saul-e-mendez",
+        "slug": "saul-e-mendez"
+      },
+      "vinculo": "auto",
+      "curva": [],
+      "snapshots": [
+        {
+          "fecha": "2026-12-13",
+          "views": 2847.0,
+          "likes": 105.0,
+          "comments": 5.0,
+          "shares": 37.0,
+          "saves": 16.0,
+          "follows": 7.0
         }
       ]
     },
@@ -2211,6 +2821,15 @@
           "comments": 11.0,
           "shares": 93.0,
           "saves": 204.0,
+          "follows": 73.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 20642.0,
+          "likes": 796.0,
+          "comments": 11.0,
+          "shares": 94.0,
+          "saves": 206.0,
           "follows": 73.0
         }
       ]
@@ -2239,6 +2858,15 @@
           "shares": 8.0,
           "saves": 25.0,
           "follows": 6.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 2915.0,
+          "likes": 112.0,
+          "comments": 4.0,
+          "shares": 8.0,
+          "saves": 25.0,
+          "follows": 6.0
         }
       ]
     },
@@ -2261,6 +2889,15 @@
         {
           "fecha": "2026-12-11",
           "views": 3307.0,
+          "likes": 152.0,
+          "comments": 1.0,
+          "shares": 44.0,
+          "saves": 34.0,
+          "follows": 15.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 3319.0,
           "likes": 152.0,
           "comments": 1.0,
           "shares": 44.0,
@@ -2293,6 +2930,15 @@
           "shares": 10.0,
           "saves": 43.0,
           "follows": 15.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 6316.0,
+          "likes": 195.0,
+          "comments": 4.0,
+          "shares": 10.0,
+          "saves": 44.0,
+          "follows": 15.0
         }
       ]
     },
@@ -2318,6 +2964,15 @@
           "likes": 153.0,
           "comments": 0.0,
           "shares": 4.0,
+          "saves": 23.0,
+          "follows": 13.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 4449.0,
+          "likes": 157.0,
+          "comments": 0.0,
+          "shares": 5.0,
           "saves": 23.0,
           "follows": 13.0
         }
@@ -2347,6 +3002,15 @@
           "shares": 337.0,
           "saves": 149.0,
           "follows": 70.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 23492.0,
+          "likes": 940.0,
+          "comments": 12.0,
+          "shares": 337.0,
+          "saves": 149.0,
+          "follows": 70.0
         }
       ]
     },
@@ -2369,6 +3033,15 @@
         {
           "fecha": "2026-12-11",
           "views": 13238.0,
+          "likes": 283.0,
+          "comments": 5.0,
+          "shares": 5.0,
+          "saves": 52.0,
+          "follows": 19.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 13295.0,
           "likes": 283.0,
           "comments": 5.0,
           "shares": 5.0,
@@ -2401,6 +3074,15 @@
           "shares": 41.0,
           "saves": 97.0,
           "follows": 33.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 11422.0,
+          "likes": 347.0,
+          "comments": 16.0,
+          "shares": 41.0,
+          "saves": 97.0,
+          "follows": 33.0
         }
       ]
     },
@@ -2428,6 +3110,15 @@
           "shares": 127.0,
           "saves": 193.0,
           "follows": 88.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 24720.0,
+          "likes": 910.0,
+          "comments": 8.0,
+          "shares": 129.0,
+          "saves": 195.0,
+          "follows": 90.0
         }
       ]
     },
@@ -2454,6 +3145,15 @@
           "comments": 6.0,
           "shares": 23.0,
           "saves": 35.0,
+          "follows": 9.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 3845.0,
+          "likes": 170.0,
+          "comments": 6.0,
+          "shares": 23.0,
+          "saves": 36.0,
           "follows": 9.0
         }
       ]
@@ -2482,6 +3182,42 @@
           "shares": 32.0,
           "saves": 50.0,
           "follows": 33.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 8490.0,
+          "likes": 334.0,
+          "comments": 11.0,
+          "shares": 32.0,
+          "saves": 51.0,
+          "follows": 33.0
+        }
+      ]
+    },
+    {
+      "id": "instagram-4044405607434047852",
+      "plataforma": "instagram",
+      "post_id": "4044405607434047852",
+      "url": "https://www.instagram.com/reel/DggnXjGtFFs/",
+      "titulo": "Aguas negras en Guatemala: según el viceministro del Agua, menos del 5 % se trataba en 2021.",
+      "fecha_pub": "2026-12-03T20:20",
+      "duracion_s": 108.621,
+      "pieza": {
+        "flujo": "video3d",
+        "id": "video3d-aguas-negras",
+        "slug": "aguas-negras"
+      },
+      "vinculo": "auto",
+      "curva": [],
+      "snapshots": [
+        {
+          "fecha": "2026-12-13",
+          "views": 3392.0,
+          "likes": 115.0,
+          "comments": 2.0,
+          "shares": 5.0,
+          "saves": 24.0,
+          "follows": 7.0
         }
       ]
     },
@@ -2505,6 +3241,15 @@
           "fecha": "2026-12-11",
           "views": 6122.0,
           "likes": 181.0,
+          "comments": 0.0,
+          "shares": 12.0,
+          "saves": 36.0,
+          "follows": 19.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 6218.0,
+          "likes": 183.0,
           "comments": 0.0,
           "shares": 12.0,
           "saves": 36.0,
@@ -2536,6 +3281,15 @@
           "shares": 107.0,
           "saves": 112.0,
           "follows": 42.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 13383.0,
+          "likes": 493.0,
+          "comments": 43.0,
+          "shares": 108.0,
+          "saves": 115.0,
+          "follows": 44.0
         }
       ]
     },
@@ -2562,6 +3316,15 @@
           "comments": 29.0,
           "shares": 141.0,
           "saves": 157.0,
+          "follows": 66.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 22127.0,
+          "likes": 836.0,
+          "comments": 29.0,
+          "shares": 145.0,
+          "saves": 160.0,
           "follows": 66.0
         }
       ]
@@ -2590,6 +3353,15 @@
           "shares": 716.0,
           "saves": 884.0,
           "follows": 278.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 174601.0,
+          "likes": 3871.0,
+          "comments": 32.0,
+          "shares": 760.0,
+          "saves": 954.0,
+          "follows": 298.0
         }
       ]
     },
@@ -2616,6 +3388,15 @@
           "comments": 21.0,
           "shares": 1149.0,
           "saves": 428.0,
+          "follows": 61.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 56017.0,
+          "likes": 1511.0,
+          "comments": 21.0,
+          "shares": 1153.0,
+          "saves": 429.0,
           "follows": 61.0
         }
       ]
@@ -2644,6 +3425,15 @@
           "shares": 408.0,
           "saves": 353.0,
           "follows": 106.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 45301.0,
+          "likes": 1170.0,
+          "comments": 108.0,
+          "shares": 411.0,
+          "saves": 358.0,
+          "follows": 110.0
         }
       ]
     },
@@ -2670,6 +3460,15 @@
           "comments": 4.0,
           "shares": 17.0,
           "saves": 18.0,
+          "follows": 9.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 3017.0,
+          "likes": 128.0,
+          "comments": 4.0,
+          "shares": 17.0,
+          "saves": 20.0,
           "follows": 9.0
         }
       ]
@@ -2698,6 +3497,15 @@
           "shares": 51.0,
           "saves": 54.0,
           "follows": 30.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 13210.0,
+          "likes": 545.0,
+          "comments": 7.0,
+          "shares": 51.0,
+          "saves": 55.0,
+          "follows": 31.0
         }
       ]
     },
@@ -2724,6 +3532,15 @@
           "comments": 1.0,
           "shares": 24.0,
           "saves": 39.0,
+          "follows": 5.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 7792.0,
+          "likes": 198.0,
+          "comments": 1.0,
+          "shares": 24.0,
+          "saves": 40.0,
           "follows": 5.0
         }
       ]
@@ -2779,6 +3596,15 @@
           "shares": 25.0,
           "saves": 59.0,
           "follows": 56.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 4186.0,
+          "likes": 232.0,
+          "comments": 5.0,
+          "shares": 31.0,
+          "saves": 62.0,
+          "follows": 61.0
         }
       ]
     },
@@ -2806,6 +3632,15 @@
           "shares": 66.0,
           "saves": 112.0,
           "follows": 54.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 7933.0,
+          "likes": 414.0,
+          "comments": 5.0,
+          "shares": 70.0,
+          "saves": 119.0,
+          "follows": 56.0
         }
       ]
     },
@@ -2833,6 +3668,15 @@
           "shares": 59.0,
           "saves": 47.0,
           "follows": 15.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 6572.0,
+          "likes": 333.0,
+          "comments": 5.0,
+          "shares": 67.0,
+          "saves": 63.0,
+          "follows": 21.0
         }
       ]
     },
@@ -2860,6 +3704,15 @@
           "shares": 7.0,
           "saves": 22.0,
           "follows": 1.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 2392.0,
+          "likes": 198.0,
+          "comments": 0.0,
+          "shares": 10.0,
+          "saves": 23.0,
+          "follows": 2.0
         }
       ]
     },
@@ -3080,6 +3933,12 @@
           "views": 598.0,
           "likes": 15.0,
           "comments": 0.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 599.0,
+          "likes": 15.0,
+          "comments": 0.0
         }
       ]
     },
@@ -3262,6 +4121,12 @@
           "views": 698.0,
           "likes": 24.0,
           "comments": 0.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 698.0,
+          "likes": 24.0,
+          "comments": 0.0
         }
       ]
     },
@@ -3426,6 +4291,12 @@
         {
           "fecha": "2026-12-11",
           "views": 737.0,
+          "likes": 28.0,
+          "comments": 0.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 738.0,
           "likes": 28.0,
           "comments": 0.0
         }
@@ -3613,6 +4484,12 @@
           "views": 763.0,
           "likes": 26.0,
           "comments": 0.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 763.0,
+          "likes": 26.0,
+          "comments": 0.0
         }
       ]
     },
@@ -3783,6 +4660,12 @@
           "views": 1371.0,
           "likes": 30.0,
           "comments": 0.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 1451.0,
+          "likes": 31.0,
+          "comments": 0.0
         }
       ]
     },
@@ -3893,6 +4776,12 @@
         {
           "fecha": "2026-12-11",
           "views": 841.0,
+          "likes": 20.0,
+          "comments": 1.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 842.0,
           "likes": 20.0,
           "comments": 1.0
         }
@@ -4054,6 +4943,12 @@
           "views": 935.0,
           "likes": 22.0,
           "comments": 4.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 935.0,
+          "likes": 22.0,
+          "comments": 4.0
         }
       ]
     },
@@ -4164,6 +5059,12 @@
           "fecha": "2026-12-11",
           "views": 12000.0,
           "likes": 265.0,
+          "comments": 6.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 14000.0,
+          "likes": 305.0,
           "comments": 6.0
         }
       ]
@@ -4372,6 +5273,12 @@
           "views": 67000.0,
           "likes": 2431.0,
           "comments": 68.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 67000.0,
+          "likes": 2447.0,
+          "comments": 68.0
         }
       ]
     },
@@ -4481,6 +5388,12 @@
         {
           "fecha": "2026-12-11",
           "views": 1063.0,
+          "likes": 20.0,
+          "comments": 0.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 1064.0,
           "likes": 20.0,
           "comments": 0.0
         }
@@ -4701,6 +5614,12 @@
         {
           "fecha": "2026-12-11",
           "views": 2272.0,
+          "likes": 72.0,
+          "comments": 3.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 2274.0,
           "likes": 72.0,
           "comments": 3.0
         }
@@ -4925,6 +5844,12 @@
           "views": 157000.0,
           "likes": 5152.0,
           "comments": 82.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 161000.0,
+          "likes": 5318.0,
+          "comments": 83.0
         }
       ]
     },
@@ -5147,6 +6072,12 @@
           "views": 28000.0,
           "likes": 1025.0,
           "comments": 38.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 28000.0,
+          "likes": 1024.0,
+          "comments": 38.0
         }
       ]
     },
@@ -5365,6 +6296,12 @@
           "views": 28000.0,
           "likes": 1537.0,
           "comments": 44.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 28000.0,
+          "likes": 1538.0,
+          "comments": 44.0
         }
       ]
     },
@@ -5540,6 +6477,12 @@
         {
           "fecha": "2026-12-11",
           "views": 1588.0,
+          "likes": 25.0,
+          "comments": 1.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 1595.0,
           "likes": 25.0,
           "comments": 1.0
         }
@@ -5764,6 +6707,12 @@
           "views": 51000.0,
           "likes": 2304.0,
           "comments": 48.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 52000.0,
+          "likes": 2311.0,
+          "comments": 49.0
         }
       ]
     },
@@ -5978,6 +6927,12 @@
           "fecha": "2026-12-11",
           "views": 16000.0,
           "likes": 545.0,
+          "comments": 8.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 16000.0,
+          "likes": 549.0,
           "comments": 8.0
         }
       ]
@@ -6197,6 +7152,12 @@
           "views": 2428.0,
           "likes": 42.0,
           "comments": 2.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 2470.0,
+          "likes": 43.0,
+          "comments": 2.0
         }
       ]
     },
@@ -6414,6 +7375,12 @@
           "views": 2427.0,
           "likes": 61.0,
           "comments": 2.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 2433.0,
+          "likes": 61.0,
+          "comments": 2.0
         }
       ]
     },
@@ -6486,6 +7453,12 @@
         {
           "fecha": "2026-12-11",
           "views": 2942.0,
+          "likes": 50.0,
+          "comments": 0.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 2961.0,
           "likes": 50.0,
           "comments": 0.0
         }
@@ -6700,6 +7673,12 @@
           "views": 21000.0,
           "likes": 721.0,
           "comments": 40.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 21000.0,
+          "likes": 720.0,
+          "comments": 40.0
         }
       ]
     },
@@ -6724,6 +7703,12 @@
           "views": 8974.0,
           "likes": 235.0,
           "comments": 8.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 8992.0,
+          "likes": 235.0,
+          "comments": 8.0
         }
       ]
     },
@@ -6746,6 +7731,12 @@
         {
           "fecha": "2026-12-11",
           "views": 5614.0,
+          "likes": 79.0,
+          "comments": 3.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 5630.0,
           "likes": 79.0,
           "comments": 3.0
         }
@@ -6955,6 +7946,34 @@
             "30": 0.14,
             "60": 0.11
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 6700.0,
+          "likes": 156.0,
+          "comments": 1.0,
+          "shares": 25.0,
+          "saves": 26.0,
+          "follows": 60.0,
+          "avg_s": 19.16,
+          "completion": 0.044,
+          "trafico": {
+            "para_ti": 0.045,
+            "buscar": 0.01,
+            "perfil": 0.94,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.8,
+            "2": 0.55,
+            "3": 0.45,
+            "5": 0.35,
+            "10": 0.18,
+            "15": 0.16,
+            "30": 0.14,
+            "60": 0.11
+          }
         }
       ]
     },
@@ -6976,6 +7995,12 @@
       "snapshots": [
         {
           "fecha": "2026-12-11",
+          "views": 252000.0,
+          "likes": 14000.0,
+          "comments": 165.0
+        },
+        {
+          "fecha": "2026-12-13",
           "views": 252000.0,
           "likes": 14000.0,
           "comments": 165.0
@@ -7003,6 +8028,12 @@
           "views": 61000.0,
           "likes": 3466.0,
           "comments": 40.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 61000.0,
+          "likes": 3472.0,
+          "comments": 40.0
         }
       ]
     },
@@ -7026,6 +8057,12 @@
           "fecha": "2026-12-11",
           "views": 30000.0,
           "likes": 1983.0,
+          "comments": 28.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 30000.0,
+          "likes": 1984.0,
           "comments": 28.0
         }
       ]
@@ -7051,6 +8088,12 @@
           "views": 48000.0,
           "likes": 2526.0,
           "comments": 28.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 48000.0,
+          "likes": 2534.0,
+          "comments": 28.0
         }
       ]
     },
@@ -7075,6 +8118,12 @@
           "views": 116000.0,
           "likes": 4920.0,
           "comments": 62.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 117000.0,
+          "likes": 4955.0,
+          "comments": 63.0
         }
       ]
     },
@@ -7098,6 +8147,12 @@
           "fecha": "2026-12-11",
           "views": 45000.0,
           "likes": 1524.0,
+          "comments": 11.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 45000.0,
+          "likes": 1525.0,
           "comments": 11.0
         }
       ]
@@ -7123,6 +8178,12 @@
           "views": 18000.0,
           "likes": 1036.0,
           "comments": 16.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 18000.0,
+          "likes": 1038.0,
+          "comments": 16.0
         }
       ]
     },
@@ -7147,6 +8208,12 @@
           "views": 196000.0,
           "likes": 8156.0,
           "comments": 145.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 197000.0,
+          "likes": 8187.0,
+          "comments": 145.0
         }
       ]
     },
@@ -7169,6 +8236,12 @@
         {
           "fecha": "2026-12-11",
           "views": 4616.0,
+          "likes": 122.0,
+          "comments": 1.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 4644.0,
           "likes": 122.0,
           "comments": 1.0
         }
@@ -7360,6 +8433,12 @@
             "30": 0.25,
             "60": 0.19
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 138000.0,
+          "likes": 3705.0,
+          "comments": 72.0
         }
       ]
     },
@@ -7550,6 +8629,12 @@
             "30": 0.25,
             "60": 0.19
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 101000.0,
+          "likes": 3480.0,
+          "comments": 109.0
         }
       ]
     },
@@ -7742,6 +8827,12 @@
             "30": 0.2,
             "60": 0.13
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 65000.0,
+          "likes": 1920.0,
+          "comments": 47.0
         }
       ]
     },
@@ -7959,6 +9050,12 @@
             "30": 0.26,
             "60": 0.2
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 7513.0,
+          "likes": 427.0,
+          "comments": 4.0
         }
       ]
     },
@@ -8134,6 +9231,34 @@
             "para_ti": 0.676,
             "buscar": 0.002,
             "perfil": 0.315,
+            "siguiendo": 0.002,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.77,
+            "2": 0.63,
+            "3": 0.56,
+            "5": 0.44,
+            "10": 0.33,
+            "15": 0.28,
+            "30": 0.22,
+            "60": 0.14
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 4489.0,
+          "likes": 227.0,
+          "comments": 3.0,
+          "shares": 19.0,
+          "saves": 29.0,
+          "follows": 15.0,
+          "avg_s": 25.62,
+          "completion": 0.043,
+          "trafico": {
+            "para_ti": 0.672,
+            "buscar": 0.002,
+            "perfil": 0.319,
             "siguiendo": 0.002,
             "sonido": 0.001
           },
@@ -8341,6 +9466,34 @@
             "30": 0.15,
             "60": 0.11
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 1918.0,
+          "likes": 67.0,
+          "comments": 3.0,
+          "shares": 12.0,
+          "saves": 7.0,
+          "follows": 9.0,
+          "avg_s": 19.74,
+          "completion": 0.029,
+          "trafico": {
+            "para_ti": 0.404,
+            "buscar": 0.005,
+            "perfil": 0.569,
+            "siguiendo": 0.006,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.82,
+            "2": 0.6,
+            "3": 0.46,
+            "5": 0.34,
+            "10": 0.24,
+            "15": 0.2,
+            "30": 0.15,
+            "60": 0.11
+          }
         }
       ]
     },
@@ -8516,6 +9669,34 @@
             "para_ti": 0.843,
             "buscar": 0.005,
             "perfil": 0.142,
+            "siguiendo": 0.004,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.87,
+            "2": 0.75,
+            "3": 0.67,
+            "5": 0.58,
+            "10": 0.45,
+            "15": 0.39,
+            "30": 0.25,
+            "60": 0.16
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 6689.0,
+          "likes": 186.0,
+          "comments": 10.0,
+          "shares": 23.0,
+          "saves": 21.0,
+          "follows": 5.0,
+          "avg_s": 26.85,
+          "completion": 0.035,
+          "trafico": {
+            "para_ti": 0.841,
+            "buscar": 0.005,
+            "perfil": 0.144,
             "siguiendo": 0.004,
             "sonido": 0.001
           },
@@ -8723,6 +9904,34 @@
             "30": 0.31,
             "60": 0.24
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 11000.0,
+          "likes": 375.0,
+          "comments": 53.0,
+          "shares": 14.0,
+          "saves": 42.0,
+          "follows": 17.0,
+          "avg_s": 34.85,
+          "completion": 0.048,
+          "trafico": {
+            "para_ti": 0.896,
+            "buscar": 0.006,
+            "perfil": 0.088,
+            "siguiendo": 0.004,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.87,
+            "2": 0.7,
+            "3": 0.59,
+            "5": 0.5,
+            "10": 0.44,
+            "15": 0.4,
+            "30": 0.31,
+            "60": 0.24
+          }
         }
       ]
     },
@@ -8903,6 +10112,34 @@
             "para_ti": 0.521,
             "buscar": 0.027,
             "perfil": 0.436,
+            "siguiendo": 0.008,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.84,
+            "2": 0.59,
+            "3": 0.46,
+            "5": 0.34,
+            "10": 0.25,
+            "15": 0.2,
+            "30": 0.16,
+            "60": 0.12
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 2078.0,
+          "likes": 89.0,
+          "comments": 1.0,
+          "shares": 7.0,
+          "saves": 13.0,
+          "follows": 2.0,
+          "avg_s": 18.84,
+          "completion": 0.035,
+          "trafico": {
+            "para_ti": 0.519,
+            "buscar": 0.028,
+            "perfil": 0.437,
             "siguiendo": 0.008,
             "sonido": 0.001
           },
@@ -9143,6 +10380,34 @@
             "30": 0.24,
             "60": 0.18
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 5218.0,
+          "likes": 185.0,
+          "comments": 6.0,
+          "shares": 9.0,
+          "saves": 13.0,
+          "follows": 11.0,
+          "avg_s": 33.4,
+          "completion": 0.077,
+          "trafico": {
+            "para_ti": 0.772,
+            "buscar": 0.006,
+            "perfil": 0.214,
+            "siguiendo": 0.003,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.88,
+            "2": 0.71,
+            "3": 0.61,
+            "5": 0.48,
+            "10": 0.34,
+            "15": 0.29,
+            "30": 0.24,
+            "60": 0.18
+          }
         }
       ]
     },
@@ -9357,6 +10622,34 @@
             "30": 0.3,
             "60": 0.22
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 86000.0,
+          "likes": 2500.0,
+          "comments": 124.0,
+          "shares": 317.0,
+          "saves": 420.0,
+          "follows": 143.0,
+          "avg_s": 35.03,
+          "completion": 0.075,
+          "trafico": {
+            "para_ti": 0.978,
+            "buscar": 0.001,
+            "perfil": 0.016,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.84,
+            "2": 0.72,
+            "3": 0.65,
+            "5": 0.58,
+            "10": 0.43,
+            "15": 0.37,
+            "30": 0.3,
+            "60": 0.22
+          }
         }
       ]
     },
@@ -9505,6 +10798,34 @@
             "buscar": 0.021,
             "perfil": 0.744,
             "siguiendo": 0.012,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.79,
+            "2": 0.55,
+            "3": 0.46,
+            "5": 0.3,
+            "10": 0.2,
+            "15": 0.17,
+            "30": 0.13,
+            "60": 0.1
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 1221.0,
+          "likes": 34.0,
+          "comments": 0.0,
+          "shares": 3.0,
+          "saves": 6.0,
+          "follows": 5.0,
+          "avg_s": 13.38,
+          "completion": 0.042,
+          "trafico": {
+            "para_ti": 0.207,
+            "buscar": 0.022,
+            "perfil": 0.742,
+            "siguiendo": 0.014,
             "sonido": 0.001
           },
           "hold": {
@@ -9727,6 +11048,34 @@
             "30": 0.21,
             "60": 0.16
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 2760.0,
+          "likes": 101.0,
+          "comments": 2.0,
+          "shares": 10.0,
+          "saves": 12.0,
+          "follows": 8.0,
+          "avg_s": 26.28,
+          "completion": 0.053,
+          "trafico": {
+            "para_ti": 0.527,
+            "buscar": 0.05,
+            "perfil": 0.409,
+            "siguiendo": 0.006,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.71,
+            "2": 0.5,
+            "3": 0.4,
+            "5": 0.33,
+            "10": 0.29,
+            "15": 0.24,
+            "30": 0.21,
+            "60": 0.16
+          }
         }
       ]
     },
@@ -9878,6 +11227,34 @@
             "30": 0.23,
             "60": 0.16
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 35000.0,
+          "likes": 2075.0,
+          "comments": 17.0,
+          "shares": 256.0,
+          "saves": 391.0,
+          "follows": 70.0,
+          "avg_s": 18.37,
+          "completion": 0.046,
+          "trafico": {
+            "para_ti": 0.918,
+            "buscar": 0.029,
+            "perfil": 0.037,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.78,
+            "2": 0.66,
+            "3": 0.6,
+            "5": 0.5,
+            "10": 0.38,
+            "15": 0.34,
+            "30": 0.23,
+            "60": 0.16
+          }
         }
       ]
     },
@@ -9983,6 +11360,34 @@
             "buscar": 0.024,
             "perfil": 0.217,
             "siguiendo": 0.017,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.81,
+            "2": 0.66,
+            "3": 0.55,
+            "5": 0.49,
+            "10": 0.38,
+            "15": 0.34,
+            "30": 0.27,
+            "60": 0.15
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 7751.0,
+          "likes": 242.0,
+          "comments": 4.0,
+          "shares": 49.0,
+          "saves": 37.0,
+          "follows": 15.0,
+          "avg_s": 15.47,
+          "completion": 0.068,
+          "trafico": {
+            "para_ti": 0.752,
+            "buscar": 0.022,
+            "perfil": 0.202,
+            "siguiendo": 0.018,
             "sonido": 0.001
           },
           "hold": {
@@ -10172,6 +11577,34 @@
             "30": 0.33,
             "60": 0.27
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 107000.0,
+          "likes": 5463.0,
+          "comments": 114.0,
+          "shares": 332.0,
+          "saves": 703.0,
+          "follows": 630.0,
+          "avg_s": 25.97,
+          "completion": 0.067,
+          "trafico": {
+            "para_ti": 0.967,
+            "buscar": 0.002,
+            "perfil": 0.024,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.84,
+            "2": 0.66,
+            "3": 0.56,
+            "5": 0.5,
+            "10": 0.42,
+            "15": 0.38,
+            "30": 0.33,
+            "60": 0.27
+          }
         }
       ]
     },
@@ -10341,6 +11774,34 @@
             "para_ti": 0.859,
             "buscar": 0.026,
             "perfil": 0.105,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.84,
+            "2": 0.66,
+            "3": 0.58,
+            "5": 0.51,
+            "10": 0.42,
+            "15": 0.38,
+            "30": 0.34,
+            "60": 0.28
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 39000.0,
+          "likes": 1997.0,
+          "comments": 51.0,
+          "shares": 238.0,
+          "saves": 283.0,
+          "follows": 185.0,
+          "avg_s": 34.06,
+          "completion": 0.09,
+          "trafico": {
+            "para_ti": 0.86,
+            "buscar": 0.026,
+            "perfil": 0.104,
             "siguiendo": 0.001,
             "sonido": 0.001
           },
@@ -10548,6 +12009,34 @@
             "30": 0.32,
             "60": 0.26
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 13000.0,
+          "likes": 805.0,
+          "comments": 12.0,
+          "shares": 58.0,
+          "saves": 108.0,
+          "follows": 49.0,
+          "avg_s": 31.17,
+          "completion": 0.074,
+          "trafico": {
+            "para_ti": 0.789,
+            "buscar": 0.015,
+            "perfil": 0.181,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.82,
+            "2": 0.61,
+            "3": 0.54,
+            "5": 0.47,
+            "10": 0.41,
+            "15": 0.37,
+            "30": 0.32,
+            "60": 0.26
+          }
         }
       ]
     },
@@ -10718,6 +12207,34 @@
           "saves": 725.0,
           "follows": 632.0,
           "avg_s": 33.35,
+          "completion": 0.073,
+          "trafico": {
+            "para_ti": 0.977,
+            "buscar": 0.003,
+            "perfil": 0.017,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.85,
+            "2": 0.69,
+            "3": 0.62,
+            "5": 0.52,
+            "10": 0.44,
+            "15": 0.4,
+            "30": 0.35,
+            "60": 0.28
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 139000.0,
+          "likes": 4341.0,
+          "comments": 153.0,
+          "shares": 364.0,
+          "saves": 730.0,
+          "follows": 641.0,
+          "avg_s": 33.34,
           "completion": 0.073,
           "trafico": {
             "para_ti": 0.977,
@@ -10932,6 +12449,34 @@
             "30": 0.34,
             "60": 0.28
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 5988.0,
+          "likes": 278.0,
+          "comments": 4.0,
+          "shares": 27.0,
+          "saves": 50.0,
+          "follows": 17.0,
+          "avg_s": 38.84,
+          "completion": 0.146,
+          "trafico": {
+            "para_ti": 0.654,
+            "buscar": 0.038,
+            "perfil": 0.299,
+            "siguiendo": 0.002,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.82,
+            "2": 0.62,
+            "3": 0.54,
+            "5": 0.48,
+            "10": 0.42,
+            "15": 0.39,
+            "30": 0.34,
+            "60": 0.28
+          }
         }
       ]
     },
@@ -11032,6 +12577,34 @@
             "buscar": 0.017,
             "perfil": 0.726,
             "siguiendo": 0.002,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.78,
+            "2": 0.58,
+            "3": 0.49,
+            "5": 0.38,
+            "10": 0.28,
+            "15": 0.26,
+            "30": 0.22,
+            "60": 0.17
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 1762.0,
+          "likes": 67.0,
+          "comments": 1.0,
+          "shares": 2.0,
+          "saves": 11.0,
+          "follows": 10.0,
+          "avg_s": 16.12,
+          "completion": 0.098,
+          "trafico": {
+            "para_ti": 0.24,
+            "buscar": 0.018,
+            "perfil": 0.727,
+            "siguiendo": 0.003,
             "sonido": 0.001
           },
           "hold": {
@@ -11236,6 +12809,34 @@
             "30": 0.23,
             "60": 0.15
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 14000.0,
+          "likes": 554.0,
+          "comments": 29.0,
+          "shares": 50.0,
+          "saves": 102.0,
+          "follows": 33.0,
+          "avg_s": 21.46,
+          "completion": 0.039,
+          "trafico": {
+            "para_ti": 0.919,
+            "buscar": 0.007,
+            "perfil": 0.067,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.82,
+            "2": 0.7,
+            "3": 0.61,
+            "5": 0.5,
+            "10": 0.37,
+            "15": 0.3,
+            "30": 0.23,
+            "60": 0.15
+          }
         }
       ]
     },
@@ -11354,6 +12955,34 @@
             "para_ti": 0.978,
             "buscar": 0.005,
             "perfil": 0.007,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.83,
+            "2": 0.68,
+            "3": 0.63,
+            "5": 0.56,
+            "10": 0.46,
+            "15": 0.41,
+            "30": 0.3,
+            "60": 0.18
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 647000.0,
+          "likes": 39000.0,
+          "comments": 307.0,
+          "shares": 6157.0,
+          "saves": 7446.0,
+          "follows": 1300.0,
+          "avg_s": 19.46,
+          "completion": 0.078,
+          "trafico": {
+            "para_ti": 0.976,
+            "buscar": 0.005,
+            "perfil": 0.008,
             "siguiendo": 0.001,
             "sonido": 0.001
           },
@@ -11571,6 +13200,34 @@
             "30": 0.23,
             "60": 0.16
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 18000.0,
+          "likes": 741.0,
+          "comments": 104.0,
+          "shares": 163.0,
+          "saves": 96.0,
+          "follows": 31.0,
+          "avg_s": 23.29,
+          "completion": 0.064,
+          "trafico": {
+            "para_ti": 0.905,
+            "buscar": 0.04,
+            "perfil": 0.044,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.75,
+            "2": 0.57,
+            "3": 0.53,
+            "5": 0.45,
+            "10": 0.34,
+            "15": 0.29,
+            "30": 0.23,
+            "60": 0.16
+          }
         }
       ]
     },
@@ -11712,6 +13369,34 @@
             "buscar": 0.105,
             "perfil": 0.021,
             "siguiendo": 0.008,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.83,
+            "2": 0.71,
+            "3": 0.66,
+            "5": 0.6,
+            "10": 0.47,
+            "15": 0.42,
+            "30": 0.32,
+            "60": 0.24
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 37000.0,
+          "likes": 1428.0,
+          "comments": 35.0,
+          "shares": 171.0,
+          "saves": 245.0,
+          "follows": 57.0,
+          "avg_s": 26.31,
+          "completion": 0.109,
+          "trafico": {
+            "para_ti": 0.851,
+            "buscar": 0.112,
+            "perfil": 0.02,
+            "siguiendo": 0.009,
             "sonido": 0.001
           },
           "hold": {
@@ -12047,6 +13732,34 @@
             "30": 0.25,
             "60": 0.19
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 41000.0,
+          "likes": 3178.0,
+          "comments": 60.0,
+          "shares": 409.0,
+          "saves": 556.0,
+          "follows": 214.0,
+          "avg_s": 25.17,
+          "completion": 0.062,
+          "trafico": {
+            "para_ti": 0.966,
+            "buscar": 0.006,
+            "perfil": 0.019,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.86,
+            "2": 0.65,
+            "3": 0.57,
+            "5": 0.49,
+            "10": 0.39,
+            "15": 0.31,
+            "30": 0.25,
+            "60": 0.19
+          }
         }
       ]
     },
@@ -12235,6 +13948,34 @@
             "30": 0.24,
             "60": 0.18
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 683.0,
+          "likes": 47.0,
+          "comments": 0.0,
+          "shares": 4.0,
+          "saves": 7.0,
+          "follows": 2.0,
+          "avg_s": 34.99,
+          "completion": 0.049,
+          "trafico": {
+            "para_ti": 0.479,
+            "buscar": 0.041,
+            "perfil": 0.465,
+            "siguiendo": 0.002,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.78,
+            "2": 0.63,
+            "3": 0.56,
+            "5": 0.46,
+            "10": 0.35,
+            "15": 0.3,
+            "30": 0.24,
+            "60": 0.18
+          }
         }
       ]
     },
@@ -12337,6 +14078,34 @@
             "para_ti": 0.755,
             "buscar": 0.21,
             "perfil": 0.03,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.81,
+            "2": 0.68,
+            "3": 0.6,
+            "5": 0.5,
+            "10": 0.37,
+            "15": 0.31,
+            "30": 0.25,
+            "60": 0.15
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 31000.0,
+          "likes": 975.0,
+          "comments": 10.0,
+          "shares": 39.0,
+          "saves": 158.0,
+          "follows": 26.0,
+          "avg_s": 15.56,
+          "completion": 0.057,
+          "trafico": {
+            "para_ti": 0.717,
+            "buscar": 0.25,
+            "perfil": 0.028,
             "siguiendo": 0.001,
             "sonido": 0.001
           },
@@ -12551,6 +14320,34 @@
             "30": 0.26,
             "60": 0.19
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 94000.0,
+          "likes": 3299.0,
+          "comments": 85.0,
+          "shares": 538.0,
+          "saves": 794.0,
+          "follows": 143.0,
+          "avg_s": 27.67,
+          "completion": 0.066,
+          "trafico": {
+            "para_ti": 0.979,
+            "buscar": 0.004,
+            "perfil": 0.01,
+            "siguiendo": 0.002,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.79,
+            "2": 0.64,
+            "3": 0.58,
+            "5": 0.52,
+            "10": 0.38,
+            "15": 0.31,
+            "30": 0.26,
+            "60": 0.19
+          }
         }
       ]
     },
@@ -12706,6 +14503,34 @@
             "30": 0.25,
             "60": 0.19
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 15000.0,
+          "likes": 430.0,
+          "comments": 27.0,
+          "shares": 52.0,
+          "saves": 64.0,
+          "follows": 28.0,
+          "avg_s": 18.73,
+          "completion": 0.079,
+          "trafico": {
+            "para_ti": 0.944,
+            "buscar": 0.008,
+            "perfil": 0.032,
+            "siguiendo": 0.005,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.85,
+            "2": 0.69,
+            "3": 0.59,
+            "5": 0.51,
+            "10": 0.38,
+            "15": 0.31,
+            "30": 0.25,
+            "60": 0.19
+          }
         }
       ]
     },
@@ -12796,6 +14621,33 @@
             "para_ti": 0.87,
             "buscar": 0.001,
             "perfil": 0.123,
+            "siguiendo": 0.002,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.79,
+            "2": 0.69,
+            "3": 0.61,
+            "5": 0.52,
+            "10": 0.37,
+            "15": 0.27,
+            "30": 0.17
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 3093.0,
+          "likes": 152.0,
+          "comments": 1.0,
+          "shares": 4.0,
+          "saves": 8.0,
+          "follows": 4.0,
+          "avg_s": 10.3,
+          "completion": 0.039,
+          "trafico": {
+            "para_ti": 0.866,
+            "buscar": 0.001,
+            "perfil": 0.127,
             "siguiendo": 0.002,
             "sonido": 0.001
           },
@@ -12946,6 +14798,34 @@
             "para_ti": 0.973,
             "buscar": 0.005,
             "perfil": 0.013,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.84,
+            "2": 0.72,
+            "3": 0.67,
+            "5": 0.57,
+            "10": 0.45,
+            "15": 0.41,
+            "30": 0.3,
+            "60": 0.19
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 37000.0,
+          "likes": 1770.0,
+          "comments": 30.0,
+          "shares": 309.0,
+          "saves": 350.0,
+          "follows": 107.0,
+          "avg_s": 22.54,
+          "completion": 0.071,
+          "trafico": {
+            "para_ti": 0.971,
+            "buscar": 0.006,
+            "perfil": 0.014,
             "siguiendo": 0.001,
             "sonido": 0.001
           },
@@ -13133,6 +15013,34 @@
           "completion": 0.073,
           "trafico": {
             "para_ti": 0.954,
+            "buscar": 0.004,
+            "perfil": 0.034,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.86,
+            "2": 0.72,
+            "3": 0.63,
+            "5": 0.46,
+            "10": 0.34,
+            "15": 0.27,
+            "30": 0.23,
+            "60": 0.2
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 11000.0,
+          "likes": 383.0,
+          "comments": 5.0,
+          "shares": 69.0,
+          "saves": 62.0,
+          "follows": 32.0,
+          "avg_s": 24.05,
+          "completion": 0.073,
+          "trafico": {
+            "para_ti": 0.953,
             "buscar": 0.004,
             "perfil": 0.034,
             "siguiendo": 0.001,
@@ -13340,6 +15248,34 @@
             "30": 0.24,
             "60": 0.19
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 40000.0,
+          "likes": 1549.0,
+          "comments": 26.0,
+          "shares": 516.0,
+          "saves": 292.0,
+          "follows": 74.0,
+          "avg_s": 25.99,
+          "completion": 0.081,
+          "trafico": {
+            "para_ti": 0.981,
+            "buscar": 0.003,
+            "perfil": 0.009,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.83,
+            "2": 0.57,
+            "3": 0.51,
+            "5": 0.43,
+            "10": 0.34,
+            "15": 0.29,
+            "30": 0.24,
+            "60": 0.19
+          }
         }
       ]
     },
@@ -13426,6 +15362,33 @@
             "buscar": 0.012,
             "perfil": 0.084,
             "siguiendo": 0.012,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.79,
+            "2": 0.69,
+            "3": 0.63,
+            "5": 0.51,
+            "10": 0.37,
+            "15": 0.27,
+            "30": 0.16
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 3946.0,
+          "likes": 152.0,
+          "comments": 3.0,
+          "shares": 9.0,
+          "saves": 15.0,
+          "follows": 5.0,
+          "avg_s": 9.62,
+          "completion": 0.053,
+          "trafico": {
+            "para_ti": 0.881,
+            "buscar": 0.013,
+            "perfil": 0.084,
+            "siguiendo": 0.015,
             "sonido": 0.001
           },
           "hold": {
@@ -13565,6 +15528,34 @@
           "saves": 303.0,
           "follows": 74.0,
           "avg_s": 19.38,
+          "completion": 0.059,
+          "trafico": {
+            "para_ti": 0.982,
+            "buscar": 0.006,
+            "perfil": 0.007,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.84,
+            "2": 0.72,
+            "3": 0.66,
+            "5": 0.58,
+            "10": 0.5,
+            "15": 0.38,
+            "30": 0.29,
+            "60": 0.14
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 63000.0,
+          "likes": 1773.0,
+          "comments": 23.0,
+          "shares": 124.0,
+          "saves": 316.0,
+          "follows": 74.0,
+          "avg_s": 19.35,
           "completion": 0.059,
           "trafico": {
             "para_ti": 0.982,
@@ -13796,6 +15787,34 @@
             "30": 0.23,
             "60": 0.18
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 14000.0,
+          "likes": 552.0,
+          "comments": 12.0,
+          "shares": 87.0,
+          "saves": 82.0,
+          "follows": 38.0,
+          "avg_s": 24.07,
+          "completion": 0.057,
+          "trafico": {
+            "para_ti": 0.96,
+            "buscar": 0.007,
+            "perfil": 0.023,
+            "siguiendo": 0.003,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.78,
+            "2": 0.64,
+            "3": 0.56,
+            "5": 0.48,
+            "10": 0.36,
+            "15": 0.29,
+            "30": 0.23,
+            "60": 0.18
+          }
         }
       ]
     },
@@ -13936,6 +15955,34 @@
             "buscar": 0.016,
             "perfil": 0.227,
             "siguiendo": 0.012,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.83,
+            "2": 0.69,
+            "3": 0.55,
+            "5": 0.35,
+            "10": 0.22,
+            "15": 0.16,
+            "30": 0.11,
+            "60": 0.07
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 1566.0,
+          "likes": 43.0,
+          "comments": 3.0,
+          "shares": 4.0,
+          "saves": 6.0,
+          "follows": 4.0,
+          "avg_s": 11.55,
+          "completion": 0.035,
+          "trafico": {
+            "para_ti": 0.728,
+            "buscar": 0.016,
+            "perfil": 0.235,
+            "siguiendo": 0.013,
             "sonido": 0.001
           },
           "hold": {
@@ -14094,6 +16141,34 @@
             "30": 0.14,
             "60": 0.07
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 7922.0,
+          "likes": 405.0,
+          "comments": 15.0,
+          "shares": 13.0,
+          "saves": 63.0,
+          "follows": 12.0,
+          "avg_s": 10.85,
+          "completion": 0.021,
+          "trafico": {
+            "para_ti": 0.494,
+            "buscar": 0.453,
+            "perfil": 0.045,
+            "siguiendo": 0.002,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.82,
+            "2": 0.64,
+            "3": 0.55,
+            "5": 0.42,
+            "10": 0.28,
+            "15": 0.22,
+            "30": 0.14,
+            "60": 0.07
+          }
         }
       ]
     },
@@ -14237,6 +16312,34 @@
             "30": 0.24,
             "60": 0.14
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 12000.0,
+          "likes": 323.0,
+          "comments": 4.0,
+          "shares": 22.0,
+          "saves": 46.0,
+          "follows": 18.0,
+          "avg_s": 18.11,
+          "completion": 0.064,
+          "trafico": {
+            "para_ti": 0.954,
+            "buscar": 0.008,
+            "perfil": 0.028,
+            "siguiendo": 0.006,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.84,
+            "2": 0.72,
+            "3": 0.64,
+            "5": 0.56,
+            "10": 0.43,
+            "15": 0.36,
+            "30": 0.24,
+            "60": 0.14
+          }
         }
       ]
     },
@@ -14363,6 +16466,34 @@
             "30": 0.23,
             "60": 0.15
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 14000.0,
+          "likes": 219.0,
+          "comments": 4.0,
+          "shares": 9.0,
+          "saves": 33.0,
+          "follows": 9.0,
+          "avg_s": 18.56,
+          "completion": 0.061,
+          "trafico": {
+            "para_ti": 0.97,
+            "buscar": 0.003,
+            "perfil": 0.025,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.84,
+            "2": 0.71,
+            "3": 0.65,
+            "5": 0.56,
+            "10": 0.41,
+            "15": 0.35,
+            "30": 0.23,
+            "60": 0.15
+          }
         }
       ]
     },
@@ -14450,6 +16581,33 @@
             "para_ti": 0.658,
             "buscar": 0.318,
             "perfil": 0.016,
+            "siguiendo": 0.002,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.82,
+            "2": 0.66,
+            "3": 0.56,
+            "5": 0.49,
+            "10": 0.37,
+            "15": 0.32,
+            "30": 0.26
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 20000.0,
+          "likes": 704.0,
+          "comments": 13.0,
+          "shares": 274.0,
+          "saves": 89.0,
+          "follows": 47.0,
+          "avg_s": 14.39,
+          "completion": 0.101,
+          "trafico": {
+            "para_ti": 0.655,
+            "buscar": 0.32,
+            "perfil": 0.017,
             "siguiendo": 0.002,
             "sonido": 0.001
           },
@@ -14595,6 +16753,34 @@
           "trafico": {
             "para_ti": 0.981,
             "buscar": 0.008,
+            "perfil": 0.006,
+            "siguiendo": 0.002,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.86,
+            "2": 0.71,
+            "3": 0.64,
+            "5": 0.59,
+            "10": 0.42,
+            "15": 0.36,
+            "30": 0.29,
+            "60": 0.21
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 71000.0,
+          "likes": 1740.0,
+          "comments": 11.0,
+          "shares": 84.0,
+          "saves": 172.0,
+          "follows": 63.0,
+          "avg_s": 23.89,
+          "completion": 0.076,
+          "trafico": {
+            "para_ti": 0.978,
+            "buscar": 0.01,
             "perfil": 0.006,
             "siguiendo": 0.002,
             "sonido": 0.001
@@ -14761,6 +16947,34 @@
             "30": 0.16,
             "60": 0.11
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 1319.0,
+          "likes": 46.0,
+          "comments": 2.0,
+          "shares": 3.0,
+          "saves": 4.0,
+          "follows": 4.0,
+          "avg_s": 16.78,
+          "completion": 0.059,
+          "trafico": {
+            "para_ti": 0.636,
+            "buscar": 0.024,
+            "perfil": 0.317,
+            "siguiendo": 0.015,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.79,
+            "2": 0.65,
+            "3": 0.59,
+            "5": 0.47,
+            "10": 0.31,
+            "15": 0.24,
+            "30": 0.16,
+            "60": 0.11
+          }
         }
       ]
     },
@@ -14909,6 +17123,34 @@
             "30": 0.28,
             "60": 0.22
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 58000.0,
+          "likes": 2279.0,
+          "comments": 31.0,
+          "shares": 393.0,
+          "saves": 497.0,
+          "follows": 152.0,
+          "avg_s": 22.72,
+          "completion": 0.098,
+          "trafico": {
+            "para_ti": 0.973,
+            "buscar": 0.005,
+            "perfil": 0.01,
+            "siguiendo": 0.002,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.83,
+            "2": 0.64,
+            "3": 0.58,
+            "5": 0.5,
+            "10": 0.4,
+            "15": 0.35,
+            "30": 0.28,
+            "60": 0.22
+          }
         }
       ]
     },
@@ -15023,6 +17265,34 @@
             "30": 0.33,
             "60": 0.18
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 60000.0,
+          "likes": 2800.0,
+          "comments": 58.0,
+          "shares": 440.0,
+          "saves": 507.0,
+          "follows": 141.0,
+          "avg_s": 20.52,
+          "completion": 0.1,
+          "trafico": {
+            "para_ti": 0.98,
+            "buscar": 0.004,
+            "perfil": 0.009,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.86,
+            "2": 0.73,
+            "3": 0.68,
+            "5": 0.6,
+            "10": 0.51,
+            "15": 0.45,
+            "30": 0.33,
+            "60": 0.18
+          }
         }
       ]
     },
@@ -15048,7 +17318,7 @@
         0.54,
         0.48,
         0.44,
-        0.43,
+        0.42,
         0.41,
         0.39,
         0.38,
@@ -15128,13 +17398,13 @@
         0.12,
         0.12,
         0.12,
-        0.12,
         0.11,
         0.11,
         0.11,
         0.11,
         0.11,
         0.11,
+        0.1,
         0.1,
         0.1,
         0.09,
@@ -15156,6 +17426,34 @@
           "trafico": {
             "para_ti": 0.958,
             "buscar": 0.012,
+            "perfil": 0.02,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.8,
+            "2": 0.65,
+            "3": 0.59,
+            "5": 0.48,
+            "10": 0.38,
+            "15": 0.32,
+            "30": 0.25,
+            "60": 0.17
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 27000.0,
+          "likes": 1301.0,
+          "comments": 12.0,
+          "shares": 168.0,
+          "saves": 268.0,
+          "follows": 89.0,
+          "avg_s": 19.07,
+          "completion": 0.061,
+          "trafico": {
+            "para_ti": 0.956,
+            "buscar": 0.014,
             "perfil": 0.02,
             "siguiendo": 0.001,
             "sonido": 0.001
@@ -15217,7 +17515,7 @@
         0.37,
         0.36,
         0.36,
-        0.35,
+        0.36,
         0.35,
         0.35,
         0.34,
@@ -15236,12 +17534,12 @@
         0.3,
         0.3,
         0.3,
+        0.3,
         0.29,
         0.29,
         0.29,
         0.29,
         0.29,
-        0.28,
         0.28,
         0.28,
         0.28,
@@ -15263,13 +17561,13 @@
         0.25,
         0.25,
         0.25,
+        0.25,
         0.24,
         0.24,
         0.24,
         0.24,
         0.24,
         0.24,
-        0.24,
         0.23,
         0.23,
         0.23,
@@ -15327,7 +17625,7 @@
         0.18,
         0.18,
         0.18,
-        0.17,
+        0.18,
         0.17,
         0.17,
         0.17,
@@ -15375,6 +17673,34 @@
             "30": 0.35,
             "60": 0.27
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 40000.0,
+          "likes": 1733.0,
+          "comments": 84.0,
+          "shares": 137.0,
+          "saves": 161.0,
+          "follows": 89.0,
+          "avg_s": 38.24,
+          "completion": 0.133,
+          "trafico": {
+            "para_ti": 0.978,
+            "buscar": 0.004,
+            "perfil": 0.011,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.86,
+            "2": 0.7,
+            "3": 0.62,
+            "5": 0.56,
+            "10": 0.47,
+            "15": 0.42,
+            "30": 0.35,
+            "60": 0.27
+          }
         }
       ]
     },
@@ -15400,16 +17726,16 @@
         0.54,
         0.48,
         0.44,
-        0.37,
+        0.36,
         0.34,
         0.32,
         0.31,
         0.3,
-        0.29,
+        0.28,
         0.27,
         0.26,
         0.25,
-        0.25,
+        0.24,
         0.24,
         0.23,
         0.23,
@@ -15435,7 +17761,7 @@
         0.16,
         0.16,
         0.16,
-        0.16,
+        0.15,
         0.15,
         0.15,
         0.15,
@@ -15518,6 +17844,34 @@
             "para_ti": 0.863,
             "buscar": 0.013,
             "perfil": 0.112,
+            "siguiendo": 0.008,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.79,
+            "2": 0.63,
+            "3": 0.58,
+            "5": 0.48,
+            "10": 0.31,
+            "15": 0.25,
+            "30": 0.18,
+            "60": 0.06
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 4028.0,
+          "likes": 140.0,
+          "comments": 4.0,
+          "shares": 13.0,
+          "saves": 22.0,
+          "follows": 5.0,
+          "avg_s": 14.71,
+          "completion": 0.025,
+          "trafico": {
+            "para_ti": 0.857,
+            "buscar": 0.015,
+            "perfil": 0.116,
             "siguiendo": 0.008,
             "sonido": 0.001
           },
@@ -15615,7 +17969,7 @@
         0.11,
         0.11,
         0.11,
-        0.11,
+        0.1,
         0.1,
         0.1,
         0.1,
@@ -15638,7 +17992,7 @@
         0.08,
         0.08,
         0.08,
-        0.08,
+        0.07,
         0.07,
         0.07,
         0.05
@@ -15659,6 +18013,34 @@
             "buscar": 0.005,
             "perfil": 0.016,
             "siguiendo": 0.003,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.83,
+            "2": 0.67,
+            "3": 0.6,
+            "5": 0.52,
+            "10": 0.41,
+            "15": 0.33,
+            "30": 0.2,
+            "60": 0.12
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 30000.0,
+          "likes": 756.0,
+          "comments": 2.0,
+          "shares": 40.0,
+          "saves": 155.0,
+          "follows": 27.0,
+          "avg_s": 15.45,
+          "completion": 0.049,
+          "trafico": {
+            "para_ti": 0.97,
+            "buscar": 0.006,
+            "perfil": 0.016,
+            "siguiendo": 0.004,
             "sonido": 0.001
           },
           "hold": {
@@ -15699,7 +18081,7 @@
         0.47,
         0.43,
         0.41,
-        0.4,
+        0.39,
         0.38,
         0.37,
         0.36,
@@ -15736,7 +18118,7 @@
         0.22,
         0.21,
         0.21,
-        0.21,
+        0.2,
         0.2,
         0.2,
         0.2,
@@ -15807,6 +18189,34 @@
             "30": 0.27,
             "60": 0.17
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 57000.0,
+          "likes": 1621.0,
+          "comments": 141.0,
+          "shares": 286.0,
+          "saves": 243.0,
+          "follows": 76.0,
+          "avg_s": 19.43,
+          "completion": 0.074,
+          "trafico": {
+            "para_ti": 0.985,
+            "buscar": 0.002,
+            "perfil": 0.01,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.8,
+            "2": 0.65,
+            "3": 0.6,
+            "5": 0.54,
+            "10": 0.39,
+            "15": 0.35,
+            "30": 0.27,
+            "60": 0.17
+          }
         }
       ]
     },
@@ -15862,7 +18272,7 @@
         0.24,
         0.22,
         0.21,
-        0.2,
+        0.19,
         0.19,
         0.18,
         0.18,
@@ -15914,6 +18324,34 @@
           "trafico": {
             "para_ti": 0.98,
             "buscar": 0.004,
+            "perfil": 0.01,
+            "siguiendo": 0.002,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.84,
+            "2": 0.73,
+            "3": 0.68,
+            "5": 0.61,
+            "10": 0.44,
+            "15": 0.36,
+            "30": 0.26,
+            "60": 0.13
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 60000.0,
+          "likes": 2279.0,
+          "comments": 55.0,
+          "shares": 283.0,
+          "saves": 323.0,
+          "follows": 173.0,
+          "avg_s": 22.83,
+          "completion": 0.057,
+          "trafico": {
+            "para_ti": 0.979,
+            "buscar": 0.005,
             "perfil": 0.01,
             "siguiendo": 0.002,
             "sonido": 0.001
@@ -16058,6 +18496,34 @@
             "30": 0.3,
             "60": 0.24
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 199000.0,
+          "likes": 6680.0,
+          "comments": 53.0,
+          "shares": 822.0,
+          "saves": 1218.0,
+          "follows": 233.0,
+          "avg_s": 30.56,
+          "completion": 0.098,
+          "trafico": {
+            "para_ti": 0.993,
+            "buscar": 0.001,
+            "perfil": 0.004,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.85,
+            "2": 0.72,
+            "3": 0.64,
+            "5": 0.57,
+            "10": 0.48,
+            "15": 0.43,
+            "30": 0.3,
+            "60": 0.24
+          }
         }
       ]
     },
@@ -16102,7 +18568,7 @@
         0.21,
         0.2,
         0.19,
-        0.19,
+        0.18,
         0.18,
         0.17,
         0.16,
@@ -16134,6 +18600,33 @@
           "trafico": {
             "para_ti": 0.92,
             "buscar": 0.059,
+            "perfil": 0.014,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.78,
+            "2": 0.63,
+            "3": 0.55,
+            "5": 0.45,
+            "10": 0.33,
+            "15": 0.28,
+            "30": 0.16
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 51000.0,
+          "likes": 1689.0,
+          "comments": 57.0,
+          "shares": 486.0,
+          "saves": 232.0,
+          "follows": 43.0,
+          "avg_s": 14.75,
+          "completion": 0.081,
+          "trafico": {
+            "para_ti": 0.918,
+            "buscar": 0.06,
             "perfil": 0.014,
             "siguiendo": 0.001,
             "sonido": 0.001
@@ -16201,22 +18694,22 @@
         0.26,
         0.25,
         0.25,
-        0.24,
+        0.25,
         0.24,
         0.24,
         0.23,
         0.23,
         0.23,
-        0.22,
+        0.23,
         0.22,
         0.22,
         0.21,
         0.21,
-        0.2,
+        0.21,
         0.2,
         0.19,
         0.19,
-        0.18,
+        0.19,
         0.18,
         0.17,
         0.14
@@ -16234,6 +18727,33 @@
           "completion": 0.134,
           "trafico": {
             "para_ti": 0.99,
+            "buscar": 0.001,
+            "perfil": 0.004,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.81,
+            "2": 0.67,
+            "3": 0.61,
+            "5": 0.55,
+            "10": 0.43,
+            "15": 0.36,
+            "30": 0.27
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 282000.0,
+          "likes": 11000.0,
+          "comments": 531.0,
+          "shares": 1070.0,
+          "saves": 1494.0,
+          "follows": 272.0,
+          "avg_s": 22.31,
+          "completion": 0.135,
+          "trafico": {
+            "para_ti": 0.989,
             "buscar": 0.001,
             "perfil": 0.004,
             "siguiendo": 0.001,
@@ -16269,10 +18789,10 @@
         1.0,
         0.8,
         0.63,
-        0.58,
+        0.57,
         0.51,
         0.43,
-        0.39,
+        0.38,
         0.35,
         0.33,
         0.31,
@@ -16293,23 +18813,23 @@
         0.19,
         0.18,
         0.18,
-        0.18,
         0.17,
         0.17,
+        0.17,
         0.16,
         0.16,
         0.16,
         0.15,
         0.15,
-        0.15,
         0.14,
         0.14,
         0.14,
+        0.14,
         0.13,
         0.13,
         0.13,
         0.13,
-        0.13,
+        0.12,
         0.12,
         0.12,
         0.12,
@@ -16389,6 +18909,34 @@
             "30": 0.16,
             "60": 0.09
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 8747.0,
+          "likes": 298.0,
+          "comments": 10.0,
+          "shares": 33.0,
+          "saves": 43.0,
+          "follows": 9.0,
+          "avg_s": 17.79,
+          "completion": 0.04,
+          "trafico": {
+            "para_ti": 0.928,
+            "buscar": 0.008,
+            "perfil": 0.059,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.8,
+            "2": 0.63,
+            "3": 0.57,
+            "5": 0.43,
+            "10": 0.29,
+            "15": 0.24,
+            "30": 0.16,
+            "60": 0.09
+          }
         }
       ]
     },
@@ -16416,18 +18964,18 @@
         0.52,
         0.48,
         0.47,
-        0.45,
+        0.46,
         0.44,
         0.44,
         0.43,
         0.43,
-        0.42,
+        0.43,
         0.42,
         0.42,
         0.41,
         0.41,
         0.41,
-        0.4,
+        0.41,
         0.4,
         0.4,
         0.39,
@@ -16455,11 +19003,11 @@
         0.29,
         0.28,
         0.28,
+        0.28,
         0.27,
         0.27,
         0.27,
         0.27,
-        0.26,
         0.26,
         0.26,
         0.26,
@@ -16467,18 +19015,18 @@
         0.25,
         0.25,
         0.25,
+        0.25,
         0.24,
         0.24,
         0.24,
         0.24,
-        0.24,
         0.23,
         0.23,
         0.23,
         0.23,
         0.23,
         0.23,
-        0.22,
+        0.23,
         0.22,
         0.22,
         0.22,
@@ -16489,11 +19037,11 @@
         0.21,
         0.21,
         0.21,
-        0.2,
+        0.21,
         0.2,
         0.2,
         0.18,
-        0.14
+        0.15
       ],
       "snapshots": [
         {
@@ -16523,6 +19071,34 @@
             "30": 0.34,
             "60": 0.24
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 25000.0,
+          "likes": 655.0,
+          "comments": 4.0,
+          "shares": 69.0,
+          "saves": 72.0,
+          "follows": 19.0,
+          "avg_s": 34.07,
+          "completion": 0.154,
+          "trafico": {
+            "para_ti": 0.976,
+            "buscar": 0.002,
+            "perfil": 0.019,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.85,
+            "2": 0.72,
+            "3": 0.65,
+            "5": 0.57,
+            "10": 0.44,
+            "15": 0.42,
+            "30": 0.34,
+            "60": 0.25
+          }
         }
       ]
     },
@@ -16545,37 +19121,36 @@
         0.82,
         0.66,
         0.6,
-        0.58,
+        0.57,
         0.55,
         0.52,
-        0.49,
+        0.48,
         0.46,
-        0.45,
+        0.44,
         0.43,
         0.41,
-        0.4,
         0.39,
+        0.38,
         0.37,
         0.36,
         0.35,
         0.34,
-        0.34,
+        0.33,
         0.32,
         0.31,
         0.3,
         0.29,
         0.29,
-        0.29,
+        0.28,
         0.28,
         0.27,
-        0.27,
+        0.26,
         0.26,
         0.25,
         0.24,
-        0.24,
         0.23,
         0.23,
-        0.22,
+        0.23,
         0.22,
         0.22,
         0.22,
@@ -16584,8 +19159,8 @@
         0.2,
         0.2,
         0.19,
+        0.19,
         0.18,
-        0.18,
         0.17,
         0.17,
         0.17,
@@ -16610,7 +19185,7 @@
         0.13,
         0.13,
         0.13,
-        0.12,
+        0.13,
         0.12,
         0.12,
         0.12,
@@ -16619,6 +19194,7 @@
         0.11,
         0.11,
         0.11,
+        0.1,
         0.1,
         0.1,
         0.1,
@@ -16654,6 +19230,34 @@
             "15": 0.36,
             "30": 0.24,
             "60": 0.15
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 29000.0,
+          "likes": 636.0,
+          "comments": 11.0,
+          "shares": 102.0,
+          "saves": 107.0,
+          "follows": 28.0,
+          "avg_s": 24.75,
+          "completion": 0.079,
+          "trafico": {
+            "para_ti": 0.965,
+            "buscar": 0.007,
+            "perfil": 0.018,
+            "siguiendo": 0.006,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.82,
+            "2": 0.66,
+            "3": 0.6,
+            "5": 0.55,
+            "10": 0.43,
+            "15": 0.36,
+            "30": 0.24,
+            "60": 0.14
           }
         }
       ]
@@ -16692,7 +19296,6 @@
         0.34,
         0.33,
         0.33,
-        0.33,
         0.32,
         0.32,
         0.32,
@@ -16701,6 +19304,7 @@
         0.3,
         0.3,
         0.3,
+        0.3,
         0.29,
         0.29,
         0.29,
@@ -16708,7 +19312,6 @@
         0.28,
         0.28,
         0.28,
-        0.28,
         0.27,
         0.27,
         0.27,
@@ -16719,7 +19322,7 @@
         0.26,
         0.26,
         0.26,
-        0.25,
+        0.26,
         0.25,
         0.25,
         0.25,
@@ -16730,6 +19333,7 @@
         0.24,
         0.24,
         0.24,
+        0.24,
         0.23,
         0.23,
         0.23,
@@ -16830,7 +19434,8 @@
         0.14,
         0.14,
         0.14,
-        0.13,
+        0.14,
+        0.14,
         0.13,
         0.13,
         0.13,
@@ -16874,7 +19479,6 @@
         0.12,
         0.12,
         0.12,
-        0.11,
         0.11,
         0.11,
         0.11,
@@ -16939,6 +19543,34 @@
             "30": 0.29,
             "60": 0.23
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 12000.0,
+          "likes": 615.0,
+          "comments": 4.0,
+          "shares": 127.0,
+          "saves": 128.0,
+          "follows": 76.0,
+          "avg_s": 58.34,
+          "completion": 0.055,
+          "trafico": {
+            "para_ti": 0.92,
+            "buscar": 0.005,
+            "perfil": 0.065,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.81,
+            "2": 0.7,
+            "3": 0.63,
+            "5": 0.53,
+            "10": 0.4,
+            "15": 0.35,
+            "30": 0.29,
+            "60": 0.23
+          }
         }
       ]
     },
@@ -16972,13 +19604,13 @@
         0.36,
         0.35,
         0.34,
-        0.33,
+        0.32,
         0.31,
         0.3,
         0.28,
         0.27,
         0.26,
-        0.26,
+        0.25,
         0.25,
         0.25,
         0.24,
@@ -17037,6 +19669,33 @@
             "15": 0.33,
             "30": 0.22
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 15000.0,
+          "likes": 452.0,
+          "comments": 26.0,
+          "shares": 49.0,
+          "saves": 45.0,
+          "follows": 26.0,
+          "avg_s": 18.21,
+          "completion": 0.095,
+          "trafico": {
+            "para_ti": 0.935,
+            "buscar": 0.002,
+            "perfil": 0.056,
+            "siguiendo": 0.004,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.84,
+            "2": 0.66,
+            "3": 0.58,
+            "5": 0.5,
+            "10": 0.39,
+            "15": 0.32,
+            "30": 0.22
+          }
         }
       ]
     },
@@ -17071,7 +19730,7 @@
         0.45,
         0.42,
         0.4,
-        0.4,
+        0.39,
         0.39,
         0.38,
         0.38,
@@ -17151,7 +19810,7 @@
         0.2,
         0.2,
         0.2,
-        0.19,
+        0.2,
         0.19,
         0.19,
         0.19,
@@ -17262,6 +19921,34 @@
             "30": 0.34,
             "60": 0.25
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 93000.0,
+          "likes": 6419.0,
+          "comments": 75.0,
+          "shares": 1116.0,
+          "saves": 1376.0,
+          "follows": 437.0,
+          "avg_s": 53.35,
+          "completion": 0.066,
+          "trafico": {
+            "para_ti": 0.975,
+            "buscar": 0.002,
+            "perfil": 0.014,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.84,
+            "2": 0.7,
+            "3": 0.63,
+            "5": 0.55,
+            "10": 0.48,
+            "15": 0.4,
+            "30": 0.34,
+            "60": 0.25
+          }
         }
       ]
     },
@@ -17285,13 +19972,13 @@
         0.67,
         0.6,
         0.56,
-        0.54,
+        0.53,
         0.51,
         0.49,
-        0.48,
+        0.47,
         0.46,
         0.45,
-        0.45,
+        0.44,
         0.44,
         0.43,
         0.42,
@@ -17300,9 +19987,9 @@
         0.39,
         0.38,
         0.38,
-        0.38,
         0.37,
         0.37,
+        0.36,
         0.35,
         0.34,
         0.33,
@@ -17320,7 +20007,7 @@
         0.26,
         0.25,
         0.25,
-        0.25,
+        0.24,
         0.24,
         0.24,
         0.24,
@@ -17333,16 +20020,16 @@
         0.21,
         0.21,
         0.21,
-        0.21,
         0.2,
         0.2,
         0.2,
+        0.2,
         0.19,
         0.19,
         0.19,
         0.19,
         0.19,
-        0.19,
+        0.18,
         0.18,
         0.18,
         0.18,
@@ -17362,12 +20049,12 @@
         0.15,
         0.15,
         0.15,
-        0.15,
         0.14,
         0.14,
         0.14,
         0.14,
         0.14,
+        0.14,
         0.13,
         0.13,
         0.13,
@@ -17376,7 +20063,6 @@
         0.13,
         0.13,
         0.13,
-        0.13,
         0.12,
         0.12,
         0.12,
@@ -17402,6 +20088,7 @@
         0.11,
         0.11,
         0.11,
+        0.11,
         0.1,
         0.1,
         0.1,
@@ -17431,7 +20118,6 @@
         0.09,
         0.09,
         0.09,
-        0.09,
         0.08,
         0.08,
         0.08,
@@ -17448,6 +20134,7 @@
         0.08,
         0.08,
         0.08,
+        0.07,
         0.07,
         0.07,
         0.07,
@@ -17487,6 +20174,34 @@
             "30": 0.28,
             "60": 0.19
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 45000.0,
+          "likes": 1930.0,
+          "comments": 41.0,
+          "shares": 524.0,
+          "saves": 441.0,
+          "follows": 125.0,
+          "avg_s": 39.55,
+          "completion": 0.065,
+          "trafico": {
+            "para_ti": 0.956,
+            "buscar": 0.002,
+            "perfil": 0.033,
+            "siguiendo": 0.002,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.8,
+            "2": 0.67,
+            "3": 0.6,
+            "5": 0.53,
+            "10": 0.45,
+            "15": 0.41,
+            "30": 0.28,
+            "60": 0.19
+          }
         }
       ]
     },
@@ -17507,34 +20222,32 @@
       "curva": [
         1.0,
         0.76,
-        0.56,
+        0.55,
         0.44,
         0.39,
-        0.37,
-        0.31,
-        0.29,
-        0.26,
+        0.36,
+        0.3,
+        0.28,
         0.25,
-        0.23,
+        0.24,
         0.23,
         0.22,
         0.21,
         0.2,
         0.2,
-        0.2,
         0.19,
         0.19,
+        0.19,
+        0.18,
         0.18,
         0.17,
         0.17,
         0.16,
-        0.16,
+        0.15,
         0.15,
         0.14,
         0.14,
-        0.14,
-        0.14,
-        0.14,
+        0.13,
         0.13,
         0.13,
         0.13,
@@ -17559,8 +20272,6 @@
         0.11,
         0.11,
         0.11,
-        0.11,
-        0.11,
         0.1,
         0.1,
         0.1,
@@ -17576,6 +20287,7 @@
         0.1,
         0.1,
         0.1,
+        0.1,
         0.09,
         0.09,
         0.09,
@@ -17618,14 +20330,6 @@
         0.08,
         0.08,
         0.08,
-        0.08,
-        0.08,
-        0.08,
-        0.08,
-        0.08,
-        0.08,
-        0.08,
-        0.08,
         0.07,
         0.07,
         0.07,
@@ -17649,6 +20353,17 @@
         0.07,
         0.07,
         0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
         0.06,
         0.06,
         0.06,
@@ -17704,6 +20419,34 @@
             "30": 0.13,
             "60": 0.1
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 1109.0,
+          "likes": 31.0,
+          "comments": 2.0,
+          "shares": 2.0,
+          "saves": 5.0,
+          "follows": 4.0,
+          "avg_s": 22.75,
+          "completion": 0.024,
+          "trafico": {
+            "para_ti": 0.588,
+            "buscar": 0.006,
+            "perfil": 0.392,
+            "siguiendo": 0.004,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.76,
+            "2": 0.55,
+            "3": 0.44,
+            "5": 0.36,
+            "10": 0.23,
+            "15": 0.19,
+            "30": 0.13,
+            "60": 0.1
+          }
         }
       ]
     },
@@ -17723,17 +20466,16 @@
       "vinculo": "auto",
       "curva": [
         1.0,
-        0.8,
-        0.58,
-        0.43,
-        0.39,
-        0.35,
+        0.79,
+        0.57,
+        0.42,
+        0.38,
+        0.34,
         0.3,
         0.28,
-        0.27,
         0.26,
         0.25,
-        0.23,
+        0.25,
         0.23,
         0.22,
         0.21,
@@ -17749,6 +20491,7 @@
         0.17,
         0.17,
         0.17,
+        0.16,
         0.16,
         0.15,
         0.15,
@@ -17781,6 +20524,7 @@
         0.11,
         0.11,
         0.11,
+        0.11,
         0.1,
         0.1,
         0.1,
@@ -17794,13 +20538,6 @@
         0.1,
         0.1,
         0.1,
-        0.1,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
         0.09,
         0.09,
         0.09,
@@ -17842,6 +20579,11 @@
         0.08,
         0.08,
         0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
         0.07,
         0.07,
         0.07,
@@ -17868,6 +20610,7 @@
         0.07,
         0.07,
         0.07,
+        0.06,
         0.06,
         0.06,
         0.06,
@@ -17879,7 +20622,7 @@
         0.05,
         0.04,
         0.04,
-        0.03,
+        0.04,
         0.03,
         0.02
       ],
@@ -17911,6 +20654,34 @@
             "30": 0.15,
             "60": 0.1
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 1039.0,
+          "likes": 34.0,
+          "comments": 2.0,
+          "shares": 8.0,
+          "saves": 7.0,
+          "follows": 4.0,
+          "avg_s": 21.8,
+          "completion": 0.026,
+          "trafico": {
+            "para_ti": 0.73,
+            "buscar": 0.019,
+            "perfil": 0.238,
+            "siguiendo": 0.002,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.79,
+            "2": 0.57,
+            "3": 0.42,
+            "5": 0.34,
+            "10": 0.25,
+            "15": 0.2,
+            "30": 0.15,
+            "60": 0.1
+          }
         }
       ]
     },
@@ -17931,26 +20702,25 @@
       "curva": [
         1.0,
         0.79,
-        0.63,
-        0.52,
-        0.46,
-        0.42,
-        0.37,
-        0.34,
-        0.31,
+        0.62,
+        0.51,
+        0.45,
+        0.4,
+        0.36,
+        0.33,
         0.3,
+        0.29,
         0.28,
-        0.27,
         0.26,
+        0.25,
         0.25,
         0.24,
         0.24,
-        0.24,
-        0.23,
         0.23,
         0.23,
         0.22,
         0.22,
+        0.22,
         0.21,
         0.21,
         0.21,
@@ -17972,7 +20742,6 @@
         0.17,
         0.17,
         0.17,
-        0.17,
         0.16,
         0.16,
         0.16,
@@ -17981,6 +20750,7 @@
         0.16,
         0.16,
         0.16,
+        0.16,
         0.15,
         0.15,
         0.15,
@@ -17989,8 +20759,7 @@
         0.15,
         0.15,
         0.15,
-        0.15,
-        0.15,
+        0.14,
         0.14,
         0.14,
         0.14,
@@ -18005,8 +20774,8 @@
         0.13,
         0.13,
         0.13,
-        0.12,
-        0.12,
+        0.13,
+        0.13,
         0.12,
         0.12,
         0.12,
@@ -18019,6 +20788,8 @@
         0.11,
         0.11,
         0.11,
+        0.11,
+        0.11,
         0.1,
         0.1,
         0.1,
@@ -18036,7 +20807,7 @@
         0.1,
         0.1,
         0.1,
-        0.1,
+        0.09,
         0.09,
         0.09,
         0.09,
@@ -18072,7 +20843,7 @@
         0.06,
         0.06,
         0.06,
-        0.05,
+        0.06,
         0.05,
         0.05,
         0.05,
@@ -18122,6 +20893,34 @@
             "30": 0.2,
             "60": 0.15
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 1080.0,
+          "likes": 45.0,
+          "comments": 8.0,
+          "shares": 5.0,
+          "saves": 5.0,
+          "follows": 3.0,
+          "avg_s": 29.18,
+          "completion": 0.043,
+          "trafico": {
+            "para_ti": 0.762,
+            "buscar": 0.019,
+            "perfil": 0.21,
+            "siguiendo": 0.002,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.79,
+            "2": 0.62,
+            "3": 0.51,
+            "5": 0.4,
+            "10": 0.28,
+            "15": 0.24,
+            "30": 0.19,
+            "60": 0.14
+          }
         }
       ]
     },
@@ -18143,7 +20942,7 @@
         1.0,
         0.85,
         0.73,
-        0.67,
+        0.66,
         0.61,
         0.57,
         0.53,
@@ -18152,17 +20951,18 @@
         0.45,
         0.43,
         0.42,
-        0.41,
+        0.42,
         0.41,
         0.4,
         0.39,
         0.38,
-        0.37,
+        0.38,
         0.37,
         0.36,
         0.36,
         0.35,
         0.35,
+        0.34,
         0.34,
         0.33,
         0.33,
@@ -18213,6 +21013,7 @@
         0.16,
         0.16,
         0.16,
+        0.16,
         0.15,
         0.15,
         0.15,
@@ -18233,8 +21034,6 @@
         0.13,
         0.13,
         0.13,
-        0.12,
-        0.12,
         0.12,
         0.12,
         0.12,
@@ -18268,6 +21067,34 @@
             "30": 0.31,
             "60": 0.19
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 16000.0,
+          "likes": 750.0,
+          "comments": 22.0,
+          "shares": 124.0,
+          "saves": 140.0,
+          "follows": 36.0,
+          "avg_s": 32.74,
+          "completion": 0.146,
+          "trafico": {
+            "para_ti": 0.972,
+            "buscar": 0.004,
+            "perfil": 0.016,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.85,
+            "2": 0.73,
+            "3": 0.66,
+            "5": 0.57,
+            "10": 0.43,
+            "15": 0.39,
+            "30": 0.31,
+            "60": 0.19
+          }
         }
       ]
     },
@@ -18288,23 +21115,22 @@
       "curva": [
         1.0,
         0.77,
-        0.62,
-        0.44,
-        0.37,
-        0.34,
-        0.32,
-        0.29,
+        0.6,
+        0.43,
+        0.36,
+        0.33,
+        0.31,
+        0.28,
         0.26,
         0.24,
         0.23,
         0.22,
-        0.21,
         0.2,
         0.19,
         0.19,
         0.18,
+        0.18,
         0.17,
-        0.17,
         0.16,
         0.16,
         0.16,
@@ -18312,6 +21138,7 @@
         0.15,
         0.15,
         0.15,
+        0.15,
         0.14,
         0.14,
         0.14,
@@ -18320,16 +21147,16 @@
         0.13,
         0.13,
         0.13,
-        0.13,
         0.12,
         0.12,
         0.12,
         0.12,
         0.12,
-        0.12,
-        0.12,
-        0.12,
-        0.12,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
         0.11,
         0.11,
         0.11,
@@ -18361,8 +21188,6 @@
         0.09,
         0.09,
         0.09,
-        0.09,
-        0.09,
         0.08,
         0.08,
         0.08,
@@ -18384,8 +21209,7 @@
         0.08,
         0.08,
         0.08,
-        0.07,
-        0.07,
+        0.08,
         0.07,
         0.07,
         0.07,
@@ -18410,6 +21234,9 @@
         0.06,
         0.06,
         0.06,
+        0.06,
+        0.06,
+        0.05,
         0.05,
         0.05,
         0.05,
@@ -18453,6 +21280,34 @@
             "30": 0.14,
             "60": 0.1
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 992.0,
+          "likes": 43.0,
+          "comments": 2.0,
+          "shares": 3.0,
+          "saves": 8.0,
+          "follows": 3.0,
+          "avg_s": 18.96,
+          "completion": 0.033,
+          "trafico": {
+            "para_ti": 0.806,
+            "buscar": 0.032,
+            "perfil": 0.139,
+            "siguiendo": 0.002,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.77,
+            "2": 0.6,
+            "3": 0.43,
+            "5": 0.33,
+            "10": 0.23,
+            "15": 0.18,
+            "30": 0.14,
+            "60": 0.1
+          }
         }
       ]
     },
@@ -18473,17 +21328,17 @@
       "curva": [
         1.0,
         0.85,
-        0.63,
+        0.64,
         0.56,
-        0.51,
+        0.52,
         0.45,
         0.43,
         0.4,
         0.37,
         0.37,
         0.35,
-        0.33,
-        0.31,
+        0.34,
+        0.32,
         0.31,
         0.3,
         0.29,
@@ -18502,7 +21357,7 @@
         0.19,
         0.18,
         0.17,
-        0.16,
+        0.17,
         0.16,
         0.16,
         0.16,
@@ -18511,7 +21366,8 @@
         0.15,
         0.15,
         0.15,
-        0.14,
+        0.15,
+        0.15,
         0.14,
         0.14,
         0.14,
@@ -18519,11 +21375,11 @@
         0.13,
         0.13,
         0.13,
+        0.13,
         0.12,
         0.12,
         0.12,
         0.12,
-        0.12,
         0.11,
         0.11,
         0.11,
@@ -18531,7 +21387,7 @@
         0.11,
         0.11,
         0.11,
-        0.1,
+        0.11,
         0.1,
         0.1,
         0.1,
@@ -18548,6 +21404,14 @@
         0.08,
         0.08,
         0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
         0.07,
         0.07,
         0.07,
@@ -18565,8 +21429,6 @@
         0.07,
         0.07,
         0.07,
-        0.07,
-        0.07,
         0.06,
         0.06,
         0.06,
@@ -18596,21 +21458,14 @@
         0.06,
         0.06,
         0.06,
-        0.06,
-        0.06,
-        0.05,
-        0.05,
-        0.05,
-        0.05,
-        0.05,
         0.05,
         0.05,
         0.05,
         0.04,
         0.03,
         0.03,
-        0.02,
-        0.02,
+        0.03,
+        0.03,
         0.02,
         0.02
       ],
@@ -18642,6 +21497,34 @@
             "30": 0.17,
             "60": 0.1
           }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 611.0,
+          "likes": 26.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "saves": 4.0,
+          "follows": 0.0,
+          "avg_s": 24.15,
+          "completion": 0.027,
+          "trafico": {
+            "para_ti": 0.78,
+            "buscar": 0.031,
+            "perfil": 0.172,
+            "siguiendo": 0.006,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.85,
+            "2": 0.64,
+            "3": 0.56,
+            "5": 0.45,
+            "10": 0.35,
+            "15": 0.29,
+            "30": 0.17,
+            "60": 0.11
+          }
         }
       ]
     },
@@ -18661,31 +21544,68 @@
       "vinculo": "auto",
       "curva": [
         1.0,
-        0.82,
-        0.7,
-        0.54,
-        0.47,
+        0.79,
+        0.69,
+        0.56,
+        0.49,
+        0.42,
         0.38,
+        0.36,
         0.34,
         0.32,
-        0.31,
-        0.27,
+        0.3,
+        0.29,
+        0.28,
         0.26,
-        0.25,
+        0.26,
         0.24,
         0.23,
-        0.23,
         0.22,
+        0.22,
+        0.21,
         0.2,
+        0.2,
+        0.19,
+        0.19,
+        0.19,
+        0.19,
         0.18,
         0.18,
         0.18,
-        0.18,
+        0.17,
+        0.17,
+        0.17,
+        0.17,
+        0.17,
+        0.16,
+        0.16,
+        0.16,
+        0.16,
         0.16,
         0.16,
         0.15,
         0.15,
         0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.14,
+        0.14,
+        0.14,
+        0.14,
+        0.14,
+        0.14,
+        0.14,
+        0.14,
+        0.14,
+        0.14,
         0.14,
         0.14,
         0.14,
@@ -18694,6 +21614,28 @@
         0.13,
         0.13,
         0.13,
+        0.13,
+        0.13,
+        0.13,
+        0.13,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
         0.12,
         0.12,
         0.12,
@@ -18703,32 +21645,16 @@
         0.11,
         0.11,
         0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
-        0.11,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
         0.1,
         0.1,
         0.1,
@@ -18738,57 +21664,14 @@
         0.09,
         0.09,
         0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.09,
-        0.08,
-        0.08,
-        0.08,
-        0.08,
-        0.08,
-        0.08,
         0.08,
         0.08,
         0.07,
         0.07,
         0.07,
-        0.07,
-        0.07,
         0.06,
         0.06,
-        0.06,
-        0.06,
-        0.06,
-        0.06,
-        0.06,
-        0.05,
-        0.04,
-        0.03,
-        0.03,
-        0.02,
-        0.02,
-        0.02
+        0.04
       ],
       "snapshots": [
         {
@@ -18817,6 +21700,802 @@
             "15": 0.22,
             "30": 0.14,
             "60": 0.11
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 561.0,
+          "likes": 32.0,
+          "comments": 1.0,
+          "shares": 0.0,
+          "saves": 5.0,
+          "follows": 0.0,
+          "avg_s": 25.64,
+          "completion": 0.05,
+          "trafico": {
+            "para_ti": 0.865,
+            "buscar": 0.004,
+            "perfil": 0.11,
+            "siguiendo": 0.007,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.79,
+            "2": 0.69,
+            "3": 0.56,
+            "5": 0.42,
+            "10": 0.3,
+            "15": 0.24,
+            "30": 0.17,
+            "60": 0.14
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiktok-7718192911224933653",
+      "plataforma": "tiktok",
+      "post_id": "7718192911224933653",
+      "url": "https://www.tiktok.com/@derekurizargt/video/7718192911224933653",
+      "titulo": "La migración desde San Marcos, tramo por tramo: el Suchiate en balsa, La Bestia y los tráileres. En San Marcos el 53.7 % es pobre y el viaje con coyote cuesta de Q125,000 a Q150,000. En el tráiler de San Antonio, Texas (2022), murieron 53: 22 guatemaltecos, 12 de San Marcos. #Guatemala #SanMarcos #migración #migrantes Hasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país: de vuelta al punto de partida.",
+      "fecha_pub": "2026-12-11T17:30",
+      "duracion_s": 170.0,
+      "pieza": {
+        "flujo": "video3d",
+        "id": "video3d-migrante-san-marcos-ruta-norte",
+        "slug": "migrante-san-marcos-ruta-norte"
+      },
+      "vinculo": "auto",
+      "curva": [
+        1.0,
+        0.83,
+        0.72,
+        0.57,
+        0.52,
+        0.46,
+        0.42,
+        0.41,
+        0.36,
+        0.34,
+        0.34,
+        0.33,
+        0.31,
+        0.31,
+        0.3,
+        0.3,
+        0.29,
+        0.28,
+        0.27,
+        0.26,
+        0.25,
+        0.24,
+        0.22,
+        0.22,
+        0.22,
+        0.21,
+        0.2,
+        0.19,
+        0.18,
+        0.18,
+        0.18,
+        0.17,
+        0.17,
+        0.16,
+        0.15,
+        0.14,
+        0.14,
+        0.14,
+        0.14,
+        0.14,
+        0.13,
+        0.13,
+        0.13,
+        0.13,
+        0.13,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.09,
+        0.09,
+        0.09,
+        0.09,
+        0.09,
+        0.09,
+        0.09,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.04,
+        0.03
+      ],
+      "snapshots": [
+        {
+          "fecha": "2026-12-13",
+          "views": 862.0,
+          "likes": 30.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "saves": 4.0,
+          "follows": 1.0,
+          "avg_s": 26.06,
+          "completion": 0.034,
+          "trafico": {
+            "para_ti": 0.886,
+            "buscar": 0.002,
+            "perfil": 0.066,
+            "siguiendo": 0.034,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.83,
+            "2": 0.72,
+            "3": 0.57,
+            "5": 0.46,
+            "10": 0.34,
+            "15": 0.3,
+            "30": 0.18,
+            "60": 0.11
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiktok-7718460796472282388",
+      "plataforma": "tiktok",
+      "post_id": "7718460796472282388",
+      "url": "https://www.tiktok.com/@derekurizargt/video/7718460796472282388",
+      "titulo": "Volcán de Fuego y Volcán de Agua: por qué uno explota de 250 a 350 veces al día en condiciones normales (GVP, 2025) y el otro no ha hecho erupción en tiempos históricos. #Guatemala #VolcanDeFuego #VolcanDeAgua #volcanes Según el Smithsonian, el Fuego está en erupción continua desde 2002: tiene el conducto abierto, con una cámara de magma a 8 a 16 km de profundidad. Los conductos del Agua funcionaron hace más de 10,000 años, y en 1541 un lodazal bajó por su falda y destruyó Ciudad Vieja sin ninguna erupción. En 2001, en sus faldas vivían casi 100,000 personas. Callado no quiere decir inofensivo: el Agua todavía puede mandar flujos de lodo.",
+      "fecha_pub": "2026-12-12T10:50",
+      "duracion_s": 90.0,
+      "pieza": {
+        "flujo": "video3d",
+        "id": "video3d-fuego-activo-agua-no",
+        "slug": "fuego-activo-agua-no"
+      },
+      "vinculo": "auto",
+      "curva": [
+        1.0,
+        0.82,
+        0.6,
+        0.5,
+        0.42,
+        0.38,
+        0.35,
+        0.33,
+        0.31,
+        0.3,
+        0.29,
+        0.28,
+        0.27,
+        0.27,
+        0.26,
+        0.26,
+        0.24,
+        0.24,
+        0.23,
+        0.23,
+        0.22,
+        0.22,
+        0.22,
+        0.21,
+        0.21,
+        0.2,
+        0.2,
+        0.19,
+        0.19,
+        0.19,
+        0.19,
+        0.18,
+        0.18,
+        0.18,
+        0.18,
+        0.18,
+        0.17,
+        0.17,
+        0.17,
+        0.17,
+        0.17,
+        0.17,
+        0.17,
+        0.17,
+        0.16,
+        0.16,
+        0.16,
+        0.16,
+        0.16,
+        0.16,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.14,
+        0.14,
+        0.14,
+        0.14,
+        0.14,
+        0.14,
+        0.14,
+        0.14,
+        0.13,
+        0.13,
+        0.13,
+        0.13,
+        0.13,
+        0.13,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.1,
+        0.1,
+        0.09,
+        0.07
+      ],
+      "snapshots": [
+        {
+          "fecha": "2026-12-13",
+          "views": 3042.0,
+          "likes": 116.0,
+          "comments": 2.0,
+          "shares": 2.0,
+          "saves": 17.0,
+          "follows": 3.0,
+          "avg_s": 19.78,
+          "completion": 0.068,
+          "trafico": {
+            "para_ti": 0.967,
+            "buscar": 0.017,
+            "perfil": 0.01,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.82,
+            "2": 0.6,
+            "3": 0.5,
+            "5": 0.38,
+            "10": 0.29,
+            "15": 0.26,
+            "30": 0.19,
+            "60": 0.14
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiktok-7718564347747765524",
+      "plataforma": "tiktok",
+      "post_id": "7718564347747765524",
+      "url": "https://www.tiktok.com/@derekurizargt/video/7718564347747765524",
+      "titulo": "Tortugas Monterrico: nacen lejos del nido de su madre. De cada nido de parlama, el 20 % va a un tortugario. Las hembras que lleguen a adultas suelen volver a esta costa, a cavar su propio nido. #Guatemala #Monterrico #tortugas #parlama",
+      "fecha_pub": "2026-12-12T17:31",
+      "duracion_s": 75.0,
+      "pieza": {
+        "flujo": "video3d",
+        "id": "video3d-tortugas-monterrico",
+        "slug": "tortugas-monterrico"
+      },
+      "vinculo": "auto",
+      "curva": [
+        1.0,
+        0.87,
+        0.76,
+        0.64,
+        0.48,
+        0.4,
+        0.36,
+        0.33,
+        0.31,
+        0.27,
+        0.25,
+        0.23,
+        0.22,
+        0.21,
+        0.2,
+        0.19,
+        0.17,
+        0.16,
+        0.16,
+        0.16,
+        0.15,
+        0.15,
+        0.15,
+        0.14,
+        0.14,
+        0.14,
+        0.14,
+        0.14,
+        0.13,
+        0.13,
+        0.13,
+        0.12,
+        0.12,
+        0.12,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.09,
+        0.09,
+        0.09,
+        0.09,
+        0.09,
+        0.09,
+        0.09,
+        0.09,
+        0.09,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.06,
+        0.06
+      ],
+      "snapshots": [
+        {
+          "fecha": "2026-12-13",
+          "views": 1646.0,
+          "likes": 37.0,
+          "comments": 0.0,
+          "shares": 1.0,
+          "saves": 5.0,
+          "follows": 1.0,
+          "avg_s": 14.54,
+          "completion": 0.062,
+          "trafico": {
+            "para_ti": 0.973,
+            "buscar": 0.001,
+            "perfil": 0.019,
+            "siguiendo": 0.004,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.87,
+            "2": 0.76,
+            "3": 0.64,
+            "5": 0.4,
+            "10": 0.25,
+            "15": 0.19,
+            "30": 0.13,
+            "60": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiktok-7718823167158013204",
+      "plataforma": "tiktok",
+      "post_id": "7718823167158013204",
+      "url": "https://www.tiktok.com/@derekurizargt/video/7718823167158013204",
+      "titulo": "Flujo piroclástico: la nube del Volcán de Fuego que baja pegada a la barranca a más de 80 km/h (USGS). Abajo va lo pesado, pegado al suelo; encima, una nube que se enrosca, de 200 a 700 °C según el USGS. El 3 de junio de 2018 bajó por la barranca Las Lajas: a un año, la Conred contaba 201 fallecidos y 229 desaparecidos. Contra esa nube no gana quien corre: gana quien ya se fue. #Guatemala #VolcanDeFuego #FlujoPiroclastico #volcanes",
+      "fecha_pub": "2026-12-13T10:16",
+      "duracion_s": 100.0,
+      "pieza": {
+        "flujo": "video3d",
+        "id": "video3d-flujo-piroclastico",
+        "slug": "flujo-piroclastico"
+      },
+      "vinculo": "auto",
+      "curva": [
+        1.0,
+        0.83,
+        0.73,
+        0.67,
+        0.57,
+        0.52,
+        0.49,
+        0.45,
+        0.42,
+        0.38,
+        0.37,
+        0.35,
+        0.34,
+        0.33,
+        0.32,
+        0.31,
+        0.3,
+        0.28,
+        0.27,
+        0.25,
+        0.24,
+        0.23,
+        0.23,
+        0.22,
+        0.22,
+        0.21,
+        0.2,
+        0.19,
+        0.19,
+        0.18,
+        0.18,
+        0.17,
+        0.16,
+        0.16,
+        0.15,
+        0.15,
+        0.14,
+        0.14,
+        0.14,
+        0.14,
+        0.13,
+        0.13,
+        0.13,
+        0.13,
+        0.13,
+        0.12,
+        0.12,
+        0.12,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.1,
+        0.1,
+        0.09,
+        0.09,
+        0.09,
+        0.09,
+        0.09,
+        0.09,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.04,
+        0.03
+      ],
+      "snapshots": [
+        {
+          "fecha": "2026-12-13",
+          "views": 2227.0,
+          "likes": 63.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "saves": 4.0,
+          "follows": 0.0,
+          "avg_s": 18.81,
+          "completion": 0.024,
+          "trafico": {
+            "para_ti": 0.975,
+            "buscar": 0.017,
+            "perfil": 0.005,
+            "siguiendo": 0.001,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.83,
+            "2": 0.73,
+            "3": 0.67,
+            "5": 0.52,
+            "10": 0.37,
+            "15": 0.31,
+            "30": 0.18,
+            "60": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiktok-7718949221537189141",
+      "plataforma": "tiktok",
+      "post_id": "7718949221537189141",
+      "url": "https://www.tiktok.com/@derekurizargt/video/7718949221537189141",
+      "titulo": "El analfabetismo en Guatemala por departamento, según la proyección 2025 de Conalfa: en Quiché, 29.06 % de quienes tienen 15 años o más no sabe leer ni escribir; en el departamento de Guatemala, 4.72 %. En todo el país, 14.93 %. Donde menos se lee, las que más se quedan fuera son ellas. #Guatemala #analfabetismo #Quiché #educación",
+      "fecha_pub": "2026-12-13T18:25",
+      "duracion_s": 93.0,
+      "pieza": {
+        "flujo": "video3d",
+        "id": "video3d-analfabetismo-por-departamento",
+        "slug": "analfabetismo-por-departamento"
+      },
+      "vinculo": "auto",
+      "curva": [
+        1.0,
+        0.85,
+        0.66,
+        0.6,
+        0.53,
+        0.43,
+        0.4,
+        0.37,
+        0.33,
+        0.32,
+        0.3,
+        0.29,
+        0.27,
+        0.26,
+        0.26,
+        0.25,
+        0.25,
+        0.24,
+        0.22,
+        0.22,
+        0.22,
+        0.21,
+        0.21,
+        0.2,
+        0.2,
+        0.19,
+        0.19,
+        0.19,
+        0.19,
+        0.18,
+        0.18,
+        0.17,
+        0.17,
+        0.17,
+        0.16,
+        0.15,
+        0.14,
+        0.14,
+        0.13,
+        0.13,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.09,
+        0.09,
+        0.09,
+        0.09,
+        0.09,
+        0.09,
+        0.09,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.06,
+        0.06,
+        0.06,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.04,
+        0.04,
+        0.04,
+        0.04,
+        0.04,
+        0.04,
+        0.04,
+        0.04,
+        0.04,
+        0.03,
+        0.03,
+        0.02
+      ],
+      "snapshots": [
+        {
+          "fecha": "2026-12-13",
+          "views": 2190.0,
+          "likes": 67.0,
+          "comments": 4.0,
+          "shares": 9.0,
+          "saves": 10.0,
+          "follows": 2.0,
+          "avg_s": 16.76,
+          "completion": 0.026,
+          "trafico": {
+            "para_ti": 0.996,
+            "buscar": 0.001,
+            "perfil": 0.001,
+            "siguiendo": 0.003,
+            "sonido": 0.001
+          },
+          "hold": {
+            "1": 0.85,
+            "2": 0.66,
+            "3": 0.6,
+            "5": 0.43,
+            "10": 0.3,
+            "15": 0.25,
+            "30": 0.18,
+            "60": 0.09
           }
         }
       ]
@@ -19338,6 +23017,11 @@
           "fecha": "2026-12-11",
           "views": 182.0,
           "comments": 0.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 182.0,
+          "comments": 0.0
         }
       ]
     },
@@ -19360,6 +23044,11 @@
       "snapshots": [
         {
           "fecha": "2026-12-11",
+          "views": 143.0,
+          "comments": 0.0
+        },
+        {
+          "fecha": "2026-12-13",
           "views": 143.0,
           "comments": 0.0
         }
@@ -20211,6 +23900,11 @@
           "fecha": "2026-12-11",
           "views": 31.0,
           "comments": 0.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 33.0,
+          "comments": 0.0
         }
       ]
     },
@@ -20239,6 +23933,11 @@
           "shares": 0.0,
           "avg_s": 238.0,
           "viewed_pct": 0.723
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 83.0,
+          "comments": 1.0
         }
       ]
     },
@@ -20267,6 +23966,11 @@
           "shares": 0.0,
           "avg_s": 93.0,
           "viewed_pct": 0.703
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 58.0,
+          "comments": 0.0
         }
       ]
     },
@@ -20289,6 +23993,15 @@
       "snapshots": [
         {
           "fecha": "2026-12-11",
+          "views": 102.0,
+          "likes": 3.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 69.0,
+          "viewed_pct": 0.403
+        },
+        {
+          "fecha": "2026-12-13",
           "views": 102.0,
           "likes": 3.0,
           "comments": 0.0,
@@ -20952,6 +24665,15 @@
           "shares": 1.0,
           "avg_s": 209.0,
           "viewed_pct": 0.618
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 102.0,
+          "likes": 1.0,
+          "comments": 0.0,
+          "shares": 1.0,
+          "avg_s": 209.0,
+          "viewed_pct": 0.618
         }
       ]
     },
@@ -20980,6 +24702,15 @@
           "shares": 0.0,
           "avg_s": 79.0,
           "viewed_pct": 0.397
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 53.0,
+          "likes": 0.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 79.0,
+          "viewed_pct": 0.39
         }
       ]
     },
@@ -21008,6 +24739,15 @@
           "shares": 0.0,
           "avg_s": 56.0,
           "viewed_pct": 0.463
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 48.0,
+          "likes": 1.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 56.0,
+          "viewed_pct": 0.454
         }
       ]
     },
@@ -21036,6 +24776,15 @@
           "shares": 0.0,
           "avg_s": 90.0,
           "viewed_pct": 0.682
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 42.0,
+          "likes": 1.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 93.0,
+          "viewed_pct": 0.696
         }
       ]
     },
@@ -21064,6 +24813,15 @@
           "shares": 0.0,
           "avg_s": 61.0,
           "viewed_pct": 0.421
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 106.0,
+          "likes": 1.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 64.0,
+          "viewed_pct": 0.423
         }
       ]
     },
@@ -21086,6 +24844,15 @@
       "snapshots": [
         {
           "fecha": "2026-12-11",
+          "views": 997.0,
+          "likes": 8.0,
+          "comments": 0.0,
+          "shares": 1.0,
+          "avg_s": 28.0,
+          "viewed_pct": 0.476
+        },
+        {
+          "fecha": "2026-12-13",
           "views": 997.0,
           "likes": 8.0,
           "comments": 0.0,
@@ -21120,6 +24887,15 @@
           "shares": 0.0,
           "avg_s": 59.0,
           "viewed_pct": 0.455
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 279.0,
+          "likes": 6.0,
+          "comments": 1.0,
+          "shares": 0.0,
+          "avg_s": 59.0,
+          "viewed_pct": 0.455
         }
       ]
     },
@@ -21142,6 +24918,15 @@
       "snapshots": [
         {
           "fecha": "2026-12-11",
+          "views": 63.0,
+          "likes": 2.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 114.0,
+          "viewed_pct": 0.674
+        },
+        {
+          "fecha": "2026-12-13",
           "views": 63.0,
           "likes": 2.0,
           "comments": 0.0,
@@ -21176,6 +24961,15 @@
           "shares": 0.0,
           "avg_s": 29.0,
           "viewed_pct": 0.514
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 279.0,
+          "likes": 3.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 29.0,
+          "viewed_pct": 0.516
         }
       ]
     },
@@ -21198,6 +24992,15 @@
       "snapshots": [
         {
           "fecha": "2026-12-11",
+          "views": 1211.0,
+          "likes": 2.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 35.0,
+          "viewed_pct": 0.052
+        },
+        {
+          "fecha": "2026-12-13",
           "views": 1211.0,
           "likes": 2.0,
           "comments": 0.0,
@@ -21232,6 +25035,15 @@
           "shares": 0.0,
           "avg_s": 112.0,
           "viewed_pct": 0.538
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 50.0,
+          "likes": 1.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 112.0,
+          "viewed_pct": 0.538
         }
       ]
     },
@@ -21260,6 +25072,15 @@
           "shares": 0.0,
           "avg_s": 136.0,
           "viewed_pct": 0.638
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 58.0,
+          "likes": 0.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 134.0,
+          "viewed_pct": 0.646
         }
       ]
     },
@@ -21282,6 +25103,15 @@
       "snapshots": [
         {
           "fecha": "2026-12-11",
+          "views": 36.0,
+          "likes": 0.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 44.0,
+          "viewed_pct": 0.345
+        },
+        {
+          "fecha": "2026-12-13",
           "views": 36.0,
           "likes": 0.0,
           "comments": 0.0,
@@ -22006,6 +25836,15 @@
           "shares": 0.0,
           "avg_s": 94.0,
           "viewed_pct": 0.546
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 41.0,
+          "likes": 0.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 94.0,
+          "viewed_pct": 0.546
         }
       ]
     },
@@ -22033,6 +25872,15 @@
           "comments": 0.0,
           "shares": 0.0,
           "avg_s": 195.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 15.0,
+          "likes": 0.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 195.0,
+          "viewed_pct": 0.333
         }
       ]
     },
@@ -22055,6 +25903,15 @@
       "snapshots": [
         {
           "fecha": "2026-12-11",
+          "views": 252.0,
+          "likes": 4.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 31.0,
+          "viewed_pct": 0.454
+        },
+        {
+          "fecha": "2026-12-13",
           "views": 252.0,
           "likes": 4.0,
           "comments": 0.0,
@@ -22088,6 +25945,15 @@
           "comments": 0.0,
           "shares": 1.0,
           "avg_s": 98.0
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 41.0,
+          "likes": 0.0,
+          "comments": 0.0,
+          "shares": 1.0,
+          "avg_s": 95.0,
+          "viewed_pct": 0.5
         }
       ]
     },
@@ -22116,6 +25982,15 @@
           "shares": 0.0,
           "avg_s": 62.0,
           "viewed_pct": 0.35
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 51.0,
+          "likes": 0.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 62.0,
+          "viewed_pct": 0.35
         }
       ]
     },
@@ -22138,6 +26013,15 @@
       "snapshots": [
         {
           "fecha": "2026-12-11",
+          "views": 22.0,
+          "likes": 0.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 56.0,
+          "viewed_pct": 0.55
+        },
+        {
+          "fecha": "2026-12-13",
           "views": 22.0,
           "likes": 0.0,
           "comments": 0.0,
@@ -22172,6 +26056,15 @@
           "shares": 1.0,
           "avg_s": 85.0,
           "viewed_pct": 0.714
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 34.0,
+          "likes": 2.0,
+          "comments": 0.0,
+          "shares": 1.0,
+          "avg_s": 85.0,
+          "viewed_pct": 0.714
         }
       ]
     },
@@ -22195,6 +26088,15 @@
         {
           "fecha": "2026-12-11",
           "views": 67.0,
+          "likes": 2.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 231.0,
+          "viewed_pct": 0.628
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 70.0,
           "likes": 2.0,
           "comments": 0.0,
           "shares": 0.0,
@@ -22228,6 +26130,15 @@
           "shares": 0.0,
           "avg_s": 46.0,
           "viewed_pct": 0.597
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 83.0,
+          "likes": 1.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 46.0,
+          "viewed_pct": 0.603
         }
       ]
     },
@@ -22256,6 +26167,15 @@
           "shares": 0.0,
           "avg_s": 25.0,
           "viewed_pct": 0.628
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 71.0,
+          "likes": 2.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 25.0,
+          "viewed_pct": 0.628
         }
       ]
     },
@@ -22279,6 +26199,15 @@
         {
           "fecha": "2026-12-11",
           "views": 32.0,
+          "likes": 2.0,
+          "comments": 0.0,
+          "shares": 0.0,
+          "avg_s": 72.0,
+          "viewed_pct": 0.654
+        },
+        {
+          "fecha": "2026-12-13",
+          "views": 34.0,
           "likes": 2.0,
           "comments": 0.0,
           "shares": 0.0,

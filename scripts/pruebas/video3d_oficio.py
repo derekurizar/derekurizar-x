@@ -126,7 +126,7 @@ def main():
     ok("scripts/video3d.py efectos <TRABAJO>" in guia and "storyboard <TRABAJO> --formato 4:5 --sin-escenas" in guia and "storyboard_4x5/hoja_4x5.jpg" in guia.replace("\n     ", " "),
        "3C14 dice con qué comando se contesta cada pregunta")
     ok("**Gravedad:**" in guia and "3C14 también aplica" in guia, "3C14 dice qué bloquea, y el modo express también la aplica")
-    ok("`3C1`–`3C14`" in guia, "las reglas de las faltas llegan a 3C14")
+    ok("`3C1`–`3C14`" in guia or "`3C1`–`3C15`" in guia, "las reglas de las faltas llegan a 3C14 (o a 3C15, el segundo golpe de la voz: m922)")
     flujo = leer("referencias/flujo-video3d.md")
     ok("**3C14 «oficio»**" in flujo and "video3d.py efectos <TRABAJO>" in flujo, "la guía del flujo explica 3C14 y el subcomando efectos")
 

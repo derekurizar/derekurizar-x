@@ -668,7 +668,7 @@ es clave del mundo sin aviso (m749); M3D15 avisa si pasa a menos de 3 puntos del
 | C3D21 | **Algo pasa en cada oración** (usuario, 2026-12-11: «del segundo 20 al 56 la animación es solo acercar y alejar la cámara»): en un mundo de cerca, una escena cuya cámara solo se acerca o se aleja del mismo sujeto, sin evento, sin clave de pieza o de actor con `dice`, sin `cambios` y sin otro sujeto, falla; con ≥ 3 oraciones, cada una menos una lleva su acción; una cifra o una marca no cuentan. `revisar_vida` |
 | C3D22 | **De cerca, personajes** (usuario, 2026-12-11): un `actor` con un muñeco (`persona`, `mujer`, el `migrante` viejo) al que la cámara llega a ≤ 40 m falla: va un personaje de la biblioteca (`referencias/diseno/personajes.md`); una pieza con `gente` a la que la cámara llega a ≤ 60 m declara personajes en `usa` (y, si ofrece `personajes`, lo lleva en true). |
 | C3D23 | **Detalle por mundo** (usuario, 2026-12-11: «más detalles a las escenas»): un mundo de cerca trae ≥ 4 cosas distintas + una por cada 2 oraciones que la voz cuenta ahí (tope 10): piezas, objetos de sus actores y los que declara cada pieza. El crítico, además, bloquea un `detalle` < 4 (3C11). C3D21–C3D23 fallan en los TRABAJOS preparados desde el 2026-12-10 y avisan antes y en express |
-| C3D24 | **El segundo golpe** (m860, medición del 2026-12-11; **solo aviso**): después del evento del gancho, antes del segundo 8 pasa algo nuevo en el 3D: un evento de la escena 2 que no repite el del gancho, anclado a sus primeras palabras (`dice`), o la entrada a otro mundo. En 37 piezas medidas, la retención a los 10 s fue lo que mejor acompañó a las vistas (0.76) y las que traían algo nuevo antes del segundo 8 dejaron 41.5 % frente a 38 %: una diferencia chica, por eso no falla. La duración de la escena 2 no se mide en 3D (no se asoció con la retención). El temario de una serie no cuenta |
+| C3D24 | **El segundo golpe** (m860, medición del 2026-12-11; **solo aviso**): después del evento del gancho, antes del segundo 8 pasa algo nuevo en el 3D: un evento de la escena 2 que no repite el del gancho, anclado a sus primeras palabras (`dice`), o la entrada a otro mundo. En 37 piezas medidas, la retención a los 10 s fue lo que mejor acompañó a las vistas (0.76) y las que traían algo nuevo antes del segundo 8 dejaron 41.5 % frente a 38 %: una diferencia chica, por eso no falla. La duración de la escena 2 no se mide en 3D (no se asoció con la retención). El temario de una serie no cuenta. **Y en la voz** (m922, medición del 2026-12-13): la primera oración tras el gancho abre una pregunta o un contraste y no un dato más; lo revisa el crítico (3C15, bloquea), porque en 41 piezas la fuga de la escena 2 acompañó a las vistas con −0.69 |
 | C3D25 | **Lo que la voz nombra queda señalado** (el estándar de lo 3D; usuario, 2026-12-12: «no se ve qué se explica»): en cada mundo de cerca, si la voz dice el nombre de una parte que publica una pieza (sus `_lugares`: «Bocatoma», «Chimenea»), algo la señala en ese mundo: un foco, su rótulo (`partes`), una flecha, una cota, una etiqueta o una marca en ella (o que la nombre), un evento sobre ella o una clave de cámara que la mira. Se mide sobre la maqueta construida. Un nombre con una palabra de ≥ 7 letras falla; uno corto («línea», «presa») avisa. Falla en los TRABAJOS preparados desde el 2026-12-13; antes y en express, avisa. `revisar_senal` |
 | C3D11 | Un pin cuyo texto dice una distancia («A 25 km») declara `separada_de` con la pieza de la que está a esa distancia: M3D11 mide que en pantalla no queden pegados |
 
@@ -716,9 +716,9 @@ trae su `video3d.py encuadre … --ver <sujeto>` (`referencias/diseno/maqueta3d.
 
 ## Crítico en «Modo 3D»
 
-El `video-critico` tiene su modo 3D en `referencias/roles/video-critico/3d.md` (3C1–3C14: el cuadro
+El `video-critico` tiene su modo 3D en `referencias/roles/video-critico/3d.md` (3C1–3C15: el cuadro
 cero, la concordancia, un protagonista, el estilo, lo dibujado también se afirma, el bucle, quien no sabe nada, lo que
-se lee tres veces y, desde el 2026-12-01, **el oficio**). Prueba cada arreglo antes de proponerlo con `video3d.py probar <TRABAJO> --cambios …` (en una copia que el comando crea y borra; m586).
+se lee tres veces, desde el 2026-12-01 **el oficio** y desde el 2026-12-13 **el segundo golpe de la voz**, m922). Prueba cada arreglo antes de proponerlo con `video3d.py probar <TRABAJO> --cambios …` (en una copia que el comando crea y borra; m586).
 
 **3C14 «oficio»** (m615): las trece reglas anteriores no preguntaban por el acabado. El crítico contesta seis preguntas
 con su evidencia: ¿el evento suena?, ¿se lee cada texto sobre su fondo?, ¿algún rótulo queda a medio apagar?, ¿la
@@ -736,7 +736,7 @@ cámara fluye o frena a mitad de un movimiento?, ¿hay media pantalla vacía?, �
   aparte `maqueta3d.py escena --hoja` después del storyboard (las directivas lo mandaban y las hojas se dibujaban dos
   veces); sin `--hoja`, ese comando solo imprime la medida.
 
-El esquema de la crítica de `video3d.js` admite `3C1`–`3C14` y `C1`–`C12`; W15 lo coteja con las viñetas de la guía.
+El esquema de la crítica de `video3d.js` admite `3C1`–`3C15` y `C1`–`C12`; W15 lo coteja con las viñetas de la guía.
 
 ## Lo aprendido en el piloto (terremoto de 1976, 2026-11-14)
 

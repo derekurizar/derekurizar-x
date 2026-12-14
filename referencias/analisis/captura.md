@@ -251,23 +251,28 @@ function fecha(s){ const hoy=new Date(); let d; const m=s.replace(/[  ]/g,' '
 function secs(s){ if(!s||/‑‑|--/.test(s)) return null; let t=0; const h=s.match(/(\d+)\s*h/), mi=s.match(/(\d+)\s*m(?:in)?\b/), se=s.match(/(\d+)\s*s\b/); if(h)t+=h[1]*3600; if(mi)t+=mi[1]*60; if(se)t+=Number(se[1]); return t; }
 function n(s){ if(s==null||/‑‑|--/.test(s)||!String(s).trim()) return null; s=String(s).replace(/[  \s]/g,''); let m=1; if(/mil$/i.test(s)){m=1e3;s=s.slice(0,-3);} else if(/K$/i.test(s)){m=1e3;s=s.slice(0,-1);} else if(/M$/.test(s)){m=1e6;s=s.slice(0,-1);}
  if(m>1) return Math.round(parseFloat(s.replace(',','.'))*m); return Number(/^\d{1,3}([.,]\d{3})+$/.test(s)? s.replace(/[.,]/g,'') : s.replace(',','.')); }
-const filas=new Map(); const sc=[...document.querySelectorAll('*')].filter(e=>e.scrollHeight>e.clientHeight+80 && /auto|scroll/.test(getComputedStyle(e).overflowY));
-for(const s of sc) s.scrollTop=0; await new Promise(r=>setTimeout(r,1000)); let quieto=0;
-for(let i=0;i<45 && quieto<8;i++){ const L=document.body.innerText.split('\n'); const antes=filas.size;
- for(let j=0;j<L.length;j++) if(/^Publi(cad|shed)/.test(L[j]) && /(a las|at) \d/.test(L[j+1]||'')){ let k=j-1; while(k>0&&!L[k].trim()) k--; const v=L.slice(j+2,j+13); const f=fecha(L[j+1]);
+const INV=/[\s\u200b-\u200f\u2060\ufeff]/g;   // m925: una línea con caracteres invisibles no es el título
+function leer(filas,raros){ const L=document.body.innerText.split('\n');
+ for(let j=0;j<L.length;j++) if(/^Publi(cad|shed)/.test(L[j]) && /(a las|at) \d/.test(L[j+1]||'')){ let k=j-1; while(k>0&&!L[k].replace(INV,'')) k--; const v=L.slice(j+2,j+13); const f=fecha(L[j+1]);
    if(/^(Historia con foto|Historia con v[ií]deo|Sin contenido de texto|Photo story|No text content)/.test(L[k])) continue;
    const key=f+'|'+L[k].slice(0,40);   // una historia y un reel pueden salir en el mismo minuto
-   if(!filas.has(key)) filas.set(key,{post_id:f.replace(/\D/g,''),url:'',titulo:L[k].trim(),fecha_pub:f,views:n(v[0]),likes:n(v[2]),follows:n(v[3]),comments:n(v[5]),
-     distribucion:(v[6]||'').replace('x','').replace('−','-').replace(',','.').replace(/^--$/,''),avg_s:secs(v[8]),views_3s:n(v[9]),views_1m:n(v[10])}); }
+   // m925: una fila a medio pintar (vistas vacías, «Publicada •» en distribución) no se guarda; la última lectura buena manda
+   if(!(/^[\d.,  ]+(mil|K|M)?$/i.test((v[0]||'').trim()) && /x$/.test((v[6]||'').trim()))){ if(raros) raros.push([f,v.slice(0,11).map(s=>s.slice(0,12))]); continue; }
+   filas.set(key,{post_id:f.replace(/\D/g,''),url:'',titulo:L[k].trim(),fecha_pub:f,views:n(v[0]),likes:n(v[2]),follows:n(v[3]),comments:n(v[5]),
+     distribucion:(v[6]||'').replace('x','').replace('−','-').replace(',','.').replace(/^--$/,''),avg_s:secs(v[8]),views_3s:n(v[9]),views_1m:n(v[10])}); } }
+const filas=new Map(); const sc=[...document.querySelectorAll('*')].filter(e=>e.scrollHeight>e.clientHeight+80 && /auto|scroll/.test(getComputedStyle(e).overflowY));
+for(const s of sc) s.scrollTop=0; await new Promise(r=>setTimeout(r,1000)); let quieto=0;
+for(let i=0;i<45 && quieto<8;i++){ const antes=filas.size; leer(filas,null);
  quieto = filas.size==antes ? quieto+1 : 0;
  for(const s of sc) s.scrollTop+=400; window.scrollBy(0,400); await new Promise(r=>setTimeout(r,700)); }
+await new Promise(r=>setTimeout(r,1500)); const raros=[]; leer(filas,raros);   // m925: una pasada más con la tabla ya cargada
 document.querySelectorAll('textarea.__cap').forEach(e=>e.remove()); const ta=document.createElement('textarea'); ta.className='__cap';
 ta.value=JSON.stringify({plataforma:'facebook',fecha:new Date().toISOString().slice(0,10),publicaciones:[...filas.values()]});
 ta.style.cssText='position:fixed;top:10px;left:10px;width:300px;height:100px;z-index:999999'; document.body.appendChild(ta);
-JSON.stringify({n:filas.size, ej:[...filas.values()][1]})
+JSON.stringify({n:filas.size, raros, ej:[...filas.values()][1]})
 ```
 
-Comprobar en la muestra (`ej`) que las once columnas cayeron en su campo. Dos subidas de la misma pieza (la primera con
+Comprobar en la muestra (`ej`) que las once columnas cayeron en su campo y que `raros` quede vacío: lista las filas que en la última pasada todavía no traían un número en Visualizaciones o la «x» de la distribución (m925, 2026-12-13: con la versión anterior, que guardaba la PRIMERA lectura de cada fila, 10 de 26 salieron con las columnas a medio pintar). Si `raros` no está vacío, esperar y volver a correr el fragmento. Dos subidas de la misma pieza (la primera con
 pocas vistas y la segunda días después) son dos filas: `vincular` las liga a la misma pieza y el reporte lo dice.
 
 ## Instagram (`https://www.instagram.com/accounts/insights/content/?media_type=all&metric=accounts_engaged&sort_by=highest&timeframe=30&view_type=card`)
