@@ -10,8 +10,9 @@ uno saturado (−10), una historia sin foto y un express viejo (TR6), un express
 express_historia, uno sin razones (TR1), uno viejo sin señal (TR2) y una señal que no casa; el orden por puntuación;
 `top`, `marcar`, `excluir` y `calibrar` con n < 3; el segundo día («sigue · día 2» y lo producido no vuelve); `--check`
 con un registro malo; el expediente (`expediente --trabajo`, el bloque de los digestos, «en producción») y marcar sola
-(`ligar_pieza` por sesión, por tema, ambigua y repetida; el enganche de memoria.py; `calibrar` con a tiempo); y que nada
-toca ideas/ ni memoria/ reales.
+(`ligar_pieza` por sesión, por tema, ambigua y repetida; el enganche de memoria.py; `calibrar` con a tiempo); el pulso
+(lo nuevo con su señal, lo que subió, un boletín suelto que no entra y una alerta que sí, las opciones de la mañana al día
+y vencidas, `importar --pulso`); y que nada toca ideas/ ni memoria/ reales.
 
 Uso: python3 scripts/pruebas/trending.py [--demo]   (--demo imprime el reporte de la maqueta: make trending-fixture)
 Salida: 0 ok · 1 falla
@@ -97,6 +98,31 @@ def maqueta(base):
     with open(os.path.join(mem, "costos.json"), "w", encoding="utf-8") as fh:
         json.dump({"costos": costos}, fh)
     return feeds, mem
+
+
+def feeds_de_la_tarde(feeds, destino):
+    """Los mismos feeds a las 15:00, con lo que pasó después de la corrida de las 09:00."""
+    shutil.copytree(feeds, destino)
+    hoy = "Mon, 14 Dec 2026 %s -0600"
+    mas = {
+        "prensalibre.xml": [item("Antigua GFC anuncia la salida de Mauricio Tapia, su técnico más ganador", hoy % "14:00:00", "https://www.prensalibre.com/deportes/tapia-sale")],
+        "emisorasunidas.xml": [item("Mauricio Tapia deja de ser técnico de Antigua GFC: el club anuncia su salida", hoy % "14:30:00", "https://emisorasunidas.com/deportes/tapia-sale")],
+        "google-noticias.xml": [
+            item("Corte confirma la condena de Portillo por lavado de dinero y él apelará - Publinews", hoy % "12:00:00", "https://news.google.com/rss/articles/EEE", ("www.publinews.gt", "Publinews")),
+            item("Ministerio de Desarrollo entrega víveres a familias de Uspantán - Gobierno de Guatemala", hoy % "13:00:00", "https://news.google.com/rss/articles/FFF", ("mides.gob.gt", "Gobierno de Guatemala")),
+            item("Xelajú MC venderá desde mañana las entradas de la final del Apertura 2026 - La Hora", hoy % "13:30:00", "https://news.google.com/rss/articles/GGG", ("lahora.gt", "La Hora"))],
+    }
+    for nombre, items in mas.items():
+        with open(os.path.join(destino, nombre), encoding="utf-8") as fh:
+            xml = fh.read()
+        with open(os.path.join(destino, nombre), "w", encoding="utf-8") as fh:
+            fh.write(xml.replace("</channel>", "".join(items) + "</channel>"))
+    with open(os.path.join(destino, "conred.xml"), "w", encoding="utf-8") as fh:
+        fh.write(rss(item("CONRED declara alerta anaranjada por lluvias en Alta Verapaz", hoy % "13:45:00", "https://conred.gob.gt/alerta-anaranjada-alta-verapaz/")))
+    with open(os.path.join(destino, "google-trends.xml"), encoding="utf-8") as fh:
+        xml = fh.read()
+    with open(os.path.join(destino, "google-trends.xml"), "w", encoding="utf-8") as fh:
+        fh.write(xml.replace("</channel>", "<item><title>mauricio tapia</title><ht:approx_traffic>200+</ht:approx_traffic><pubDate>%s</pubDate></item></channel>" % (hoy % "14:40:00")))
 
 
 def capturas(d):
@@ -286,6 +312,69 @@ def main():
            and "   reloj: listo en ≤ 4 h (mejor antes de: 13:00 · límite: 21:00) · un /noticia-express-historia te toma hoy ~45 min (estimado) → si arrancas ya sale ~09:45 ✓" in out,
            "cada opción guarda su reloj y el reporte lo dice contra la hora en que se imprime: %s" % r["reloj"])
         ok("Descartadas:" in out and "Ya lo tienes" in out and "1. [91]" in out and "comando: /historia" in out, "el reporte trae las opciones, «ya lo tienes» y las descartadas")
+
+        # el pulso: sobre una copia del registro recién importado (a las 15:00, y otra vez a las 22:00)
+        bp = os.path.join(base, "pulso")
+        os.makedirs(bp)
+        shutil.copy(os.path.join(base, "trending.json"), bp)
+        dp = os.path.join(bp, "2026-12-14-150000")
+        os.makedirs(dp)
+        feeds_de_la_tarde(feeds, os.path.join(bp, "feeds"))
+        ok(correr(bp, mem, "pulso", "--dir", dp)[0] == 2, "pulso sin senales.json: exit 2")
+        cod, out = correr(bp, mem, "senales", "--dir", dp, "--feeds-dir", os.path.join(bp, "feeds"), ahora="2026-12-14T15:00")
+        cod, out = correr(bp, mem, "pulso", "--dir", dp, ahora="2026-12-14T15:00")
+        P = json.load(open(os.path.join(dp, "pulso.json"), encoding="utf-8"))
+        nv = {h["titulo"][:14]: h for h in P["nuevos"]}
+        ok(cod == 0 and P["base"] == "2026-12-14-0900" and "frente a la corrida de las 09:00" in out and os.path.exists(os.path.join(dp, "pulso.txt")), "pulso: exit 0 contra la corrida completa del día:\n%s" % out)
+        tp = next((h for h in P["nuevos"] if "Tapia" in h["titulo"]), {})
+        ok(tp.get("senal") == 34 and tp.get("tendencia") == 4 and tp.get("verificable") == 5 and P["nuevos"][0] is tp and "[34/40]" in out,
+           "lo nuevo: la salida de Tapia (2 grupos + Google Trends) = tendencia 4, verificable 5, señal 34 de 40, primero: %s" % {k: tp.get(k) for k in ("senal", "tendencia", "verificable", "grupos", "terminos")})
+        ok(any("CONRED" in h["titulo"] for h in P["nuevos"]) and not any("víveres" in h["titulo"] for h in P["nuevos"]) and P["sueltos"] == 1 and "1 hecho(s) más de un solo medio" in out,
+           "una alerta suelta de CONRED sí entra; un boletín suelto de un ministerio no: %s" % sorted(nv))
+        ok([(h["grupos_antes"], len(h["grupos"])) for h in P["subieron"] if "Portillo" in h["titulo"]] == [(2, 3)] and [t["termino"] for t in P["terminos_nuevos"]] == ["mauricio tapia"],
+           "lo que subió (Portillo, de 2 a 3 grupos) y el término nuevo de Google Trends: %s" % [(h["titulo"][:30], h.get("grupos_antes")) for h in P["subieron"]])
+        O = {o["id"]: o for o in P["opciones"]}
+        ok(O["portillo-condena-confirmada"]["vivo"] == "sube (3 grupos de medios)" and O["portillo-condena-confirmada"]["partes"]["tendencia"] == 5
+           and O["portillo-condena-confirmada"]["viral"] > O["portillo-condena-confirmada"]["viral_antes"],
+           "una opción de la mañana que ganó cobertura sube: %s" % {k: O["portillo-condena-confirmada"][k] for k in ("vivo", "viral", "viral_antes")})
+        ok(O["xelaju-final-apertura-2026"]["vivo"] == "sigue viva" and O["xelaju-final-apertura-2026"]["viral"] == 91 and O["incendio-mercado-chimaltenango"]["vivo"] == "sin titulares nuevos"
+           and O["incendio-mercado-chimaltenango"]["viral"] == O["incendio-mercado-chimaltenango"]["viral_antes"],
+           "sigue viva con un titular de hace 1.5 h; sin titulares nuevos no resta puntos (el pulso no ve X)")
+        ok(O["una-renuncia-de-hoy"]["partes"]["ventana"] == 3 and O["una-renuncia-de-hoy"]["viral_antes"] - O["una-renuncia-de-hoy"]["viral"] in (2, 3) and "← " in out,
+           "la ventana se recalcula con la vida que queda (6 h frente a 45 min = 8 veces → 3): %s" % O["una-renuncia-de-hoy"]["partes"])
+        with open(os.path.join(dp, "tendencias_pulso.json"), "w", encoding="utf-8") as fh:
+            json.dump({"frente": "pulso", "tendencias": [
+                cand("tapia-sale-de-antigua-gfc", "Mauricio Tapia sale de Antigua GFC", frente="pulso", senales=[tp.get("id"), "g3"], cuando="2026-12-14T14:00",
+                     que_pasa="Antigua GFC anunció la salida de Mauricio Tapia, su técnico más ganador.", vida_h=24,
+                     fuentes=[{"medio": "Prensa Libre", "url": "https://www.prensalibre.com/deportes/tapia-sale", "fecha": "2026-12-14", "cita": "Antigua GFC anuncia la salida de Mauricio Tapia"},
+                              {"medio": "Emisoras Unidas", "url": "https://emisorasunidas.com/deportes/tapia-sale", "fecha": "2026-12-14", "cita": "Mauricio Tapia deja de ser técnico de Antigua GFC"}],
+                     formato={"flujo": "express_historia", "tema": "Mauricio Tapia sale de Antigua GFC"}, puntaje={"compartible": 3, "sujeto": 4, "encaje": 3})]}, fh, ensure_ascii=False)
+        cod, out = correr(bp, mem, "importar", dp, "--pulso", ahora="2026-12-14T15:10")
+        regp2 = json.load(open(os.path.join(bp, "trending.json"), encoding="utf-8"))
+        cp = regp2["corridas"][-1]
+        Tp = {t["id"]: t for t in cp["tendencias"]}
+        ok(cod == 0 and cp["tipo"] == "pulso" and cp["base"] == "2026-12-14-0900" and cp["id"] == "2026-12-14-1500" and regp2["corridas"][0]["tipo"] == "completa" and len(regp2["corridas"]) == 2,
+           "importar --pulso: una corrida de tipo pulso con su base:\n%s" % out)
+        ok(Tp["tapia-sale-de-antigua-gfc"]["partes"]["tendencia"] == 4 and Tp["tapia-sale-de-antigua-gfc"]["viral"] == 72 and "Mauricio Tapia sale de Antigua GFC · nuevo en el pulso" in out
+           and "PULSO (sin X ni TikTok; base: 2026-12-14-0900)" in out and "NUEVO desde las 09:00" in out,
+           "lo nuevo entra con su puntuación de 0–100 en la misma escala: %s %s" % (Tp["tapia-sale-de-antigua-gfc"]["partes"], Tp["tapia-sale-de-antigua-gfc"]["viral"]))
+        ok(Tp["xelaju-final-apertura-2026"]["vivo"] == "sigue viva" and "portillo-condena-confirmada" in Tp and "Portillo: la corte confirma su condena · sube (3 grupos de medios) (antes " in out
+           and [t["viral"] for t in cp["tendencias"]] == sorted((t["viral"] for t in cp["tendencias"]), reverse=True) and correr(bp, mem, "--check")[0] == 0,
+           "las opciones de la mañana que siguen vivas van en la misma lista, ordenadas, y el registro es válido")
+        cod, out = correr(bp, mem, "top", ahora="2026-12-14T15:20")
+        ok(cod == 0 and "PULSO" in out and "1. [91] Xelajú jugará la final del Apertura 2026 · sigue viva" in out, "top enseña el pulso como la última corrida")
+        dq = os.path.join(bp, "2026-12-14-220000")
+        os.makedirs(dq)
+        correr(bp, mem, "senales", "--dir", dq, "--feeds-dir", os.path.join(bp, "feeds"), ahora="2026-12-14T22:00")
+        cod, out = correr(bp, mem, "pulso", "--dir", dq, ahora="2026-12-14T22:00")
+        Pq = json.load(open(os.path.join(dq, "pulso.json"), encoding="utf-8"))
+        ok(Pq["base"] == "2026-12-14-0900" and {o["id"]: o["vivo"] for o in Pq["opciones"]}["una-renuncia-de-hoy"] == "venció" and "venció (21:00)" in out,
+           "el pulso siguiente sigue comparando con la corrida completa, y lo que pasó su límite sale «venció»")
+        cod, out = correr(bp, mem, "importar", dq, "--pulso", ahora="2026-12-14T22:05")
+        cq = json.load(open(os.path.join(bp, "trending.json"), encoding="utf-8"))["corridas"][-1]
+        ok(cod == 0 and "una-renuncia-de-hoy" not in [t["id"] for t in cq["tendencias"]] and any(x["motivo"].startswith("venció") for x in cq["descartadas"]),
+           "importar --pulso sin candidatos nuevos: quedan las que siguen vivas y la vencida sale con su motivo")
+        ok(correr(bp, mem, "importar", d, "--pulso")[0] == 2, "importar --pulso sin pulso.json: exit 2")
 
         # el registro
         cod, out = correr(base, mem, "--check")

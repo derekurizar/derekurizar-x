@@ -133,9 +133,14 @@ ideas:
 calendario:
 	python3 scripts/calendario.py --proximas $(if $(DIAS),$(DIAS),30)
 
-.PHONY: trending trending-fixture
+.PHONY: trending trending-fixture trending-pulso
 trending:
 	python3 scripts/trending.py top $(if $(N),--n $(N),)
+
+# el pulso en la terminal (unos 15 s, sin Claude ni Chrome): baja los feeds y dice lo nuevo, lo que subio y como van las
+# opciones de la manana; los candidatos y su puntuacion de 0 a 100 los pone /trending pulso
+trending-pulso:
+	@python3 scripts/trending.py pulso --bajar
 
 trending-fixture:
 	python3 scripts/pruebas/trending.py --demo

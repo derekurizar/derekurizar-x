@@ -56,7 +56,17 @@ Subcomandos:
                                   leen los exploradores); --fundir no vuelve a bajar
   excluir [--dir DIR]             lo producido, lo descartado, lo ya propuesto y lo saturado: JSON, o DIR/excluir.txt (el
                                   archivo que leen los exploradores)
-  importar DIR [--top N]          valida, puntúa, deduplica, ordena, escribe el registro e imprime el reporte
+  importar DIR [--top N] [--pulso]  valida, puntúa, deduplica, ordena, escribe el registro e imprime el reporte; con
+                                  --pulso la corrida es `tipo: pulso`: lo nuevo (tendencias_pulso.json, si lo hay) junto a
+                                  las opciones de la corrida base que siguen vivas, vueltas a puntuar (pulso.json)
+  pulso --dir DIR | --bajar [--base DIR]
+                                  el pulso (usuario, 2026-12-14: sin Chrome, pero lee la web y da puntuación): compara
+                                  DIR/senales.json (recién bajado con `senales`) con la última corrida completa del día:
+                                  lo NUEVO y lo que SUBIÓ en la prensa, con su señal (lo que pone el código, sobre
+                                  SENAL_MAX), y las opciones de esa corrida vueltas a puntuar: la ventana con la vida que
+                                  queda y +1 de tendencia si ganó cobertura (sigue viva · sube · sin titulares nuevos ·
+                                  venció). Escribe DIR/pulso.json y DIR/pulso.txt. Sin agentes. Con --bajar crea
+                                  sesiones/_trending/<fecha-hora> y baja ahí los feeds antes (make trending-pulso).
   top [--fecha F] [--n N]         vuelve a imprimir la última corrida (o la última de esa fecha)
   marcar ID --estado producida|descartada [--pieza RUTA] [--nota "…"]
   expediente ID [--trabajo DIR]   lo que /trending ya sabe de una tendencia (qué pasa, fuentes con su cita, ángulo, reloj)
@@ -112,11 +122,11 @@ FEEDS = (
 # Sin feed útil el 2026-12-14: Guatevisión (solo trae plantillas de junio), AGN, República y Plaza Pública (404), CRN (403),
 # Soy502 (sin ítems). Sus notas entran por la búsqueda de Google Noticias.
 # titulares que no son un hecho (horóscopo, opinión, publirreportaje): no entran a las señales
-RUIDO = re.compile(r"hor[oó]scopo|/opinion/|/columnas?/|/vida/|/estilo-de-vida/|/brandcontent|publirreportaje|/tendencias/.*(vidente|signo)", re.I)
+RUIDO = re.compile(r"hor[oó]scopo|/opinion/|/columnas?/|/vida/|/estilo-de-vida/|/brandcontent|publirreportaje|/tendencias/.*(vidente|signo)| Archives$|/category/", re.I)
 # medios de Guatemala cuyo dominio no termina en .gt (lo demás se reconoce por el .gt)
 MEDIOS_GT = {"prensalibre.com", "guatevision.com", "soy502.com", "emisorasunidas.com", "prensacomunitaria.org", "chapintv.com",
              "canalantigua.tv", "ojoconmipisto.com", "agenciaocote.com", "epinvestiga.com", "tn23.tv"}
-FRENTES = ("poder", "calle", "territorio", "enfoque")
+FRENTES = ("poder", "calle", "territorio", "enfoque", "pulso")
 # flujo → (comando, formato de agenda.py cuyo estimado se usa sin medidas; None = EXPRESS_MIN)
 FLUJOS = {"video3d": ("/video-3d", "video3d"), "relieve": ("/relieve", "video3d"), "historia": ("/historia", "historia"),
           "explica": ("/explica", "explica"), "express": ("/noticia-express", None), "express_historia": ("/noticia-express-historia", None)}
@@ -144,6 +154,10 @@ SATURADO_N, SATURADO_DIAS, PENA_SATURADO = 3, 7, 10
 TIKTOK_LIKES, TIKTOK_PUNTUA_H, TIKTOK_MAX_H = 5000, 48, 72
 VENTANA = ((24, 5), (12, 4), (6, 3), (3, 2))   # vida ÷ producción ≥ N → puntos; menos de 3 veces = 1
 GUARDADAS = 10          # tendencias por corrida que quedan en el registro
+ENFRIA_H = 12           # pulso: una opción sin titular en estas horas sale «sin titulares nuevos» (no resta: el pulso no ve X)
+PULSO_NUEVOS = 12       # pulso: hechos nuevos que se listan
+ALERTAS = {"conred.gob.gt", "insivumeh.gob.gt"}   # pulso: de estas, un boletín suelto sí es noticia; de otra oficina, no
+SENAL_MAX = PESOS["tendencia"] + PESOS["verificable"]   # la señal de un hecho sin candidato: solo lo que pone el código
 # palabras corrientes que no dicen de qué trata una pieza: no cuentan para «tema saturado» (ya truncadas como las claves)
 COMUNES = {w[:6] for w in ("hasta desde entre sobre donde cuando porque tiene tienen hacia todos todas cada este esta estos estas pero para "
                            "años parte partes primera segunda tercera nuevo nueva nuevos mismo misma menos mucho muchos otro otra otros "
@@ -910,8 +924,9 @@ def resumen(c, corrida_fecha):
 
 
 def imprimir(corrida, n, ahora, rel=None):
-    L = ["[trending] %s %s · %d opción(es) · la puntuación ordena opciones, no predice vistas (python3 scripts/trending.py calibrar)" % (
-        corrida["fecha"], corrida["hora"], min(n, len(corrida["tendencias"])))]
+    L = ["[trending] %s %s%s · %d opción(es) · la puntuación ordena opciones, no predice vistas (python3 scripts/trending.py calibrar)" % (
+        corrida["fecha"], corrida["hora"], " · PULSO (sin X ni TikTok; base: %s)" % corrida.get("base") if corrida.get("tipo") == "pulso" else "",
+        min(n, len(corrida["tendencias"])))]
     fl = corrida.get("fuentes_leidas") or {}
     if fl:
         L.append("  leído: Google Trends %s · %s titulares · X %s · TikTok %s · seguidores %s%s" % (
@@ -919,7 +934,9 @@ def imprimir(corrida, n, ahora, rel=None):
             " · feeds caídos: %s" % ", ".join(fl["feeds_caidos"]) if fl.get("feeds_caidos") else ""))
     for i, t in enumerate(corrida["tendencias"][:n], 1):
         p = t["partes"]
-        L += ["", "%d. [%d] %s%s%s" % (i, t["viral"], t["titulo"], " · sigue · día %d" % t["sigue"] if t.get("sigue") else "", " · en producción" if t["estado"] == "propuesta" and t.get("en_produccion") else "" if t["estado"] == "propuesta" else " · %s" % t["estado"]),
+        L += ["", "%d. [%d] %s%s%s%s" % (i, t["viral"], t["titulo"], " · %s%s" % (t["vivo"], " (antes %d)" % t["viral_antes"] if t.get("viral_antes") not in (None, t["viral"]) else "")
+                                         if t.get("vivo") else " · nuevo en el pulso" if corrida.get("tipo") == "pulso" else "",
+                                         " · sigue · día %d" % t["sigue"] if t.get("sigue") else "", " · en producción" if t["estado"] == "propuesta" and t.get("en_produccion") else "" if t["estado"] == "propuesta" else " · %s" % t["estado"]),
               "   comando: %s" % t["comando"],
               "   qué pasa: %s (%s)" % (t["que_pasa"], t["cuando"].replace("T", " ")),
               "   ángulo: %s" % t["angulo"],
@@ -947,7 +964,11 @@ def imprimir(corrida, n, ahora, rel=None):
 def cmd_importar(a):
     d = os.path.abspath(a.dir)
     archivos = sorted(glob.glob(os.path.join(d, "tendencias_*.json")))
-    if not archivos:
+    P = leer(os.path.join(d, "pulso.json")) if a.pulso else None
+    if a.pulso and not P:
+        print("[trending] --pulso sin %s/pulso.json: corre primero `pulso --dir`" % a.dir, file=sys.stderr)
+        return 2
+    if not archivos and not a.pulso:
         print("[trending] no hay tendencias_*.json en %s" % a.dir, file=sys.stderr)
         return 2
     S = leer(os.path.join(d, "senales.json"), {}) or {}
@@ -997,8 +1018,18 @@ def cmd_importar(a):
     unicos.sort(key=orden)
     for c in unicos:
         c["en_canal"], c["sigue"] = parecido_en_canal(c, inv, vistas), sigue_desde(c, reg, ahora)
-    corrida = {"id": cid, "fecha": ahora.strftime("%Y-%m-%d"), "hora": ahora.strftime("%H:%M"), "fuentes_leidas": S.get("fuentes_leidas") or {},
-               "tendencias": [resumen(c, ahora.strftime("%Y-%m-%d")) for c in unicos[:GUARDADAS]], "ya_lo_tienes": ya, "descartadas": descartadas}
+    corrida = {"id": cid, "tipo": "pulso" if a.pulso else "completa", "dir": os.path.relpath(d, RAIZ) if d.startswith(RAIZ + os.sep) else d,
+               "fecha": ahora.strftime("%Y-%m-%d"), "hora": ahora.strftime("%H:%M"), "fuentes_leidas": S.get("fuentes_leidas") or {},
+               "tendencias": [resumen(c, ahora.strftime("%Y-%m-%d")) for c in unicos], "ya_lo_tienes": ya, "descartadas": descartadas}
+    if a.pulso:   # las opciones de la corrida base que siguen vivas entran con su puntuación al día
+        corrida["base"] = P.get("base")
+        for o in P.get("opciones") or []:
+            if o["vivo"] == "venció":
+                descartadas.append({"id": o["id"], "titulo": o["titulo"], "motivo": "venció: su límite era %s" % o["reloj"]["limite"].replace("T", " ")})
+            elif not any(t["id"] == o["id"] or AG.parecido(AG.claves(t["titulo"], t["id"]), AG.claves(o["titulo"], o["id"])) >= AG.UMBRAL_TEMA for t in corrida["tendencias"]):
+                corrida["tendencias"].append(o)
+        corrida["tendencias"].sort(key=lambda t: (-t["viral"], -t["partes"]["tendencia"], -t["partes"]["verificable"], t["id"]))
+    corrida["tendencias"] = corrida["tendencias"][:GUARDADAS]
     for i, t in enumerate(corrida["tendencias"], 1):
         t["puesto"] = i
     reg["corridas"].append(corrida)
@@ -1009,10 +1040,136 @@ def cmd_importar(a):
         return 1
     if not a.dry_run:
         escribir(a.registro, reg)
+    if a.pulso:
+        print(texto_pulso(P, momento(P["ahora"]), solo_cambios=True))
+        print()
     imprimir(corrida, a.top, ahora_de(a))
     if not corrida["tendencias"]:
         print("[trending] ningún candidato pasó TR1–TR6", file=sys.stderr)
         return 1
+    return 0
+
+
+# ---------- el pulso ----------
+def dir_de(corrida):
+    """La carpeta de una corrida: la que guardó, o (corridas de antes) la de sesiones/_trending que empieza por su id."""
+    if corrida.get("dir"):
+        d = corrida["dir"] if os.path.isabs(corrida["dir"]) else os.path.join(RAIZ, corrida["dir"])
+        return d if os.path.isdir(d) else None
+    cands = sorted(glob.glob(os.path.join(RAIZ, "sesiones", "_trending", corrida["id"] + "*")))
+    return cands[0] if cands else None
+
+
+def senal_hecho(h):
+    """La señal de un hecho de la prensa sin candidato todavía: (puntos sobre SENAL_MAX, tendencia 1–5, verificable 1–5).
+    Es la parte que pone el código, con las mismas reglas de la puntuación; X y TikTok no se leen en el pulso."""
+    tv = 1 + (2 if any(str(t).startswith("g") for t in h.get("terminos") or []) else 0)
+    tv += 2 if len(h["grupos"]) >= 3 else 1 if len(h["grupos"]) == 2 or len(h["dominios"]) >= 4 else 0
+    vv = 5 if h.get("oficial") or len(h["grupos"]) >= 2 else 3 if len(h["grupos"]) == 1 and len(h["dominios"]) >= 2 else 2 if len(h["grupos"]) == 1 else 1
+    return int(round((tv - 1) / 4.0 * PESOS["tendencia"] + (vv - 1) / 4.0 * PESOS["verificable"])), tv, vv
+
+
+def hechos_de(t, hechos):
+    """Los hechos de la prensa que hablan de una tendencia del registro (≥ 2 claves en común y parecido ≥ 0.5)."""
+    ks = AG.claves(t["titulo"], t["id"], (t.get("formato") or {}).get("tema"))
+    return [h for h in hechos if casa_claves(ks, set(h["claves"]), 0.5)]
+
+
+def texto_pulso(P, ahora, solo_cambios=False):
+    L = ["[trending] PULSO · %s · frente a la corrida de las %s%s · sin X ni TikTok: la tendencia sale de Google Trends y la prensa" % (
+        P["ahora"].replace("T", " "), P.get("base_hora") or "—", "" if P.get("base") else " (hoy no hay corrida completa: todo cuenta como nuevo)")]
+    L += ["", "NUEVO desde las %s (señal: lo que pone el código, sobre %d; el candidato y su puntuación de 0–100 salen de aquí):" % (P.get("base_hora") or "00:00", SENAL_MAX)]
+    L += ["  %s [%d/%d] %s · %d grupo(s), %d dominio(s)%s%s\n      %s" % (
+        h["id"], h["senal"], SENAL_MAX, h["titulo"][:110], len(h["grupos"]), len(h["dominios"]), " · ÚLTIMA HORA" if h["ultima_hora"] else "",
+        " · casa con %s" % ", ".join(h["terminos"]) if h.get("terminos") else "",
+        " · ".join(e["medio"] if "news.google.com" in e["url"] else "%s %s (%s)" % (e["medio"], e["url"], e["fecha"][11:]) for e in h["enlaces"][:3])) for h in P["nuevos"]] or ["  nada nuevo con señal"]
+    if P.get("sueltos"):
+        L.append("  … y %d hecho(s) más de un solo medio, sin búsquedas (están en senales.txt)" % P["sueltos"])
+    if P["subieron"]:
+        L += ["", "SUBIÓ (más medios que en la mañana):"]
+        L += ["  %s [%d/%d] %s · de %d a %d grupo(s)" % (h["id"], h["senal"], SENAL_MAX, h["titulo"][:110], h["grupos_antes"], len(h["grupos"])) for h in P["subieron"]]
+    if P.get("terminos_nuevos"):
+        L += ["", "GOOGLE TRENDS · términos nuevos: %s" % " · ".join("«%s»%s" % (t["termino"], " (%s)" % t["trafico"] if t.get("trafico") else "") for t in P["terminos_nuevos"])]
+    if not solo_cambios:
+        L += ["", "LAS OPCIONES DE LA CORRIDA BASE, AL DÍA:"]
+        for o in sorted(P["opciones"], key=lambda o: -o["viral"]):
+            lr = linea_reloj(o, ahora)
+            L += ["  [%d%s] %s · %s%s\n      %s%s" % (o["viral"], " ← %d" % o["viral_antes"] if o["viral_antes"] != o["viral"] else "", o["titulo"][:90], o["vivo"],
+                                               " · en producción" if o.get("en_produccion") else "", o["comando"], "\n      reloj: %s" % lr if lr else "")]
+        if not P["opciones"]:
+            L.append("  (ninguna propuesta en la corrida base)")
+    return "\n".join(L)
+
+
+def cmd_pulso(a):
+    if a.bajar:
+        a.dir = os.path.join(RAIZ, "sesiones", "_trending", datetime.datetime.now(ZONA).strftime("%Y-%m-%d-%H%M%S"))
+        cod = cmd_senales(argparse.Namespace(dir=a.dir, fundir=False, refrescar=False, feeds_dir=None, ahora=a.ahora))
+        if cod:
+            return cod
+        print()
+    if not a.dir:
+        print("[trending] pulso: falta --dir DIR (donde `senales` bajó los feeds) o --bajar", file=sys.stderr)
+        return 2
+    d = os.path.abspath(a.dir)
+    S = leer(os.path.join(d, "senales.json"))
+    if not S:
+        print("[trending] falta %s/senales.json: corre primero `senales --dir %s`" % (a.dir, a.dir), file=sys.stderr)
+        return 2
+    ahora = momento(S["ahora"]) if not a.ahora else ahora_de(a)
+    reg, rel = leer(a.registro, VACIO), relojes(a.memoria)
+    base = next((c for c in reversed(reg.get("corridas", [])) if c.get("tipo", "completa") != "pulso" and c["fecha"] == ahora.strftime("%Y-%m-%d")
+                 and momento("%sT%s" % (c["fecha"], c["hora"])) < ahora), None)
+    bdir = os.path.abspath(a.base) if a.base else dir_de(base) if base else None
+    SB = (leer(os.path.join(bdir, "senales.json")) if bdir else None) or {}
+    t0 = momento("%sT%s" % (base["fecha"], base["hora"])) if base else momento(ahora.strftime("%Y-%m-%dT00:00"))
+    hb = SB.get("hechos") or []
+    nuevos, subieron, sueltos = [], [], []
+    for h in S["hechos"]:
+        antes = [b for b in hb if casa_claves(set(h["claves"]), set(b["claves"]))]
+        pts, tv, vv = senal_hecho(h)
+        x = dict(h, senal=pts, tendencia=tv, verificable=vv)
+        if not antes and momento(h["primera"]) > t0 and (h["de_guatemala"] or h.get("terminos")):
+            # un boletín suelto de una oficina no es tendencia: entra lo que ya publicaron dos, lo que se busca y las alertas
+            (nuevos if tv >= 2 or len(h["dominios"]) >= 2 or set(h["dominios"]) & ALERTAS else sueltos).append(x)
+        elif antes and len(h["grupos"]) >= 2 and len(h["grupos"]) > max(len(b["grupos"]) for b in antes):
+            subieron.append(dict(x, grupos_antes=max(len(b["grupos"]) for b in antes)))
+    orden = lambda h: (-h["senal"], -len(h["dominios"]), h["primera"])   # noqa: E731
+    tb = {AG.plano(t["termino"]) for t in SB.get("terminos") or [] if t["id"].startswith("g")}
+    opciones = []
+    for t in (base or {}).get("tendencias") or []:
+        if t["estado"] != "propuesta":
+            continue
+        mejor, limite = marcas_de(t, base)
+        hs, hs_antes = hechos_de(t, S["hechos"]), hechos_de(t, hb)
+        ultima = max([momento(h["ultima"]) for h in hs] or [None], key=lambda x: x or t0) if hs else None
+        partes, antes_sat = dict(t["partes"]), t["viral"] != total(t["partes"], False)
+        grupos, grupos_antes = max([len(h["grupos"]) for h in hs] or [0]), max([len(h["grupos"]) for h in hs_antes] or [0])
+        if ahora >= limite:
+            vivo = "venció"
+        elif ultima and horas_entre(ultima, ahora) <= ENFRIA_H:
+            vivo = "sigue viva"
+            if grupos >= 3 and grupos > grupos_antes:
+                partes["tendencia"], vivo = min(5, partes["tendencia"] + 1), "sube (%d grupos de medios)" % grupos
+        else:
+            vivo = "sin titulares nuevos"
+        r = rel[t["formato"]["flujo"]]
+        veces = max(0.0, horas_entre(ahora, limite)) * 60.0 / max(1, r["min"])
+        partes["ventana"] = next((p for n, p in VENTANA if veces >= n), 1)
+        o = dict(t, partes=partes, viral=total(partes, antes_sat), viral_antes=t["viral"], vivo=vivo,
+                 reloj={"mejor_antes": mejor.strftime("%Y-%m-%dT%H:%M"), "limite": limite.strftime("%Y-%m-%dT%H:%M"), "minutos": r["min"], "p75": r["p75"],
+                        "n": r["n"], "origen": r["origen"]})
+        opciones.append(o)
+    P = {"ahora": ahora.strftime("%Y-%m-%dT%H:%M"), "base": base["id"] if base else None, "base_hora": base["hora"] if base else None,
+         "nuevos": sorted(nuevos, key=orden)[:PULSO_NUEVOS], "subieron": sorted(subieron, key=orden)[:PULSO_NUEVOS], "sueltos": len(sueltos),
+         "terminos_nuevos": [t for t in S["terminos"] if t["id"].startswith("g") and AG.plano(t["termino"]) not in tb] if SB else [],
+         "opciones": opciones}
+    escribir(os.path.join(d, "pulso.json"), P)
+    txt = texto_pulso(P, ahora)
+    with open(os.path.join(d, "pulso.txt"), "w", encoding="utf-8") as fh:
+        fh.write(txt + "\n")
+    print(txt)
+    print("\n[trending] pulso → %s · para la puntuación de 0–100 de lo nuevo: /trending pulso (escribe los candidatos e importa con --pulso)" % os.path.relpath(os.path.join(d, "pulso.txt"), RAIZ))
     return 0
 
 
@@ -1377,6 +1534,11 @@ def main():
     s = sub.add_parser("importar", help="valida, puntúa, ordena y registra los candidatos de DIR")
     s.add_argument("dir")
     s.add_argument("--top", type=int, default=5)
+    s.add_argument("--pulso", action="store_true", help="corrida de pulso: lo nuevo + las opciones de la corrida base que siguen vivas (pulso.json)")
+    s = sub.add_parser("pulso", help="qué cambió en la web desde la última corrida completa del día, con puntuación (sin Chrome ni agentes)")
+    s.add_argument("--dir", help="la carpeta donde `senales --dir` acaba de bajar los feeds")
+    s.add_argument("--bajar", action="store_true", help="crea sesiones/_trending/<fecha-hora> y baja ahí los feeds antes de comparar")
+    s.add_argument("--base", help="la carpeta de la corrida base (por defecto, la de la última corrida completa del día)")
     s = sub.add_parser("top", help="la última corrida")
     s.add_argument("--fecha")
     s.add_argument("--n", type=int, default=5)
@@ -1399,7 +1561,7 @@ def main():
         ap.print_usage()
         return 2
     return {"senales": cmd_senales, "excluir": cmd_excluir, "importar": cmd_importar, "top": cmd_top, "marcar": cmd_marcar, "calibrar": cmd_calibrar,
-            "tiempos": cmd_tiempos, "expediente": cmd_expediente}[a.cmd](a)
+            "tiempos": cmd_tiempos, "expediente": cmd_expediente, "pulso": cmd_pulso}[a.cmd](a)
 
 
 if __name__ == "__main__":

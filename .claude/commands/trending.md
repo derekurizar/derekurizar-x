@@ -1,5 +1,5 @@
 ---
-description: Qué está en tendencia hoy en Guatemala que valga un video — lee Google Trends, Google Noticias, los medios y (en Chrome, solo lectura) X y TikTok, y devuelve las 5 mejores opciones con su puntuación de viralidad (0–100), su desglose, su reloj («listo en ≤ …») y el comando exacto para producir cada una (/video-3d, /historia, /explica, /relieve o express); al final pregunta cuál producir y arranca ese flujo con el expediente (uso — /trending [enfoque] [n] [sin-redes] [fixture])
+description: Qué está en tendencia hoy en Guatemala que valga un video — lee Google Trends, Google Noticias, los medios y (en Chrome, solo lectura) X y TikTok, y devuelve las 5 mejores opciones con su puntuación de viralidad (0–100), su desglose, su reloj («listo en ≤ …») y el comando exacto para producir cada una (/video-3d, /historia, /explica, /relieve o express); al final pregunta cuál producir y arranca ese flujo con el expediente; con `pulso`, la versión corta de la tarde: vuelve a leer la web sin Chrome ni agentes y dice qué es nuevo, qué subió y qué venció, con puntuación (uso — /trending [pulso] [enfoque] [n] [sin-redes] [fixture])
 ---
 
 **Las decisiones del usuario se preguntan con AskUserQuestion** (`referencias/fragmentos/preguntas.md`; usuario, 2026-12-07): el texto previo da lo comprobado y la recomendación; la decisión va en la herramienta, nunca en una lista que termina en «dime cuál».
@@ -7,6 +7,7 @@ description: Qué está en tendencia hoy en Guatemala que valga un video — lee
 Eres el coordinador de **/trending** de @DerekUrizar. Argumentos: "$ARGUMENTS".
 - Un número es `n` (opciones que se muestran, 3–10; por defecto 5); el resto es el `enfoque` (un tema o un frente:
   «deportes», «el Congreso»); vacío = los tres frentes.
+- `pulso`: la corrida corta (≈ 2 min; sin Chrome y sin agentes): sigue «Modo pulso», abajo, en vez de los pasos 1–7.
 - `sin-redes`: no abre Chrome (solo Google Trends, Google Noticias y los medios).
 - `fixture`: corre `make trending-fixture` (sin web ni Chrome), muestra su reporte y termina.
 
@@ -62,6 +63,31 @@ tras la lista pregunta cuál producir y arranca ese flujo. No escribe en la agen
      corre `python3 scripts/trending.py expediente <id> --trabajo <TRABAJO>` tras su `preparar`
      (`referencias/fragmentos/tendencia.md`) y la tendencia se marca sola al registrar la entrega.
    - Lo que dicte en «Otro» (otro formato para esa tendencia, otro ángulo, dos a la vez) es su pedido: síguelo.
+
+## Modo pulso (`/trending pulso`)
+
+Usuario, 2026-12-14: «Manual y pulso, pero el pulso sí debería, si bien no usar Chrome, usar la web para ver las últimas
+noticias también; y además debe dar un score». Para la tarde, o cuando algo acaba de pasar. Sin Chrome y **sin agentes:
+lo haces tú**. Objetivo: ≤ 2 min.
+
+1. `date +%F-%H%M%S` → `dir = sesiones/_trending/<fecha-hora>`. `python3 scripts/trending.py senales --dir <dir>` (los
+   feeds otra vez: Google Trends, Google Noticias de 24 h y los medios; ≈ 10 s).
+2. `python3 scripts/trending.py pulso --dir <dir>`: frente a la última corrida completa del día dice lo **nuevo** y lo
+   que **subió** en la prensa (con su señal sobre 40: lo que pone el código) y trae las opciones de la mañana **al
+   día** (sigue viva · sube · sin titulares nuevos · venció, con su puntuación y su reloj de ahora).
+3. **Los candidatos de lo nuevo** (≤ 5, los de más señal que valgan un video y sean de Guatemala o traigan ángulo
+   local): escribe `<dir>/tendencias_pulso.json` como `{"frente": "pulso", "tendencias": [...]}`, con el esquema de
+   «Modo tendencias» de `referencias/roles/explorador.md` (la regla del ángulo, el formato, `vida_h`, `pico`, y los tres
+   subpuntajes con su razón). Las fuentes salen de los enlaces que ya trae `pulso.txt`; **≤ 3 fetch** para abrir la
+   nota y copiar una cita literal, y una búsqueda solo si el medio viene sin url (Google Noticias). Si nada nuevo vale
+   un video, no escribas el archivo.
+4. `python3 scripts/trending.py importar <dir> --pulso --top <n>` y `make validate`: una corrida `pulso` con lo nuevo y
+   lo de la mañana que sigue vivo, todo en la misma escala 0–100 y con su reloj.
+5. **Reporte** corto: qué cambió (nuevo, subió, venció) y las opciones de ahora con su puntuación y su línea `reloj:`.
+   Di que el pulso no lee X ni TikTok. Después, la misma parada del paso 8 («¿Cuál produzco ahora?»).
+
+`make trending-pulso` corre los pasos 1–2 en la terminal (≈ 15 s, sin Claude): las opciones al día y la señal de lo
+nuevo, sin los candidatos.
 
 Reglas:
 - Un titular o una tendencia es una señal, no un hecho verificado: nada de lo que diga llega a un video sin la

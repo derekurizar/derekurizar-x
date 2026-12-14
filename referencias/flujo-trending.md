@@ -1,6 +1,6 @@
 # /trending · qué está en tendencia hoy que valga un video
 
-`/trending [enfoque] [n] [sin-redes] [fixture]` lee lo que está en tendencia en Guatemala y devuelve **las 5 mejores
+`/trending [pulso] [enfoque] [n] [sin-redes] [fixture]` lee lo que está en tendencia en Guatemala y devuelve **las 5 mejores
 opciones para un video** (3D, historia o express), cada una con su **puntuación de viralidad (0–100)**, su desglose, su
 **reloj** («listo en ≤ …») y el **comando exacto** para producirla. Está hecho para correrse cada día. Al final pregunta
 cuál producir y arranca ese flujo con lo que ya encontró (§ 7b). No escribe en la agenda.
@@ -12,6 +12,7 @@ Decisiones del usuario (2026-12-14):
 - **Salida:** la lista, con el comando y la puntuación de cada opción; desde la v2 (mismo día), **«Elegir y
   arrancar»**: tras la lista pregunta cuál producir y la arranca con su expediente.
 - **El formato no se cambia por la prisa:** el reporte dice en cuánto tiene que estar listo (§ 5b); decide el usuario.
+- **Corrida diaria:** manual, más un **pulso** sin Chrome que sí lee la web y da puntuación (§ 7c). Sin tarea programada.
 
 Lo propio vive en `scripts/trending.py` (único escritor de `ideas/trending.json`); los candidatos los escriben tres
 `ideas-explorador` con la sección «Modo tendencias» de `referencias/roles/explorador.md`. No hay Workflow.
@@ -217,9 +218,31 @@ producida --pieza <ruta de la entrega>`; si una opción no interesa: `marcar <id
   el mejor momento o fuera de tiempo, y con ≥ 3 por lado compara sus vistas por día. `/analyze-improve` lo corre en su
   diagnóstico.
 
+## 7c. El pulso (`/trending pulso` · `make trending-pulso`)
+
+La corrida completa es una foto de la mañana; el pulso es la de la tarde o la de «acaba de pasar algo». Sin Chrome y sin
+agentes (≈ 2 min con candidatos; ≈ 15 s en la terminal).
+
+1. `senales --dir <dir nuevo>` baja otra vez los feeds y `pulso --dir <dir>` los compara con la **última corrida
+   completa del día** (su `senales.json` y sus opciones):
+   - **Nuevo**: hechos cuyo primer titular es posterior a esa corrida y que no estaban. Entra lo que ya publicaron dos
+     medios, lo que se busca en Google y las alertas de CONRED o INSIVUMEH; un boletín suelto de otra oficina solo se
+     cuenta («… y N hechos más de un solo medio»).
+   - **Subió**: el mismo hecho con más grupos de medios que en la mañana; y los términos nuevos de Google Trends.
+   - **Señal sobre 40**: `tendencia` (25) y `verificable` (15) con las reglas del § 5, que es lo que el código puede
+     poner sin un candidato. No es la puntuación: le faltan el juicio (compartible, sujeto, encaje) y la ventana.
+   - **Las opciones de la mañana, al día**: la `ventana` se recalcula con la vida que queda y `tendencia` sube 1 si la
+     cobertura llegó a 3 grupos. «Sin titulares nuevos» (12 h) se dice pero **no resta**: el pulso no ve X ni TikTok,
+     que es de donde venía la tendencia de varias. Pasado su límite, «venció».
+2. La sesión escribe `tendencias_pulso.json` con ≤ 5 candidatos de lo nuevo (frente `pulso`), con los enlaces del feed
+   y ≤ 3 fetch, y `importar <dir> --pulso` deja una corrida `tipo: "pulso"`: lo nuevo y lo de la mañana que sigue vivo,
+   **en la misma escala 0–100**. `top` enseña esa corrida; el pulso siguiente sigue comparando con la completa.
+
 ## 8. Límites
 
 - La puntuación ordena; no promete vistas hasta que `calibrar` tenga ≥ 3 videos producidos desde una tendencia.
 - TikTok no publica tendencias por país para Guatemala: su señal sale de la búsqueda y de lo que ven los seguidores.
+- El pulso no lee X ni TikTok: la `tendencia` de lo nuevo se apoya solo en Google Trends y en la prensa, así que puntúa
+  algo más bajo que la corrida completa.
 - Los fragmentos de Chrome se rompen cuando las páginas cambian sus rótulos; el comando sigue con lo que sí pudo leer.
 - Nada de lo que trae una tendencia llega a un video sin pasar por la investigación y la verificación de su flujo.

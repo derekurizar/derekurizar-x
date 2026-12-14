@@ -632,6 +632,734 @@
      "motivo": "repetida entre exploradores: queda «Almacén Lucky cierra tras más de 46 años frente al Palacio N» (calle)"
     }
    ]
+  },
+  {
+   "id": "2026-12-14-1754",
+   "tipo": "pulso",
+   "dir": "sesiones/_trending/2026-12-14-175433",
+   "fecha": "2026-12-14",
+   "hora": "17:54",
+   "fuentes_leidas": {
+    "google_trends": 10,
+    "titulares": 283,
+    "feeds_caidos": [],
+    "x": "no leída",
+    "tiktok": "no leída",
+    "seguidores": "no leída"
+   },
+   "tendencias": [
+    {
+     "id": "final-apertura-2026-municipal-xelaju",
+     "titulo": "Final del Apertura 2026: Municipal busca su copa 34 contra Xelajú",
+     "frente": "calle",
+     "que_pasa": "Municipal (cuarta final seguida) y Xelajú MC definen el Apertura 2026: ida el 17 de diciembre en Quetzaltenango y vuelta el 20 en El Trébol.",
+     "cuando": "2026-12-13",
+     "angulo": "¿Qué se juega cada equipo en la final y por qué Municipal llega a su cuarta final seguida mientras Xelajú busca romper su racha?",
+     "gancho": "Dos finales, dos estadios y una copa que Municipal quiere para alejarse de Comunicaciones.",
+     "formato": {
+      "flujo": "express_historia",
+      "tema": "final del Apertura 2026 entre Municipal y Xelajú",
+      "razon": "Hecho de menos de 48 h sin plantilla de sismo o alerta; hay equipos con arco y fechas claras."
+     },
+     "comando": "/noticia-express-historia final del Apertura 2026 entre Municipal y Xelajú",
+     "viral": 81,
+     "partes": {
+      "tendencia": 4,
+      "verificable": 5,
+      "ventana": 5,
+      "compartible": 4,
+      "sujeto": 5,
+      "encaje": 3
+     },
+     "razones": {
+      "compartible": "Final nacional con ida y vuelta esta semana; la afición de ambos equipos lo reenvía.",
+      "sujeto": "Municipal y Xelajú son marcas que la gente ya busca (x18 #xelajúmc, g4).",
+      "encaje": "Hay protagonistas y arco claro, pero habrá que armar fotos y cifras de las finales anteriores."
+     },
+     "donde": [
+      "X «#xelajúmc» (tendencia en Guatemala)",
+      "2 grupos de medios (2 dominios)"
+     ],
+     "avisos": [
+      "ÚLTIMA HORA",
+      "señal quitada: g4 «coatepeque fútbol club» no casa con el candidato"
+     ],
+     "senales": [
+      "h14",
+      "h15",
+      "h29",
+      "x18"
+     ],
+     "vida_h": 168,
+     "fuentes": [
+      {
+       "medio": "Emisoras Unidas",
+       "url": "https://emisorasunidas.com/deportes/2026/12/13/confirmadas-las-fechas-y-horarios-de-la-final-del-apertura-2026/",
+       "fecha": "2026-12-13"
+      },
+      {
+       "medio": "Emisoras Unidas",
+       "url": "https://emisorasunidas.com/deportes/2026/12/12/municipal-finalista-del-apertura-2026-tras-eliminar-a-mixco/",
+       "fecha": "2026-12-12"
+      },
+      {
+       "medio": "Prensa Libre",
+       "url": "https://www.prensalibre.com/deportes/futbol-nacional/estoy-seguro-que-en-el-cielo-mi-viejo-esta-feliz-jorge-aparicio-celebra-el-pase-de-xelaju-a-la-final-breaking/",
+       "fecha": "2026-12-14"
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 1,
+     "viral_antes": 81,
+     "vivo": "sigue viva",
+     "reloj": {
+      "mejor_antes": "2026-12-16T16:00",
+      "limite": "2026-12-21T08:00",
+      "minutos": 45,
+      "p75": null,
+      "n": 1,
+      "origen": "estimado, 1 medido(s)"
+     }
+    },
+    {
+     "id": "fuego-ceniza-antigua-meseta",
+     "titulo": "Fuego: Insivumeh advierte ceniza que podría llegar a Antigua",
+     "frente": "territorio",
+     "que_pasa": "El boletín del 13 de diciembre del volcán de Fuego avisa que la pluma de ceniza podría cambiar de rumbo y llegar a Chimaltenango, Parramos o Antigua.",
+     "cuando": "2026-12-13",
+     "angulo": "¿Hacia dónde se lleva el viento la ceniza del Fuego hoy y quién queda bajo la pluma?",
+     "gancho": "La ceniza del volcán de Fuego podría llegar hoy a Antigua.",
+     "formato": {
+      "flujo": "express_historia",
+      "tema": "Insivumeh advierte posible caída de ceniza del volcán de Fuego en Antigua Guatemala",
+      "razon": "Alerta oficial de ≤ 48 h con plantilla de alerta",
+      "tipo": "alerta"
+     },
+     "comando": "/noticia-express-historia Insivumeh advierte posible caída de ceniza del volcán de Fuego en Antigua Guatemala",
+     "viral": 69,
+     "partes": {
+      "tendencia": 3,
+      "verificable": 2,
+      "ventana": 5,
+      "compartible": 5,
+      "sujeto": 4,
+      "encaje": 4
+     },
+     "razones": {
+      "compartible": "Riesgo directo para Antigua, Yepocapa y Chimaltenango y para quien viaja por ahí.",
+      "sujeto": "Volcán de Fuego y Antigua, lugares que la gente busca (x22).",
+      "encaje": "La pluma y el viento se ven moverse; la plantilla de alerta ya existe."
+     },
+     "donde": [
+      "X «Antigua» (tendencia en Guatemala, 4,639 publicaciones)"
+     ],
+     "avisos": [
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho",
+      "en tu canal ya está la-erupcion-del-volcan-de-fuego-de-2018 (2026-11-01): puede valer volver a subirlo junto a este",
+      "express sin plantilla admitida para «alerta» → /noticia-express-historia"
+     ],
+     "senales": [
+      "h16",
+      "x22"
+     ],
+     "vida_h": 36,
+     "fuentes": [
+      {
+       "medio": "Publinews",
+       "url": "https://www.publinews.gt/noticias/2026/12/13/insivumeh-advierte-posible-caida-de-ceniza-en-antigua-guatemala/",
+       "fecha": "2026-12-13"
+      }
+     ],
+     "en_canal": [
+      {
+       "slug": "volcan-de-fuego-hora-a-hora",
+       "flujo": "historia",
+       "vistas": 4389,
+       "por_dia": 1018
+      }
+     ],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 2,
+     "viral_antes": 69,
+     "vivo": "sin titulares nuevos",
+     "reloj": {
+      "mejor_antes": "2026-12-14T20:00",
+      "limite": "2026-12-15T20:00",
+      "minutos": 45,
+      "p75": null,
+      "n": 1,
+      "origen": "estimado, 1 medido(s)"
+     }
+    },
+    {
+     "id": "ca9-km18-villa-nueva-trafico",
+     "titulo": "CA-9 en Villa Nueva: por qué el km 18 se atasca cada vez",
+     "frente": "territorio",
+     "que_pasa": "Un accidente en el km 18 de la CA-9 dejó una mujer fallecida y cerró el carril derecho; el tránsito se atascó desde el km 21.",
+     "cuando": "2026-12-14",
+     "angulo": "¿Por qué un solo percance en la ruta al Pacífico paraliza a todo Villa Nueva y qué diseño tiene ese tramo?",
+     "gancho": "Un carril cerrado en el km 18 frena a 21 kilómetros de carretera.",
+     "formato": {
+      "flujo": "video3d",
+      "tema": "La ruta CA-9 entre la capital y Villa Nueva: por qué un carril cerrado la paraliza",
+      "razon": "El lugar y el flujo de carros se entienden viéndolos",
+      "idea_visual": "Tramo de la CA-9 del km 21 al km 18 con la cola de vehículos formándose al cerrar un carril",
+      "criterio": "lugar"
+     },
+     "comando": "/video-3d La ruta CA-9 entre la capital y Villa Nueva: por qué un carril cerrado la paraliza",
+     "viral": 68,
+     "partes": {
+      "tendencia": 4,
+      "verificable": 5,
+      "ventana": 1,
+      "compartible": 4,
+      "sujeto": 3,
+      "encaje": 4
+     },
+     "razones": {
+      "compartible": "Toca la ruta diaria de miles de conductores de Villa Nueva y Mixco.",
+      "sujeto": "Lugar conocido, pero el hecho es un accidente y no una marca ni un caso.",
+      "encaje": "Una carretera y su cola se ven moverse en 3D."
+     },
+     "donde": [
+      "X «Pacífico» (tendencia en Guatemala, 2,563 publicaciones)",
+      "2 grupos de medios (2 dominios)"
+     ],
+     "avisos": [
+      "ÚLTIMA HORA",
+      "⚠ sensible: Hay una víctima: no usar el caso, solo el tramo y la cola. Ventana corta; el tema de fondo (tráfico) está en el feed de octubre y noviembre.",
+      "se vence en ~12 h y el formato tarda ~143 min"
+     ],
+     "senales": [
+      "h2",
+      "h27",
+      "x7"
+     ],
+     "vida_h": 12,
+     "fuentes": [
+      {
+       "medio": "La Hora",
+       "url": "https://lahora.gt/nacionales/kjordan/2026/12/14/accidente-en-el-km-18-de-la-ca-9-deja-una-mujer-fallecida-y-complica-el-transito-hacia-la-capital-now/",
+       "fecha": "2026-12-14"
+      },
+      {
+       "medio": "Publinews",
+       "url": "https://www.publinews.gt/noticias/2026/12/14/accidente-deja-un-fallecido-en-zona-18/",
+       "fecha": "2026-12-14"
+      }
+     ],
+     "en_canal": [
+      {
+       "slug": "por-que-en-la-ciudad-capital-hay-tanto-trafico",
+       "flujo": "historia",
+       "vistas": 21537,
+       "por_dia": 1062
+      }
+     ],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 3,
+     "viral_antes": 70,
+     "vivo": "sin titulares nuevos",
+     "reloj": {
+      "mejor_antes": "2026-12-14T12:00",
+      "limite": "2026-12-14T20:00",
+      "minutos": 222,
+      "p75": 313,
+      "n": 10,
+      "origen": "los últimos 10 medidos"
+     }
+    },
+    {
+     "id": "geminidas-lluvia-de-estrellas",
+     "titulo": "Gemínidas: la lluvia de estrellas de esta noche en Guatemala",
+     "frente": "territorio",
+     "que_pasa": "La lluvia de meteoros Gemínidas está en su punto más visible entre la noche del 13 y la madrugada del 14 de diciembre.",
+     "cuando": "2026-12-13",
+     "angulo": "¿De dónde salen las estrellas fugaces de diciembre y por qué esta lluvia es de las más fuertes del año?",
+     "gancho": "Lo que cruza el cielo de Guatemala esta noche es polvo de un asteroide.",
+     "formato": {
+      "flujo": "video3d",
+      "tema": "Por qué hay una lluvia de estrellas cada diciembre: la Tierra cruza la estela del asteroide Faetón",
+      "razon": "Mecanismo que se entiende viéndolo moverse",
+      "idea_visual": "La Tierra cruza una estela de polvo; los granos se encienden al entrar en la atmósfera sobre Guatemala",
+      "criterio": "mecanismo"
+     },
+     "comando": "/video-3d Por qué hay una lluvia de estrellas cada diciembre: la Tierra cruza la estela del asteroide Faetón",
+     "viral": 66,
+     "partes": {
+      "tendencia": 4,
+      "verificable": 5,
+      "ventana": 1,
+      "compartible": 3,
+      "sujeto": 3,
+      "encaje": 5
+     },
+     "razones": {
+      "compartible": "Les interesa a quien mira el cielo; no es riesgo.",
+      "sujeto": "Es lo más buscado de la lista (g6, 500+), aunque no es un lugar ni una marca.",
+      "encaje": "El mecanismo es visual y se ve moverse."
+     },
+     "donde": [
+      "Google Trends «lluvia de estrellas hoy» (500+)",
+      "TikTok: 6,271 «me gusta» en 13 h"
+     ],
+     "avisos": [],
+     "senales": [
+      "g6",
+      "t6"
+     ],
+     "vida_h": 18,
+     "fuentes": [
+      {
+       "medio": "AGN",
+       "url": "https://agn.gt/las-noches-de-este-13-y-14-de-diciembre-seran-mas-visibles-las-geminidas",
+       "fecha": "2026-12-13"
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 4,
+     "viral_antes": 71,
+     "vivo": "sin titulares nuevos",
+     "reloj": {
+      "mejor_antes": "2026-12-14T14:00",
+      "limite": "2026-12-15T02:00",
+      "minutos": 222,
+      "p75": 313,
+      "n": 10,
+      "origen": "los últimos 10 medidos"
+     }
+    },
+    {
+     "id": "portillo-firmes-candidato-diputado",
+     "titulo": "Portillo y Firmes: ¿puede un condenado en EE. UU. volver al Congreso?",
+     "frente": "poder",
+     "que_pasa": "El expresidente Alfonso Portillo, aliado de Nery Ramos en el partido Firmes, vuelve a sonar como aspirante al Congreso pese a su condena en EE. UU. por lavado de dinero.",
+     "cuando": "2026-12-14",
+     "angulo": "¿Qué dice la ley sobre idoneidad y honorabilidad, y por qué el TSE le negó la inscripción en 2019 y 2023?",
+     "gancho": "Tres veces le negaron ser candidato; hoy su nombre vuelve a la boleta.",
+     "formato": {
+      "flujo": "historia",
+      "tema": "Alfonso Portillo y sus intentos de volver al Congreso",
+      "razon": "Persona con cara y arco claro (presidencia, condena, retorno, tres candidaturas rechazadas).",
+      "protagonista": "Alfonso Portillo",
+      "foto_url": "https://commons.wikimedia.org/wiki/Category:Alfonso_Portillo"
+     },
+     "comando": "/historia Alfonso Portillo y sus intentos de volver al Congreso",
+     "viral": 65,
+     "partes": {
+      "tendencia": 4,
+      "verificable": 1,
+      "ventana": 5,
+      "compartible": 3,
+      "sujeto": 5,
+      "encaje": 4
+     },
+     "razones": {
+      "compartible": "Importa a quien vota y sigue la política, no a toda la gente.",
+      "sujeto": "Portillo está en tendencia en X Guatemala y TikTok.",
+      "encaje": "Protagonista con foto y arco; falta el hecho de hoy confirmado."
+     },
+     "donde": [
+      "X «Portillo» (tendencia en Guatemala, 4,359 publicaciones)",
+      "2 grupos de medios (3 dominios)"
+     ],
+     "avisos": [
+      "⚠ sensible: Por confirmar: el hecho de hoy (h161, t10) lo vi solo en el digesto; la nota de CNN Chile/INFO7 no se abrió. Caso con condena ya cumplida: s",
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho (2 fuente(s) son antecedentes de hace más de 7 días o no traen fecha)"
+     ],
+     "senales": [
+      "x4",
+      "t10",
+      "h161",
+      "x14",
+      "h5"
+     ],
+     "vida_h": 96,
+     "fuentes": [
+      {
+       "medio": "Infobae",
+       "url": "https://www.infobae.com/guatemala/2026/05/04/la-alianza-entre-el-diputado-nery-ramos-y-el-expresidente-alfonso-portillo-busca-disputar-liderazgo-en-elecciones-generales-de-guatemala/",
+       "fecha": "2026-05-04"
+      },
+      {
+       "medio": "Emisoras Unidas",
+       "url": "https://emisorasunidas.com/nacional/2026/08/15/asamblea-oficializa-el-nacimiento-del-partido-politico-firmes/",
+       "fecha": "2026-08-15"
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 5,
+     "viral_antes": 65,
+     "vivo": "sin titulares nuevos",
+     "reloj": {
+      "mejor_antes": "2026-12-15T16:00",
+      "limite": "2026-12-18T08:00",
+      "minutos": 76,
+      "p75": 93,
+      "n": 10,
+      "origen": "los últimos 10 medidos"
+     }
+    },
+    {
+     "id": "mauricio-tapia-sale-de-antigua-gfc",
+     "titulo": "Mauricio Tapia sale de Antigua GFC tras caer ante Xelajú",
+     "frente": "pulso",
+     "que_pasa": "Antigua GFC anunció la salida de su técnico Mauricio Tapia después de quedar eliminado en la semifinal del Apertura 2026 frente a Xelajú MC.",
+     "cuando": "2026-12-14T15:47",
+     "angulo": "¿Qué deja Mauricio Tapia en Antigua GFC y por qué se va el técnico que más títulos le dio?",
+     "gancho": "El técnico que hizo campeón a Antigua se va el día después de perder la semifinal.",
+     "formato": {
+      "flujo": "express_historia",
+      "tema": "Mauricio Tapia deja de ser técnico de Antigua GFC",
+      "razon": "un anuncio de hoy con un protagonista claro; todavía no hay foto candidata para una historia",
+      "tipo": "otro"
+     },
+     "comando": "/noticia-express-historia Mauricio Tapia deja de ser técnico de Antigua GFC",
+     "viral": 60,
+     "partes": {
+      "tendencia": 2,
+      "verificable": 5,
+      "ventana": 5,
+      "compartible": 3,
+      "sujeto": 4,
+      "encaje": 3
+     },
+     "razones": {
+      "compartible": "le importa a la afición de Antigua y a quien sigue la Liga Nacional en semana de final",
+      "sujeto": "Antigua GFC y Tapia son nombres conocidos del fútbol nacional",
+      "encaje": "hay protagonista y arco, pero las fotos y los títulos hay que reunirlos"
+     },
+     "donde": [
+      "2 grupos de medios (2 dominios)"
+     ],
+     "avisos": [
+      "ÚLTIMA HORA"
+     ],
+     "senales": [
+      "h5"
+     ],
+     "vida_h": 36,
+     "pico": null,
+     "reloj": {
+      "mejor_antes": "2026-12-15T05:30",
+      "limite": "2026-12-16T05:30",
+      "minutos": 45,
+      "p75": null,
+      "n": 1,
+      "origen": "estimado, 1 medido(s)"
+     },
+     "fuentes": [
+      {
+       "medio": "Emisoras Unidas",
+       "url": "https://emisorasunidas.com/deportes/2026/12/14/mauricio-tapia-deja-de-ser-tecnico-de-antigua-gfc/",
+       "fecha": "2026-12-14T15:55",
+       "cita": "Antigua GFC anunció este lunes la salida del entrenador argentino Mauricio Tapia,"
+      },
+      {
+       "medio": "Prensa Libre",
+       "url": "https://www.prensalibre.com/deportes/futbol-nacional/antigua-gfc-anuncia-la-salida-de-mauricio-tapia-el-tecnico-mas-ganador-de-su-historia/",
+       "fecha": "2026-12-14T15:47",
+       "cita": "Antigua GFC anuncia la salida de Mauricio Tapia, el técnico más ganador de su historia"
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 6
+    },
+    {
+     "id": "estado-de-sitio-escuintla-ixchiguan-tajumulco",
+     "titulo": "Estado de sitio: se prorroga en Zacapa e Izabal y llega a Escuintla y San Marcos",
+     "frente": "pulso",
+     "que_pasa": "El Ejecutivo anunció que prorroga 30 días el estado de sitio en Zacapa e Izabal y que lo extiende a Escuintla y a Ixchiguán y Tajumulco, en San Marcos.",
+     "cuando": "2026-12-14T13:28",
+     "angulo": "¿Qué cambia desde hoy para quien vive en Escuintla, Ixchiguán y Tajumulco, y por qué el estado de sitio llega justo ahí?",
+     "gancho": "El estado de sitio ya no es solo de Zacapa e Izabal: ahora llega a Escuintla.",
+     "formato": {
+      "flujo": "express_historia",
+      "tema": "el estado de sitio se prorroga en Zacapa e Izabal y se extiende a Escuintla, Ixchiguán y Tajumulco",
+      "razon": "un anuncio de hoy cuyos detalles (decreto, vigencia, ratificación del Congreso) todavía se están publicando",
+      "tipo": "politica"
+     },
+     "comando": "/noticia-express-historia el estado de sitio se prorroga en Zacapa e Izabal y se extiende a Escuintla, Ixchiguán y Tajumulco",
+     "viral": 59,
+     "partes": {
+      "tendencia": 2,
+      "verificable": 2,
+      "ventana": 5,
+      "compartible": 5,
+      "sujeto": 4,
+      "encaje": 3
+     },
+     "razones": {
+      "compartible": "toca donde vive mucha gente (Escuintla) y cambia lo que puede hacer en la calle",
+      "sujeto": "Escuintla y el estado de sitio son nombres que la gente ya busca",
+      "encaje": "hay mapa y documento, pero la imagen hay que armarla con el decreto y los recortes"
+     },
+     "donde": [
+      "2 grupos de medios (2 dominios)"
+     ],
+     "avisos": [
+      "ÚLTIMA HORA",
+      "⚠ sensible: medida de seguridad que restringe derechos: decir qué restringe según el decreto, sin señalar a nadie como culpable; el decreto y su ratific",
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho"
+     ],
+     "senales": [
+      "h3"
+     ],
+     "vida_h": 72,
+     "pico": null,
+     "reloj": {
+      "mejor_antes": "2026-12-15T17:30",
+      "limite": "2026-12-17T17:30",
+      "minutos": 45,
+      "p75": null,
+      "n": 1,
+      "origen": "estimado, 1 medido(s)"
+     },
+     "fuentes": [
+      {
+       "medio": "Prensa Libre",
+       "url": "https://www.prensalibre.com/guatemala/justicia/estado-de-sitio-se-extendera-a-escuintla-ixchiguan-y-tajumulco-en-san-marcos-anuncia-el-ejecutivo/",
+       "fecha": "2026-12-14T13:28",
+       "cita": "El Organismo Ejecutivo anunció que prorrogará por 30 días más el Estado de Sitio en Zacapa e Izabal."
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 7
+    },
+    {
+     "id": "firmes-binomio-nery-ramos",
+     "titulo": "Firmes oficializa a Nery Ramos y Patricia Gámez como binomio",
+     "frente": "poder",
+     "que_pasa": "El partido Firmes proclamó a Nery Ramos y Patricia Gámez como binomio presidencial para 2027.",
+     "cuando": "2026-12-13",
+     "angulo": "¿Quién es Nery Ramos, de policía a presidente del Congreso, y con quién se alía para llegar a la presidencia?",
+     "gancho": "Fue policía, presidió el Congreso y ahora va por la presidencia.",
+     "formato": {
+      "flujo": "express_historia",
+      "tema": "Nery Ramos y Patricia Gámez, el binomio de Firmes",
+      "razon": "Hecho de ≤ 48 h con foto del protagonista."
+     },
+     "comando": "/noticia-express-historia Nery Ramos y Patricia Gámez, el binomio de Firmes",
+     "viral": 58,
+     "partes": {
+      "tendencia": 4,
+      "verificable": 1,
+      "ventana": 5,
+      "compartible": 3,
+      "sujeto": 4,
+      "encaje": 3
+     },
+     "razones": {
+      "compartible": "Interesa a quien sigue la elección 2027.",
+      "sujeto": "Nery Ramos y Firmes tendencia en X Guatemala.",
+      "encaje": "Tiene foto y arco; el hecho exige confirmar."
+     },
+     "donde": [
+      "X «Nery Ramos» (tendencia en Guatemala)",
+      "2 grupos de medios (2 dominios)"
+     ],
+     "avisos": [
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho (1 fuente(s) son antecedentes de hace más de 7 días o no traen fecha)",
+      "señal quitada: x4 «Portillo» no casa con el candidato"
+     ],
+     "senales": [
+      "h5",
+      "x9",
+      "x14"
+     ],
+     "vida_h": 48,
+     "fuentes": [
+      {
+       "medio": "Emisoras Unidas",
+       "url": "https://emisorasunidas.com/nacional/2026/08/15/asamblea-oficializa-el-nacimiento-del-partido-politico-firmes/",
+       "fecha": "2026-08-15"
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 8,
+     "viral_antes": 58,
+     "vivo": "sigue viva",
+     "reloj": {
+      "mejor_antes": "2026-12-15T00:00",
+      "limite": "2026-12-16T08:00",
+      "minutos": 45,
+      "p75": null,
+      "n": 1,
+      "origen": "estimado, 1 medido(s)"
+     }
+    },
+    {
+     "id": "almacen-lucky-cierre-zona-1",
+     "titulo": "Almacén Lucky cierra tras más de 46 años frente al Palacio Nacional",
+     "frente": "calle",
+     "que_pasa": "Almacén Lucky anunció con una manta su cierre y una liquidación del 50 % en la 6.ª avenida 5-93, zona 1, frente al Palacio Nacional de la Cultura.",
+     "cuando": "2026-12-13T11:37",
+     "angulo": "¿Qué fue el Almacén Lucky para el centro histórico y por qué cierran los comercios de siempre de la zona 1?",
+     "gancho": "Un almacén de la plaza central baja la cortina después de más de cuarenta años.",
+     "formato": {
+      "flujo": "express_historia",
+      "tema": "cierre del Almacén Lucky en la zona 1",
+      "razon": "Hecho de menos de 48 h sin plantilla de sismo o alerta; la foto de la fachada va en el cuadro 0."
+     },
+     "comando": "/noticia-express-historia cierre del Almacén Lucky en la zona 1",
+     "viral": 54,
+     "partes": {
+      "tendencia": 2,
+      "verificable": 2,
+      "ventana": 5,
+      "compartible": 4,
+      "sujeto": 4,
+      "encaje": 3
+     },
+     "razones": {
+      "compartible": "Nostalgia del centro y una liquidación con fecha: quien conoce la zona 1 lo comparte.",
+      "sujeto": "Un lugar y una marca conocidos; el TikTok t3 ya suma 14,000 me gusta en 11 h.",
+      "encaje": "Fachada y plaza dan foto, pero falta el motivo del cierre y la historia del local."
+     },
+     "donde": [
+      "TikTok: 14,000 «me gusta» en 11 h"
+     ],
+     "avisos": [
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho"
+     ],
+     "senales": [
+      "h11",
+      "t3"
+     ],
+     "vida_h": 72,
+     "fuentes": [
+      {
+       "medio": "Publinews",
+       "url": "https://www.publinews.gt/geek/2026/12/13/emblematico-almacen-lucky-anuncia-cierre-y-ofrece-liquidacion-del-50-en-zona-1/",
+       "fecha": "2026-12-13"
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 9,
+     "viral_antes": 54,
+     "vivo": "sin titulares nuevos",
+     "reloj": {
+      "mejor_antes": "2026-12-15T08:00",
+      "limite": "2026-12-17T08:00",
+      "minutos": 45,
+      "p75": null,
+      "n": 1,
+      "origen": "estimado, 1 medido(s)"
+     }
+    },
+    {
+     "id": "calendario-electoral-2027-proclamas",
+     "titulo": "De la proclama a la boleta: el camino de un candidato en 2027",
+     "frente": "poder",
+     "que_pasa": "Partidos como Azul (Reyes y Zea), Valor (Arimany y González Ricci) y Firmes proclaman binomios; la convocatoria oficial está prevista para enero de 2027.",
+     "cuando": "2026-12-13",
+     "angulo": "¿Qué falta después de la proclama para estar en la papeleta y cuándo se vota?",
+     "gancho": "Ya hay binomios, pero ninguno es candidato todavía.",
+     "formato": {
+      "flujo": "explica",
+      "tema": "Cómo se llega a la papeleta: de la proclama a la inscripción",
+      "razon": "Proceso que las noticias dan por sabido; sale un calendario claro."
+     },
+     "comando": "/explica Cómo se llega a la papeleta: de la proclama a la inscripción",
+     "viral": 41,
+     "partes": {
+      "tendencia": 2,
+      "verificable": 2,
+      "ventana": 5,
+      "compartible": 3,
+      "sujeto": 2,
+      "encaje": 3
+     },
+     "razones": {
+      "compartible": "Tema electoral general, sin urgencia personal.",
+      "sujeto": "Sin protagonista único; muchos partidos.",
+      "encaje": "Línea de tiempo sencilla de construir."
+     },
+     "donde": [
+      "2 grupos de medios (2 dominios)"
+     ],
+     "avisos": [
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho",
+      "señal quitada: h13 no casa con el candidato"
+     ],
+     "senales": [
+      "h6",
+      "h7",
+      "h5"
+     ],
+     "vida_h": 168,
+     "fuentes": [
+      {
+       "medio": "Publinews",
+       "url": "https://www.publinews.gt/noticias/2026/12/13/partido-azul-perfila-a-giovanni-reyes-y-alberto-zea-como-binomio-presidencial-para-2027/",
+       "fecha": "2026-12-13"
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 10,
+     "viral_antes": 41,
+     "vivo": "sin titulares nuevos",
+     "reloj": {
+      "mejor_antes": "2026-12-16T16:00",
+      "limite": "2026-12-21T08:00",
+      "minutos": 35,
+      "p75": null,
+      "n": 0,
+      "origen": "estimado"
+     }
+    }
+   ],
+   "ya_lo_tienes": [],
+   "descartadas": [],
+   "base": "2026-12-14-0829"
   }
  ]
 }
