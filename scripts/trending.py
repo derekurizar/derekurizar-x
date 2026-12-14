@@ -16,7 +16,9 @@ Candidato (lo escribe cada explorador en <dir>/tendencias_<frente>.json como {"f
   {id, titulo, frente, que_pasa, cuando (AAAA-MM-DD[THH:MM]), de_guatemala: true | angulo_gt {texto, url},
    senales [ids de senales.json], fuentes [{medio, url, fecha, cita}], angulo (la pregunta que contesta el video),
    formato {flujo, tema, razon, idea_visual, criterio (lugar|mecanismo), protagonista, foto_url, tipo}, gancho,
-   vida_h, sensible, nota, puntaje {compartible, sujeto, encaje} (1–5), razones {compartible, sujeto, encaje}}
+   vida_h (horas que seguirá hablándose, contadas desde la corrida), pico (opcional, AAAA-MM-DDTHH:MM: el momento de más
+   atención si se conoce: el partido, la votación, el plazo), sensible, nota, puntaje {compartible, sujeto, encaje}
+   (1–5), razones {compartible, sujeto, encaje}}
 
 Puntuación de viralidad (0–100): cada parte va de 1 a 5 y aporta (valor − 1) / 4 × peso (PESOS).
   tendencia 25    el código: Google Trends GT (+2), X «Tendencia en Guatemala» (+2; otra categoría +1), cobertura en
@@ -25,7 +27,8 @@ Puntuación de viralidad (0–100): cada parte va de 1 a 5 y aporta (valor − 1
   sujeto 15       el explorador: la escala `sujeto` de referencias/roles/explorador.md (R14)
   encaje 15       el explorador: se entiende viéndolo moverse (3D) o tiene protagonista con foto y arco (historia)
   verificable 15  el código: 1 fuente oficial o 2 grupos de medios = 5; 1 grupo y otro dominio = 3; 1 grupo = 2; ninguno = 1
-  ventana 10      el código: vida_h frente a los minutos que tarda el formato (agenda.py medidas)
+  ventana 10      el código: vida_h frente al RELOJ del formato (relojes(): la mediana de `minutos_pieza` de
+                  memoria/costos.json, lo que de verdad pasa hasta la entrega; sin 3 medidas, el estimado de agenda.py)
 Resta PENA_SATURADO si el tema lleva ≥ SATURADO_N piezas en SATURADO_DIAS días. Es una estimación para ordenar
 opciones, no una predicción: `calibrar` la compara con las vistas por día de lo que sí se produjo.
 
@@ -42,6 +45,11 @@ Gates de `importar`:
       idea_visual; express solo con un tipo (sismo|ley|crimen|desastre) que tenga plantilla admitida en
       design/sets3d/express/ (si no, pasa a express_historia); express* solo con el hecho de ≤ EXPRESS_MAX_H horas
 
+El reloj de cada opción (decisión del usuario, 2026-12-14: «menciona en cuánto tiempo debería estar listo para que sí
+funcione»; el formato no se cambia por la prisa): «límite» = corrida + vida_h (o el pico si cae después) y «mejor antes
+de» = el primer tercio de esa vida (o el pico si es futuro y cae antes), los dos redondeados a 30 min hacia abajo. Es una
+regla, no una medida: `calibrar` la contrasta. La línea `reloj:` del reporte se calcula contra la hora en que se imprime.
+
 Subcomandos:
   senales --dir DIR [--fundir] [--refrescar] [--feeds-dir D]   baja los feeds (o los lee de D), funde las capturas de
                                   Chrome que haya en DIR y escribe DIR/senales.json y DIR/senales.txt (el digesto que
@@ -52,6 +60,8 @@ Subcomandos:
   top [--fecha F] [--n N]         vuelve a imprimir la última corrida (o la última de esa fecha)
   marcar ID --estado producida|descartada [--pieza RUTA] [--nota "…"]
   calibrar                        puntuación frente a vistas por día de lo producido desde una tendencia
+  tiempos                         el reloj hasta la entrega por formato (mediana, 1 de cada 4, si va bajando) y en qué se
+                                  fue el de cada video salido de una tendencia (solo lectura)
   --check                         TR1 sobre ideas/trending.json
 
 Opciones: --registro, --memoria (rutas, para pruebas) · --ahora AAAA-MM-DDTHH:MM · --dry-run.
@@ -99,10 +109,18 @@ RUIDO = re.compile(r"hor[oó]scopo|/opinion/|/columnas?/|/vida/|/estilo-de-vida/
 MEDIOS_GT = {"prensalibre.com", "guatevision.com", "soy502.com", "emisorasunidas.com", "prensacomunitaria.org", "chapintv.com",
              "canalantigua.tv", "ojoconmipisto.com", "agenciaocote.com", "epinvestiga.com", "tn23.tv"}
 FRENTES = ("poder", "calle", "territorio", "enfoque")
-# flujo → (comando, formato de agenda.py cuyos minutos se usan; None = EXPRESS_MIN)
+# flujo → (comando, formato de agenda.py cuyo estimado se usa sin medidas; None = EXPRESS_MIN)
 FLUJOS = {"video3d": ("/video-3d", "video3d"), "relieve": ("/relieve", "video3d"), "historia": ("/historia", "historia"),
           "explica": ("/explica", "explica"), "express": ("/noticia-express", None), "express_historia": ("/noticia-express-historia", None)}
+# flujo → la clave de su reloj en memoria/costos.json: el `flujo` del costo y, en video3d, «video3d:<modo>» (el modo de la
+# pieza en memoria/videos3d.json; «video3d» a secas = sin modo)
+RELOJ_DE = {"video3d": "video3d", "relieve": "video3d:relieve", "historia": "historia", "explica": "explica", "express": "video3d:express",
+            "express_historia": "express_historia"}
+RELOJ_MIN_N = 3         # piezas medidas para creerle a la mediana del reloj; con menos, el estimado
+RELOJ_ULTIMAS = 10      # «te toma hoy» sale de las últimas N piezas medidas (el tiempo de producción va cambiando)
 EXPRESS_MIN = 45        # minutos de un express (estimado fijo: agenda.py no los mide)
+MEJOR_ENTRE = 3         # «mejor antes de» = el primer tercio de la vida de la tendencia
+REDONDEO_MIN = 30       # las marcas del reloj se redondean hacia abajo a estos minutos
 PESOS = {"tendencia": 25, "compartible": 20, "sujeto": 15, "encaje": 15, "verificable": 15, "ventana": 10}
 DEL_EXPLORADOR = ("compartible", "sujeto", "encaje")
 ESTADOS = ("propuesta", "producida", "descartada")
@@ -572,6 +590,8 @@ def validar_candidato(c):
         F.append("ninguna fuente con url y cita (≥ 10 caracteres)")
     if not isinstance(c.get("senales", []), list):
         F.append("senales no es una lista de ids")
+    if c.get("pico") not in (None, "") and not (momento(c.get("pico")) and "T" in str(c["pico"])):
+        F.append("pico no es AAAA-MM-DDTHH:MM (o quítalo si no se conoce)")
     return F
 
 
@@ -655,24 +675,124 @@ def tendencia(c, buenas, por_id, ahora):
     return min(5, v), donde, any(h["ultima_hora"] for h in hs)
 
 
-def minutos_de(flujo, med):
-    formato = FLUJOS[flujo][1]
-    return (med.get(formato) or {}).get("minutos", (EXPRESS_MIN, ""))[0] if formato else EXPRESS_MIN
+def relojes_por_clave(memdir):
+    """{clave de RELOJ_DE: [(fecha, minutos_pieza, id de la pieza)]}: el reloj hasta la entrega de cada pieza medida en
+    memoria/costos.json (una vez por pieza: su `minutos_pieza` más alto), de la más vieja a la más nueva."""
+    modos = {x.get("id"): x.get("modo") for x in (leer(os.path.join(memdir, "videos3d.json"), {}) or {}).get("videos3d", [])}
+    piezas = {}
+    for c in (leer(os.path.join(memdir, "costos.json"), {}) or {}).get("costos", []):
+        m, pz, f = c.get("minutos_pieza"), c.get("pieza"), c.get("flujo")
+        if not pz or not f or not isinstance(m, (int, float)) or isinstance(m, bool) or m <= 0:
+            continue
+        clave = "video3d:%s" % modos[pz] if f == "video3d" and modos.get(pz) else f
+        x = piezas.setdefault(pz, {"clave": clave, "min": 0.0, "fecha": ""})
+        x["min"], x["fecha"] = max(x["min"], float(m)), max(x["fecha"], str(c.get("fecha") or ""))
+    out = {}
+    for pz, x in piezas.items():
+        out.setdefault(x["clave"], []).append((x["fecha"], x["min"], pz))
+    return {k: sorted(v) for k, v in out.items()}
 
 
-def ventana(c, med):
-    veces = c["vida_h"] * 60.0 / max(1, minutos_de(c["formato"]["flujo"], med))
+def cuartil_alto(vals):
+    """El valor que 1 de cada 4 supera (percentil 75 por posición)."""
+    v = sorted(vals)
+    return v[min(len(v) - 1, int(len(v) * 0.75))]
+
+
+def relojes(memdir, med=None):
+    """{flujo de FLUJOS: {"min", "p75", "n", "origen"}}: cuánto pasa de verdad hasta la entrega. Con ≥ RELOJ_MIN_N piezas
+    medidas, la mediana y el cuartil alto del reloj de las últimas RELOJ_ULTIMAS; con menos, el estimado de agenda.py (o
+    EXPRESS_MIN) y p75 = None."""
+    med, por = med or AG.medidas(memdir), relojes_por_clave(memdir)
+    out = {}
+    for flujo, (_, formato) in FLUJOS.items():
+        vals = [m for _, m, _ in por.get(RELOJ_DE[flujo], [])][-RELOJ_ULTIMAS:]
+        if len(vals) >= RELOJ_MIN_N:
+            out[flujo] = {"min": int(round(mediana(vals))), "p75": int(round(cuartil_alto(vals))), "n": len(vals),
+                          "origen": "los últimos %d medidos" % len(vals)}
+        else:
+            fijo = (med.get(formato) or {}).get("minutos", (EXPRESS_MIN, ""))[0] if formato else EXPRESS_MIN
+            out[flujo] = {"min": int(fijo), "p75": None, "n": len(vals), "origen": "estimado" + (", %d medido(s)" % len(vals) if vals else "")}
+    return out
+
+
+def ventana(c, rel):
+    veces = c["vida_h"] * 60.0 / max(1, rel[c["formato"]["flujo"]]["min"])
     return next((p for n, p in VENTANA if veces >= n), 1)
+
+
+def piso(d):
+    """Redondea un momento hacia abajo a REDONDEO_MIN minutos."""
+    return d.replace(minute=d.minute - d.minute % REDONDEO_MIN, second=0, microsecond=0)
+
+
+def marcas(c, corrida):
+    """(mejor_antes, limite) de una opción. límite = corrida + vida_h, o el pico si cae después; mejor antes de = el
+    primer tercio de esa vida, o el pico si es futuro y cae antes."""
+    limite = corrida + datetime.timedelta(hours=float(c["vida_h"]))
+    mejor = corrida + datetime.timedelta(hours=float(c["vida_h"]) / MEJOR_ENTRE)
+    pico = momento(c.get("pico"))
+    if pico and pico > corrida:
+        limite, mejor = max(limite, pico), min(mejor, pico)
+    return piso(mejor), piso(limite)
+
+
+def dur(minutos):
+    """«45 min» · «2 h 53» · «3 h» · «2 d 5 h»."""
+    m = int(round(max(0, minutos)))
+    if m < 60:
+        return "%d min" % m
+    if m < 48 * 60:
+        return "%d h%s" % (m // 60, " %02d" % (m % 60) if m % 60 else "")
+    return "%d d%s" % (m // 1440, " %d h" % (m % 1440 // 60) if m % 1440 // 60 else "")
+
+
+DIAS_CORTOS = ("lun", "mar", "mié", "jue", "vie", "sáb", "dom")
+
+
+def a_las(d, ahora):
+    """«14:30» si es hoy · «mañana 09:00» · «jue 17, 20:00»."""
+    dias = (d.date() - ahora.date()).days
+    if dias == 0:
+        return d.strftime("%H:%M")
+    if dias == 1:
+        return "mañana " + d.strftime("%H:%M")
+    return "%s %d, %s" % (DIAS_CORTOS[d.weekday()], d.day, d.strftime("%H:%M"))
+
+
+def linea_reloj(t, ahora):
+    """La línea `reloj:` de una opción contra la hora en que se imprime: en cuánto tiene que estar lista para que
+    funcione, cuánto toma hoy su formato y si llega arrancando ya. None si la tendencia no trae reloj (registro viejo)."""
+    r = t.get("reloj") or {}
+    mejor, limite = momento(r.get("mejor_antes")), momento(r.get("limite"))
+    if not mejor or not limite or not isinstance(r.get("minutos"), int):
+        return None
+    if ahora >= limite:
+        return "venció (%s): ya no vale como tendencia" % a_las(limite, ahora)
+    cmd, toma = FLUJOS[t["formato"]["flujo"]][0], r["minutos"]
+    sale = ahora + datetime.timedelta(minutes=toma)
+    ritmo = "un %s te toma hoy ~%s (%s%s)" % (cmd, dur(toma), "1 de cada 4, más de %s; " % dur(r["p75"]) if r.get("p75") else "", r.get("origen") or "estimado")
+    if ahora < mejor:
+        meta = "listo en ≤ %s (mejor antes de: %s · límite: %s)" % (dur(horas_entre(ahora, mejor) * 60), a_las(mejor, ahora), a_las(limite, ahora))
+    else:
+        meta = "el mejor momento ya pasó (%s): listo en ≤ %s (límite: %s)" % (a_las(mejor, ahora), dur(horas_entre(ahora, limite) * 60), a_las(limite, ahora))
+    if sale <= mejor:
+        llega = "si arrancas ya sale ~%s ✓" % a_las(sale, ahora)
+    elif sale <= limite:
+        llega = "si arrancas ya sale ~%s △ entra antes del límite, pasado el mejor momento" % a_las(sale, ahora)
+    else:
+        llega = "si arrancas ya sale ~%s ✗ a este ritmo no llega: hay que bajarlo a ≤ %s" % (a_las(sale, ahora), dur(horas_entre(ahora, limite) * 60))
+    return "%s · %s → %s" % (meta, ritmo, llega)
 
 
 def total(partes, saturado):
     return max(0, int(round(sum((partes[k] - 1) / 4.0 * w for k, w in PESOS.items()))) - (PENA_SATURADO if saturado else 0))
 
 
-def puntuar(c, S, med, sat, ahora):
+def puntuar(c, S, rel, sat, ahora):
     buenas, quitadas, por_id = senales_validas(c, S)
     tv, donde, ultima = tendencia(c, buenas, por_id, ahora)
-    partes = {"tendencia": tv, "verificable": verificable(c, ahora), "ventana": ventana(c, med)}
+    partes = {"tendencia": tv, "verificable": verificable(c, ahora), "ventana": ventana(c, rel)}
     partes.update({k: c["puntaje"][k] for k in DEL_EXPLORADOR})
     saturado = sorted(k for k in claves_cand(c) if k in sat)
     avisos = []
@@ -684,12 +804,14 @@ def puntuar(c, S, med, sat, ahora):
         viejas = len([x for x in c.get("fuentes") or [] if isinstance(x, dict)]) - len(fuentes_que_cuentan(c, ahora))
         avisos.append("por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho%s" % (
             " (%d fuente(s) son antecedentes de hace más de %d días o no traen fecha)" % (viejas, FUENTE_MAX_DIAS) if viejas else ""))
-    if partes["ventana"] <= 2:
-        avisos.append("se vence en ~%g h y el formato tarda ~%d min" % (c["vida_h"], minutos_de(c["formato"]["flujo"], med)))
     if saturado:
         avisos.append("tema saturado en tu feed (%s: %s) · −%d" % (", ".join(saturado), ", ".join(sorted(set(sat[saturado[0]]))[:3]), PENA_SATURADO))
     avisos += c.get("_avisos", []) + ["señal quitada: %s" % q for q in quitadas]
-    c.update({"senales": buenas, "partes": partes, "viral": total(partes, saturado), "donde": donde, "avisos": avisos, "saturado": bool(saturado)})
+    mejor, limite = marcas(c, ahora)
+    r = rel[c["formato"]["flujo"]]
+    c.update({"senales": buenas, "partes": partes, "viral": total(partes, saturado), "donde": donde, "avisos": avisos, "saturado": bool(saturado),
+              "reloj": {"mejor_antes": mejor.strftime("%Y-%m-%dT%H:%M"), "limite": limite.strftime("%Y-%m-%dT%H:%M"), "minutos": r["min"], "p75": r["p75"],
+                        "n": r["n"], "origen": r["origen"]}})
     return c
 
 
@@ -763,12 +885,13 @@ def resumen(c, corrida_fecha):
             "formato": {k: f[k] for k in ("flujo", "tema", "razon", "idea_visual", "criterio", "protagonista", "foto_url", "tipo") if f.get(k)},
             "comando": comando_de(c), "viral": c["viral"], "partes": c["partes"], "razones": {k: str(c["razones"][k])[:160] for k in DEL_EXPLORADOR},
             "donde": c["donde"], "avisos": c["avisos"] + c.get("_cambios", []), "senales": c["senales"], "vida_h": c["vida_h"],
+            "pico": c.get("pico") or None, "reloj": c["reloj"],
             "fuentes": [{"medio": str(x.get("medio") or FW.dominio(str(x.get("url") or ""))), "url": x["url"], "fecha": str(x.get("fecha") or "")[:16]}
                         for x in c["fuentes"] if isinstance(x, dict) and re.match(r"https?://", str(x.get("url") or ""))][:5],
             "en_canal": c.get("en_canal", []), "sigue": c.get("sigue"), "estado": "propuesta", "pieza": None, "nota": None, "fecha": corrida_fecha}
 
 
-def imprimir(corrida, n):
+def imprimir(corrida, n, ahora):
     L = ["[trending] %s %s · %d opción(es) · la puntuación ordena opciones, no predice vistas (python3 scripts/trending.py calibrar)" % (
         corrida["fecha"], corrida["hora"], min(n, len(corrida["tendencias"])))]
     fl = corrida.get("fuentes_leidas") or {}
@@ -787,6 +910,9 @@ def imprimir(corrida, n):
               "   puntaje: tendencia %d/5 · compartible %d/5 (%s) · sujeto %d/5 (%s) · encaje %d/5 (%s) · verificable %d/5 · ventana %d/5" % (
                   p["tendencia"], p["compartible"], t["razones"]["compartible"], p["sujeto"], t["razones"]["sujeto"], p["encaje"], t["razones"]["encaje"],
                   p["verificable"], p["ventana"])]
+        lr = linea_reloj(t, ahora) if t["estado"] == "propuesta" else None
+        if lr:
+            L.append("   reloj: %s" % lr)
         if t["avisos"]:
             L.append("   avisos: %s" % " · ".join(t["avisos"]))
         if t.get("en_canal"):
@@ -809,7 +935,7 @@ def cmd_importar(a):
     S = leer(os.path.join(d, "senales.json"), {}) or {}
     ahora = momento(S.get("ahora")) if S.get("ahora") and not a.ahora else ahora_de(a)
     reg = leer(a.registro) or json.loads(json.dumps(VACIO))
-    inv, vistas, med = AG.inventario(a.memoria), vistas_por_pieza(a.memoria), AG.medidas(a.memoria)
+    inv, vistas, rel = AG.inventario(a.memoria), vistas_por_pieza(a.memoria), relojes(a.memoria)
     producidos = piezas_recientes(a.memoria, ahora, DIAS_PRODUCIDO)
     sat, express_ok = claves_saturadas(a.memoria, ahora), tipos_express()
     m = re.match(r"(\d{4}-\d{2}-\d{2})-(\d{2})(\d{2})\d{2}$", os.path.basename(d))
@@ -837,7 +963,7 @@ def cmd_importar(a):
             elif motivo:
                 descartadas.append({"id": c["id"], "titulo": c["titulo"], "motivo": motivo})
             else:
-                buenos.append(puntuar(c, S, med, sat, ahora))
+                buenos.append(puntuar(c, S, rel, sat, ahora))
     orden = lambda c: (-c["viral"], -c["partes"]["tendencia"], -c["partes"]["verificable"], c["id"])   # noqa: E731
     unicos = []
     for c in sorted(buenos, key=orden):
@@ -848,7 +974,7 @@ def cmd_importar(a):
         urls = {x.get("url") for x in igual["fuentes"]}
         igual["fuentes"] += [x for x in c["fuentes"] if isinstance(x, dict) and x.get("url") not in urls]
         igual["senales"] = list(dict.fromkeys(igual["senales"] + c["senales"]))
-        puntuar(igual, S, med, sat, ahora)   # con las fuentes y las señales de los dos puede subir
+        puntuar(igual, S, rel, sat, ahora)   # con las fuentes y las señales de los dos puede subir
         descartadas.append({"id": c["id"], "titulo": c["titulo"], "motivo": "repetida entre exploradores: queda «%s» (%s)" % (igual["titulo"][:60], igual["frente"])})
     unicos.sort(key=orden)
     for c in unicos:
@@ -865,7 +991,7 @@ def cmd_importar(a):
         return 1
     if not a.dry_run:
         escribir(a.registro, reg)
-    imprimir(corrida, a.top)
+    imprimir(corrida, a.top, ahora_de(a))
     if not corrida["tendencias"]:
         print("[trending] ningún candidato pasó TR1–TR6", file=sys.stderr)
         return 1
@@ -899,6 +1025,10 @@ def validar(reg):
                 F.append("TR1 %s: estado ∉ %s" % (tid, "|".join(ESTADOS)))
             if t.get("estado") == "producida" and not t.get("pieza"):
                 F.append("TR1 %s: producida sin pieza" % tid)
+            r = t.get("reloj")
+            if r is not None and not (isinstance(r, dict) and momento(r.get("mejor_antes")) and momento(r.get("limite")) and isinstance(r.get("minutos"), int)
+                                      and momento(r["mejor_antes"]) <= momento(r["limite"])):
+                F.append("TR1 %s: reloj sin mejor_antes ≤ limite o sin minutos" % tid)
             p = t.get("partes") or {}
             if set(p) != set(PESOS) or any(not isinstance(v, int) or not 1 <= v <= 5 for v in p.values()):
                 F.append("TR1 %s: partes no trae las seis de PESOS de 1 a 5" % tid)
@@ -913,7 +1043,7 @@ def cmd_top(a):
     if not cs:
         print("[trending] no hay corridas%s: corre /trending" % (" del %s" % a.fecha if a.fecha else ""))
         return 1
-    imprimir(cs[-1], a.n)
+    imprimir(cs[-1], a.n, ahora_de(a))
     return 0
 
 
@@ -988,6 +1118,66 @@ def cmd_calibrar(a):
     return 0
 
 
+def mediana(vals):
+    v = sorted(vals)
+    return v[len(v) // 2] if len(v) % 2 else (v[len(v) // 2 - 1] + v[len(v) // 2]) / 2.0
+
+
+def costos_de_pieza(memdir, pieza_id, ruta):
+    """El reloj de una pieza y en qué se fue: {"reloj", "agentes", "producir", "espera", "roles": [(rol, min)]} desde
+    memoria/costos.json (sus corridas por id o por carpeta de entrega); None si no se midió."""
+    ruta = str(ruta or "").rstrip("/")
+    cs = [c for c in (leer(os.path.join(memdir, "costos.json"), {}) or {}).get("costos", [])
+          if (pieza_id and c.get("pieza") == pieza_id) or (ruta and str(c.get("entrega") or "").rstrip("/") == ruta)]
+    reloj = max([c["minutos_pieza"] for c in cs if isinstance(c.get("minutos_pieza"), (int, float))] or [0])
+    if not reloj:
+        return None
+    agentes = sum(c.get("minutos_activos") or 0 for c in cs)
+    producir = max([c.get("minutos_producir") or 0 for c in cs] or [0])
+    roles = {}
+    for c in cs:
+        for rol, v in (c.get("por_rol") or {}).items():
+            roles[rol] = roles.get(rol, 0.0) + float((v or {}).get("minutos") or 0)
+    return {"reloj": reloj, "agentes": agentes, "producir": producir, "espera": max(0.0, reloj - agentes - producir),
+            "roles": sorted(roles.items(), key=lambda kv: -kv[1])[:3]}
+
+
+def cmd_tiempos(a):
+    por, rel = relojes_por_clave(a.memoria), relojes(a.memoria)
+    print("[trending] tiempos · el reloj desde que arranca un video hasta su entrega (memoria/costos.json)")
+    for flujo, (cmd, _) in FLUJOS.items():
+        r, vals = rel[flujo], [m for _, m, _ in por.get(RELOJ_DE[flujo], [])]   # vals: todas; r: las últimas RELOJ_ULTIMAS
+        if len(vals) < RELOJ_MIN_N:
+            print("  %-26s ~%s · %s (hacen falta %d medidos para creerle a la mediana)" % (cmd, dur(r["min"]), r["origen"], RELOJ_MIN_N))
+            continue
+        linea = "  %-26s mediana %s · 1 de cada 4, más de %s · %s (de %d)" % (cmd, dur(r["min"]), dur(r["p75"]), r["origen"], len(vals))
+        if len(vals) >= 10:
+            ult, prev = mediana(vals[-5:]), mediana(vals[-10:-5])
+            cambio = (ult - prev) / prev * 100.0 if prev else 0.0
+            linea += " · últimos 5: %s frente a %s de los 5 anteriores (%s)" % (
+                dur(ult), dur(prev), "igual" if abs(cambio) < 10 else "%s %d %%" % ("bajando" if cambio < 0 else "subiendo", abs(round(cambio))))
+        print(linea)
+    reg, inv = leer(a.registro, VACIO), AG.inventario(a.memoria)
+    por_ruta = {str(x["ruta"]).rstrip("/"): x for x in inv if x.get("ruta")}
+    filas, vistos = [], set()
+    for c, t in tendencias_previas(reg):
+        if t["id"] in vistos or t["estado"] != "producida":
+            continue
+        vistos.add(t["id"])
+        x = por_ruta.get(str(t.get("pieza") or "").rstrip("/"))
+        filas.append((c, t, costos_de_pieza(a.memoria, x["id"] if x else None, t.get("pieza"))))
+    print("  videos salidos de una tendencia: %d" % len(filas))
+    for c, t, k in filas:
+        if not k:
+            print("    · %s · sin reloj medido (falta `costo.py --registrar` con la entrega)" % t["titulo"][:60])
+            continue
+        print("    · %s · reloj %s = agentes %s + producir %s + espera %s%s%s" % (
+            t["titulo"][:52], dur(k["reloj"]), dur(k["agentes"]), dur(k["producir"]), dur(k["espera"]),
+            " · lo más largo: %s" % ", ".join("%s %s" % (rol, dur(m)) for rol, m in k["roles"]) if k["roles"] else "",
+            " · %s" % ("a tiempo" if t["a_tiempo"] else "fuera de tiempo") if isinstance(t.get("a_tiempo"), bool) else ""))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], epilog=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="TR1 sobre el registro")
@@ -1015,6 +1205,7 @@ def main():
     s.add_argument("--pieza")
     s.add_argument("--nota")
     sub.add_parser("calibrar", help="puntuación frente a vistas por día de lo producido")
+    sub.add_parser("tiempos", help="el reloj hasta la entrega por formato y en qué se fue el de cada video salido de una tendencia")
     a = ap.parse_args()
     if a.check:
         F = validar(leer(a.registro, VACIO))
@@ -1023,7 +1214,8 @@ def main():
     if not a.cmd:
         ap.print_usage()
         return 2
-    return {"senales": cmd_senales, "excluir": cmd_excluir, "importar": cmd_importar, "top": cmd_top, "marcar": cmd_marcar, "calibrar": cmd_calibrar}[a.cmd](a)
+    return {"senales": cmd_senales, "excluir": cmd_excluir, "importar": cmd_importar, "top": cmd_top, "marcar": cmd_marcar, "calibrar": cmd_calibrar,
+            "tiempos": cmd_tiempos}[a.cmd](a)
 
 
 if __name__ == "__main__":

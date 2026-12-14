@@ -3,7 +3,8 @@
 
 Cubre: la lectura de los feeds guardados (Google Trends, Google Noticias y dos medios) con un feed caído que solo avisa;
 el mismo hecho en tres dominios de dos grupos cuenta 2 grupos; «última hora» con ≤ 6 h; el horóscopo no entra; la
-normalización de X («4.348 publicaciones», «259K») y de TikTok («Hace 5 h», «11-20»); `importar` con un repetido entre
+normalización de X («4.348 publicaciones», «259K») y de TikTok («Hace 5 h», «11-20»); el reloj (la mediana de lo
+medido o el estimado, «mejor antes de» y «límite» con y sin pico, la línea ✓ △ ✗ y `tiempos`); `importar` con un repetido entre
 frentes, un candidato de un solo medio (TR3), uno de fuera sin ángulo (TR4), uno ya producido (TR5 → «ya lo tienes»),
 uno saturado (−10), una historia sin foto y un express viejo (TR6), un express sin plantilla que pasa a
 express_historia, uno sin razones (TR1), uno viejo sin señal (TR2) y una señal que no casa; el orden por puntuación;
@@ -85,6 +86,14 @@ def maqueta(base):
         json.dump({"publicaciones": [{"id": "tiktok-1", "plataforma": "tiktok", "fecha_pub": "2026-12-10T09:00",
                                       "pieza": {"flujo": "video3d", "id": "2026-12-10-volcan-de-fuego-ceniza-antigua", "slug": "volcan-de-fuego-ceniza-antigua"},
                                       "snapshots": [{"fecha": "2026-12-13", "views": 87000}]}]}, fh)
+    # el reloj: cuatro historias medidas (la primera, con dos corridas: cuenta una vez) y un solo 3D (no alcanza: estimado)
+    costos = [{"pieza": "2026-11-0%d-h%d" % (i, i), "flujo": "historia", "fecha": "2026-11-0%d" % i, "minutos_pieza": m, "minutos_activos": 30, "minutos_producir": 10}
+              for i, m in ((1, 60), (2, 80), (3, 100), (4, 90))]
+    costos.append({"pieza": "2026-11-01-h1", "flujo": "historia", "fecha": "2026-11-01", "minutos_pieza": 70, "minutos_activos": 5})
+    costos.append({"pieza": "2026-12-10-volcan-de-fuego-ceniza-antigua", "flujo": "video3d", "fecha": "2026-12-10", "minutos_pieza": 200, "minutos_activos": 120,
+                   "minutos_producir": 15, "entrega": "videos3d/2026-12-10-volcan-de-fuego-ceniza-antigua", "por_rol": {"video3d-director": {"minutos": 90}, "video-critico": {"minutos": 30}}})
+    with open(os.path.join(mem, "costos.json"), "w", encoding="utf-8") as fh:
+        json.dump({"costos": costos}, fh)
     return feeds, mem
 
 
@@ -187,6 +196,26 @@ def main():
         ok(TR.casa_termino("CANG", "Elecciones del CANG: quién ganó") and not TR.casa_termino("rania de jordania", "Portillo: la corte confirma su condena"),
            "casa_termino() liga una sigla corta y no liga un término ajeno")
 
+        # el reloj
+        rel = TR.relojes(mem)
+        ok(rel["historia"] == {"min": 85, "p75": 100, "n": 4, "origen": "los últimos 4 medidos"}, "reloj de /historia: la mediana de 70 (dos corridas, una pieza), 80, 100 y 90: %s" % rel["historia"])
+        ok(rel["video3d"]["p75"] is None and rel["video3d"]["origen"] == "estimado, 1 medido(s)" and rel["express_historia"] == {"min": 45, "p75": None, "n": 0, "origen": "estimado"},
+           "con menos de 3 medidos el reloj es el estimado: %s %s" % (rel["video3d"], rel["express_historia"]))
+        co = TR.momento("2026-12-14T08:29")
+        ok([x.strftime("%d %H:%M") for x in TR.marcas({"vida_h": 12}, co)] == ["14 12:00", "14 20:00"], "marcas sin pico: el primer tercio y corrida + vida, a 30 min hacia abajo")
+        ok([x.strftime("%d %H:%M") for x in TR.marcas({"vida_h": 168, "pico": "2026-12-17T20:00"}, co)] == ["16 16:00", "21 08:00"]
+           and [x.strftime("%d %H:%M") for x in TR.marcas({"vida_h": 24, "pico": "2026-12-14T11:10"}, co)] == ["14 11:00", "15 08:00"]
+           and [x.strftime("%d %H:%M") for x in TR.marcas({"vida_h": 6, "pico": "2026-12-15T10:00"}, co)] == ["14 10:00", "15 10:00"],
+           "marcas con pico: no adelanta el mejor momento si cae después, lo adelanta si cae antes, y alarga el límite hasta el pico")
+        t = {"formato": {"flujo": "historia"}, "reloj": {"mejor_antes": "2026-12-14T12:00", "limite": "2026-12-14T20:00", "minutos": 85, "p75": 100, "origen": "los últimos 4 medidos"}}
+        l1, l2, l3, l4 = (TR.linea_reloj(t, TR.momento(h)) for h in ("2026-12-14T09:00", "2026-12-14T11:30", "2026-12-14T19:00", "2026-12-14T20:30"))
+        ok(l1.startswith("listo en ≤ 3 h (mejor antes de: 12:00 · límite: 20:00)") and "te toma hoy ~1 h 25 (1 de cada 4, más de 1 h 40; los últimos 4 medidos)" in l1 and l1.endswith("sale ~10:25 ✓"),
+           "línea de reloj a tiempo: %s" % l1)
+        ok("△" in l2 and "✗" in l3 and "hay que bajarlo a ≤ 1 h" in l3 and l3.startswith("el mejor momento ya pasó (12:00): listo en ≤ 1 h (límite: 20:00)") and l4.startswith("venció"),
+           "línea de reloj: △ pasado el mejor momento, ✗ no llega y dice a cuánto hay que bajarlo, y vencida:\n%s\n%s\n%s" % (l2, l3, l4))
+        ok(TR.dur(45) == "45 min" and TR.dur(173) == "2 h 53" and TR.dur(180) == "3 h" and TR.dur(3000) == "2 d 2 h" and TR.a_las(TR.momento("2026-12-17T20:00"), co) == "jue 17, 20:00"
+           and TR.a_las(TR.momento("2026-12-15T09:00"), co) == "mañana 09:00", "dur() y a_las()")
+
         # señales: primero sin capturas, luego fundidas
         cod, out = correr(base, mem, "senales", "--dir", d, "--feeds-dir", feeds)
         ok(cod == 0 and "AVISO feed caído: publinews" in out and "X no leída" in out, "senales sin capturas: exit 0, un feed caído solo avisa y X «no leída»:\n%s" % out)
@@ -251,6 +280,9 @@ def main():
         ok(r["formato"]["flujo"] == "express_historia" and r["comando"].startswith("/noticia-express-historia ") and any("sin plantilla admitida" in x for x in r["avisos"]),
            "TR6: un express sin plantilla admitida para su tipo pasa a /noticia-express-historia")
         ok(r["partes"]["ventana"] == 4, "ventana: 12 h de vida frente a 45 min de un express = 16 veces → 4: %s" % r["partes"])
+        ok(r["reloj"] == {"mejor_antes": "2026-12-14T13:00", "limite": "2026-12-14T21:00", "minutos": 45, "p75": None, "n": 0, "origen": "estimado"} and a["reloj"]["minutos"] == 85
+           and "   reloj: listo en ≤ 4 h (mejor antes de: 13:00 · límite: 21:00) · un /noticia-express-historia te toma hoy ~45 min (estimado) → si arrancas ya sale ~09:45 ✓" in out,
+           "cada opción guarda su reloj y el reporte lo dice contra la hora en que se imprime: %s" % r["reloj"])
         ok("Descartadas:" in out and "Ya lo tienes" in out and "1. [91]" in out and "comando: /historia" in out, "el reporte trae las opciones, «ya lo tienes» y las descartadas")
 
         # el registro
@@ -264,6 +296,10 @@ def main():
         ok(cod == 2, "marcar producida sin --pieza: exit 2")
         cod, out = correr(base, mem, "marcar", "xelaju-final-apertura-2026", "--estado", "producida", "--pieza", "videos3d/2026-12-10-volcan-de-fuego-ceniza-antigua")
         ok(cod == 0 and "→ producida" in out, "marcar producida con --pieza")
+        cod, out = correr(base, mem, "tiempos")
+        ok(cod == 0 and "/historia                  mediana 1 h 25 · 1 de cada 4, más de 1 h 40 · los últimos 4 medidos (de 4)" in out and "videos salidos de una tendencia: 1" in out
+           and "reloj 3 h 20 = agentes 2 h + producir 15 min + espera 1 h 05 · lo más largo: video3d-director 1 h 30, video-critico 30 min" in out,
+           "tiempos: la mediana por formato y en qué se fue el reloj del video salido de una tendencia:\n%s" % out)
         cod, out = correr(base, mem, "calibrar")
         ok(cod == 0 and "n = 1 (< 3)" in out and "hipótesis" in out and "87,000" in out, "calibrar con una sola medición lo dice como hipótesis:\n%s" % out)
         cod, out = correr(base, mem, "excluir")

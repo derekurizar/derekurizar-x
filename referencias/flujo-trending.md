@@ -147,7 +147,7 @@ Cada parte va de 1 a 5 y aporta `(valor − 1) / 4 × peso`.
 | Sujeto | 15 | el explorador | la escala `sujeto` de `referencias/roles/explorador.md` (R14) |
 | Encaje | 15 | el explorador | se entiende viéndolo moverse (3D) o tiene protagonista con foto y arco (historia) |
 | Verificable | 15 | el código | con las fuentes del hecho (≤ 7 días): 1 oficial o 2 grupos de medios = 5; 1 grupo y otro dominio = 3; 1 grupo = 2; ninguna = 1 |
-| Ventana | 10 | el código | cuántas veces cabe la producción en la vida de la tendencia (`vida_h` ÷ los minutos del formato de `agenda.py medidas`; un express, 45 min): ≥ 24 → 5, ≥ 12 → 4, ≥ 6 → 3, ≥ 3 → 2, menos → 1 |
+| Ventana | 10 | el código | cuántas veces cabe la producción en la vida de la tendencia (`vida_h` ÷ el **reloj** del formato, § 5b): ≥ 24 → 5, ≥ 12 → 4, ≥ 6 → 3, ≥ 3 → 2, menos → 1 |
 
 - **Saturado:** resta 10 si alguna clave del tema aparece en ≥ 3 piezas de los últimos 7 días (los cuatro volcanes en
   una semana del 2026-12-13).
@@ -155,6 +155,27 @@ Cada parte va de 1 a 5 y aporta `(valor − 1) / 4 × peso`.
   lo mismo («señal quitada» en los avisos).
 - **Es una estimación para ordenar opciones, no una predicción.** `python3 scripts/trending.py calibrar` compara la
   puntuación con las vistas por día de lo que sí se produjo desde una tendencia; con n < 3 es una hipótesis.
+
+## 5b. El reloj: «listo en ≤ …»
+
+Usuario, 2026-12-14: «No importa el formato, vamos a ir reduciendo el tiempo que se tarde en crearlo, sin embargo,
+menciona en cuánto tiempo debería estar listo para que sí funcione». **El formato no se cambia por la prisa**: cada
+opción dice su reloj y el usuario decide.
+
+- **Cuánto toma hoy un formato** (`relojes()`): el reloj real hasta la entrega (`minutos_pieza` de
+  `memoria/costos.json`, una vez por pieza), mediana y «1 de cada 4, más de…» de las **últimas 10 piezas** medidas; un
+  `/video-3d` normal, un `/relieve` y un express 3D se miden aparte (el `modo` de `memoria/videos3d.json`). Con menos de
+  3 medidas, el estimado de `agenda.py` (un express, 45 min). Son minutos de reloj, con las esperas, no de trabajo activo.
+- **Dos marcas por opción**, redondeadas a 30 min hacia abajo:
+  - **límite** = la hora de la corrida + `vida_h` (o el `pico` si cae después): pasado eso ya no vale como tendencia;
+  - **mejor antes de** = el primer tercio de esa vida (o el `pico`, si es futuro y cae antes).
+  `pico` es opcional: el momento de más atención cuando se conoce (el partido, la votación, el plazo).
+- **La línea `reloj:`** se calcula contra la hora en que se imprime (también en `top`): en cuánto tiene que estar listo,
+  cuánto toma hoy ese formato y si llega arrancando ya (✓ llega al mejor momento · △ entra antes del límite · ✗ no
+  llega, y a cuánto habría que bajarlo).
+- **Es una regla, no una medida.** `calibrar` la contrasta con las vistas de lo que salió a tiempo y de lo que no.
+- **`python3 scripts/trending.py tiempos`**: el reloj por formato (y si los últimos 5 van bajando o subiendo frente a
+  los 5 anteriores) y, de cada video salido de una tendencia, en qué se fue: agentes, producir y espera.
 
 ## 6. Gates TR1–TR6 (`trending.py importar`)
 

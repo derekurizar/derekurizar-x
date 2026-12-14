@@ -135,8 +135,11 @@ Propones **videos que salen de lo que está en tendencia hoy** en Guatemala, no 
    - `sujeto`: la escala de arriba (5 = una marca, una persona, un lugar o un caso que la gente ya busca).
    - `encaje`: 5 = se ve moverse o tiene protagonista con foto y arco claro; 3 = hay que construir la imagen;
      1 = es solo una declaración.
-8. `vida_h`: cuántas horas seguirá viva la tendencia (un partido de hoy, 24; un caso judicial, 72–168). `sensible:
-   true` con su `nota` si hay víctimas, menores o un caso sin sentencia. `gancho`: una frase de trabajo, sin cifras
+8. `vida_h`: cuántas horas seguirá hablándose del tema **contadas desde ahora** (un accidente de hoy, 12; un partido de
+   hoy, 24; un caso judicial, 72–168); de ahí sale la hora límite del video, así que no la infles. `pico`
+   (`AAAA-MM-DDTHH:MM`, opcional): el momento de más atención si tiene hora conocida (el partido, la votación, el plazo,
+   el eclipse); sin hora conocida, no lo pongas. `sensible: true` con su `nota` si hay víctimas, menores o un caso sin
+   sentencia. `gancho`: una frase de trabajo, sin cifras
    por verificar.
 
 Cada candidato:
@@ -151,7 +154,7 @@ Cada candidato:
  "formato": {"flujo": "video3d|relieve|historia|explica|express|express_historia", "tema": "lo que va tras el comando",
              "razon": "por qué ese formato", "idea_visual": "…", "criterio": "lugar|mecanismo",
              "protagonista": "…", "foto_url": "https://…", "tipo": "sismo|ley|crimen|desastre"},
- "vida_h": 48, "sensible": false, "nota": "opcional",
+ "vida_h": 48, "pico": "AAAA-MM-DDTHH:MM (opcional)", "sensible": false, "nota": "opcional",
  "puntaje": {"compartible": 1, "sujeto": 1, "encaje": 1},
  "razones": {"compartible": "…", "sujeto": "…", "encaje": "…"}}
 ```
