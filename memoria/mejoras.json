@@ -9864,6 +9864,54 @@
       "problema": "make express-fixture falla en NX1 y NX2 (14 fallas): cada fuente de la maqueta apunta a sesiones/video3d-alerta-ms13-bares-capital/fuentes/*.txt, una carpeta de sesión que está fuera de git y ya no existe; la prueba solo pasa en la máquina y el día en que esa sesión sigue en disco, y falla en cualquier árbol aparte",
       "propuesta": "guardar las citas de la maqueta dentro de sesiones/_fixture_express/fuentes/ (en git, como las demás maquetas _fixture*) y apuntar ahí los `archivo` de verificacion_nx.json; scripts/pruebas/entregados_estables.py ya tiene la regla «nada apunta a sesiones/» para lo entregado: aplicarla también a las maquetas",
       "estado": "pendiente"
+    },
+    {
+      "id": "m922",
+      "fecha": "2026-12-13",
+      "flujo": "analisis",
+      "pieza": "analisis-2026-12-13",
+      "area": "promesa",
+      "archivo": "referencias/flujo-video3d.md (C3D24) · referencias/roles/video3d-director/guion.md · referencias/roles/video-critico (modo 3D)",
+      "problema": "Tercera medición (2026-12-13). Desde el 2026-12-09 los /video-3d se van entre los 3 y los 10 s: retención a 10 s mediana 30 % (n = 9) frente a 41 % (n = 32, 21-nov a 8-dic) con la de 3 s casi igual (57 % frente a 61 %) y la de 1 s igual (83 %). La escena 2 pierde 4.5–6.6 %/s de quien seguía (tortugas 26 pts, analfabetismo 28, flujo piroclástico 21, palo volador 16, fuego-agua 15) frente a 2.6–3.8 %/s en las de más vistas (capital-zonas, volcanes-en-fila, chixoy, pobreza). En las ganadoras la escena 2 abre una pregunta o un contraste («¿adónde se va el agua?», «21.6 % frente a 56 %», «sube sola, sin bomba»); en las de ahora sigue con un dato suelto («unos 35 huevos por hueco», «en Quiché llega al 29.06 %», «más de 80 km/h»). Además los compartidos cayeron de 3.8 a 0.6 por 1,000 vistas (4 de las 9 con 0). La retención a 10 s es lo que mejor acompaña las vistas en este canal (0.76 en /video-3d, medición del 2026-12-11).",
+      "propuesta": "C3D24 deja de ser solo de cámara: la PRIMERA oración de la escena 2 abre una pregunta o un contraste que el gancho no cerró (el crítico en modo 3D lo puntúa como «segundo golpe de texto» y lo bloquea si la oración solo agrega un dato del mismo tema); el director escribe dos versiones de esa oración y el crítico elige. Sigue siendo aviso en el gate (n chico), falta del crítico. Se mide en el próximo /analyze-improve: retención a 10 s de los próximos 6 /video-3d ≥ 38 % (mediana) y escena 2 ≤ 4 %/s.",
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-13",
+      "commit": "e634bd1"
+    },
+    {
+      "id": "m923",
+      "fecha": "2026-12-13",
+      "flujo": "analisis",
+      "pieza": "analisis-2026-12-13",
+      "area": "serie",
+      "archivo": "referencias/flujo-video3d.md (S3D1–S3D8) · referencias/flujo-serie.md (SE21–SE22) · .claude/commands/serie.md",
+      "problema": "Las dos series publicadas desde el 2026-12-09 quedaron en ~1,000 vistas por parte en TikTok: presupuesto 2027 (1,109 · 1,039 · 1,080; retención a 3 s 44 · 42 · 51 %) y la de tradiciones (barriletes 992 · alfombras 611 · palo volador 561). La de tradiciones son tres temas que se entienden solos, pero cada uno abre con «PARTE N DE M» y, desde la 2, «Empieza por la Parte 1»; la parte 1 pasa por el temario («Esto va en tres partes…»), que perdió 13.7 pts desde un 33 %. La serie de la capital, con el mismo sello y temario, sí funcionó (12,000 · 93,000 · 45,000): ahí las partes cuentan UNA historia. n = 3 series: hipótesis, no regla.",
+      "propuesta": "Decisión del usuario: (1) una serie solo cuando las partes cuentan una sola historia; tres temas que se sostienen solos se publican como videos sueltos, sin sello ni temario; (2) prueba A/B en la próxima serie: el sello «Empieza por la Parte 1» en el caption y la etiqueta chica, en lugar de los 3 s grandes del cuadro 0. Se mide con `metricas.py rendimiento --por parte` y la retención a 3 s de las partes 2–3 frente a la parte 1.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m924",
+      "fecha": "2026-12-13",
+      "flujo": "analisis",
+      "pieza": "analisis-2026-12-13",
+      "area": "publicacion",
+      "archivo": "referencias/flujo-agenda.md · scripts/agenda.py",
+      "problema": "En Facebook, el MISMO video de Kaminaljuyú tuvo 572 vistas en su primera subida (2026-12-05) y 58,198 en la segunda (2026-12-10; 22,278 al primer día). La resubida de Chixoy lleva 8,119 a los 2 días; los videos nuevos, a la misma edad, 766–1,118 (palo volador, migrante) y 347–939 al primer día (analfabetismo, flujo, tortugas, fuego-agua). Cuatro de los seis éxitos de Facebook desde el 6-dic eran piezas ya probadas en TikTok (acuífero 37,000, Atitlán antes de los hoteles 37,000, Kaminaljuyú 60,000, Chixoy 58,000). La web (fuerza C) dice que las resubidas pierden alcance; el canal mide lo contrario (n = 2 resubidas: hipótesis). Además, cuatro videos de volcanes en 7 días (lahar 29,000; fuego-agua 3,042; flujo piroclástico 2,227; Santiaguito entregado sin publicar).",
+      "propuesta": "Que `/agenda` reserve en Facebook un espacio diario para una pieza que ya probó en TikTok (retención a 10 s ≥ 40 % o ≥ 20,000 vistas) y que no esté en Facebook o tenga ahí < 1,000; las piezas nuevas pasan a Facebook tras 24–48 h en TikTok. `agenda.py` avisa si dos piezas de la misma familia de tema (volcanes, departamentos, tradiciones…) caen a menos de 4 días. Se mide: vistas a los 3 días de las resubidas frente a las nuevas en Facebook, en las próximas 2 semanas.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m925",
+      "fecha": "2026-12-13",
+      "flujo": "analisis",
+      "pieza": "analisis-2026-12-13",
+      "area": "analisis",
+      "archivo": "referencias/analisis/captura.md (Facebook)",
+      "problema": "El fragmento de Facebook leyó mal 10 de 26 filas el 2026-12-13: guarda la PRIMERA vez que ve una fila y, mientras la tabla carga, esa fila trae columnas a medio pintar (vistas vacías, «Publicada •» en distribución, 1,540,800 s de tiempo medio). El título además puede venir tras una línea con caracteres invisibles que `trim()` no quita.",
+      "propuesta": "Volver a leer la tabla entera al terminar el scroll y quedarse con la última lectura de cada fila; validar que la columna 1 sea un número y la 7 termine en «x» (las que no, a `raros` y se reportan); al buscar el título saltar también \\u200b–\\u200f, \\u2060 y \\ufeff. Probado a mano el 2026-12-13: 26 filas, 0 raras.",
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-13",
+      "commit": "e634bd1"
     }
   ]
 }
