@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""Pruebas de scripts/trending.py (/trending) sin web ni Chrome: todo en una carpeta temporal (< 5 s).
+
+Cubre: la lectura de los feeds guardados (Google Trends, Google Noticias y dos medios) con un feed caído que solo avisa;
+el mismo hecho en tres dominios de dos grupos cuenta 2 grupos; «última hora» con ≤ 6 h; el horóscopo no entra; la
+normalización de X («4.348 publicaciones», «259K») y de TikTok («Hace 5 h», «11-20»); `importar` con un repetido entre
+frentes, un candidato de un solo medio (TR3), uno de fuera sin ángulo (TR4), uno ya producido (TR5 → «ya lo tienes»),
+uno saturado (−10), una historia sin foto y un express viejo (TR6), un express sin plantilla que pasa a
+express_historia, uno sin razones (TR1), uno viejo sin señal (TR2) y una señal que no casa; el orden por puntuación;
+`top`, `marcar`, `excluir` y `calibrar` con n < 3; el segundo día («sigue · día 2» y lo producido no vuelve); `--check`
+con un registro malo; y que nada toca ideas/ ni memoria/ reales.
+
+Uso: python3 scripts/pruebas/trending.py [--demo]   (--demo imprime el reporte de la maqueta: make trending-fixture)
+Salida: 0 ok · 1 falla
+"""
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(RAIZ, "scripts"))
+import trending as TR  # noqa: E402
+
+FALLAS, N = [], 0
+AHORA = "2026-12-14T09:00"
+
+
+def ok(cond, que):
+    global N
+    N += 1
+    if not cond:
+        FALLAS.append(que)
+        print("FALLA  " + que)
+
+
+def item(titulo, fecha, link="https://ejemplo.gt/nota", fuente=None):
+    src = '<source url="https://%s">%s</source>' % fuente if fuente else ""
+    return "<item><title><![CDATA[%s]]></title><link>%s</link><pubDate>%s</pubDate>%s</item>" % (titulo, link, fecha, src)
+
+
+def rss(*items):
+    return '<?xml version="1.0"?><rss version="2.0"><channel>%s</channel></rss>' % "".join(items)
+
+
+def maqueta(base):
+    feeds, mem = os.path.join(base, "feeds_guardados"), os.path.join(base, "memoria")
+    os.makedirs(feeds)
+    os.makedirs(mem)
+    hoy, ayer, viejo = "Mon, 14 Dec 2026 %s -0600", "Sun, 13 Dec 2026 %s -0600", "Thu, 10 Dec 2026 10:00:00 -0600"
+    with open(os.path.join(feeds, "google-trends.xml"), "w", encoding="utf-8") as fh:
+        fh.write('<?xml version="1.0"?><rss xmlns:ht="https://trends.google.com/trending/rss"><channel>'
+                 "<item><title>xelajú</title><ht:approx_traffic>500+</ht:approx_traffic><pubDate>%s</pubDate>"
+                 "<ht:news_item><ht:news_item_title>Xelajú a la final</ht:news_item_title><ht:news_item_source>Prensa Libre</ht:news_item_source>"
+                 "<ht:news_item_url>https://www.prensalibre.com/deportes/xelaju-final</ht:news_item_url></ht:news_item></item>"
+                 "<item><title>rania de jordania</title><ht:approx_traffic>100+</ht:approx_traffic><pubDate>%s</pubDate></item>"
+                 "</channel></rss>" % (hoy % "08:00:00", hoy % "07:00:00"))
+    with open(os.path.join(feeds, "google-noticias.xml"), "w", encoding="utf-8") as fh:
+        fh.write(rss(
+            item("Xelajú MC elimina a Antigua y jugará la final del Apertura 2026 - Soy502", hoy % "07:30:00", "https://news.google.com/rss/articles/AAA", ("www.soy502.com", "Soy502")),
+            item("Corte confirma la condena de Portillo por lavado de dinero - Guatevisión", ayer % "16:00:00", "https://news.google.com/rss/articles/BBB", ("www.guatevision.com", "Guatevisión")),
+            item("Corte confirma condena contra Portillo por lavado de dinero - La Hora", ayer % "17:00:00", "https://news.google.com/rss/articles/CCC", ("lahora.gt", "La Hora")),
+            item("Una nota vieja que ya no cuenta para nada - Soy502", viejo, "https://news.google.com/rss/articles/DDD", ("www.soy502.com", "Soy502"))))
+    with open(os.path.join(feeds, "prensalibre.xml"), "w", encoding="utf-8") as fh:
+        fh.write(rss(
+            item("Xelajú MC elimina a Antigua GFC y jugará la final del Apertura 2026", hoy % "07:00:00", "https://www.prensalibre.com/deportes/xelaju-final"),
+            item("Corte confirma la condena de Portillo por lavado de dinero", ayer % "15:00:00", "https://www.prensalibre.com/guatemala/justicia/portillo-condena"),
+            item("Horóscopo de hoy lunes 14 de diciembre", hoy % "05:00:00", "https://www.prensalibre.com/vida/horoscopo-de-hoy"),
+            item("Insivumeh advierte caída de ceniza del volcán de Fuego en Antigua Guatemala", ayer % "20:00:00", "https://www.prensalibre.com/guatemala/fuego-ceniza")))
+    with open(os.path.join(feeds, "emisorasunidas.xml"), "w", encoding="utf-8") as fh:
+        fh.write(rss(item("Xelajú MC jugará la final del Apertura 2026 tras eliminar a Antigua GFC", hoy % "06:30:00", "https://emisorasunidas.com/deportes/xelaju-final")))
+    # memoria: una pieza que ya cubre el volcán, tres de mercados en 7 días (tema saturado) y las vistas de la del volcán
+    v3 = [{"id": "2026-12-10-volcan-de-fuego-ceniza-antigua", "slug": "volcan-de-fuego-ceniza-antigua", "tema": "volcán de Fuego: la ceniza sobre Antigua",
+           "fecha": "2026-12-10", "ruta": "videos3d/2026-12-10-volcan-de-fuego-ceniza-antigua", "estado": "listo"}]
+    for i, (slug, tema) in enumerate((("mercado-central-zona-1", "el mercado central bajo la catedral"), ("mercado-la-terminal", "el mercado La Terminal por dentro"),
+                                      ("mercado-de-san-martin", "el mercado de San Martín Jilotepeque"))):
+        v3.append({"id": "2026-12-%02d-%s" % (11 + i, slug), "slug": slug, "tema": tema, "fecha": "2026-12-%02d" % (11 + i),
+                   "ruta": "videos3d/2026-12-%02d-%s" % (11 + i, slug), "estado": "listo"})
+    with open(os.path.join(mem, "videos3d.json"), "w", encoding="utf-8") as fh:
+        json.dump({"videos3d": v3}, fh, ensure_ascii=False)
+    with open(os.path.join(mem, "metricas.json"), "w", encoding="utf-8") as fh:
+        json.dump({"publicaciones": [{"id": "tiktok-1", "plataforma": "tiktok", "fecha_pub": "2026-12-10T09:00",
+                                      "pieza": {"flujo": "video3d", "id": "2026-12-10-volcan-de-fuego-ceniza-antigua", "slug": "volcan-de-fuego-ceniza-antigua"},
+                                      "snapshots": [{"fecha": "2026-12-13", "views": 87000}]}]}, fh)
+    return feeds, mem
+
+
+def capturas(d):
+    with open(os.path.join(d, "captura_x.json"), "w", encoding="utf-8") as fh:
+        json.dump({"plataforma": "x", "tendencias": [
+            {"pos": 1, "linea": "Tendencia en Guatemala", "nombre": "Xelajú", "extra": "4.348 publicaciones"},
+            {"pos": 2, "linea": "Deportes · Tendencia", "nombre": "Chivas", "extra": "259K publicaciones"},
+            {"pos": 3, "linea": "Tendencia en Guatemala", "nombre": "Portillo", "extra": ""}]}, fh, ensure_ascii=False)
+    with open(os.path.join(d, "captura_tiktok.json"), "w", encoding="utf-8") as fh:
+        json.dump({"plataforma": "tiktok", "videos": [
+            {"likes": "6708", "texto": "Xelajú a la final del Apertura 2026: así celebró Quetzaltenango", "autor": "deportes502", "hace": "Hace 5 h", "consulta": "guatemala hoy"},
+            {"likes": "8.3K", "texto": "Tráfico por compras navideñas en la ciudad", "autor": "noticias", "hace": "11-20", "consulta": "guatemala"},
+            {"likes": "32", "texto": "En Guatemala desapareció hasta el terreno del hospital", "autor": "alguien", "hace": "Hace 1 h", "consulta": "guatemala hoy"}]}, fh, ensure_ascii=False)
+    with open(os.path.join(d, "captura_seguidores.json"), "w", encoding="utf-8") as fh:
+        json.dump({"plataforma": "tiktok_seguidores", "videos": [{"vistas": "8M", "likes": "611K", "texto": "Se infiltraban en iglesias"},
+                                                                 {"vistas": "3.9M", "likes": "532K", "texto": "Quien entra en pánico pierde dos veces"}]}, fh, ensure_ascii=False)
+
+
+def cand(cid, titulo, **kw):
+    c = {"id": cid, "titulo": titulo, "frente": "calle", "que_pasa": "Lo que pasó, dicho en una frase completa y con su fecha.",
+         "cuando": "2026-12-14T06:30", "de_guatemala": True, "senales": [],
+         "fuentes": [{"medio": "Prensa Libre", "url": "https://www.prensalibre.com/n/%s" % cid, "fecha": "2026-12-14", "cita": "una cita literal de la nota"},
+                     {"medio": "Emisoras Unidas", "url": "https://emisorasunidas.com/n/%s" % cid, "fecha": "2026-12-14", "cita": "otra cita literal de la nota"}],
+         "angulo": "¿Qué pregunta contesta el video?", "gancho": "Un gancho de trabajo sin cifras",
+         "formato": {"flujo": "video3d", "tema": titulo, "razon": "se entiende viéndolo", "idea_visual": "la cámara baja sobre el lugar y se ve el mecanismo", "criterio": "lugar"},
+         "vida_h": 72, "sensible": False,
+         "puntaje": {"compartible": 3, "sujeto": 3, "encaje": 3},
+         "razones": {"compartible": "toca a quien vive ahí", "sujeto": "un lugar conocido", "encaje": "se ve moverse"}}
+    c.update(kw)
+    return c
+
+
+def candidatos(d, S):
+    hx = next(h["id"] for h in S["hechos"] if "Xelaj" in h["titulo"])
+    hp = next(h["id"] for h in S["hechos"] if "Portillo" in h["titulo"])
+    calle = [
+        cand("xelaju-final-apertura-2026", "Xelajú jugará la final del Apertura 2026", senales=["g1", "x1", hx, "t1"], que_pasa="Xelajú MC eliminó a Antigua GFC y jugará la final del Apertura 2026.",
+             formato={"flujo": "historia", "tema": "Xelajú: de la crisis a la final", "razon": "un equipo con cara y arco", "protagonista": "Xelajú MC",
+                      "foto_url": "https://www.prensalibre.com/foto/xelaju.jpg"},
+             puntaje={"compartible": 4, "sujeto": 5, "encaje": 4}),
+        cand("rania-jordania-navidad", "Rania de Jordania felicita la Navidad", de_guatemala=False, senales=["g2"]),
+        cand("fuego-ceniza-antigua", "Volcán de Fuego: ceniza sobre Antigua", que_pasa="Insivumeh advirtió caída de ceniza del volcán de Fuego sobre Antigua Guatemala."),
+        cand("incendio-mercado-chimaltenango", "Incendio en el mercado de Chimaltenango", que_pasa="Un incendio consumió locales del mercado municipal de Chimaltenango."),
+        cand("la-historia-sin-foto", "El alcalde que renunció en Quetzaltenango", formato={"flujo": "historia", "tema": "el alcalde que renunció", "protagonista": "Un alcalde"}),
+        cand("sin-razones-escritas", "Un candidato al que le faltan las razones", razones={}),
+        cand("una-renuncia-de-hoy", "Renuncia el ministro de Comunicaciones", que_pasa="El ministro de Comunicaciones presentó su renuncia esta mañana.",
+             formato={"flujo": "express", "tema": "renuncia el ministro de Comunicaciones", "tipo": "renuncia"}, vida_h=12),
+        cand("un-express-viejo", "El apagón de la semana pasada en Escuintla", cuando="2026-12-09T10:00", senales=["x2"],
+             formato={"flujo": "express_historia", "tema": "el apagón de Escuintla"}),
+        cand("un-hecho-de-noviembre", "El derrumbe de noviembre en la ruta Interamericana", cuando="2026-11-20"),
+        cand("alcalde-de-mixco-antecedentes", "El alcalde de Mixco anuncia su reelección", que_pasa="El alcalde de Mixco anunció hoy que buscará la reelección.",
+             fuentes=[{"medio": "Prensa Libre", "url": "https://www.prensalibre.com/n/mixco-mayo", "fecha": "2026-05-04", "cita": "una nota de fondo de mayo"},
+                      {"medio": "Emisoras Unidas", "url": "https://emisorasunidas.com/n/mixco-agosto", "fecha": "2026-08-15", "cita": "otra nota de fondo de agosto"}]),
+        cand("fuego-alerta-de-ceniza-hoy", "Volcán de Fuego: alerta de ceniza sobre Antigua", que_pasa="Insivumeh emitió hoy una alerta por ceniza del volcán de Fuego sobre Antigua.",
+             formato={"flujo": "express_historia", "tema": "la alerta de ceniza del volcán de Fuego"}, vida_h=24),
+    ]
+    poder = [
+        cand("xelaju-a-la-final", "Xelajú a la final del Apertura 2026", frente="poder", senales=["x1"], que_pasa="Xelajú MC jugará la final del Apertura 2026.",
+             fuentes=[{"medio": "Soy502", "url": "https://www.soy502.com/n/xelaju", "fecha": "2026-12-14", "cita": "una cita literal de la nota"}]),
+        cand("portillo-condena-confirmada", "Portillo: la corte confirma su condena", frente="poder", senales=["x3", hp, "g2"],
+             que_pasa="Una corte confirmó la condena de Alfonso Portillo por lavado de dinero.", cuando="2026-12-13T15:00",
+             fuentes=[{"medio": "La Hora", "url": "https://lahora.gt/n/portillo", "fecha": "2026-12-13", "cita": "una cita literal de la nota"}],
+             formato={"flujo": "explica", "tema": "qué cambia con la condena de Portillo"}, sensible=True, nota="caso judicial: nadie es culpable sin sentencia firme"),
+    ]
+    for frente, lote in (("calle", calle), ("poder", poder)):
+        with open(os.path.join(d, "tendencias_%s.json" % frente), "w", encoding="utf-8") as fh:
+            json.dump({"frente": frente, "tendencias": lote}, fh, ensure_ascii=False, indent=1)
+
+
+def correr(base, mem, *args, ahora=AHORA):
+    r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "trending.py"), "--registro", os.path.join(base, "trending.json"), "--memoria", mem,
+                        "--ahora", ahora, *args], capture_output=True, text=True, cwd=RAIZ)
+    return r.returncode, r.stdout + r.stderr
+
+
+def huella(p):
+    if not os.path.exists(p):
+        return None
+    with open(p, "rb") as fh:
+        return hashlib.sha1(fh.read()).hexdigest()
+
+
+def main():
+    demo = "--demo" in sys.argv
+    reales = [os.path.join(RAIZ, "ideas", "trending.json"), os.path.join(RAIZ, "memoria", "metricas.json"), os.path.join(RAIZ, "memoria", "videos3d.json")]
+    antes = [huella(p) for p in reales]
+    base = tempfile.mkdtemp(prefix="trending_")
+    try:
+        feeds, mem = maqueta(base)
+        d = os.path.join(base, "2026-12-14-090000")
+        os.makedirs(d)
+
+        # utilidades
+        ok(TR.numero("4.348 publicaciones") == 4348 and TR.numero("259K publicaciones") == 259000 and TR.numero("1,2 M") == 1200000 and TR.numero("6708") == 6708,
+           "numero() lee «4.348», «259K», «1,2 M» y «6708»")
+        ah = TR.momento(AHORA)
+        ok(TR.horas_de("Hace 19 h", ah) == 19 and TR.horas_de("Hace 2 día(s)", ah) == 48 and TR.horas_de("Hace 30 min", ah) == 0.5 and TR.horas_de("11-20", ah) > 500,
+           "horas_de() lee «Hace 19 h», «Hace 2 día(s)», «Hace 30 min» y «11-20»")
+        ok(TR.casa_termino("CANG", "Elecciones del CANG: quién ganó") and not TR.casa_termino("rania de jordania", "Portillo: la corte confirma su condena"),
+           "casa_termino() liga una sigla corta y no liga un término ajeno")
+
+        # señales: primero sin capturas, luego fundidas
+        cod, out = correr(base, mem, "senales", "--dir", d, "--feeds-dir", feeds)
+        ok(cod == 0 and "AVISO feed caído: publinews" in out and "X no leída" in out, "senales sin capturas: exit 0, un feed caído solo avisa y X «no leída»:\n%s" % out)
+        capturas(d)
+        cod, out = correr(base, mem, "senales", "--dir", d, "--fundir")
+        ok(cod == 0, "senales --fundir: exit 0:\n%s" % out)
+        S = json.load(open(os.path.join(d, "senales.json"), encoding="utf-8"))
+        hx = next((h for h in S["hechos"] if "Xelaj" in h["titulo"]), {})
+        hp = next((h for h in S["hechos"] if "Portillo" in h["titulo"]), {})
+        ok(len(hx.get("grupos", [])) == 3 and hx.get("ultima_hora") is True and hx.get("n") == 3, "el hecho de Xelajú: 3 grupos, 3 titulares y última hora (2.5 h): %s" % hx)
+        ok(sorted(hp.get("dominios", [])) == ["guatevision.com", "lahora.gt", "prensalibre.com"] and hp.get("grupos") == ["la-hora", "prensa-libre"] and hp.get("ultima_hora") is False,
+           "el hecho de Portillo: tres dominios de DOS grupos (Prensa Libre y Guatevisión son uno) y no es última hora: %s" % hp)
+        ok(not any("scopo" in h["titulo"] or "vieja" in h["titulo"] for h in S["hechos"]), "el horóscopo y la nota de hace 4 días no entran a las señales")
+        ok("g1" in hx.get("terminos", []) and "x1" in hx.get("terminos", []) and "x3" in hp.get("terminos", []), "los términos de Google y de X quedan ligados a su hecho")
+        x = {t["termino"]: t for t in S["terminos"] if t["fuente"] == "x"}
+        ok(x["Xelajú"]["de_guatemala"] and x["Xelajú"]["publicaciones"] == 4348 and not x["Chivas"]["de_guatemala"] and x["Chivas"]["publicaciones"] == 259000,
+           "X: «Tendencia en Guatemala» frente a una categoría, con sus publicaciones")
+        ok([v["likes"] for v in S["videos"]] == [6708, 32] and S["videos"][0]["horas"] == 5, "TikTok: quedan los de ≤ 72 h, ordenados por «me gusta» (el «11-20» sale)")
+        ok(S["seguidores"][0]["vistas"] == 8000000 and S["fuentes_leidas"]["x"] == 3 and "publinews" in S["fuentes_leidas"]["feeds_caidos"], "seguidores y fuentes_leidas")
+        txt = open(os.path.join(d, "senales.txt"), encoding="utf-8").read()
+        ok("ÚLTIMA HORA" in txt and "x1 «Xelajú»" in txt and "t1 " in txt and "news.google.com/rss/articles" not in txt, "el digesto trae los ids y no los enlaces de Google Noticias")
+
+        # importar
+        candidatos(d, S)
+        cod, out = correr(base, mem, "importar", d)
+        ok(cod == 0, "importar: exit 0:\n%s" % out)
+        if demo:
+            print(out)
+        reg = json.load(open(os.path.join(base, "trending.json"), encoding="utf-8"))
+        c = reg["corridas"][-1]
+        T = {t["id"]: t for t in c["tendencias"]}
+        D = {x["id"]: x["motivo"] for x in c["descartadas"]}
+        ok(len(reg["corridas"]) == 1 and c["id"] == "2026-12-14-0900", "una corrida con el id de su carpeta")
+        ok([t["id"] for t in c["tendencias"]][0] == "xelaju-final-apertura-2026" and [t["viral"] for t in c["tendencias"]] == sorted((t["viral"] for t in c["tendencias"]), reverse=True),
+           "ordenadas por puntuación, Xelajú primero: %s" % [(t["id"], t["viral"]) for t in c["tendencias"]])
+        a = T["xelaju-final-apertura-2026"]
+        ok(a["partes"] == {"tendencia": 5, "compartible": 4, "sujeto": 5, "encaje": 4, "verificable": 5, "ventana": 5} and a["viral"] == 91,
+           "Xelajú: tendencia 5 (Google + X + 3 grupos + TikTok, con tope), verificable 5 y 91 puntos: %s %s" % (a["partes"], a["viral"]))
+        ok(a["comando"] == "/historia Xelajú: de la crisis a la final" and "ÚLTIMA HORA" in a["avisos"], "el comando exacto y el aviso de última hora")
+        ok("xelaju-a-la-final" in D and "repetida entre exploradores" in D["xelaju-a-la-final"] and any("soy502" in f["url"] for f in a["fuentes"]),
+           "el repetido entre frentes se funde: queda uno con las fuentes de los dos")
+        p = T["portillo-condena-confirmada"]
+        ok(p["partes"]["verificable"] == 2 and any(x.startswith("por confirmar") for x in p["avisos"]) and any(x.startswith("⚠ sensible") for x in p["avisos"]),
+           "TR3: un solo medio = verificable 2 y «por confirmar»; lo sensible sale avisado: %s" % p["avisos"])
+        ok(p["partes"]["tendencia"] == 4 and any("g2" in x and "no casa" in x for x in p["avisos"]) and "g2" not in p["senales"],
+           "Portillo: X en Guatemala (+2) y 2 grupos (+1) = 4; la señal de Rania que citó no casa y se quita")
+        ok(D.get("rania-jordania-navidad", "").startswith("TR4"), "TR4: lo de fuera sin angulo_gt se descarta")
+        ok(c["ya_lo_tienes"] and c["ya_lo_tienes"][0]["slug"] == "volcan-de-fuego-ceniza-antigua" and c["ya_lo_tienes"][0]["vistas"] == 87000 and "fuego-ceniza-antigua" not in T,
+           "TR5: lo ya producido no se propone; sale en «ya lo tienes» con sus vistas: %s" % c["ya_lo_tienes"])
+        m = T["incendio-mercado-chimaltenango"]
+        ok(m["viral"] == TR.total(m["partes"], True) == TR.total(m["partes"], False) - 10 and any("saturado" in x for x in m["avisos"]),
+           "saturado: tres piezas de mercados en 7 días restan 10: %s %s" % (m["viral"], m["avisos"]))
+        v = T["alcalde-de-mixco-antecedentes"]
+        ok(v["partes"]["verificable"] == 1 and v["partes"]["tendencia"] == 1 and any("2 fuente(s) son antecedentes" in x for x in v["avisos"]),
+           "TR3: dos notas de mayo y agosto son antecedentes, no confirman el hecho de hoy: %s %s" % (v["partes"], v["avisos"]))
+        e = T.get("fuego-alerta-de-ceniza-hoy", {})
+        ok(e and any("en tu canal ya está volcan-de-fuego-ceniza-antigua" in x for x in e["avisos"]) and len(c["ya_lo_tienes"]) == 1,
+           "TR5: un express de hoy sobre un tema ya producido se queda, con el aviso de volver a subir lo que hay: %s" % e.get("avisos"))
+        ok(D.get("la-historia-sin-foto", "").startswith("TR6") and D.get("un-express-viejo", "").startswith("TR6"), "TR6: historia sin foto y express con un hecho de 5 días")
+        ok(D.get("sin-razones-escritas", "").startswith("TR1") and D.get("un-hecho-de-noviembre", "").startswith("TR2"), "TR1 (sin razones) y TR2 (hecho viejo sin señal)")
+        r = T["una-renuncia-de-hoy"]
+        ok(r["formato"]["flujo"] == "express_historia" and r["comando"].startswith("/noticia-express-historia ") and any("sin plantilla admitida" in x for x in r["avisos"]),
+           "TR6: un express sin plantilla admitida para su tipo pasa a /noticia-express-historia")
+        ok(r["partes"]["ventana"] == 4, "ventana: 12 h de vida frente a 45 min de un express = 16 veces → 4: %s" % r["partes"])
+        ok("Descartadas:" in out and "Ya lo tienes" in out and "1. [91]" in out and "comando: /historia" in out, "el reporte trae las opciones, «ya lo tienes» y las descartadas")
+
+        # el registro
+        cod, out = correr(base, mem, "--check")
+        ok(cod == 0, "--check del registro: exit 0:\n%s" % out)
+        cod, out = correr(base, mem, "importar", d)
+        ok(cod == 0 and len(json.load(open(os.path.join(base, "trending.json"), encoding="utf-8"))["corridas"]) == 1, "importar dos veces la misma carpeta reemplaza la corrida")
+        cod, out = correr(base, mem, "top", "--n", "2")
+        ok(cod == 0 and "1. [91]" in out and "\n3. [" not in out, "top --n 2")
+        cod, out = correr(base, mem, "marcar", "xelaju-final-apertura-2026", "--estado", "producida")
+        ok(cod == 2, "marcar producida sin --pieza: exit 2")
+        cod, out = correr(base, mem, "marcar", "xelaju-final-apertura-2026", "--estado", "producida", "--pieza", "videos3d/2026-12-10-volcan-de-fuego-ceniza-antigua")
+        ok(cod == 0 and "→ producida" in out, "marcar producida con --pieza")
+        cod, out = correr(base, mem, "calibrar")
+        ok(cod == 0 and "n = 1 (< 3)" in out and "hipótesis" in out and "87,000" in out, "calibrar con una sola medición lo dice como hipótesis:\n%s" % out)
+        cod, out = correr(base, mem, "excluir")
+        ex = json.loads(out)
+        ok(cod == 0 and any(e.startswith("[video3d 2026-12-10]") for e in ex) and any(e.startswith("[saturado en el feed") and "«mercad»" in e for e in ex)
+           and any(e.startswith("[producida") for e in ex), "excluir: lo producido, lo saturado y lo ya producido desde una tendencia")
+
+        # el segundo día
+        d2 = os.path.join(base, "2026-12-15-083000")
+        os.makedirs(d2)
+        with open(os.path.join(d2, "tendencias_poder.json"), "w", encoding="utf-8") as fh:
+            json.dump({"frente": "poder", "tendencias": [
+                cand("xelaju-final-apertura-2026", "Xelajú jugará la final del Apertura 2026", frente="poder", cuando="2026-12-15T07:00"),
+                cand("portillo-condena-confirmada", "Portillo: la corte confirma su condena", frente="poder", cuando="2026-12-15T07:00",
+                     formato={"flujo": "explica", "tema": "qué cambia con la condena de Portillo"})]}, fh, ensure_ascii=False)
+        cod, out = correr(base, mem, "importar", d2, ahora="2026-12-15T08:30")
+        reg = json.load(open(os.path.join(base, "trending.json"), encoding="utf-8"))
+        c2 = reg["corridas"][-1]
+        ok(cod == 0 and len(reg["corridas"]) == 2 and [t["id"] for t in c2["tendencias"]] == ["portillo-condena-confirmada"] and c2["tendencias"][0]["sigue"] == 2
+           and "sigue · día 2" in out, "segundo día: lo propuesto ayer «sigue · día 2»:\n%s" % out)
+        ok(any(x["motivo"].startswith("TR5 ya producida") for x in c2["descartadas"]), "segundo día: lo ya producido desde una tendencia no vuelve")
+        cod, out = correr(base, mem, "marcar", "portillo-condena-confirmada", "--estado", "descartada", "--nota", "no me interesa")
+        d3 = os.path.join(base, "2026-12-16-083000")
+        os.makedirs(d3)
+        shutil.copy(os.path.join(d2, "tendencias_poder.json"), d3)
+        cod, out = correr(base, mem, "importar", d3, ahora="2026-12-16T08:30")
+        ok(cod == 1 and "la descartaste el 2026-12-15: no me interesa" in out, "tercer día: lo descartado no vuelve en 14 días y sin candidatos sale 1:\n%s" % out)
+
+        # un registro malo
+        malo = json.load(open(os.path.join(base, "trending.json"), encoding="utf-8"))
+        malo["corridas"][0]["tendencias"][0]["viral"] = 150
+        malo["corridas"][0]["tendencias"][1]["estado"] = "publicada"
+        with open(os.path.join(base, "malo.json"), "w", encoding="utf-8") as fh:
+            json.dump(malo, fh, ensure_ascii=False)
+        r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "trending.py"), "--registro", os.path.join(base, "malo.json"), "--check"], capture_output=True, text=True, cwd=RAIZ)
+        ok(r.returncode == 1 and "viral no es un entero de 0 a 100" in r.stdout and "estado ∉" in r.stdout, "--check rechaza un viral de 150 y un estado inventado:\n%s" % r.stdout)
+        ok([huella(p) for p in reales] == antes, "nada tocó ideas/trending.json ni memoria/ reales")
+    finally:
+        shutil.rmtree(base, ignore_errors=True)
+    if FALLAS:
+        print("%d de %d pruebas fallaron" % (len(FALLAS), N))
+        return 1
+    print("OK trending: %d pruebas" % N)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -31,6 +31,8 @@ publiques: el usuario publica, tú preparas.
      - las fechas y efemérides cercanas;
      - los datos oficiales recién publicados o por publicarse (Banguat, INE, SAT, Minfin).
    - **Además**: el banco (`python3 scripts/ideas.py --siguiente`) y el calendario (`python3 scripts/calendario.py --proximas`).
+   - Si hoy se corrió `/trending`, empieza por `python3 scripts/trending.py top` (ya trae lo que pasa hoy con su puntuación) y
+     gasta las búsquedas solo en lo que falte.
    - **Por CADA espacio A o B** de la semana, escribe 2–3 opciones con su porqué:
      `python3 scripts/agenda.py opciones <SLOT> --opcion "<tema>|<por qué ahora>" --opcion "…|…" [--opcion "…|…"]`
      - **Orden:** la primera es la recomendada y queda como tema; un tema que el usuario ya eligió va como opción 1 y se respeta.

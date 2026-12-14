@@ -1,0 +1,182 @@
+# /trending · qué está en tendencia hoy que valga un video
+
+`/trending [enfoque] [n] [sin-redes] [fixture]` lee lo que está en tendencia en Guatemala y devuelve **las 5 mejores
+opciones para un video** (3D, historia o express), cada una con su **puntuación de viralidad (0–100)**, su desglose y el
+**comando exacto** para producirla. Está hecho para correrse cada día. No arranca ningún video ni escribe en la agenda:
+termina en la lista.
+
+Decisiones del usuario (2026-12-14):
+
+- **Alcance:** Guatemala, y lo mundial solo con un ángulo guatemalteco que se pueda verificar (TR4).
+- **Fuentes:** siempre la web (Google Trends, Google Noticias y los medios) **y las redes leídas en Chrome** (X y TikTok).
+- **Salida:** solo la lista, con el comando y la puntuación de cada opción.
+
+Lo propio vive en `scripts/trending.py` (único escritor de `ideas/trending.json`); los candidatos los escriben tres
+`ideas-explorador` con la sección «Modo tendencias» de `referencias/roles/explorador.md`. No hay Workflow.
+
+## 1. Pasos
+
+1. **Preflight.** `make doctor`; `date +%F-%H%M%S` → `dir = sesiones/_trending/<fecha-hora>`;
+   `python3 scripts/trending.py excluir --dir <dir>` → `excluir.txt` (lo producido en 60 días, lo descartado, lo ya
+   propuesto y lo saturado).
+2. **Señales sin navegador.** `python3 scripts/trending.py senales --dir <dir>` (≈ 10 s).
+3. **Señales en Chrome** (§ 3; solo lectura). Con `sin-redes`, o si Chrome no responde, se salta y se dice.
+4. **Fundir.** `python3 scripts/trending.py senales --dir <dir> --fundir` → `senales.json` y el digesto `senales.txt`.
+5. **Exploradores.** Tres `ideas-explorador` en un solo mensaje (herramienta Agent), uno por frente; con `enfoque`, uno
+   solo (`frente: enfoque`). Cada uno lee `<dir>/senales.txt` y `<dir>/excluir.txt` y escribe
+   `<dir>/tendencias_<frente>.json`.
+6. **Ranking.** `python3 scripts/trending.py importar <dir> --top <n>` y `make validate`.
+7. **Reporte.** Lo que imprime `importar`, tal cual: las opciones, «ya lo tienes» y las descartadas con su motivo.
+
+Los tres frentes:
+
+| Frente | Cubre |
+|---|---|
+| `poder` | política, Congreso, justicia, seguridad, corrupción, las elecciones |
+| `calle` | deportes, cultura y farándula, redes y virales, tecnología que afecta a la gente |
+| `territorio` | clima y desastres, volcanes, obras y movilidad, precios y economía, salud |
+
+## 2. Fuentes (comprobadas el 2026-12-14)
+
+| Fuente | Cómo se lee | Qué da |
+|---|---|---|
+| Google Trends de Guatemala (`trends.google.com/trending/rss?geo=GT`) | `senales` | 10 términos con tráfico, hora y notas |
+| Google Noticias, búsqueda «guatemala» de las últimas 24 h, edición GT | `senales` | ≈ 100 titulares con medio, dominio y hora |
+| Google Noticias, portada de la edición GT | `senales` | ≈ 25 titulares, casi todos internacionales: sirven para el ángulo local |
+| Feeds de Prensa Libre, Publinews, Emisoras Unidas, La Hora, Prensa Comunitaria y CONRED | `senales` | lo último de cada medio |
+| X · `x.com/explore/tabs/trending` (sesión del usuario) | Chrome | 30 tendencias con su rótulo («Tendencia en Guatemala» o una categoría) y sus publicaciones |
+| TikTok · búsqueda (`tiktok.com/search/video?q=…`) | Chrome | videos con «me gusta», texto, autor y antigüedad |
+| TikTok Studio · Inspiración → Recomendadas → «Visto por seguidores» | Chrome | lo que ven los seguidores del canal (contexto de gustos, no tendencia del país) |
+
+**Lo que no sirve:** TikTok Studio → Inspiración → Tendencias (su filtro de región no tiene Guatemala) y TikTok Creative
+Center (muestra Estados Unidos y pide sesión de anunciante). Sin feed útil: Guatevisión (plantillas viejas), AGN,
+República y Plaza Pública (404), CRN (403) y Soy502 (sin ítems); sus notas entran por la búsqueda de Google Noticias.
+La lista vive en `FEEDS` de `scripts/trending.py`: un feed caído es un aviso y se revisa cuando deja de responder.
+
+**Cómo se cuenta la cobertura.** `senales` agrupa los titulares que cuentan el mismo hecho (las claves de `agenda.py`)
+y cuenta en cuántos **grupos de medios distintos** salió, con la tabla de `scripts/fuentes_web.py` (la de NX2: Prensa
+Libre y Guatevisión son un solo grupo; un dominio fuera de la tabla cuenta como dominio, no como grupo). Un hecho cuyo
+primer titular tiene ≤ 6 h queda como **«última hora»**. El horóscopo, la opinión y los publirreportajes no entran.
+
+**Un titular es una señal, no una fuente verificada.** Que tres medios lo publiquen sube «tendencia»; las cifras y los
+nombres se verifican después, en el flujo del video.
+
+## 3. Captura en Chrome (solo lectura)
+
+Las reglas son las de `referencias/analisis/captura.md`: una pestaña nueva que se cierra al final, una página a la vez,
+nunca `location.href` en la salida, no se pulsa nada que publique, siga, guarde o acepte, y no se escribe ninguna
+contraseña. Cada fragmento deja el JSON en un `<textarea>` fijo: `computer left_click (150, 60)` → `key cmd+a cmd+c` →
+`pbpaste > <dir>/captura_<x|tiktok|seguidores>.json`, y se comprueba que el JSON se lea. Si una página pide iniciar
+sesión o su fragmento falla dos veces, se salta y se dice en el reporte (`senales` la marca «no leída»). **Los rótulos
+cambian:** antes de confiar en un fragmento, mira que el resumen que devuelve traiga datos; si no, lee
+`document.body.innerText` y ajusta la expresión aquí.
+
+**X** · `https://x.com/explore/tabs/trending`
+
+```js
+await new Promise(r=>setTimeout(r,6000));
+const col=document.querySelector('[data-testid="primaryColumn"]')||document.querySelector('main')||document.body;
+const L=col.innerText.split('\n').map(s=>s.trim()).filter(Boolean); const out=[];
+for(let k=0;k<L.length;k++) if(/^\d{1,2}$/.test(L[k]) && /Tendencia|Trending/i.test(L[k+1]||''))
+  out.push({pos:+L[k], linea:L[k+1], nombre:L[k+2]||'', extra:/publicaciones|posts/i.test(L[k+3]||'')?L[k+3]:''});
+document.querySelectorAll('textarea.__cap').forEach(e=>e.remove()); const ta=document.createElement('textarea'); ta.className='__cap';
+ta.value=JSON.stringify({plataforma:'x', fecha:new Date().toISOString().slice(0,10), tendencias:out});
+ta.style.cssText='position:fixed;top:10px;left:10px;width:300px;height:100px;z-index:999999'; document.body.appendChild(ta);
+JSON.stringify({n:out.length, en_guatemala:out.filter(t=>/Guatemala/i.test(t.linea)).length, ej:out.slice(0,3)})
+```
+
+**TikTok · búsqueda** · `https://www.tiktok.com/search/video?q=guatemala%20hoy`, luego `?q=guatemala%20noticias` y, con
+`enfoque`, `?q=guatemala%20<enfoque>`. El mismo fragmento en cada consulta: acumula en `sessionStorage` y deja en el
+textarea todo lo leído hasta ahí, así basta copiar una vez, tras la última. En la **primera** consulta, `PRIMERA=true`.
+
+```js
+const PRIMERA=false; const CONSULTA=decodeURIComponent((location.search.match(/q=([^&]*)/)||[])[1]||'');
+await new Promise(r=>setTimeout(r,6000)); window.scrollBy(0,2400); await new Promise(r=>setTimeout(r,2500));
+const esN=s=>/^[\d.,]+\s*[KkMm]?$/.test(s), esF=s=>/^Hace |^\d{1,2}-\d{1,2}$|^\d{4}-\d{1,2}-\d{1,2}$/.test(s);
+const tarjetas=[...document.querySelectorAll('[id^="grid-item-container"],[data-e2e="search_video-item-list"] > div')];
+const nuevos=tarjetas.map(e=>e.innerText.split('\n').map(s=>s.trim()).filter(Boolean)).map(l=>{ const f=l.findIndex(esF);
+  return {likes:l.find(esN)||'', hace:f>=0?l[f]:'', autor:f>0?l[f-1]:'', texto:l.filter(s=>!esN(s)&&!esF(s)).sort((a,b)=>b.length-a.length)[0]||'', consulta:CONSULTA}; })
+  .filter(v=>v.texto&&v.hace);
+const prev=PRIMERA?[]:JSON.parse(sessionStorage.getItem('__tt')||'[]'); const todos=prev.concat(nuevos); sessionStorage.setItem('__tt',JSON.stringify(todos));
+document.querySelectorAll('textarea.__cap').forEach(e=>e.remove()); const ta=document.createElement('textarea'); ta.className='__cap';
+ta.value=JSON.stringify({plataforma:'tiktok', fecha:new Date().toISOString().slice(0,10), videos:todos});
+ta.style.cssText='position:fixed;top:10px;left:10px;width:300px;height:100px;z-index:999999'; document.body.appendChild(ta);
+JSON.stringify({consulta:CONSULTA, nuevos:nuevos.length, total:todos.length, ej:nuevos.slice(0,2)})
+```
+
+`senales` se queda con los videos de ≤ 72 h; para la puntuación cuentan los de ≤ 48 h con ≥ 5,000 «me gusta».
+
+**TikTok Studio · lo que ven los seguidores** · `https://www.tiktok.com/tiktokstudio/inspiration/recommended`
+
+```js
+await new Promise(r=>setTimeout(r,5000));
+const b=[...document.querySelectorAll('button,div,span')].filter(e=>e.children.length<=1 && e.innerText && e.innerText.trim()==='Visto por seguidores').pop();
+if(b) b.click(); await new Promise(r=>setTimeout(r,5000));
+const L=document.body.innerText.split('\n').map(s=>s.trim()).filter(Boolean); const i=L.lastIndexOf('Creadores similares');
+const esN=s=>/^[\d.,]+\s*[KkMm]?$/.test(s); const out=[];
+for(let k=i+1;k<L.length-2;k++) if(esN(L[k]) && esN(L[k+1]) && !esN(L[k+2])){ out.push({vistas:L[k], likes:L[k+1], texto:L[k+2].slice(0,200)}); k+=2; }
+document.querySelectorAll('textarea.__cap').forEach(e=>e.remove()); const ta=document.createElement('textarea'); ta.className='__cap';
+ta.value=JSON.stringify({plataforma:'tiktok_seguidores', fecha:new Date().toISOString().slice(0,10), videos:out});
+ta.style.cssText='position:fixed;top:10px;left:10px;width:300px;height:100px;z-index:999999'; document.body.appendChild(ta);
+JSON.stringify({clic:!!b, n:out.length, ej:out.slice(0,2)})
+```
+
+## 4. La regla del ángulo y el formato
+
+**La tendencia es el gancho; el video contesta la pregunta que deja abierta.** «Portillo es tendencia» no es un video;
+«¿qué decidió hoy la corte y qué cambia?» sí. Así el video sigue valiendo cuando termina de producirse. **Un tema, un
+video:** nunca un resumen de varias noticias (decisión «sin noticieros»).
+
+| Formato (`formato.flujo`) | Cuándo | Lo que exige TR6 |
+|---|---|---|
+| `video3d` → `/video-3d` | el lugar o el mecanismo se entienden viéndolos moverse | `idea_visual` y `criterio` (`lugar` o `mecanismo`) |
+| `relieve` → `/relieve` | un indicador por departamento o por municipio | `idea_visual` |
+| `historia` → `/historia` | una persona, un equipo o un caso con cara y arco | `protagonista` y `foto_url` |
+| `explica` → `/explica` | una regla o un proceso que la noticia da por sabido | — |
+| `express` → `/noticia-express` | un hecho de ≤ 48 h cuyo `tipo` (`sismo`, `ley`, `crimen`, `desastre`) tiene plantilla 3D admitida (`express.py plantillas`; hoy un sismo y una alerta de seguridad oficial) | `tipo` con plantilla; si no, pasa a `express_historia` |
+| `express_historia` → `/noticia-express-historia` | cualquier otro hecho de ≤ 48 h | el hecho de ≤ 48 h |
+
+## 5. Puntuación de viralidad (0–100)
+
+Cada parte va de 1 a 5 y aporta `(valor − 1) / 4 × peso`.
+
+| Parte | Peso | Quién la pone | Cómo |
+|---|---|---|---|
+| Tendencia | 25 | el código | empieza en 1; Google Trends GT +2; X «Tendencia en Guatemala» +2 (otra categoría +1); cobertura en 48 h: ≥ 3 grupos de medios +2, 2 grupos o ≥ 4 dominios +1; TikTok de ≤ 48 h con ≥ 5,000 «me gusta» +1; tope 5 |
+| Compartible | 20 | el explorador | toca donde vive la gente o un riesgo que le puede pasar (medido el 2026-12-13: compartidos ↔ vistas 0.58) |
+| Sujeto | 15 | el explorador | la escala `sujeto` de `referencias/roles/explorador.md` (R14) |
+| Encaje | 15 | el explorador | se entiende viéndolo moverse (3D) o tiene protagonista con foto y arco (historia) |
+| Verificable | 15 | el código | con las fuentes del hecho (≤ 7 días): 1 oficial o 2 grupos de medios = 5; 1 grupo y otro dominio = 3; 1 grupo = 2; ninguna = 1 |
+| Ventana | 10 | el código | cuántas veces cabe la producción en la vida de la tendencia (`vida_h` ÷ los minutos del formato de `agenda.py medidas`; un express, 45 min): ≥ 24 → 5, ≥ 12 → 4, ≥ 6 → 3, ≥ 3 → 2, menos → 1 |
+
+- **Saturado:** resta 10 si alguna clave del tema aparece en ≥ 3 piezas de los últimos 7 días (los cuatro volcanes en
+  una semana del 2026-12-13).
+- **Una señal solo suma si casa:** el explorador cita los ids de `senales.json` y el código quita las que no hablan de
+  lo mismo («señal quitada» en los avisos).
+- **Es una estimación para ordenar opciones, no una predicción.** `python3 scripts/trending.py calibrar` compara la
+  puntuación con las vistas por día de lo que sí se produjo desde una tendencia; con n < 3 es una hipótesis.
+
+## 6. Gates TR1–TR6 (`trending.py importar`)
+
+| Gate | Qué exige |
+|---|---|
+| TR1 | el esquema del candidato (y del registro, con `--check`): cada subpuntaje con su razón, ≥ 1 fuente con url y cita |
+| TR2 | el hecho tiene ≤ 7 días o casa con una señal viva; si no, no es tendencia |
+| TR3 | sin 1 fuente oficial o 2 grupos de medios **sobre el hecho** (fechadas en los últimos 7 días; una nota más vieja o sin fecha es un antecedente y no confirma lo de hoy): `verificable` ≤ 3 y el aviso «por confirmar» |
+| TR4 | lo de fuera de Guatemala sin `angulo_gt` con su fuente se descarta |
+| TR5 | lo ya producido en 60 días no se propone: sale en «ya lo tienes» (puede valer volver a subirlo), salvo un express de ≤ 48 h, que es un hecho nuevo y se queda con el aviso; lo descartado no vuelve en 14 días; lo propuesto en los últimos 3 días que sigue vivo sale como «sigue · día N» |
+| TR6 | el formato cumple lo suyo (§ 4) |
+
+## 7. El registro
+
+`ideas/trending.json` guarda cada corrida (las 10 mejores, «ya lo tienes» y las descartadas). Tras producir un video
+que salió de una tendencia: `python3 scripts/trending.py marcar <id> --estado producida --pieza <ruta de la entrega>`;
+si una opción no interesa: `marcar <id> --estado descartada --nota "…"`. `top` vuelve a imprimir la última corrida y
+`make trending-fixture` corre la maqueta sin web ni Chrome.
+
+## 8. Límites
+
+- La puntuación ordena; no promete vistas hasta que `calibrar` tenga ≥ 3 videos producidos desde una tendencia.
+- TikTok no publica tendencias por país para Guatemala: su señal sale de la búsqueda y de lo que ven los seguidores.
+- Los fragmentos de Chrome se rompen cuando las páginas cambian sus rótulos; el comando sigue con lo que sí pudo leer.
+- Nada de lo que trae una tendencia llega a un video sin pasar por la investigación y la verificación de su flujo.

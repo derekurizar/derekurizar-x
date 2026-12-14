@@ -66,6 +66,8 @@ Comprueba:
   M23 memoria/express_historia.json (si existe; /noticia-express-historia): campos, ids únicos, estado, paleta, música, modo
      express, evento con tipo, qué y cuándo, duración ≤ 60 s, la entrega (guion.json de tipo express_historia, caption.md,
      fuentes.md, evento.json) y aviso si falta el mp4
+  M24 ideas/trending.json (si existe; /trending): TR1 del registro (corridas con fecha y hora, cada tendencia con id,
+     viral 0–100 que sale de sus seis partes, formato, comando y estado; producida con su pieza)
   M22 memoria/costos.json (si existe; lo medido por costo.py --registrar, vía memoria.py --costo): campos de cada corrida
      (pieza, flujo, run, fecha, minutos, agentes, tokens.total), run único, flujo de memoria.FLUJOS_COSTO, fecha
      AAAA-MM-DD, números válidos (también `minutos_activos` ≥ 0 y `minutos_producir` > 0 si vienen, m590), entrega relativa
@@ -554,6 +556,16 @@ def validar_calendario():
             warn("calendario %s: hecha con pieza %s que no existe" % (eid, e["pieza"]))
         if e.get("estado") == "pendiente" and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(e.get("fecha", ""))) and str(e["fecha"]) < _hoy():
             warn("calendario %s: fecha puntual %s ya pasó y sigue pendiente (márcala hecha o descartada con calendario.py --marcar)" % (eid, e["fecha"]))
+
+
+def validar_trending():
+    """M24 ideas/trending.json (si existe): TR1 del registro de /trending (lo escribe solo scripts/trending.py)."""
+    import trending as _tr
+    if not os.path.exists(_tr.REGISTRO):
+        return
+    d = cargar(os.path.relpath(_tr.REGISTRO, RAIZ))
+    for p in _tr.validar(d) if d else []:
+        err("M24 trending: %s" % p)
 
 
 def validar_videos(paletas):
@@ -1118,6 +1130,7 @@ def main():
     validar_datos(paletas)
     validar_ideas(paletas)
     validar_calendario()
+    validar_trending()
     validar_videos(paletas)
     validar_noticias(paletas)
     validar_historias(paletas)

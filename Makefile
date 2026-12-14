@@ -133,6 +133,13 @@ ideas:
 calendario:
 	python3 scripts/calendario.py --proximas $(if $(DIAS),$(DIAS),30)
 
+.PHONY: trending trending-fixture
+trending:
+	python3 scripts/trending.py top $(if $(N),--n $(N),)
+
+trending-fixture:
+	python3 scripts/pruebas/trending.py --demo
+
 informe:
 	@test -n "$(DIR)" || { echo "Uso: make informe DIR=<carpeta con informe.json> [PAL=paleta]"; exit 2; }
 	python3 scripts/informe.py $(DIR) --check $(if $(PAL),--paleta $(PAL),)

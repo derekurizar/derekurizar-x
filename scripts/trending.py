@@ -1,0 +1,1030 @@
+#!/usr/bin/env python3
+"""/trending: qué está en tendencia hoy en Guatemala que valga un video, con una puntuación de viralidad. Solo stdlib.
+
+Es el ÚNICO escritor de ideas/trending.json. La guía es referencias/flujo-trending.md.
+
+Señales (lo que se lee, sin verificar nada todavía):
+  · sin navegador (FEEDS): Google Trends de Guatemala, la búsqueda de Google Noticias de las últimas 24 h, la portada de
+    la edición GT y los feeds de los medios. Un feed caído es un aviso, no una falla.
+  · con Claude in Chrome (solo lectura; fragmentos en la guía): captura_x.json, captura_tiktok.json y
+    captura_seguidores.json en la carpeta de la corrida.
+Los titulares que cuentan el mismo hecho se agrupan (claves de agenda.py) y se cuenta en cuántos grupos de medios
+distintos salió cada uno (fuentes_web.clasificar: Prensa Libre y Guatevisión son un solo grupo). Un hecho cuyo primer
+titular tiene ≤ ULTIMA_HORA_H horas es «última hora».
+
+Candidato (lo escribe cada explorador en <dir>/tendencias_<frente>.json como {"frente", "tendencias": [...]}):
+  {id, titulo, frente, que_pasa, cuando (AAAA-MM-DD[THH:MM]), de_guatemala: true | angulo_gt {texto, url},
+   senales [ids de senales.json], fuentes [{medio, url, fecha, cita}], angulo (la pregunta que contesta el video),
+   formato {flujo, tema, razon, idea_visual, criterio (lugar|mecanismo), protagonista, foto_url, tipo}, gancho,
+   vida_h, sensible, nota, puntaje {compartible, sujeto, encaje} (1–5), razones {compartible, sujeto, encaje}}
+
+Puntuación de viralidad (0–100): cada parte va de 1 a 5 y aporta (valor − 1) / 4 × peso (PESOS).
+  tendencia 25    el código: Google Trends GT (+2), X «Tendencia en Guatemala» (+2; otra categoría +1), cobertura en
+                  48 h (≥ 3 grupos de medios +2; 2 grupos o ≥ 4 dominios +1), TikTok ≤ 48 h con ≥ TIKTOK_LIKES (+1)
+  compartible 20  el explorador: toca donde vive la gente o un riesgo que le puede pasar
+  sujeto 15       el explorador: la escala `sujeto` de referencias/roles/explorador.md (R14)
+  encaje 15       el explorador: se entiende viéndolo moverse (3D) o tiene protagonista con foto y arco (historia)
+  verificable 15  el código: 1 fuente oficial o 2 grupos de medios = 5; 1 grupo y otro dominio = 3; 1 grupo = 2; ninguno = 1
+  ventana 10      el código: vida_h frente a los minutos que tarda el formato (agenda.py medidas)
+Resta PENA_SATURADO si el tema lleva ≥ SATURADO_N piezas en SATURADO_DIAS días. Es una estimación para ordenar
+opciones, no una predicción: `calibrar` la compara con las vistas por día de lo que sí se produjo.
+
+Gates de `importar`:
+  TR1 esquema del candidato (y del registro, con --check)
+  TR2 el hecho tiene ≤ HECHO_MAX_DIAS días o casa con una señal viva; si no, no es tendencia
+  TR3 sin 1 fuente oficial o 2 grupos de medios SOBRE EL HECHO (fechadas en los últimos FUENTE_MAX_DIAS días; una nota
+      más vieja es un antecedente): verificable ≤ 3 y el aviso «por confirmar»
+  TR4 lo de fuera de Guatemala sin angulo_gt con su fuente se descarta
+  TR5 repite algo producido en DIAS_PRODUCIDO días (sale en «ya lo tienes»; un express de ≤ 48 h se queda, con el
+      aviso) o algo descartado en DIAS_DESCARTADO días;
+      lo propuesto en los últimos DIAS_SIGUE días que sigue vivo sale como «sigue · día N»
+  TR6 el formato cumple lo suyo: historia con protagonista y foto_url; video3d con idea_visual y criterio; relieve con
+      idea_visual; express solo con un tipo (sismo|ley|crimen|desastre) que tenga plantilla admitida en
+      design/sets3d/express/ (si no, pasa a express_historia); express* solo con el hecho de ≤ EXPRESS_MAX_H horas
+
+Subcomandos:
+  senales --dir DIR [--fundir] [--refrescar] [--feeds-dir D]   baja los feeds (o los lee de D), funde las capturas de
+                                  Chrome que haya en DIR y escribe DIR/senales.json y DIR/senales.txt (el digesto que
+                                  leen los exploradores); --fundir no vuelve a bajar
+  excluir [--dir DIR]             lo producido, lo descartado, lo ya propuesto y lo saturado: JSON, o DIR/excluir.txt (el
+                                  archivo que leen los exploradores)
+  importar DIR [--top N]          valida, puntúa, deduplica, ordena, escribe el registro e imprime el reporte
+  top [--fecha F] [--n N]         vuelve a imprimir la última corrida (o la última de esa fecha)
+  marcar ID --estado producida|descartada [--pieza RUTA] [--nota "…"]
+  calibrar                        puntuación frente a vistas por día de lo producido desde una tendencia
+  --check                         TR1 sobre ideas/trending.json
+
+Opciones: --registro, --memoria (rutas, para pruebas) · --ahora AAAA-MM-DDTHH:MM · --dry-run.
+Salida: 0 ok · 1 fallo · 2 uso incorrecto
+"""
+import argparse
+import datetime
+import email.utils
+import glob
+import html
+import json
+import math
+import os
+import re
+import shutil
+import sys
+import urllib.request
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(RAIZ, "scripts"))
+import agenda as AG  # noqa: E402  (claves, parecido, UMBRAL_TEMA, inventario, medidas)
+import fuentes_web as FW  # noqa: E402  (clasificar, dominio, AGENTE)
+
+REGISTRO = os.path.join(RAIZ, "ideas", "trending.json")
+MEMORIA = os.path.join(RAIZ, "memoria")
+PLANTILLAS_EXPRESS = os.path.join(RAIZ, "design", "sets3d", "express")
+ZONA = datetime.timezone(datetime.timedelta(hours=-6))   # hora de Guatemala
+# (id, clase, url). clase: trends = Google Trends · gnews = Google Noticias (el medio va en <source url>) · medio = feed propio
+FEEDS = (
+    ("google-trends", "trends", "https://trends.google.com/trending/rss?geo=GT"),
+    ("google-noticias", "gnews", "https://news.google.com/rss/search?q=guatemala+when:1d&hl=es-419&gl=GT&ceid=GT:es-419"),
+    ("google-portada", "gnews", "https://news.google.com/rss?hl=es-419&gl=GT&ceid=GT:es-419"),
+    ("prensalibre", "medio", "https://www.prensalibre.com/feed/"),
+    ("publinews", "medio", "https://www.publinews.gt/arc/outboundfeeds/rss/?outputType=xml"),
+    ("emisorasunidas", "medio", "https://emisorasunidas.com/feed/"),
+    ("lahora", "medio", "https://lahora.gt/feed/"),
+    ("prensacomunitaria", "medio", "https://prensacomunitaria.org/feed/"),
+    ("conred", "medio", "https://conred.gob.gt/feed/"),
+)
+# Sin feed útil el 2026-12-14: Guatevisión (solo trae plantillas de junio), AGN, República y Plaza Pública (404), CRN (403),
+# Soy502 (sin ítems). Sus notas entran por la búsqueda de Google Noticias.
+# titulares que no son un hecho (horóscopo, opinión, publirreportaje): no entran a las señales
+RUIDO = re.compile(r"hor[oó]scopo|/opinion/|/columnas?/|/vida/|/estilo-de-vida/|/brandcontent|publirreportaje|/tendencias/.*(vidente|signo)", re.I)
+# medios de Guatemala cuyo dominio no termina en .gt (lo demás se reconoce por el .gt)
+MEDIOS_GT = {"prensalibre.com", "guatevision.com", "soy502.com", "emisorasunidas.com", "prensacomunitaria.org", "chapintv.com",
+             "canalantigua.tv", "ojoconmipisto.com", "agenciaocote.com", "epinvestiga.com", "tn23.tv"}
+FRENTES = ("poder", "calle", "territorio", "enfoque")
+# flujo → (comando, formato de agenda.py cuyos minutos se usan; None = EXPRESS_MIN)
+FLUJOS = {"video3d": ("/video-3d", "video3d"), "relieve": ("/relieve", "video3d"), "historia": ("/historia", "historia"),
+          "explica": ("/explica", "explica"), "express": ("/noticia-express", None), "express_historia": ("/noticia-express-historia", None)}
+EXPRESS_MIN = 45        # minutos de un express (estimado fijo: agenda.py no los mide)
+PESOS = {"tendencia": 25, "compartible": 20, "sujeto": 15, "encaje": 15, "verificable": 15, "ventana": 10}
+DEL_EXPLORADOR = ("compartible", "sujeto", "encaje")
+ESTADOS = ("propuesta", "producida", "descartada")
+ULTIMA_HORA_H = 6       # un hecho cuyo primer titular tiene estas horas o menos
+TITULAR_MAX_H = 48      # titulares más viejos no entran a las señales
+HECHO_MAX_DIAS = 7      # TR2
+EXPRESS_MAX_H = 48      # TR6
+FUENTE_MAX_DIAS = 7     # una fuente más vieja (o sin fecha) es un antecedente: no confirma el hecho ni cuenta como cobertura
+DIAS_PRODUCIDO, DIAS_DESCARTADO, DIAS_SIGUE = 60, 14, 3   # TR5
+SATURADO_N, SATURADO_DIAS, PENA_SATURADO = 3, 7, 10
+TIKTOK_LIKES, TIKTOK_PUNTUA_H, TIKTOK_MAX_H = 5000, 48, 72
+VENTANA = ((24, 5), (12, 4), (6, 3), (3, 2))   # vida ÷ producción ≥ N → puntos; menos de 3 veces = 1
+GUARDADAS = 10          # tendencias por corrida que quedan en el registro
+# palabras corrientes que no dicen de qué trata una pieza: no cuentan para «tema saturado» (ya truncadas como las claves)
+COMUNES = {w[:6] for w in ("hasta desde entre sobre donde cuando porque tiene tienen hacia todos todas cada este esta estos estas pero para "
+                           "años parte partes primera segunda tercera nuevo nueva nuevos mismo misma menos mucho muchos otro otra otros "
+                           "tras ante bajo dentro fuera antes despues ahora aqui hace hacen puede pueden video dato caso serie quien cual "
+                           "cuanto cuantos mayor menor grande mejor peor hoy ayer dias semana mes").split()}
+RE_ID = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+RE_FECHA = re.compile(r"^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$")
+VACIO = {"version": 1, "_comentario": "Tendencias propuestas por /trending. Lo escribe solo scripts/trending.py.", "corridas": []}
+
+
+# ---------- utilidades ----------
+def leer(p, defecto=None):
+    if not os.path.exists(p):
+        return defecto
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def escribir(p, obj):
+    os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
+    with open(p, "w", encoding="utf-8") as fh:
+        json.dump(obj, fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+
+
+def ahora_de(a):
+    if getattr(a, "ahora", None):
+        return datetime.datetime.fromisoformat(a.ahora).replace(tzinfo=ZONA)
+    return datetime.datetime.now(ZONA).replace(second=0, microsecond=0)
+
+
+def momento(t):
+    """AAAA-MM-DD[THH:MM] → datetime con la zona de Guatemala (una fecha sola es el mediodía de ese día)."""
+    t = str(t or "")
+    if not RE_FECHA.match(t[:16]):
+        return None
+    try:
+        d = datetime.datetime.fromisoformat(t[:16] if "T" in t else t[:10] + "T12:00")
+    except ValueError:
+        return None
+    return d.replace(tzinfo=ZONA)
+
+
+def horas_entre(a, b):
+    return (b - a).total_seconds() / 3600.0
+
+
+def numero(t):
+    """«259K publicaciones» → 259000 · «4.348» → 4348 · «1,2 M» → 1200000 · «6708» → 6708; None si no hay número."""
+    m = re.search(r"(\d[\d.,]*)\s*(mil\b|[KkMm]\b)?", str(t or ""))
+    if not m:
+        return None
+    n, suf = m.group(1), (m.group(2) or "").lower()
+    if suf:
+        return int(round(float(n.replace(",", ".")) * {"k": 1e3, "mil": 1e3, "m": 1e6}[suf]))
+    return int(re.sub(r"[.,]", "", n))
+
+
+def horas_de(t, ahora):
+    """La antigüedad que muestra TikTok («Hace 19 h», «Hace 2 día(s)», «11-20», «2025-11-20») en horas; None si no se lee."""
+    t = str(t or "").strip().lower()
+    m = re.search(r"(\d+)\s*(min|h|d[ií]a|sem)", t)
+    if m:
+        return int(m.group(1)) * {"min": 1 / 60.0, "h": 1, "dia": 24, "día": 24, "sem": 168}[m.group(2)]
+    m = re.fullmatch(r"(?:(\d{4})-)?(\d{1,2})-(\d{1,2})", t)
+    if m:
+        try:
+            d = datetime.datetime(int(m.group(1) or ahora.year), int(m.group(2)), int(m.group(3)), 12, tzinfo=ZONA)
+        except ValueError:
+            return None
+        if d > ahora and not m.group(1):
+            d = d.replace(year=d.year - 1)
+        return max(0.0, horas_entre(d, ahora))
+    return None
+
+
+def es_de_guatemala(dominio):
+    return dominio.endswith(".gt") or dominio in MEDIOS_GT
+
+
+def casa_termino(termino, texto):
+    """¿Un término de tendencia («Portillo», «coatepeque fútbol club», «CANG») habla de lo mismo que ese texto?"""
+    if AG.plano(termino).strip() and re.search(r"\b%s\b" % re.escape(AG.plano(termino).strip()), AG.plano(texto)):
+        return True
+    kt = AG.claves(termino)   # «Cruz Azul» no casa con «Partido Azul»: con 1 o 2 claves, todas; con más, todas menos una
+    return bool(kt) and len(kt & AG.claves(texto)) >= (len(kt) if len(kt) <= 2 else len(kt) - 1)
+
+
+def casa_claves(a, b, minimo=AG.UMBRAL_TEMA):
+    """Dos textos cuentan lo mismo: parecido ≥ minimo y ≥ 2 claves en común (≥ 3 si los dos traen 4 o más)."""
+    comun = len(a & b)
+    return comun >= (3 if min(len(a), len(b)) >= 4 else 2) and AG.parecido(a, b) >= minimo
+
+
+# ---------- señales: feeds ----------
+def texto_de(bloque, etiqueta):
+    m = re.search(r"<%s(?:\s[^>]*)?>(.*?)</%s>" % (etiqueta, etiqueta), bloque, re.S)
+    if not m:
+        return ""
+    t = re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", m.group(1), flags=re.S)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", html.unescape(t)))).strip()
+
+
+def fecha_rss(t):
+    try:
+        return email.utils.parsedate_to_datetime(t).astimezone(ZONA)
+    except (TypeError, ValueError):
+        return None
+
+
+def leer_trends(xml):
+    out = []
+    for it in re.findall(r"<item>(.*?)</item>", xml, re.S):
+        termino, d = texto_de(it, "title"), fecha_rss(texto_de(it, "pubDate"))
+        if not termino:
+            continue
+        notas = [{"titulo": texto_de(n, "ht:news_item_title"), "medio": texto_de(n, "ht:news_item_source"), "url": texto_de(n, "ht:news_item_url")}
+                 for n in re.findall(r"<ht:news_item>(.*?)</ht:news_item>", it, re.S)]
+        out.append({"termino": termino, "trafico": texto_de(it, "ht:approx_traffic"), "hora": d.strftime("%Y-%m-%dT%H:%M") if d else None,
+                    "notas": [n for n in notas if n["titulo"]][:3]})
+    return out
+
+
+def leer_titulares(xml, feed, clase, url_feed, ahora):
+    out = []
+    for it in re.findall(r"<item>(.*?)</item>", xml, re.S):
+        titulo, d = texto_de(it, "title"), fecha_rss(texto_de(it, "pubDate"))
+        if not titulo or not d or not (0 <= horas_entre(d, ahora) <= TITULAR_MAX_H):
+            continue
+        url, medio, dom = texto_de(it, "link"), "", FW.dominio(url_feed)
+        if RUIDO.search(titulo) or RUIDO.search(url):
+            continue
+        if clase == "gnews":
+            m = re.search(r'<source url="([^"]*)">(.*?)</source>', it, re.S)
+            if not m:
+                continue
+            dom, medio = FW.dominio(html.unescape(m.group(1))), html.unescape(m.group(2)).strip()
+            if medio and titulo.endswith(" - " + medio):
+                titulo = titulo[:-len(medio) - 3].strip()
+        cls, grupo = FW.clasificar("https://" + dom)
+        out.append({"titulo": titulo, "medio": medio or dom, "dominio": dom, "clase": cls, "grupo": grupo, "fecha": d.strftime("%Y-%m-%dT%H:%M"),
+                    "url": url, "feed": feed, "de_guatemala": es_de_guatemala(dom)})
+    return out
+
+
+def bajar(url, destino):
+    req = urllib.request.Request(url, headers={"User-Agent": FW.AGENTE, "Accept": "application/rss+xml, application/xml, text/xml, */*"})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        cuerpo = r.read(12_000_000)
+    with open(destino, "wb") as fh:
+        fh.write(cuerpo)
+
+
+def agrupar(titulares, ahora):
+    """Los titulares que cuentan el mismo hecho → hechos [{titulo, claves, n, dominios, grupos, oficial, primera, ultima,
+    ultima_hora, de_guatemala, enlaces}] (sin id todavía). Cada titular se compara con el primero de su grupo."""
+    hechos = []
+    for t in sorted(titulares, key=lambda x: x["fecha"]):
+        ks = AG.claves(t["titulo"])
+        if len(ks) < 2:
+            continue
+        h = next((x for x in hechos if casa_claves(ks, x["_claves"])), None)
+        if not h:
+            h = {"titulo": t["titulo"], "_claves": ks, "_t": []}
+            hechos.append(h)
+        if not any(x["url"] == t["url"] or (x["dominio"] == t["dominio"] and x["titulo"] == t["titulo"]) for x in h["_t"]):
+            h["_t"].append(t)
+    out = []
+    for h in hechos:
+        ts = h.pop("_t")
+        primera = momento(min(x["fecha"] for x in ts))
+        gt = [x for x in ts if x["de_guatemala"]]
+        vistos, enlaces = set(), []
+        for x in sorted(ts, key=lambda x: ("news.google.com" in x["url"], not x["de_guatemala"], x["clase"] is None, x["fecha"])):
+            if x["dominio"] not in vistos and len(enlaces) < 4:
+                vistos.add(x["dominio"])
+                enlaces.append({"medio": x["medio"], "dominio": x["dominio"], "url": x["url"], "fecha": x["fecha"]})
+        out.append({"titulo": (gt or ts)[0]["titulo"], "claves": sorted(h.pop("_claves")), "n": len(ts),
+                    "dominios": sorted({x["dominio"] for x in ts}), "grupos": sorted({x["grupo"] for x in ts if x["clase"]}),
+                    "oficial": any(x["clase"] == "oficial" for x in ts), "primera": min(x["fecha"] for x in ts), "ultima": max(x["fecha"] for x in ts),
+                    "ultima_hora": horas_entre(primera, ahora) <= ULTIMA_HORA_H, "de_guatemala": bool(gt), "enlaces": enlaces})
+    return out
+
+
+def fuerza_hecho(h):
+    return (len(h["grupos"]), len(h["dominios"]), h["ultima"])
+
+
+# ---------- señales: capturas de Chrome ----------
+def leer_x(cap):
+    out = []
+    for t in (cap or {}).get("tendencias", []):
+        nombre = str(t.get("nombre") or "").strip()
+        if not nombre:
+            continue
+        linea = str(t.get("linea") or "")
+        out.append({"termino": nombre, "pos": t.get("pos"), "linea": linea, "de_guatemala": "guatemala" in AG.plano(linea),
+                    "publicaciones": numero(t.get("extra")) if t.get("extra") else None})
+    return out
+
+
+def leer_tiktok(cap, ahora):
+    out, vistos = [], set()
+    for v in (cap or {}).get("videos", []):
+        texto, h = re.sub(r"\s+", " ", str(v.get("texto") or "")).strip(), horas_de(v.get("hace"), ahora)
+        if not texto or h is None or h > TIKTOK_MAX_H or texto[:60] in vistos:
+            continue
+        vistos.add(texto[:60])
+        out.append({"texto": texto[:200], "autor": str(v.get("autor") or ""), "likes": numero(v.get("likes")) or 0, "horas": round(h, 1),
+                    "consulta": str(v.get("consulta") or "")})
+    return sorted(out, key=lambda v: -v["likes"])
+
+
+def leer_seguidores(cap):
+    out = []
+    for v in (cap or {}).get("videos", []):
+        texto = re.sub(r"\s+", " ", str(v.get("texto") or "")).strip()
+        if texto:
+            out.append({"texto": texto[:160], "vistas": numero(v.get("vistas")) or 0, "likes": numero(v.get("likes")) or 0})
+    return sorted(out, key=lambda v: -v["vistas"])[:12]
+
+
+def digesto(S):
+    """El texto que leen los exploradores: corto, una señal por línea, cada una con su id."""
+    L = ["SEÑALES DE TENDENCIA · %s %s (hora de Guatemala). Son pistas, no hechos verificados." % (S["fecha"], S["hora"]),
+         "Cita en `senales` de cada candidato los ids que casan con él (g = Google Trends, x = X, h = hecho en la prensa, t = TikTok).",
+         "Un medio sin enlace viene de Google Noticias: busca la nota por su titular y cita la url del medio, nunca la de news.google.com.", ""]
+    g = [t for t in S["terminos"] if t["id"].startswith("g")]
+    if g:
+        L.append("GOOGLE TRENDS · Guatemala (lo más buscado ahora)")
+        for t in g:
+            L.append("  %s «%s» · %s · %s" % (t["id"], t["termino"], t.get("trafico") or "—", "; ".join("%s (%s)" % (n["titulo"][:70], n["medio"]) for n in t.get("notas", [])[:2]) or "sin notas"))
+        L.append("")
+    x = [t for t in S["terminos"] if t["id"].startswith("x")]
+    if x:
+        L.append("X · tendencias (las «en Guatemala» son las del país; las demás, de la categoría)")
+        for t in x:
+            L.append("  %s «%s» · %s%s" % (t["id"], t["termino"], t["linea"] or "—", " · %s publicaciones" % format(t["publicaciones"], ",") if t.get("publicaciones") else ""))
+        L.append("")
+    hs = sorted(S["hechos"], key=fuerza_hecho, reverse=True)
+    varios = [h for h in hs if len(h["dominios"]) >= 2][:32]
+    sueltos = [h for h in hs if len(h["dominios"]) < 2 and (h.get("terminos") or h["oficial"] or (h["ultima_hora"] and h["de_guatemala"]))][:14]
+    if varios or sueltos:
+        L.append("PRENSA · hechos de las últimas %d h (cuántos grupos de medios distintos lo publicaron)" % TITULAR_MAX_H)
+        for h in varios + sueltos:
+            L.append("  %s %s · %d grupo(s), %d dominio(s)%s%s%s\n      %s" % (
+                h["id"], h["titulo"][:110], len(h["grupos"]), len(h["dominios"]), " · ÚLTIMA HORA" if h["ultima_hora"] else "",
+                "" if h["de_guatemala"] else " · medio de fuera", " · casa con %s" % ", ".join(h["terminos"]) if h.get("terminos") else "",
+                " · ".join(e["medio"] if "news.google.com" in e["url"] else "%s %s" % (e["medio"], e["url"]) for e in h["enlaces"][:3])))
+        L.append("")
+    if S["videos"]:
+        L.append("TIKTOK · videos de ≤ %d h sobre Guatemala (por «me gusta»)" % TIKTOK_MAX_H)
+        for v in S["videos"][:14]:
+            L.append("  %s %s «me gusta» · hace %s h · @%s · %s" % (v["id"], format(v["likes"], ","), ("%g" % v["horas"]), v["autor"][:24], v["texto"][:120]))
+        L.append("")
+    if S["seguidores"]:
+        L.append("LO QUE VEN LOS SEGUIDORES DEL CANAL (contexto de gustos; no es tendencia de Guatemala y no se cita en `senales`)")
+        for v in S["seguidores"][:8]:
+            L.append("  · %s vistas · %s" % (format(v["vistas"], ","), v["texto"][:110]))
+        L.append("")
+    return "\n".join(L)
+
+
+def cmd_senales(a):
+    ahora, d = ahora_de(a), os.path.abspath(a.dir)
+    os.makedirs(os.path.join(d, "feeds"), exist_ok=True)
+    cache = os.path.join(d, "titulares.json")
+    T = leer(cache)
+    if a.fundir and not T:
+        print("[trending] --fundir sin %s: corre primero `senales --dir` sin --fundir" % os.path.relpath(cache, RAIZ), file=sys.stderr)
+        return 2
+    if not T or (a.refrescar and not a.fundir):
+        T = {"ahora": ahora.strftime("%Y-%m-%dT%H:%M"), "feeds": {}, "trends": [], "titulares": []}
+        for fid, clase, url in FEEDS:
+            destino = os.path.join(d, "feeds", fid + ".xml")
+            try:
+                if a.feeds_dir:
+                    origen = os.path.join(a.feeds_dir, fid + ".xml")
+                    if not os.path.exists(origen):
+                        raise OSError("no está en %s" % a.feeds_dir)
+                    shutil.copyfile(origen, destino)
+                else:
+                    bajar(url, destino)
+                with open(destino, encoding="utf-8", errors="replace") as fh:
+                    xml = fh.read()
+                if clase == "trends":
+                    T["trends"] = leer_trends(xml)
+                    n = len(T["trends"])
+                else:
+                    ts = leer_titulares(xml, fid, clase, url, ahora)
+                    T["titulares"] += ts
+                    n = len(ts)
+                T["feeds"][fid] = {"ok": n > 0, "n": n} if n else {"ok": False, "n": 0, "error": "sin ítems de las últimas %d h" % TITULAR_MAX_H}
+            except Exception as e:   # noqa: BLE001  (un feed caído es un aviso: red, 403, XML roto)
+                T["feeds"][fid] = {"ok": False, "n": 0, "error": str(e)[:120]}
+        escribir(cache, T)
+    ahora = momento(T["ahora"]) or ahora
+    terminos = [dict(t, id="g%d" % (i + 1), fuente="google_trends", de_guatemala=True) for i, t in enumerate(T["trends"])]
+    leidas = {"google_trends": len(T["trends"]), "titulares": len(T["titulares"]),
+              "feeds_caidos": sorted(f for f, v in T["feeds"].items() if not v["ok"])}
+    capx = leer(os.path.join(d, "captura_x.json"))
+    xs = leer_x(capx)
+    terminos += [dict(t, id="x%d" % (i + 1), fuente="x") for i, t in enumerate(xs)]
+    leidas["x"] = len(xs) if capx is not None else "no leída"
+    capt = leer(os.path.join(d, "captura_tiktok.json"))
+    videos = [dict(v, id="t%d" % (i + 1)) for i, v in enumerate(leer_tiktok(capt, ahora))]
+    leidas["tiktok"] = len(videos) if capt is not None else "no leída"
+    caps = leer(os.path.join(d, "captura_seguidores.json"))
+    seguidores = leer_seguidores(caps)
+    leidas["seguidores"] = len(seguidores) if caps is not None else "no leída"
+    hechos = sorted(agrupar(T["titulares"], ahora), key=fuerza_hecho, reverse=True)
+    for i, h in enumerate(hechos):
+        h["id"] = "h%d" % (i + 1)
+        h["terminos"] = [t["id"] for t in terminos if casa_termino(t["termino"], h["titulo"])]
+        h["videos"] = [v["id"] for v in videos if casa_claves(set(h["claves"]), AG.claves(v["texto"]), 0.5)]
+    S = {"fecha": ahora.strftime("%Y-%m-%d"), "hora": ahora.strftime("%H:%M"), "ahora": ahora.strftime("%Y-%m-%dT%H:%M"), "fuentes_leidas": leidas,
+         "terminos": terminos, "hechos": hechos, "videos": videos, "seguidores": seguidores}
+    escribir(os.path.join(d, "senales.json"), S)
+    txt = digesto(S)
+    with open(os.path.join(d, "senales.txt"), "w", encoding="utf-8") as fh:
+        fh.write(txt + "\n")
+    varios = sum(1 for h in hechos if len(h["grupos"]) >= 2)
+    print("[trending] señales · Google Trends %d · titulares %d en %d hecho(s) (%d con ≥ 2 grupos de medios, %d de última hora) · X %s · TikTok %s · seguidores %s" % (
+        len(T["trends"]), len(T["titulares"]), len(hechos), varios, sum(1 for h in hechos if h["ultima_hora"] and h["de_guatemala"]),
+        leidas["x"], leidas["tiktok"], leidas["seguidores"]))
+    for f in leidas["feeds_caidos"]:
+        print("  AVISO feed caído: %s (%s)" % (f, T["feeds"][f].get("error")))
+    print("  digesto para los exploradores: %s (%d líneas)" % (os.path.relpath(os.path.join(d, "senales.txt"), RAIZ), txt.count("\n") + 1))
+    if not T["trends"] and not T["titulares"] and not xs and not videos:
+        print("[trending] ninguna fuente respondió: no hay señales", file=sys.stderr)
+        return 1
+    return 0
+
+
+# ---------- lo producido y el registro ----------
+def piezas_recientes(memdir, ahora, dias):
+    hoy = ahora.date()
+    return [x for x in AG.inventario(memdir) if x.get("fecha") and 0 <= (hoy - AG.fecha(x["fecha"])).days <= dias]
+
+
+def claves_saturadas(memdir, ahora):
+    """{clave: [slugs]} de las claves que aparecen en ≥ SATURADO_N piezas de los últimos SATURADO_DIAS días."""
+    cuenta = {}
+    for x in piezas_recientes(memdir, ahora, SATURADO_DIAS):
+        for k in x["claves"]:
+            if k not in COMUNES:
+                cuenta.setdefault(k, []).append(x["slug"])
+    return {k: v for k, v in cuenta.items() if len(set(v)) >= SATURADO_N}
+
+
+def vistas_por_pieza(memdir):
+    """{(flujo, id): {"vistas", "por_dia"}} con la última captura de cada publicación de memoria/metricas.json."""
+    out = {}
+    for p in (leer(os.path.join(memdir, "metricas.json"), {}) or {}).get("publicaciones", []):
+        pz, snaps = p.get("pieza"), p.get("snapshots") or []
+        if not pz or not snaps:
+            continue
+        s = snaps[-1]
+        v = int(s.get("views") or 0)
+        try:
+            dias = max(1, (AG.fecha(s["fecha"]) - AG.fecha(p["fecha_pub"])).days)
+        except (KeyError, TypeError, ValueError):
+            dias = 1
+        o = out.setdefault((pz["flujo"], pz["id"]), {"vistas": 0, "por_dia": 0.0})
+        o["vistas"] += v
+        o["por_dia"] += v / float(dias)
+    return out
+
+
+def tendencias_previas(reg):
+    """Todas las tendencias del registro con su corrida, de la más reciente a la más vieja."""
+    out = []
+    for c in reversed(reg.get("corridas", [])):
+        for t in c.get("tendencias", []):
+            out.append((c, t))
+    return out
+
+
+def claves_cand(c):
+    f = c.get("formato") or {}
+    return AG.claves(c.get("titulo"), c.get("id"), f.get("tema"))
+
+
+def cmd_excluir(a):
+    ahora, reg = ahora_de(a), leer(a.registro, VACIO)
+    out = ["[%s %s] %s" % (x["flujo"], x["fecha"], (x["tema"] or x["slug"])[:90]) for x in piezas_recientes(a.memoria, ahora, DIAS_PRODUCIDO)]
+    vistos = set()
+    for c, t in tendencias_previas(reg):
+        dias = (ahora.date() - AG.fecha(c["fecha"])).days
+        if t["id"] in vistos:
+            continue
+        vistos.add(t["id"])
+        if t["estado"] == "descartada" and dias <= DIAS_DESCARTADO:
+            out.append("[descartada %s] %s" % (c["fecha"], t["titulo"][:90]))
+        elif t["estado"] == "producida":
+            out.append("[producida %s] %s" % (c["fecha"], t["titulo"][:90]))
+        elif t["estado"] == "propuesta" and dias <= DIAS_SIGUE:
+            out.append("[propuesta %s · vuelve solo si sigue viva o trae algo nuevo] %s" % (c["fecha"], t["titulo"][:90]))
+    for k, slugs in sorted(claves_saturadas(a.memoria, ahora).items()):
+        out.append("[saturado en el feed · %d piezas en %d días] «%s»: %s" % (len(set(slugs)), SATURADO_DIAS, k, ", ".join(sorted(set(slugs))[:4])))
+    if a.dir:
+        os.makedirs(os.path.abspath(a.dir), exist_ok=True)
+        with open(os.path.join(os.path.abspath(a.dir), "excluir.txt"), "w", encoding="utf-8") as fh:
+            fh.write("NO PROPONGAS (ya producido, ya producido desde una tendencia o descartado); lo [propuesta] vuelve solo si sigue vivo o trae "
+                     "algo nuevo; lo [saturado en el feed] resta puntos:\n" + "\n".join(out) + "\n")
+        print("[trending] excluir · %d línea(s) → %s" % (len(out), os.path.relpath(os.path.join(os.path.abspath(a.dir), "excluir.txt"), RAIZ)))
+        return 0
+    print(json.dumps(out, ensure_ascii=False, indent=1))
+    return 0
+
+
+# ---------- candidatos: gates y puntuación ----------
+def tipos_express():
+    tipos = set()
+    for p in glob.glob(os.path.join(PLANTILLAS_EXPRESS, "*.json")):
+        try:
+            P = leer(p) or {}
+        except ValueError:
+            continue
+        if P.get("admitida"):
+            tipos |= set(P.get("tipos") or [P.get("tipo")])
+    return {t for t in tipos if t}
+
+
+def validar_candidato(c):
+    """TR1: lo que le falta a un candidato para poder puntuarlo (lista vacía = válido)."""
+    F = []
+    if not isinstance(c, dict):
+        return ["no es un objeto"]
+    if not RE_ID.match(str(c.get("id") or "")):
+        F.append("id no es un slug")
+    for k, n in (("titulo", 8), ("que_pasa", 20), ("angulo", 12), ("gancho", 8)):
+        if len(str(c.get(k) or "").strip()) < n:
+            F.append("%s vacío o muy corto" % k)
+    if not momento(c.get("cuando")):
+        F.append("cuando no es AAAA-MM-DD[THH:MM]")
+    if c.get("frente") not in FRENTES:
+        F.append("frente ∉ %s" % "|".join(FRENTES))
+    f = c.get("formato") if isinstance(c.get("formato"), dict) else {}
+    if f.get("flujo") not in FLUJOS:
+        F.append("formato.flujo ∉ %s" % "|".join(FLUJOS))
+    if len(str(f.get("tema") or "").strip()) < 6:
+        F.append("formato.tema vacío (lo que se le pasa al comando)")
+    if not isinstance(c.get("vida_h"), (int, float)) or isinstance(c.get("vida_h"), bool) or c.get("vida_h") <= 0:
+        F.append("vida_h no es un número de horas > 0")
+    p, r = c.get("puntaje") if isinstance(c.get("puntaje"), dict) else {}, c.get("razones") if isinstance(c.get("razones"), dict) else {}
+    for k in DEL_EXPLORADOR:
+        if not isinstance(p.get(k), int) or isinstance(p.get(k), bool) or not 1 <= p[k] <= 5:
+            F.append("puntaje.%s no es un entero de 1 a 5" % k)
+        if len(str(r.get(k) or "").strip()) < 8:
+            F.append("razones.%s vacía: cada subpuntaje dice por qué" % k)
+    fu = [x for x in (c.get("fuentes") or []) if isinstance(x, dict)]
+    if not any(re.match(r"https?://", str(x.get("url") or "")) and len(str(x.get("cita") or "").strip()) >= 10 for x in fu):
+        F.append("ninguna fuente con url y cita (≥ 10 caracteres)")
+    if not isinstance(c.get("senales", []), list):
+        F.append("senales no es una lista de ids")
+    return F
+
+
+def fuentes_que_cuentan(c, ahora):
+    """Las fuentes DEL HECHO: url de un medio (no de news.google.com), cita y fecha de los últimos FUENTE_MAX_DIAS días.
+    Una nota más vieja o sin fecha es un antecedente: sirve al video, no confirma lo de hoy. → [(clase, grupo, dominio)]"""
+    out = []
+    for x in c.get("fuentes") or []:
+        url = str((x or {}).get("url") or "")
+        dom, f = FW.dominio(url), momento((x or {}).get("fecha"))
+        if not re.match(r"https?://", url) or dom.endswith("google.com") or len(str(x.get("cita") or "").strip()) < 10:
+            continue
+        if not f or not (-36 <= horas_entre(f, ahora) <= FUENTE_MAX_DIAS * 24):
+            continue
+        cls, grupo = FW.clasificar(url)
+        out.append((cls, grupo, dom))
+    return out
+
+
+def verificable(c, ahora):
+    fs = fuentes_que_cuentan(c, ahora)
+    grupos = {g for cls, g, _ in fs if cls == "medio"}
+    otros = {d for cls, _, d in fs if cls is None}
+    if any(cls == "oficial" for cls, _, _ in fs) or len(grupos) >= 2:
+        return 5
+    if len(grupos) == 1:
+        return 3 if otros else 2
+    return 1
+
+
+def senales_validas(c, S):
+    """Los ids de `senales` que existen y de verdad casan con el candidato, y los que se quitan (con su motivo)."""
+    por_id = {x["id"]: x for k in ("terminos", "hechos", "videos") for x in (S or {}).get(k, [])}
+    texto = " ".join(str(c.get(k) or "") for k in ("titulo", "que_pasa", "angulo")) + " " + str((c.get("formato") or {}).get("tema") or "")
+    ks, urls = AG.claves(texto), {str(x.get("url") or "") for x in c.get("fuentes") or [] if isinstance(x, dict)}
+    buenas, quitadas = [], []
+    for sid in dict.fromkeys(str(s) for s in c.get("senales") or []):
+        x = por_id.get(sid)
+        if not x:
+            quitadas.append("%s no existe en senales.json" % sid)
+        elif sid[0] in "gx" and not casa_termino(x["termino"], texto):
+            quitadas.append("%s «%s» no casa con el candidato" % (sid, x["termino"]))
+        elif sid[0] == "h" and not (len(ks & set(x["claves"])) >= 2 or urls & {e["url"] for e in x["enlaces"]}):
+            quitadas.append("%s no casa con el candidato" % sid)
+        elif sid[0] == "t" and len(ks & AG.claves(x["texto"])) < 2:
+            quitadas.append("%s no casa con el candidato" % sid)
+        else:
+            buenas.append(sid)
+    return buenas, quitadas, por_id
+
+
+def tendencia(c, buenas, por_id, ahora):
+    """La parte «tendencia» (1–5) y de dónde sale cada punto."""
+    v, donde = 1, []
+    g = [por_id[s] for s in buenas if s[0] == "g"]
+    if g:
+        v += 2
+        donde.append("Google Trends «%s»%s" % (g[0]["termino"], " (%s)" % g[0]["trafico"] if g[0].get("trafico") else ""))
+    x = [por_id[s] for s in buenas if s[0] == "x"]
+    if any(t["de_guatemala"] for t in x):
+        t = next(t for t in x if t["de_guatemala"])
+        v += 2
+        donde.append("X «%s» (tendencia en Guatemala%s)" % (t["termino"], ", %s publicaciones" % format(t["publicaciones"], ",") if t.get("publicaciones") else ""))
+    elif x:
+        v += 1
+        donde.append("X «%s» (%s)" % (x[0]["termino"], x[0]["linea"] or "tendencia"))
+    hs = [por_id[s] for s in buenas if s[0] == "h"]
+    propias = fuentes_que_cuentan(c, ahora)
+    grupos = max([len(h["grupos"]) for h in hs] + [len({gr for cls, gr, _ in propias if cls})])
+    dominios = max([len(h["dominios"]) for h in hs] + [len({d for _, _, d in propias})])
+    if grupos >= 3:
+        v += 2
+        donde.append("%d grupos de medios en %d h" % (grupos, TITULAR_MAX_H))
+    elif grupos == 2 or dominios >= 4:
+        v += 1
+        donde.append("%d grupos de medios (%d dominios)" % (grupos, dominios))
+    t = [por_id[s] for s in buenas if s[0] == "t" and por_id[s]["horas"] <= TIKTOK_PUNTUA_H and por_id[s]["likes"] >= TIKTOK_LIKES]
+    if t:
+        v += 1
+        donde.append("TikTok: %s «me gusta» en %g h" % (format(t[0]["likes"], ","), t[0]["horas"]))
+    return min(5, v), donde, any(h["ultima_hora"] for h in hs)
+
+
+def minutos_de(flujo, med):
+    formato = FLUJOS[flujo][1]
+    return (med.get(formato) or {}).get("minutos", (EXPRESS_MIN, ""))[0] if formato else EXPRESS_MIN
+
+
+def ventana(c, med):
+    veces = c["vida_h"] * 60.0 / max(1, minutos_de(c["formato"]["flujo"], med))
+    return next((p for n, p in VENTANA if veces >= n), 1)
+
+
+def total(partes, saturado):
+    return max(0, int(round(sum((partes[k] - 1) / 4.0 * w for k, w in PESOS.items()))) - (PENA_SATURADO if saturado else 0))
+
+
+def puntuar(c, S, med, sat, ahora):
+    buenas, quitadas, por_id = senales_validas(c, S)
+    tv, donde, ultima = tendencia(c, buenas, por_id, ahora)
+    partes = {"tendencia": tv, "verificable": verificable(c, ahora), "ventana": ventana(c, med)}
+    partes.update({k: c["puntaje"][k] for k in DEL_EXPLORADOR})
+    saturado = sorted(k for k in claves_cand(c) if k in sat)
+    avisos = []
+    if ultima:
+        avisos.append("ÚLTIMA HORA")
+    if c.get("sensible"):
+        avisos.append("⚠ sensible: %s" % (str(c.get("nota") or "víctimas o un caso abierto: sin morbo y sin culpar sin sentencia")[:140]))
+    if partes["verificable"] <= 3:
+        viejas = len([x for x in c.get("fuentes") or [] if isinstance(x, dict)]) - len(fuentes_que_cuentan(c, ahora))
+        avisos.append("por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho%s" % (
+            " (%d fuente(s) son antecedentes de hace más de %d días o no traen fecha)" % (viejas, FUENTE_MAX_DIAS) if viejas else ""))
+    if partes["ventana"] <= 2:
+        avisos.append("se vence en ~%g h y el formato tarda ~%d min" % (c["vida_h"], minutos_de(c["formato"]["flujo"], med)))
+    if saturado:
+        avisos.append("tema saturado en tu feed (%s: %s) · −%d" % (", ".join(saturado), ", ".join(sorted(set(sat[saturado[0]]))[:3]), PENA_SATURADO))
+    avisos += c.get("_avisos", []) + ["señal quitada: %s" % q for q in quitadas]
+    c.update({"senales": buenas, "partes": partes, "viral": total(partes, saturado), "donde": donde, "avisos": avisos, "saturado": bool(saturado)})
+    return c
+
+
+def gates(c, ahora, S, producidos, reg, express_ok):
+    """TR2, TR4, TR5 y TR6 → (motivo del descarte | None, pieza que ya lo cubre | None). Puede cambiar express → express_historia."""
+    f, cuando = c["formato"], momento(c["cuando"])
+    edad_h = horas_entre(cuando, ahora)
+    buenas, _, _ = senales_validas(c, S)
+    if edad_h > HECHO_MAX_DIAS * 24 and not buenas:
+        return "TR2 el hecho es del %s (más de %d días) y no casa con ninguna señal viva" % (c["cuando"][:10], HECHO_MAX_DIAS), None
+    if edad_h < -24:
+        return "TR2 `cuando` está en el futuro (%s)" % c["cuando"], None
+    ang = c.get("angulo_gt") if isinstance(c.get("angulo_gt"), dict) else {}
+    if c.get("de_guatemala") is not True and not (len(str(ang.get("texto") or "").strip()) >= 12 and re.match(r"https?://", str(ang.get("url") or ""))):
+        return "TR4 no es de Guatemala y no trae angulo_gt con su fuente", None
+    ks = claves_cand(c)
+    for x in producidos:
+        if AG.parecido(ks, set(x["claves"])) >= AG.UMBRAL_TEMA:
+            if f["flujo"].startswith("express") and edad_h <= EXPRESS_MAX_H:   # un hecho de hoy no repite una pieza de antes
+                c.setdefault("_avisos", []).append("en tu canal ya está %s (%s): puede valer volver a subirlo junto a este" % (x["slug"], x["fecha"]))
+                break
+            return "TR5 ya producido: %s (%s)" % (x["slug"], x["fecha"]), x
+    for corrida, t in tendencias_previas(reg):
+        dias = (ahora.date() - AG.fecha(corrida["fecha"])).days
+        igual = t["id"] == c["id"] or AG.parecido(ks, AG.claves(t["titulo"], t["id"])) >= AG.UMBRAL_TEMA
+        if igual and t["estado"] == "producida":
+            return "TR5 ya producida desde una tendencia (%s)" % (t.get("pieza") or corrida["fecha"]), None
+        if igual and t["estado"] == "descartada" and dias <= DIAS_DESCARTADO:
+            return "TR5 la descartaste el %s%s" % (corrida["fecha"], ": %s" % t["nota"] if t.get("nota") else ""), None
+    if f["flujo"] == "express" and str(f.get("tipo") or "") not in express_ok:
+        c.setdefault("_cambios", []).append("express sin plantilla admitida para «%s» → /noticia-express-historia" % (f.get("tipo") or "sin tipo"))
+        f["flujo"] = "express_historia"
+    if f["flujo"].startswith("express") and edad_h > EXPRESS_MAX_H:
+        return "TR6 %s con un hecho de hace %d h (máximo %d): proponlo como video3d o historia" % (f["flujo"], edad_h, EXPRESS_MAX_H), None
+    if f["flujo"] == "historia" and not (str(f.get("protagonista") or "").strip() and re.match(r"https?://", str(f.get("foto_url") or ""))):
+        return "TR6 historia sin protagonista o sin foto candidata (foto_url)", None
+    if f["flujo"] in ("video3d", "relieve") and len(str(f.get("idea_visual") or "").strip()) < 15:
+        return "TR6 %s sin idea_visual (qué se ve moverse)" % f["flujo"], None
+    if f["flujo"] == "video3d" and f.get("criterio") not in ("lugar", "mecanismo"):
+        return "TR6 video3d sin criterio (lugar | mecanismo)", None
+    return None, None
+
+
+def sigue_desde(c, reg, ahora):
+    """Día N de una tendencia propuesta en los últimos DIAS_SIGUE días que vuelve a salir (None si es nueva)."""
+    ks, primera = claves_cand(c), None
+    for corrida, t in tendencias_previas(reg):
+        dias = (ahora.date() - AG.fecha(corrida["fecha"])).days
+        if 1 <= dias <= DIAS_SIGUE and t["estado"] == "propuesta" and (t["id"] == c["id"] or AG.parecido(ks, AG.claves(t["titulo"], t["id"])) >= AG.UMBRAL_TEMA):
+            primera = max(primera or 0, dias)
+    return primera + 1 if primera else None
+
+
+def parecido_en_canal(c, inv, vistas):
+    ks, out = claves_cand(c), []
+    for x in inv:
+        v = vistas.get((x["flujo"], x["id"]))
+        if v and AG.parecido(ks, set(x["claves"])) >= 0.5 and len(ks & set(x["claves"])) >= 1:
+            out.append({"slug": x["slug"], "flujo": x["flujo"], "vistas": v["vistas"], "por_dia": int(round(v["por_dia"]))})
+    return sorted(out, key=lambda o: -o["vistas"])[:2]
+
+
+def comando_de(c):
+    return "%s %s" % (FLUJOS[c["formato"]["flujo"]][0], re.sub(r"\s+", " ", str(c["formato"]["tema"])).strip())
+
+
+def resumen(c, corrida_fecha):
+    f = c["formato"]
+    return {"id": c["id"], "titulo": c["titulo"].strip(), "frente": c["frente"], "que_pasa": c["que_pasa"].strip(), "cuando": c["cuando"],
+            "angulo": c["angulo"].strip(), "gancho": c["gancho"].strip(),
+            "formato": {k: f[k] for k in ("flujo", "tema", "razon", "idea_visual", "criterio", "protagonista", "foto_url", "tipo") if f.get(k)},
+            "comando": comando_de(c), "viral": c["viral"], "partes": c["partes"], "razones": {k: str(c["razones"][k])[:160] for k in DEL_EXPLORADOR},
+            "donde": c["donde"], "avisos": c["avisos"] + c.get("_cambios", []), "senales": c["senales"], "vida_h": c["vida_h"],
+            "fuentes": [{"medio": str(x.get("medio") or FW.dominio(str(x.get("url") or ""))), "url": x["url"], "fecha": str(x.get("fecha") or "")[:16]}
+                        for x in c["fuentes"] if isinstance(x, dict) and re.match(r"https?://", str(x.get("url") or ""))][:5],
+            "en_canal": c.get("en_canal", []), "sigue": c.get("sigue"), "estado": "propuesta", "pieza": None, "nota": None, "fecha": corrida_fecha}
+
+
+def imprimir(corrida, n):
+    L = ["[trending] %s %s · %d opción(es) · la puntuación ordena opciones, no predice vistas (python3 scripts/trending.py calibrar)" % (
+        corrida["fecha"], corrida["hora"], min(n, len(corrida["tendencias"])))]
+    fl = corrida.get("fuentes_leidas") or {}
+    if fl:
+        L.append("  leído: Google Trends %s · %s titulares · X %s · TikTok %s · seguidores %s%s" % (
+            fl.get("google_trends", "—"), fl.get("titulares", "—"), fl.get("x", "—"), fl.get("tiktok", "—"), fl.get("seguidores", "—"),
+            " · feeds caídos: %s" % ", ".join(fl["feeds_caidos"]) if fl.get("feeds_caidos") else ""))
+    for i, t in enumerate(corrida["tendencias"][:n], 1):
+        p = t["partes"]
+        L += ["", "%d. [%d] %s%s%s" % (i, t["viral"], t["titulo"], " · sigue · día %d" % t["sigue"] if t.get("sigue") else "", "" if t["estado"] == "propuesta" else " · %s" % t["estado"]),
+              "   comando: %s" % t["comando"],
+              "   qué pasa: %s (%s)" % (t["que_pasa"], t["cuando"].replace("T", " ")),
+              "   ángulo: %s" % t["angulo"],
+              "   gancho de trabajo: %s" % t["gancho"],
+              "   tendencia: %s" % ("; ".join(t["donde"]) or "sin señal propia: solo las fuentes del explorador"),
+              "   puntaje: tendencia %d/5 · compartible %d/5 (%s) · sujeto %d/5 (%s) · encaje %d/5 (%s) · verificable %d/5 · ventana %d/5" % (
+                  p["tendencia"], p["compartible"], t["razones"]["compartible"], p["sujeto"], t["razones"]["sujeto"], p["encaje"], t["razones"]["encaje"],
+                  p["verificable"], p["ventana"])]
+        if t["avisos"]:
+            L.append("   avisos: %s" % " · ".join(t["avisos"]))
+        if t.get("en_canal"):
+            L.append("   en tu canal: %s" % " · ".join("%s (%s) %s vistas" % (o["slug"], o["flujo"], format(o["vistas"], ",")) for o in t["en_canal"]))
+        L.append("   fuentes: %s" % " · ".join("%s%s %s" % (x["medio"], " (%s)" % x["fecha"][:10] if x["fecha"] else "", x["url"]) for x in t["fuentes"][:3]))
+    if corrida.get("ya_lo_tienes"):
+        L += ["", "Ya lo tienes (está en tendencia y ya lo produjiste: puede valer volver a subirlo):"]
+        L += ["  · %s → %s (%s, %s)%s" % (y["titulo"], y["slug"], y["flujo"], y["fecha"], " · %s vistas" % format(y["vistas"], ",") if y.get("vistas") else "") for y in corrida["ya_lo_tienes"]]
+    if corrida.get("descartadas"):
+        L += ["", "Descartadas:"] + ["  · %s: %s" % (d["titulo"] or d["id"], d["motivo"]) for d in corrida["descartadas"]]
+    print("\n".join(L))
+
+
+def cmd_importar(a):
+    d = os.path.abspath(a.dir)
+    archivos = sorted(glob.glob(os.path.join(d, "tendencias_*.json")))
+    if not archivos:
+        print("[trending] no hay tendencias_*.json en %s" % a.dir, file=sys.stderr)
+        return 2
+    S = leer(os.path.join(d, "senales.json"), {}) or {}
+    ahora = momento(S.get("ahora")) if S.get("ahora") and not a.ahora else ahora_de(a)
+    reg = leer(a.registro) or json.loads(json.dumps(VACIO))
+    inv, vistas, med = AG.inventario(a.memoria), vistas_por_pieza(a.memoria), AG.medidas(a.memoria)
+    producidos = piezas_recientes(a.memoria, ahora, DIAS_PRODUCIDO)
+    sat, express_ok = claves_saturadas(a.memoria, ahora), tipos_express()
+    m = re.match(r"(\d{4}-\d{2}-\d{2})-(\d{2})(\d{2})\d{2}$", os.path.basename(d))
+    cid = "%s-%s%s" % (m.group(1), m.group(2), m.group(3)) if m else ahora.strftime("%Y-%m-%d-%H%M")
+    reg["corridas"] = [c for c in reg["corridas"] if c["id"] != cid]   # importar dos veces la misma carpeta reemplaza la corrida
+    buenos, descartadas, ya = [], [], []
+    for p in archivos:
+        try:
+            lote = leer(p)
+        except ValueError as e:
+            descartadas.append({"id": os.path.basename(p), "titulo": "", "motivo": "TR1 el archivo no es JSON: %s" % e})
+            continue
+        for c in (lote or {}).get("tendencias", []):
+            if isinstance(c, dict) and not c.get("frente") and (lote or {}).get("frente") in FRENTES:
+                c["frente"] = lote["frente"]
+            F = validar_candidato(c)
+            if F:
+                descartadas.append({"id": str((c or {}).get("id") if isinstance(c, dict) else "?"), "titulo": str((c or {}).get("titulo") or "") if isinstance(c, dict) else "",
+                                    "motivo": "TR1 " + "; ".join(F[:4])})
+                continue
+            motivo, pieza = gates(c, ahora, S, producidos, reg, express_ok)
+            if pieza:
+                v = vistas.get((pieza["flujo"], pieza["id"]))
+                ya.append({"titulo": c["titulo"], "slug": pieza["slug"], "flujo": pieza["flujo"], "fecha": pieza["fecha"], "vistas": v["vistas"] if v else None})
+            elif motivo:
+                descartadas.append({"id": c["id"], "titulo": c["titulo"], "motivo": motivo})
+            else:
+                buenos.append(puntuar(c, S, med, sat, ahora))
+    orden = lambda c: (-c["viral"], -c["partes"]["tendencia"], -c["partes"]["verificable"], c["id"])   # noqa: E731
+    unicos = []
+    for c in sorted(buenos, key=orden):
+        igual = next((u for u in unicos if u["id"] == c["id"] or AG.parecido(claves_cand(u), claves_cand(c)) >= AG.UMBRAL_TEMA), None)
+        if not igual:
+            unicos.append(c)
+            continue
+        urls = {x.get("url") for x in igual["fuentes"]}
+        igual["fuentes"] += [x for x in c["fuentes"] if isinstance(x, dict) and x.get("url") not in urls]
+        igual["senales"] = list(dict.fromkeys(igual["senales"] + c["senales"]))
+        puntuar(igual, S, med, sat, ahora)   # con las fuentes y las señales de los dos puede subir
+        descartadas.append({"id": c["id"], "titulo": c["titulo"], "motivo": "repetida entre exploradores: queda «%s» (%s)" % (igual["titulo"][:60], igual["frente"])})
+    unicos.sort(key=orden)
+    for c in unicos:
+        c["en_canal"], c["sigue"] = parecido_en_canal(c, inv, vistas), sigue_desde(c, reg, ahora)
+    corrida = {"id": cid, "fecha": ahora.strftime("%Y-%m-%d"), "hora": ahora.strftime("%H:%M"), "fuentes_leidas": S.get("fuentes_leidas") or {},
+               "tendencias": [resumen(c, ahora.strftime("%Y-%m-%d")) for c in unicos[:GUARDADAS]], "ya_lo_tienes": ya, "descartadas": descartadas}
+    for i, t in enumerate(corrida["tendencias"], 1):
+        t["puesto"] = i
+    reg["corridas"].append(corrida)
+    reg["corridas"].sort(key=lambda c: c["id"])
+    F = validar(reg)
+    if F:
+        print("\n".join("FALLA %s" % x for x in F), file=sys.stderr)
+        return 1
+    if not a.dry_run:
+        escribir(a.registro, reg)
+    imprimir(corrida, a.top)
+    if not corrida["tendencias"]:
+        print("[trending] ningún candidato pasó TR1–TR6", file=sys.stderr)
+        return 1
+    return 0
+
+
+# ---------- registro: top, marcar, calibrar, --check ----------
+def validar(reg):
+    F = []
+    if not isinstance(reg, dict) or not isinstance(reg.get("corridas"), list):
+        return ["TR1 el registro no tiene `corridas`"]
+    ids = set()
+    for c in reg["corridas"]:
+        cid = str(c.get("id") or "?")
+        if cid in ids:
+            F.append("TR1 corrida repetida %s" % cid)
+        ids.add(cid)
+        if not momento(c.get("fecha")) or not re.fullmatch(r"\d{2}:\d{2}", str(c.get("hora") or "")):
+            F.append("TR1 corrida %s: fecha u hora inválida" % cid)
+        vistos = set()
+        for t in c.get("tendencias") or []:
+            tid = "%s/%s" % (cid, t.get("id"))
+            if not RE_ID.match(str(t.get("id") or "")) or t.get("id") in vistos:
+                F.append("TR1 %s: id inválido o repetido en la corrida" % tid)
+            vistos.add(t.get("id"))
+            if not isinstance(t.get("viral"), int) or isinstance(t.get("viral"), bool) or not 0 <= t["viral"] <= 100:
+                F.append("TR1 %s: viral no es un entero de 0 a 100" % tid)
+            if (t.get("formato") or {}).get("flujo") not in FLUJOS or not str(t.get("comando") or "").startswith("/"):
+                F.append("TR1 %s: formato.flujo o comando inválido" % tid)
+            if t.get("estado") not in ESTADOS:
+                F.append("TR1 %s: estado ∉ %s" % (tid, "|".join(ESTADOS)))
+            if t.get("estado") == "producida" and not t.get("pieza"):
+                F.append("TR1 %s: producida sin pieza" % tid)
+            p = t.get("partes") or {}
+            if set(p) != set(PESOS) or any(not isinstance(v, int) or not 1 <= v <= 5 for v in p.values()):
+                F.append("TR1 %s: partes no trae las seis de PESOS de 1 a 5" % tid)
+            elif isinstance(t.get("viral"), int) and t["viral"] not in (total(p, False), total(p, True)):
+                F.append("TR1 %s: viral %s no sale de sus partes (%d, o %d si está saturado)" % (tid, t["viral"], total(p, False), total(p, True)))
+    return F
+
+
+def cmd_top(a):
+    reg = leer(a.registro, VACIO)
+    cs = [c for c in reg.get("corridas", []) if not a.fecha or c["fecha"] == a.fecha]
+    if not cs:
+        print("[trending] no hay corridas%s: corre /trending" % (" del %s" % a.fecha if a.fecha else ""))
+        return 1
+    imprimir(cs[-1], a.n)
+    return 0
+
+
+def cmd_marcar(a):
+    reg = leer(a.registro, VACIO)
+    hit = next(((c, t) for c, t in tendencias_previas(reg) if t["id"] == a.id), None)
+    if not hit:
+        print("[trending] no hay ninguna tendencia con id %s" % a.id, file=sys.stderr)
+        return 1
+    if a.estado == "producida" and not a.pieza:
+        print("[trending] producida exige --pieza <ruta de la entrega>", file=sys.stderr)
+        return 2
+    c, t = hit
+    t["estado"], t["pieza"], t["nota"] = a.estado, a.pieza or t.get("pieza"), a.nota or t.get("nota")
+    if not a.dry_run:
+        escribir(a.registro, reg)
+    print("%s → %s%s · %s (corrida %s)" % (t["id"], t["estado"], " (%s)" % t["pieza"] if t.get("pieza") else "", t["titulo"][:70], c["id"]))
+    return 0
+
+
+def rangos(v):
+    orden = sorted(range(len(v)), key=lambda i: v[i])
+    r, i = [0.0] * len(v), 0
+    while i < len(orden):
+        j = i
+        while j + 1 < len(orden) and v[orden[j + 1]] == v[orden[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            r[orden[k]] = (i + j) / 2.0 + 1
+        i = j + 1
+    return r
+
+
+def spearman(x, y):
+    rx, ry = rangos(x), rangos(y)
+    mx, my = sum(rx) / len(rx), sum(ry) / len(ry)
+    num = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
+    den = math.sqrt(sum((a - mx) ** 2 for a in rx) * sum((b - my) ** 2 for b in ry))
+    return num / den if den else 0.0
+
+
+def cmd_calibrar(a):
+    reg, inv, vistas = leer(a.registro, VACIO), AG.inventario(a.memoria), vistas_por_pieza(a.memoria)
+    por_ruta = {str(x["ruta"]).rstrip("/"): x for x in inv if x.get("ruta")}
+    filas, sin_medir, posibles, vistos = [], [], [], set()
+    for c, t in tendencias_previas(reg):
+        if t["id"] in vistos:
+            continue
+        vistos.add(t["id"])
+        if t["estado"] == "producida":
+            x = por_ruta.get(str(t.get("pieza") or "").rstrip("/"))
+            v = vistas.get((x["flujo"], x["id"])) if x else None
+            (filas if v else sin_medir).append((t, v))
+        elif t["estado"] == "propuesta":
+            ks = AG.claves(t["titulo"], t["id"])
+            x = next((x for x in inv if x.get("fecha") and 0 <= (AG.fecha(x["fecha"]) - AG.fecha(c["fecha"])).days <= 10
+                      and AG.parecido(ks, set(x["claves"])) >= AG.UMBRAL_TEMA), None)
+            if x:
+                posibles.append((t, x))
+    print("[trending] calibrar · %d tendencia(s) producida(s) con vistas medidas" % len(filas))
+    for t, v in sorted(filas, key=lambda f: -f[0]["viral"]):
+        print("  [%3d] %-46s %9s vistas · %7s por día · %s" % (t["viral"], t["titulo"][:46], format(v["vistas"], ","), format(int(round(v["por_dia"])), ","), t["pieza"]))
+    for t, _ in sin_medir:
+        print("  [%3d] %s · sin métricas todavía (corre /analyze-improve)" % (t["viral"], t["titulo"][:60]))
+    for t, x in posibles:
+        print("  posible: «%s» se parece a %s (%s): python3 scripts/trending.py marcar %s --estado producida --pieza %s" % (t["titulo"][:50], x["slug"], x["fecha"], t["id"], x["ruta"]))
+    if len(filas) >= 3:
+        r = spearman([t["viral"] for t, _ in filas], [v["por_dia"] for _, v in filas])
+        print("  correlación de rangos entre la puntuación y las vistas por día: %+.2f (n = %d)%s" % (r, len(filas), "" if len(filas) >= 8 else " · con pocos videos todavía es una pista"))
+    else:
+        print("  n = %d (< 3): todavía es una hipótesis que la puntuación ordene bien; hace falta producir desde una tendencia y marcarla" % len(filas))
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], epilog=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--check", action="store_true", help="TR1 sobre el registro")
+    ap.add_argument("--registro", default=REGISTRO, help="otro trending.json (pruebas)")
+    ap.add_argument("--memoria", default=MEMORIA, help="otra carpeta de memoria (pruebas)")
+    ap.add_argument("--ahora", help="AAAA-MM-DDTHH:MM (hora de Guatemala; por defecto, ahora)")
+    ap.add_argument("--dry-run", action="store_true")
+    sub = ap.add_subparsers(dest="cmd")
+    s = sub.add_parser("senales", help="baja los feeds, funde las capturas de Chrome y escribe senales.json y senales.txt")
+    s.add_argument("--dir", required=True)
+    s.add_argument("--fundir", action="store_true", help="no vuelve a bajar: solo funde las capturas")
+    s.add_argument("--refrescar", action="store_true", help="vuelve a bajar aunque ya haya titulares.json")
+    s.add_argument("--feeds-dir", help="lee <id>.xml de esta carpeta en vez de bajar (pruebas)")
+    s = sub.add_parser("excluir", help="lo producido, lo descartado y lo ya propuesto, para los exploradores")
+    s.add_argument("--dir", help="en vez de imprimir el JSON, escribe DIR/excluir.txt (lo que leen los exploradores)")
+    s = sub.add_parser("importar", help="valida, puntúa, ordena y registra los candidatos de DIR")
+    s.add_argument("dir")
+    s.add_argument("--top", type=int, default=5)
+    s = sub.add_parser("top", help="la última corrida")
+    s.add_argument("--fecha")
+    s.add_argument("--n", type=int, default=5)
+    s = sub.add_parser("marcar", help="cambia el estado de una tendencia")
+    s.add_argument("id")
+    s.add_argument("--estado", required=True, choices=("producida", "descartada", "propuesta"))
+    s.add_argument("--pieza")
+    s.add_argument("--nota")
+    sub.add_parser("calibrar", help="puntuación frente a vistas por día de lo producido")
+    a = ap.parse_args()
+    if a.check:
+        F = validar(leer(a.registro, VACIO))
+        print("\n".join("FALLA %s" % x for x in F) if F else "[trending] registro ok")
+        return 1 if F else 0
+    if not a.cmd:
+        ap.print_usage()
+        return 2
+    return {"senales": cmd_senales, "excluir": cmd_excluir, "importar": cmd_importar, "top": cmd_top, "marcar": cmd_marcar, "calibrar": cmd_calibrar}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -99,3 +99,64 @@ fecha no es exacta, `nota` empieza por «fecha estimada». No repitas entradas
 del calendario actual (`python3 scripts/calendario.py --proximas 365` lo lista).
 Escribe `{"entradas": [...]}` en el archivo que indica la directiva
 (`sesiones/_ideas/<fecha-hora>/calendario_<ambito>.json`) y devuelve lo mismo.
+
+## Modo tendencias (`/trending`)
+
+Propones **videos que salen de lo que está en tendencia hoy** en Guatemala, no temas para hilos. La guía del flujo es
+`referencias/flujo-trending.md`; aquí está todo lo que necesitas. Tu directiva trae tu **frente** (`poder`, `calle`,
+`territorio` o `enfoque`) y la carpeta de la corrida.
+
+1. **Lee el digesto** `<dir>/senales.txt` (Google Trends, X, la prensa agrupada por hecho, TikTok). Son pistas, no
+   hechos. Quédate con las de tu frente; si una señal fuerte no es de nadie, tómala.
+2. **Confirma el hecho** de cada candidato: qué pasó, cuándo y quién lo dice. Presupuesto: ≤ 6 búsquedas y ≤ 5 fetch
+   en total. Cada fuente lleva la **url del medio** (nunca la de `news.google.com`), su fecha y una cita literal de
+   ≤ 160 caracteres de lo que viste en esa url. Busca **1 fuente oficial o 2 medios de grupos distintos** (Prensa Libre
+   y Guatevisión son el mismo grupo); con un solo medio el candidato sale «por confirmar». **Solo confirman las notas
+   sobre el hecho** (con su `fecha`, de los últimos 7 días): una nota de fondo de hace meses es un antecedente.
+3. **Alcance** (usuario, 2026-12-14): Guatemala. Lo de fuera entra solo con un ángulo guatemalteco que se pueda
+   verificar (`de_guatemala: false` y `angulo_gt` con su texto y su url); sin eso, no lo propongas.
+4. **La tendencia es el gancho; el video contesta la pregunta que deja abierta.** `angulo` es esa pregunta («¿qué
+   decidió hoy la corte y qué cambia?»), no el titular. Un tema, un video: nunca un resumen de varias noticias.
+5. **Formato** (`formato.flujo`) y lo que exige cada uno:
+   - `video3d`: el lugar o el mecanismo se entienden viéndolos moverse → `idea_visual` (qué se ve) y `criterio`
+     (`lugar` o `mecanismo`).
+   - `relieve`: un indicador por departamento o municipio → `idea_visual`.
+   - `historia`: una persona, un equipo o un caso con cara y arco → `protagonista` y `foto_url` (una foto candidata).
+   - `explica`: una regla o un proceso que la noticia da por sabido.
+   - `express`: un hecho de ≤ 48 h cuyo `tipo` (`sismo`, `ley`, `crimen` o `desastre`) tiene plantilla 3D admitida; hoy
+     solo un sismo y una alerta de seguridad oficial (`crimen`). Sin plantilla, el script lo pasa a `express_historia`.
+   - `express_historia`: cualquier otro hecho de ≤ 48 h.
+   `formato.tema` es el texto que se le pasa al comando (`/video-3d <tema>`), corto y sin cifras.
+6. **No propongas** lo que trae `<dir>/excluir.txt`: `[<flujo> <fecha>]` ya se produjo, `[producida]` y `[descartada]` no
+   vuelven, `[propuesta]` solo si sigue viva o trae algo nuevo, y `[saturado en el feed]` resta puntos.
+7. **Puntaje** (enteros 1–5, cada uno con su frase en `razones`; tendencia, verificable y ventana los pone el script):
+   - `compartible`: 5 = toca donde vive mucha gente o un riesgo que le puede pasar (su zona, su ruta, un sismo, una
+     alerta); 3 = le importa a un grupo concreto; 1 = un proceso o un dato de naturaleza que nadie reenvía.
+   - `sujeto`: la escala de arriba (5 = una marca, una persona, un lugar o un caso que la gente ya busca).
+   - `encaje`: 5 = se ve moverse o tiene protagonista con foto y arco claro; 3 = hay que construir la imagen;
+     1 = es solo una declaración.
+8. `vida_h`: cuántas horas seguirá viva la tendencia (un partido de hoy, 24; un caso judicial, 72–168). `sensible:
+   true` con su `nota` si hay víctimas, menores o un caso sin sentencia. `gancho`: una frase de trabajo, sin cifras
+   por verificar.
+
+Cada candidato:
+
+```json
+{"id": "slug-sin-tildes", "titulo": "≤ 80 caracteres", "frente": "poder|calle|territorio|enfoque",
+ "que_pasa": "el hecho en una oración", "cuando": "AAAA-MM-DD[THH:MM]",
+ "de_guatemala": true, "angulo_gt": {"texto": "solo si de_guatemala es false", "url": "https://…"},
+ "senales": ["g4", "x9", "h5", "t2"],
+ "fuentes": [{"medio": "…", "url": "https://…", "fecha": "AAAA-MM-DD", "cita": "lo que viste en esa url"}],
+ "angulo": "la pregunta que contesta el video", "gancho": "frase de trabajo",
+ "formato": {"flujo": "video3d|relieve|historia|explica|express|express_historia", "tema": "lo que va tras el comando",
+             "razon": "por qué ese formato", "idea_visual": "…", "criterio": "lugar|mecanismo",
+             "protagonista": "…", "foto_url": "https://…", "tipo": "sismo|ley|crimen|desastre"},
+ "vida_h": 48, "sensible": false, "nota": "opcional",
+ "puntaje": {"compartible": 1, "sujeto": 1, "encaje": 1},
+ "razones": {"compartible": "…", "sujeto": "…", "encaje": "…"}}
+```
+
+`senales` lleva solo los ids del digesto que hablan de lo mismo: el script quita los que no casan. Escribe `{"frente":
+"<frente>", "tendencias": [...]}` (4–5 candidatos) en `<dir>/tendencias_<frente>.json` y devuelve una línea por
+candidato (id, formato y por qué ahora). Nada de lo que propongas llega a un video sin la investigación y la
+verificación de su flujo.
