@@ -763,6 +763,9 @@ def cmd_digesto(a):
     print("## Dónde mirar primero\n")
     for x in FUENTES_TIPO.get(E.get("tipo"), []):
         print("- " + x)
+    if a.para in ("investigador", "verificador") and os.path.exists(os.path.join(trabajo, "tendencia.json")):
+        import trending as _trending   # lo que /trending ya encontró: pistas que se abren con `leer` y se confirman igual
+        print("\n".join(_trending.lineas_expediente(trabajo)))
     print("\n## Reglas de una noticia de última hora (NX; usuario, 2026-11-30)\n")
     print("- Lee SIEMPRE con `python3 scripts/express.py leer <url> --trabajo %s` (baja otra vez y guarda una copia fechada); el `archivo` "
           "de cada fuente es esa copia y su `fecha` la de publicación." % rel(trabajo))

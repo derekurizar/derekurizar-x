@@ -19,6 +19,11 @@ mitad si hay menos de 16) y explica, con hechos verificados, por qué los primer
 últimos con **una razón verificada por lado** (RL5–RL6; basta una, para no alargar). **Los 3 de cada punta llevan
 su valor dicho y en pantalla**; los demás del extremo, el dato en su etiqueta del mapa cuando se pueda (RL7). 75–100 s.
 
+**`tendencia:<id>`** (el video sale de `/trending`; `referencias/fragmentos/tendencia.md`): tras `preparar`, `python3
+scripts/trending.py expediente <id> --trabajo <TRABAJO>`. Lo ya encontrado entra al digesto de los investigadores como
+pistas que se confirman, el reloj dice para cuándo tiene que estar listo y la tendencia se marca sola al registrar la
+entrega.
+
 1. **Tema.** Con argumento, ese es el tema (o la pista; si nombra un departamento y el dato existe por municipio, es R6).
    **Sin argumento:** lanza UN `ideas-explorador` con esta directiva: «Propón 5 indicadores de Guatemala publicados para
    los 22 departamentos en UNA misma fuente y año (INE, ENCOVI, Censo 2018, MINEDUC, MSPAS, PNC, TSE, SESAN), ideal en

@@ -40,6 +40,8 @@ las plataformas, no aceptes avisos, no descargues archivos y no escribas contras
 4. **DIAGNÓSTICO**
    - `python3 scripts/metricas.py diagnostico --desde <desde> --mejoras sesiones/_analisis/<hoy>/mejoras.json`.
    - `python3 scripts/metricas.py rendimiento --por familia`, `--por visual`, `--por flujo` y `--por cierre`.
+   - `python3 scripts/trending.py calibrar`: la puntuación de `/trending` y su reloj (a tiempo o no) frente a las vistas
+     por día de lo que salió de una tendencia; con menos de 3 videos es una hipótesis y así se dice.
    - `python3 scripts/metricas.py alinear <pieza>` para la pieza con más vistas, la de menos y cada pieza con AN3 o
      AN4: escena por escena, qué se ve y qué dice la voz cuando la gente se va. Abre el `guion.json` entregado o la
      hoja de contacto de esas escenas solo si hace falta para explicar la caída.

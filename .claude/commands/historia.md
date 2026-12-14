@@ -29,6 +29,11 @@ la voz y la grabación. Los comandos de producción son los mismos. Un TRABAJO c
 propio (`video/*.html` + `video_grabar.js`): no lleva Plano y sigue los pasos 3, 5, 7 y 10 en su variante «motor
 propio». Un trabajo empezado con un motor termina con ese motor.
 
+**`tendencia:<id>`** (el video sale de `/trending`; `referencias/fragmentos/tendencia.md`): tras `preparar`, `python3
+scripts/trending.py expediente <id> --trabajo <TRABAJO>`. Lo ya encontrado entra al digesto de los investigadores como
+pistas que se confirman, el reloj dice para cuándo tiene que estar listo y la tendencia se marca sola al registrar la
+entrega.
+
 1. **PREFLIGHT**
    - `make doctor` (exit 0).
    - `python3 scripts/historia.py preparar "<tema>"`: anota `TRABAJO` (la última línea: `sesiones/historia-<slug>`).

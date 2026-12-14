@@ -137,11 +137,12 @@
      ],
      "en_canal": [],
      "sigue": null,
-     "estado": "propuesta",
-     "pieza": null,
+     "estado": "producida",
+     "pieza": "videos3d/2026-12-14-luces-campero-campo-de-marte",
      "nota": null,
      "fecha": "2026-12-14",
-     "puesto": 2
+     "puesto": 2,
+     "entregada": "2026-12-14T14:54"
     },
     {
      "id": "geminidas-lluvia-de-estrellas",

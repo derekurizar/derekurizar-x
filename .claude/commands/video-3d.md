@@ -11,6 +11,11 @@ Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contra
 **Cada parada se pregunta con AskUserQuestion** (`referencias/fragmentos/preguntas.md`; usuario, 2026-12-07): el texto de
 antes solo da las rutas, lo comprobado y la recomendación; las decisiones de la parada van juntas en una llamada.
 
+**`tendencia:<id>`** (el video sale de `/trending`; `referencias/fragmentos/tendencia.md`): tras `preparar`, `python3
+scripts/trending.py expediente <id> --trabajo <TRABAJO>`. Lo ya encontrado entra al digesto de los investigadores como
+pistas que se confirman, el reloj dice para cuándo tiene que estar listo y la tendencia se marca sola al registrar la
+entrega.
+
 1. **Preflight.** `make doctor`. Decide si el tema es de 3D: **el lugar o el mecanismo se entienden mejor viéndolos
    moverse** (una falla, una ruta, un barrio; cómo se forma una cola, cómo viaja una señal). Si no, propón el flujo que sí le
    toca y no sigas.

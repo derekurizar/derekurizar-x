@@ -1122,6 +1122,7 @@ def marcar_agenda(flujo, pieza_id, ruta, tema="", slug="", parte=None, fixture=F
     ruta = str(ruta or "")
     if fixture or not ruta or os.path.isabs(ruta) or ruta.startswith("..") or ruta.replace("\\", "/").split("/")[0] == "sesiones":
         return None
+    marcar_tendencia(flujo, pieza_id, ruta, tema=tema, slug=slug)
     try:
         import agenda as _agenda
         r = _agenda.ligar_pieza(flujo, pieza_id, ruta, tema=tema, slug=slug, parte=parte)
@@ -1136,6 +1137,24 @@ def marcar_agenda(flujo, pieza_id, ruta, tema="", slug="", parte=None, fixture=F
     elif r["estado"] == "otro_formato":
         print("AVISO agenda: %s casa por tema pero su formato no es de /%s: no lo marco (python3 scripts/agenda.py tema SLOT --formato … o producido SLOT --ruta %s)"
               % (", ".join(r["espacios"]), flujo, ruta))
+    return r
+
+
+def marcar_tendencia(flujo, pieza_id, ruta, tema="", slug=""):
+    """/trending v2 (usuario, 2026-12-14): la pieza recién registrada marca `producida` la tendencia de la que salió, para
+    que `trending.py calibrar` compare la puntuación y el reloj con sus vistas. Lo escribe scripts/trending.py
+    (ligar_pieza); aquí solo se llama y se dice qué pasó. Con las guardas de marcar_agenda: nunca una maqueta."""
+    try:
+        import trending as _trending
+        r = _trending.ligar_pieza(flujo, pieza_id, ruta, tema=tema, slug=slug)
+    except Exception as e:  # noqa: BLE001  (el registro ya está escrito: /trending no lo tumba)
+        print("AVISO trending: no pude revisar ideas/trending.json (%s)" % e)
+        return None
+    if r["estado"] == "marcada":
+        print("trending: %s queda producida → %s%s" % (r["ids"][0], ruta, " · %s" % r["a_tiempo"] if r.get("a_tiempo") else ""))
+    elif r["estado"] == "ambigua":
+        print("AVISO trending: %d tendencias casan con esta pieza (%s): no marco ninguna; elige una: python3 scripts/trending.py marcar ID --estado producida --pieza %s"
+              % (len(r["ids"]), ", ".join(r["ids"]), ruta))
     return r
 
 

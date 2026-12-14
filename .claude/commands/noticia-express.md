@@ -12,6 +12,11 @@ Guía completa: `referencias/flujo-express.md` (léela antes de empezar). Es el 
 (`referencias/flujo-video3d.md`); lo propio vive en `scripts/express.py` (gates NX1–NX10). **Cada minuto cuenta**: no
 abras caminos que la guía no pide.
 
+**`tendencia:<id>`** (el video sale de `/trending`; `referencias/fragmentos/tendencia.md`): tras `preparar`, `python3
+scripts/trending.py expediente <id> --trabajo <TRABAJO>`. Lo ya encontrado entra al digesto de los investigadores como
+pistas que se confirman, el reloj dice para cuándo tiene que estar listo y la tendencia se marca sola al registrar la
+entrega.
+
 1. **Preflight.** `make doctor`. Decide el **tipo** del hecho (`sismo`, `ley`, `crimen`, `desastre`) y mira si hay
    plantilla admitida: `python3 scripts/express.py plantillas <tipo>`. Si no la hay, o el hecho no es de ninguno de esos
    tipos, **dilo y para**: ofrece primero `/noticia-express-historia` (el mismo hecho en 2D, sobre la mesa de archivo:

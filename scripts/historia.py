@@ -5836,6 +5836,15 @@ def obligatorios_del_eje(enc, eje):
     return (["- OBLIGATORIOS (cada uno con al menos un hecho publicable; si tu eje no lo encuentra, dilo en huecos):"] + out) if out else []
 
 
+def lineas_tendencia(trabajo):
+    """Lo que /trending ya encontró, si este TRABAJO salió de una tendencia (`trending.py expediente ID --trabajo`): pistas
+    para el investigador y el verificador, que las abren y las confirman igual."""
+    if not os.path.exists(os.path.join(trabajo, "tendencia.json")):
+        return []
+    import trending as _trending
+    return _trending.lineas_expediente(trabajo)
+
+
 def cmd_digesto(a):
     trabajo = os.path.abspath(a.trabajo)
     es3d = es_video3d(trabajo)
@@ -5922,6 +5931,7 @@ def cmd_digesto(a):
                 for m, clase, pr in cands:
                     out += ["- %s%s · %s · «%s» · %s" % ("* " if pr else "", m["dominio"], m.get("fecha") or "s. f.", (m.get("titulo") or "")[:80], m["og_image"]),
                             "  " + linea_de_fuente(trabajo, m, pr)]
+        out += lineas_tendencia(trabajo)
         out += ["", "## Clases de fuente que cuentan", "- oficial: *.gob.gt, %s, %s" % (", ".join(sorted(FW.OFICIALES)), ", ".join(sorted(OTROS_OFICIALES))),
                 "- medio (dominio → grupo): %s" % ", ".join("%s→%s" % kv for kv in sorted({**FW.MEDIOS, **INTERNACIONALES}.items())),
                 "- academica: *.edu, *.ac.uk, %s · archivo: %s (Wayback cuenta como su original)" % (", ".join(sorted(ACADEMICAS)), ", ".join(sorted(ARCHIVOS))),

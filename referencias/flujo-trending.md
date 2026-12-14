@@ -1,15 +1,17 @@
 # /trending · qué está en tendencia hoy que valga un video
 
 `/trending [enfoque] [n] [sin-redes] [fixture]` lee lo que está en tendencia en Guatemala y devuelve **las 5 mejores
-opciones para un video** (3D, historia o express), cada una con su **puntuación de viralidad (0–100)**, su desglose y el
-**comando exacto** para producirla. Está hecho para correrse cada día. No arranca ningún video ni escribe en la agenda:
-termina en la lista.
+opciones para un video** (3D, historia o express), cada una con su **puntuación de viralidad (0–100)**, su desglose, su
+**reloj** («listo en ≤ …») y el **comando exacto** para producirla. Está hecho para correrse cada día. Al final pregunta
+cuál producir y arranca ese flujo con lo que ya encontró (§ 7b). No escribe en la agenda.
 
 Decisiones del usuario (2026-12-14):
 
 - **Alcance:** Guatemala, y lo mundial solo con un ángulo guatemalteco que se pueda verificar (TR4).
 - **Fuentes:** siempre la web (Google Trends, Google Noticias y los medios) **y las redes leídas en Chrome** (X y TikTok).
-- **Salida:** solo la lista, con el comando y la puntuación de cada opción.
+- **Salida:** la lista, con el comando y la puntuación de cada opción; desde la v2 (mismo día), **«Elegir y
+  arrancar»**: tras la lista pregunta cuál producir y la arranca con su expediente.
+- **El formato no se cambia por la prisa:** el reporte dice en cuánto tiene que estar listo (§ 5b); decide el usuario.
 
 Lo propio vive en `scripts/trending.py` (único escritor de `ideas/trending.json`); los candidatos los escriben tres
 `ideas-explorador` con la sección «Modo tendencias» de `referencias/roles/explorador.md`. No hay Workflow.
@@ -27,6 +29,7 @@ Lo propio vive en `scripts/trending.py` (único escritor de `ideas/trending.json
    `<dir>/tendencias_<frente>.json`.
 6. **Ranking.** `python3 scripts/trending.py importar <dir> --top <n>` y `make validate`.
 7. **Reporte.** Lo que imprime `importar`, tal cual: las opciones, «ya lo tienes» y las descartadas con su motivo.
+8. **Elegir y arrancar** (§ 7b): una pregunta, «¿Cuál produzco ahora?».
 
 Los tres frentes:
 
@@ -190,10 +193,29 @@ opción dice su reloj y el usuario decide.
 
 ## 7. El registro
 
-`ideas/trending.json` guarda cada corrida (las 10 mejores, «ya lo tienes» y las descartadas). Tras producir un video
-que salió de una tendencia: `python3 scripts/trending.py marcar <id> --estado producida --pieza <ruta de la entrega>`;
-si una opción no interesa: `marcar <id> --estado descartada --nota "…"`. `top` vuelve a imprimir la última corrida y
+`ideas/trending.json` guarda cada corrida (las 10 mejores, «ya lo tienes» y las descartadas). Un video que salió de una
+tendencia la marca solo al registrar su entrega (§ 7b); a mano: `python3 scripts/trending.py marcar <id> --estado
+producida --pieza <ruta de la entrega>`; si una opción no interesa: `marcar <id> --estado descartada --nota "…"`. `top` vuelve a imprimir la última corrida y
 `make trending-fixture` corre la maqueta sin web ni Chrome.
+
+## 7b. De la lista al video
+
+- **La parada.** Tras el reporte, AskUserQuestion «¿Cuál produzco ahora?»: las 3 de mayor puntuación que no han
+  vencido y «Ninguna por ahora»; la cuarta y la quinta se escriben en «Otro». Con la elegida, la sesión corre su
+  comando con `tendencia:<id>`.
+- **El expediente** (`python3 scripts/trending.py expediente <id> [--trabajo <TRABAJO>]`): qué pasa y cuándo, el ángulo,
+  las fuentes con su cita, los avisos y el reloj. Con `--trabajo` deja `tendencia.json` y `tendencia.md` en la sesión
+  del video y anota la tendencia «en producción» (sale así en `top` y en `excluir`).
+- **Cómo llega al flujo** (`referencias/fragmentos/tendencia.md`): por los digestos, no por los Workflows. `historia.py`,
+  `explica.py` y `express.py digesto --para investigador|verificador` añaden «Lo que ya encontró /trending»
+  (`trending.lineas_expediente`). Son **pistas**: se abren con `leer` y se verifican igual.
+- **Marcar sola.** Al registrar una entrega, `memoria.py` llama a `trending.ligar_pieza` (junto a la agenda, con sus
+  mismas guardas: nunca una maqueta): marca `producida` la tendencia cuya sesión es la del expediente o, sin
+  expediente, la **única** propuesta de los últimos 10 días que casa por tema; si casan varias no marca ninguna y dice
+  el `marcar`. Guarda `entregada`.
+- **`calibrar`** dice de cada video salido de una tendencia si se entregó a tiempo (antes de «mejor antes de»), pasado
+  el mejor momento o fuera de tiempo, y con ≥ 3 por lado compara sus vistas por día. `/analyze-improve` lo corre en su
+  diagnóstico.
 
 ## 8. Límites
 

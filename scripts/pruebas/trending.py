@@ -9,7 +9,9 @@ frentes, un candidato de un solo medio (TR3), uno de fuera sin ángulo (TR4), un
 uno saturado (−10), una historia sin foto y un express viejo (TR6), un express sin plantilla que pasa a
 express_historia, uno sin razones (TR1), uno viejo sin señal (TR2) y una señal que no casa; el orden por puntuación;
 `top`, `marcar`, `excluir` y `calibrar` con n < 3; el segundo día («sigue · día 2» y lo producido no vuelve); `--check`
-con un registro malo; y que nada toca ideas/ ni memoria/ reales.
+con un registro malo; el expediente (`expediente --trabajo`, el bloque de los digestos, «en producción») y marcar sola
+(`ligar_pieza` por sesión, por tema, ambigua y repetida; el enganche de memoria.py; `calibrar` con a tiempo); y que nada
+toca ideas/ ni memoria/ reales.
 
 Uso: python3 scripts/pruebas/trending.py [--demo]   (--demo imprime el reporte de la maqueta: make trending-fixture)
 Salida: 0 ok · 1 falla
@@ -306,6 +308,70 @@ def main():
         ex = json.loads(out)
         ok(cod == 0 and any(e.startswith("[video3d 2026-12-10]") for e in ex) and any(e.startswith("[saturado en el feed") and "«mercad»" in e for e in ex)
            and any(e.startswith("[producida") for e in ex), "excluir: lo producido, lo saturado y lo ya producido desde una tendencia")
+
+        # ola 2: el expediente, «en producción» y marcar sola
+        regp = os.path.join(base, "trending.json")
+        trab = os.path.join(base, "sesiones", "express-renuncia-ministro")
+        os.makedirs(trab)
+        cod, out = correr(base, mem, "expediente", "una-renuncia-de-hoy", "--trabajo", trab)
+        ok(cod == 0 and "Comando: /noticia-express-historia renuncia el ministro de Comunicaciones tendencia:una-renuncia-de-hoy" in out
+           and "— «una cita literal de la nota»" in out and "Reloj: listo en ≤ 4 h" in out and "queda en producción" in out, "expediente --trabajo: el comando con tendencia:<id>, las citas y el reloj:\n%s" % out)
+        TJ = json.load(open(os.path.join(trab, "tendencia.json"), encoding="utf-8"))
+        ok(TJ["id"] == "una-renuncia-de-hoy" and TJ["corrida"] == "2026-12-14-0900" and len(TJ["fuentes"]) == 2 and TJ["fuentes"][0]["cita"] and os.path.exists(os.path.join(trab, "tendencia.md")),
+           "tendencia.json y tendencia.md quedan en la sesión del video")
+        Lx = TR.lineas_expediente(trab)
+        ok(any("PISTAS" in x for x in Lx) and any("prensalibre.com/n/una-renuncia-de-hoy" in x and "«una cita literal de la nota»" in x for x in Lx)
+           and any("listo antes de 2026-12-14 13:00 (límite 2026-12-14 21:00)" in x for x in Lx) and TR.lineas_expediente(base) == [],
+           "el bloque para el digesto del investigador trae las fuentes como pistas y el reloj; sin tendencia.json, nada: %s" % Lx)
+        import historia as HI
+        ok(HI.lineas_tendencia(trab) == Lx and HI.lineas_tendencia(base) == [], "historia.py (y explica.py por él) añade ese bloque a su digesto")
+        cod, out = correr(base, mem, "top", "--n", "10")
+        cod2, out2 = correr(base, mem, "excluir")
+        ok("Renuncia el ministro de Comunicaciones · en producción" in out and any(e.startswith("[en producción desde 2026-12-14]") for e in json.loads(out2)),
+           "una tendencia con expediente sale «en producción» en top y en excluir")
+        ok(correr(base, mem, "expediente", "no-existe")[0] == 1 and correr(base, mem, "expediente", "una-renuncia-de-hoy", "--trabajo", os.path.join(base, "no-hay"))[0] == 2,
+           "expediente: un id que no existe sale 1 y una sesión que no existe sale 2")
+        lig = lambda *a, **k: TR.ligar_pieza(*a, registro=regp, memoria=mem, **k)   # noqa: E731
+        r1 = lig("express_historia", "express-renuncia-ministro", "express-historia/2026-12-14-renuncia-ministro", tema="otra cosa distinta", slug="renuncia-ministro",
+                 ahora=TR.momento("2026-12-14T10:00"))
+        t1 = next(t for t in json.load(open(regp, encoding="utf-8"))["corridas"][0]["tendencias"] if t["id"] == "una-renuncia-de-hoy")
+        ok(r1 == {"estado": "marcada", "ids": ["una-renuncia-de-hoy"], "a_tiempo": "a tiempo"} and t1["estado"] == "producida" and t1["pieza"] == "express-historia/2026-12-14-renuncia-ministro"
+           and t1["entregada"] == "2026-12-14T10:00" and "en_produccion" not in t1, "ligar_pieza por la sesión del expediente (aunque el tema no case): producida, con su hora y a tiempo: %s" % r1)
+        ok(lig("express_historia", "express-renuncia-ministro", "express-historia/2026-12-14-renuncia-ministro", slug="renuncia-ministro")["estado"] == "ya", "ligar la misma pieza otra vez: «ya»")
+        ok(lig("sabias", "x", "datos/2026-12-14-x/video", tema="Incendio en el mercado de Chimaltenango")["estado"] == "nada", "un flujo que no sale de una tendencia no marca nada")
+        with open(regp, encoding="utf-8") as fh:
+            doble = json.load(fh)
+        doble["corridas"][0]["tendencias"].append(dict(next(t for t in doble["corridas"][0]["tendencias"] if t["id"] == "incendio-mercado-chimaltenango"), id="incendio-mercado-otra-vez"))
+        with open(os.path.join(base, "doble.json"), "w", encoding="utf-8") as fh:
+            json.dump(doble, fh, ensure_ascii=False)
+        ra = TR.ligar_pieza("video3d", "p", "videos3d/2026-12-15-incendio-mercado-chimaltenango", tema="Incendio en el mercado de Chimaltenango", slug="incendio-mercado-chimaltenango",
+                            registro=os.path.join(base, "doble.json"), memoria=mem, ahora=TR.momento("2026-12-15T23:00"))
+        ok(ra["estado"] == "ambigua" and sorted(ra["ids"]) == ["incendio-mercado-chimaltenango", "incendio-mercado-otra-vez"], "dos tendencias casan por tema: no marca ninguna: %s" % ra)
+        import contextlib
+        import io
+        import memoria as ME
+        real, buf = TR.REGISTRO, io.StringIO()
+        TR.REGISTRO = regp
+        try:
+            with contextlib.redirect_stdout(buf):
+                ME.marcar_agenda("video3d", "2026-12-15-incendio-mercado-chimaltenango", "videos3d/2026-12-15-incendio-mercado-chimaltenango",
+                                 tema="Incendio en el mercado de Chimaltenango", slug="incendio-mercado-chimaltenango", fixture=True)
+                ME.marcar_tendencia("video3d", "2026-12-15-incendio-mercado-chimaltenango", "videos3d/2026-12-15-incendio-mercado-chimaltenango",
+                                    tema="Incendio en el mercado de Chimaltenango", slug="incendio-mercado-chimaltenango")
+        finally:
+            TR.REGISTRO = real
+        t2 = next(t for t in json.load(open(regp, encoding="utf-8"))["corridas"][0]["tendencias"] if t["id"] == "incendio-mercado-chimaltenango")
+        ok(buf.getvalue().count("trending: incendio-mercado-chimaltenango queda producida") == 1 and t2["estado"] == "producida" and t2["pieza"].startswith("videos3d/2026-12-15-incendio"),
+           "memoria.py marca sola la tendencia que casa por tema (una maqueta no marca nada): %s" % buf.getvalue())
+        with open(regp, encoding="utf-8") as fh:
+            tarde = json.load(fh)
+        next(t for t in tarde["corridas"][0]["tendencias"] if t["id"] == "xelaju-final-apertura-2026")["entregada"] = "2026-12-18T12:00"
+        with open(regp, "w", encoding="utf-8") as fh:
+            json.dump(tarde, fh, ensure_ascii=False, indent=1)
+        cod, out = correr(base, mem, "calibrar")
+        ok(cod == 0 and "fuera de tiempo (27 h después del límite)" in out and "el reloj: 0 a tiempo y 1 después del mejor momento" in out and "hipótesis" in out,
+           "calibrar dice si cada video salió a tiempo y, con pocos, lo deja como hipótesis:\n%s" % out)
+        ok(correr(base, mem, "--check")[0] == 0, "el registro sigue válido con expediente, en producción y entregada")
 
         # el segundo día
         d2 = os.path.join(base, "2026-12-15-083000")

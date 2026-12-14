@@ -16,6 +16,11 @@ La guía es `referencias/flujo-explica.md`. Nunca publiques. Nunca generes músi
 `/video`). **El guion que el crítico rechaza no se graba con voz sin decisión del usuario.** El hilo en modo explica
 (tarjetas, sin video) es `/hilo explica`: si el usuario pidió un hilo, no es este flujo.
 
+**`tendencia:<id>`** (el video sale de `/trending`; `referencias/fragmentos/tendencia.md`): tras `preparar`, `python3
+scripts/trending.py expediente <id> --trabajo <TRABAJO>`. Lo ya encontrado entra al digesto de los investigadores como
+pistas que se confirman, el reloj dice para cuándo tiene que estar listo y la tendencia se marca sola al registrar la
+entrega.
+
 1. **PREFLIGHT**
    - `make doctor` (exit 0).
    - `python3 scripts/explica.py preparar "<tema>" [--duracion corto|largo]`: anota `TRABAJO` (la última línea:

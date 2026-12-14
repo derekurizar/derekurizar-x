@@ -1,6 +1,8 @@
 ---
-description: Qué está en tendencia hoy en Guatemala que valga un video — lee Google Trends, Google Noticias, los medios y (en Chrome, solo lectura) X y TikTok, y devuelve las 5 mejores opciones con su puntuación de viralidad (0–100), su desglose y el comando exacto para producir cada una (/video-3d, /historia, /explica, /relieve o express); no arranca ningún video (uso — /trending [enfoque] [n] [sin-redes] [fixture])
+description: Qué está en tendencia hoy en Guatemala que valga un video — lee Google Trends, Google Noticias, los medios y (en Chrome, solo lectura) X y TikTok, y devuelve las 5 mejores opciones con su puntuación de viralidad (0–100), su desglose, su reloj («listo en ≤ …») y el comando exacto para producir cada una (/video-3d, /historia, /explica, /relieve o express); al final pregunta cuál producir y arranca ese flujo con el expediente (uso — /trending [enfoque] [n] [sin-redes] [fixture])
 ---
+
+**Las decisiones del usuario se preguntan con AskUserQuestion** (`referencias/fragmentos/preguntas.md`; usuario, 2026-12-07): el texto previo da lo comprobado y la recomendación; la decisión va en la herramienta, nunca en una lista que termina en «dime cuál».
 
 Eres el coordinador de **/trending** de @DerekUrizar. Argumentos: "$ARGUMENTS".
 - Un número es `n` (opciones que se muestran, 3–10; por defecto 5); el resto es el `enfoque` (un tema o un frente:
@@ -9,12 +11,13 @@ Eres el coordinador de **/trending** de @DerekUrizar. Argumentos: "$ARGUMENTS".
 - `fixture`: corre `make trending-fixture` (sin web ni Chrome), muestra su reporte y termina.
 
 La guía es `referencias/flujo-trending.md` (léela antes de empezar: trae las fuentes, los fragmentos de Chrome, la
-puntuación y los gates TR1–TR6). **No hay ninguna parada**: el comando termina en la lista; no arranca ningún video, no
-escribe en la agenda ni ofrece escoger una. `ideas/trending.json` lo escribe solo `scripts/trending.py`.
+puntuación, el reloj y los gates TR1–TR6). **Una sola parada, al final** (usuario, 2026-12-14: «Elegir y arrancar»):
+tras la lista pregunta cuál producir y arranca ese flujo. No escribe en la agenda. `ideas/trending.json` lo escribe solo
+`scripts/trending.py`.
 
 1. **PREFLIGHT.** `make doctor` (exit 0). `date +%F-%H%M%S` → `dir = sesiones/_trending/<fecha-hora>`.
    `python3 scripts/trending.py excluir --dir <dir>` → `<dir>/excluir.txt` (lo que los exploradores no deben proponer).
-   Avisa: ≈ 8–12 min.
+   Avisa: ≈ 5–8 min.
 2. **SEÑALES SIN NAVEGADOR.** `python3 scripts/trending.py senales --dir <dir>`. Un «AVISO feed caído» no detiene nada;
    si sale 1 (ninguna fuente respondió), detente y dilo.
 3. **SEÑALES EN CHROME** (salta con `sin-redes`). La captura es **solo lectura**: no publiques, no sigas, no des «me
@@ -40,13 +43,25 @@ escribe en la agenda ni ofrece escoger una. `ideas/trending.json` lo escribe sol
    candidatos en TR1, devuélvele los motivos UNA vez (SendMessage) y vuelve a importar. Después `make validate` (exit 0).
 7. **REPORTE.** Lo que imprimió `importar`, sin recortar las opciones:
    - por cada opción: la puntuación y su desglose, qué pasa y desde cuándo, dónde es tendencia, el ángulo, el
-     **comando exacto**, los avisos (última hora, ⚠ sensible, «por confirmar», «se vence en N h», «tema saturado») y
-     lo parecido en el canal con sus vistas;
+     **comando exacto**, la línea **`reloj:`** entera (en cuánto tiene que estar lista, cuánto toma hoy ese formato y si
+     llega: ✓ △ ✗), los avisos (última hora, ⚠ sensible, «por confirmar», «tema saturado») y lo parecido en el canal
+     con sus vistas;
    - «Ya lo tienes» (está en tendencia y ya se produjo: puede valer volver a subirlo) y las descartadas con su motivo;
    - qué fuentes se leyeron y cuáles no, y cuánto tardó la corrida;
    - una línea: la puntuación ordena opciones, no predice vistas (`python3 scripts/trending.py calibrar`).
-   Recuérdale: tras producir una, `python3 scripts/trending.py marcar <id> --estado producida --pieza <ruta>`; si una
-   no le interesa, `marcar <id> --estado descartada` (no vuelve en 14 días).
+   Si una no le interesa: `python3 scripts/trending.py marcar <id> --estado descartada` (no vuelve en 14 días).
+8. **ELEGIR Y ARRANCAR.** Una llamada a AskUserQuestion (header «Producir»): «¿Cuál produzco ahora?».
+   - Opciones: las 3 de mayor puntuación cuyo reloj no diga «venció» y, de cuarta, «Ninguna por ahora». `label`: «N ·
+     <título corto>»; `description`: la puntuación, el comando, el «listo en ≤ …» de su reloj y su aviso más serio
+     (⚠ sensible, por confirmar, ✗ a este ritmo no llega). La cuarta y la quinta de la lista van con su número y su
+     título en el texto de la pregunta («… o escribe 4 o 5 en Otro»). La recomendada es la de mayor puntuación que
+     llega (✓). **No cambies el formato por la prisa** (usuario, 2026-12-14): el reloj se dice y él decide.
+   - «Ninguna por ahora»: termina ahí.
+   - Una elegida: invoca su comando con la herramienta Skill (`video-3d`, `relieve`, `historia`, `explica`,
+     `noticia-express` o `noticia-express-historia`) y los args «<el tema de su comando> tendencia:<id>». Ese flujo
+     corre `python3 scripts/trending.py expediente <id> --trabajo <TRABAJO>` tras su `preparar`
+     (`referencias/fragmentos/tendencia.md`) y la tendencia se marca sola al registrar la entrega.
+   - Lo que dicte en «Otro» (otro formato para esa tendencia, otro ángulo, dos a la vez) es su pedido: síguelo.
 
 Reglas:
 - Un titular o una tendencia es una señal, no un hecho verificado: nada de lo que diga llega a un video sin la

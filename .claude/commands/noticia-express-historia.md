@@ -15,6 +15,11 @@ de `/noticia-express` (que es 100 % 3D y solo sale con una plantilla de escenari
 (`scripts/express.py`, NX1–NX7 y NX9) y el lenguaje de `/historia`. Lo propio vive en `scripts/express_historia.py`
 (XH1–XH5). **Cada minuto cuenta**: no abras caminos que la guía no pide.
 
+**`tendencia:<id>`** (el video sale de `/trending`; `referencias/fragmentos/tendencia.md`): tras `preparar`, `python3
+scripts/trending.py expediente <id> --trabajo <TRABAJO>`. Lo ya encontrado entra al digesto de los investigadores como
+pistas que se confirman, el reloj dice para cuándo tiene que estar listo y la tendencia se marca sola al registrar la
+entrega.
+
 1. **Preflight.** `make doctor`. Decide el **tipo** del hecho (`sismo`, `ley`, `crimen`, `desastre`, `justicia`,
    `politica`, `accidente`, `servicio`, `otro`) y el **tema de la música** (`video.MUSICA_TEMAS`; la paleta sale de la
    pista salvo que el tinte del tema pida otra: `--paleta`). Si el hecho pasó hace más de 48 h, **dilo y para**: ya no

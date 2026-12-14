@@ -1450,6 +1450,7 @@ def cmd_digesto(a):
                 for x in hz.get(k) or []:
                     out.append("- %s · %s — %s" % (x.get("id"), (x.get("texto") or x.get("concepto") or "")[:200],
                                " | ".join("%s «%s»" % (ev.get("url"), (ev.get("cita") or "")[:140]) for ev in x.get("fuentes") or [])))
+        out += HI.lineas_tendencia(trabajo)
         out += ["", "## Clases de fuente que cuentan", "- oficial: *.gob.gt, %s, %s" % (", ".join(sorted(FW.OFICIALES)), ", ".join(sorted(HI.OTROS_OFICIALES))),
                 "- academica: *.edu, %s" % ", ".join(sorted(HI.ACADEMICAS)),
                 "- medio (dominio → grupo): %s" % ", ".join("%s→%s" % kv for kv in sorted({**FW.MEDIOS, **HI.INTERNACIONALES}.items()))]

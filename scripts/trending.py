@@ -59,10 +59,18 @@ Subcomandos:
   importar DIR [--top N]          valida, puntúa, deduplica, ordena, escribe el registro e imprime el reporte
   top [--fecha F] [--n N]         vuelve a imprimir la última corrida (o la última de esa fecha)
   marcar ID --estado producida|descartada [--pieza RUTA] [--nota "…"]
+  expediente ID [--trabajo DIR]   lo que /trending ya sabe de una tendencia (qué pasa, fuentes con su cita, ángulo, reloj)
+                                  para el flujo que la produce; con --trabajo deja tendencia.json y tendencia.md en la
+                                  sesión del video (los digestos del investigador los leen: lineas_expediente) y anota
+                                  `en_produccion`. Las fuentes son PISTAS: el flujo las abre y las verifica igual.
   calibrar                        puntuación frente a vistas por día de lo producido desde una tendencia
   tiempos                         el reloj hasta la entrega por formato (mediana, 1 de cada 4, si va bajando) y en qué se
                                   fue el de cada video salido de una tendencia (solo lectura)
   --check                         TR1 sobre ideas/trending.json
+
+Marcar sola: scripts/memoria.py llama a ligar_pieza() al registrar una entrega (junto a la agenda): la tendencia cuyo
+`en_produccion` es esa sesión, o la propuesta de ≤ DIAS_LIGAR días que casa por tema, queda `producida` con su pieza y su
+hora de entrega; si casan varias no marca ninguna.
 
 Opciones: --registro, --memoria (rutas, para pruebas) · --ahora AAAA-MM-DDTHH:MM · --dry-run.
 Salida: 0 ok · 1 fallo · 2 uso incorrecto
@@ -130,6 +138,8 @@ HECHO_MAX_DIAS = 7      # TR2
 EXPRESS_MAX_H = 48      # TR6
 FUENTE_MAX_DIAS = 7     # una fuente más vieja (o sin fecha) es un antecedente: no confirma el hecho ni cuenta como cobertura
 DIAS_PRODUCIDO, DIAS_DESCARTADO, DIAS_SIGUE = 60, 14, 3   # TR5
+DIAS_LIGAR = 10         # ligar_pieza: una entrega marca sola la tendencia propuesta en estos días que casa por tema
+FLUJOS_QUE_LIGAN = ("video3d", "historia", "explica", "express_historia")   # los registros de memoria.py que salen de una tendencia
 SATURADO_N, SATURADO_DIAS, PENA_SATURADO = 3, 7, 10
 TIKTOK_LIKES, TIKTOK_PUNTUA_H, TIKTOK_MAX_H = 5000, 48, 72
 VENTANA = ((24, 5), (12, 4), (6, 3), (3, 2))   # vida ÷ producción ≥ N → puntos; menos de 3 veces = 1
@@ -530,6 +540,8 @@ def cmd_excluir(a):
             out.append("[descartada %s] %s" % (c["fecha"], t["titulo"][:90]))
         elif t["estado"] == "producida":
             out.append("[producida %s] %s" % (c["fecha"], t["titulo"][:90]))
+        elif t["estado"] == "propuesta" and t.get("en_produccion"):
+            out.append("[en producción desde %s] %s" % (str(t["en_produccion"].get("desde") or c["fecha"])[:10], t["titulo"][:90]))
         elif t["estado"] == "propuesta" and dias <= DIAS_SIGUE:
             out.append("[propuesta %s · vuelve solo si sigue viva o trae algo nuevo] %s" % (c["fecha"], t["titulo"][:90]))
     for k, slugs in sorted(claves_saturadas(a.memoria, ahora).items()):
@@ -537,7 +549,7 @@ def cmd_excluir(a):
     if a.dir:
         os.makedirs(os.path.abspath(a.dir), exist_ok=True)
         with open(os.path.join(os.path.abspath(a.dir), "excluir.txt"), "w", encoding="utf-8") as fh:
-            fh.write("NO PROPONGAS (ya producido, ya producido desde una tendencia o descartado); lo [propuesta] vuelve solo si sigue vivo o trae "
+            fh.write("NO PROPONGAS (ya producido, ya producido desde una tendencia, en producción o descartado); lo [propuesta] vuelve solo si sigue vivo o trae "
                      "algo nuevo; lo [saturado en el feed] resta puntos:\n" + "\n".join(out) + "\n")
         print("[trending] excluir · %d línea(s) → %s" % (len(out), os.path.relpath(os.path.join(os.path.abspath(a.dir), "excluir.txt"), RAIZ)))
         return 0
@@ -760,10 +772,15 @@ def a_las(d, ahora):
     return "%s %d, %s" % (DIAS_CORTOS[d.weekday()], d.day, d.strftime("%H:%M"))
 
 
-def linea_reloj(t, ahora):
+def linea_reloj(t, ahora, corrida=None, rel=None):
     """La línea `reloj:` de una opción contra la hora en que se imprime: en cuánto tiene que estar lista para que
-    funcione, cuánto toma hoy su formato y si llega arrancando ya. None si la tendencia no trae reloj (registro viejo)."""
+    funcione, cuánto toma hoy su formato y si llega arrancando ya. Una tendencia de una corrida de antes no trae reloj:
+    con `corrida` y `rel` (relojes()) sale de su hora y su vida_h; sin eso, None."""
     r = t.get("reloj") or {}
+    if not r and corrida and rel:
+        mejor, limite = marcas_de(t, corrida)
+        x = rel[t["formato"]["flujo"]]
+        r = {"mejor_antes": mejor.strftime("%Y-%m-%dT%H:%M"), "limite": limite.strftime("%Y-%m-%dT%H:%M"), "minutos": x["min"], "p75": x["p75"], "origen": x["origen"]} if mejor else {}
     mejor, limite = momento(r.get("mejor_antes")), momento(r.get("limite"))
     if not mejor or not limite or not isinstance(r.get("minutos"), int):
         return None
@@ -886,12 +903,13 @@ def resumen(c, corrida_fecha):
             "comando": comando_de(c), "viral": c["viral"], "partes": c["partes"], "razones": {k: str(c["razones"][k])[:160] for k in DEL_EXPLORADOR},
             "donde": c["donde"], "avisos": c["avisos"] + c.get("_cambios", []), "senales": c["senales"], "vida_h": c["vida_h"],
             "pico": c.get("pico") or None, "reloj": c["reloj"],
-            "fuentes": [{"medio": str(x.get("medio") or FW.dominio(str(x.get("url") or ""))), "url": x["url"], "fecha": str(x.get("fecha") or "")[:16]}
-                        for x in c["fuentes"] if isinstance(x, dict) and re.match(r"https?://", str(x.get("url") or ""))][:5],
+            "fuentes": [{"medio": str(x.get("medio") or FW.dominio(str(x.get("url") or ""))), "url": x["url"], "fecha": str(x.get("fecha") or "")[:16],
+                         "cita": re.sub(r"\s+", " ", str(x.get("cita") or "")).strip()[:200]}
+                        for x in c["fuentes"] if isinstance(x, dict) and re.match(r"https?://", str(x.get("url") or ""))][:6],
             "en_canal": c.get("en_canal", []), "sigue": c.get("sigue"), "estado": "propuesta", "pieza": None, "nota": None, "fecha": corrida_fecha}
 
 
-def imprimir(corrida, n, ahora):
+def imprimir(corrida, n, ahora, rel=None):
     L = ["[trending] %s %s · %d opción(es) · la puntuación ordena opciones, no predice vistas (python3 scripts/trending.py calibrar)" % (
         corrida["fecha"], corrida["hora"], min(n, len(corrida["tendencias"])))]
     fl = corrida.get("fuentes_leidas") or {}
@@ -901,7 +919,7 @@ def imprimir(corrida, n, ahora):
             " · feeds caídos: %s" % ", ".join(fl["feeds_caidos"]) if fl.get("feeds_caidos") else ""))
     for i, t in enumerate(corrida["tendencias"][:n], 1):
         p = t["partes"]
-        L += ["", "%d. [%d] %s%s%s" % (i, t["viral"], t["titulo"], " · sigue · día %d" % t["sigue"] if t.get("sigue") else "", "" if t["estado"] == "propuesta" else " · %s" % t["estado"]),
+        L += ["", "%d. [%d] %s%s%s" % (i, t["viral"], t["titulo"], " · sigue · día %d" % t["sigue"] if t.get("sigue") else "", " · en producción" if t["estado"] == "propuesta" and t.get("en_produccion") else "" if t["estado"] == "propuesta" else " · %s" % t["estado"]),
               "   comando: %s" % t["comando"],
               "   qué pasa: %s (%s)" % (t["que_pasa"], t["cuando"].replace("T", " ")),
               "   ángulo: %s" % t["angulo"],
@@ -910,7 +928,7 @@ def imprimir(corrida, n, ahora):
               "   puntaje: tendencia %d/5 · compartible %d/5 (%s) · sujeto %d/5 (%s) · encaje %d/5 (%s) · verificable %d/5 · ventana %d/5" % (
                   p["tendencia"], p["compartible"], t["razones"]["compartible"], p["sujeto"], t["razones"]["sujeto"], p["encaje"], t["razones"]["encaje"],
                   p["verificable"], p["ventana"])]
-        lr = linea_reloj(t, ahora) if t["estado"] == "propuesta" else None
+        lr = linea_reloj(t, ahora, corrida, rel) if t["estado"] == "propuesta" else None
         if lr:
             L.append("   reloj: %s" % lr)
         if t["avisos"]:
@@ -1043,7 +1061,7 @@ def cmd_top(a):
     if not cs:
         print("[trending] no hay corridas%s: corre /trending" % (" del %s" % a.fecha if a.fecha else ""))
         return 1
-    imprimir(cs[-1], a.n, ahora_de(a))
+    imprimir(cs[-1], a.n, ahora_de(a), relojes(a.memoria))
     return 0
 
 
@@ -1058,10 +1076,161 @@ def cmd_marcar(a):
         return 2
     c, t = hit
     t["estado"], t["pieza"], t["nota"] = a.estado, a.pieza or t.get("pieza"), a.nota or t.get("nota")
+    t.pop("en_produccion", None)   # producida o descartada ya no está en producción; «propuesta» es soltarla
+    if a.estado == "producida":
+        x = next((x for x in AG.inventario(a.memoria) if str(x.get("ruta") or "").rstrip("/") == str(a.pieza).rstrip("/")), None)
+        e = entrega_de(a.memoria, x["id"] if x else None, a.pieza)
+        if e:
+            t["entregada"] = e.strftime("%Y-%m-%dT%H:%M")
     if not a.dry_run:
         escribir(a.registro, reg)
     print("%s → %s%s · %s (corrida %s)" % (t["id"], t["estado"], " (%s)" % t["pieza"] if t.get("pieza") else "", t["titulo"][:70], c["id"]))
     return 0
+
+
+def entrega_de(memdir, pieza_id, ruta):
+    """Cuándo se entregó una pieza según memoria/costos.json: el inicio de su primera corrida + su reloj (`minutos_pieza`).
+    None si no se midió."""
+    ruta = str(ruta or "").rstrip("/")
+    cs = [c for c in (leer(os.path.join(memdir, "costos.json"), {}) or {}).get("costos", [])
+          if (pieza_id and c.get("pieza") == pieza_id) or (ruta and str(c.get("entrega") or "").rstrip("/") == ruta)]
+    ini = sorted(str(c["inicio"]) for c in cs if c.get("inicio"))
+    reloj = max([c["minutos_pieza"] for c in cs if isinstance(c.get("minutos_pieza"), (int, float))] or [0])
+    if not ini or not reloj:
+        return None
+    try:
+        d = datetime.datetime.fromisoformat(ini[0].replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=ZONA)
+    return (d + datetime.timedelta(minutes=reloj)).astimezone(ZONA).replace(second=0, microsecond=0)
+
+
+def marcas_de(t, corrida):
+    """(mejor_antes, limite) de una tendencia del registro: las que guardó su reloj o, en una corrida de antes, las que
+    salen de su hora y su vida_h."""
+    r = t.get("reloj") or {}
+    if momento(r.get("mejor_antes")) and momento(r.get("limite")):
+        return momento(r["mejor_antes"]), momento(r["limite"])
+    co = momento("%sT%s" % (corrida["fecha"], corrida["hora"]))
+    return marcas(t, co) if co and isinstance(t.get("vida_h"), (int, float)) else (None, None)
+
+
+def a_tiempo_de(t, corrida):
+    """(«a tiempo» | «pasado el mejor momento» | «fuera de tiempo» | None, minutos de holgura frente al límite) de una
+    tendencia producida con su hora de entrega."""
+    e, (mejor, limite) = momento(t.get("entregada")), marcas_de(t, corrida)
+    if not e or not limite:
+        return None, None
+    return ("a tiempo" if e <= mejor else "pasado el mejor momento" if e <= limite else "fuera de tiempo"), horas_entre(e, limite) * 60
+
+
+def texto_expediente(t, corrida, ahora, rel=None):
+    f, lr = t["formato"], linea_reloj(t, ahora, corrida, rel)
+    L = ["TENDENCIA %s · %d puntos · corrida %s %s" % (t["id"], t["viral"], corrida["fecha"], corrida["hora"]),
+         "Título: %s" % t["titulo"], "Comando: %s tendencia:%s" % (t["comando"], t["id"]),
+         "Qué pasa (por confirmar en el flujo): %s (%s)" % (t["que_pasa"], t["cuando"].replace("T", " ")),
+         "Ángulo propuesto (la pregunta que contesta el video): %s" % t["angulo"],
+         "Gancho de trabajo: %s" % t["gancho"]]
+    L += ["%s: %s" % (k, f[x]) for k, x in (("Por qué este formato", "razon"), ("Idea visual", "idea_visual"), ("Protagonista", "protagonista"),
+                                            ("Foto candidata", "foto_url"), ("Tipo de hecho", "tipo")) if f.get(x)]
+    if t.get("pico"):
+        L.append("Pico (el momento de más atención): %s" % t["pico"].replace("T", " "))
+    if lr:
+        L.append("Reloj: %s" % lr)
+    if t.get("donde"):
+        L.append("Dónde es tendencia: %s" % "; ".join(t["donde"]))
+    if t.get("avisos"):
+        L.append("Avisos: %s" % " · ".join(t["avisos"]))
+    L.append("Fuentes ya encontradas (PISTAS: se abren y se confirman; no se dan por ciertas):")
+    L += ["  - %s%s %s%s" % (x["medio"], " (%s)" % x["fecha"][:10] if x.get("fecha") else "", x["url"], " — «%s»" % x["cita"] if x.get("cita") else "") for x in t.get("fuentes") or []]
+    return "\n".join(L)
+
+
+def lineas_expediente(trabajo):
+    """El bloque que los digestos del investigador (historia.py, explica.py, express.py) añaden cuando la sesión salió
+    de una tendencia (`expediente --trabajo` dejó tendencia.json). [] si no."""
+    T = leer(os.path.join(trabajo, "tendencia.json"))
+    if not isinstance(T, dict) or not T.get("id"):
+        return []
+    L = ["", "## Lo que ya encontró /trending (tendencia %s · corrida %s)" % (T["id"], T.get("corrida") or "—"),
+         "- Son PISTAS, no hechos: abre cada url con `leer`, confirma la cita y la fecha, y busca lo que falte. No cites una que no leíste.",
+         "- Qué pasa (por confirmar): %s (%s)" % (T.get("que_pasa"), str(T.get("cuando") or "").replace("T", " ")),
+         "- Ángulo propuesto: %s" % T.get("angulo")]
+    if (T.get("reloj") or {}).get("limite"):
+        L.append("- Para que funcione como tendencia: listo antes de %s (límite %s). Cada minuto cuenta." % (
+            T["reloj"]["mejor_antes"].replace("T", " "), T["reloj"]["limite"].replace("T", " ")))
+    L += ["- Avisos: %s" % " · ".join(T["avisos"])] if T.get("avisos") else []
+    L += ["- %s%s %s%s" % (x.get("medio"), " (%s)" % str(x["fecha"])[:10] if x.get("fecha") else "", x.get("url"), " — «%s»" % x["cita"] if x.get("cita") else "")
+          for x in T.get("fuentes") or []]
+    return L
+
+
+def cmd_expediente(a):
+    ahora, reg = ahora_de(a), leer(a.registro, VACIO)
+    hit = next(((c, t) for c, t in tendencias_previas(reg) if t["id"] == a.id), None)
+    if not hit:
+        print("[trending] no hay ninguna tendencia con id %s (python3 scripts/trending.py top --n 10)" % a.id, file=sys.stderr)
+        return 1
+    c, t = hit
+    txt = texto_expediente(t, c, ahora, relojes(a.memoria))
+    if a.trabajo:
+        d = os.path.abspath(a.trabajo)
+        if not os.path.isdir(d):
+            print("[trending] no existe la sesión %s: corre primero el `preparar` del flujo" % a.trabajo, file=sys.stderr)
+            return 2
+        escribir(os.path.join(d, "tendencia.json"), dict({k: t.get(k) for k in ("id", "titulo", "que_pasa", "cuando", "angulo", "gancho", "formato", "comando", "viral",
+                                                                              "pico", "reloj", "avisos", "fuentes")}, corrida=c["id"]))
+        with open(os.path.join(d, "tendencia.md"), "w", encoding="utf-8") as fh:
+            fh.write(txt + "\n")
+        t["en_produccion"] = {"trabajo": os.path.relpath(d, RAIZ) if d.startswith(RAIZ + os.sep) else d, "desde": ahora.strftime("%Y-%m-%dT%H:%M")}
+        if not a.dry_run:
+            escribir(a.registro, reg)
+    print(txt)
+    if a.trabajo:
+        print("\n[trending] expediente → %s/tendencia.json y tendencia.md · %s queda en producción (se marca sola al registrar la entrega)" % (a.trabajo.rstrip("/"), t["id"]))
+    return 0
+
+
+def ligar_pieza(flujo, pieza_id, ruta, tema="", slug="", registro=None, memoria=None, ahora=None, dry_run=False):
+    """La pieza que scripts/memoria.py acaba de registrar marca `producida` la tendencia de la que salió.
+    → {"estado": marcada | ya | ambigua | nada, "ids": [...], "a_tiempo": texto | None}
+      marcada   la tendencia cuyo `en_produccion.trabajo` es la sesión de esta pieza, o la ÚNICA propuesta de los últimos
+                DIAS_LIGAR días que casa por tema (AG.UMBRAL_TEMA): queda producida con su pieza y su hora de entrega
+      ya        esa pieza ya estaba ligada a una tendencia
+      ambigua   casan varias por tema: no se marca ninguna (python3 scripts/trending.py marcar ID --estado producida --pieza R)
+      nada      ninguna casa (o el flujo no es de los que salen de una tendencia)"""
+    registro, memoria = registro or REGISTRO, memoria or MEMORIA
+    ahora = ahora or datetime.datetime.now(ZONA).replace(second=0, microsecond=0)
+    reg = leer(registro)
+    if flujo not in FLUJOS_QUE_LIGAN or not reg:
+        return {"estado": "nada", "ids": [], "a_tiempo": None}
+    ruta = str(ruta or "").rstrip("/")
+    vistos, cands, exacta = set(), [], None
+    for c, t in tendencias_previas(reg):
+        if t["id"] in vistos:
+            continue
+        vistos.add(t["id"])
+        if t["estado"] == "producida" and str(t.get("pieza") or "").rstrip("/") == ruta:
+            return {"estado": "ya", "ids": [t["id"]], "a_tiempo": None}
+        if t["estado"] != "propuesta":
+            continue
+        base = os.path.basename(str((t.get("en_produccion") or {}).get("trabajo") or "").rstrip("/"))
+        if base and (base in (slug, pieza_id) or (slug and base.endswith("-" + slug))):
+            exacta = exacta or (c, t)
+        elif 0 <= (ahora.date() - AG.fecha(c["fecha"])).days <= DIAS_LIGAR and \
+                AG.parecido(AG.claves(tema, slug or pieza_id), AG.claves(t["titulo"], t["id"], (t.get("formato") or {}).get("tema"))) >= AG.UMBRAL_TEMA:
+            cands.append((c, t))
+    if not exacta and len(cands) != 1:
+        return {"estado": "ambigua" if cands else "nada", "ids": [t["id"] for _, t in cands], "a_tiempo": None}
+    c, t = exacta or cands[0]
+    e = entrega_de(memoria, pieza_id, ruta) or ahora
+    t.update({"estado": "producida", "pieza": ruta, "entregada": e.strftime("%Y-%m-%dT%H:%M")})
+    t.pop("en_produccion", None)
+    if not dry_run:
+        escribir(registro, reg)
+    return {"estado": "marcada", "ids": [t["id"]], "a_tiempo": a_tiempo_de(t, c)[0]}
 
 
 def rangos(v):
@@ -1104,8 +1273,14 @@ def cmd_calibrar(a):
             if x:
                 posibles.append((t, x))
     print("[trending] calibrar · %d tendencia(s) producida(s) con vistas medidas" % len(filas))
+    corrida_de, lados = {t["id"]: c for c, t in reversed(tendencias_previas(reg))}, {"a tiempo": [], "tarde": []}
     for t, v in sorted(filas, key=lambda f: -f[0]["viral"]):
-        print("  [%3d] %-46s %9s vistas · %7s por día · %s" % (t["viral"], t["titulo"][:46], format(v["vistas"], ","), format(int(round(v["por_dia"])), ","), t["pieza"]))
+        como, holgura = a_tiempo_de(t, corrida_de[t["id"]])
+        if como:
+            lados["a tiempo" if como == "a tiempo" else "tarde"].append(v["por_dia"])
+        print("  [%3d] %-46s %9s vistas · %7s por día · %s · %s" % (
+            t["viral"], t["titulo"][:46], format(v["vistas"], ","), format(int(round(v["por_dia"])), ","),
+            "%s (%s %s del límite)" % (como, dur(abs(holgura)), "antes" if holgura >= 0 else "después") if como else "sin hora de entrega", t["pieza"]))
     for t, _ in sin_medir:
         print("  [%3d] %s · sin métricas todavía (corre /analyze-improve)" % (t["viral"], t["titulo"][:60]))
     for t, x in posibles:
@@ -1115,6 +1290,12 @@ def cmd_calibrar(a):
         print("  correlación de rangos entre la puntuación y las vistas por día: %+.2f (n = %d)%s" % (r, len(filas), "" if len(filas) >= 8 else " · con pocos videos todavía es una pista"))
     else:
         print("  n = %d (< 3): todavía es una hipótesis que la puntuación ordene bien; hace falta producir desde una tendencia y marcarla" % len(filas))
+    if min(len(lados["a tiempo"]), len(lados["tarde"])) >= 3:
+        print("  el reloj: mediana de %s vistas por día en lo que salió antes del mejor momento (n = %d) frente a %s en lo que salió después (n = %d)" % (
+            format(int(round(mediana(lados["a tiempo"]))), ","), len(lados["a tiempo"]), format(int(round(mediana(lados["tarde"]))), ","), len(lados["tarde"])))
+    else:
+        print("  el reloj: %d a tiempo y %d después del mejor momento con vistas medidas (< 3 por lado): que salir antes rinda más sigue siendo una hipótesis" % (
+            len(lados["a tiempo"]), len(lados["tarde"])))
     return 0
 
 
@@ -1174,7 +1355,7 @@ def cmd_tiempos(a):
         print("    · %s · reloj %s = agentes %s + producir %s + espera %s%s%s" % (
             t["titulo"][:52], dur(k["reloj"]), dur(k["agentes"]), dur(k["producir"]), dur(k["espera"]),
             " · lo más largo: %s" % ", ".join("%s %s" % (rol, dur(m)) for rol, m in k["roles"]) if k["roles"] else "",
-            " · %s" % ("a tiempo" if t["a_tiempo"] else "fuera de tiempo") if isinstance(t.get("a_tiempo"), bool) else ""))
+            " · %s" % a_tiempo_de(t, c)[0] if a_tiempo_de(t, c)[0] else ""))
     return 0
 
 
@@ -1204,6 +1385,9 @@ def main():
     s.add_argument("--estado", required=True, choices=("producida", "descartada", "propuesta"))
     s.add_argument("--pieza")
     s.add_argument("--nota")
+    s = sub.add_parser("expediente", help="lo que /trending ya sabe de una tendencia, para el flujo que la produce")
+    s.add_argument("id")
+    s.add_argument("--trabajo", help="la sesión del video: deja ahí tendencia.json y tendencia.md y anota en_produccion")
     sub.add_parser("calibrar", help="puntuación frente a vistas por día de lo producido")
     sub.add_parser("tiempos", help="el reloj hasta la entrega por formato y en qué se fue el de cada video salido de una tendencia")
     a = ap.parse_args()
@@ -1215,7 +1399,7 @@ def main():
         ap.print_usage()
         return 2
     return {"senales": cmd_senales, "excluir": cmd_excluir, "importar": cmd_importar, "top": cmd_top, "marcar": cmd_marcar, "calibrar": cmd_calibrar,
-            "tiempos": cmd_tiempos}[a.cmd](a)
+            "tiempos": cmd_tiempos, "expediente": cmd_expediente}[a.cmd](a)
 
 
 if __name__ == "__main__":
