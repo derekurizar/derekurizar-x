@@ -347,11 +347,13 @@ def casa_termino(termino, texto, contexto=None):
     """¿Un término de tendencia («Portillo», «coatepeque fútbol club», «CANG») habla de lo mismo que ese texto?"""
     if AG.plano(termino).strip() and re.search(r"\b%s\b" % re.escape(AG.plano(termino).strip()), AG.plano(texto)):
         return True
-    kt = AG.claves(termino)   # «Cruz Azul» no casa con «Partido Azul»: con 1 o 2 claves, todas; con más, todas menos una
-    if bool(kt) and len(kt & AG.claves(texto)) >= (len(kt) if len(kt) <= 2 else len(kt) - 1):
+    # las claves con sus siglas y compuestos: «Antigua GFC» son dos («antigu», «gfc»), no una que case con cualquier Antigua
+    mas = lambda t: AG.claves(t) | {AG.plano(m.group(0)) for m in RE_SIGLA.finditer(str(t or ""))} | compuestos(t)   # noqa: E731
+    kt, kx = mas(termino), mas(texto)   # «Cruz Azul» no casa con «Partido Azul»: con 1 o 2 claves, todas; con más, todas menos una
+    if bool(kt) and len(kt & kx) >= (len(kt) if len(kt) <= 2 else len(kt) - 1):
         return True
     # un término largo («club social y deportivo xelajú mario camposeco»): tres claves, o dos si además su contexto toca el texto
-    comunes = len(kt & AG.claves(texto))
+    comunes = len(kt & kx)
     return len(kt) >= 3 and (comunes >= 3 or (comunes >= 2 and bool(set(contexto or []) & (fichas(texto) - kt))))
 
 
@@ -974,6 +976,8 @@ def senales_sin_opcion(S, opciones, descartadas, ya, descartes, hubo_repesca=Fal
     por_senal = {str(d.get("senal") or "").strip(): str(d.get("motivo") or "").strip() for d in descartes if isinstance(d, dict) and d.get("senal") and d.get("motivo")}
 
     def cubre_termino(x, texto, fk):
+        if len(set(x.get("contexto") or []) & fk) >= 2:   # la opción cuenta la historia de la que habla el término, aunque no lo nombre
+            return True
         return casa_termino(x["termino"], texto, x.get("contexto")) and (not una_palabra(x["termino"]) or bool(set(x.get("contexto") or []) & fk))
 
     def motivo_de(ids, titulo):
@@ -993,7 +997,8 @@ def senales_sin_opcion(S, opciones, descartadas, ya, descartes, hubo_repesca=Fal
         if (es_x and x.get("de_guatemala") and x.get("contexto")) or (not es_x and (numero(x.get("trafico")) or 0) >= GOOGLE_FUERTE):
             if any(cubre_termino(x, texto, fk) for texto, fk, _ in ops):
                 continue
-            h = next((h for h in hechos if x["id"] in (h.get("terminos") or [])), None)
+            suyos = [h for h in hechos if x["id"] in (h.get("terminos") or [])]   # su hecho: el que además habla de lo que dice su contexto
+            h = next((h for h in suyos if len(set(x.get("contexto") or []) & set(h["claves"])) >= 2), None) or (suyos[0] if suyos and not x.get("contexto") else None)
             f, ftxt = fuerza_de([x])
             fuertes.append(([x["id"]] + ([h["id"]] if h else []), h["titulo"] if h else "«%s»" % x["termino"], f + (10 * len(h["grupos"]) if h else 0),
                             "%s «%s»%s%s" % ("X" if es_x else "Google Trends", x["termino"], " (%s)" % ftxt if ftxt else "", " · %d grupo(s) de medios" % len(h["grupos"]) if h else ""),

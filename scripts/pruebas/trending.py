@@ -408,6 +408,14 @@ def main():
         so2 = TR.senales_sin_opcion(Ss, ops, [{"titulo": "Cristian Álvarez renuncia a CREO y a su candidatura de diputado", "motivo": "TR4 no es de Guatemala"}], [], [], hubo_repesca=True)
         ok(so2[0]["motivo"].startswith("un candidato sobre esto no pasó: TR4") and not any(x["repesca"] for x in so2), "un candidato que cayó en un gate da el motivo, y tras la repesca no se pide otra")
         ok(isinstance(c.get("sin_opcion"), list) and "Tendencias que nadie cubrió" not in out, "la corrida guarda sus señales sin opción (en la maqueta no hay ninguna fuerte sin cubrir)")
+        ok(not TR.casa_termino("Antigua GFC", "1776: el trazo de la Nueva Guatemala tras dejar la Antigua") and TR.casa_termino("Antigua GFC", "Mauricio Tapia sale de Antigua GFC"),
+           "«Antigua GFC» son dos claves (con su sigla): no casa con cualquier pieza que diga Antigua")
+        Sc = {"terminos": [{"id": "x1", "termino": "San Marcos", "de_guatemala": True, "pos": 10, "contexto": ["escuin", "sitio", "amplia", "ixchig"], "linea": "Tendencia en Guatemala"}],
+              "hechos": [{"id": "h9", "titulo": "Puente entre La Blanca y Ocós facilitará el transporte en San Marcos", "claves": ["puente", "blanca", "ocos", "marcos"], "grupos": ["a"], "dominios": ["a"],
+                          "de_guatemala": True, "terminos": ["x1"]}]}
+        opc = [{"titulo": "Estado de sitio ampliado: qué hace el Congreso", "que_pasa": "El Ejecutivo amplía el estado de sitio a Escuintla e Ixchiguán.", "angulo": "x", "formato": {"tema": "estado de sitio"}}]
+        ok(TR.senales_sin_opcion(Sc, opc, [], [], []) == [] and TR.senales_sin_opcion(Sc, [], [], [], [])[0]["titulo"] == "«San Marcos»",
+           "una tendencia queda cubierta si una opción cuenta la historia de su contexto aunque no la nombre, y no se le cuelga un hecho que solo comparte el nombre")
 
         # la señal más fiel
         TFp = TR.con_fichas([{"titulo": t, "url": "u%d" % i, "dominio": dm, "clase": cl, "grupo": gr, "fecha": "2026-12-14T0%d:00" % i} for i, (t, dm, cl, gr) in enumerate((
