@@ -25,17 +25,18 @@ Lo propio vive en `scripts/trending.py` (único escritor de `ideas/trending.json
 2. **Señales sin navegador.** `python3 scripts/trending.py senales --dir <dir>` (≈ 10 s).
 3. **Señales en Chrome** (§ 3; solo lectura). Con `sin-redes`, o si Chrome no responde, se salta y se dice.
 4. **Fundir.** `python3 scripts/trending.py senales --dir <dir> --fundir` → `senales.json` y el digesto `senales.txt`.
-5. **Exploradores.** Tres `ideas-explorador` en un solo mensaje (herramienta Agent), uno por frente; con `enfoque`, uno
-   solo (`frente: enfoque`). Cada uno lee `<dir>/senales.txt` y `<dir>/excluir.txt` y escribe
+5. **Exploradores.** Cuatro `ideas-explorador` en un solo mensaje (herramienta Agent): uno por frente y uno para lo que
+   viene (§ 7d); con `enfoque`, uno solo (`frente: enfoque`). Cada uno lee `<dir>/senales.txt` y `<dir>/excluir.txt` y escribe
    `<dir>/tendencias_<frente>.json`.
 6. **Ranking.** `python3 scripts/trending.py importar <dir> --top <n>` y `make validate`.
 7. **Reporte.** Lo que imprime `importar`, tal cual: las opciones, «ya lo tienes» y las descartadas con su motivo.
 8. **Elegir y arrancar** (§ 7b): una pregunta, «¿Cuál produzco ahora?».
 
-Los tres frentes:
+Los frentes:
 
 | Frente | Cubre |
 |---|---|
+| `viene` | lo que tiene fecha en los próximos 7 días (§ 7d): va en su propia sección del reporte |
 | `poder` | política, Congreso, justicia, seguridad, corrupción, las elecciones |
 | `calle` | deportes, cultura y farándula, redes y virales, tecnología que afecta a la gente |
 | `territorio` | clima y desastres, volcanes, obras y movilidad, precios y economía, salud |
@@ -205,7 +206,7 @@ opción dice su reloj y el usuario decide.
 | TR2 | el hecho tiene ≤ 7 días o casa con una señal viva; si no, no es tendencia |
 | TR3 | sin 1 fuente oficial o 2 grupos de medios **sobre el hecho** (fechadas en los últimos 7 días; una nota más vieja o sin fecha es un antecedente y no confirma lo de hoy; una cita que no está en su página no cuenta): `verificable` ≤ 3 y el aviso «por confirmar» |
 | TR4 | lo de fuera de Guatemala sin `angulo_gt` con su fuente se descarta |
-| TR5 | lo ya producido en 60 días no se propone: sale en «ya lo tienes» (puede valer volver a subirlo), salvo un express de ≤ 48 h, que es un hecho nuevo y se queda con el aviso; lo descartado no vuelve en 14 días; lo propuesto en los últimos 3 días que sigue vivo sale como «sigue · día N» |
+| TR5 | lo ya producido en 60 días no se propone (casa por tema **y** por alguna palabra del id del candidato: «acatenango-…» no repite «la erupción del volcán de Fuego»): sale en «ya lo tienes» (puede valer volver a subirlo), salvo un express de ≤ 48 h, que es un hecho nuevo y se queda con el aviso; lo descartado no vuelve en 14 días; lo propuesto en los últimos 3 días que sigue vivo sale como «sigue · día N» |
 | TR6 | el formato cumple lo suyo (§ 4) |
 
 ## 6b. «Ya lo tienes»: volver a subir toma 0 minutos
@@ -260,6 +261,35 @@ agentes (≈ 2 min con candidatos; ≈ 15 s en la terminal).
 2. La sesión escribe `tendencias_pulso.json` con ≤ 5 candidatos de lo nuevo (frente `pulso`), con los enlaces del feed
    y ≤ 3 fetch, y `importar <dir> --pulso` deja una corrida `tipo: "pulso"`: lo nuevo y lo de la mañana que sigue vivo,
    **en la misma escala 0–100**. `top` enseña esa corrida; el pulso siguiente sigue comparando con la completa.
+
+## 7c2. El arrastre: lo propuesto que sigue vivo
+
+Los exploradores no vuelven a proponer lo que ya está propuesto (`excluir.txt`). Para que eso no saque de la lista lo
+que nació en un pulso o en la corrida de ayer, **una corrida completa arrastra** las propuestas de los últimos 3 días (lo
+que viene, hasta su pico) que no han vencido y que ningún candidato de hoy repite (`arrastrar()`):
+
+- su `tendencia` se vuelve a medir contra las señales de ahora, sin ids: los términos de Google y de X que la nombran
+  (uno de una sola palabra, solo si su contexto la toca), la cobertura por titulares y TikTok. Si la corrida no leyó X,
+  no baja de la que tenía;
+- su `ventana` usa la vida que queda, sus citas se comprueban y sus avisos de fuentes se rehacen;
+- sale como «sigue de las HH:MM (antes N)» si es de hoy, o «sigue · día N».
+
+El 2026-12-14 el estado de sitio ampliado nació en el pulso de las 17:54 con 59 puntos (sin X); en la corrida completa de
+las 18:08, ya como tendencia n.º 1 de X y con 6 grupos de medios, subió a 78 sin que nadie lo volviera a proponer.
+
+## 7d. Lo que viene
+
+El 2026-12-14 la final (17 y 20 de diciembre) y las Gemínidas salieron cuando ya estaban encima. El cuarto explorador
+(`viene`) busca **lo que ya tiene fecha en los próximos 7 días** (partidos, sesiones y votaciones, audiencias, plazos del
+TSE, conciertos, feriados, fenómenos del cielo, publicaciones oficiales; parte de `calendario.py --proximas 7`) y propone
+**la previa**, para que el video esté publicado antes de que pase.
+
+- `pico` obligatorio y futuro, a ≤ 7 días (TR1, TR2). Nunca `express` ni `express_historia`: eso es del día del hecho (TR6).
+- **Su reloj se mide contra el pico:** límite = el pico; «mejor antes de» = un día antes (o el primer tercio de lo que
+  falta, si falta menos de día y medio). La `ventana` usa lo que falta para el pico.
+- **Sección propia** en el reporte («Lo que viene», V1…V3; se guardan hasta 5), fuera de las opciones de hoy, con «pico
+  jue 17, 20:00 (faltan 3 d 11 h)». Vuelve cada día como «sigue · día N» hasta que pasa.
+- En la parada final se puede elegir una («V1»): se produce igual, con `tendencia:<id>`.
 
 ## 8. Límites
 

@@ -43,6 +43,17 @@ Señal más fiel (v2, ola 4):
   · «ya lo tienes» sale también de las señales: una pieza del canal (todo el inventario) de la que hoy hablan ≥ 2 grupos
     de medios o una tendencia de dos palabras o más.
 
+Lo que viene (v2, ola 5): el frente `viene` son hechos con fecha en los próximos VIENE_DIAS días (un partido, una
+votación, un plazo, un fenómeno del cielo). Llevan `pico` obligatorio y futuro; su límite es el pico y su «mejor antes de»,
+un día antes; no pueden ser express (el express es del día del hecho). Van en su propia sección del reporte, fuera de las
+N opciones de hoy, y siguen saliendo («sigue · día N») hasta que pasa el pico.
+
+Arrastre: los exploradores no vuelven a proponer lo que ya está propuesto (excluir.txt), así que una corrida completa
+ARRASTRA las propuestas de los últimos DIAS_SIGUE días que no han vencido y nadie volvió a proponer (arrastrar()): su
+tendencia se vuelve a medir con las señales de ahora (los términos de Google y de X que casan y traen contexto, la
+cobertura por titulares, TikTok) y su ventana con la vida que queda. Así lo que nació en un pulso o en la mañana sigue
+en la lista mientras siga vivo, con la puntuación al día.
+
 Gates de `importar`:
   TR1 esquema del candidato (y del registro, con --check)
   TR2 el hecho tiene ≤ HECHO_MAX_DIAS días o casa con una señal viva; si no, no es tendencia
@@ -142,7 +153,7 @@ RUIDO = re.compile(r"hor[oó]scopo|/opinion/|/columnas?/|/vida/|/estilo-de-vida/
 # medios de Guatemala cuyo dominio no termina en .gt (lo demás se reconoce por el .gt)
 MEDIOS_GT = {"prensalibre.com", "guatevision.com", "soy502.com", "emisorasunidas.com", "prensacomunitaria.org", "chapintv.com",
              "canalantigua.tv", "ojoconmipisto.com", "agenciaocote.com", "epinvestiga.com", "tn23.tv"}
-FRENTES = ("poder", "calle", "territorio", "enfoque", "pulso")
+FRENTES = ("poder", "calle", "territorio", "enfoque", "pulso", "viene")
 # flujo → (comando, formato de agenda.py cuyo estimado se usa sin medidas; None = EXPRESS_MIN)
 FLUJOS = {"video3d": ("/video-3d", "video3d"), "relieve": ("/relieve", "video3d"), "historia": ("/historia", "historia"),
           "explica": ("/explica", "explica"), "express": ("/noticia-express", None), "express_historia": ("/noticia-express-historia", None)}
@@ -170,6 +181,8 @@ SATURADO_N, SATURADO_DIAS, PENA_SATURADO = 3, 7, 10
 TIKTOK_LIKES, TIKTOK_PUNTUA_H, TIKTOK_MAX_H = 5000, 48, 72
 VENTANA = ((24, 5), (12, 4), (6, 3), (3, 2))   # vida ÷ producción ≥ N → puntos; menos de 3 veces = 1
 GUARDADAS = 10          # tendencias por corrida que quedan en el registro
+VIENE_DIAS = 7          # lo que viene: el pico cae en estos días
+VIENE_GUARDADAS, VIENE_TOP = 5, 3   # cuántas de «lo que viene» se guardan y cuántas se imprimen
 ENFRIA_H = 12           # pulso: una opción sin titular en estas horas sale «sin titulares nuevos» (no resta: el pulso no ve X)
 PULSO_NUEVOS = 12       # pulso: hechos nuevos que se listan
 ALERTAS = {"conred.gob.gt", "insivumeh.gob.gt"}   # pulso: de estas, un boletín suelto sí es noticia; de otra oficina, no
@@ -299,18 +312,31 @@ def entidades(*textos):
     """Los nombres propios de un texto, como PALABRAS ENTERAS: una palabra con mayúscula que no abre frase y no es genérica
     («Nacional», «Congreso»), una sigla o un compuesto con número. Se le pide a quien escribe en español corriente (un
     candidato, el tema de una pieza); un titular en «Title Case» las daría todas."""
-    E = set()
+    return set().union(*nombres(*textos)) if nombres(*textos) else set()
+
+
+def nombres(*textos):
+    """Los nombres propios como GRUPOS de palabras: las mayúsculas seguidas son un solo nombre («Anillo Periférico», «Nery
+    Ramos»), y dos nombres en común son dos cosas distintas nombradas, no las dos palabras de una. → {frozenset(palabras)}"""
+    N = set()
     for t in textos:
         t = str(t or "")
-        E |= {AG.plano(m.group(0)) for m in RE_SIGLA.finditer(t)} | compuestos(t)
+        N |= {frozenset([AG.plano(m.group(0))]) for m in RE_SIGLA.finditer(t)} | {frozenset([c]) for c in compuestos(t)}
+        grupo, fin = set(), None
         for m in RE_PALABRA.finditer(t):
             w, antes = m.group(0), t[:m.start()].rstrip()
-            if len(w) < 4 or not w[0].isupper() or not antes or antes[-1] in INICIO_DE_FRASE:
-                continue
-            k = AG.plano(w)[:6]
-            if k not in GENERICAS and k not in COMUNES and AG.plano(w) not in AG.STOP:
-                E.add(AG.plano(w))
-    return E
+            propia = len(w) >= 4 and w[0].isupper() and bool(antes) and antes[-1] not in INICIO_DE_FRASE
+            if grupo and not (propia and fin is not None and not t[fin:m.start()].strip()):   # se cortó la racha de mayúsculas
+                N.add(frozenset(grupo))
+                grupo = set()
+            if propia:
+                k = AG.plano(w)[:6]
+                if k not in GENERICAS and k not in COMUNES and AG.plano(w) not in AG.STOP:
+                    grupo.add(AG.plano(w))
+                fin = m.end()
+        if grupo:
+            N.add(frozenset(grupo))
+    return N
 
 
 def con_fichas(titulares):
@@ -324,11 +350,12 @@ def con_fichas(titulares):
     return out
 
 
-def casan_fichas(todas, E, kt, pt):
+def casan_fichas(todas, N, kt, pt, estricto=False):
     """¿Un titular (sus fichas kt y sus palabras pt) habla de lo mismo que un texto con fichas `todas` y nombres propios
-    `E`? Dos nombres propios en común; o uno y tres fichas en común; o cinco fichas en común aunque ninguna sea un nombre."""
-    com, e = kt & todas, pt & E
-    return len(e) >= 2 or (bool(e) and len(com) >= 3) or len(com) >= 5
+    `N` (nombres())? Dos nombres en común; o uno y tres fichas en común; o cinco fichas en común aunque ninguna sea un
+    nombre. `estricto` (el tema largo de una pieza ya producida, lleno de palabras corrientes): solo los dos nombres."""
+    com, e = kt & todas, sum(1 for n in N if n & pt)
+    return e >= 2 or (not estricto and ((e >= 1 and len(com) >= 3) or len(com) >= 5))
 
 
 def cobertura(x, TF):
@@ -337,8 +364,8 @@ def cobertura(x, TF):
     f = x.get("formato") or {}
     textos = (x.get("titulo"), f.get("tema"), x.get("que_pasa"))
     todas = set().union(*(fichas(t) for t in textos)) | fichas(str(x.get("id") or "").replace("-", " "))
-    E = entidades(*textos)
-    hits = [t for t, kt, pt in TF if casan_fichas(todas, E, kt, pt)]
+    N = nombres(*textos)
+    hits = [t for t, kt, pt in TF if casan_fichas(todas, N, kt, pt)]
     return {"n": len(hits), "grupos": sorted({t["grupo"] for t in hits if t.get("clase")}), "dominios": sorted({t["dominio"] for t in hits}),
             "ultima": max([t["fecha"] for t in hits] or [None], key=lambda v: v or "")}
 
@@ -703,8 +730,8 @@ def ya_lo_tienes(previos, S, TF, inv, vistas, pubs):
         if not x.get("ruta") or x["slug"] in slugs or str(x.get("estado") or "listo") not in ("listo", "entregado", "publicado"):
             continue
         tema = str(x.get("tema") or "") or x["slug"].replace("-", " ")
-        todas, E = fichas(tema) | fichas(x["slug"].replace("-", " ")), entidades(tema)
-        hits = [t for t, kt, pt in TF if casan_fichas(todas, E, kt, pt)]
+        todas, N = fichas(tema) | fichas(x["slug"].replace("-", " ")), nombres(tema)
+        hits = [t for t, kt, pt in TF if casan_fichas(todas, N, kt, pt, estricto=True)]
         grupos = sorted({t["grupo"] for t in hits if t.get("clase")})
         terminos = [t for t in (S or {}).get("terminos", []) if t.get("de_guatemala") and not una_palabra(t["termino"]) and casa_termino(t["termino"], tema)]
         if len(grupos) < 2 and not terminos:
@@ -813,6 +840,8 @@ def validar_candidato(c):
         F.append("senales no es una lista de ids")
     if c.get("pico") not in (None, "") and not (momento(c.get("pico")) and "T" in str(c["pico"])):
         F.append("pico no es AAAA-MM-DDTHH:MM (o quítalo si no se conoce)")
+    if c.get("frente") == "viene" and not c.get("pico"):
+        F.append("lo que viene lleva pico (AAAA-MM-DDTHH:MM: cuándo pasa)")
     return F
 
 
@@ -1001,8 +1030,10 @@ def relojes(memdir, med=None):
     return out
 
 
-def ventana(c, rel):
-    veces = c["vida_h"] * 60.0 / max(1, rel[c["formato"]["flujo"]]["min"])
+def ventana(c, rel, corrida=None):
+    """Cuántas veces cabe la producción en la vida de la tendencia: vida_h, o lo que falta para el límite si hay pico."""
+    vida_min = horas_entre(corrida, marcas_crudas(c, corrida)[1]) * 60.0 if corrida and c.get("pico") else c["vida_h"] * 60.0
+    veces = vida_min / max(1, rel[c["formato"]["flujo"]]["min"])
     return next((p for n, p in VENTANA if veces >= n), 1)
 
 
@@ -1014,12 +1045,21 @@ def piso(d):
 def marcas(c, corrida):
     """(mejor_antes, limite) de una opción. límite = corrida + vida_h, o el pico si cae después; mejor antes de = el
     primer tercio de esa vida, o el pico si es futuro y cae antes."""
+    mejor, limite = marcas_crudas(c, corrida)
+    return piso(mejor), piso(limite)
+
+
+def marcas_crudas(c, corrida):
+    """Las marcas sin redondear. Lo que VIENE (frente `viene` con pico futuro) se mide contra el pico: el límite es el pico
+    y lo mejor es salir un día antes (o, si falta menos de día y medio, en el primer tercio de lo que falta)."""
+    pico = momento(c.get("pico"))
+    if c.get("frente") == "viene" and pico and pico > corrida:
+        return max(corrida + (pico - corrida) / MEJOR_ENTRE, pico - datetime.timedelta(hours=24)), pico
     limite = corrida + datetime.timedelta(hours=float(c["vida_h"]))
     mejor = corrida + datetime.timedelta(hours=float(c["vida_h"]) / MEJOR_ENTRE)
-    pico = momento(c.get("pico"))
     if pico and pico > corrida:
         limite, mejor = max(limite, pico), min(mejor, pico)
-    return piso(mejor), piso(limite)
+    return mejor, limite
 
 
 def dur(minutos):
@@ -1079,11 +1119,28 @@ def total(partes, saturado):
     return max(0, int(round(sum((partes[k] - 1) / 4.0 * w for k, w in PESOS.items()))) - (PENA_SATURADO if saturado else 0))
 
 
+AVISOS_DE_FUENTES = ("por confirmar", "cita no encontrada", "se vence en ~")   # y «N fuente(s) no abrieron»: se recalculan al arrastrar
+
+
+def avisos_de_fuentes(c, v, ahora):
+    """Lo que hay que saber de las fuentes de un candidato (o de una tendencia del registro) con `verificable` = v."""
+    out, fs = [], [x for x in c.get("fuentes") or [] if isinstance(x, dict)]
+    if v <= 3:
+        viejas = len([x for x in fs if x.get("comprobada") is not False]) - len(fuentes_que_cuentan(c, ahora))
+        out.append("por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho%s" % (
+            " (%d fuente(s) son antecedentes de hace más de %d días o no traen fecha)" % (viejas, FUENTE_MAX_DIAS) if viejas else ""))
+    if any(x.get("comprobada") is False for x in fs):
+        out.append("cita no encontrada en la nota de %s: esa fuente no cuenta" % ", ".join(str(x.get("medio") or FW.dominio(str(x.get("url")))) for x in fs if x.get("comprobada") is False))
+    if any("comprobada" in x and x["comprobada"] is None for x in fs):
+        out.append("%d fuente(s) no abrieron: sin comprobar" % sum(1 for x in fs if "comprobada" in x and x["comprobada"] is None))
+    return out
+
+
 def puntuar(c, S, rel, sat, ahora, TF=None):
     buenas, quitadas, por_id = senales_validas(c, S)
     cov = cobertura(c, TF) if TF else None
     tv, donde, ultima = tendencia(c, buenas, por_id, ahora, cov)
-    partes = {"tendencia": tv, "verificable": verificable(c, ahora), "ventana": ventana(c, rel)}
+    partes = {"tendencia": tv, "verificable": verificable(c, ahora), "ventana": ventana(c, rel, ahora)}
     partes.update({k: c["puntaje"][k] for k in DEL_EXPLORADOR})
     saturado = sorted(k for k in claves_cand(c) if k in sat)
     avisos = []
@@ -1091,15 +1148,7 @@ def puntuar(c, S, rel, sat, ahora, TF=None):
         avisos.append("ÚLTIMA HORA")
     if c.get("sensible"):
         avisos.append("⚠ sensible: %s" % (str(c.get("nota") or "víctimas o un caso abierto: sin morbo y sin culpar sin sentencia")[:140]))
-    if partes["verificable"] <= 3:
-        viejas = len([x for x in c.get("fuentes") or [] if isinstance(x, dict) and x.get("comprobada") is not False]) - len(fuentes_que_cuentan(c, ahora))
-        avisos.append("por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho%s" % (
-            " (%d fuente(s) son antecedentes de hace más de %d días o no traen fecha)" % (viejas, FUENTE_MAX_DIAS) if viejas else ""))
-    fs = [x for x in c.get("fuentes") or [] if isinstance(x, dict)]
-    if any(x.get("comprobada") is False for x in fs):
-        avisos.append("cita no encontrada en la nota de %s: esa fuente no cuenta" % ", ".join(str(x.get("medio") or FW.dominio(str(x.get("url")))) for x in fs if x.get("comprobada") is False))
-    if any("comprobada" in x and x["comprobada"] is None for x in fs):
-        avisos.append("%d fuente(s) no abrieron: sin comprobar" % sum(1 for x in fs if "comprobada" in x and x["comprobada"] is None))
+    avisos += avisos_de_fuentes(c, partes["verificable"], ahora)
     if saturado:
         avisos.append("tema saturado en tu feed (%s: %s) · −%d" % (", ".join(saturado), ", ".join(sorted(set(sat[saturado[0]]))[:3]), PENA_SATURADO))
     avisos += c.get("_avisos", []) + ["señal quitada: %s" % q for q in quitadas]
@@ -1117,16 +1166,22 @@ def gates(c, ahora, S, producidos, reg, express_ok):
     f, cuando = c["formato"], momento(c["cuando"])
     edad_h = horas_entre(cuando, ahora)
     buenas, _, _ = senales_validas(c, S)
-    if edad_h > HECHO_MAX_DIAS * 24 and not buenas:
+    viene, pico = c.get("frente") == "viene", momento(c.get("pico"))
+    if viene and not (pico and ahora < pico <= ahora + datetime.timedelta(days=VIENE_DIAS, hours=24)):
+        return "TR2 lo que viene necesita un pico futuro en los próximos %d días (pico: %s)" % (VIENE_DIAS, c.get("pico")), None
+    if viene and f["flujo"].startswith("express"):
+        return "TR6 lo que viene no es un express (el express es del día del hecho): propón la previa como video3d, historia o explica", None
+    if edad_h > HECHO_MAX_DIAS * 24 and not buenas and not viene:
         return "TR2 el hecho es del %s (más de %d días) y no casa con ninguna señal viva" % (c["cuando"][:10], HECHO_MAX_DIAS), None
     if edad_h < -24:
         return "TR2 `cuando` está en el futuro (%s)" % c["cuando"], None
     ang = c.get("angulo_gt") if isinstance(c.get("angulo_gt"), dict) else {}
     if c.get("de_guatemala") is not True and not (len(str(ang.get("texto") or "").strip()) >= 12 and re.match(r"https?://", str(ang.get("url") or ""))):
         return "TR4 no es de Guatemala y no trae angulo_gt con su fuente", None
-    ks = claves_cand(c)
+    ks, del_id = claves_cand(c), AG.claves(str(c["id"]).replace("-", " "))
     for x in producidos:
-        if AG.parecido(ks, set(x["claves"])) >= AG.UMBRAL_TEMA:
+        # el id dice de qué trata: «acatenango-…» no repite «la erupción del volcán de Fuego» aunque comparta «volcán» y «fuego»
+        if AG.parecido(ks, set(x["claves"])) >= AG.UMBRAL_TEMA and del_id & set(x["claves"]):
             if f["flujo"].startswith("express") and edad_h <= EXPRESS_MAX_H:   # un hecho de hoy no repite una pieza de antes
                 c.setdefault("_avisos", []).append("en tu canal ya está %s (%s): puede valer volver a subirlo junto a este" % (x["slug"], x["fecha"]))
                 break
@@ -1157,7 +1212,7 @@ def sigue_desde(c, reg, ahora):
     ks, primera = claves_cand(c), None
     for corrida, t in tendencias_previas(reg):
         dias = (ahora.date() - AG.fecha(corrida["fecha"])).days
-        if 1 <= dias <= DIAS_SIGUE and t["estado"] == "propuesta" and (t["id"] == c["id"] or AG.parecido(ks, AG.claves(t["titulo"], t["id"])) >= AG.UMBRAL_TEMA):
+        if 1 <= dias <= (VIENE_DIAS + 3 if c.get("frente") == "viene" else DIAS_SIGUE) and t["estado"] == "propuesta" and (t["id"] == c["id"] or AG.parecido(ks, AG.claves(t["titulo"], t["id"])) >= AG.UMBRAL_TEMA):
             primera = max(primera or 0, dias)
     return primera + 1 if primera else None
 
@@ -1198,9 +1253,16 @@ def imprimir(corrida, n, ahora, rel=None):
         L.append("  leído: Google Trends %s · %s titulares · X %s · TikTok %s · seguidores %s%s" % (
             fl.get("google_trends", "—"), fl.get("titulares", "—"), fl.get("x", "—"), fl.get("tiktok", "—"), fl.get("seguidores", "—"),
             " · feeds caídos: %s" % ", ".join(fl["feeds_caidos"]) if fl.get("feeds_caidos") else ""))
-    for i, t in enumerate(corrida["tendencias"][:n], 1):
+    hoy, viene = [t for t in corrida["tendencias"] if t["frente"] != "viene"], [t for t in corrida["tendencias"] if t["frente"] == "viene"]
+    L[0] = L[0].replace("· %d opción(es)" % min(n, len(corrida["tendencias"])), "· %d opción(es)%s" % (min(n, len(hoy)), " y %d que viene(n)" % min(VIENE_TOP, len(viene)) if viene else ""))
+    for i, t in [(str(i), t) for i, t in enumerate(hoy[:n], 1)] + [("V%d" % i, t) for i, t in enumerate(viene[:VIENE_TOP], 1)]:
         p = t["partes"]
-        L += ["", "%d. [%d] %s%s%s%s" % (i, t["viral"], t["titulo"], " · %s%s" % (t["vivo"], " (antes %d)" % t["viral_antes"] if t.get("viral_antes") not in (None, t["viral"]) else "")
+        if i == "V1":
+            L += ["", "Lo que viene (tiene fecha: prepáralo antes de su pico):"]
+        if i.startswith("V") and momento(t.get("pico")):
+            falta = horas_entre(ahora, momento(t["pico"]))
+            t = dict(t, titulo="%s · pico %s (%s)" % (t["titulo"], a_las(momento(t["pico"]), ahora), "ya pasó" if falta <= 0 else "faltan %s" % dur(falta * 60)))
+        L += ["", "%s. [%d] %s%s%s%s" % (i, t["viral"], t["titulo"], " · %s%s" % (t["vivo"], " (antes %d)" % t["viral_antes"] if t.get("viral_antes") not in (None, t["viral"]) else "")
                                          if t.get("vivo") else " · nuevo en el pulso" if corrida.get("tipo") == "pulso" else "",
                                          " · sigue · día %d" % t["sigue"] if t.get("sigue") else "", " · en producción" if t["estado"] == "propuesta" and t.get("en_produccion") else "" if t["estado"] == "propuesta" else " · %s" % t["estado"]),
               "   comando: %s" % t["comando"],
@@ -1286,8 +1348,9 @@ def cmd_importar(a):
         descartadas.append({"id": c["id"], "titulo": c["titulo"], "motivo": "repetida entre exploradores: queda «%s» (%s)" % (igual["titulo"][:60], igual["frente"])})
     unicos.sort(key=orden)
     if not a.sin_comprobar and (a.paginas or not SIN_RED):   # las citas de las que quedan arriba se buscan en su página
-        if comprobar_fuentes(unicos[:GUARDADAS], d, a.paginas):
-            for c in unicos[:GUARDADAS]:
+        arriba = [c for c in unicos if c["frente"] != "viene"][:GUARDADAS] + [c for c in unicos if c["frente"] == "viene"][:VIENE_GUARDADAS]
+        if comprobar_fuentes(arriba, d, a.paginas):
+            for c in arriba:
                 puntuar(c, S, rel, sat, ahora, TF)
             unicos.sort(key=orden)
     for c in unicos:
@@ -1296,6 +1359,9 @@ def cmd_importar(a):
     corrida = {"id": cid, "tipo": "pulso" if a.pulso else "completa", "dir": os.path.relpath(d, RAIZ) if d.startswith(RAIZ + os.sep) else d,
                "fecha": ahora.strftime("%Y-%m-%d"), "hora": ahora.strftime("%H:%M"), "fuentes_leidas": S.get("fuentes_leidas") or {},
                "tendencias": [resumen(c, ahora.strftime("%Y-%m-%d")) for c in unicos], "ya_lo_tienes": ya, "descartadas": descartadas}
+    if not a.pulso:   # lo propuesto en estos días que sigue vivo y nadie repitió entra con su puntuación al día
+        corrida["tendencias"] += arrastrar(reg, unicos, ahora, S, TF, rel, cid, d, a.paginas, comprobar=not a.sin_comprobar and bool(a.paginas or not SIN_RED))
+        corrida["tendencias"].sort(key=lambda t: (-t["viral"], -t["partes"]["tendencia"], -t["partes"]["verificable"], t["id"]))
     if a.pulso:   # las opciones de la corrida base que siguen vivas entran con su puntuación al día
         corrida["base"] = P.get("base")
         for o in P.get("opciones") or []:
@@ -1304,9 +1370,12 @@ def cmd_importar(a):
             elif not any(t["id"] == o["id"] or AG.parecido(AG.claves(t["titulo"], t["id"]), AG.claves(o["titulo"], o["id"])) >= AG.UMBRAL_TEMA for t in corrida["tendencias"]):
                 corrida["tendencias"].append(o)
         corrida["tendencias"].sort(key=lambda t: (-t["viral"], -t["partes"]["tendencia"], -t["partes"]["verificable"], t["id"]))
-    corrida["tendencias"] = corrida["tendencias"][:GUARDADAS]
-    for i, t in enumerate(corrida["tendencias"], 1):
+    hoy, viene = [t for t in corrida["tendencias"] if t["frente"] != "viene"][:GUARDADAS], [t for t in corrida["tendencias"] if t["frente"] == "viene"][:VIENE_GUARDADAS]
+    for i, t in enumerate(hoy, 1):
         t["puesto"] = i
+    for i, t in enumerate(viene, 1):
+        t["puesto"] = "V%d" % i
+    corrida["tendencias"] = hoy + viene
     reg["corridas"].append(corrida)
     reg["corridas"].sort(key=lambda c: c["id"])
     F = validar(reg)
@@ -1329,6 +1398,76 @@ def titulares_de(d):
     """Todos los titulares de una corrida: los de los feeds y los del contexto de las tendencias de X (titulares.json)."""
     T = leer(os.path.join(d, "titulares.json"), {}) or {}
     return (T.get("titulares") or []) + [t for ts in (T.get("contexto") or {}).values() for t in ts]
+
+
+def tendencia_de_registro(t, S, TF):
+    """La parte «tendencia» (1–5) de una tendencia ya guardada frente a las señales de ahora, sin ids: los términos de
+    Google y de X que la nombran (uno de una sola palabra solo si su contexto la toca), la cobertura por titulares y
+    TikTok. → (valor, de dónde sale, cobertura)"""
+    texto = " ".join(str(t.get(k) or "") for k in ("titulo", "que_pasa", "angulo")) + " " + str((t.get("formato") or {}).get("tema") or "")
+    fk, ks = fichas(texto), AG.claves(texto)
+    casan = [x for x in (S or {}).get("terminos", []) if casa_termino(x["termino"], texto)
+             and (not una_palabra(x["termino"]) or set(x.get("contexto") or []) & fk)]
+    v, donde = 1, []
+    g = [x for x in casan if x["id"].startswith("g")]
+    if g:
+        v += 2
+        donde.append("Google Trends «%s»%s" % (g[0]["termino"], " (%s)" % g[0]["trafico"] if g[0].get("trafico") else ""))
+    x = [x for x in casan if x["id"].startswith("x")]
+    xg = [y for y in x if y.get("de_guatemala")]
+    if xg:
+        v += 2
+        donde.append("X «%s» (tendencia en Guatemala%s)" % (xg[0]["termino"], ", %s publicaciones" % format(xg[0]["publicaciones"], ",") if xg[0].get("publicaciones") else ""))
+    elif x:
+        v += 1
+        donde.append("X «%s» (%s)" % (x[0]["termino"], x[0].get("linea") or "tendencia"))
+    cov = cobertura(t, TF)
+    if len(cov["grupos"]) >= 3:
+        v += 2
+        donde.append("%d grupos de medios en %d h" % (len(cov["grupos"]), TITULAR_MAX_H))
+    elif len(cov["grupos"]) == 2 or len(cov["dominios"]) >= 4:
+        v += 1
+        donde.append("%d grupos de medios (%d dominios)" % (len(cov["grupos"]), len(cov["dominios"])))
+    tk = [w for w in (S or {}).get("videos", []) if w["horas"] <= TIKTOK_PUNTUA_H and w["likes"] >= TIKTOK_LIKES and len(ks & AG.claves(w["texto"])) >= 2]
+    if tk:
+        v += 1
+        donde.append("TikTok: %s «me gusta» en %g h" % (format(tk[0]["likes"], ","), tk[0]["horas"]))
+    return min(5, v), donde, cov
+
+
+def arrastrar(reg, actuales, ahora, S, TF, rel, cid, d=None, paginas=None, comprobar=False):
+    """Las propuestas de los últimos DIAS_SIGUE días (lo que viene, hasta su pico) que no han vencido y que ningún
+    candidato de esta corrida repite, con la tendencia y la ventana al día. Si esta corrida no leyó X, la tendencia no
+    baja de la que tenía (no se le puede quitar lo que no se volvió a mirar)."""
+    out, vistos = [], set()
+    leyo_x = any(x["id"].startswith("x") for x in (S or {}).get("terminos", []))
+    for c, t in tendencias_previas(reg):
+        if t["id"] in vistos or c["id"] == cid:
+            continue
+        vistos.add(t["id"])
+        dias = (ahora.date() - AG.fecha(c["fecha"])).days
+        mejor, limite = marcas_de(t, c)
+        if t["estado"] != "propuesta" or not limite or ahora >= limite or not 0 <= dias <= (VIENE_DIAS + 3 if t.get("frente") == "viene" else DIAS_SIGUE):
+            continue
+        ks = AG.claves(t["titulo"], t["id"], (t.get("formato") or {}).get("tema"))
+        if any(a["id"] == t["id"] or AG.parecido(claves_cand(a), ks) >= AG.UMBRAL_TEMA for a in actuales):
+            continue
+        tv, donde, cov = tendencia_de_registro(t, S, TF)
+        t = json.loads(json.dumps(t))   # una copia: lo que se anote aquí no toca la corrida de antes
+        partes, saturado, r = dict(t["partes"]), t["viral"] != total(t["partes"], False), rel[t["formato"]["flujo"]]
+        if comprobar and d:   # sus citas también se buscan en la página (una vez: quedan anotadas en la fuente)
+            comprobar_fuentes([t], d, paginas)
+            partes["verificable"] = verificable(t, ahora)
+        t["avisos"] = [x for x in t.get("avisos") or [] if not x.startswith(AVISOS_DE_FUENTES) and "no abrieron: sin comprobar" not in x] + avisos_de_fuentes(t, partes["verificable"], ahora)
+        partes["tendencia"] = tv if leyo_x else max(tv, partes["tendencia"])
+        veces = horas_entre(ahora, limite) * 60.0 / max(1, r["min"])
+        partes["ventana"] = next((p for n, p in VENTANA if veces >= n), 1)
+        out.append(dict(t, partes=partes, viral=total(partes, saturado), viral_antes=t["viral"], donde=donde or t.get("donde") or [],
+                        cobertura={k: cov[k] for k in ("n", "grupos", "dominios")}, vivo="sigue de las %s" % c["hora"] if dias == 0 else None,
+                        sigue=(t.get("sigue") or 1) + dias if dias >= 1 else t.get("sigue"),
+                        reloj={"mejor_antes": mejor.strftime("%Y-%m-%dT%H:%M"), "limite": limite.strftime("%Y-%m-%dT%H:%M"), "minutos": r["min"], "p75": r["p75"],
+                               "n": r["n"], "origen": r["origen"]}))
+    return out
 
 
 # ---------- el pulso ----------
@@ -1369,7 +1508,8 @@ def texto_pulso(P, ahora, solo_cambios=False):
         L += ["", "LAS OPCIONES DE LA CORRIDA BASE, AL DÍA:"]
         for o in sorted(P["opciones"], key=lambda o: -o["viral"]):
             lr = linea_reloj(o, ahora)
-            L += ["  [%d%s] %s · %s%s\n      %s%s" % (o["viral"], " ← %d" % o["viral_antes"] if o["viral_antes"] != o["viral"] else "", o["titulo"][:90], o["vivo"],
+            L += ["  [%d%s] %s%s · %s%s\n      %s%s" % (o["viral"], " ← %d" % o["viral_antes"] if o["viral_antes"] != o["viral"] else "", o["titulo"][:90],
+                                                 " · viene (pico %s)" % a_las(momento(o["pico"]), ahora) if o.get("frente") == "viene" and momento(o.get("pico")) else "", o["vivo"],
                                                " · en producción" if o.get("en_produccion") else "", o["comando"], "\n      reloj: %s" % lr if lr else "")]
         if not P["opciones"]:
             L.append("  (ninguna propuesta en la corrida base)")

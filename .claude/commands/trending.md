@@ -33,9 +33,10 @@ tras la lista pregunta cuál producir y arranca ese flujo. No escribe en la agen
      2 intentos, sáltala, dilo en el reporte y propón el arreglo del fragmento como mejora (`referencias/flujo-trending.md`).
    - Cierra la pestaña. Si Chrome no responde, sigue solo con la web y dilo.
 4. **FUNDIR.** `python3 scripts/trending.py senales --dir <dir> --fundir` → `senales.json` y el digesto `senales.txt`.
-5. **EXPLORADORES.** Lanza en **un solo mensaje** tres agentes `ideas-explorador` (herramienta Agent, `subagent_type:
-   "ideas-explorador"`), uno por frente (`poder`, `calle`, `territorio`); con `enfoque`, uno solo con `frente:
-   "enfoque"`. Directiva de cada uno: «Lee `referencias/roles/explorador.md`, sección "Modo tendencias". Fecha y hora:
+5. **EXPLORADORES.** Lanza en **un solo mensaje** cuatro agentes `ideas-explorador` (herramienta Agent, `subagent_type:
+   "ideas-explorador"`): uno por frente (`poder`, `calle`, `territorio`) y uno para **lo que viene** (`viene`: lo que
+   tiene fecha en los próximos 7 días; su directiva añade «Corre `python3 scripts/calendario.py --proximas 7`. Cada
+   candidato lleva `pico`; 3–5 candidatos»). Con `enfoque`, uno solo con `frente: "enfoque"`. Directiva de cada uno: «Lee `referencias/roles/explorador.md`, sección "Modo tendencias". Fecha y hora:
    <ahora>. Tu frente: <frente> (<lo que cubre, de la tabla de la guía>)[. ENFOQUE del usuario: «…»]. Lee el digesto
    `<dir>/senales.txt` y `<dir>/excluir.txt` (lo que no debes proponer). Propón al menos 4 candidatos (máximo 5); ≤ 6
    búsquedas y ≤ 5 fetch. Las citas son literales: el script las busca en la página.
@@ -48,7 +49,8 @@ tras la lista pregunta cuál producir y arranca ese flujo. No escribe en la agen
      **comando exacto**, la línea **`reloj:`** entera (en cuánto tiene que estar lista, cuánto toma hoy ese formato y si
      llega: ✓ △ ✗), los avisos (última hora, ⚠ sensible, «por confirmar», «tema saturado») y lo parecido en el canal
      con sus vistas;
-   - «Ya lo tienes» (está en tendencia y ya se produjo: puede valer volver a subirlo) y las descartadas con su motivo;
+   - **«Lo que viene»** (V1, V2…): lo que tiene fecha en los próximos días, con su pico, lo que falta y su reloj;
+   - «Ya lo tienes» (hoy se habla de eso y ya se produjo: volver a subirlo toma 0 min) y las descartadas con su motivo;
    - qué fuentes se leyeron y cuáles no, y cuánto tardó la corrida;
    - una línea: la puntuación ordena opciones, no predice vistas (`python3 scripts/trending.py calibrar`).
    Si una no le interesa: `python3 scripts/trending.py marcar <id> --estado descartada` (no vuelve en 14 días).
@@ -56,8 +58,8 @@ tras la lista pregunta cuál producir y arranca ese flujo. No escribe en la agen
    - Opciones: las 3 de mayor puntuación cuyo reloj no diga «venció» y, de cuarta, «Ninguna por ahora». `label`: «N ·
      <título corto>»; `description`: la puntuación, el comando, el «listo en ≤ …» de su reloj y su aviso más serio
      (⚠ sensible, por confirmar, ✗ a este ritmo no llega). La cuarta y la quinta de la lista van con su número y su
-     título en el texto de la pregunta («… o escribe 4 o 5 en Otro»). La recomendada es la de mayor puntuación que
-     llega (✓). **No cambies el formato por la prisa** (usuario, 2026-12-14): el reloj se dice y él decide.
+     título en el texto de la pregunta («… o escribe 4 o 5 en Otro»), igual que lo que viene («… o V1»). La recomendada
+     es la de mayor puntuación que llega (✓). **No cambies el formato por la prisa** (usuario, 2026-12-14): el reloj se dice y él decide.
    - «Ninguna por ahora»: termina ahí.
    - Una elegida: invoca su comando con la herramienta Skill (`video-3d`, `relieve`, `historia`, `explica`,
      `noticia-express` o `noticia-express-historia`) y los args «<el tema de su comando> tendencia:<id>». Ese flujo

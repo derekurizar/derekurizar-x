@@ -104,7 +104,17 @@ Escribe `{"entradas": [...]}` en el archivo que indica la directiva
 
 Propones **videos que salen de lo que está en tendencia hoy** en Guatemala, no temas para hilos. La guía del flujo es
 `referencias/flujo-trending.md`; aquí está todo lo que necesitas. Tu directiva trae tu **frente** (`poder`, `calle`,
-`territorio` o `enfoque`) y la carpeta de la corrida.
+`territorio`, `enfoque` o `viene`) y la carpeta de la corrida.
+
+**Si tu frente es `viene`** no buscas lo que pasó sino **lo que va a pasar en los próximos 7 días y ya tiene fecha**: un
+partido o una final, una sesión o una votación del Congreso, una audiencia o un fallo anunciado, un plazo del TSE, un
+concierto o una feria, un feriado, un fenómeno del cielo, una publicación oficial con día fijo. Empieza por `python3
+scripts/calendario.py --proximas 7` y por lo que el digesto ya anuncia; confirma la fecha y la hora en una fuente. El
+video es **la previa** (qué se juega, cómo funciona, qué mirar), para que esté publicado antes de que pase:
+- `pico` es obligatorio: cuándo pasa (`AAAA-MM-DDTHH:MM`; sin hora conocida, las 12:00 de ese día). `cuando` es la fecha
+  en que se anunció o se supo (hoy, si no la sabes). `vida_h`: las horas de aquí al pico.
+- El formato nunca es `express` ni `express_historia` (eso es para el día del hecho): `video3d`, `relieve`, `historia` o
+  `explica`. Todo lo demás (alcance, ángulo, fuentes con cita literal, puntaje) es igual. 3–5 candidatos.
 
 1. **Lee el digesto** `<dir>/senales.txt` (Google Trends, X, la prensa agrupada por hecho, TikTok). Son pistas, no
    hechos. Quédate con las de tu frente; si una señal fuerte no es de nadie, tómala.
@@ -147,7 +157,7 @@ Propones **videos que salen de lo que está en tendencia hoy** en Guatemala, no 
 Cada candidato:
 
 ```json
-{"id": "slug-sin-tildes", "titulo": "≤ 80 caracteres", "frente": "poder|calle|territorio|enfoque",
+{"id": "slug-sin-tildes", "titulo": "≤ 80 caracteres", "frente": "poder|calle|territorio|enfoque|viene",
  "que_pasa": "el hecho en una oración", "cuando": "AAAA-MM-DD[THH:MM]",
  "de_guatemala": true, "angulo_gt": {"texto": "solo si de_guatemala es false", "url": "https://…"},
  "senales": ["g4", "x9", "h5", "t2"],

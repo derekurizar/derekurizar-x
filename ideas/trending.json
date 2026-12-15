@@ -1360,6 +1360,1222 @@
    "ya_lo_tienes": [],
    "descartadas": [],
    "base": "2026-12-14-0829"
+  },
+  {
+   "id": "2026-12-14-1808",
+   "tipo": "completa",
+   "dir": "sesiones/_trending/2026-12-14-180801",
+   "fecha": "2026-12-14",
+   "hora": "18:08",
+   "fuentes_leidas": {
+    "google_trends": 10,
+    "titulares": 283,
+    "feeds_caidos": [],
+    "x": 30,
+    "tiktok": 20,
+    "seguidores": 12
+   },
+   "tendencias": [
+    {
+     "id": "mauricio-tapia-sale-de-antigua-gfc",
+     "titulo": "Mauricio Tapia sale de Antigua GFC tras caer ante Xelajú",
+     "frente": "pulso",
+     "que_pasa": "Antigua GFC anunció la salida de su técnico Mauricio Tapia después de quedar eliminado en la semifinal del Apertura 2026 frente a Xelajú MC.",
+     "cuando": "2026-12-14T15:47",
+     "angulo": "¿Qué deja Mauricio Tapia en Antigua GFC y por qué se va el técnico que más títulos le dio?",
+     "gancho": "El técnico que hizo campeón a Antigua se va el día después de perder la semifinal.",
+     "formato": {
+      "flujo": "express_historia",
+      "tema": "Mauricio Tapia deja de ser técnico de Antigua GFC",
+      "razon": "un anuncio de hoy con un protagonista claro; todavía no hay foto candidata para una historia",
+      "tipo": "otro"
+     },
+     "comando": "/noticia-express-historia Mauricio Tapia deja de ser técnico de Antigua GFC",
+     "viral": 79,
+     "partes": {
+      "tendencia": 5,
+      "verificable": 5,
+      "ventana": 5,
+      "compartible": 3,
+      "sujeto": 4,
+      "encaje": 3
+     },
+     "razones": {
+      "compartible": "le importa a la afición de Antigua y a quien sigue la Liga Nacional en semana de final",
+      "sujeto": "Antigua GFC y Tapia son nombres conocidos del fútbol nacional",
+      "encaje": "hay protagonista y arco, pero las fotos y los títulos hay que reunirlos"
+     },
+     "donde": [
+      "X «Mauricio Tapia» (tendencia en Guatemala)",
+      "3 grupos de medios en 48 h"
+     ],
+     "avisos": [
+      "ÚLTIMA HORA"
+     ],
+     "senales": [
+      "h5"
+     ],
+     "vida_h": 36,
+     "pico": null,
+     "reloj": {
+      "mejor_antes": "2026-12-15T05:30",
+      "limite": "2026-12-16T05:30",
+      "minutos": 45,
+      "p75": null,
+      "n": 1,
+      "origen": "estimado, 1 medido(s)"
+     },
+     "fuentes": [
+      {
+       "medio": "Emisoras Unidas",
+       "url": "https://emisorasunidas.com/deportes/2026/12/14/mauricio-tapia-deja-de-ser-tecnico-de-antigua-gfc/",
+       "fecha": "2026-12-14T15:55",
+       "cita": "Antigua GFC anunció este lunes la salida del entrenador argentino Mauricio Tapia,",
+       "comprobada": true,
+       "fecha_pagina": "2026-12-14"
+      },
+      {
+       "medio": "Prensa Libre",
+       "url": "https://www.prensalibre.com/deportes/futbol-nacional/antigua-gfc-anuncia-la-salida-de-mauricio-tapia-el-tecnico-mas-ganador-de-su-historia/",
+       "fecha": "2026-12-14T15:47",
+       "cita": "Antigua GFC anuncia la salida de Mauricio Tapia, el técnico más ganador de su historia",
+       "comprobada": true,
+       "fecha_pagina": "2026-12-14"
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 1,
+     "viral_antes": 60,
+     "cobertura": {
+      "n": 16,
+      "grupos": [
+       "agn.gt",
+       "emisoras-unidas",
+       "prensa-libre"
+      ],
+      "dominios": [
+       "365scores.com",
+       "agn.gt",
+       "emisorasunidas.com",
+       "espn.com.ec",
+       "espn.com.gt",
+       "espn.com.mx",
+       "fubo.tv",
+       "prensalibre.com"
+      ]
+     },
+     "vivo": "sigue de las 17:54"
+    },
+    {
+     "id": "estado-de-sitio-escuintla-ixchiguan-tajumulco",
+     "titulo": "Estado de sitio: se prorroga en Zacapa e Izabal y llega a Escuintla y San Marcos",
+     "frente": "pulso",
+     "que_pasa": "El Ejecutivo anunció que prorroga 30 días el estado de sitio en Zacapa e Izabal y que lo extiende a Escuintla y a Ixchiguán y Tajumulco, en San Marcos.",
+     "cuando": "2026-12-14T13:28",
+     "angulo": "¿Qué cambia desde hoy para quien vive en Escuintla, Ixchiguán y Tajumulco, y por qué el estado de sitio llega justo ahí?",
+     "gancho": "El estado de sitio ya no es solo de Zacapa e Izabal: ahora llega a Escuintla.",
+     "formato": {
+      "flujo": "express_historia",
+      "tema": "el estado de sitio se prorroga en Zacapa e Izabal y se extiende a Escuintla, Ixchiguán y Tajumulco",
+      "razon": "un anuncio de hoy cuyos detalles (decreto, vigencia, ratificación del Congreso) todavía se están publicando",
+      "tipo": "politica"
+     },
+     "comando": "/noticia-express-historia el estado de sitio se prorroga en Zacapa e Izabal y se extiende a Escuintla, Ixchiguán y Tajumulco",
+     "viral": 78,
+     "partes": {
+      "tendencia": 5,
+      "verificable": 2,
+      "ventana": 5,
+      "compartible": 5,
+      "sujeto": 4,
+      "encaje": 3
+     },
+     "razones": {
+      "compartible": "toca donde vive mucha gente (Escuintla) y cambia lo que puede hacer en la calle",
+      "sujeto": "Escuintla y el estado de sitio son nombres que la gente ya busca",
+      "encaje": "hay mapa y documento, pero la imagen hay que armarla con el decreto y los recortes"
+     },
+     "donde": [
+      "X «Ixchiguán y Tajumulco» (tendencia en Guatemala)",
+      "6 grupos de medios en 48 h"
+     ],
+     "avisos": [
+      "ÚLTIMA HORA",
+      "⚠ sensible: medida de seguridad que restringe derechos: decir qué restringe según el decreto, sin señalar a nadie como culpable; el decreto y su ratific",
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho"
+     ],
+     "senales": [
+      "h3"
+     ],
+     "vida_h": 72,
+     "pico": null,
+     "reloj": {
+      "mejor_antes": "2026-12-15T17:30",
+      "limite": "2026-12-17T17:30",
+      "minutos": 45,
+      "p75": null,
+      "n": 1,
+      "origen": "estimado, 1 medido(s)"
+     },
+     "fuentes": [
+      {
+       "medio": "Prensa Libre",
+       "url": "https://www.prensalibre.com/guatemala/justicia/estado-de-sitio-se-extendera-a-escuintla-ixchiguan-y-tajumulco-en-san-marcos-anuncia-el-ejecutivo/",
+       "fecha": "2026-12-14T13:28",
+       "cita": "El Organismo Ejecutivo anunció que prorrogará por 30 días más el Estado de Sitio en Zacapa e Izabal.",
+       "comprobada": true,
+       "fecha_pagina": "2026-12-14"
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 2,
+     "viral_antes": 59,
+     "cobertura": {
+      "n": 15,
+      "grupos": [
+       "agn.gt",
+       "canal-antigua",
+       "emisoras-unidas",
+       "prensa-libre",
+       "publinews",
+       "soy502"
+      ],
+      "dominios": [
+       "agn.gt",
+       "canalantigua.tv",
+       "emisorasunidas.com",
+       "lared1061.com",
+       "prensalibre.com",
+       "publinews.gt",
+       "republica.com",
+       "soy502.com",
+       "t.co"
+      ]
+     },
+     "vivo": "sigue de las 17:54"
+    },
+    {
+     "id": "ricardo-falla-premio-asturias-2026",
+     "titulo": "Ricardo Falla, el jesuita de 94 años que gana el Premio Asturias 2026",
+     "frente": "calle",
+     "que_pasa": "El Ministerio de Cultura otorgó el Premio Nacional de Literatura Miguel Ángel Asturias 2026 al escritor, antropólogo y jesuita Ricardo Falla.",
+     "cuando": "2026-12-14",
+     "angulo": "¿Quién es Ricardo Falla y qué contó que el país no quería oír sobre el conflicto armado?",
+     "gancho": "El sacerdote que anotó lo que pasó en las aldeas gana el premio más alto de las letras",
+     "formato": {
+      "flujo": "historia",
+      "tema": "Ricardo Falla, el jesuita que narró el conflicto armado y gana el Premio Asturias",
+      "razon": "Persona con cara y arco: sacerdote, antropólogo y testigo",
+      "protagonista": "Ricardo Falla",
+      "foto_url": "https://commons.wikimedia.org/wiki/Special:Search?search=Ricardo+Falla"
+     },
+     "comando": "/historia Ricardo Falla, el jesuita que narró el conflicto armado y gana el Premio Asturias",
+     "viral": 71,
+     "partes": {
+      "tendencia": 5,
+      "verificable": 2,
+      "ventana": 5,
+      "compartible": 3,
+      "sujeto": 4,
+      "encaje": 4
+     },
+     "razones": {
+      "compartible": "Le importa a lectores y a víctimas del conflicto, no a toda la calle",
+      "sujeto": "Persona conocida con tendencia en X hoy",
+      "encaje": "Protagonista con foto y arco largo"
+     },
+     "donde": [
+      "X «Ricardo Falla» (tendencia en Guatemala)",
+      "5 grupos de medios en 48 h"
+     ],
+     "avisos": [
+      "ÚLTIMA HORA",
+      "⚠ sensible: Un solo medio abierto (Publinews); CRN Noticias y otros lo replican pero no se abrieron: por confirmar. Foto_url es una búsqueda, falta la f",
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho"
+     ],
+     "senales": [
+      "x12",
+      "x20",
+      "h13",
+      "h206"
+     ],
+     "vida_h": 72,
+     "pico": null,
+     "reloj": {
+      "mejor_antes": "2026-12-15T18:00",
+      "limite": "2026-12-17T18:00",
+      "minutos": 76,
+      "p75": 93,
+      "n": 10,
+      "origen": "los últimos 10 medidos"
+     },
+     "cobertura": {
+      "n": 14,
+      "grupos": [
+       "agn.gt",
+       "dca.gob.gt",
+       "la-hora",
+       "prensa-libre",
+       "publinews"
+      ],
+      "dominios": [
+       "agn.gt",
+       "albertonews.com",
+       "crnnoticias.com",
+       "dca.gob.gt",
+       "elespectador.com",
+       "guatemala.com",
+       "lahora.gt",
+       "lared1061.com",
+       "larepublica.ec",
+       "prensalibre.com",
+       "publinews.gt"
+      ]
+     },
+     "fuentes": [
+      {
+       "medio": "Publinews",
+       "url": "https://www.publinews.gt/espectaculos/2026/12/14/ricardo-falla-gana-el-premio-nacional-de-literatura-miguel-angel-asturias-2026/",
+       "fecha": "2026-12-14",
+       "cita": "Ricardo Falla gana el Premio Nacional de Literatura “Miguel Ángel Asturias” 2026",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 3
+    },
+    {
+     "id": "acatenango-restriccion-ascenso",
+     "titulo": "Acatenango: por qué restringen el ascenso y quieren retirar estructuras",
+     "frente": "territorio",
+     "que_pasa": "La Conred concluyó que la infraestructura informal del volcán Acatenango tiene alta vulnerabilidad y recomienda retirarla y restringir el ascenso turístico; Más TV reporta cerca de 100 estructuras irregulares.",
+     "cuando": "2026-12-10",
+     "angulo": "¿Qué riesgo corren quienes acampan en Acatenango frente al volcán de Fuego y qué cambia para el turismo?",
+     "gancho": "Dormir frente a un volcán activo: lo que encontró la Conred en Acatenango",
+     "formato": {
+      "flujo": "video3d",
+      "tema": "Acatenango: el campamento frente al volcán de Fuego",
+      "razon": "El lugar (cresta, campamentos, distancia al cráter de Fuego) se entiende mejor en 3D",
+      "idea_visual": "Cresta del Acatenango con campamentos y, enfrente, el cráter de Fuego con su distancia",
+      "criterio": "lugar"
+     },
+     "comando": "/video-3d Acatenango: el campamento frente al volcán de Fuego",
+     "viral": 70,
+     "partes": {
+      "tendencia": 1,
+      "verificable": 5,
+      "ventana": 5,
+      "compartible": 4,
+      "sujeto": 5,
+      "encaje": 5
+     },
+     "razones": {
+      "compartible": "Miles de excursionistas y turistas suben cada año; es un riesgo que les puede pasar",
+      "sujeto": "Un volcán que la gente ya busca",
+      "encaje": "Lugar de 3D evidente: cresta, campamentos y Fuego de frente"
+     },
+     "donde": [],
+     "avisos": [],
+     "senales": [
+      "t7"
+     ],
+     "vida_h": 96,
+     "pico": null,
+     "reloj": {
+      "mejor_antes": "2026-12-16T02:00",
+      "limite": "2026-12-18T18:00",
+      "minutos": 222,
+      "p75": 313,
+      "n": 10,
+      "origen": "los últimos 10 medidos"
+     },
+     "cobertura": {
+      "n": 0,
+      "grupos": [],
+      "dominios": []
+     },
+     "fuentes": [
+      {
+       "medio": "AGN (Gobierno)",
+       "url": "https://agn.gt/conred-realizo-estudio-de-vulnerabilidad-y-riesgos-de-desastres-en-el-volcan-acatenango",
+       "fecha": "2026-12-10",
+       "cita": "se recomienda su remoción, así como la restricción del ascenso turístico al volcán de Acatenango",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [
+      {
+       "slug": "volcan-de-fuego-hora-a-hora",
+       "flujo": "historia",
+       "vistas": 4389,
+       "por_dia": 1018
+      }
+     ],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 4
+    },
+    {
+     "id": "portillo-firmes-candidato-diputado",
+     "titulo": "Portillo y Firmes: ¿puede un condenado en EE. UU. volver al Congreso?",
+     "frente": "poder",
+     "que_pasa": "El expresidente Alfonso Portillo, aliado de Nery Ramos en el partido Firmes, vuelve a sonar como aspirante al Congreso pese a su condena en EE. UU. por lavado de dinero.",
+     "cuando": "2026-12-14",
+     "angulo": "¿Qué dice la ley sobre idoneidad y honorabilidad, y por qué el TSE le negó la inscripción en 2019 y 2023?",
+     "gancho": "Tres veces le negaron ser candidato; hoy su nombre vuelve a la boleta.",
+     "formato": {
+      "flujo": "historia",
+      "tema": "Alfonso Portillo y sus intentos de volver al Congreso",
+      "razon": "Persona con cara y arco claro (presidencia, condena, retorno, tres candidaturas rechazadas).",
+      "protagonista": "Alfonso Portillo",
+      "foto_url": "https://commons.wikimedia.org/wiki/Category:Alfonso_Portillo"
+     },
+     "comando": "/historia Alfonso Portillo y sus intentos de volver al Congreso",
+     "viral": 65,
+     "partes": {
+      "tendencia": 4,
+      "verificable": 1,
+      "ventana": 5,
+      "compartible": 3,
+      "sujeto": 5,
+      "encaje": 4
+     },
+     "razones": {
+      "compartible": "Importa a quien vota y sigue la política, no a toda la gente.",
+      "sujeto": "Portillo está en tendencia en X Guatemala y TikTok.",
+      "encaje": "Protagonista con foto y arco; falta el hecho de hoy confirmado."
+     },
+     "donde": [
+      "X «Portillo» (tendencia en Guatemala, 4,236 publicaciones)",
+      "2 grupos de medios (5 dominios)"
+     ],
+     "avisos": [
+      "⚠ sensible: Por confirmar: el hecho de hoy (h161, t10) lo vi solo en el digesto; la nota de CNN Chile/INFO7 no se abrió. Caso con condena ya cumplida: s",
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho (2 fuente(s) son antecedentes de hace más de 7 días o no traen fecha)"
+     ],
+     "senales": [
+      "x4",
+      "t10",
+      "h161",
+      "x14",
+      "h5"
+     ],
+     "vida_h": 96,
+     "fuentes": [
+      {
+       "medio": "Infobae",
+       "url": "https://www.infobae.com/guatemala/2026/05/04/la-alianza-entre-el-diputado-nery-ramos-y-el-expresidente-alfonso-portillo-busca-disputar-liderazgo-en-elecciones-generales-de-guatemala/",
+       "fecha": "2026-05-04"
+      },
+      {
+       "medio": "Emisoras Unidas",
+       "url": "https://emisorasunidas.com/nacional/2026/08/15/asamblea-oficializa-el-nacimiento-del-partido-politico-firmes/",
+       "fecha": "2026-08-15"
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 5,
+     "viral_antes": 65,
+     "vivo": "sigue de las 17:54",
+     "reloj": {
+      "mejor_antes": "2026-12-15T16:00",
+      "limite": "2026-12-18T08:00",
+      "minutos": 76,
+      "p75": 93,
+      "n": 10,
+      "origen": "los últimos 10 medidos"
+     },
+     "cobertura": {
+      "n": 8,
+      "grupos": [
+       "prensa-libre",
+       "publinews"
+      ],
+      "dominios": [
+       "crnnoticias.com",
+       "elmetropolitano.com.gt",
+       "lared1061.com",
+       "prensalibre.com",
+       "publinews.gt"
+      ]
+     }
+    },
+    {
+     "id": "firmes-binomio-nery-ramos",
+     "titulo": "Firmes oficializa a Nery Ramos y Patricia Gámez como binomio",
+     "frente": "poder",
+     "que_pasa": "El partido Firmes proclamó a Nery Ramos y Patricia Gámez como binomio presidencial para 2027.",
+     "cuando": "2026-12-13",
+     "angulo": "¿Quién es Nery Ramos, de policía a presidente del Congreso, y con quién se alía para llegar a la presidencia?",
+     "gancho": "Fue policía, presidió el Congreso y ahora va por la presidencia.",
+     "formato": {
+      "flujo": "express_historia",
+      "tema": "Nery Ramos y Patricia Gámez, el binomio de Firmes",
+      "razon": "Hecho de ≤ 48 h con foto del protagonista."
+     },
+     "comando": "/noticia-express-historia Nery Ramos y Patricia Gámez, el binomio de Firmes",
+     "viral": 64,
+     "partes": {
+      "tendencia": 5,
+      "verificable": 1,
+      "ventana": 5,
+      "compartible": 3,
+      "sujeto": 4,
+      "encaje": 3
+     },
+     "razones": {
+      "compartible": "Interesa a quien sigue la elección 2027.",
+      "sujeto": "Nery Ramos y Firmes tendencia en X Guatemala.",
+      "encaje": "Tiene foto y arco; el hecho exige confirmar."
+     },
+     "donde": [
+      "X «Patricia Gámez» (tendencia en Guatemala)",
+      "4 grupos de medios en 48 h"
+     ],
+     "avisos": [
+      "señal quitada: x4 «Portillo» no casa con el candidato",
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho (1 fuente(s) son antecedentes de hace más de 7 días o no traen fecha)"
+     ],
+     "senales": [
+      "h5",
+      "x9",
+      "x14"
+     ],
+     "vida_h": 48,
+     "fuentes": [
+      {
+       "medio": "Emisoras Unidas",
+       "url": "https://emisorasunidas.com/nacional/2026/08/15/asamblea-oficializa-el-nacimiento-del-partido-politico-firmes/",
+       "fecha": "2026-08-15"
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 6,
+     "viral_antes": 58,
+     "vivo": "sigue de las 17:54",
+     "reloj": {
+      "mejor_antes": "2026-12-15T00:00",
+      "limite": "2026-12-16T08:00",
+      "minutos": 45,
+      "p75": null,
+      "n": 1,
+      "origen": "estimado, 1 medido(s)"
+     },
+     "cobertura": {
+      "n": 6,
+      "grupos": [
+       "la-hora",
+       "prensa-libre",
+       "publinews",
+       "soy502"
+      ],
+      "dominios": [
+       "elmetropolitano.com.gt",
+       "lahora.gt",
+       "prensalibre.com",
+       "publinews.gt",
+       "soy502.com"
+      ]
+     }
+    },
+    {
+     "id": "cang-presidenta-candidata-colegio-abogados",
+     "titulo": "El CANG y la candidatura de su presidenta: qué papel tiene el Colegio de Abogados",
+     "frente": "poder",
+     "que_pasa": "Patricia Gámez, que preside el CANG con período hasta marzo de 2027, fue proclamada candidata a vicepresidenta por Firmes.",
+     "cuando": "2026-12-13",
+     "angulo": "¿Qué decide el CANG en las comisiones de postulación y qué pasa con ese poder si su presidenta aspira a un cargo?",
+     "gancho": "La presidenta del gremio de abogados va por la vicepresidencia.",
+     "formato": {
+      "flujo": "explica",
+      "tema": "qué papel tiene el Colegio de Abogados en las comisiones de postulación",
+      "razon": "la noticia da por sabido el papel del CANG en la elección de cortes y fiscal"
+     },
+     "comando": "/explica qué papel tiene el Colegio de Abogados en las comisiones de postulación",
+     "viral": 59,
+     "partes": {
+      "tendencia": 5,
+      "verificable": 2,
+      "ventana": 5,
+      "compartible": 2,
+      "sujeto": 4,
+      "encaje": 2
+     },
+     "razones": {
+      "compartible": "le importa a quien sigue la política y la justicia",
+      "sujeto": "persona con cargo y nombre en tendencia de X (6,217 publicaciones de CANG)",
+      "encaje": "hay que construir la imagen de comisiones y elecciones"
+     },
+     "donde": [
+      "X «CANG» (tendencia en Guatemala, 6,217 publicaciones)",
+      "4 grupos de medios en 48 h"
+     ],
+     "avisos": [
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho",
+      "señal quitada: x16 «Firmes» hoy habla de otra cosa en la prensa (portil)"
+     ],
+     "senales": [
+      "x5",
+      "x9",
+      "h10"
+     ],
+     "vida_h": 72,
+     "pico": null,
+     "reloj": {
+      "mejor_antes": "2026-12-15T18:00",
+      "limite": "2026-12-17T18:00",
+      "minutos": 35,
+      "p75": null,
+      "n": 0,
+      "origen": "estimado"
+     },
+     "cobertura": {
+      "n": 6,
+      "grupos": [
+       "la-hora",
+       "prensa-libre",
+       "publinews",
+       "soy502"
+      ],
+      "dominios": [
+       "elmetropolitano.com.gt",
+       "lahora.gt",
+       "prensalibre.com",
+       "publinews.gt",
+       "soy502.com"
+      ]
+     },
+     "fuentes": [
+      {
+       "medio": "Prensa Libre",
+       "url": "https://www.prensalibre.com/guatemala/politica/partido-firmes-proclama-a-nery-ramos-y-patricia-gamez-como-binomio-presidencial-breaking/",
+       "fecha": "2026-12-13",
+       "cita": "Partido Firmes proclama a Nery Ramos y Patricia Gámez como binomio presidencial",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 7
+    },
+    {
+     "id": "ca9-km18-villa-nueva-trafico",
+     "titulo": "CA-9 en Villa Nueva: por qué el km 18 se atasca cada vez",
+     "frente": "territorio",
+     "que_pasa": "Un accidente en el km 18 de la CA-9 dejó una mujer fallecida y cerró el carril derecho; el tránsito se atascó desde el km 21.",
+     "cuando": "2026-12-14",
+     "angulo": "¿Por qué un solo percance en la ruta al Pacífico paraliza a todo Villa Nueva y qué diseño tiene ese tramo?",
+     "gancho": "Un carril cerrado en el km 18 frena a 21 kilómetros de carretera.",
+     "formato": {
+      "flujo": "video3d",
+      "tema": "La ruta CA-9 entre la capital y Villa Nueva: por qué un carril cerrado la paraliza",
+      "razon": "El lugar y el flujo de carros se entienden viéndolos",
+      "idea_visual": "Tramo de la CA-9 del km 21 al km 18 con la cola de vehículos formándose al cerrar un carril",
+      "criterio": "lugar"
+     },
+     "comando": "/video-3d La ruta CA-9 entre la capital y Villa Nueva: por qué un carril cerrado la paraliza",
+     "viral": 59,
+     "partes": {
+      "tendencia": 5,
+      "verificable": 1,
+      "ventana": 1,
+      "compartible": 4,
+      "sujeto": 3,
+      "encaje": 4
+     },
+     "razones": {
+      "compartible": "Toca la ruta diaria de miles de conductores de Villa Nueva y Mixco.",
+      "sujeto": "Lugar conocido, pero el hecho es un accidente y no una marca ni un caso.",
+      "encaje": "Una carretera y su cola se ven moverse en 3D."
+     },
+     "donde": [
+      "X «ca-9» (tendencia en Guatemala, 2,236 publicaciones)",
+      "3 grupos de medios en 48 h"
+     ],
+     "avisos": [
+      "ÚLTIMA HORA",
+      "⚠ sensible: Hay una víctima: no usar el caso, solo el tramo y la cola. Ventana corta; el tema de fondo (tráfico) está en el feed de octubre y noviembre.",
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho (2 fuente(s) son antecedentes de hace más de 7 días o no traen fecha)"
+     ],
+     "senales": [
+      "h2",
+      "h27",
+      "x7"
+     ],
+     "vida_h": 12,
+     "fuentes": [
+      {
+       "medio": "La Hora",
+       "url": "https://lahora.gt/nacionales/kjordan/2026/12/14/accidente-en-el-km-18-de-la-ca-9-deja-una-mujer-fallecida-y-complica-el-transito-hacia-la-capital-now/",
+       "fecha": "2026-12-14"
+      },
+      {
+       "medio": "Publinews",
+       "url": "https://www.publinews.gt/noticias/2026/12/14/accidente-deja-un-fallecido-en-zona-18/",
+       "fecha": "2026-12-14"
+      }
+     ],
+     "en_canal": [
+      {
+       "slug": "por-que-en-la-ciudad-capital-hay-tanto-trafico",
+       "flujo": "historia",
+       "vistas": 21537,
+       "por_dia": 1062
+      }
+     ],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 8,
+     "viral_antes": 68,
+     "vivo": "sigue de las 17:54",
+     "reloj": {
+      "mejor_antes": "2026-12-14T12:00",
+      "limite": "2026-12-14T20:00",
+      "minutos": 222,
+      "p75": 313,
+      "n": 10,
+      "origen": "los últimos 10 medidos"
+     },
+     "cobertura": {
+      "n": 5,
+      "grupos": [
+       "emisoras-unidas",
+       "la-hora",
+       "prensa-libre"
+      ],
+      "dominios": [
+       "emisorasunidas.com",
+       "lahora.gt",
+       "prensalibre.com",
+       "tvaztecaguate.com"
+      ]
+     }
+    },
+    {
+     "id": "fuego-ceniza-antigua-meseta",
+     "titulo": "Fuego: Insivumeh advierte ceniza que podría llegar a Antigua",
+     "frente": "territorio",
+     "que_pasa": "El boletín del 13 de diciembre del volcán de Fuego avisa que la pluma de ceniza podría cambiar de rumbo y llegar a Chimaltenango, Parramos o Antigua.",
+     "cuando": "2026-12-13",
+     "angulo": "¿Hacia dónde se lleva el viento la ceniza del Fuego hoy y quién queda bajo la pluma?",
+     "gancho": "La ceniza del volcán de Fuego podría llegar hoy a Antigua.",
+     "formato": {
+      "flujo": "express_historia",
+      "tema": "Insivumeh advierte posible caída de ceniza del volcán de Fuego en Antigua Guatemala",
+      "razon": "Alerta oficial de ≤ 48 h con plantilla de alerta",
+      "tipo": "alerta"
+     },
+     "comando": "/noticia-express-historia Insivumeh advierte posible caída de ceniza del volcán de Fuego en Antigua Guatemala",
+     "viral": 52,
+     "partes": {
+      "tendencia": 1,
+      "verificable": 1,
+      "ventana": 5,
+      "compartible": 5,
+      "sujeto": 4,
+      "encaje": 4
+     },
+     "razones": {
+      "compartible": "Riesgo directo para Antigua, Yepocapa y Chimaltenango y para quien viaja por ahí.",
+      "sujeto": "Volcán de Fuego y Antigua, lugares que la gente busca (x22).",
+      "encaje": "La pluma y el viento se ven moverse; la plantilla de alerta ya existe."
+     },
+     "donde": [
+      "X «Antigua» (tendencia en Guatemala, 4,639 publicaciones)"
+     ],
+     "avisos": [
+      "en tu canal ya está la-erupcion-del-volcan-de-fuego-de-2018 (2026-11-01): puede valer volver a subirlo junto a este",
+      "express sin plantilla admitida para «alerta» → /noticia-express-historia",
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho (1 fuente(s) son antecedentes de hace más de 7 días o no traen fecha)"
+     ],
+     "senales": [
+      "h16",
+      "x22"
+     ],
+     "vida_h": 36,
+     "fuentes": [
+      {
+       "medio": "Publinews",
+       "url": "https://www.publinews.gt/noticias/2026/12/13/insivumeh-advierte-posible-caida-de-ceniza-en-antigua-guatemala/",
+       "fecha": "2026-12-13"
+      }
+     ],
+     "en_canal": [
+      {
+       "slug": "volcan-de-fuego-hora-a-hora",
+       "flujo": "historia",
+       "vistas": 4389,
+       "por_dia": 1018
+      }
+     ],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 9,
+     "viral_antes": 69,
+     "vivo": "sigue de las 17:54",
+     "reloj": {
+      "mejor_antes": "2026-12-14T20:00",
+      "limite": "2026-12-15T20:00",
+      "minutos": 45,
+      "p75": null,
+      "n": 1,
+      "origen": "estimado, 1 medido(s)"
+     },
+     "cobertura": {
+      "n": 1,
+      "grupos": [
+       "publinews"
+      ],
+      "dominios": [
+       "publinews.gt"
+      ]
+     }
+    },
+    {
+     "id": "frente-frio-semana-diciembre",
+     "titulo": "Frente frío: por qué el aire frío del norte llega a Guatemala y baja la temperatura",
+     "frente": "territorio",
+     "que_pasa": "El Insivumeh pronostica para esta semana un frente frío débil al norte de Yucatán, con temperaturas que bajan desde el miércoles y posibles lloviznas.",
+     "cuando": "2026-12-14",
+     "angulo": "¿Cómo un frente frío que nace al norte de Yucatán termina bajando la temperatura en tu departamento?",
+     "gancho": "El frío que llega a Guatemala se forma a más de mil kilómetros",
+     "formato": {
+      "flujo": "video3d",
+      "tema": "Cómo un frente frío de Yucatán enfría Guatemala",
+      "razon": "El mecanismo (masa de aire, Golfo, sierras) se entiende viéndolo moverse",
+      "idea_visual": "Masa de aire frío que baja por el Golfo de México, cruza Yucatán y choca contra la Sierra de los Cuchumatanes y el altiplano",
+      "criterio": "mecanismo"
+     },
+     "comando": "/video-3d Cómo un frente frío de Yucatán enfría Guatemala",
+     "viral": 51,
+     "partes": {
+      "tendencia": 2,
+      "verificable": 2,
+      "ventana": 4,
+      "compartible": 4,
+      "sujeto": 3,
+      "encaje": 4
+     },
+     "razones": {
+      "compartible": "Toca la zona de casi todos esta semana y es temporada de frío",
+      "sujeto": "Un fenómeno que la gente busca, con el Insivumeh como fuente conocida",
+      "encaje": "Masas de aire y relieve se ven moverse en 3D"
+     },
+     "donde": [
+      "2 grupos de medios (2 dominios)"
+     ],
+     "avisos": [
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho"
+     ],
+     "senales": [
+      "h8",
+      "t6"
+     ],
+     "vida_h": 72,
+     "pico": null,
+     "reloj": {
+      "mejor_antes": "2026-12-15T18:00",
+      "limite": "2026-12-17T18:00",
+      "minutos": 222,
+      "p75": 313,
+      "n": 10,
+      "origen": "los últimos 10 medidos"
+     },
+     "cobertura": {
+      "n": 2,
+      "grupos": [
+       "prensa-libre"
+      ],
+      "dominios": [
+       "guatemala.com",
+       "prensalibre.com"
+      ]
+     },
+     "fuentes": [
+      {
+       "medio": "Prensa Libre",
+       "url": "https://www.prensalibre.com/guatemala/comunitario/frente-frio-y-posibles-lloviznas-figuran-en-el-pronostico-del-insivumeh-para-esta-semana-en-guatemala-breaking/",
+       "fecha": "2026-12-14",
+       "cita": "Frente frío y posibles lloviznas figuran en el pronóstico del Insivumeh para esta semana en Guatemala",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": 10
+    },
+    {
+     "id": "estado-de-sitio-congreso-ratifica-o-no",
+     "titulo": "Estado de sitio ampliado: qué hace el Congreso con el decreto y qué cambia",
+     "frente": "viene",
+     "que_pasa": "El Ejecutivo extiende el estado de sitio por 30 días desde el 14 de diciembre a Escuintla, Ixchiguán y Tajumulco, además de Zacapa e Izabal; el decreto debe pasar al Congreso.",
+     "cuando": "2026-12-14",
+     "angulo": "¿Qué puede hacer el Congreso con el decreto (ratificar, modificar o rechazar), cuántos votos necesita y qué derechos se suspenden mientras tanto?",
+     "gancho": "El estado de sitio ya empezó; falta que el Congreso diga si sigue.",
+     "formato": {
+      "flujo": "explica",
+      "tema": "qué es el estado de sitio y cómo lo ratifica el Congreso",
+      "razon": "el proceso (decreto, ratificación, 30 días) lo da por sabido la noticia"
+     },
+     "comando": "/explica qué es el estado de sitio y cómo lo ratifica el Congreso",
+     "viral": 80,
+     "partes": {
+      "tendencia": 5,
+      "verificable": 5,
+      "ventana": 5,
+      "compartible": 4,
+      "sujeto": 3,
+      "encaje": 3
+     },
+     "razones": {
+      "compartible": "afecta a quienes viven o viajan por Escuintla, San Marcos, Zacapa e Izabal",
+      "sujeto": "lugares concretos con varias tendencias en X",
+      "encaje": "se explica con esquema del proceso y mapa de los cinco territorios"
+     },
+     "donde": [
+      "X «Ixchiguán y Tajumulco» (tendencia en Guatemala)",
+      "6 grupos de medios en 48 h"
+     ],
+     "avisos": [
+      "ÚLTIMA HORA",
+      "señal quitada: x7 «San Marcos» no casa con el candidato"
+     ],
+     "senales": [
+      "x1",
+      "x2",
+      "x4",
+      "h3",
+      "h18",
+      "h22",
+      "t13"
+     ],
+     "vida_h": 72,
+     "pico": "2026-12-17T12:00",
+     "reloj": {
+      "mejor_antes": "2026-12-16T12:00",
+      "limite": "2026-12-17T12:00",
+      "minutos": 35,
+      "p75": null,
+      "n": 0,
+      "origen": "estimado"
+     },
+     "cobertura": {
+      "n": 15,
+      "grupos": [
+       "agn.gt",
+       "canal-antigua",
+       "emisoras-unidas",
+       "prensa-libre",
+       "publinews",
+       "soy502"
+      ],
+      "dominios": [
+       "agn.gt",
+       "canalantigua.tv",
+       "emisorasunidas.com",
+       "lared1061.com",
+       "prensalibre.com",
+       "publinews.gt",
+       "republica.com",
+       "soy502.com",
+       "t.co"
+      ]
+     },
+     "fuentes": [
+      {
+       "medio": "Prensa Libre",
+       "url": "https://www.prensalibre.com/guatemala/justicia/estado-de-sitio-se-extendera-a-escuintla-ixchiguan-y-tajumulco-en-san-marcos-anuncia-el-ejecutivo/",
+       "fecha": "2026-12-14",
+       "cita": "Estado de sitio se extenderá a Escuintla, Ixchiguan y Tajumulco en San Marcos, anuncia el Ejecutivo",
+       "comprobada": true
+      },
+      {
+       "medio": "Publinews",
+       "url": "https://www.publinews.gt/noticias/2026/12/14/estado-de-sitio-se-amplia-a-escuintla-y-dos-municipios-de-san-marcos-por-30-dias/",
+       "fecha": "2026-12-14",
+       "cita": "Estado de sitio se amplía a Escuintla y dos municipios de San Marcos por 30 días",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": "V1"
+    },
+    {
+     "id": "final-apertura-2026-como-se-define",
+     "titulo": "Xelajú vs Municipal: cómo se define al campeón del Apertura 2026",
+     "frente": "viene",
+     "que_pasa": "La final del Apertura 2026 entre Xelajú y Municipal: ida el jueves 17 de diciembre en Quetzaltenango y vuelta el domingo 20 en El Trébol.",
+     "cuando": "2026-12-13",
+     "angulo": "¿Cómo se decide quién es campeón en dos partidos, y qué tiene que pasar en la ida para que la vuelta no se pierda?",
+     "gancho": "Dos partidos, tres días de por medio y una copa: así se define el campeón.",
+     "formato": {
+      "flujo": "explica",
+      "tema": "cómo se define al campeón en la final de la Liga Nacional entre Xelajú y Municipal",
+      "razon": "la regla de la doble final (ida y vuelta) la nota da por sabida; el video sale antes de la ida"
+     },
+     "comando": "/explica cómo se define al campeón en la final de la Liga Nacional entre Xelajú y Municipal",
+     "viral": 75,
+     "partes": {
+      "tendencia": 4,
+      "verificable": 2,
+      "ventana": 5,
+      "compartible": 5,
+      "sujeto": 5,
+      "encaje": 3
+     },
+     "razones": {
+      "compartible": "la final del fútbol nacional toca a millones de aficionados",
+      "sujeto": "dos equipos que la gente ya busca (10000+ en Trends)",
+      "encaje": "hay que construir la imagen: esquema de los dos partidos y las dos sedes"
+     },
+     "donde": [
+      "X «Xelajú» (tendencia en Guatemala)",
+      "2 grupos de medios (6 dominios)"
+     ],
+     "avisos": [
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho",
+      "señal quitada: g9 «club social y deportivo xelajú mario camposeco» no casa con el candidato"
+     ],
+     "senales": [
+      "h17",
+      "x28"
+     ],
+     "vida_h": 72,
+     "pico": "2026-12-17T15:00",
+     "reloj": {
+      "mejor_antes": "2026-12-16T15:00",
+      "limite": "2026-12-17T15:00",
+      "minutos": 35,
+      "p75": null,
+      "n": 0,
+      "origen": "estimado"
+     },
+     "cobertura": {
+      "n": 14,
+      "grupos": [
+       "emisoras-unidas",
+       "prensa-libre"
+      ],
+      "dominios": [
+       "clarosports.com",
+       "emisorasunidas.com",
+       "espn.com.gt",
+       "espn.com.pe",
+       "prensa-latina.cu",
+       "prensalibre.com"
+      ]
+     },
+     "fuentes": [
+      {
+       "medio": "Emisoras Unidas",
+       "url": "https://emisorasunidas.com/deportes/2026/12/13/confirmadas-las-fechas-y-horarios-de-la-final-del-apertura-2026/",
+       "fecha": "2026-12-13",
+       "cita": "Confirmadas las fechas y horarios de la final del Apertura 2026",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": "V2"
+    },
+    {
+     "id": "salario-minimo-2027-decide-el-presidente",
+     "titulo": "Salario mínimo 2027: sin acuerdo, decide el presidente",
+     "frente": "viene",
+     "que_pasa": "La Comisión Nacional del Salario cerró sin acuerdo en octubre; el presidente emite la decisión final y el año pasado se anunció el 18 de diciembre.",
+     "cuando": "2026-10-27",
+     "angulo": "¿Quién fija el salario mínimo cuando la comisión no se pone de acuerdo, y qué ha pasado en otros años?",
+     "gancho": "Cada diciembre, una sola firma decide cuánto gana el mínimo.",
+     "formato": {
+      "flujo": "explica",
+      "tema": "cómo se fija el salario mínimo en Guatemala cuando no hay acuerdo en la comisión",
+      "razon": "el mecanismo (comisión tripartita, decisión presidencial, acuerdo gubernativo) se da por sabido"
+     },
+     "comando": "/explica cómo se fija el salario mínimo en Guatemala cuando no hay acuerdo en la comisión",
+     "viral": 41,
+     "partes": {
+      "tendencia": 1,
+      "verificable": 1,
+      "ventana": 5,
+      "compartible": 5,
+      "sujeto": 3,
+      "encaje": 2
+     },
+     "razones": {
+      "compartible": "toca a todo trabajador y empleador",
+      "sujeto": "el presidente y la comisión; un tema que la gente busca en diciembre",
+      "encaje": "proceso sin imagen propia; hay que construirla"
+     },
+     "donde": [],
+     "avisos": [
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho (1 fuente(s) son antecedentes de hace más de 7 días o no traen fecha)",
+      "señal quitada: t14 no casa con el candidato"
+     ],
+     "senales": [],
+     "vida_h": 168,
+     "pico": "2026-12-18T12:00",
+     "reloj": {
+      "mejor_antes": "2026-12-17T12:00",
+      "limite": "2026-12-18T12:00",
+      "minutos": 35,
+      "p75": null,
+      "n": 0,
+      "origen": "estimado"
+     },
+     "cobertura": {
+      "n": 0,
+      "grupos": [],
+      "dominios": []
+     },
+     "fuentes": [
+      {
+       "medio": "Emisoras Unidas",
+       "url": "https://emisorasunidas.com/nacional/2026/10/27/sin-acuerdos-para-fijacion-de-los-salarios-minimos-2027/",
+       "fecha": "2026-10-27",
+       "cita": "Sin acuerdos para fijación de los salarios mínimos 2027",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": "V3"
+    },
+    {
+     "id": "solsticio-de-invierno-2026-guatemala",
+     "titulo": "Solsticio de diciembre: por qué el 21 es el día con menos sol",
+     "frente": "viene",
+     "que_pasa": "El solsticio de invierno del hemisferio norte ocurre el 21 de diciembre de 2026 a las 20:50 UTC (14:50 en Guatemala).",
+     "cuando": "2026-12-14",
+     "angulo": "¿Por qué el sol sale tarde y se pone temprano en Guatemala este día, y cuánto cambia si el eje está inclinado?",
+     "gancho": "El 21 de diciembre el sol pasa lo más bajo que verás en todo el año.",
+     "formato": {
+      "flujo": "video3d",
+      "tema": "el solsticio de diciembre visto desde Guatemala: la inclinación de la Tierra y el recorrido del sol",
+      "razon": "el mecanismo se entiende viendo la Tierra inclinada y el arco del sol moverse",
+      "idea_visual": "La Tierra inclinada en su órbita con Guatemala marcada, y el arco del sol sobre el horizonte comparado entre junio y diciembre",
+      "criterio": "mecanismo"
+     },
+     "comando": "/video-3d el solsticio de diciembre visto desde Guatemala: la inclinación de la Tierra y el recorrido del sol",
+     "viral": 39,
+     "partes": {
+      "tendencia": 1,
+      "verificable": 1,
+      "ventana": 5,
+      "compartible": 3,
+      "sujeto": 2,
+      "encaje": 5
+     },
+     "razones": {
+      "compartible": "fenómeno que nadie se arriesga, pero se comparte en fechas de fin de año",
+      "sujeto": "el sol y el cielo; no hay una marca o persona",
+      "encaje": "se ve moverse: órbita, inclinación y arco solar en 3D"
+     },
+     "donde": [],
+     "avisos": [
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho"
+     ],
+     "senales": [],
+     "vida_h": 168,
+     "pico": "2026-12-21T14:50",
+     "reloj": {
+      "mejor_antes": "2026-12-20T14:30",
+      "limite": "2026-12-21T14:30",
+      "minutos": 222,
+      "p75": 313,
+      "n": 10,
+      "origen": "los últimos 10 medidos"
+     },
+     "cobertura": {
+      "n": 0,
+      "grupos": [],
+      "dominios": []
+     },
+     "fuentes": [
+      {
+       "medio": "Star Walk",
+       "url": "https://starwalk.space/es/news/winter-solstice-shortest-day-of-the-year",
+       "fecha": "2026-12-14",
+       "cita": "El solsticio de invierno en el hemisferio norte ocurre el 21 de diciembre de 2026 a las 20:50 UTC.",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-14",
+     "puesto": "V4"
+    }
+   ],
+   "ya_lo_tienes": [],
+   "descartadas": [
+    {
+     "id": "acatenango-ascenso-restringido",
+     "titulo": "Acatenango: por qué restringen el ascenso y retiran estructuras irregulares",
+     "motivo": "TR1 ninguna fuente con url y cita (≥ 10 caracteres)"
+    },
+    {
+     "id": "ley-ciberseguridad-que-permite",
+     "titulo": "Ley de Ciberseguridad: qué puede ordenar un juez sobre tus datos",
+     "motivo": "repetida entre exploradores: queda «Ley Marco de Ciberseguridad: qué puede ordenar un juez y qué» (poder)"
+    }
+   ]
   }
  ]
 }

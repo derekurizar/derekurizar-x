@@ -13,8 +13,9 @@ con un registro malo; el expediente (`expediente --trabajo`, el bloque de los di
 (`ligar_pieza` por sesión, por tema, ambigua y repetida; el enganche de memoria.py; `calibrar` con a tiempo); el pulso
 (lo nuevo con su señal, lo que subió, un boletín suelto que no entra y una alerta que sí, las opciones de la mañana al día
 y vencidas, `importar --pulso`); la señal más fiel (la cobertura sobre los titulares crudos por nombres propios, el
-contexto de un término de una palabra, una cita que no está en la página, «ya lo tienes» desde las señales); y que nada
-toca ideas/ ni memoria/ reales.
+contexto de un término de una palabra, una cita que no está en la página, «ya lo tienes» desde las señales); lo que
+viene (pico obligatorio y futuro, nunca express, su sección aparte y su reloj contra el pico); y que nada toca ideas/ ni
+memoria/ reales.
 
 Uso: python3 scripts/pruebas/trending.py [--demo]   (--demo imprime el reporte de la maqueta: make trending-fixture)
 Salida: 0 ok · 1 falla
@@ -386,6 +387,39 @@ def main():
            and "2 grupos de medios hablan de esto hoy" in yl[0]["por"] and yl[1]["por"] == "X «luces campero»" and yl[1]["publicado"] == "sin publicaciones medidas",
            "«ya lo tienes» desde las señales: una pieza de la que hoy hablan 2 grupos y otra que casa con una tendencia de dos palabras; la del mercado no: %s" % yl)
 
+        # lo que viene
+        bv = os.path.join(base, "viene")
+        dv = os.path.join(bv, "2026-12-14-090000")
+        shutil.copytree(d, dv)
+        hist = {"flujo": "historia", "tema": "la final de ida entre Xelajú y Municipal", "razon": "dos equipos con cara y arco", "protagonista": "Xelajú MC", "foto_url": "https://www.prensalibre.com/foto/x.jpg"}
+        with open(os.path.join(dv, "tendencias_viene.json"), "w", encoding="utf-8") as fh:
+            json.dump({"frente": "viene", "tendencias": [
+                cand("final-de-ida-quetzaltenango", "La final de ida en Quetzaltenango: lo que se juega cada uno", frente="viene", cuando="2026-11-20", pico="2026-12-17T20:00", vida_h=90, formato=hist),
+                cand("viene-sin-pico", "Una sesión del Congreso sin fecha conocida", frente="viene"),
+                cand("viene-muy-lejos", "El plazo del TSE que vence en enero", frente="viene", pico="2027-01-10T12:00"),
+                cand("viene-como-express", "La votación del presupuesto del jueves", frente="viene", pico="2026-12-17T10:00", formato={"flujo": "express_historia", "tema": "la votación del presupuesto"})]}, fh, ensure_ascii=False)
+        cod, out = correr(bv, mem, "importar", dv)
+        cv_ = json.load(open(os.path.join(bv, "trending.json"), encoding="utf-8"))["corridas"][-1]
+        Tv, Dv = {t["id"]: t for t in cv_["tendencias"]}, {x["id"]: x["motivo"] for x in cv_["descartadas"]}
+        fv = Tv.get("final-de-ida-quetzaltenango", {})
+        ok(cod == 0 and fv.get("puesto") == "V1" and fv["reloj"]["limite"] == "2026-12-17T20:00" and fv["reloj"]["mejor_antes"] == "2026-12-16T20:00" and fv["partes"]["ventana"] == 5
+           and cv_["tendencias"][-1] is fv, "lo que viene: su límite es el pico y lo mejor es salir un día antes; va al final, con puesto V1: %s" % fv.get("reloj"))
+        ok("5 opción(es) y 1 que viene(n)" in out and "Lo que viene (tiene fecha: prepáralo antes de su pico):" in out
+           and "V1. [%d] La final de ida en Quetzaltenango: lo que se juega cada uno · pico jue 17, 20:00 (faltan 3 d 11 h)" % fv["viral"] in out
+           and "reloj: listo en ≤ 2 d 11 h (mejor antes de: mié 16, 20:00 · límite: jue 17, 20:00)" in out, "lo que viene sale en su sección, con su pico y su reloj:\n%s" % out[-1500:])
+        ok(Dv.get("viene-sin-pico", "").startswith("TR1") and "pico" in Dv["viene-sin-pico"] and Dv.get("viene-muy-lejos", "").startswith("TR2 lo que viene necesita un pico futuro")
+           and Dv.get("viene-como-express", "").startswith("TR6 lo que viene no es un express"), "lo que viene: sin pico (TR1), con el pico a un mes (TR2) y como express (TR6) se descartan: %s" % Dv)
+        ok([x.strftime("%d %H:%M") for x in TR.marcas({"frente": "viene", "vida_h": 12, "pico": "2026-12-15T09:00"}, TR.momento("2026-12-14T09:00"))] == ["14 17:00", "15 09:00"],
+           "lo que viene con el pico a un día: lo mejor es el primer tercio de lo que falta")
+        dv2 = os.path.join(bv, "2026-12-16-083000")
+        os.makedirs(dv2)
+        with open(os.path.join(dv2, "tendencias_viene.json"), "w", encoding="utf-8") as fh:
+            json.dump({"frente": "viene", "tendencias": [cand("final-de-ida-quetzaltenango", "La final de ida en Quetzaltenango: lo que se juega cada uno", frente="viene", cuando="2026-11-20",
+                                                              pico="2026-12-17T20:00", vida_h=40, formato=hist)]}, fh, ensure_ascii=False)
+        cod, out = correr(bv, mem, "importar", dv2, ahora="2026-12-16T08:30")
+        ok(cod == 0 and "V1. [" in out and "La final de ida en Quetzaltenango: lo que se juega cada uno · pico mañana 20:00 (faltan 35 h 30) · sigue · día 3" in out and "y 1 que viene(n)" in out,
+           "lo que viene vuelve a salir («sigue · día N») hasta que pasa su pico:\n%s" % out[-1600:])
+
         # el pulso: sobre una copia del registro recién importado (a las 15:00, y otra vez a las 22:00)
         bp = os.path.join(base, "pulso")
         os.makedirs(bp)
@@ -546,15 +580,21 @@ def main():
         cod, out = correr(base, mem, "importar", d2, ahora="2026-12-15T08:30")
         reg = json.load(open(os.path.join(base, "trending.json"), encoding="utf-8"))
         c2 = reg["corridas"][-1]
-        ok(cod == 0 and len(reg["corridas"]) == 2 and [t["id"] for t in c2["tendencias"]] == ["portillo-condena-confirmada"] and c2["tendencias"][0]["sigue"] == 2
-           and "sigue · día 2" in out, "segundo día: lo propuesto ayer «sigue · día 2»:\n%s" % out)
+        T2 = {t["id"]: t for t in c2["tendencias"]}
+        ok(cod == 0 and len(reg["corridas"]) == 2 and T2["portillo-condena-confirmada"]["sigue"] == 2 and "Portillo: la corte confirma su condena · sigue · día 2" in out,
+           "segundo día: lo propuesto ayer y vuelto a proponer «sigue · día 2»:\n%s" % out)
+        ok(sorted(T2) == ["alcalde-de-mixco-antecedentes", "fuego-alerta-de-ceniza-hoy", "portillo-condena-confirmada"] and T2["alcalde-de-mixco-antecedentes"]["sigue"] == 2
+           and T2["fuego-alerta-de-ceniza-hoy"]["partes"]["ventana"] == 1 and T2["fuego-alerta-de-ceniza-hoy"]["viral"] < T2["fuego-alerta-de-ceniza-hoy"]["viral_antes"],
+           "arrastre: lo propuesto ayer que nadie repitió y no ha vencido sigue en la lista con la ventana al día; lo producido y lo vencido no: %s" % sorted(T2))
         ok(any(x["motivo"].startswith("TR5 ya producida") for x in c2["descartadas"]), "segundo día: lo ya producido desde una tendencia no vuelve")
         cod, out = correr(base, mem, "marcar", "portillo-condena-confirmada", "--estado", "descartada", "--nota", "no me interesa")
         d3 = os.path.join(base, "2026-12-16-083000")
         os.makedirs(d3)
         shutil.copy(os.path.join(d2, "tendencias_poder.json"), d3)
         cod, out = correr(base, mem, "importar", d3, ahora="2026-12-16T08:30")
-        ok(cod == 1 and "la descartaste el 2026-12-15: no me interesa" in out, "tercer día: lo descartado no vuelve en 14 días y sin candidatos sale 1:\n%s" % out)
+        c3 = json.load(open(os.path.join(base, "trending.json"), encoding="utf-8"))["corridas"][-1]
+        ok(cod == 0 and "la descartaste el 2026-12-15: no me interesa" in out and [t["id"] for t in c3["tendencias"]] == ["alcalde-de-mixco-antecedentes"] and c3["tendencias"][0]["sigue"] == 3,
+           "tercer día: lo descartado no vuelve en 14 días; queda lo que sigue vivo de antes (día 3):\n%s" % out)
 
         # un registro malo
         malo = json.load(open(os.path.join(base, "trending.json"), encoding="utf-8"))
