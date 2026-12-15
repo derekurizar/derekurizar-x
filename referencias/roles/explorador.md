@@ -110,7 +110,9 @@ Propones **videos que salen de lo que está en tendencia hoy** en Guatemala, no 
    hechos. Quédate con las de tu frente; si una señal fuerte no es de nadie, tómala.
 2. **Confirma el hecho** de cada candidato: qué pasó, cuándo y quién lo dice. Presupuesto: ≤ 6 búsquedas y ≤ 5 fetch
    en total. Cada fuente lleva la **url del medio** (nunca la de `news.google.com`), su fecha y una cita literal de
-   ≤ 160 caracteres de lo que viste en esa url. Busca **1 fuente oficial o 2 medios de grupos distintos** (Prensa Libre
+   ≤ 160 caracteres de lo que viste en esa url. **El script busca cada cita en su página**: copia el texto tal cual
+   (vale el titular de la nota), sin resumir y sin notas entre paréntesis; una cita que no está en la página hace que
+   esa fuente no cuente. Si no abriste una nota, no la cites: dilo en `nota`. Busca **1 fuente oficial o 2 medios de grupos distintos** (Prensa Libre
    y Guatevisión son el mismo grupo); con un solo medio el candidato sale «por confirmar». **Solo confirman las notas
    sobre el hecho** (con su `fecha`, de los últimos 7 días): una nota de fondo de hace meses es un antecedente.
 3. **Alcance** (usuario, 2026-12-14): Guatemala. Lo de fuera entra solo con un ángulo guatemalteco que se pueda
@@ -159,7 +161,9 @@ Cada candidato:
  "razones": {"compartible": "…", "sujeto": "…", "encaje": "…"}}
 ```
 
-`senales` lleva solo los ids del digesto que hablan de lo mismo: el script quita los que no casan. Escribe `{"frente":
-"<frente>", "tendencias": [...]}` (4–5 candidatos) en `<dir>/tendencias_<frente>.json` y devuelve una línea por
+`senales` lleva solo los ids del digesto que hablan de lo mismo: el script quita los que no casan, y una tendencia de
+una sola palabra («Antigua») solo suma si lo que la prensa dice hoy con ella («en la prensa hoy va con: …») toca tu
+candidato. Escribe `{"frente":
+"<frente>", "tendencias": [...]}` (al menos 4 candidatos, máximo 5) en `<dir>/tendencias_<frente>.json` y devuelve una línea por
 candidato (id, formato y por qué ahora). Nada de lo que propongas llega a un video sin la investigación y la
 verificación de su flujo.

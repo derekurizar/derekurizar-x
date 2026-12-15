@@ -37,7 +37,8 @@ tras la lista pregunta cuál producir y arranca ese flujo. No escribe en la agen
    "ideas-explorador"`), uno por frente (`poder`, `calle`, `territorio`); con `enfoque`, uno solo con `frente:
    "enfoque"`. Directiva de cada uno: «Lee `referencias/roles/explorador.md`, sección "Modo tendencias". Fecha y hora:
    <ahora>. Tu frente: <frente> (<lo que cubre, de la tabla de la guía>)[. ENFOQUE del usuario: «…»]. Lee el digesto
-   `<dir>/senales.txt` y `<dir>/excluir.txt` (lo que no debes proponer). Propón 4–5 candidatos; ≤ 6 búsquedas y ≤ 5 fetch.
+   `<dir>/senales.txt` y `<dir>/excluir.txt` (lo que no debes proponer). Propón al menos 4 candidatos (máximo 5); ≤ 6
+   búsquedas y ≤ 5 fetch. Las citas son literales: el script las busca en la página.
    Escribe `<dir>/tendencias_<frente>.json` como `{"frente": "<frente>", "tendencias": [...]}` y devuelve una línea
    por candidato». Si falla con «agente no registrado», pide reiniciar Claude Code; no relances con otro agente.
 6. **RANKING.** `python3 scripts/trending.py importar <dir> --top <n>`. Si un explorador dejó la mayoría de sus

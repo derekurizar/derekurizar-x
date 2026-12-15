@@ -57,10 +57,21 @@ Center (muestra Estados Unidos y pide sesión de anunciante). Sin feed útil: Gu
 República y Plaza Pública (404), CRN (403) y Soy502 (sin ítems); sus notas entran por la búsqueda de Google Noticias.
 La lista vive en `FEEDS` de `scripts/trending.py`: un feed caído es un aviso y se revisa cuando deja de responder.
 
-**Cómo se cuenta la cobertura.** `senales` agrupa los titulares que cuentan el mismo hecho (las claves de `agenda.py`)
-y cuenta en cuántos **grupos de medios distintos** salió, con la tabla de `scripts/fuentes_web.py` (la de NX2: Prensa
-Libre y Guatevisión son un solo grupo; un dominio fuera de la tabla cuenta como dominio, no como grupo). Un hecho cuyo
-primer titular tiene ≤ 6 h queda como **«última hora»**. El horóscopo, la opinión y los publirreportajes no entran.
+**Cómo se cuenta la cobertura.** Para el digesto, `senales` agrupa los titulares que cuentan el mismo hecho (las claves
+de `agenda.py`) y cuenta en cuántos **grupos de medios distintos** salió, con la tabla de `scripts/fuentes_web.py` (la
+de NX2: Prensa Libre y Guatevisión son un solo grupo; un dominio fuera de la tabla cuenta como dominio, no como grupo).
+Un hecho cuyo primer titular tiene ≤ 6 h queda como **«última hora»**. El horóscopo, la opinión y los publirreportajes
+no entran.
+
+Esos «hechos» se quedan cortos (cada medio titula distinto: el 2026-12-14 la final Municipal–Xelajú quedó en cinco
+hechos de un grupo cada uno), así que **la cobertura de un candidato se cuenta sobre los titulares crudos**
+(`cobertura()`): un titular habla del candidato si comparten **dos nombres propios**, o uno y tres claves, o cinco
+claves. Nombre propio = una palabra con mayúscula que no abre frase y no es genérica («Nacional», «Congreso»), una
+sigla o un compuesto con número («km 18», «zona 18», «CA-9»), como palabra entera («Municipal» no es «Municipalidad»).
+
+**De qué habla cada tendencia.** Cada término de X o de Google trae su `contexto`: las claves que más se repiten en lo
+que la prensa dice hoy con esa palabra (una búsqueda en Google Noticias por cada tendencia de X «en Guatemala», las
+notas de Google Trends y los titulares de los feeds que la traen). El digesto lo enseña («en la prensa hoy va con: …»).
 
 **Un titular es una señal, no una fuente verificada.** Que tres medios lo publiquen sube «tendencia»; las cifras y los
 nombres se verifican después, en el flujo del video.
@@ -146,17 +157,22 @@ Cada parte va de 1 a 5 y aporta `(valor − 1) / 4 × peso`.
 
 | Parte | Peso | Quién la pone | Cómo |
 |---|---|---|---|
-| Tendencia | 25 | el código | empieza en 1; Google Trends GT +2; X «Tendencia en Guatemala» +2 (otra categoría +1); cobertura en 48 h: ≥ 3 grupos de medios +2, 2 grupos o ≥ 4 dominios +1; TikTok de ≤ 48 h con ≥ 5,000 «me gusta» +1; tope 5 |
+| Tendencia | 25 | el código | empieza en 1; Google Trends GT +2; X «Tendencia en Guatemala» +2 (otra categoría +1); cobertura en 48 h sobre los titulares crudos: ≥ 3 grupos de medios +2, 2 grupos o ≥ 4 dominios +1; TikTok de ≤ 48 h con ≥ 5,000 «me gusta» +1; tope 5. Un término de **una sola palabra** sin contexto en la prensa suma la mitad (+1) |
 | Compartible | 20 | el explorador | toca donde vive la gente o un riesgo que le puede pasar (medido el 2026-12-13: compartidos ↔ vistas 0.58) |
 | Sujeto | 15 | el explorador | la escala `sujeto` de `referencias/roles/explorador.md` (R14) |
 | Encaje | 15 | el explorador | se entiende viéndolo moverse (3D) o tiene protagonista con foto y arco (historia) |
-| Verificable | 15 | el código | con las fuentes del hecho (≤ 7 días): 1 oficial o 2 grupos de medios = 5; 1 grupo y otro dominio = 3; 1 grupo = 2; ninguna = 1 |
+| Verificable | 15 | el código | con las fuentes del hecho (≤ 7 días) **cuya cita está en su página**: 1 oficial o 2 grupos de medios = 5; 1 grupo y otro dominio = 3; 1 grupo = 2; ninguna = 1 |
 | Ventana | 10 | el código | cuántas veces cabe la producción en la vida de la tendencia (`vida_h` ÷ el **reloj** del formato, § 5b): ≥ 24 → 5, ≥ 12 → 4, ≥ 6 → 3, ≥ 3 → 2, menos → 1 |
 
 - **Saturado:** resta 10 si alguna clave del tema aparece en ≥ 3 piezas de los últimos 7 días (los cuatro volcanes en
   una semana del 2026-12-13).
 - **Una señal solo suma si casa:** el explorador cita los ids de `senales.json` y el código quita las que no hablan de
-  lo mismo («señal quitada» en los avisos).
+  lo mismo («señal quitada» en los avisos). Una tendencia de **una sola palabra** («Antigua», «Pacífico») solo suma si
+  su contexto toca al candidato: el 2026-12-14 «Antigua» era el partido de Antigua GFC y no la ceniza del Fuego.
+- **Las citas se comprueban.** Al importar, la cita de las primeras 3 fuentes de cada opción que queda arriba se busca
+  en su página (`comprobar_fuentes`; caché en `<dir>/paginas/`): ✓ cita comprobada · ✗ cita no encontrada (esa fuente
+  no cuenta) · una página que no abre queda «sin comprobar» y sí cuenta. La fecha que dice la página manda sobre la
+  que escribió el explorador. Comprobar una cita dice que la nota la trae, no que el hecho sea cierto.
 - **Es una estimación para ordenar opciones, no una predicción.** `python3 scripts/trending.py calibrar` compara la
   puntuación con las vistas por día de lo que sí se produjo desde una tendencia; con n < 3 es una hipótesis.
 
@@ -187,10 +203,17 @@ opción dice su reloj y el usuario decide.
 |---|---|
 | TR1 | el esquema del candidato (y del registro, con `--check`): cada subpuntaje con su razón, ≥ 1 fuente con url y cita |
 | TR2 | el hecho tiene ≤ 7 días o casa con una señal viva; si no, no es tendencia |
-| TR3 | sin 1 fuente oficial o 2 grupos de medios **sobre el hecho** (fechadas en los últimos 7 días; una nota más vieja o sin fecha es un antecedente y no confirma lo de hoy): `verificable` ≤ 3 y el aviso «por confirmar» |
+| TR3 | sin 1 fuente oficial o 2 grupos de medios **sobre el hecho** (fechadas en los últimos 7 días; una nota más vieja o sin fecha es un antecedente y no confirma lo de hoy; una cita que no está en su página no cuenta): `verificable` ≤ 3 y el aviso «por confirmar» |
 | TR4 | lo de fuera de Guatemala sin `angulo_gt` con su fuente se descarta |
 | TR5 | lo ya producido en 60 días no se propone: sale en «ya lo tienes» (puede valer volver a subirlo), salvo un express de ≤ 48 h, que es un hecho nuevo y se queda con el aviso; lo descartado no vuelve en 14 días; lo propuesto en los últimos 3 días que sigue vivo sale como «sigue · día N» |
 | TR6 | el formato cumple lo suyo (§ 4) |
+
+## 6b. «Ya lo tienes»: volver a subir toma 0 minutos
+
+Lo más rápido para llegar a tiempo es lo que ya está hecho. La sección sale de dos sitios: lo que un explorador propuso
+y ya estaba producido (TR5), y **las señales mismas**: una pieza del canal (todo el inventario, no solo 60 días) de la
+que hoy hablan ≥ 2 grupos de medios, o que casa con una tendencia de Guatemala de dos palabras o más. Cada línea dice
+sus vistas, dónde y cuándo se publicó (`memoria/metricas.json`) y por qué sale hoy. Hasta 5.
 
 ## 7. El registro
 
@@ -245,4 +268,6 @@ agentes (≈ 2 min con candidatos; ≈ 15 s en la terminal).
 - El pulso no lee X ni TikTok: la `tendencia` de lo nuevo se apoya solo en Google Trends y en la prensa, así que puntúa
   algo más bajo que la corrida completa.
 - Los fragmentos de Chrome se rompen cuando las páginas cambian sus rótulos; el comando sigue con lo que sí pudo leer.
+- El contexto de una tendencia de X es lo que dice la prensa con esa palabra, no lo que dice X: sirve para descartar un
+  cruce equivocado, no para saber de qué hablan los usuarios.
 - Nada de lo que trae una tendencia llega a un video sin pasar por la investigación y la verificación de su flujo.
