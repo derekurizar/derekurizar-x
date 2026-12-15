@@ -209,6 +209,23 @@ opción dice su reloj y el usuario decide.
 - **`python3 scripts/trending.py tiempos`**: el reloj por formato (y si los últimos 5 van bajando o subiendo frente a
   los 5 anteriores) y, de cada video salido de una tendencia, en qué se fue: agentes, producir y espera.
 
+## 5b2. Señales sin opción, repesca y fuerza de la demanda
+
+- **«Tendencias que nadie cubrió»** (`senales_sin_opcion()`). El 2026-12-14 «Cristian Álvarez renuncia a CREO» estaba en
+  X Guatemala y en 5 grupos de medios y nadie la propuso; el reporte no lo decía. Ahora lista las señales **fuertes**
+  que ninguna opción cubre: una tendencia de X «en Guatemala» con contexto en la prensa, un término de Google Trends con
+  ≥ 1,000 búsquedas o un hecho con ≥ 3 grupos de medios, juntas por historia y ordenadas por fuerza (hasta 8).
+- **El motivo.** Cada explorador escribe en `descartes` por qué no propuso una señal fuerte de su frente. También vale
+  el motivo de un candidato que cayó en un gate, o «ya lo tienes». Lo que no tiene motivo sale «SIN MOTIVO: nadie la miró».
+- **Repesca.** Con señales fuertes sin opción y sin motivo, la sesión lanza **un** explorador más (`frente: repesca`,
+  ≤ 3 señales, ≈ 70 s) y vuelve a importar. Una sola vez por corrida (`tendencias_repesca.json` en la carpeta la apaga).
+- **Términos largos.** Un término de ≥ 3 claves («club social y deportivo xelajú mario camposeco») casa con tres claves
+  en común, o con dos si además su contexto toca al candidato.
+- **Fuerza de la demanda** (`fuerza_de()`, 0–100): la posición en X si es de Guatemala (n.º 1 → 100, n.º 30 → 13) y el
+  tráfico de Google (1,000 → 60, 10,000 → 80). **Solo desempata** opciones con la misma puntuación y se muestra en la
+  línea `señal:` («demanda: n.º 1 en X»): no entra en los 100 puntos (usuario, 2026-12-14; con dos videos producidos no
+  hay datos para eso). El 2026-12-14, 7 de 14 opciones tenían tendencia 5 de 5.
+
 ## 5c. Noticia no es tendencia: la clase de cada opción
 
 Usuario, 2026-12-14: «una última noticia no quiere decir que esté trending». Son dos cosas:

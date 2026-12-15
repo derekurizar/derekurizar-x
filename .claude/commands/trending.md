@@ -39,11 +39,17 @@ tras la lista pregunta cuál producir y arranca ese flujo. No escribe en la agen
    candidato lleva `pico`; 3–5 candidatos»). Con `enfoque`, uno solo con `frente: "enfoque"`. Directiva de cada uno: «Lee `referencias/roles/explorador.md`, sección "Modo tendencias". Fecha y hora:
    <ahora>. Tu frente: <frente> (<lo que cubre, de la tabla de la guía>)[. ENFOQUE del usuario: «…»]. Lee el digesto
    `<dir>/senales.txt` y `<dir>/excluir.txt` (lo que no debes proponer). Propón al menos 4 candidatos (máximo 5); ≤ 6
-   búsquedas y ≤ 5 fetch. Las citas son literales: el script las busca en la página.
+   búsquedas y ≤ 5 fetch. Las citas son literales: el script las busca en la página. De una señal fuerte de tu
+   frente que NO propongas, escribe por qué en `descartes` (`[{"senal": "<id>", "motivo": "…"}]`).
    Escribe `<dir>/tendencias_<frente>.json` como `{"frente": "<frente>", "tendencias": [...]}` y devuelve una línea
    por candidato». Si falla con «agente no registrado», pide reiniciar Claude Code; no relances con otro agente.
 6. **RANKING.** `python3 scripts/trending.py importar <dir> --top <n>`. Si un explorador dejó la mayoría de sus
    candidatos en TR1, devuélvele los motivos UNA vez (SendMessage) y vuelve a importar. Después `make validate` (exit 0).
+   - **Repesca** (una sola vez): si el reporte termina «Tendencias que nadie cubrió» con una línea `REPESCA: …`, lanza
+     **un** `ideas-explorador` con `frente: "repesca"` y esas señales (≤ 3): «Estas señales fuertes quedaron sin opción y
+     sin motivo: <ids y títulos>. Para cada una: propón un candidato o escribe en `descartes` por qué no vale un video».
+     Escribe `<dir>/tendencias_repesca.json` (`{"frente": "repesca", "tendencias": [...], "descartes": [...]}`) y vuelve
+     a importar. Con ese archivo en la carpeta ya no se pide otra.
 7. **REPORTE.** Lo que imprimió `importar`, sin recortar las opciones:
    - cuántas de las opciones están **en tendencia**, cuántas son **noticia, aún no tendencia** y cuántas son **tema
      propio** (la segunda línea del reporte; usuario, 2026-12-14: «una última noticia no quiere decir que esté trending»);
@@ -53,6 +59,7 @@ tras la lista pregunta cuál producir y arranca ese flujo. No escribe en la agen
      con sus vistas;
    - **«Lo que viene»** (V1, V2…): lo que tiene fecha en los próximos días, con su pico, lo que falta y su reloj;
    - «Ya lo tienes» (hoy se habla de eso y ya se produjo: volver a subirlo toma 0 min) y las descartadas con su motivo;
+   - **«Tendencias que nadie cubrió»**: las señales fuertes sin opción, con el motivo de cada una (o «sin motivo»);
    - qué fuentes se leyeron y cuáles no, y cuánto tardó la corrida;
    - una línea: la puntuación ordena opciones, no predice vistas (`python3 scripts/trending.py calibrar`).
    Si una no le interesa: `python3 scripts/trending.py marcar <id> --estado descartada` (no vuelve en 14 días).

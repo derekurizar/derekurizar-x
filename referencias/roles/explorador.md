@@ -159,7 +159,7 @@ video es **la previa** (qué se juega, cómo funciona, qué mirar), para que est
 Cada candidato:
 
 ```json
-{"id": "slug-sin-tildes", "titulo": "≤ 80 caracteres", "frente": "poder|calle|territorio|enfoque|viene",
+{"id": "slug-sin-tildes", "titulo": "≤ 80 caracteres", "frente": "poder|calle|territorio|enfoque|viene|repesca",
  "que_pasa": "el hecho en una oración", "cuando": "AAAA-MM-DD[THH:MM]",
  "de_guatemala": true, "angulo_gt": {"texto": "solo si de_guatemala es false", "url": "https://…"},
  "senales": ["g4", "x9", "h5", "t2"],
@@ -172,6 +172,13 @@ Cada candidato:
  "puntaje": {"compartible": 1, "sujeto": 1, "encaje": 1},
  "razones": {"compartible": "…", "sujeto": "…", "encaje": "…"}}
 ```
+
+**`descartes`** (junto a `tendencias`, en el mismo archivo): de cada señal **fuerte** de tu frente que viste y no
+propones (una tendencia de X «en Guatemala» que la prensa cubre, un término de Google con 1,000+ búsquedas, un hecho con
+3 o más grupos de medios), una línea `{"senal": "<id del digesto>", "motivo": "…"}`: «fútbol de Portugal, sin ángulo
+guatemalteco», «ya está en excluir.txt», «no encontré el hecho», «solo una declaración». Sin eso el reporte la marca «sin
+motivo: nadie la miró» y se lanza una repesca. Si tu frente es `repesca`, te pasan esas señales: propón un candidato de
+cada una que lo valga y descarta con su motivo las demás.
 
 `senales` lleva solo los ids del digesto que hablan de lo mismo: el script quita los que no casan, y una tendencia de
 una sola palabra («Antigua») solo suma si lo que la prensa dice hoy con ella («en la prensa hoy va con: …») toca tu

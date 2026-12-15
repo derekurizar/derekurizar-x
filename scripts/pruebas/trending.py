@@ -16,8 +16,9 @@ y vencidas, `importar --pulso`); la señal más fiel (la cobertura sobre los tit
 contexto de un término de una palabra, una cita que no está en la página, «ya lo tienes» desde las señales); lo que
 viene (pico obligatorio y futuro, nunca express, su sección aparte y su reloj contra el pico); la clase de cada opción
 (en tendencia · noticia, aún no tendencia · tema propio: una noticia no es una tendencia); la verificación real (hechos
-agrupados por nombres propios, el respaldo en titulares y sus pistas en el expediente); y que nada toca ideas/ ni
-memoria/ reales.
+agrupados por nombres propios, el respaldo en titulares y sus pistas en el expediente); las señales sin opción (con el
+motivo de un explorador, o repesca), un término largo de Google y la fuerza de la demanda como desempate; y que nada toca
+ideas/ ni memoria/ reales.
 
 Uso: python3 scripts/pruebas/trending.py [--demo]   (--demo imprime el reporte de la maqueta: make trending-fixture)
 Salida: 0 ok · 1 falla
@@ -374,6 +375,38 @@ def main():
            and frozenset({"portillo"}) in TR.nombres_titular("Portillo busca volver al Congreso", {"portillo"}) and TR.nombres_titular("Portillo busca volver al Congreso") == set(),
            "nombres(): una sigla pegada a un nombre es parte de él; la primera palabra de un titular cuenta si en otro titular es nombre")
         ok("cita los dos en `fuentes`" in txt, "el digesto le pide al explorador citar el segundo grupo de medios cuando el hecho lo trae")
+
+        # v3 · señales sin opción, términos largos y fuerza de la demanda
+        ok(TR.casa_termino("club social y deportivo xelajú mario camposeco", "La final de ida se juega en el Mario Camposeco de Xelajú")
+           and not TR.casa_termino("club social y deportivo xelajú mario camposeco", "Xelajú ganó en el estadio")
+           and TR.casa_termino("club social y deportivo xelajú mario camposeco", "Xelajú ganó en su club", ["final", "apertura"]) is False
+           and TR.casa_termino("club social y deportivo xelajú mario camposeco", "Xelajú ganó en su club la final", ["final", "apertura"]),
+           "un término largo casa con tres claves en común, o con dos si su contexto toca el texto")
+        ok(TR.fuerza_de([{"id": "x1", "de_guatemala": True, "pos": 1, "publicaciones": 4236}]) == (100, "n.º 1 en X, 4,236 publicaciones")
+           and TR.fuerza_de([{"id": "x9", "de_guatemala": True, "pos": 30}])[0] == 13 and TR.fuerza_de([{"id": "g1", "trafico": "10000+"}]) == (80, "10000+ búsquedas en Google")
+           and TR.fuerza_de([{"id": "x2", "de_guatemala": False, "pos": 2}]) == (0, ""), "fuerza_de(): la posición en X Guatemala y el tráfico de Google, de 0 a 100")
+        ok(a["fuerza"] == 100 and "demanda: n.º 1 en X, 4,348 publicaciones" in out and p["fuerza"] == 94 and vm["fuerza"] == 0,
+           "cada opción guarda la fuerza de su demanda y el reporte la dice: %s" % {t["id"]: t.get("fuerza") for t in c["tendencias"]})
+        iguales = sorted([{"id": "b", "viral": 70, "fuerza": 13, "partes": {"tendencia": 5, "verificable": 5}}, {"id": "a", "viral": 70, "fuerza": 100, "partes": {"tendencia": 3, "verificable": 1}},
+                          {"id": "c", "viral": 71, "fuerza": 0, "partes": {"tendencia": 1, "verificable": 1}}],
+                         key=lambda t: (-t["viral"], -(t.get("fuerza") or 0), -t["partes"]["tendencia"], -t["partes"]["verificable"], t["id"]))
+        ok([t["id"] for t in iguales] == ["c", "a", "b"], "la fuerza solo desempata: primero la puntuación, y entre iguales la demanda más fuerte")
+        Ss = {"terminos": [{"id": "x1", "termino": "Cristian Álvarez", "de_guatemala": True, "pos": 19, "contexto": ["renunc", "creo", "diputa"], "linea": "Tendencia en Guatemala"},
+                           {"id": "x2", "termino": "Portillo", "de_guatemala": True, "pos": 3, "contexto": ["firmes"], "linea": "Tendencia en Guatemala"},
+                           {"id": "x3", "termino": "Licda", "de_guatemala": True, "pos": 18, "contexto": [], "linea": "Tendencia en Guatemala"},
+                           {"id": "g1", "termino": "benfica - braga", "trafico": "1000+", "contexto": []}, {"id": "g2", "termino": "kick", "trafico": "100+", "contexto": []}],
+              "hechos": [{"id": "h1", "titulo": "Cristian Álvarez renuncia a su nominación como candidato a diputado por CREO", "claves": ["cristi", "alvare", "renunc", "creo", "diputa"],
+                          "grupos": ["a", "b", "c", "d"], "dominios": ["a", "b"], "de_guatemala": True, "terminos": ["x1"]},
+                         {"id": "h2", "titulo": "Capturan a ciudadana china señalada de falsificar ropa de marca", "claves": ["captur", "ciudad", "china", "falsif", "marca"],
+                          "grupos": ["a", "b", "c"], "dominios": ["a"], "de_guatemala": True, "terminos": []}]}
+        ops = [{"titulo": "Portillo y Firmes: ¿puede volver al Congreso?", "que_pasa": "Alfonso Portillo busca una diputación con Firmes.", "angulo": "x", "formato": {"tema": "Portillo"}}]
+        so = TR.senales_sin_opcion(Ss, ops, [], [], [{"senal": "g1", "motivo": "fútbol de Portugal: sin ángulo guatemalteco"}])
+        ok([x["titulo"][:16] for x in so] == ["Cristian Álvarez", "«benfica - braga", "Capturan a ciuda"] and so[0]["senales"] == ["x1", "h1"] and so[0]["repesca"] and so[2]["repesca"]
+           and so[1]["motivo"] == "fútbol de Portugal: sin ángulo guatemalteco" and not so[1]["repesca"] and "n.º 19 en X" in so[0]["fuerza"] and "4 grupo(s) de medios" in so[0]["fuerza"],
+           "señales sin opción: lo fuerte que nadie cubrió (X con contexto + su hecho, un hecho de 3 grupos, Google ≥ 1,000), con el motivo del explorador; Portillo está cubierto, «Licda» y «kick» no son fuertes: %s" % so)
+        so2 = TR.senales_sin_opcion(Ss, ops, [{"titulo": "Cristian Álvarez renuncia a CREO y a su candidatura de diputado", "motivo": "TR4 no es de Guatemala"}], [], [], hubo_repesca=True)
+        ok(so2[0]["motivo"].startswith("un candidato sobre esto no pasó: TR4") and not any(x["repesca"] for x in so2), "un candidato que cayó en un gate da el motivo, y tras la repesca no se pide otra")
+        ok(isinstance(c.get("sin_opcion"), list) and "Tendencias que nadie cubrió" not in out, "la corrida guarda sus señales sin opción (en la maqueta no hay ninguna fuerte sin cubrir)")
 
         # la señal más fiel
         TFp = TR.con_fichas([{"titulo": t, "url": "u%d" % i, "dominio": dm, "clase": cl, "grupo": gr, "fecha": "2026-12-14T0%d:00" % i} for i, (t, dm, cl, gr) in enumerate((
