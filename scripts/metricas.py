@@ -83,6 +83,9 @@ import statistics
 import sys
 import unicodedata
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import aperturas as AP  # noqa: E402  (rendimiento --por apertura: cómo abrió la voz del gancho, R16–R18)
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 METRICAS = os.path.join(RAIZ, "memoria", "metricas.json")
 VACIO = {"version": 1, "_comentario": "Métricas de las piezas publicadas; lo escribe solo scripts/metricas.py (/analyze-improve).",
@@ -1120,6 +1123,11 @@ def categoria(p, por):
         return [fr.get("familia") or ("noticia" if p["flujo"] == "noticias" else None)]
     if por == "visual":
         return [fr.get("visual")]
+    if por == "apertura":   # cómo abrió la voz (scripts/aperturas.py la deriva del texto del gancho; aquí /sabias sí cuenta: se mide lo que se oyó)
+        voz = fr.get("gancho") if isinstance(fr.get("gancho"), str) else None
+        if not voz and p.get("ruta"):
+            voz = frases_de_guion(leer(os.path.join(RAIZ, p["ruta"], "guion.json")) or {}).get("gancho")
+        return [AP.apertura_de(voz)]
     if por == "cierre":
         return [fr.get("cierre_forma")]
     if por == "animacion":
@@ -1450,7 +1458,7 @@ def main():
     s.add_argument("--json", action="store_true")
     s = sub.add_parser("rendimiento")
     s.add_argument("--por", choices=("familia", "visual", "cierre", "animacion", "flujo", "estilo_fb", "parte", "duracion", "promesa",
-                                     "plataforma", "escena2", "cola") + DIM_3D, default="familia")
+                                     "plataforma", "escena2", "cola", "apertura") + DIM_3D, default="familia")
     s.add_argument("--md", action="store_true")
     a = ap.parse_args()
     if a.metricas:
