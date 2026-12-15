@@ -87,6 +87,15 @@ Lista y pregunta limpias (v3, ola 3). Lo que ya se produjo o está en producció
 dos renglones propios. Dos opciones que comparten dos nombres propios se dicen «mismo tema» (el express de hoy y la previa
 del voto). `pregunta` arma la parada «¿Cuál produzco ahora?» lista para AskUserQuestion, con qué skill y qué args arrancar.
 
+Medir de verdad (v3, ola 4).
+  · TikTok por tema: `consultas --dir` da las búsquedas de TikTok de las tendencias de X más fuertes (además de las dos
+    genéricas); cada opción guarda `tiktok` {n, likes_max, horas_min, buscado}: si ya hay videos de ≤ TIKTOK_MAX_H horas
+    sobre eso, o si se buscó y nadie lo ha hecho. Se muestra; no suma más que el +1 de siempre.
+  · «A tiempo» usa la PUBLICACIÓN real cuando memoria/metricas.json la trae con hora (primera_publicacion()); si no, la
+    entrega, y lo dice.
+  · Vida observada: trayectoria() recorre las corridas y pulsos donde salió una tendencia; `calibrar` compara la vida que
+    estimó el explorador (`vida_h`) con las horas que de verdad tuvo señal de demanda (con n < 3, hipótesis).
+
 Gates de `importar`:
   TR1 esquema del candidato (y del registro, con --check)
   TR2 el hecho tiene ≤ HECHO_MAX_DIAS días o casa con una señal viva; si no, no es tendencia
@@ -129,6 +138,9 @@ Subcomandos:
                                   para el flujo que la produce; con --trabajo deja tendencia.json y tendencia.md en la
                                   sesión del video (los digestos del investigador los leen: lineas_expediente) y anota
                                   `en_produccion`. Las fuentes son PISTAS: el flujo las abre y las verifica igual.
+  consultas --dir DIR             las búsquedas de TikTok de esta corrida: las dos genéricas y una por cada una de las
+                                  CONSULTAS_TEMA tendencias de X «en Guatemala» más fuertes con contexto en la prensa
+                                  (corre tras `senales --fundir` con la captura de X); imprime las URL
   pregunta [--n 3] [--fecha F]    la parada final lista para AskUserQuestion (JSON): las N de mayor puntuación que
                                   siguen libres y no han vencido, la recomendada primero (la mejor que llega a tiempo),
                                   «Ninguna por ahora», las demás en el texto de la pregunta, y `arranque`: por cada
@@ -251,6 +263,8 @@ REPESCA_MAX = 3         # señales que se le pasan al explorador de repesca
 RESPALDO = 4            # `verificable` cuando lo citado no alcanza pero los titulares de otros grupos sí
 RESPALDOS_MAX = 4       # titulares de respaldo que se guardan por opción
 TITLE_CASE = 0.6        # un titular con más de esta parte de palabras en mayúscula no dice cuáles son nombres
+CONSULTAS_GENERICAS = ("guatemala hoy", "guatemala noticias")   # las búsquedas de TikTok de siempre
+CONSULTAS_TEMA = 2      # tendencias de X a las que además se les busca su tema en TikTok
 YA_MAX = 5              # piezas del canal que salen en «ya lo tienes» desde las señales
 YA_MIN_DIAS = 3         # una pieza de menos días no es «volver a subir»: es lo que se acaba de producir
 SIN_RED = bool(os.environ.get("TRENDING_SIN_RED"))   # pruebas: nada baja de la web (ni contexto ni páginas)
@@ -732,6 +746,60 @@ def contexto_de(termino, propios, TF):
     return [k for k, v in cuenta.most_common(8) if v >= 2 and v >= len(ts) * CONTEXTO_PARTE], len(ts)
 
 
+def consultas_de_tema(S):
+    """Las búsquedas de TikTok por tema: las CONSULTAS_TEMA tendencias de X «en Guatemala» más altas con contexto en la
+    prensa, una por historia (dos términos cuyo contexto se cruza son la misma). → [{consulta, termino, id}]"""
+    out, vistos = [], []
+    for t in sorted((t for t in (S or {}).get("terminos", []) if t["id"].startswith("x") and t.get("de_guatemala") and t.get("contexto")), key=lambda t: t.get("pos") or 99):
+        fk = fichas(t["termino"]) | set(t["contexto"])
+        if any(len(fk & v) >= 2 for v in vistos):
+            continue
+        vistos.append(fk)
+        termino = t["termino"].lstrip("#")
+        out.append({"consulta": termino if "guatemala" in AG.plano(termino) or len(termino.split()) >= 3 else termino + " guatemala", "termino": t["termino"], "id": t["id"]})
+        if len(out) >= CONSULTAS_TEMA:
+            break
+    return out
+
+
+def cmd_consultas(a):
+    S = leer(os.path.join(os.path.abspath(a.dir), "senales.json"))
+    if not S:
+        print("[trending] falta %s/senales.json: corre primero `senales --dir %s --fundir`" % (a.dir, a.dir), file=sys.stderr)
+        return 2
+    temas = consultas_de_tema(S)
+    print("[trending] búsquedas de TikTok de esta corrida (el mismo fragmento en cada una; PRIMERA=true solo en la primera):")
+    for q in list(CONSULTAS_GENERICAS) + [t["consulta"] for t in temas]:
+        print("  https://www.tiktok.com/search/video?q=%s" % urllib.parse.quote(q))
+    for t in temas:
+        print("  · tema: «%s» (%s, n.º %s de X)" % (t["consulta"], t["id"], next((x.get("pos") for x in S["terminos"] if x["id"] == t["id"]), "?")))
+    if not temas:
+        print("  · sin búsquedas de tema: X no se leyó o ninguna tendencia de Guatemala tiene contexto en la prensa")
+    return 0
+
+
+def tiktok_de(x, S):
+    """Lo que hay en TikTok sobre una opción → {n, likes_max, horas_min, buscado} o None si no se leyó TikTok. Un video
+    es del tema si su texto trae dos nombres propios de la opción o tres de sus claves. `buscado`: la búsqueda de tema
+    que le toca, si se hizo (así «0 videos» quiere decir que nadie lo ha hecho, no que no se miró)."""
+    if not S or (S.get("fuentes_leidas") or {}).get("tiktok") in (None, "no leída"):
+        return None
+    texto = texto_opcion(x)
+    ks, N = AG.claves(texto), nombres(x.get("titulo"), (x.get("formato") or {}).get("tema"), x.get("que_pasa"))
+    vs = [v for v in S.get("videos", []) if sum(1 for n in N if n & palabras(v["texto"])) >= 2 or len(ks & AG.claves(v["texto"])) >= 3]
+    buscado = next((q for q in S.get("consultas_tiktok") or [] if q not in CONSULTAS_GENERICAS and casa_termino(re.sub(r"\s*guatemala\s*$", "", q, flags=re.I), texto)), None)
+    return {"n": len(vs), "likes_max": max([v["likes"] for v in vs] or [0]), "horas_min": min([v["horas"] for v in vs] or [0]), "buscado": buscado}
+
+
+def linea_tiktok(t):
+    k = t.get("tiktok")
+    if not k:
+        return None
+    if k["n"]:
+        return "ya hay %d video(s) de ≤ %d h sobre esto (el mayor, %s «me gusta»; el más nuevo, hace %g h)" % (k["n"], TIKTOK_MAX_H, format(k["likes_max"], ","), k["horas_min"])
+    return "se buscó «%s» y no hay videos de ≤ %d h: nadie lo ha hecho todavía" % (k["buscado"], TIKTOK_MAX_H) if k.get("buscado") else None
+
+
 def cmd_senales(a):
     ahora, d = ahora_de(a), os.path.abspath(a.dir)
     os.makedirs(os.path.join(d, "feeds"), exist_ok=True)
@@ -781,6 +849,7 @@ def cmd_senales(a):
     leidas["x"] = len(xs) if capx is not None else "no leída"
     capt = leer(os.path.join(d, "captura_tiktok.json"))
     videos = [dict(v, id="t%d" % (i + 1)) for i, v in enumerate(leer_tiktok(capt, ahora))]
+    consultas_tiktok = sorted({str(v.get("consulta") or "").strip().lower() for v in (capt or {}).get("videos", []) if v.get("consulta")})
     leidas["tiktok"] = len(videos) if capt is not None else "no leída"
     caps = leer(os.path.join(d, "captura_seguidores.json"))
     seguidores = leer_seguidores(caps)
@@ -792,7 +861,7 @@ def cmd_senales(a):
         h["terminos"] = [t["id"] for t in terminos if casa_termino(t["termino"], h["titulo"])]
         h["videos"] = [v["id"] for v in videos if casa_claves(set(h["claves"]), AG.claves(v["texto"]), 0.5)]
     S = {"fecha": ahora.strftime("%Y-%m-%d"), "hora": ahora.strftime("%H:%M"), "ahora": ahora.strftime("%Y-%m-%dT%H:%M"), "fuentes_leidas": leidas,
-         "terminos": terminos, "hechos": hechos, "videos": videos, "seguidores": seguidores}
+         "terminos": terminos, "hechos": hechos, "videos": videos, "seguidores": seguidores, "consultas_tiktok": consultas_tiktok}
     escribir(os.path.join(d, "senales.json"), S)
     txt = digesto(S)
     with open(os.path.join(d, "senales.txt"), "w", encoding="utf-8") as fh:
@@ -1380,7 +1449,7 @@ def puntuar(c, S, rel, sat, ahora, TF=None):
               "cobertura": {k: cov[k] for k in ("n", "grupos", "dominios")} if cov else None,
               "reloj": {"mejor_antes": mejor.strftime("%Y-%m-%dT%H:%M"), "limite": limite.strftime("%Y-%m-%dT%H:%M"), "minutos": r["min"], "p75": r["p75"],
                         "n": r["n"], "origen": r["origen"]}})
-    c["clase"] = clase_de(c, ahora)
+    c["clase"], c["tiktok"] = clase_de(c, ahora), tiktok_de(c, S)
     c["fuerza"], c["fuerza_txt"] = fuerza_de([por_id[x] for x in buenas if x[0] in "gx" and not ("contexto" in por_id[x] and not por_id[x]["contexto"] and una_palabra(por_id[x]["termino"]))])
     return c
 
@@ -1486,7 +1555,7 @@ def resumen(c, corrida_fecha):
             "comando": comando_de(c), "viral": c["viral"], "partes": c["partes"], "razones": {k: str(c["razones"][k])[:160] for k in DEL_EXPLORADOR},
             "donde": c["donde"], "clase": c.get("clase"), "avisos": c["avisos"] + c.get("_cambios", []), "senales": c["senales"], "vida_h": c["vida_h"],
             "pico": c.get("pico") or None, "reloj": c["reloj"], "cobertura": c.get("cobertura"), "respaldos": c.get("respaldos") or [],
-            "fuerza": c.get("fuerza") or 0, "fuerza_txt": c.get("fuerza_txt") or "",
+            "fuerza": c.get("fuerza") or 0, "fuerza_txt": c.get("fuerza_txt") or "", "tiktok": c.get("tiktok"),
             "fuentes": [{"medio": str(x.get("medio") or FW.dominio(str(x.get("url") or ""))), "url": x["url"], "fecha": str(x.get("fecha") or "")[:16],
                          "cita": re.sub(r"\s+", " ", str(x.get("cita") or "")).strip()[:200], **({"comprobada": x["comprobada"]} if "comprobada" in x else {})}
                         for x in c["fuentes"] if isinstance(x, dict) and re.match(r"https?://", str(x.get("url") or ""))][:6],
@@ -1556,6 +1625,8 @@ def imprimir(corrida, n, ahora, rel=None):
             L.append("   reloj: %s" % lr)
         if t["avisos"]:
             L.append("   avisos: %s" % " · ".join(t["avisos"]))
+        if linea_tiktok(t):
+            L.append("   TikTok: %s" % linea_tiktok(t))
         pares = [(E[o], por_id[o]) for o in E if o != t["id"] and mismo_tema(t, por_id[o])]
         if pares:
             L.append("   mismo tema: %s" % " · ".join(("%s «%s»" % (e, o["titulo"][:50]) if e[0] in "V0123456789" else "%s: «%s»" % (e, o["titulo"][:50])) for e, o in pares))
@@ -1763,6 +1834,7 @@ def arrastrar(reg, actuales, ahora, S, TF, rel, cid, d=None, paginas=None, compr
         t["donde"] = donde if leyo_x else (donde or t.get("donde") or [])   # con X leído, lo que no volvió a casar ya no se enseña
         if leyo_x or fz >= (t.get("fuerza") or 0):
             t["fuerza"], t["fuerza_txt"] = fz, fz_txt
+        t["tiktok"] = tiktok_de(t, S) or t.get("tiktok")
         out.append(dict(t, partes=partes, viral=total(partes, saturado), viral_antes=t["viral"], clase=clase_de(t, ahora),
                         cobertura={k: cov[k] for k in ("n", "grupos", "dominios")}, vivo="sigue de las %s" % c["hora"] if dias == 0 else None,
                         sigue=(t.get("sigue") or 1) + dias if dias >= 1 else t.get("sigue"),
@@ -2041,10 +2113,21 @@ def marcas_de(t, corrida):
     return marcas(t, co) if co and isinstance(t.get("vida_h"), (int, float)) else (None, None)
 
 
-def a_tiempo_de(t, corrida):
+def primera_publicacion(memdir):
+    """{(flujo, id de la pieza): la primera `fecha_pub` CON HORA} de memoria/metricas.json (lo que capturó /analyze-improve)."""
+    out = {}
+    for p in (leer(os.path.join(memdir, "metricas.json"), {}) or {}).get("publicaciones", []):
+        pz, f = p.get("pieza"), str(p.get("fecha_pub") or "")
+        if pz and "T" in f and momento(f):
+            k = (pz["flujo"], pz["id"])
+            out[k] = min(out.get(k) or momento(f), momento(f))
+    return out
+
+
+def a_tiempo_de(t, corrida, publicada=None):
     """(«a tiempo» | «pasado el mejor momento» | «fuera de tiempo» | None, minutos de holgura frente al límite) de una
-    tendencia producida con su hora de entrega."""
-    e, (mejor, limite) = momento(t.get("entregada")), marcas_de(t, corrida)
+    tendencia producida: contra su PUBLICACIÓN si se da (`publicada`, de primera_publicacion()); si no, contra su entrega."""
+    e, (mejor, limite) = publicada or momento(t.get("entregada")), marcas_de(t, corrida)
     if not e or not limite:
         return None, None
     return ("a tiempo" if e <= mejor else "pasado el mejor momento" if e <= limite else "fuera de tiempo"), horas_entre(e, limite) * 60
@@ -2164,6 +2247,30 @@ def ligar_pieza(flujo, pieza_id, ruta, tema="", slug="", registro=None, memoria=
     return {"estado": "marcada", "ids": [t["id"]], "a_tiempo": a_tiempo_de(t, c)[0]}
 
 
+def trayectoria(reg, tid):
+    """Por dónde pasó una tendencia: [(momento de la corrida, clase, puntuación)] en las corridas y pulsos donde salió."""
+    out = []
+    for c in reg.get("corridas", []):
+        t = next((t for t in c.get("tendencias") or [] if t["id"] == tid), None)
+        d = momento("%sT%s" % (c["fecha"], c["hora"]))
+        if t and d:
+            out.append((d, t.get("clase") or clase_de(t, d), t["viral"]))
+    return sorted(out, key=lambda x: x[0])
+
+
+def vida_observada(reg, tid):
+    """(horas con señal de demanda, cerrada) de una tendencia: desde la primera corrida en que salió hasta la última en
+    que estuvo «en tendencia». `cerrada` = después volvió a salir (el arrastre la trae mientras no venza) ya sin demanda;
+    si no, sigue abierta o dejó la lista por otra razón (se produjo, venció, la repropusieron) y no se cuenta. None si
+    nunca tuvo demanda."""
+    tr = trayectoria(reg, tid)
+    con = [d for d, clase, _ in tr if clase == "tendencia"]
+    if not con:
+        return None
+    cerrada = any(d > con[-1] and clase != "tendencia" for d, clase, _ in tr)   # salió después, ya sin demanda
+    return horas_entre(tr[0][0], con[-1]), cerrada
+
+
 def rangos(v):
     orden = sorted(range(len(v)), key=lambda i: v[i])
     r, i = [0.0] * len(v), 0
@@ -2188,6 +2295,7 @@ def spearman(x, y):
 def cmd_calibrar(a):
     reg, inv, vistas = leer(a.registro, VACIO), AG.inventario(a.memoria), vistas_por_pieza(a.memoria)
     por_ruta = {str(x["ruta"]).rstrip("/"): x for x in inv if x.get("ruta")}
+    pubs = primera_publicacion(a.memoria)
     filas, sin_medir, posibles, vistos = [], [], [], set()
     for c, t in tendencias_previas(reg):
         if t["id"] in vistos:
@@ -2206,12 +2314,18 @@ def cmd_calibrar(a):
     print("[trending] calibrar · %d tendencia(s) producida(s) con vistas medidas" % len(filas))
     corrida_de, lados = {t["id"]: c for c, t in reversed(tendencias_previas(reg))}, {"a tiempo": [], "tarde": []}
     for t, v in sorted(filas, key=lambda f: -f[0]["viral"]):
-        como, holgura = a_tiempo_de(t, corrida_de[t["id"]])
+        x = por_ruta.get(str(t.get("pieza") or "").rstrip("/"))
+        pub = pubs.get((x["flujo"], x["id"])) if x else None
+        co = momento("%sT%s" % (corrida_de[t["id"]]["fecha"], corrida_de[t["id"]]["hora"]))
+        if pub and co and pub < co:   # una publicación anterior a la corrida no es la de este video de tendencia
+            pub = None
+        como, holgura = a_tiempo_de(t, corrida_de[t["id"]], pub)
         if como:
             lados["a tiempo" if como == "a tiempo" else "tarde"].append(v["por_dia"])
         print("  [%3d] %-46s %9s vistas · %7s por día · %s · %s" % (
             t["viral"], t["titulo"][:46], format(v["vistas"], ","), format(int(round(v["por_dia"])), ","),
-            "%s (%s %s del límite)" % (como, dur(abs(holgura)), "antes" if holgura >= 0 else "después") if como else "sin hora de entrega", t["pieza"]))
+            "%s %s (%s %s del límite%s)" % ("publicado" if pub else "entregado", como, dur(abs(holgura)), "antes" if holgura >= 0 else "después",
+                                             "" if pub else "; sin publicación medida") if como else "sin hora de entrega", t["pieza"]))
     for t, _ in sin_medir:
         print("  [%3d] %s · sin métricas todavía (corre /analyze-improve)" % (t["viral"], t["titulo"][:60]))
     for t, x in posibles:
@@ -2228,6 +2342,20 @@ def cmd_calibrar(a):
         print("  por clase (noticia no es tendencia): %s%s" % (
             " · ".join("%s: %s vistas por día de mediana (n = %d)" % (CLASES[k].lower(), format(int(round(mediana(por_clase[k]))), ","), len(por_clase[k])) for k in CLASES if k in por_clase),
             "" if min(len(x) for x in por_clase.values()) >= 3 and len(por_clase) >= 2 else " · con menos de 3 por clase es una hipótesis cuál rinde más"))
+    vidas, vistos_v = [], set()
+    for c, t in tendencias_previas(reg):
+        if t["id"] in vistos_v or not isinstance(t.get("vida_h"), (int, float)):
+            continue
+        vistos_v.add(t["id"])
+        vo = vida_observada(reg, t["id"])
+        if vo and vo[1]:
+            vidas.append((float(t["vida_h"]), vo[0]))
+    if vidas:
+        print("  vida de la tendencia: los exploradores estimaron %s de mediana y la demanda se observó %s (n = %d ya cerradas)%s" % (
+            dur(mediana([e for e, _ in vidas]) * 60), dur(mediana([o for _, o in vidas]) * 60), len(vidas),
+            "" if len(vidas) >= 3 else " · con menos de 3 es una hipótesis"))
+    else:
+        print("  vida de la tendencia: todavía no hay ninguna cerrada (hace falta que vuelva a salir en una corrida ya sin demanda)")
     if min(len(lados["a tiempo"]), len(lados["tarde"])) >= 3:
         print("  el reloj: mediana de %s vistas por día en lo que salió antes del mejor momento (n = %d) frente a %s en lo que salió después (n = %d)" % (
             format(int(round(mediana(lados["a tiempo"]))), ","), len(lados["a tiempo"]), format(int(round(mediana(lados["tarde"]))), ","), len(lados["tarde"])))
@@ -2333,6 +2461,8 @@ def main():
     s = sub.add_parser("expediente", help="lo que /trending ya sabe de una tendencia, para el flujo que la produce")
     s.add_argument("id")
     s.add_argument("--trabajo", help="la sesión del video: deja ahí tendencia.json y tendencia.md y anota en_produccion")
+    s = sub.add_parser("consultas", help="las búsquedas de TikTok de esta corrida: las genéricas y las de tema")
+    s.add_argument("--dir", required=True)
     s = sub.add_parser("pregunta", help="la parada «¿Cuál produzco ahora?» lista para AskUserQuestion (JSON)")
     s.add_argument("--n", type=int, default=3, help="opciones con botón (1–3; la cuarta es «Ninguna por ahora»)")
     s.add_argument("--fecha")
@@ -2348,7 +2478,7 @@ def main():
         return 2
     return {"senales": cmd_senales, "excluir": cmd_excluir, "importar": cmd_importar, "top": cmd_top, "marcar": cmd_marcar, "calibrar": cmd_calibrar,
             "tiempos": cmd_tiempos, "expediente": cmd_expediente, "pulso": cmd_pulso,
-            "pregunta": cmd_pregunta}[a.cmd](a)
+            "pregunta": cmd_pregunta, "consultas": cmd_consultas}[a.cmd](a)
 
 
 if __name__ == "__main__":

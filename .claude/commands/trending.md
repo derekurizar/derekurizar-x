@@ -27,8 +27,10 @@ tras la lista pregunta cuál producir y arranca ese flujo. No escribe en la agen
      computer, tabs_close_mcp`), `tabs_context_mcp` y abre una pestaña nueva.
    - En este orden, con los fragmentos de la guía (§ 3), una página a la vez y volcando cada una antes de la siguiente
      (textarea → `cmd+a cmd+c` → `pbpaste > <dir>/captura_<…>.json`, y comprueba que el JSON se lea): X →
-     `captura_x.json`; TikTok búsqueda (2 consultas, 3 con `enfoque`) → `captura_tiktok.json`; TikTok Studio «Visto
-     por seguidores» → `captura_seguidores.json`.
+     `captura_x.json`; después `python3 scripts/trending.py senales --dir <dir> --fundir` y `python3 scripts/trending.py
+     consultas --dir <dir>`, que imprime las URL de TikTok de esta corrida (las 2 genéricas y **el tema de las 2
+     tendencias de X más fuertes**; con `enfoque`, añade `?q=guatemala%20<enfoque>`) → `captura_tiktok.json`; TikTok
+     Studio «Visto por seguidores» → `captura_seguidores.json`.
    - Antes de copiar, mira el resumen que devuelve el fragmento: si viene vacío, la página cambió o pide sesión. Tras
      2 intentos, sáltala, dilo en el reporte y propón el arreglo del fragmento como mejora (`referencias/flujo-trending.md`).
    - Cierra la pestaña. Si Chrome no responde, sigue solo con la web y dilo.

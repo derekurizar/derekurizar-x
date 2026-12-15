@@ -18,7 +18,8 @@ viene (pico obligatorio y futuro, nunca express, su sección aparte y su reloj c
 (en tendencia · noticia, aún no tendencia · tema propio: una noticia no es una tendencia); la verificación real (hechos
 agrupados por nombres propios, el respaldo en titulares y sus pistas en el expediente); las señales sin opción (con el
 motivo de un explorador, o repesca), un término largo de Google y la fuerza de la demanda como desempate; y que nada toca
-ideas/ ni memoria/ reales.
+ideas/ ni memoria/ reales. Y medir de verdad: las búsquedas de TikTok por tema, lo que hay en TikTok sobre una opción, «a
+tiempo» con la publicación real y la vida observada de una tendencia.
 
 Uso: python3 scripts/pruebas/trending.py [--demo]   (--demo imprime el reporte de la maqueta: make trending-fixture)
 Salida: 0 ok · 1 falla
@@ -671,11 +672,48 @@ def main():
         with open(regp, "w", encoding="utf-8") as fh:
             json.dump(tarde, fh, ensure_ascii=False, indent=1)
         cod, out = correr(base, mem, "calibrar")
-        ok(cod == 0 and "fuera de tiempo (27 h después del límite)" in out and "el reloj: 0 a tiempo y 1 después del mejor momento" in out and "hipótesis" in out,
+        ok(cod == 0 and "entregado fuera de tiempo (27 h después del límite; sin publicación medida)" in out and "el reloj: 0 a tiempo y 1 después del mejor momento" in out and "hipótesis" in out,
            "calibrar dice si cada video salió a tiempo y, con pocos, lo deja como hipótesis:\n%s" % out)
         ok("por clase (noticia no es tendencia): en tendencia: 29,000 vistas por día de mediana (n = 1)" in out and "con menos de 3 por clase es una hipótesis" in out,
            "calibrar compara las vistas por clase y, con pocos, lo deja como hipótesis:\n%s" % out)
         ok(correr(base, mem, "--check")[0] == 0, "el registro sigue válido con expediente, en producción y entregada")
+
+        # v3 · medir de verdad
+        ok("vida de la tendencia: todavía no hay ninguna cerrada" in out and TR.primera_publicacion(mem) == {("video3d", "2026-12-10-volcan-de-fuego-ceniza-antigua"): TR.momento("2026-12-10T09:00")},
+           "calibrar dice la vida observada (aún sin datos) y primera_publicacion() lee la hora de publicación de métricas")
+        tt = {"vida_h": 12, "entregada": "2026-12-14T19:00"}
+        cc = {"fecha": "2026-12-14", "hora": "08:00"}
+        ok(TR.a_tiempo_de(tt, cc)[0] == "pasado el mejor momento" and TR.a_tiempo_de(tt, cc, TR.momento("2026-12-15T09:00"))[0] == "fuera de tiempo"
+           and TR.a_tiempo_de(tt, cc, TR.momento("2026-12-14T11:00"))[0] == "a tiempo",
+           "«a tiempo» se mide contra la publicación real cuando se conoce (entregado a las 19:00 pero publicado al día siguiente = fuera de tiempo)")
+        regv = {"corridas": [
+            {"id": "a", "fecha": "2026-12-14", "hora": "08:00", "tendencias": [{"id": "t1", "clase": "tendencia", "viral": 70, "vida_h": 72}, {"id": "t2", "clase": "tendencia", "viral": 60, "vida_h": 48}]},
+            {"id": "b", "tipo": "pulso", "fecha": "2026-12-14", "hora": "14:00", "tendencias": [{"id": "t1", "clase": "tendencia", "viral": 72, "vida_h": 72}]},
+            {"id": "c", "fecha": "2026-12-15", "hora": "08:00", "tendencias": [{"id": "t1", "clase": "noticia", "viral": 50, "vida_h": 72}]}]}
+        ok(TR.vida_observada(regv, "t1") == (6.0, True) and TR.vida_observada(regv, "t2") == (0.0, False) and [x[1] for x in TR.trayectoria(regv, "t1")] == ["tendencia", "tendencia", "noticia"],
+           "vida observada: t1 tuvo demanda 6 h y volvió a salir ya sin ella (cerrada); t2 dejó la lista sin saberse (no se cuenta): %s" % (TR.vida_observada(regv, "t1"),))
+        Sq = {"terminos": [{"id": "x1", "termino": "Ixchiguán y Tajumulco", "de_guatemala": True, "pos": 1, "contexto": ["sitio", "amplia", "escuin"]},
+                           {"id": "x2", "termino": "Zacapa e Izabal", "de_guatemala": True, "pos": 2, "contexto": ["sitio", "amplia", "prorro"]},
+                           {"id": "x3", "termino": "Portillo", "de_guatemala": True, "pos": 3, "contexto": ["firmes"]},
+                           {"id": "x4", "termino": "Licda", "de_guatemala": True, "pos": 4, "contexto": []},
+                           {"id": "x5", "termino": "Chivas", "de_guatemala": False, "pos": 5, "contexto": ["bicamp"]}]}
+        ok([q["consulta"] for q in TR.consultas_de_tema(Sq)] == ["Ixchiguán y Tajumulco", "Portillo guatemala"],
+           "consultas de tema: las dos tendencias de X de Guatemala más altas con contexto, una por historia (Zacapa e Izabal es la misma que la primera): %s" % TR.consultas_de_tema(Sq))
+        St = {"fuentes_leidas": {"tiktok": 3}, "consultas_tiktok": ["guatemala hoy", "portillo guatemala", "ixchiguán y tajumulco"],
+              "videos": [{"texto": "Alfonso Portillo quiere volver al Congreso con Firmes", "likes": 19900, "horas": 20.0, "consulta": "portillo guatemala"},
+                         {"texto": "Portillo y Firmes: lo que dijo Nery Ramos", "likes": 300, "horas": 3.0, "consulta": "portillo guatemala"},
+                         {"texto": "Tráfico por compras navideñas", "likes": 8000, "horas": 5.0, "consulta": "guatemala hoy"}]}
+        op1 = {"titulo": "Portillo y Firmes: ¿puede volver al Congreso?", "que_pasa": "Alfonso Portillo busca una diputación con Firmes y Nery Ramos.", "angulo": "x", "formato": {"tema": "Portillo"}}
+        op2 = {"titulo": "Estado de sitio llega a Ixchiguán y Tajumulco", "que_pasa": "El Ejecutivo lo amplía a Escuintla, Ixchiguán y Tajumulco.", "angulo": "x", "formato": {"tema": "estado de sitio"}}
+        k1, k2 = TR.tiktok_de(op1, St), TR.tiktok_de(op2, St)
+        ok(k1 == {"n": 2, "likes_max": 19900, "horas_min": 3.0, "buscado": "portillo guatemala"} and k2 == {"n": 0, "likes_max": 0, "horas_min": 0, "buscado": "ixchiguán y tajumulco"}
+           and "ya hay 2 video(s) de ≤ 72 h sobre esto (el mayor, 19,900 «me gusta»; el más nuevo, hace 3 h)" == TR.linea_tiktok({"tiktok": k1})
+           and TR.linea_tiktok({"tiktok": k2}) == "se buscó «ixchiguán y tajumulco» y no hay videos de ≤ 72 h: nadie lo ha hecho todavía"
+           and TR.tiktok_de(op1, {"fuentes_leidas": {"tiktok": "no leída"}}) is None and TR.linea_tiktok({"tiktok": {"n": 0, "likes_max": 0, "horas_min": 0, "buscado": None}}) is None,
+           "TikTok por tema: cuántos videos hay ya sobre la opción, o que se buscó y nadie lo ha hecho; sin búsqueda de tema, cero videos no dice nada: %s %s" % (k1, k2))
+        cod, outc = correr(base, mem, "consultas", "--dir", d)
+        ok(cod == 0 and "search/video?q=guatemala%20hoy" in outc and "search/video?q=guatemala%20noticias" in outc and "· tema: «" in outc,
+           "consultas --dir imprime las URL de TikTok: las dos genéricas y las de tema:\n%s" % outc)
 
         # el segundo día
         d2 = os.path.join(base, "2026-12-15-083000")

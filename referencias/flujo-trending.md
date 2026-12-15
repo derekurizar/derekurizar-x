@@ -126,6 +126,12 @@ JSON.stringify({consulta:CONSULTA, nuevos:nuevos.length, total:todos.length, ej:
 
 `senales` se queda con los videos de ≤ 72 h; para la puntuación cuentan los de ≤ 48 h con ≥ 5,000 «me gusta».
 
+**TikTok por tema** (v3). Con solo «guatemala hoy» y «guatemala noticias», el 2026-12-14 contaron 3 de 48 videos. Tras
+leer X, `python3 scripts/trending.py consultas --dir <dir>` da las URL de la corrida: las dos genéricas y **una por
+cada una de las 2 tendencias de X «en Guatemala» más altas con contexto en la prensa** (una por historia). Con eso cada
+opción guarda `tiktok` y el reporte lo dice: «ya hay 4 videos de ≤ 72 h sobre esto (el mayor, 19,900 «me gusta»)» o «se
+buscó «…» y no hay videos: nadie lo ha hecho todavía». Sin búsqueda de tema, cero videos no dice nada y no se imprime.
+
 **TikTok Studio · lo que ven los seguidores** · `https://www.tiktok.com/tiktokstudio/inspiration/recommended`
 
 ```js
@@ -295,9 +301,14 @@ producida --pieza <ruta de la entrega>`; si una opción no interesa: `marcar <id
   mismas guardas: nunca una maqueta): marca `producida` la tendencia cuya sesión es la del expediente o, sin
   expediente, la **única** propuesta de los últimos 10 días que casa por tema; si casan varias no marca ninguna y dice
   el `marcar`. Guarda `entregada`.
-- **`calibrar`** dice de cada video salido de una tendencia si se entregó a tiempo (antes de «mejor antes de»), pasado
+- **`calibrar`** dice de cada video salido de una tendencia si salió a tiempo (antes de «mejor antes de»), pasado
   el mejor momento o fuera de tiempo, y con ≥ 3 por lado compara sus vistas por día. `/analyze-improve` lo corre en su
-  diagnóstico.
+  diagnóstico. Desde la v3 mide contra la **publicación real** cuando `memoria/metricas.json` la trae con hora
+  («publicado a tiempo»); si no, contra la entrega («entregado a tiempo; sin publicación medida»).
+- **Vida observada** (v3). El `vida_h` del que sale el reloj es una estimación del explorador. `trayectoria()` recorre
+  las corridas y pulsos donde salió una tendencia (el arrastre la trae mientras no venza) y `calibrar` compara lo
+  estimado con las horas que de verdad tuvo señal de demanda, solo en las que volvieron a salir ya sin ella; con
+  menos de 3, hipótesis.
 
 ## 7c. El pulso (`/trending pulso` · `make trending-pulso`)
 
