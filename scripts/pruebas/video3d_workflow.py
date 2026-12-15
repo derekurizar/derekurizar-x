@@ -228,7 +228,14 @@ def main():
         # m585: la saga llega por args.modo (o por un angulo antiguo «MODO relieve…»); negativo: un modo que no es una saga
         {"nombre": "saga", "archivo": "video3d.js", "args": dict(A3D, gancho="g2", modo="pueblo"), "respuestas": R3D},
         {"nombre": "saga-angulo", "archivo": "video3d.js", "args": dict(A3D, angulo="MODO relieve: lee la guía y forma.json"), "respuestas": R3D},
-        {"nombre": "saga-mala", "archivo": "video3d.js", "args": dict(A3D, modo="express"), "respuestas": R3D},
+        {"nombre": "saga-mala", "archivo": "video3d.js", "args": dict(A3D, modo="noticiero"), "respuestas": R3D},
+        # /noticia-express A MEDIDA (usuario, 2026-12-14): video3d.js acepta modo express: ≤ 3 mundos, una sola parada, sin promesa
+        {"nombre": "nx-medida", "archivo": "video3d.js", "args": dict(A3D, modo="express"), "respuestas": R3D},
+        {"nombre": "nx-medida-promesa", "archivo": "video3d.js", "args": dict(A3D, modo="express"),
+         "respuestas": dict(R3D, **{"critica-1": dict(critica(), puntajes=dict(PUNTAJES, promesa=1), faltas=[])})},
+        {"nombre": "normal-promesa", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"),
+         "respuestas": dict(R3D, **{"critica-1": dict(critica(), puntajes=dict(PUNTAJES, promesa=1), faltas=[])})},
+        {"nombre": "nx-medida-serie", "archivo": "video3d.js", "args": dict(A3D, modo="express", serie={"slug": "s", "parte": 1, "de": 2}), "respuestas": R3D},
         # m583 · faltan_datos: se resuelve dentro · lo no verificado no entra · tope agotado · sin web no hay verificador
         {"nombre": "datos-dentro", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"),
          "respuestas": dict(R3D, guion=GUION_FALTA, **{"verificador-faltantes": VERIF_OK, "guion-datos": GUION})},
@@ -369,7 +376,26 @@ def main():
     ok(all("pueblo.md" in sg.get(k, "") and "GUÍA DE SAGA «pueblo»" in sg.get(k, "") and "no un pedido del usuario" in sg.get(k, "") and "PEDIDOS DEL USUARIO" not in sg.get(k, "")
            for k in ("direccion", "ganchos", "guion", "cierres")), "m585: con args.modo = pueblo cada directiva del director nombra pueblo.md como guía de saga, no como pedido del usuario")
     ok("relieve.md" in (R["saga-angulo"]["llamadas"] or [{}])[0].get("prompt", ""), "m585: un angulo antiguo «MODO relieve…» se sigue entendiendo como la saga")
-    ok("args.modo" in (R["saga-mala"].get("error") or "") and not R["saga-mala"]["llamadas"], "m585 negativo: args.modo = express falla antes de lanzar un agente: %s" % (R["saga-mala"].get("error") or R["saga-mala"].get("retorno")))
+    ok("args.modo" in (R["saga-mala"].get("error") or "") and not R["saga-mala"]["llamadas"], "m585 negativo: un args.modo que no existe falla antes de lanzar un agente: %s" % (R["saga-mala"].get("error") or R["saga-mala"].get("retorno")))
+    # ── /noticia-express a medida ──
+    nm = R["nx-medida"]
+    rm = nm.get("retorno") or {}
+    pm = {x["label"]: x["prompt"] for x in nm["llamadas"]}
+    ok(rm.get("veredicto") == "elegir_gancho_y_cierre" and rm.get("una_parada") is True and len(rm.get("ganchos") or rm.get("candidatos") or []) >= 0,
+       "express a medida: video3d.js acepta modo express y para UNA sola vez (elegir_gancho_y_cierre): %s" % (rm.get("veredicto") or nm.get("error")))
+    ok("A LO MÁS 3" in pm.get("direccion", "") and "TANTOS COMO LA HISTORIA NECESITE" not in pm.get("direccion", ""),
+       "express a medida: la Dirección pide a lo más 3 mundos (NX8), no «tantos como la historia necesite»")
+    ok(all("express.md" in pm.get(k, "") and "NOTICIA EXPRESS A MEDIDA" in pm.get(k, "") and "SIN promesa" in pm.get(k, "") for k in ("direccion", "ganchos", "guion", "cierres")),
+       "express a medida: cada directiva del director nombra express.md y las reglas de la noticia (42–57 s, sin promesa, NX)")
+    ok("ES UNA NOTICIA EXPRESS A MEDIDA" in pm.get("critica-1", "") and "SÍ puedes pedir piezas" in pm.get("critica-1", ""),
+       "express a medida: el crítico revisa lo de «Modo express» y puede pedir piezas (la vara de un 3D normal)")
+    ok("TANTOS COMO LA HISTORIA NECESITE" in de.get("direccion", {}).get("prompt", "") and "NOTICIA EXPRESS" not in de.get("guion", {}).get("prompt", ""),
+       "un /video-3d normal no cambia: tantos mundos como la historia necesite y sin reglas de noticia")
+    ok((R["nx-medida-promesa"].get("retorno") or {}).get("veredicto") == "elegir_gancho_y_cierre" and [x["label"] for x in R["nx-medida-promesa"]["llamadas"]].count("critica-1") == 1,
+       "express a medida: sin promesa, su puntaje no bloquea ni repite la crítica: %s" % ((R["nx-medida-promesa"].get("retorno") or {}).get("veredicto") or R["nx-medida-promesa"].get("error")))
+    ok(any(x["label"].startswith("correccion") or x["label"] == "critica-2" for x in R["normal-promesa"]["llamadas"]) or R["normal-promesa"].get("error"),
+       "negativo: en un /video-3d normal una promesa en 1 sí bloquea: %s" % [x["label"] for x in R["normal-promesa"]["llamadas"]])
+    ok("serie" in (R["nx-medida-serie"].get("error") or "") and not R["nx-medida-serie"]["llamadas"], "negativo: modo express con serie falla antes de lanzar un agente")
 
     # ── m583 · faltan_datos se resuelve dentro ──
     dd = R["datos-dentro"]

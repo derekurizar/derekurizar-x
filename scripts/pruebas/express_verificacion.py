@@ -66,6 +66,12 @@ def workflow():
         {"nombre": "sin-ganchos", "archivo": "express.js", "args": AV, "respuestas": dict(RV, **{"ganchos-express": dict(RV["ganchos-express"], gate="falla", fallas=["G3D1 3 candidatos"])})},
         {"nombre": "sin-cierres", "archivo": "express.js", "args": AV, "respuestas": dict(RV, **{"cierres-express": None})},
         {"nombre": "sin-verificar", "archivo": "express.js", "args": VW.ANX, "respuestas": RV},
+        # A MEDIDA (usuario, 2026-12-14): sin plantilla, este Workflow corre SOLO la Verificación; el guion va por video3d.js
+        {"nombre": "solo-verificar", "archivo": "express.js", "args": {"trabajo": TX, "tema": AV["tema"], "solo_verificar": True}, "respuestas": RV},
+        {"nombre": "solo-nx2", "archivo": "express.js", "args": {"trabajo": TX, "tema": AV["tema"], "solo_verificar": True},
+         "respuestas": dict(RV, verificador=dict(VERIF, gate="falla", fallas=["NX2 el hecho central nx-h01 tiene 1 medio y ninguna fuente oficial"]))},
+        {"nombre": "solo-y-sin", "archivo": "express.js", "args": {"trabajo": TX, "tema": AV["tema"], "solo_verificar": True, "sin_verificar": True}, "respuestas": RV},
+        {"nombre": "sin-plantilla", "archivo": "express.js", "args": {"trabajo": TX, "tema": AV["tema"]}, "respuestas": RV},
     ])
     v = R["verifica"]
     rv = v.get("retorno") or {}
@@ -107,6 +113,14 @@ def workflow():
     ok(sc.get("veredicto") == "elegir_gancho_y_cierre" and sc.get("cierres") == [] and any("cierres no salieron" in a for a in sc.get("avisos") or []),
        "negativo: si los cierres no salen, la parada ofrece c1 y que el usuario dicte el suyo")
     ok(labels(R["sin-verificar"])[0] == "guion-express", "con sin_verificar (solo plantillas en obra) se salta la Verificación, como antes")
+    sv = R["solo-verificar"].get("retorno") or {}
+    ok(sv.get("veredicto") == "verificado" and sv.get("a_medida") is True and labels(R["solo-verificar"]) == ["investigador-oficial", "investigador-prensa", "verificador"]
+       and sv.get("central") == "nx-h01" and sv.get("corte") == "2026-03-10T15:00" and 'modo: "express"' in (sv.get("sigue") or ""),
+       "a medida: solo_verificar corre la Verificación sin plantilla y devuelve `verificado` con lo que sigue: %s · %s" % (sv.get("veredicto") or R["solo-verificar"].get("error"), labels(R["solo-verificar"])))
+    ok(VW.prefijo_igual(R["solo-verificar"]["llamadas"], v["llamadas"], 3), "a medida: la Verificación es la MISMA (mismas directivas que con plantilla)")
+    ok((R["solo-nx2"].get("retorno") or {}).get("veredicto") == "no_verificado", "a medida, negativo: sin el mínimo (NX2) no hay video tampoco")
+    ok("solo_verificar" in (R["solo-y-sin"].get("error") or "") and not R["solo-y-sin"]["llamadas"], "negativo: solo_verificar con sin_verificar falla antes de lanzar un agente")
+    ok("args.plantilla" in (R["sin-plantilla"].get("error") or ""), "negativo: sin plantilla y sin solo_verificar, el Workflow sigue pidiendo la plantilla")
 
 
 def correr(*args):

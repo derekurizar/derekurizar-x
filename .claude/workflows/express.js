@@ -1,7 +1,7 @@
 export const meta = {
   name: 'express',
-  description: 'Guion de /noticia-express: verifica un hecho que acaba de pasar (oficial + prensa), el director rellena la plantilla 3D de su tipo (sin constructor) y, en paralelo, otros dos directores escriben los 5 ganchos y los 5 cierres mientras el crítico lo revisa una vez y se detiene UNA sola vez para que el usuario elija gancho y cierre. 0 créditos.',
-  whenToUse: 'Tras `video3d.py preparar <slug> --modo express`, `express.py evento` y `express.py plantilla`. args: {trabajo, tema, plantilla, gancho, cierre, auto, sin_verificar, notas, reintento, reintento_en, permitir_fallback}. Devuelve no_verificado (el hecho central no llega al mínimo: no hay video), sin_plantilla (el hecho no cabe en la plantilla), elegir_gancho_y_cierre (la única parada: trae `reanudar`, los args de esta corrida con un marcador «<…>» en gancho y en cierre; cópialo con resumeFromRunId y llena los dos) o listo_para_voz. Si una fase se rechaza tras sus reparaciones y la causa se arregla fuera, el error trae los args con `reintento` ({etiqueta: N}; o reintento: N + reintento_en: etiqueta): fuerza SOLO esa llamada y lo anterior sale de la caché. La voz, el render y la entrega los hace la sesión.',
+  description: 'Guion de /noticia-express: verifica un hecho que acaba de pasar (oficial + prensa), el director rellena la plantilla 3D de su tipo (sin constructor) y, en paralelo, otros dos directores escriben los 5 ganchos y los 5 cierres mientras el crítico lo revisa una vez y se detiene UNA sola vez para que el usuario elija gancho y cierre. Con solo_verificar (un express A MEDIDA, sin plantilla): solo la Verificación; el guion lo escribe el Workflow video3d con modo express. 0 créditos.',
+  whenToUse: 'Tras `video3d.py preparar <slug> --modo express`, `express.py evento` y `express.py plantilla`. args: {trabajo, tema, plantilla, solo_verificar, gancho, cierre, auto, sin_verificar, notas, reintento, reintento_en, permitir_fallback}. A MEDIDA (no hay plantilla del tipo; `express.py evento --a-medida`): {trabajo, tema, solo_verificar: true} corre solo la Verificación y devuelve verificado (sigue el Workflow video3d con modo: "express") o no_verificado. Devuelve no_verificado (el hecho central no llega al mínimo: no hay video), sin_plantilla (el hecho no cabe en la plantilla: sigue a medida), elegir_gancho_y_cierre (la única parada: trae `reanudar`, los args de esta corrida con un marcador «<…>» en gancho y en cierre; cópialo con resumeFromRunId y llena los dos) o listo_para_voz. Si una fase se rechaza tras sus reparaciones y la causa se arregla fuera, el error trae los args con `reintento` ({etiqueta: N}; o reintento: N + reintento_en: etiqueta): fuerza SOLO esa llamada y lo anterior sale de la caché. La voz, el render y la entrega los hace la sesión.',
   phases: [
     { title: 'Verificación', detail: 'dos historia-investigador en paralelo (fuentes oficiales · prensa) con express.py digesto y express.py leer (copia fechada de cada página); un historia-verificador cruza, marca lo preliminar con su hora de corte y deja express.py evento --check (NX1–NX6) en 0. Si el hecho central no tiene 1 fuente oficial o 2 medios de grupos distintos: no_verificado' },
     { title: 'Guion', detail: 'video3d-director en MODO express: rellena la plantilla de escenario (plantilla.json) sin briefs ni constructor; guion --check (C3D1–C3D25, NX1–NX10) en 0, storyboard y hojas de escena. Luego, EN PARALELO con el crítico (m588), un director escribe los 5 ganchos sobre el mismo cuadro cero (g1 = la escena 1 del guion; ganchos --check) y otro los 5 cierres probados (cierres --probar)' },
@@ -31,8 +31,13 @@ const STORYBOARD = `python3 scripts/video3d.py storyboard ${trabajo} (ese solo c
 if (!/^sesiones\/(video3d-[a-z0-9-]+|_fixture_express\/[a-z0-9_-]+)$/.test(trabajo)) throw new Error('args.trabajo debe ser sesiones/video3d-<slug> (la última línea de `python3 scripts/video3d.py preparar <slug> --modo express`).')
 const tema = String(A.tema || '').trim()
 if (!tema) throw new Error('args.tema: qué pasó, tal como lo dio el usuario.')
+// A MEDIDA (usuario, 2026-12-14: la plantilla es un atajo, no un requisito): sin plantilla del tipo, este Workflow corre SOLO
+// la Verificación (la misma fase, sin tocar) y el guion lo escribe video3d.js con modo "express" (director, referencia
+// visual, constructor y crítico con la vara de un 3D normal). Aquí no se construye: el camino de plantilla sigue sin briefs
+const SOLO_VERIFICAR = A.solo_verificar === true
+if (SOLO_VERIFICAR && A.sin_verificar) throw new Error('args.solo_verificar y args.sin_verificar a la vez: no queda nada que hacer.')
 const plantilla = String(A.plantilla || '').trim()
-if (!/^[a-z][a-z0-9-]*$/.test(plantilla)) throw new Error('args.plantilla: la plantilla de escenario que la sesión trajo con `python3 scripts/express.py plantilla <TRABAJO> <nombre>`.')
+if (!SOLO_VERIFICAR && !/^[a-z][a-z0-9-]*$/.test(plantilla)) throw new Error('args.plantilla: la plantilla de escenario que la sesión trajo con `python3 scripts/express.py plantilla <TRABAJO> <nombre>`.')
 const notas = String(A.notas || '').trim()
 const ELIGE_USUARIO = !A.auto   // regla de oro 11: el usuario elige gancho y cierre (aquí, en una sola parada); auto solo si él lo pide
 
@@ -230,6 +235,12 @@ if (!A.sin_verificar) {
     (r) => r.gate === 'ok' || (r.fallas || []).some((x) => /NX2/.test(x)) ? archivoEs(r, 'verificacion_nx.json') : fallasDe(r, 'express.py evento --check'), 1)
   if (V.gate !== 'ok') return cerrar({ trabajo, tema, veredicto: 'no_verificado', etapa: 'verificacion', fallas: V.fallas, nota: V.nota, avisos: AVISOS_WF })
   log(`Verificación: central ${V.central} · ${V.publicables || 0} dato(s) publicables · ${(V.preliminares || []).length} preliminar(es)${V.corte ? ` (corte ${V.corte})` : ''}`)
+}
+if (SOLO_VERIFICAR) {
+  return cerrar({ trabajo, tema, veredicto: 'verificado', etapa: 'verificacion', a_medida: true, central: V.central, publicables: V.publicables || 0,
+    preliminares: V.preliminares || [], corte: V.corte || null, nota: V.nota,
+    sigue: 'Workflow video3d con {trabajo, tema, modo: "express"}: el director diseña a lo más 3 mundos, el constructor hace lo que falte y la corrida para UNA vez (elegir_gancho_y_cierre).',
+    avisos: AVISOS_WF })
 }
 
 // ── 2. Guion: el director rellena la plantilla ───────────────────────────────
