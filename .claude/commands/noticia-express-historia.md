@@ -11,7 +11,7 @@ description: Un hecho que acaba de pasar (una renuncia, una captura, un fallo, u
 - `anuncio:…`: este flujo **nunca** lleva anuncio (videos de menos de 60 s; XH5); si lo piden, dilo y sigue sin él.
 
 Guía completa: `referencias/flujo-express-historia.md` (léela antes de empezar). Es el hermano en **mesa de archivo**
-de `/noticia-express` (que es 100 % 3D y solo sale con una plantilla de escenario de su tipo): la misma verdad
+de `/noticia-express` (que es 100 % 3D: sobre una plantilla de escenario o construido a medida): la misma verdad
 (`scripts/express.py`, NX1–NX7 y NX9) y el lenguaje de `/historia`. Lo propio vive en `scripts/express_historia.py`
 (XH1–XH5). **Cada minuto cuenta**: no abras caminos que la guía no pide.
 

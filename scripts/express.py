@@ -577,6 +577,22 @@ def cmd_evento(a):
         print("ERROR: no existe %s (python3 scripts/video3d.py preparar <slug> --modo express …; en la mesa, python3 "
               "scripts/express_historia.py preparar <slug> --tema …)" % a.trabajo, file=sys.stderr)
         return 2
+    # con el evento ya escrito, --a-medida sola pasa ese TRABAJO al camino sin plantilla (tras un `sin_plantilla`: el hecho
+    # ya está verificado y no cupo en la plantilla de su tipo); lo demás queda como estaba
+    if os.path.exists(ruta) and a.a_medida and not (a.tipo or a.que or a.donde or a.cuando):
+        if es_mesa(trabajo):
+            print("ERROR: --a-medida es del 3D (/noticia-express): la mesa no usa plantillas", file=sys.stderr)
+            return 2
+        E = evento(trabajo)
+        E["a_medida"] = True
+        escribir(ruta, E)
+        st_ruta = os.path.join(trabajo, "video3d.json")
+        if os.path.exists(st_ruta):
+            st = leer(st_ruta)
+            st["a_medida"] = True
+            escribir(st_ruta, st)
+        print("→ %s · a medida: sin plantilla, a lo más %d mundos construidos en la corrida (lo demás, como estaba)" % (rel(ruta), MUNDOS_A_MEDIDA))
+        return 0
     # m572: con el evento ya escrito, --cuando solo cambia la hora (al ampliar el hecho a dos sismos, `cuando` es la del
     # PRIMERO: si no, un dato del primero no puede llevar `corte` y NX3 lo ve anterior al hecho)
     if os.path.exists(ruta) and a.cuando and not (a.tipo or a.que or a.donde):

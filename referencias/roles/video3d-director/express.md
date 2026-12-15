@@ -4,7 +4,10 @@ Léelo además del núcleo (`referencias/roles/video3d-director.md`) cuando la d
 «MODO DE SAGA `express`»); en express este archivo hace de modo: de los demás lee solo el que la directiva nombre
 (`correccion.md` en una corrección). Usuario, 2026-11-30:
 algo acaba de pasar y hay que aprovechar el momento; el video es **siempre 3D, corto (≤ 60 s) y muy bien detallado**, con
-la información **validada**. Aquí la velocidad sale de **no diseñar ni construir**: el mundo ya está hecho y aprobado.
+la información **validada**. Con plantilla, la velocidad sale de **no diseñar ni construir**: el mundo ya está hecho y
+aprobado. **Si tu directiva dice «NOTICIA EXPRESS A MEDIDA»** (y tu digesto, «A MEDIDA»), no hay plantilla: lee primero
+la sección «A medida» del final; de lo que sigue te valen la verdad (lo que se puede decir, lo preliminar, el sismo, lo
+dibujado, las personas), la estructura y la escena corta, y **no** lo que habla de rellenar una plantilla.
 
 - **Tus insumos:** `python3 scripts/video3d.py digesto <TRABAJO> --para director --modo guion` (o `--modo correccion`
   si la directiva es una corrección; trae el hecho, lo que se puede decir de él con su respaldo, las plantillas de su
@@ -63,6 +66,28 @@ la información **validada**. Aquí la velocidad sale de **no diseñar ni constr
   mundo con su medida, en 9:16 (`storyboard/`, `escenas/<tramo>/`) y en 4:5 (`storyboard_4x5/`, `escenas_4x5/<tramo>/`);
   no corras aparte `maqueta3d.py escena --hoja`.
   Si un gate M3D falla por algo que no puedes mover sin salirte de la plantilla, dilo en `nota`: no pidas una pieza.
+
+## A medida (sin plantilla; usuario, 2026-12-14)
+
+No hay plantilla del tipo de este hecho: el mundo se diseña y se construye en esta corrida, con el Workflow `video3d`
+(sus modos de siempre: dirección, ganchos, guion, corrección, cierres; lee el archivo del modo que tu directiva nombre).
+
+- **A lo más 3 mundos** (NX8 a medida): los que la noticia pida y ni uno más. Lo común: el hecho de cerca (el lugar o
+  el mecanismo, en `ciudad` o `esquema`), el dónde como un momento (país → departamento → punto, C3D20) y, si hace
+  falta, lo que sigue. Se puede volver a un mundo.
+- **El catálogo entero es tuyo** y puedes pedir piezas al constructor con un `brief`, como en cualquier `/video-3d`.
+  Reutiliza primero: cada pieza nueva son minutos y la noticia envejece; pide una solo si el hecho no se entiende sin ella.
+- **La vara es la de cualquier `/video-3d`**: C3D21–C3D25 exigen (algo pasa en cada oración, de cerca hay personajes de
+  la biblioteca, detalle por mundo) y el crítico pide ≥ 3 en cada mundo de cerca (detalle ≥ 4).
+- **No declares `plantilla`** en el guion ni copies el guion de una plantilla.
+- **La verdad es la de arriba**: solo «Lo que se puede decir», lo preliminar con su hora de corte (`aviso`,
+  `corte_dice`, la `fuente` de la cifra, «Datos a las HH:MM» en cada caption), la atribución y las personas.
+- **Lo dibujado también se afirma** (NX10), y aquí pesa más porque el mundo es nuevo: ningún daño, humo, lava, ceniza ni
+  víctima que una fuente no sostenga; un lugar real se dibuja como esquema con lo que su referencia visual verificó.
+- **La estructura es la de arriba** (42–57 s, 4–6 escenas y el cierre, sin promesa). El gancho es un evento 3D en el
+  cuadro cero que dice qué pasó, dónde y cuándo.
+- **Una sola parada**: el guion se escribe con el gancho que recomienda el crítico y el usuario elige gancho y cierre
+  juntos; los 5 ganchos y los 5 cierres salen de los modos `ganchos` y `cierres` de siempre.
 
 ## Herramientas
 

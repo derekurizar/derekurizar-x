@@ -1,7 +1,8 @@
 # /noticia-express-historia: un hecho que acaba de pasar, en 2D y en menos de un minuto
 
-Algo acaba de pasar y hay que contarlo ya, pero no es de los hechos que `/noticia-express` sabe dibujar en 3D (ese
-flujo solo sale con una **plantilla de escenario** admitida de su tipo: hoy `sismo` y `alerta`). Este es su hermano en
+Algo acaba de pasar y hay que contarlo ya, y es de los hechos que se cuentan con personas, papeles y decisiones más que
+con un lugar o un mecanismo (`/noticia-express` es 3D: sobre una **plantilla de escenario** de su tipo, hoy `sismo` y
+`alerta`, o construido a medida en ≈ 90 min). Este es su hermano en
 **mesa de archivo**: un video vertical **2D** (9:16 + 4:5) de **≤ 60 s**, con la información **validada**, dibujado con
 el lenguaje de `/historia` (la foto, los recortes de prensa, los documentos, las fichas, el lugar, las cifras) y sin
 construir ningún mundo. Del comando a la entrega en ≈ 45 min.
@@ -27,11 +28,11 @@ promesa** y **sin anuncio**. No es un noticiero (`/noticias` y `/semana` siguen 
 
 | | `/noticia-express` (3D) | `/noticia-express-historia` (2D) |
 |---|---|---|
-| Sale si | hay plantilla admitida del tipo (`express.py plantillas <tipo>`) | el hecho se verifica y hay una foto con crédito |
+| Sale si | el hecho se verifica (con plantilla del tipo, ≈ 45 min; sin ella, a medida, ≈ 90) | el hecho se verifica y hay una foto con crédito |
 | Se ve | el lugar o el mecanismo moviéndose | el archivo: foto, recortes, documentos, cifras, mapa |
 | Conviene para | lo que se entiende viéndolo (un sismo, una alerta sobre un lugar) | lo que es de personas, papeles y decisiones |
 
-Si `/noticia-express` devuelve `sin_plantilla` o no hay plantilla del tipo, la primera salida es esta.
+Si `/noticia-express` no tiene plantilla del tipo, sale a medida en 3D (usuario, 2026-12-14); este flujo es la opción rápida (≈ 45 min) y la que toca cuando ni el lugar ni el mecanismo se entienden mejor viéndolos.
 
 ## Gates
 

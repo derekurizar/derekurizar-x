@@ -45,7 +45,8 @@ entrega.
    gancho en condicional y sin fecha), no como un pedido en `angulo`. Usuario, 2026-11-18.
 4. **Workflow `video3d`** (0 créditos; `.claude/workflows/video3d.js`): `{trabajo: <TRABAJO>, tema: "<tema>", angulo?,
    modo?}`. `angulo` es solo lo que pidió el usuario; `modo` (`pueblo`, `relieve`, `hipotesis`) es el de `video3d.json` y
-   le da al director su guía de saga. El director lee su núcleo y solo el archivo de su modo, y pide el digesto de ese
+   le da al director su guía de saga (`express` llega solo desde `/noticia-express` a medida: a lo más 3 mundos y una
+   sola parada). El director lee su núcleo y solo el archivo de su modo, y pide el digesto de ese
    modo (`video3d.py digesto <TRABAJO> --para director --modo …`, m585): no le pases la guía del flujo ni el digesto entero.
    La sesión ya no escribe a mano la dirección, los ganchos, el guion ni el `maqueta.json`: el agente `video3d-director`
    escribe la **dirección visual por frase** (`direccion.json`: idea visual, criterio, escala `pais|ciudad|esquema`,

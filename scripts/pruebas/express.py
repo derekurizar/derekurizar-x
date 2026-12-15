@@ -264,6 +264,14 @@ def main():
     r = subprocess.run(cmd + ["--a-medida"], capture_output=True, text=True)
     ok(r.returncode == 0 and NX.evento(tc).get("a_medida") is True, "evento --a-medida anota `a_medida` en evento.json")
     ok(json.load(open(os.path.join(tc, "video3d.json"), encoding="utf-8")).get("a_medida") is True, "evento --a-medida lo anota también en video3d.json")
+    for ruta_j in ("evento.json", "video3d.json"):   # tras un `sin_plantilla`: --a-medida sola, con el evento ya escrito
+        d = json.load(open(os.path.join(tc, ruta_j), encoding="utf-8"))
+        d.pop("a_medida")
+        json.dump(d, open(os.path.join(tc, ruta_j), "w", encoding="utf-8"))
+    r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "express.py"), "evento", tc, "--a-medida"], capture_output=True, text=True)
+    ok(r.returncode == 0 and NX.evento(tc).get("a_medida") is True and NX.evento(tc).get("tipo") == "politica"
+       and json.load(open(os.path.join(tc, "video3d.json"), encoding="utf-8")).get("a_medida") is True,
+       "evento --a-medida sola pasa un TRABAJO ya anotado al camino sin plantilla, sin tocar lo demás: %s" % (r.stderr or r.stdout)[-200:])
     r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "express.py"), "reloj", tc], capture_output=True, text=True)
     ok("a medida" in r.stdout and "%d" % NX.A_MEDIDA_MIN in r.stdout, "reloj: a medida dice su referencia, no la meta de 45")
     import video3d as V3
