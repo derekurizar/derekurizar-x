@@ -561,6 +561,7 @@ def falla(msg):
 
 def cmd_evento(a):
     trabajo = os.path.abspath(a.trabajo)
+    a_medida = bool(getattr(a, "a_medida", False))   # quien llama con un Namespace de antes no lo trae
     ruta = os.path.join(trabajo, "evento.json")
     if a.check:
         f, av, R = revisar_evento(trabajo)
@@ -579,7 +580,7 @@ def cmd_evento(a):
         return 2
     # con el evento ya escrito, --a-medida sola pasa ese TRABAJO al camino sin plantilla (tras un `sin_plantilla`: el hecho
     # ya está verificado y no cupo en la plantilla de su tipo); lo demás queda como estaba
-    if os.path.exists(ruta) and a.a_medida and not (a.tipo or a.que or a.donde or a.cuando):
+    if os.path.exists(ruta) and a_medida and not (a.tipo or a.que or a.donde or a.cuando):
         if es_mesa(trabajo):
             print("ERROR: --a-medida es del 3D (/noticia-express): la mesa no usa plantillas", file=sys.stderr)
             return 2
@@ -609,11 +610,11 @@ def cmd_evento(a):
     if faltan:
         print("ERROR: evento: faltan --%s" % ", --".join(faltan), file=sys.stderr)
         return 2
-    if a.tipo not in (TIPOS_MESA if es_mesa(trabajo) or a.a_medida else TIPOS):
+    if a.tipo not in (TIPOS_MESA if es_mesa(trabajo) or a_medida else TIPOS):
         print("ERROR: --tipo %s: en el 3D con plantilla el hecho es de %s; cualquier otro hecho va a medida (--a-medida: el mundo "
               "se construye en la corrida) o en 2D con /noticia-express-historia" % (a.tipo, ", ".join(TIPOS)), file=sys.stderr)
         return 2
-    if a.a_medida and es_mesa(trabajo):
+    if a_medida and es_mesa(trabajo):
         print("ERROR: --a-medida es del 3D (/noticia-express): la mesa no usa plantillas", file=sys.stderr)
         return 2
     if not hora(a.cuando):
@@ -627,7 +628,7 @@ def cmd_evento(a):
     E.setdefault("inicio", ahora().strftime("%Y-%m-%dT%H:%M"))
     if a.en_obra:
         E["en_obra"] = True
-    if a.a_medida:   # sin plantilla: el mundo se construye en la corrida (≤ MUNDOS_A_MEDIDA mundos, la vara de un 3D normal)
+    if a_medida:   # sin plantilla: el mundo se construye en la corrida (≤ MUNDOS_A_MEDIDA mundos, la vara de un 3D normal)
         E["a_medida"] = True
         st_ruta = os.path.join(trabajo, "video3d.json")   # video3d.py lo lee de su estado: los gates de un 3D normal vuelven a exigirse
         if os.path.exists(st_ruta):
