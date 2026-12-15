@@ -252,7 +252,8 @@ tarjeta, `grafico.datos.destacar` apunta a lo que la voz cuenta.
 ## Cierre y captions
 
 `cierre {rotulo («Lo que dejó», «Así terminó»…), resumen (2–3 líneas ≤ 40), texto, tipo remate, forma, final,
-consecuencia}` con las reglas F1–F8 de `referencias/cierres.md`.
+consecuencia}` con las reglas F1–F11 de `referencias/cierres.md`: `final` es la última oración de `texto` y cada línea
+del `resumen` es un recorte literal de la voz que la precede, en orden (F11, 2026-12-15).
 - **Lo normal es `legado`** (decisión del usuario, 2026-10-26): lo que la gente hace **hoy** con lo que la historia
   dejó. «Hoy, sus hijos y sus nietos siguen tomando Incaparina.» · «Y los niños la siguen abriendo.» ·
   `consecuencia {quien (gente: nietos, clientes, trabajadores…, tal cual en la frase), verbo (en presente, en la

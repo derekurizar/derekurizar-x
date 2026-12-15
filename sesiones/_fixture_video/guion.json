@@ -85,8 +85,8 @@
  "cierre": {
   "texto": "El barril subió y la bomba lo sintió en el país. Un conductor paga casi el doble por su diésel.",
   "resumen": [
-   "El barril, arriba.",
-   "El galón, casi el doble."
+   "El barril subió",
+   "La bomba lo sintió en el país"
   ],
   "tipo": "remate",
   "forma": "consecuencia",

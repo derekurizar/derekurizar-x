@@ -1,7 +1,9 @@
 # Cierres de /video: la consecuencia (lo normal), otro remate o una pregunta (a veces)
 
 El cierre es la última pantalla: primero las **Conclusiones** (el `resumen` mientras la voz las dice) y después la
-**frase final** sola, en grande, con «Sígueme en». Esta guía dice qué frase final escribir. La lee el guionista
+**frase final** sola, en grande, con «Sígueme en». **Lo que se lee es lo que se oye** (F11, usuario 2026-12-15: «es
+raro que no sean lo mismo»): la frase final es la última oración de la voz y cada conclusión es un recorte literal de
+lo que la voz dice antes, en ese orden, y entra cuando la voz lo dice. En /video-3d, igual con la frase del velo. Esta guía dice qué frase final escribir. La lee el guionista
 (`referencias/roles/video-guionista.md`, regla 9) y la juzga el crítico (C8). Las reglas que se pueden medir viven en
 `scripts/video.py guion --check` (F1–F8).
 
@@ -117,6 +119,7 @@ contenido va en las conclusiones.
 | F6 | **Un remate no es un dato**: a lo más una cifra (cuántos lo viven) y nunca la del gancho. La `consecuencia` y el `legado` declaran `quien` (gente: familias, niños, nietos, conductores, presos…, tal cual en la frase) y `verbo` (lo que les pasa, conjugado, en la frase; en el legado, en presente); solo la consecuencia lleva `mecanismo` (quien, perdida, reloj, despues, espera) | gate |
 | F7 | **Rotación**: una pregunta nunca sigue a otra (si el video anterior cerró con pregunta, este cierra con remate); la `forma`, salvo `consecuencia` y `legado` (las normales) y `puente` (obligatoria en las partes de serie), no repite la de las últimas 2 piezas **del feed, de cualquier flujo** (2026-11-14), y el `mecanismo` de consecuencia no repite el del último (`video.piezas_feed`; el digesto los lista en «Cierres recientes») | gate |
 | F9 | **No anuncia el final** (medido, /analyze-improve 2026-11-03): la última escena perdió 3–5× la mediana en 7 piezas, porque la gente se va en cuanto reconoce el final. Ni «Eso fue lo más importante de hoy», «Para terminar», «En resumen», «Mañana te cuento» ni «Gracias por ver». La voz del cierre ≤ 160 caracteres (≈ 10 s) y el último cuadro vuelve al gancho (bucle) | gate (`video.py`, N8 en `noticias.py`) |
+| F11 | **Lo que se lee es lo que se oye** (2026-12-15): `final` es la última oración de `texto` (sin la `invitacion` de una serie); cada línea de `resumen` son palabras de la voz antes de la frase final, en el orden en que se dicen (se acorta saltando hasta `video.CIERRE_DICHO_SALTOS` palabras; no se reescribe ni se conjuga distinto). En /video-3d va en C3D8. Lo empezado antes de `video.CIERRE_DICHO_DESDE` sigue igual (en 3D, aviso) | gate (`video.cierre_dicho`) |
 | F10 | **La cola del cierre está a prueba** (m861, 2026-12-11; ver §6): `cierre.cola` es `corta` o `larga` y la pone `cierres --usar`, nunca el guionista. Con la cola corta, el cierre de una parte de serie (puente + invitación) va en ≤ 10 s estimados: aviso, no falla | gate (valor) · aviso |
 | F1 serie | La forma **`puente`** (`tipo` pregunta o remate) solo en una parte de `/serie` que no es la última: la frase final deja la pregunta que abre la parte siguiente (el `puente` del plan) sin anunciarla; en otro video, F1 falla. Tras ella, `cierre.invitacion` («Sígueme: en la segunda parte…», SE9) | gate (`video.reglas_cierre`) + SE6, SE9 (`serie.py`) |
 | F8 | **No afirma de más**: sin fatalismo («no hay nada que hacer», «nadie hace nada», «no tiene solución») y sin futuro de una pérdida («perderán», «morirán») salvo que `consecuencia.proyeccion` dé el id de una cifra que proyecte; lo que ya pasó va en pasado o presente («ya», «este año van») | gate |

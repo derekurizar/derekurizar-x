@@ -345,9 +345,8 @@
   "tipo": "remate",
   "forma": "consecuencia",
   "resumen": [
-   "El interés gana sobre lo ya ganado",
    "El tiempo pesa más que el monto",
-   "En una deuda, el motor va en contra"
+   "El mismo motor corre en las deudas"
   ],
   "final": "El interés que premia el ahorro cobra cada mes a los clientes de tarjeta.",
   "consecuencia": {

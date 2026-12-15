@@ -6038,7 +6038,7 @@ def cmd_digesto(a):
                   *lineas_vias(),
                   *lineas_archivo(),
                   *VD.lineas_animaciones(st.get("animaciones_recientes") or []),
-                  "- Cierre: rotulo («Lo que dejó»…), resumen %d–%d líneas ≤ %d, texto, tipo remate, forma LEGADO (lo normal): lo que la gente hace "
+                  "- Cierre: rotulo («Lo que dejó»…), resumen %d–%d líneas ≤ %d (recortes literales de la voz del cierre, en orden: F11), texto (su última oración = final), tipo remate, forma LEGADO (lo normal): lo que la gente hace "
                   "HOY con lo que la historia dejó («Hoy, sus hijos y sus nietos siguen tomando Incaparina»); consecuencia {quien (gente: nietos, "
                   "clientes, trabajadores…), verbo (en presente)}, ≤ 1 cifra, sin «según» (H9). Forma consecuencia (con mecanismo) si la historia "
                   "termina mal. NEUTRO = nadie hace nada («la marca sigue», «la receta cambió», un resumen): bloquea en H-C6. La emoción la pone "

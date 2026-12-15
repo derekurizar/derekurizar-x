@@ -58,7 +58,7 @@ Cada acto es la **suma literal** de las voces de sus escenas (en el 3, más `cie
 | `explica` | el mecanismo a la vista (≤ 2, nunca seguidas) | `mecanismo`, `animacion` (del digesto con ESE mecanismo, o null + `brief`: el animador la escribe), `titulo`, `pasos` 2–6 que la voz dice uno por uno |
 | `escala` | el «ajá» en figuras («77 de cada 100») | `de_cada`, `etiqueta`, `calculo` (ids ej-cNN o de cifras) |
 | `tarjeta` | la curva en el tiempo (`linea` con dos series), los datos de Guatemala (`barras-h`, `pesas`) | `tuit` (1, 2…), `golpe`, `grafico {plantilla, kicker, titular, nota, fuente, datos}`. Con números de ejemplo, `fuente` = «Ejemplo ilustrativo (cálculo propio)» |
-| `cierre` | — | `rotulo` («Lo que te llevas»), `resumen` 2–3 líneas ≤ 40 (lo que se lleva), `texto`, `tipo: remate`, `forma: consecuencia`, `consecuencia {mecanismo, quien (gente), verbo}`, `final` (≤ 14 palabras, ≤ 1 cifra, nunca la del gancho, sin «según») |
+| `cierre` | — | `rotulo` («Lo que te llevas»), `resumen` 2–3 líneas ≤ 40 (lo que se lleva; recortes literales de la voz del cierre, en orden: F11), `texto`, `tipo: remate`, `forma: consecuencia`, `consecuencia {mecanismo, quien (gente), verbo}`, `final` (≤ 14 palabras, ≤ 1 cifra, nunca la del gancho, sin «según») |
 
 Además:
 - **Rótulos de acto**: la primera escena de los actos 2 y 3 lleva `rotulo {etiqueta (≤ 12: «El motor», «En tu vida»),

@@ -956,7 +956,7 @@ st = {"cierres_recientes": {"tipos": ["pregunta"], "formas": ["experiencia", "el
 f = v.reglas_cierre({"tipo": "pregunta", "forma": "experiencia", "final": "¿Cuántos presos caben en tu casa?", "texto": "x"}, st, hilo, tarj, [960.0])
 assert any(x.startswith("F5 tema sensible: la pregunta no pide") for x in f) and any("«tu casa»" in x for x in f), f
 assert any(x.startswith("F7 el video anterior cerró con una pregunta") for x in f) and any(x.startswith("F7 la forma «experiencia»") for x in f), f
-ok = v.reglas_cierre({"tipo": "remate", "forma": "consecuencia", "final": "Esta noche, 4,464 presos duermen en Pavón.", "texto": "x",
+ok = v.reglas_cierre({"tipo": "remate", "forma": "consecuencia", "final": "Esta noche, 4,464 presos duermen en Pavón.", "texto": "Esta noche, 4,464 presos duermen en Pavón.",
                       "consecuencia": {"mecanismo": "quien", "quien": "4,464 presos", "verbo": "duermen"}}, st, hilo, tarj, [960.0])
 assert ok == [], ok
 st["cierres_recientes"]["mecanismos"] = ["quien"]
@@ -1122,11 +1122,11 @@ paso "video gate: adivina que no nombra una opción → V9" video_neg "la voz no
 paso "video gate: adivina sin pedir que pausen para responder → V9" video_neg "una oración pide pausar para responder" "import json; G[\"escenas\"][3] = json.loads('$ADIVINA'); G[\"escenas\"][3][\"texto\"] = G[\"escenas\"][3][\"texto\"].replace(\"Pausa y piénsalo. \", \"\")"
 paso "video gate: cierre con menos de 3 s de voz antes de la frase final → V9" video_neg "V9 cierre: .* s de voz antes de la frase final" 'G["cierre"]["texto"] = "Subió. " + G["cierre"]["final"]'
 paso "video gate: cierre con 4 líneas de conclusiones → V1" video_neg "V1 cierre.resumen: 2–3 líneas" 'G["cierre"]["resumen"] = ["Uno.", "Dos.", "Tres.", "Cuatro."]'
-paso "video gate: cierre con 3 líneas de conclusiones vale y tiempos las reparte antes de la frase final" bash -c '
+paso "video gate: cierre con 3 líneas de conclusiones vale y tiempos las pone cuando la voz las dice, antes de la frase final (F11)" bash -c '
 set -e; d="$1/video_cierre3"; rm -rf "$d"; cp -R "$2" "$d"
 python3 - "$d/guion.json" <<PY
 import json, sys
-G = json.load(open(sys.argv[1], encoding="utf-8")); G["cierre"]["resumen"] = ["El barril, arriba.", "El galón, casi el doble.", "Y no somos los que más pagan."]
+G = json.load(open(sys.argv[1], encoding="utf-8")); G["cierre"]["resumen"] = ["El barril subió", "La bomba lo sintió", "En el país"]   # F11: recortes de la voz, en orden
 json.dump(G, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False)
 PY
 rehacer_narracion "$d/guion.json"; python3 scripts/video.py guion "$d" --check >/dev/null && python3 scripts/video.py voz-falsa "$d" >/dev/null && python3 scripts/video.py tiempos "$d" >/dev/null
@@ -2672,6 +2672,7 @@ paso "métricas · largos de YouTube (formato, CTR, curva_pct, capítulos) y bú
 paso "métricas · vínculo con evidencia y caption.md, AN7 por plataforma, dimensiones de /video-3d y versión publicada (m863)" python3 scripts/pruebas/metricas_vinculo_caption.py
 paso "retención a 10 s: AN15, rendimiento --por escena2, P5 avisa antes y C3D24 solo avisa (m860)" python3 scripts/pruebas/retencion_10s.py
 paso "la prueba A/B de la cola del cierre: la variante que toca, los tiempos de la mesa, la cola del 3D y rendimiento --por cola (m861)" python3 scripts/pruebas/cola_cierre_ab.py
+paso "F11 (2026-12-15): lo que se lee en el cierre es lo que se oye: la frase final es la última oración de la voz y las conclusiones, recortes de ella en orden; C3D8 en 3D y la fecha de corte" python3 scripts/pruebas/cierre_dicho.py
 paso "mejoras de la mesa 2026-11-20 (m391–m452): cita con sello, oclusión del sello, retrato en YT15/MV3, MV13 sin romper MV8, sonidos por datos, ejemplos, minitiendas, foco" python3 scripts/pruebas/mesa_mejoras.py
 paso "plano del 16:9 (m447–m451): cifra sin respaldo verificado, planos de respaldo, hojas viejas, x/y de una sola pieza" python3 scripts/pruebas/youtube_plano.py
 paso "cierre de mejoras 2026-11-20: calendario del mismo mes (m428) y MV26, la cita con audio real se ve como grabación (m421)" python3 scripts/pruebas/mejoras_cierre_2026_11_20.py

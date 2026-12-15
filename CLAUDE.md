@@ -35,7 +35,7 @@ decisiones del usuario y una línea por flujo.
 
 Sufijos comunes: `sin-voz` (voz falsa, 0 créditos, sin entrega), `fixture` (la maqueta
 del flujo, sin web ni créditos: `make <flujo>-fixture`) y `smoke` (corrida corta con web). Los mp4 quedan fuera de git.
-`/noticias` y `/semana` se retiraron el 2026-11-14; queda el histórico en `noticias/` y `memoria/noticias.json`.
+`/noticias` y `/semana` se retiraron el 2026-11-14 (histórico en `noticias/`).
 
 ## Reglas de oro
 
@@ -75,8 +75,8 @@ del flujo, sin web ni créditos: `make <flujo>-fixture`) y `smoke` (corrida cort
    `referencias/ganchos.md` (se lee en silencio, sujeto reconocible, «Guatemala» en ≤ 6 s, voz ≤ 6 s con verbo, medida también
    sobre la voz real; familia y visual que rotan **sobre todo el feed**, no por flujo); una promesa que abre una pregunta de la historia, **nunca anuncia el video** («al final», «vas
    a ver», «quédate») y se paga en el último tercio, con su bisagra antes del giro (`referencias/promesas.md`, P1–P6);
-   ninguna frase de plantilla repetida entre videos (C11); un cierre que dice la consecuencia y no anuncia el final
-   (`referencias/cierres.md`, F1–F9). El **crítico de retención aprueba el guion antes de gastar créditos**. Todo lo
+   ninguna frase de plantilla repetida entre videos (C11); un cierre que dice la consecuencia, no anuncia el final
+   y se lee como se oye (`referencias/cierres.md`, F1–F11). El **crítico de retención aprueba el guion antes de gastar créditos**. Todo lo
    visible queda en la zona segura (V13); la voz nunca se corta, estira ni pausa dentro de un nombre, una sigla o una
    cifra (V16); cada video sale en 9:16 y 4:5 con un caption por plataforma.
 10. **Al final de cada video** el reporte termina con «Mejoras al framework» (o «ninguna»): lo que se trabó o se hizo a

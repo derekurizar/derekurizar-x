@@ -250,7 +250,9 @@ Principios (los revisa V18 y el crítico en C12, puntaje `flujo`):
    F1–F8 en `referencias/cierres.md`: la frase nombra el fenómeno del video (nada de analogías de otro ámbito: los
    cuartos de una casa no son los espacios de una cárcel), sin cebo («comenta», «etiqueta») y, en un tema sensible,
    sin tocar la casa, la familia ni la intimidad de quien mira. La forma (salvo consecuencia) no repite la de los últimos videos y el mecanismo de consecuencia no repite el del último. `resumen` = 2–3
-   líneas cortas (≤ 40 caracteres): las conclusiones del video, que no repiten un titular. El cierre **no menciona** fuentes, el hilo, la
+   líneas cortas (≤ 40 caracteres): las conclusiones del video, que no repiten un titular, **recortadas literalmente de
+   la voz de las conclusiones** (sus palabras, en el orden en que se dicen; se acorta, no se reescribe: F11,
+   2026-12-15). Escribe la voz de las conclusiones para que se pueda recortar así. El cierre **no menciona** fuentes, el hilo, la
    marca ni «sígueme»: «Sígueme en» con TikTok, Instagram, Facebook, YouTube y X lo pone la pantalla, sin voz.
 10. **Captions (uno por plataforma; el mismo video se sube a las cuatro).** `tiktok`: 1–3 líneas con el gancho y
     la cifra más fuerte + 2–4 hashtags (#Guatemala #DatosGT y el tema). `instagram`: el gancho en 1–2 líneas, una

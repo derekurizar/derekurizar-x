@@ -212,7 +212,7 @@
       "tipo": "cierre",
       "acto": 2,
       "texto": "La falla sigue ahí, debajo de los mismos pueblos.",
-      "final": "La falla sigue ahí.",
+      "final": "La falla sigue ahí, debajo de los mismos pueblos.",
       "camara": [
         {
           "al": "fin",

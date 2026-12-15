@@ -1247,6 +1247,69 @@ def final_de(cierre):
     return (cierre.get("final") or cierre.get("pregunta") or "").strip()
 
 
+# F11 (usuario, 2026-12-15: «que lo que dice la voz al final en el cierre, sea el texto del cierre también»): la frase en
+# pantalla es la última oración de la voz y cada línea de las Conclusiones (`resumen`) es un recorte literal de lo que la
+# voz dice antes de ella, en orden. Lo empezado antes conserva sus reglas.
+CIERRE_DICHO_DESDE = "2026-12-15"
+CIERRE_DICHO_SALTOS = 3   # palabras de la voz que una conclusión puede saltarse al acortarla
+
+
+def cierre_dicho_rige(st):
+    """¿El TRABAJO va con F11? Sin fecha, sí (lo nuevo); antes de CIERRE_DICHO_DESDE, no."""
+    return str((st or {}).get("fecha") or "9") >= CIERRE_DICHO_DESDE
+
+
+def cierre_dicho(cierre, cod="F11"):
+    """F11: lo que el cierre muestra es lo que su voz dice. (a) `final` = la última oración de `texto` (sin la
+    `invitacion` de una serie, que va aparte); (b) cada línea de `resumen`, palabras de la voz antes de la frase final, en
+    el orden en que se dicen y sin solaparse (puede saltarse hasta CIERRE_DICHO_SALTOS al acortar). → fallas."""
+    cierre = cierre or {}
+    f = []
+    texto, fin = texto_llano(cierre.get("texto")), texto_llano(final_de(cierre))
+    inv = texto_llano(cierre.get("invitacion"))
+    if inv and texto.endswith(inv) and not fin.endswith(inv):
+        texto = texto[:len(texto) - len(inv)].strip()
+    if not fin:
+        return f
+    if not texto.endswith(fin):
+        f.append("%s la frase en pantalla «%s» tiene que ser la última oración de la voz del cierre: el espectador lee lo "
+                 "que oye (cópiala tal cual al final de `texto`, o usa como `final` la última oración)" % (cod, final_de(cierre)))
+        antes = texto
+    else:
+        antes = texto[:len(texto) - len(fin)].strip()
+    pal, desde = antes.split(), 0
+
+    def recorte(ws, ini):
+        """Fin del recorte de `ws` que empieza en pal[k] (k ≥ ini): sus palabras, en orden, saltando a lo más
+        CIERRE_DICHO_SALTOS de la voz (acortar «los Codedes reciben casi el doble» a «Codedes, casi el doble»)."""
+        for k in range(ini, len(pal)):
+            if pal[k] != ws[0]:
+                continue
+            j, saltos = k + 1, 0
+            for w in ws[1:]:
+                while j < len(pal) and pal[j] != w and saltos <= CIERRE_DICHO_SALTOS:
+                    j, saltos = j + 1, saltos + 1
+                if j >= len(pal) or saltos > CIERRE_DICHO_SALTOS:
+                    break
+                j += 1
+            else:
+                return j
+        return None
+
+    for r in cierre.get("resumen") or []:
+        ws = texto_llano(r).split()
+        if not ws:
+            continue
+        hasta = recorte(ws, desde)
+        if hasta is None:
+            f.append("%s la conclusión «%s» %s" % (cod, r, "va en el orden en que la voz la dice" if recorte(ws, 0) is not None else
+                     "no es lo que dice la voz: cada línea del resumen es un recorte literal de la voz antes de la frase "
+                     "final (sus palabras, en orden; se puede acortar, no reescribir)"))
+            continue
+        desde = hasta
+    return f
+
+
 def vocabulario_tema(hilo, tarjetas, cifras=None):
     """Raíces (5 letras) de las palabras con contenido del tema, la tesis, los titulares y el concepto y la unidad de cada
     cifra verificada del hilo: F3 ancla la frase final al fenómeno del video (no a lo que el guion se invente)."""
@@ -1352,6 +1415,8 @@ def reglas_cierre(cierre, st, hilo, tarjetas, numeros_gancho, cifras=None):
         if m and not (con.get("proyeccion") and con["proyeccion"] in (cifras or {})):
             f.append("F8 «%s» proyecta al futuro una pérdida que la fuente no proyecta: usa lo que ya pasó («ya», «este año "
                      "van») o declara cierre.consecuencia.proyeccion con el id de una cifra que proyecte" % m.group())
+    if cierre_dicho_rige(st):   # F11 (2026-12-15)
+        f.extend(cierre_dicho(cierre))
     rec = st.get("cierres_recientes") or {}
     if tipo == "pregunta" and forma != "puente" and "pregunta" in (rec.get("tipos") or []):   # el puente de /serie es obligatorio
         f.append("F7 el video anterior cerró con una pregunta (la última pieza del feed, de cualquier flujo): la pregunta va "
@@ -2150,7 +2215,8 @@ def cmd_preparar(a):
            "(≤ %d palabras), `pasos` (%d–%d, ≤ %d caracteres, sin cifras salvo con respaldo), `enlace` y `texto` que dice cada paso "
            "(entra cuando la voz lo dice). Cada afirmación causal es de conocimiento general o del hilo y no contradice `no_afirma` "
            "(«uno de los factores», nunca «la causa»)." % (*BRIEF_CARACTERES, TITULO_PALABRAS, *EXPLICA_PASOS, PASO_CARACTERES),
-           "12. **Cierre**: las cifras van en las conclusiones (`texto` antes de la frase final y `resumen`); la frase final NO "
+           "12. **Cierre**: las cifras van en las conclusiones (`texto` antes de la frase final y `resumen`, cuyas líneas son "
+           "recortes literales de esa voz, en orden: F11); la frase final NO "
            "es un dato sino su **consecuencia**: `tipo` remate, `forma` consecuencia (lo normal) con `consecuencia` {mecanismo "
            "%s, quien (gente: «34 familias», «los conductores de la ruta»), verbo (conjugado, en pasado o presente)} — lo que "
            "la cifra le hace a quien la vive («Este año, 34 familias ya enterraron a un hijo por desnutrición.»), sin repetir la "
@@ -2715,7 +2781,7 @@ def validar_estructura(g, st, dur, tarjetas):
             f.append("V1 cierre sin «%s» (tipo remate|pregunta, forma del catálogo y final = la última frase de la voz)" % k)
     res = cierre.get("resumen") or []
     if not RESUMEN_LINEAS[0] <= len(res) <= RESUMEN_LINEAS[1] or any(not str(x).strip() or len(str(x)) > RESUMEN_CARACTERES for x in res):
-        f.append("V1 cierre.resumen: %d–%d líneas de ≤ %d caracteres (las conclusiones)" % (*RESUMEN_LINEAS, RESUMEN_CARACTERES))
+        f.append("V1 cierre.resumen: %d–%d líneas de ≤ %d caracteres (las conclusiones, recortes de la voz: F11)" % (*RESUMEN_LINEAS, RESUMEN_CARACTERES))
     if not escenas:
         return f
 
@@ -6030,6 +6096,20 @@ def cmd_tiempos(a):
             # (desde «preg»): la pregunta sola y luego «Sígueme en»
             n_r = len((g.get("cierre") or {}).get("resumen") or []) or 2
             rs = [0.1] + [ps[max(1, k_preg * q // n_r)]["start"] if k_preg > 2 else 0.6 + 0.5 * q for q in range(1, n_r)]
+            # F11 (2026-12-15): cada conclusión es un recorte de la voz y entra cuando la voz dice su primera palabra; si
+            # alguna no se encuentra (trabajos anteriores a F11), queda el reparto de arriba
+            dichos, desde = [], 0
+            for r_ in (g.get("cierre") or {}).get("resumen") or []:
+                k_r = indice_frase(ps[desde:k_preg], r_)
+                if k_r is None and r_.split():   # acortada: «Codedes, casi el doble» de «los Codedes reciben casi…»
+                    k_r = indice_frase(ps[desde:k_preg], r_.split()[0])
+                if k_r is None:
+                    dichos = None
+                    break
+                dichos.append(max(0.1, ps[desde + k_r]["start"]))
+                desde += k_r + 1
+            if dichos and len(dichos) == n_r:
+                rs = dichos
             # /serie: la invitación (cierre.invitacion) son las últimas palabras de la voz; «Sígueme en» y «Parte N+1 ·
             # título» entran cuando empieza, y la frase final se enciende solo hasta antes de ella
             inv = (g.get("cierre") or {}).get("invitacion") or ""

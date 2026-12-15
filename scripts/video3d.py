@@ -1544,6 +1544,9 @@ def revisar_guion(g, st, trabajo):
             fallas.append("C3D8 el cierre lleva `final`: la frase que queda en pantalla")
         elif VD.palabras(fin) > VD.FINAL_PALABRAS or len(fin) > VD.FINAL_CARACTERES:
             fallas.append("C3D8 la frase final tiene más de %d palabras o %d caracteres" % (VD.FINAL_PALABRAS, VD.FINAL_CARACTERES))
+        elif fin:   # F11 (usuario, 2026-12-15): la frase en pantalla es la última oración de la voz; antes, aviso
+            (fallas if VD.cierre_dicho_rige(st) else avisos).extend(VD.cierre_dicho({"texto": c.get("texto"), "final": fin,
+                                                                                      "invitacion": c.get("invitacion")}, cod="C3D8"))
         anuncia = VD.anuncia_fin(c.get("texto"))
         if anuncia:
             fallas.append("C3D8 (F9) el cierre anuncia que el video se acabó («%s»)" % anuncia)
@@ -2240,6 +2243,14 @@ def construir(trabajo, g, loc, real, solo_escenas=None, ritmo=1.0):
     if cierre_x:
         ce = next(e for e in escenas_de(g) if e.get("tipo") == "cierre")
         t_velo = cierre_x["off"] + min(cierre_x["fin_voz"] * 0.35, 1.2)
+        # F11 (2026-12-15): la frase final es la última oración de la voz; el velo con ella entra cuando la voz la empieza
+        if VD.cierre_dicho_rige(st) and (ce.get("final") or "").strip() and not VD.cierre_dicho(ce):
+            try:
+                t_fin = momento(cierre_x, {"dice": ce["final"].strip().rstrip(".?!"), "vez": 1})
+            except Exception:
+                t_fin = None
+            if isinstance(t_fin, (int, float)):
+                t_velo = max(t_velo, min(t_fin - 0.2, total - VELO_ANTES_S))
         # m371: el velo del cierre puede entrar más tarde (`velo_dice`: una frase de su voz; `velo_desde_s`: segundos desde
         # que empieza la escena) para que lo que el cierre construye se vea limpio; siempre ≥ VELO_ANTES_S antes del final
         if ce.get("velo_dice") or isinstance(ce.get("velo_desde_s"), (int, float)):

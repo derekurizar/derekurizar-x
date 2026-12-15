@@ -35,8 +35,10 @@ de cada mundo). Aquí escribes la narración y la repartes en escenas que el mot
    cama. `guion --check` avisa (m609) si la pista, la paleta o el primer efecto del gancho repiten los de los últimos
    videos 3D: rota el efecto del gancho dentro de lo que el evento pide.
 6. `guion.json` lleva también `idea_visual`, `estilo`, `protagonista`, `mundos` (o `mundo` si es uno solo),
-   `no_afirmar`, `promesa` si la hay, el cierre (`tipo: "cierre"`, `final` ≤ 160 caracteres, sin anunciar el final, con
-   su cámara que vuelve al gancho) y el `caption` (obligatorio, V5: `tiktok`, `instagram`, `facebook` y `shorts`, este
+   `no_afirmar`, `promesa` si la hay, el cierre (`tipo: "cierre"`, `final` ≤ 160 caracteres =
+   **la última oración de su `texto`, palabra por palabra**: el espectador lee lo que oye, F11 en C3D8, 2026-12-15; sin
+   anunciar el final, con su cámara que vuelve al gancho) y el `caption` (obligatorio, V5: `tiktok`, `instagram`,
+   `facebook` y `shorts`, este
    con el título de ≤ 100 caracteres en la primera línea y `#Shorts`; una parte de serie va sin `shorts`, no va a YouTube
    (y desde el 2026-12-05 su gancho lleva titular en el cuadro 0 sin «Parte N» en el kicker: el sello lo pone el script,
    S3D2; la parte 1 lleva el temario en la escena 2, S3D8: las reglas en el digesto); las cifras en dígitos, sin anunciar el video, cada

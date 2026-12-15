@@ -1526,7 +1526,7 @@ def cmd_digesto(a):
                   "- tarjeta: tuit (1, 2…), golpe ≤ %d palabras, grafico {plantilla de templates/graficos/, kicker, titular, nota, fuente, "
                   "datos}; para la curva simple contra compuesto, `linea` con dos series de ej-cNN.serie" % VD.GOLPE_PALABRAS,
                   *VD.lineas_animaciones(st.get("animaciones_recientes") or []),
-                  "- Cierre: rotulo «%s», resumen %d–%d líneas ≤ %d (lo que el espectador se lleva), texto, tipo remate, forma "
+                  "- Cierre: rotulo «%s», resumen %d–%d líneas ≤ %d (lo que el espectador se lleva, recortado literalmente de la voz del cierre, en orden: F11), texto (su última oración = final), tipo remate, forma "
                   "consecuencia (lo que el mecanismo le hace a quien lo vive; mecanismo, quien, verbo), ≤ 1 cifra y nunca la del gancho, "
                   "sin «según», sin consejo" % (CIERRE_ROTULO, *VD.RESUMEN_LINEAS, VD.RESUMEN_CARACTERES),
                   "", "## Promesas recientes (P3)"] + VD.lineas_promesas(st["promesas_recientes"] if "promesas_recientes" in st else VD.promesas_recientes(st["slug"])) + \

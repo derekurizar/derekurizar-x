@@ -219,12 +219,12 @@ T = trabajo("cierres", con_velo)
 ok(v3("guion", T, "--check")[0] == 0, "el guion con `velo_dice` en el cierre pasa")
 viejo = escena(leer(os.path.join(T, "guion.json")), 4)["texto"]
 V3.escribir(os.path.join(T, "cierres.json"), {"candidatos": [
-    {"id": "c1", "forma": "consecuencia", "texto": viejo, "final": "La falla sigue ahí.", "por_que": "el del guion"},
-    {"id": "c2", "forma": "pregunta", "texto": "La falla sigue ahí, y nadie puede moverla.", "final": "Nadie puede mover la falla.", "por_que": "con sus anclas",
+    {"id": "c1", "forma": "consecuencia", "texto": viejo, "final": "La falla sigue ahí, debajo de los mismos pueblos.", "por_que": "el del guion"},
+    {"id": "c2", "forma": "pregunta", "texto": "La falla sigue ahí, y nadie puede moverla.", "final": "Nadie puede moverla.", "por_que": "con sus anclas",
      "anclas": {"debajo de los mismos pueblos": "nadie puede moverla"}},
-    {"id": "c3", "forma": "consecuencia", "texto": "La falla sigue ahí, y nadie puede moverla.", "final": "Nadie la mueve.", "por_que": "sin anclas: el velo queda sin frase"},
+    {"id": "c3", "forma": "consecuencia", "texto": "La falla sigue ahí, y nadie la mueve.", "final": "Nadie la mueve.", "por_que": "sin anclas: el velo queda sin frase"},
     {"id": "c4", "forma": "consecuencia", "texto": "La falla sigue ahí, debajo de los mismos pueblos. Y eso es todo por hoy.", "final": "Eso es todo.", "por_que": "anuncia el final"},
-    {"id": "c5", "forma": "legado", "texto": "La falla sigue ahí, debajo de los mismos pueblos y sus casas.", "final": "Debajo de sus casas.", "por_que": "con una marca nueva",
+    {"id": "c5", "forma": "legado", "texto": "La falla sigue ahí, debajo de los mismos pueblos y sus casas.", "final": "Debajo de los mismos pueblos y sus casas.", "por_que": "con una marca nueva",
      "escena": {"marcas": [{"dice": "sus casas", "lugar": "chimaltenango", "texto": "Chimaltenango"}],
                 "camara": [{"al": "fin", "mira": "chimaltenango", "dist_km": 330, "azimut": -15, "elevacion": 46}]}}]})
 antes = huella(T)
@@ -244,7 +244,7 @@ ok(rc == 1 and huella(T)["guion.json"] == antes["guion.json"], "cierres --usar d
 rc, sal = v3("cierres", T, "--usar", "c2")
 g = leer(os.path.join(T, "guion.json"))
 ce = escena(g, 4)
-ok(rc == 0 and ce["texto"] == "La falla sigue ahí, y nadie puede moverla." and ce["final"] == "Nadie puede mover la falla." and ce["velo_dice"] == "nadie puede moverla"
+ok(rc == 0 and ce["texto"] == "La falla sigue ahí, y nadie puede moverla." and ce["final"] == "Nadie puede moverla." and ce["velo_dice"] == "nadie puede moverla"
    and g.get("cierre_elegido") == {"id": "c2", "por": "usuario"} and g["ajustes"][-1]["elemento"] == "cierre" and viejo not in json.dumps(g.get("narracion"), ensure_ascii=False)
    and "nadie puede moverla" in json.dumps(g.get("narracion"), ensure_ascii=False),
    "cierres --usar: la voz, la frase final, la narración, las anclas y cierre_elegido (%s)" % sal[-400:])
