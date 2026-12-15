@@ -27,7 +27,9 @@ del usuario cite este archivo.
 - 2–4 opciones; «Otro» lo pone la herramienta: ahí el usuario dicta su gancho o su cierre, o escribe el id de la quinta.
 - **La recomendada va primero** y su `label` termina en «(Recomendado)».
 - `label` corto (1–5 palabras: id + familia o forma, «g1 · recorrido»); `description` = la voz o la frase final
-  **literal** y el aviso que toque: ⚠ una sola fuente, «NO REPETIR» (G3D2), bloqueado por el crítico y por qué.
+  **literal** y el aviso que toque: ⚠ una sola fuente, «NO REPETIR» (G3D2), bloqueado por el crítico y por qué. En un
+  gancho, además, **cómo abre** («abre: «En Guatemala, …»», «abre: «¿Por qué…?»»), tal como lo imprime `ganchos
+  --opciones` (en `/video-3d`, `video3d.py ganchos <TRABAJO> --check`), y «REPITE» con su motivo si la apertura ya viene seguida en el feed (R17: se avisa y el usuario decide).
 - **Cinco candidatos** (gancho, cierre): 4 botones y el quinto con su texto completo en la pregunta («… o escribe c4
   en Otro»). Al texto va el más débil (el que bloquea el crítico o el que falla una comprobación); ninguno se esconde.
   Si un script ya filtró los que no pasan su gate (`cierres --opciones` de /historia ofrece solo los ✓), pregunta con

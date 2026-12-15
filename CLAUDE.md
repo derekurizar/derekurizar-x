@@ -71,7 +71,7 @@ del flujo, sin web ni créditos: `make <flujo>-fixture`) y `smoke` (corrida cort
    --registrar` la guarda en `memoria/costos.json` (de ahí salen las medianas que usa `/agenda`).
 9. **Los videos nunca generan música ni efectos**: solo `design/musica/catalogo.json` y `design/sfx/catalogo.json`; la
    música se elige por **tema** y la biblioteca crece solo cuando el usuario lo pide. Cada número de la locución tiene
-   respaldo (V2). El guion pasa la estructura de retención (V9): un gancho que cumple R1–R15 de
+   respaldo (V2). El guion pasa la estructura de retención (V9): un gancho que cumple R1–R18 de
    `referencias/ganchos.md` (se lee en silencio, sujeto reconocible, «Guatemala» en ≤ 6 s, voz ≤ 6 s con verbo, medida también
    sobre la voz real; familia y visual que rotan **sobre todo el feed**, no por flujo); una promesa que abre una pregunta de la historia, **nunca anuncia el video** («al final», «vas
    a ver», «quédate») y se paga en el último tercio, con su bisagra antes del giro (`referencias/promesas.md`, P1–P6);
@@ -102,8 +102,8 @@ Mandan sobre el criterio de cualquier agente. La fecha dice desde cuándo; la gu
 - **2026-10-28 · estilo Noche** para tarjetas y videos; `/investigacion` queda en clásico (`diseno/sistema.md`).
 - **2026-11-02 · la promesa nunca anuncia el video**; sus formas rotan (`promesas.md`).
 - **2026-11-03 · el usuario elige gancho y cierre** (regla 11). **Sin noticieros.** Con la primera medición
-  (`/analyze-improve`): R14 (sujeto reconocible), voz del gancho ≤ 6 s, escena 2 ≤ 12 s (P5), el cierre no anuncia el
-  final y su voz va de 160 caracteres para abajo (F9), `caption.md` en bloques para copiar (`flujo-analisis.md`).
+  (`/analyze-improve`): R14, escena 2 ≤ 12 s (P5), cierre de ≤ 160 caracteres que no anuncia el final (F9) y
+  `caption.md` en bloques (`flujo-analisis.md`).
 - **2026-11-04 · cada hilo entrega `redes/`** (4:5 y 9:16 por tarjeta, H4). Los hilos explicativos llevan contexto:
   fecha, actor, cita y consecuencia por tuit (`flujo-hilo.md`).
 - **2026-11-05 · /serie**: la parte que no es la última cierra con un puente y la voz invita («Sígueme: en la segunda
@@ -167,6 +167,9 @@ Mandan sobre el criterio de cualquier agente. La fecha dice desde cuándo; la gu
 - **2026-12-10 · personajes 3D** (`design/personajes/`): hechos en el motor; un traje de pueblo solo se dibuja verificado
   y en su pueblo; la piel, por instancia (`referencias/diseno/personajes.md`).
 
+- **2026-12-15 · la apertura del gancho**: «En Guatemala, …» vale en todo flujo; las opciones abren distinto y traen
+  una pregunta («¿Por qué…?») de respuesta verificada; repetir solo se avisa (R16–R18, `ganchos.md`).
+
 ## La mesa de archivo
 
 El lenguaje de todos los videos menos `/video-3d` (`referencias/flujo-mesa.md`; motor HyperFrames: `scripts/mesa.py`,
@@ -185,9 +188,9 @@ El lenguaje de todos los videos menos `/video-3d` (`referencias/flujo-mesa.md`; 
 - **Una maqueta 3D puede vivir dentro de una mesa** (bloque `maqueta` del plano; ≤ 2 por video vertical).
 - **Miniaturas 3D** (2026-11-18): piezas low poly de three.js entre los papeles (módulo de clase `miniatura`, `MESA_3D`);
   hay biblioteca y el `mesa-constructor` tiene libertad de hacer una nueva; ≤ 2 por video, giro único ≤ 15° y quietas.
-- **La mesa con oficio** (2026-11-18): la Portada A abre el cuadro 0 y baja a la mesa; cada pieza suena y entra a su
-  manera; lo que la mesa no sabe dibujar lo escribe el `mesa-constructor` (`video/mesa/modulos/`, `flujo-mesa.md` § 3c).
-  Desde el 2026-11-20 también en el 16:9 de `/youtube-long` (Portada A con el título del video, YT26).
+- **La mesa con oficio** (2026-11-18, arriba): lo que la mesa no sabe dibujar lo escribe el `mesa-constructor`
+  (`video/mesa/modulos/`, `flujo-mesa.md` § 3c). Desde el 2026-11-20 también en el 16:9 de `/youtube-long` (Portada A
+  con el título del video, YT26).
 - **Render con un solo proceso** (`--workers 1`: con varios el video tiembla) y un render a la vez. Un trabajo empezado
   con un motor (`video.json → realizacion`) termina con él.
 - **De la voz al video en un comando**: `<flujo>.py producir <TRABAJO>` corre la cadena, se detiene con código 3 a

@@ -3,12 +3,18 @@
 El gancho es la escena 1: decide en 1–3 segundos si alguien deja de deslizar. Esta guía es la fuente única para el
 agente que los escribe (`video-gancho`, `referencias/roles/video-gancho.md`), el crítico que elige
 (`video-critico`, «Selección de gancho») y el guionista que construye el resto del video encima. Las reglas que se pueden
-medir viven en código (`scripts/video.py ganchos --check` y `guion --check`); las demás las juzga el crítico.
+medir viven en código (`scripts/video.py ganchos --check` y `guion --check`; la apertura, en `scripts/aperturas.py`); las
+demás las juzga el crítico.
 
 **Por qué existe** (2026-10-23): los cinco primeros videos abrieron igual, con «En Guatemala + una cifra suelta» (8,000
 kilos, 168 bebés, 23 lugares, 2,000 vehículos, 4.7 presos). Una investigación con cuatro agentes encontró que eso
 reúne los dos errores más comunes del contenido informativo: **abrir con contexto en vez de tensión** y **dar la cifra
 sin un referente**.
+
+**Corrección (2026-12-15, 110 ganchos medidos):** lo que fallaba era la cifra suelta, no las dos palabras. «En
+Guatemala, …» con un sujeto y un verbo detrás retiene a los 3 s lo mismo que las demás aperturas (tabla de §1), y al
+usuario le gusta: dejó de estar vetada (R3). El problema pasó a ser el contrario: abrió 21 de los últimos 30 videos 3D,
+porque R9 rota la **familia** y nadie rotaba la forma de la frase. De ahí la **apertura** (§2b, R16–R18).
 
 ## 1. Lo que dice la evidencia
 
@@ -45,6 +51,27 @@ se vuelve a medir en cada análisis; `metricas.py rendimiento` y la sección «R
   visual: foto 62 %; llenado, figuras y pareja 33–40 %. Estos números los confunde el tema (marcas frente a datos
   públicos), así que no prohíben ninguna familia. Lo que sí sale constante es el sujeto, y de ahí nace **R14**.
 
+### Por apertura (2026-12-15, 110 piezas; `metricas.py rendimiento --por apertura`)
+
+Cómo abre la voz (§2b), con las medianas de TikTok. La columna de solo `/video-3d` quita la diferencia entre formatos:
+
+| Apertura | n | A 3 s | A 10 s | Vistas/día | Solo /video-3d: n · 3 s → 10 s · vistas/día |
+|---|---|---|---|---|---|
+| `en_guatemala` «En Guatemala, …» | 22 | 60 % | 33 % | 1,157 | 19 · 60 % → 33 % · 1,646 |
+| `lugar` «Bajo una ladera de…» | 12 | 60 % | 40 % | 1,627 | 9 · 60 % → 41 % · 2,455 |
+| `sujeto` «La Cajita Feliz tiene…» | 61 | 58 % | 38 % | 833 | 8 · 62 % → 40 % · 2,721 |
+| `deictico` «Así… / Este… / Mira…» | 7 | 58 % | 38 % | 1,278 | 6 · 57 % → 38 % · 1,408 |
+| `condicional` «Si …» | 3 | 61 % | 37 % | 247 | 3 · 61 % → 37 % · 247 |
+| `pregunta` | 2 (las dos «¿Sabías que…?») | sin curva | — | 66 | — |
+| `por_que`, `tu` | 0 | nunca se publicó | | | |
+
+- **A los 3 s no hay diferencia** (57–62 %): ninguna apertura gana ni pierde el primer golpe.
+- **A los 10 s «En Guatemala, …» queda abajo** (33 % frente a 38–41 %, y menos vistas por día dentro de los 3D). Es la
+  retención que mejor acompaña a las vistas (`promesas.md`, P5). Con 19 piezas y temas distintos es una pista, no una
+  regla: no veta nada, pero es otra razón para alternarla.
+- **La pregunta abierta no tiene datos propios**: lo único medido son dos «¿Sabías que…?», una fórmula genérica (R14).
+  Los primeros «¿Por qué…?» son una apuesta que se mide con este mismo corte.
+
 Lo que **no** está probado y no se usa como regla: «el 71 % decide en 3 s», «≥ 70 % de visto frente a deslizado»,
 «+18 % con un whoosh». Para saber qué funciona con esta cuenta, la **versión B** (§7) compara dos ganchos del mismo video
 en «Visto frente a deslizado» de YouTube Studio.
@@ -67,6 +94,41 @@ penal para 960, el país 23,382 para 6,842 espacios, 16,540 (7 de cada 10) sin l
 | `resultado` | el final primero, luego el cómo | el resultado con su referente | «Pavón ×4.7» · «Pavón tiene casi cinco presos por cada lugar: así se llegó ahí.» | cifra, pareja, figuras |
 
 Una familia no es una frase hecha: la del ejemplo no se copia (el crítico la coteja con «Frases ya usadas», C11).
+
+## 2b. Aperturas: cómo abre la voz
+
+La **familia** es el mecanismo (o, en `/video-3d`, el evento del segundo cero). La **apertura** es la forma de la
+primera frase que se oye, y es independiente: un contraste puede abrir con «En Guatemala, …», con una pregunta o con el
+lugar. **No se declara**: `scripts/aperturas.py` la deriva del texto (`python3 scripts/aperturas.py "<voz>"`), así que
+vale también para todo lo ya publicado.
+
+| apertura | Forma | Ejemplo | Cuándo |
+|---|---|---|---|
+| `en_guatemala` | «En Guatemala, …» + sujeto y verbo | «En Guatemala, dos ríos entran al lago de Atitlán y ninguno sale al mar.» | el hecho es del país entero o sorprende por pasar aquí; nunca con la cifra justo detrás (R14) |
+| `por_que` | «¿Por qué…?» | «¿Por qué la zona 20 de Guatemala no existe?» · «¿Por qué en Guatemala se le dice chapín a la gente?» | hay un porqué **verificado** que el video paga (R18): un nombre, una costumbre, una rareza |
+| `pregunta` | otra pregunta abierta: quién, cuánto, cómo, de dónde | «¿Quién decide cuánto cuesta el gas en Guatemala?» | la respuesta es un hecho o una cifra verificados que el gancho calla (R18) |
+| `sujeto` | el nombre primero | «La Cajita Feliz tiene dos creadores.» | el sujeto se reconoce solo (marca, persona, lugar famoso) |
+| `deictico` | «Así…», «Este…», «Mira…» | «Así bajó el volcán de Fuego por esta barranca de Guatemala.» | lo que se nombra está en el cuadro 0 |
+| `condicional` | «Si …» | «Si el Volcán de Agua soltara su ladera, Guatemala vería bajar un río de lodo.» | escenarios e hipótesis con respaldo |
+| `tu` | segunda persona | «Si vives en la capital de Guatemala, tu agua sube de un pozo.» | el dato toca la vida del espectador; nunca en un tema sensible (F5) |
+| `lugar` | el lugar concreto antes que el país | «Bajo una ladera de Zunil, en Guatemala, hay agua a 290 grados.» | el lugar es la imagen; «Guatemala» va dentro de la frase (R6) |
+
+- **Entre las 5 opciones** (R16): ≥ 4 aperturas distintas, siempre una `en_guatemala` y siempre una pregunta abierta
+  (`por_que` o `pregunta`). Si lo verificado no trae un porqué que contestar, `ganchos.json` lo dice con
+  `"sin_pregunta": "<razón>"`: lo que no se pudo verificar no se pregunta.
+- **En el feed** (R17, **solo aviso**): el digesto lista cómo abrieron las últimas 6 piezas; la opción que sería la 3.ª
+  igual seguida, o la 4.ª de las últimas 6, sale marcada «REPITE» en `ganchos --opciones` y en la pregunta al usuario.
+  Nada se bloquea: el usuario elige.
+- **La pregunta abierta se paga** (R18): el candidato trae `respuesta {dato, texto}` (un id verificado y la respuesta
+  entera, que el gancho no adelanta); en el guion, `gancho.respuesta {dato, texto, pista_en: 2, pago_en}`: la escena 2
+  da la primera pista y la respuesta completa llega en el último tercio. No es la familia `pregunta` de §2, que se
+  contesta dentro del mismo gancho (R8).
+- **Lo que pide cada flujo**: `/video`, `/historia`, `/serie`, `/departamento` y `/video-3d`, las dos (una «En
+  Guatemala» y una pregunta); `/explica`, solo la pregunta (su ancla es la moneda: «en Guatemala» nunca va junto a un
+  número de ejemplo); `/congreso`, `/noticia-express` y `/noticia-express-historia`, solo la «En Guatemala» (una sola
+  parada: la pregunta es opcional). De **apertura fija**, fuera de R16–R17: `/sabias` («¿Sabías que…?»), `/pueblo-100`
+  («Si Guatemala fuera un pueblo de cien…») y los escenarios hipotéticos (el condicional).
+- «En Guatemala, » cuesta ≈ 0.9 s de los 4 s de la primera oración: lo que sigue va corto, y la cifra en la segunda.
 
 ## 3. Visuales (`visual` y `visual_datos`)
 
@@ -106,19 +168,24 @@ El icono (`icono`) va solo con el visual `cifra`.
 |---|---|---|
 | R1 | **Se cuenta en silencio**: `pantalla` (una cifra o ≤ 4 palabras, ≤ 24 caracteres) y `linea` (≤ 8 palabras, ≤ 60) se leen solas y **nombran de qué o de quién se habla** («Penal para 960», no «960 lugares»; «presos» o «cárcel» en pantalla, no solo en la voz); la familia `pregunta` termina en «?» | gate (forma) + crítico (sujeto) |
 | R2 | **Referente**: la cifra nunca va sola. Pantalla y línea traen dos cifras, «K de cada N», «×N», «de 209», «por lugar», o el visual es llenado, pareja o figuras | gate |
-| R3 | **Tensión primero**: la voz no abre con contexto («En Guatemala…», «Según…», «Hoy les cuento», «En este video», «Hablemos», «El Ministerio / La Dirección / El Sistema…») | gate |
+| R3 | **Tensión primero**: la voz no abre con la institución ni con el anuncio del tema («Según…», «Hoy les cuento», «En este video», «Hablemos», «El Ministerio / La Dirección / El Sistema…»). «En Guatemala, …» **sí vale** desde el 2026-12-15 (usuario; §1): es una apertura del catálogo (§2b) | gate |
 | R4 | **Triple alineación**: la voz dice las palabras clave de la pantalla y los números del visual (o la pantalla los muestra); la oración que dice la pantalla lleva verbo (`verbo`) | gate |
 | R5 | **3 segundos**: primera oración ≤ 4 s (≈ 62 caracteres ya en palabras), voz del gancho ≤ 6 s (bajó de 7.5 s el 2026-11-03: las escenas de gancho de 5.4–5.7 s perdieron 48 puntos, las de 7.7–8.6 s, 75–80), T1 antes de 6.5 s | gate |
-| R6 | **Guatemala en ≤ 6 s**: dicha o leída en el gancho o en la primera oración de T1; el script ya no antepone «En Guatemala» | gate |
+| R6 | **Guatemala en ≤ 6 s**: dicha o leída en el gancho o en la primera oración de T1; el script no antepone «En Guatemala» (abrir con ella es una decisión del gancho: §2b) | gate |
 | R7 | **Honestidad temporal**: «hoy / ahora / actualmente» solo con datos del año en curso; si no, el periodo («en 2025 tenía»). El presente sin esas palabras («hay», «así están») con un dato viejo lo marca el crítico | gate + crítico |
 | R8 | La `pregunta` se contesta con una cifra dentro del mismo gancho | gate |
 | R9 | **Rotación sobre el feed** (2026-11-14): la familia no repite la de las últimas 2 piezas ni el visual el de la última, **de cualquier flujo** (`video.piezas_feed`: videos, historias, partes de serie, explicaciones, sabías, congreso y 3D; el público ve un solo feed; el digesto los lista). Las piezas de visual fijo (/historia, partes de serie de motor historia y /congreso, que siempre abren con foto) no bloquean el visual de la siguiente | gate |
 | R10 | Cada gancho trae al menos un número con respaldo en sus primeros segundos (pantalla, línea, visual o voz) | gate |
 | R11 | **Encuadre**: pérdida y tristeza sí, miedo no; sin morbo, sin deshumanizar («personas presas», no «reos peligrosos»), sin superlativo sin fuente; ninguna palabra que el dato no dice («duermen», «camas», «celdas de 3×3») | crítico |
 | R12 | **Primer cuadro lleno**: la cifra o el visual están desde el cuadro 0 (miniatura del feed y vuelta del bucle) | render + aviso V15 de `revisar` |
-| R14 | **Sujeto reconocible** (medido, §1): la `pantalla` nombra a alguien o algo (la marca, la persona, el lugar, el objeto), nunca es solo una cifra («Penal para 960», no «960»); la primera oración de la voz dice el sujeto antes que la primera cifra («La Cajita Feliz tiene dos creadores», no «Seis de cada siete…»); ni pantalla, ni línea ni voz abren con una fórmula genérica («¿Sabías que…?», «Esta es la historia…», «Datos de…»). `/sabias` exento (su pantalla es fija, S2); en un gancho dictado por el usuario queda de aviso | gate (`video.py`, `historia.py`) + crítico (que el sujeto se reconozca) |
+| R14 | **Sujeto reconocible** (medido, §1): la `pantalla` nombra a alguien o algo (la marca, la persona, el lugar, el objeto), nunca es solo una cifra («Penal para 960», no «960»); la primera oración de la voz dice el sujeto antes que la primera cifra («La Cajita Feliz tiene dos creadores», no «Seis de cada siete…»); ni pantalla, ni línea ni voz abren con una fórmula genérica («¿Sabías que…?», «¿Te has preguntado…?», «Esta es la historia…», «Datos de…»). Tras «En Guatemala, …» se mide igual: «En Guatemala, 1,911 niñas…» abre con la cifra; «En Guatemala, las niñas…» no. `/sabias` exento (su pantalla es fija, S2); en un gancho dictado por el usuario queda de aviso | gate (`video.py`, `historia.py`) + crítico (que el sujeto se reconozca) |
 | R13 | — retirada (2026-11-14, con el modo mito) | — |
 | R15 | **Nada de parte contado llano** (m287, Tortrix): la voz, la pantalla y la línea no narran como hecho un hecho `en_disputa` ni un alegato, una estimación o una opinión («Tortrix nació para los escolares» era lo que dijeron sus gerentes); va atribuido en la misma oración («dicen sus gerentes…») o se elige otro momento. Solo en `ganchos --check` de `/historia` y de las series sobre su motor: el gancho ya elegido no se tumba en el guion | gate (`historia.py ganchos --check`) |
+| R16 | **Las opciones abren distinto** (2026-12-15): entre los candidatos, ≥ 4 aperturas distintas (§2b), una «En Guatemala, …» y una pregunta abierta, o `sin_pregunta` con su razón; lo que pide cada flujo, en §2b. El gancho que dicta el usuario (`gu`) no cuenta | gate (`ganchos --check`, todos los flujos) |
+| R17 | **La apertura rota, con aviso**: la que sería la 3.ª igual seguida o la 4.ª de las últimas 6 piezas del feed (cualquier flujo, sin los de apertura fija) sale marcada «REPITE». **Nunca falla**: el usuario elige (2026-12-15) | aviso (`ganchos --check`, `--opciones`, `--elegir`, `--usar`; `guion --check` en 3D) |
+| R18 | **La pregunta abierta se paga**: empieza con un interrogativo (ni sí/no ni fórmula), se lee en silencio (pantalla o línea con «?»), trae `respuesta {dato, texto}` con un `dato` verificado (nunca `una_fuente`, `en_disputa` ni de parte) y no adelanta un número de la respuesta. En el guion: `gancho.respuesta.pista_en` = 2, `pago_en` en el último tercio y en una escena que dice la respuesta; la promesa no lleva la forma `pregunta` (una sola pregunta abierta a la vez) | gate (`ganchos --check` y `guion --check`) |
+
+R16 y R18 rigen para lo preparado desde el 2026-12-15 (`video.APERTURAS_DESDE`); lo empezado antes conserva sus reglas.
 
 La voz del gancho se oye una vez: una letra suelta la lee el script por su nombre («la t» → «la te», m310) y una sigla
 con «&» va por su nombre completo o «E y N» (m284).
@@ -142,18 +209,21 @@ basta; gana el que mejor contesta **¿qué ve el pulgar en el segundo 1 y por qu
 ## 6. Cómo se elige
 
 1. `video-gancho` escribe 5 candidatos de familias distintas en `ganchos.json`, al menos 2 con un visual que no sea
-   la cifra sola, y pasa `python3 scripts/video.py ganchos <TRABAJO> --check`.
+   la cifra sola, **con ≥ 4 aperturas distintas, una «En Guatemala, …» y una pregunta abierta** (R16, §2b), y pasa
+   `python3 scripts/video.py ganchos <TRABAJO> --check`.
 2. `video-critico` (modo selección) los mira **en silencio** (pantalla, línea y visual) y luego con la voz; puntúa
-   `silencio, referente, tension, alineacion, honestidad, novedad` (1–5) y aplica R11; escribe `seleccion.json` con el
+   `silencio, referente, tension, alineacion, honestidad, novedad` (1–5; `novedad` mira también la apertura: una que
+   «REPITE» en el feed no es nueva) y aplica R11; escribe `seleccion.json` con el
    ganador y el segundo **recomendados**. En `/historia`, `reserva` (no regala una revelación del encuadre) sustituye a `referente`
    (ver `referencias/roles/video-critico/historia.md`).
    **El usuario elige** (2026-11-03): el workflow se detiene con los 5 y la recomendación; la sesión muestra
-   `ganchos --opciones`, pregunta y escribe la elección con `ganchos --elegir <id>` (o el usuario dicta el suyo: candidato
+   `ganchos --opciones` (cada opción dice cómo abre y si «REPITE»), pregunta y escribe la elección con `ganchos --elegir <id>` (o el usuario dicta el suyo: candidato
    `gu`, `args.gancho_usuario`). `args.auto` deja la recomendación del crítico.
 3. Si el crítico dejó arreglos para el ganador o el segundo, `video-gancho` los aplica (mismo id, familia y visual) y
    vuelve a pasar el gate: el guionista no puede tocar la escena 1.
-4. El guionista corre `video.py ganchos <TRABAJO> --usar` (el ganador pasa a la escena 1) y escribe el resto sin tocar el
-   gancho. El gate del guion comprueba que la escena 1 sea la elegida y repite R1–R10 con T1 a la vista (R6).
+4. El guionista corre `video.py ganchos <TRABAJO> --usar` (el ganador pasa a la escena 1; si abre una pregunta, su
+   `respuesta` pasa a `guion.gancho.respuesta` y el guionista le pone `pista_en` y `pago_en`: R18) y escribe el resto sin
+   tocar el gancho. El gate del guion comprueba que la escena 1 sea la elegida y repite R1–R10 con T1 a la vista (R6).
 
 ## 7. Versión B
 

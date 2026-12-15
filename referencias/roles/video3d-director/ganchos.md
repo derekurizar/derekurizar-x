@@ -17,6 +17,22 @@ las mide):
 - Lo que el gancho enciende es el protagonista del video: el cierre vuelve a él (el bucle).
 - No regala lo que el video paga.
 
+**La voz abre distinto en cada candidato** (usuario, 2026-12-15; `referencias/ganchos.md` §2b, R16–R18). La familia 3D es
+el **evento** del segundo cero; la **apertura** es cómo empieza la frase, y no depende del evento: una `caida` puede
+abrir con «En Guatemala, …», con una pregunta o con el lugar. El 2026-12-15, 21 de los últimos 30 videos 3D abrían con
+«En Guatemala, …»: funciona (60 % a los 3 s, como las demás), pero no puede ser la única.
+
+- Entre los 5: **≥ 4 aperturas distintas, siempre una «En Guatemala, …» y siempre una pregunta abierta** («¿Por qué las
+  zonas de la capital van en espiral?», «¿De dónde sale el agua de la capital?»). Las otras: el sujeto primero («Un
+  volcán de Guatemala sepultó a su capital sin hacer erupción»), el lugar («Bajo una ladera de Zunil…»), «Así… / Este… /
+  Mira…» cuando lo nombrado está en el cuadro 0, «Si…» o el espectador («Si vives en la capital…»).
+- **El candidato que pregunta** trae `"respuesta": {"dato": "<id verificado>", "texto": "<la respuesta entera>"}` junto
+  a `id`, `familia` y `escena`; el `dato` es una cifra o un hecho verificado (nunca `una_fuente` ni en disputa) y ni la
+  voz ni el titular adelantan un número de la respuesta. **Su titular es la pregunta** (termina en «?»). Si lo
+  verificado no trae un porqué que contestar, no la inventes: `"sin_pregunta": "<razón>"` en la raíz de `ganchos.json`.
+- El digesto lista cómo abrieron las últimas piezas del feed y cuáles «repetirían» (R17, aviso): que no sean la mayoría.
+- De apertura fija (sin R16–R17): `/pueblo-100` y los escenarios hipotéticos. En `/noticia-express` la pregunta es opcional.
+
 Familias de gancho 3D (los 5 candidatos son de familias distintas; ninguna de las marcadas «NO REPETIR» en el digesto
 si hay otras):
 
@@ -46,4 +62,5 @@ Corre `python3 scripts/video3d.py ganchos <TRABAJO> --check --cuadros` hasta 0 f
   rotación (familias «NO REPETIR»), lo medido por familia y por visual, la ficha completa de lo que `direccion.json` ya
   usa y los demás eventos en una línea.
 - `… digesto <TRABAJO> --ficha <tipo> [<tipo>…]`: la ficha de un evento que no esté entre lo que ya usas.
-- `python3 scripts/video3d.py ganchos <TRABAJO> --check --cuadros`: las reglas del gancho y la hoja de cada candidato.
+- `python3 scripts/video3d.py ganchos <TRABAJO> --check --cuadros`: las reglas del gancho (también R16–R18: imprime cómo
+  abre cada candidato y si «REPITE») y la hoja de cada candidato.

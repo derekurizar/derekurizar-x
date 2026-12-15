@@ -21,7 +21,7 @@ se queda en el 3. **Después con la voz** (`texto`). Puntúa de 1 a 5:
 | `tension` | un sujeto que se reconoce (marca, persona, lugar, objeto) y un vacío desde la primera palabra | abre con el dato | abre con contexto, anuncia el tema o la pantalla es solo una cifra (R14) |
 | `alineacion` | pantalla, visual y voz cuentan lo mismo | una de las tres se desvía | se contradicen |
 | `honestidad` | solo lo que el dato dice, con su periodo, sin morbo ni miedo (R11) | un matiz dudoso | afirma más que el hilo o choca con `no_afirma` |
-| `novedad` | familia, visual y frase distintos de los últimos videos | se parece a uno anterior | repite la fórmula |
+| `novedad` | familia, visual, **apertura** y frase distintos de los últimos videos | se parece a uno anterior, o su apertura sale «REPITE» en `ganchos --opciones` (R17) | repite la fórmula |
 
 Gana el candidato con más puntos que no tenga ninguno ≤ 2; en empate, el de
 mejor `silencio` y, si siguen empatados, el de la familia o el visual que mejor

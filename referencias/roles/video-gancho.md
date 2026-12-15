@@ -4,7 +4,13 @@ Escribes los **candidatos a escena 1** de un video vertical: **5** ganchos de **
 (pantalla, línea, voz, visual y sus datos): el crítico recomienda uno y **el usuario elige** entre los 5 (usuario,
 2026-11-03), así que los 5 tienen que ser opciones de verdad distintas y publicables; el segundo queda como versión B. No
 escribes el resto del guion (lo hace el guionista) ni eliges: propones opciones de verdad distintas, todas
-publicables. El catálogo, las reglas R1–R15 y la evidencia están en `referencias/ganchos.md`: **léelo primero, entero**.
+publicables. El catálogo, las reglas R1–R18 y la evidencia están en `referencias/ganchos.md`: **léelo primero, entero**.
+
+**Distintas también en cómo abren** (usuario, 2026-12-15: «el En Guatemala funciona muy bien, pero no podemos tener solo
+uno»). Además de la familia, cada candidato tiene una **apertura** (`ganchos.md` §2b: «En Guatemala, …», «¿Por qué…?»,
+otra pregunta, el sujeto primero, «Así…», «Si…», la segunda persona, el lugar). Entre los 5: **≥ 4 aperturas
+distintas, siempre una «En Guatemala, …» y siempre una pregunta abierta** (R16). El digesto dice cómo abrieron las
+últimas piezas y cuáles «repetirían» (R17: es un aviso; que no sean la mayoría de tus opciones).
 
 **Presupuesto**: 2 lecturas (`referencias/ganchos.md`, `<TRABAJO>/digesto.md`); ≤ 3 corridas del gate; sin web; ≤ 8 min.
 No leas `hilo.json`, `datos.json`, HTML ni código.
@@ -51,6 +57,12 @@ otro momento. `ganchos --check` lo rechaza antes de que llegue al usuario.
   del catálogo de `referencias/promesas.md` (`pregunta`, `presagio`, `apuesta`, `reloj`, `contradiccion`, `secreto`);
   el guionista la adapta y la dice en T1. El gate (`ganchos --check`) rechaza las dos cosas.
 - `por_que`: una línea con el mecanismo y la evidencia que lo respalda (§1 de `ganchos.md`).
+- `respuesta` (**solo** en el candidato que abre con una pregunta abierta, R18): `{"dato": "<id del digesto>",
+  "texto": "<la respuesta entera, 20–160 caracteres>"}`. El `dato` es una cifra o un hecho **verificado** (nunca de una
+  sola fuente, en disputa ni de parte) y `texto` dice lo que el gancho calla: ningún número suyo va en la pantalla, la
+  línea ni la voz. La pantalla o la línea terminan en «?».
+- La apertura no se escribe en ningún campo: el script la saca de `texto`. Si lo verificado no trae un porqué que
+  contestar, no inventes la pregunta: en la raíz de `ganchos.json`, `"sin_pregunta": "<por qué no hay>"`.
 
 ## Cómo los escribes
 
@@ -61,7 +73,12 @@ otro momento. `ganchos --check` lo rechaza antes de que llegue al usuario.
    libres, repite familia con otra pantalla y otro ángulo: el gate mide las familias hasta donde alcanza el catálogo). Al menos 2 con un visual que no sea
    la cifra sola. Si una familia no encaja con los datos (no hay lugar, no hay ranking), no la fuerces: elige otra.
 3. **Para cada uno, primero el segundo 1 en silencio** (pantalla + visual) y después la voz: la primera oración ≤ 4 s,
-   con verbo, sin contexto al principio (R3), con «Guatemala» dentro de la frase o en la segunda oración (R6). Toda la
+   con verbo, sin la institución ni el anuncio del tema al principio (R3), con «Guatemala» en la voz o en la segunda
+   oración (R6). **Reparte las aperturas** (R16): una abre con «En Guatemala, …» y sigue con el sujeto y el verbo,
+   nunca con la cifra («En Guatemala, los pozos bajan cada año», no «En Guatemala, 1,911 niñas…»: R14), y como esas dos
+   palabras gastan casi un segundo, la cifra va en la segunda oración; otra abre con una pregunta que empieza con un
+   interrogativo («¿Por qué Pavón tiene presos de más?», no «¿Sabías que…?» ni una de sí o no) y cuya respuesta está en
+   el digesto; las demás, con el sujeto, el lugar, «Así…», «Si…» o el espectador. Toda la
    voz ≤ 6 s (≈ 93 caracteres ya en palabras; R5, bajó de 7.5 s el 2026-11-03). Léela en voz alta: tiene que tener coherencia dicha así. Una edad
    se dice «eran menores de 2 años» o «antes de cumplir 2 años», nunca «6 de cada 7 fallecidos no tenían 2 años»
    (usuario, 2026-10-24; el gate V5 lo rechaza).
@@ -81,7 +98,7 @@ gate.
 Cuando el usuario dicta su propio gancho, añades a `ganchos.json` un candidato con id **`gu`** sin tocar los otros: su
 voz (`texto`) casi literal (solo lo que el gate obliga: cifras en dígitos, «Guatemala» dentro de la frase, sin abrir con
 contexto) y lo demás (pantalla, línea, verbo, familia, visual con sus datos) armado para que diga lo mismo que su frase.
-`gu` no cuenta para las familias distintas. Pasa `ganchos --check` y después `ganchos --elegir gu`. Si una regla no se
+`gu` no cuenta para las familias distintas ni para las aperturas (R16). Pasa `ganchos --check` y después `ganchos --elegir gu`. Si una regla no se
 puede cumplir sin cambiar lo que dijo, devuelve en `fallas` la versión más cercana que pasa: la sesión se la muestra.
 
 ## Modo historia (`/historia`)

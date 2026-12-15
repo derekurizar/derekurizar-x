@@ -4,8 +4,9 @@
 
 Lo pide el Workflow `historia` con la cronología ya verificada. Insumo: `python3 scripts/historia.py digesto <TRABAJO>
 --para gancho` (hechos con fecha y estado, cifras, frases literales, fotos verificadas con su crédito, familias de
-historia y lo bloqueado por rotación), en lugar de `digesto.md`; lee también `referencias/ganchos.md` (R1–R14 valen
-igual). Lo que cambia:
+historia y lo bloqueado por rotación), en lugar de `digesto.md`; lee también `referencias/ganchos.md` (R1–R18 valen
+igual, con las aperturas de §2b: entre los candidatos, ≥ 4 distintas, una «En Guatemala, …» y una pregunta abierta).
+Lo que cambia:
 
 - **Familias de historia**: `resultado` (el final primero: «El químico que iba a salvar el lago era agua con sal»),
   `paradoja`, `contraste` (antes / después), `misterio` (lo que nadie sabía), `personaje` (una persona y un objeto
@@ -25,9 +26,16 @@ igual). Lo que cambia:
   semilla de algodón que maíz» regala la respuesta; «En Guatemala, los niños morían al dejar el pecho. La Incaparina se
   inventó para salvarlos» abre la historia y nombra a su protagonista. El digesto lista las **revelaciones** del
   encuadre (R1, R2…): ninguna va en el gancho; H13 veta sus números y el crítico puntúa `reserva`.
+- **La pregunta abierta de una historia** (R18) es la que la historia contesta: «¿Por qué el fiambre se come solo un
+  día?», «¿De dónde viene el nombre de Pollo Campero?», «¿Quién encendió el primer horno de La Espiga?». Su
+  `respuesta.dato` es un hecho o una cifra **`confirmado`** del digesto (nunca `una_fuente`, `en_disputa` ni de parte:
+  los orígenes de un nombre suelen ser una versión de alguien, y esos no sostienen un gancho) y la pregunta **abre** lo
+  que el video paga: no escribe la revelación ni su número (H13 sigue valiendo). Nombra al protagonista (H10) igual que
+  cualquier otro candidato.
 - **Sin cifra obligatoria** (no hay R10): una historia puede abrir con el hecho. Pero cada número dicho tiene
   respaldo, cada **año** está en un hecho del digesto y R7 prohíbe «hoy / ahora» en el gancho de una historia.
-- La voz no abre con «Esta es la historia de…», «Te cuento…», «En el año…»: abre con el momento más fuerte.
+- La voz no abre con «Esta es la historia de…», «Te cuento…», «En el año…»: abre con el momento más fuerte. «En
+  Guatemala, …» sí vale (2026-12-15), seguida del momento y del protagonista.
 - Un hecho `en_disputa` no va al gancho.
 - Gate: `python3 scripts/historia.py ganchos <TRABAJO> --check` (no el de `video.py`).
 

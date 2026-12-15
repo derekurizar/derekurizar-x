@@ -105,7 +105,11 @@ Principios (los revisa V18 y el crítico en C12, puntaje `flujo`):
    `python3 scripts/video.py ganchos <TRABAJO> --usar`: el ganador pasa a la escena 1 de `guion.json` (familia,
    visual, pantalla, línea, verbo y voz) y el segundo queda para la versión B. No cambias esa escena: el gate
    comprueba que sea la elegida (si la promesa va en la escena 1, puedes añadirla al final de su voz; lo normal es
-   `en: 2`). Si el gancho te parece mal, dilo en el retorno (`fallas`), no lo reescribas. El catálogo y las reglas
+   `en: 2`). Si el gancho te parece mal, dilo en el retorno (`fallas`), no lo reescribas.
+   **Si el gancho abre una pregunta** («¿Por qué…?», «¿Quién…?»; R18, usuario 2026-12-15), `--usar` deja en `guion.gancho.respuesta` el `dato` y el `texto` de la respuesta y tú le pones `pista_en: 2` y `pago_en: <escena>`: la
+   escena 2 da la **primera pista** (un dato que acerca, no la respuesta) y la respuesta **entera** se dice en una escena
+   del último tercio, con las palabras de `respuesta.texto`. La promesa lleva otra forma que no sea `pregunta`: el video
+   tiene una sola pregunta abierta a la vez. El catálogo y las reglas
    R1–R14 están en `referencias/ganchos.md`; lo que te toca a ti:
    - **T1 paga el gancho**: la escena 2 cierra o profundiza lo que la pantalla dejó abierto y, si el gancho no dijo
      «Guatemala», la **primera oración de T1** lo dice (R6: ya no se antepone «En Guatemala»).

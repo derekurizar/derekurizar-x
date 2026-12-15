@@ -233,7 +233,7 @@ const directivaGuion = (extra) => guionista('GUION') +
   'Si lo verificado NO alcanza para el mínimo sin rellenar, no lo estires: devuelve alcanza: false y di en nota qué falta. ' + (extra || '') +
   'Retorno: {archivo, gate: ok|falla, fallas[], escenas, estimado_s, alcanza, nota, gancho_del_guion: "g1"}.'
 const directivaGanchos = (extra) => guionista('GANCHOS') +
-  `MODO GANCHOS (en paralelo con los cierres y el crítico: NO toques guion.json ni corras ganchos --usar). Lee la escena 1 de ${trabajo}/guion.json (ya pasa guion --check) y escribe ${trabajo}/ganchos.json con ${CANDIDATOS} candidatos de familias distintas sobre el MISMO cuadro 0 (la misma foto): g1 = la escena 1 TAL CUAL; los otros cuatro cambian familia, pantalla, línea, verbo y voz. ` +
+  `MODO GANCHOS (en paralelo con los cierres y el crítico: NO toques guion.json ni corras ganchos --usar). Lee la escena 1 de ${trabajo}/guion.json (ya pasa guion --check) y escribe ${trabajo}/ganchos.json con ${CANDIDATOS} candidatos de familias distintas sobre el MISMO cuadro 0 (la misma foto): g1 = la escena 1 TAL CUAL; los otros cuatro cambian familia, pantalla, línea, verbo y voz, y ABREN DISTINTO: entre los 5, ≥ 4 aperturas distintas y una «En Guatemala, …» (R16; una pregunta abierta es opcional y, si va, lleva respuesta{dato, texto}: R18). ` +
   `Déjalos en ${XH} ganchos ${trabajo} --check y en recomendado el que mejor cumple R1–R15. ` + (extra || '') +
   'Retorno: {archivo, gate: ok|falla, fallas[], ganchos[]{id, familia, pantalla, linea, voz}, recomendado (id)}.'
 const directivaCierres = (extra) => guionista('CIERRES') +

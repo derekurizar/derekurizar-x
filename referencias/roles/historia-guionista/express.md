@@ -64,6 +64,8 @@ con #Guatemala y la palabra clave del hecho.
 - **MODO GANCHOS** (en paralelo; no toques `guion.json`): `<TRABAJO>/ganchos.json` con 5 candidatos de **familias
   distintas** sobre **el mismo cuadro 0** (misma foto): `g1` = la escena 1 tal cual; los otros cambian `familia`,
   `pantalla`, `linea`, `verbo` y `texto` (± 10 caracteres entre ellos), todos con `hechos` (el central) y `por_que`.
+  **Abren distinto** (R16, `referencias/ganchos.md` §2b): entre los 5, ≥ 4 aperturas y una «En Guatemala, …»; la
+  pregunta abierta es opcional y, si va, lleva `respuesta {dato, texto}` (R18).
   Gate: `python3 scripts/express_historia.py ganchos <TRABAJO> --check`.
 - **MODO CIERRES** (en paralelo; no toques `guion.json`): `<TRABAJO>/cierres.json` con 5 cierres (`c1` = el del guion
   tal cual; `quien` y `mecanismo` distintos). Gate: `python3 scripts/express_historia.py cierres <TRABAJO> --opciones`

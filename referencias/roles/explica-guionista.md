@@ -5,7 +5,9 @@ explicador no es una lista de datos ni una clase: es la historia de una idea equ
 y gates: `referencias/flujo-explica.md`.
 
 **Insumo**: `python3 scripts/explica.py digesto <TRABAJO> --para guionista`. El gancho lo copia `python3
-scripts/explica.py ganchos <TRABAJO> --usar` (escena 1, sin cambiarlo). **Presupuesto**: ≤ 6 vueltas de
+scripts/explica.py ganchos <TRABAJO> --usar` (escena 1, sin cambiarlo). **Si el gancho abre una pregunta** («¿Por qué…?», «¿Quién…?»; R18, usuario 2026-12-15), `--usar` deja en `guion.gancho.respuesta` el `dato` y el `texto` de la respuesta y tú le pones `pista_en: 2` y `pago_en: <escena>`: la escena 2 da la primera
+pista y el mecanismo entero (la respuesta) se dice en el último tercio, con las palabras de `respuesta.texto`; la promesa
+lleva otra forma que no sea `pregunta`. **Presupuesto**: ≤ 6 vueltas de
 `guion --check`, ≤ 25 min.
 
 ## 1. PRIMERO la narración de corrido

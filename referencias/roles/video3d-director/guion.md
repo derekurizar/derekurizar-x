@@ -6,6 +6,9 @@ de cada mundo). Aquí escribes la narración y la repartes en escenas que el mot
 ## Los pasos
 
 1. `python3 scripts/video3d.py ganchos <TRABAJO> --usar <id> --por <usuario|critico>` (deja la escena 1 en `guion.json`).
+   **Si el gancho abre una pregunta** («¿Por qué…?», «¿Quién…?»; R18, usuario 2026-12-15), `--usar` deja en `guion.gancho.respuesta` el `dato` y el `texto` de la respuesta y tú le pones `pista_en: 2` y `pago_en: <escena>`: la
+   escena 2 da la **primera pista** (y lleva algo nuevo a la pantalla) y la respuesta **entera** se dice en una escena
+   del último tercio, con las palabras de `respuesta.texto` (`guion --check` lo mide: R18).
 2. **La narración de corrido primero** (≈ 15.5 caracteres por segundo con las cifras en palabras: 45 s ≈ 700
    caracteres; el objetivo está en el digesto), como una sola voz, empezando por la voz del gancho tal cual; va en
    `guion.narracion`. La voz nombra el hecho («el terremoto»), no solo sus piezas.

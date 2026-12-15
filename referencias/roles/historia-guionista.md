@@ -7,7 +7,9 @@ principio a fin, cada escena le da una razón para quedarse, y nada se dice que 
 ## Insumos
 
 1. `python3 scripts/historia.py ganchos <TRABAJO> --usar`: el gancho que eligió el crítico pasa a la escena 1. No lo
-   cambias (el gate lo comprueba).
+   cambias (el gate lo comprueba). **Si el gancho abre una pregunta** («¿Por qué…?», «¿Quién…?»; R18, usuario 2026-12-15), `--usar` deja en `guion.gancho.respuesta` el `dato` y el `texto` de la respuesta y tú le pones `pista_en: 2` y `pago_en: <escena>`: la
+   escena 2 da la **primera pista** y la respuesta **entera** se dice en una escena del último tercio, con las palabras
+   de `respuesta.texto`; la promesa lleva otra forma que no sea `pregunta` (una sola pregunta abierta a la vez).
 2. `python3 scripts/historia.py digesto <TRABAJO> --para guionista`: los actos y la espina del encuadre, los hilos,
    los personajes con su presentación, la cronología verificada (id · fecha · estado · tipo de hecho), las cifras,
    las frases literales, las fotos con su crédito, los casos, los límites y las frases ya usadas.

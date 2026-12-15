@@ -54,6 +54,8 @@ dibujado, las personas), la estructura y la escena corta, y **no** lo que habla 
 - **Tres pasadas, una por directiva** (m588): «MODO GUION EXPRESS» escribe solo el guion (la escena 1 es el gancho que
   mejor cumple R1–R15) y NO toca `ganchos.json` ni `cierres.json`; en cuanto vuelve, «MODO GANCHOS EXPRESS» y «MODO
   CIERRES EXPRESS» corren a la vez que el crítico, y **ninguno de los dos toca `guion.json`**.
+- **Los 5 ganchos abren distinto** (R16, `referencias/ganchos.md` §2b): entre los 5, ≥ 4 aperturas de la voz y una «En
+  Guatemala, …»; la pregunta abierta es opcional y, si va, lleva `respuesta {dato, texto}` verificada (R18).
 - **Los 5 ganchos comparten el cuadro cero.** `ganchos.json` trae 5 candidatos de familias distintas que cambian SOLO
   el texto de la escena 1 (titular y voz, con el mismo evento 3D y la misma cámara de la plantilla) y miden lo mismo
   (± 8 caracteres): así el usuario elige gancho y cierre en una sola parada sin rehacer el guion. g1 es la escena 1

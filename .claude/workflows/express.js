@@ -261,7 +261,7 @@ const directivaGuion = (extra) => director('guion') +
   'Si el hecho NO cabe en la plantilla (pide un mundo o una pieza que no trae), no la fuerces: devuelve cabe: false y di por qué en nota. ' + (extra || '') +
   'Retorno: {archivo, gate: ok|falla, fallas[], escenas, estimado_s, storyboard, briefs: [], cabe, nota, gancho_del_guion: "g1"}.'
 const directivaGanchos = (extra) => director('ganchos') +
-  `MODO GANCHOS EXPRESS (en paralelo con los cierres y el crítico: NO toques guion.json ni corras ganchos --usar). Lee la escena 1 de ${trabajo}/guion.json (ya pasa guion --check) y escribe ${trabajo}/ganchos.json con ${CANDIDATOS} candidatos de familias distintas: g1 = la escena 1 del guion TAL CUAL; los otros cuatro cambian SOLO el titular y la voz (mismo evento 3D y misma cámara, ± 8 caracteres entre ellos). ` +
+  `MODO GANCHOS EXPRESS (en paralelo con los cierres y el crítico: NO toques guion.json ni corras ganchos --usar). Lee la escena 1 de ${trabajo}/guion.json (ya pasa guion --check) y escribe ${trabajo}/ganchos.json con ${CANDIDATOS} candidatos de familias distintas: g1 = la escena 1 del guion TAL CUAL; los otros cuatro cambian SOLO el titular y la voz (mismo evento 3D y misma cámara, ± 8 caracteres entre ellos) y ABREN DISTINTO: entre los 5, ≥ 4 aperturas distintas y una «En Guatemala, …» (R16; una pregunta abierta es opcional y, si va, lleva respuesta{dato, texto} verificada: R18). ` +
   `Déjalos en python3 scripts/video3d.py ganchos ${trabajo} --check y en recomendado el que mejor cumple R1–R15. ` + (extra || '') +
   'Retorno: {archivo, gate: ok|falla, fallas[], ganchos[]{id, familia, titular, voz}, recomendado (id)}.'
 const directivaCierres = (extra) => director('cierres') +

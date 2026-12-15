@@ -112,6 +112,14 @@ Además siguen V9 (promesa literal en la escena 1 o 2, pago en el último tercio
 `memoria.py` guarda `promesa_forma`, `bisagra` y `bisagra_forma` en `frases`; el digesto los muestra en «Promesas
 recientes (P3)» y en «Frases ya usadas» (C11).
 
+### Cuando el gancho ya es una pregunta (R18, 2026-12-15)
+
+Un gancho puede abrir con una pregunta abierta («¿Por qué la zona 20 no existe?»; `referencias/ganchos.md` §2b). Entonces
+esa es la pregunta del video y la promesa **no lleva la forma `pregunta`** (el gate la rechaza: una sola pregunta
+abierta a la vez); lleva un presagio, un secreto, una apuesta… que apriete la misma brecha. La pregunta del gancho se
+paga por su cuenta (`guion.gancho.respuesta`): la **pista** en la escena 2 y la respuesta entera en el último tercio.
+P6 no cambia: `promesa.pregunta` sigue saliendo en pantalla solo en su pago; la del gancho es la pantalla del gancho.
+
 ## 5. La recompensa en pantalla (P6, decisión del usuario, 2026-11-10)
 
 Quien llega al segundo 10 tiene que saber **qué va a saber** si se queda. La voz no cambia (P2 sigue: nunca «al final»,

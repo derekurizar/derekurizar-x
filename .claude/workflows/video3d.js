@@ -611,6 +611,7 @@ phase('Ganchos')
 const invocarGanchos = (fallos, faltasSel) => rol(director('ganchos') +
   `MODO GANCHOS: escribe ${trabajo}/ganchos.json con el estilo «${estilo}» y lo de direccion.json. ${ESTILO_QUIEN}${ESTILO_MUNDOS}` +
   `${CANDIDATOS} candidatos de familias 3D distintas (evento en el segundo cero, voz ≤ ${GANCHO_VOZ_S} s con verbo, titular que se entiende sin sonido). ` +
+  'La VOZ abre distinto en cada uno (R16–R18; lo que pide este modo está en «Rotación del gancho» del digesto, y la familia 3D no decide la apertura): ≥ 4 aperturas distintas, una «En Guatemala, …» (sujeto y verbo después) y una pregunta abierta («¿Por qué…?», «¿De dónde…?») cuyo titular es la pregunta y que trae respuesta{dato: id verificado, texto} junto a id, familia y escena, sin adelantar un número de la respuesta; si lo verificado no trae un porqué, sin_pregunta: "<razón>" en la raíz de ganchos.json. ' +
     (H1.length ? `Tipos nuevos o confirmados por el constructor: ${resumenConstruidos(H1) || 'ninguno usable'}. ` : '') +
     `Corre python3 scripts/video3d.py ganchos ${trabajo} --check --cuadros hasta 0 fallas y mira UNA vez las hojas. ` +
     (faltasSel ? `EL CRÍTICO NO APROBÓ NINGUNO; rehaz los señalados: ${faltasSel.map((f) => `[${f.candidato} · ${f.regla}] ${f.problema} → ${f.arreglo}`).join(' · ')}. ` : '') +
