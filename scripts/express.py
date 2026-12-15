@@ -8,7 +8,9 @@ referencias/flujo-express.md. La misma verdad sirve a /noticia-express-historia 
 en 2D, sobre la mesa de archivo, sin plantilla): usa `evento`, `leer`, `reloj`, los digestos y `gates_texto` (NX1–NX7 y
 NX9); NX8 y NX10 son del 3D. En la mesa el hecho puede ser de cualquier tipo de TIPOS_MESA (usuario, 2026-12-08). Decisiones del usuario (2026-11-30): siempre 3D y bien detallado; el hecho central con
 1 fuente oficial o 2 medios de grupos distintos; lo de una sola fuente, atribuido y «Preliminar» con su hora de corte;
-lo que nadie sostiene no se dice; una sola parada (gancho y cierre juntos); extra en la agenda.
+lo que nadie sostiene no se dice; una sola parada (gancho y cierre juntos); extra en la agenda. Desde el 2026-12-14 la
+plantilla es un atajo y no un requisito: sin plantilla del tipo, el express se construye A MEDIDA (`evento --a-medida`:
+a lo más MUNDOS_A_MEDIDA mundos, la vara de un /video-3d normal, cualquier tipo de TIPOS_MESA).
 
 Archivos del TRABAJO (sesiones/video3d-<slug>/; en la mesa, sesiones/express-<slug>/):
   evento.json            {tipo, que, donde {nombre, depto, lon, lat}, cuando «AAAA-MM-DDTHH:MM», central (id del hecho),
@@ -28,14 +30,16 @@ Gates (NX): los de los datos los corre `evento --check`; los del guion, `video3d
   NX6 sensibles     nadie es culpable sin sentencia firme; la víctima se nombra solo si es adulta y su identidad la dio
                     la autoridad o 2 medios; nunca un menor; sin detalle morboso
   NX7 duración      42–57 s estimados; ≤ 60 s con la voz real (video3d.py)
-  NX8 plantilla     el guion sale de una plantilla admitida (design/sets3d/express/<tipo>.json) y usa solo sus piezas
+  NX8 plantilla     el guion sale de una plantilla admitida (design/sets3d/express/<tipo>.json) y usa solo sus piezas; o
+                    el hecho es A MEDIDA (`evento.a_medida`): sin plantilla y con ≤ 3 mundos construidos en la corrida
   NX9 caption       cada plataforma dice la hora de corte («Datos a las HH:MM»)
   NX10 lo dibujado  el 3D no dibuja daños que nadie reportó: una sacudida con `danos` > 0 va en una escena que ancla el
                     hecho o la cifra que los sostiene (lo dibujado también se afirma)
 
 Subcomandos:
-  evento TRABAJO --tipo T --que "…" --cuando AAAA-MM-DDTHH:MM --donde "…" [--depto D] [--lon X --lat Y] [--en-obra]   crea evento.json
-                                    (--en-obra: el TRABAJO con el que se HACE una plantilla; NX8 solo avisa hasta `admitir`)
+  evento TRABAJO --tipo T --que "…" --cuando AAAA-MM-DDTHH:MM --donde "…" [--depto D] [--lon X --lat Y] [--en-obra|--a-medida]   crea evento.json
+                                    (--en-obra: el TRABAJO con el que se HACE una plantilla; NX8 solo avisa hasta `admitir`.
+                                    --a-medida: no hay plantilla del tipo; el mundo se construye en la corrida y se entrega)
   evento TRABAJO --check            NX1–NX6 sobre evento.json y los verificacion_*.json
   leer URL --trabajo TRABAJO        baja la página OTRA VEZ, guarda una copia fechada en TRABAJO/fuentes/ y dice qué
                                     `archivo` citar (historia.py leer sirve la versión guardada: no vale para algo que cambia)
@@ -68,8 +72,12 @@ import fuentes_web as FW  # noqa: E402
 
 TIPOS = ("sismo", "ley", "crimen", "desastre")
 # /noticia-express-historia (la mesa de archivo, 2D) no depende de una plantilla de escenario: cuenta cualquier hecho
-# verificable (usuario, 2026-12-08). El 3D sigue en TIPOS: sin plantilla admitida de su tipo no hay mundo (NX8).
+# verificable (usuario, 2026-12-08). En el 3D, TIPOS son los que pueden tener plantilla; A MEDIDA (usuario, 2026-12-14:
+# «¿por qué ese framework limita a plantillas cuando debería ser un video 3D que aunque se construya es express y dura
+# menos de 1 minuto?») el mundo se construye en la corrida y el hecho puede ser cualquiera de TIPOS_MESA.
 TIPOS_MESA = TIPOS + ("justicia", "politica", "accidente", "servicio", "otro")
+MUNDOS_A_MEDIDA = 3            # NX8 a medida: «lo que pida la historia, pero máximo 3 mundos» (usuario, 2026-12-14)
+A_MEDIDA_MIN = 90              # el reloj de referencia de un express a medida (los 3D de ≤ 60 s: mediana 86 min, 7 medidos)
 TIPO_MESA = "express_historia"   # video.json → tipo de un TRABAJO de la mesa (scripts/express_historia.py)
 PLANTILLAS = os.path.join(RAIZ, "design", "sets3d", "express")
 ZONA = datetime.timezone(datetime.timedelta(hours=-6))   # la hora de Guatemala (sin horario de verano)
@@ -218,8 +226,9 @@ def es_mesa(trabajo):
 
 
 def tipos_de(trabajo):
-    """Los tipos de hecho que admite ese TRABAJO: en la mesa, cualquiera de TIPOS_MESA; en el 3D, los que tienen plantilla."""
-    return TIPOS_MESA if es_mesa(trabajo) else TIPOS
+    """Los tipos de hecho que admite ese TRABAJO: en la mesa y en un 3D a medida (`evento.a_medida`), cualquiera de
+    TIPOS_MESA; en un 3D de plantilla, los que pueden tenerla."""
+    return TIPOS_MESA if es_mesa(trabajo) or evento(trabajo).get("a_medida") else TIPOS
 
 
 def verificaciones(trabajo):
@@ -490,9 +499,16 @@ def gates(g, trabajo, textos=(), estimado=None):
     if E.get("en_obra"):
         avisos.append("NX8 este TRABAJO está haciendo una plantilla (`evento.en_obra`): su guion no se entrega hasta congelarla y admitirla "
                       "(python3 scripts/express.py admitir <nombre> --desde %s --tipos %s)" % (rel(trabajo), E.get("tipo")))
+    elif not P and E.get("a_medida"):
+        # a medida (usuario, 2026-12-14): sin plantilla, el mundo se construye en la corrida con la vara de un 3D normal;
+        # el único tope propio es el de mundos (el de duración es NX7; el de calidad, C3D21–C3D25 y el crítico)
+        n = len(g.get("mundos")) if isinstance(g.get("mundos"), dict) else 1
+        if n > MUNDOS_A_MEDIDA:
+            fallas.append("NX8 a medida: %d mundos (%s); un express construido en la corrida lleva a lo más %d (usuario, 2026-12-14): "
+                          "junta o quita mundos" % (n, ", ".join(g["mundos"]), MUNDOS_A_MEDIDA))
     elif not P:
         fallas.append("NX8 `plantilla`: el guion sale de una plantilla de design/sets3d/express/ (%s; python3 scripts/express.py "
-                      "plantillas)" % ", ".join(sorted(n[:-5] for n in os.listdir(PLANTILLAS) if n.endswith(".json")) if os.path.isdir(PLANTILLAS) else "—"))
+                      "plantillas) o el hecho se anota a medida (express.py evento … --a-medida)" % ", ".join(sorted(n[:-5] for n in os.listdir(PLANTILLAS) if n.endswith(".json")) if os.path.isdir(PLANTILLAS) else "—"))
     else:
         if not P.get("admitida"):
             fallas.append("NX8 la plantilla «%s» no está admitida (pasa la vara, el crítico ≥ 4 y la aprobación del usuario: "
@@ -577,9 +593,12 @@ def cmd_evento(a):
     if faltan:
         print("ERROR: evento: faltan --%s" % ", --".join(faltan), file=sys.stderr)
         return 2
-    if a.tipo not in tipos_de(trabajo):
-        print("ERROR: --tipo %s: en el 3D el hecho es de %s (cada tipo sale de una plantilla de escenario); cualquier otro "
-              "hecho va en 2D con /noticia-express-historia" % (a.tipo, ", ".join(TIPOS)), file=sys.stderr)
+    if a.tipo not in (TIPOS_MESA if es_mesa(trabajo) or a.a_medida else TIPOS):
+        print("ERROR: --tipo %s: en el 3D con plantilla el hecho es de %s; cualquier otro hecho va a medida (--a-medida: el mundo "
+              "se construye en la corrida) o en 2D con /noticia-express-historia" % (a.tipo, ", ".join(TIPOS)), file=sys.stderr)
+        return 2
+    if a.a_medida and es_mesa(trabajo):
+        print("ERROR: --a-medida es del 3D (/noticia-express): la mesa no usa plantillas", file=sys.stderr)
         return 2
     if not hora(a.cuando):
         print("ERROR: --cuando es AAAA-MM-DDTHH:MM (hora de Guatemala)", file=sys.stderr)
@@ -592,6 +611,13 @@ def cmd_evento(a):
     E.setdefault("inicio", ahora().strftime("%Y-%m-%dT%H:%M"))
     if a.en_obra:
         E["en_obra"] = True
+    if a.a_medida:   # sin plantilla: el mundo se construye en la corrida (≤ MUNDOS_A_MEDIDA mundos, la vara de un 3D normal)
+        E["a_medida"] = True
+        st_ruta = os.path.join(trabajo, "video3d.json")   # video3d.py lo lee de su estado: los gates de un 3D normal vuelven a exigirse
+        if os.path.exists(st_ruta):
+            st = leer(st_ruta)
+            st["a_medida"] = True
+            escribir(st_ruta, st)
     escribir(ruta, E)
     print("→ %s · %s · %s · %s" % (rel(ruta), E["tipo"], E["cuando"], E["donde"]["nombre"]))
     for x in FUENTES_TIPO[a.tipo]:
@@ -667,7 +693,8 @@ def cmd_plantillas(a):
     if a.tipo:
         nombres = [n for n in nombres if a.tipo in ((plantilla(n) or {}).get("tipos") or [(plantilla(n) or {}).get("tipo")])]
     if not nombres:
-        print("no hay plantillas%s en %s" % (" de «%s»" % a.tipo if a.tipo else "", rel(PLANTILLAS)))
+        print("no hay plantillas%s en %s: /noticia-express lo construye A MEDIDA (express.py evento … --a-medida; ≤ %d mundos, "
+              "≈ %d min en vez de 45)" % (" de «%s»" % a.tipo if a.tipo else "", rel(PLANTILLAS), MUNDOS_A_MEDIDA, A_MEDIDA_MIN))
         return 1
     for n in nombres:
         P = plantilla(n) or {}
@@ -811,6 +838,17 @@ def cmd_digesto(a):
                   "de la pantalla), `corte_dice` (la frase de la voz que dice la hora, una vez), la `fuente` de esa cifra («CONRED · "
                   "preliminar HH:MM») y «Datos a las HH:MM» en cada caption. Lo marcado ATRIBUIR lleva «según…», «informó…» o "
                   "«reportó…» en la voz de su escena.")
+        elif E.get("a_medida"):   # sin plantilla: el director diseña y el constructor construye, como en cualquier /video-3d
+            print("\n## A MEDIDA: no hay plantilla, el mundo se construye en esta corrida (usuario, 2026-12-14)\n")
+            print("- A lo más %d mundos (NX8); los que la historia pida, no más: cada mundo de más son minutos y la noticia envejece." % MUNDOS_A_MEDIDA)
+            print("- El catálogo ENTERO está a tu alcance y puedes pedir piezas al constructor con un brief, como en un /video-3d normal. "
+                  "Reutiliza primero: una pieza nueva solo si la historia no se entiende sin ella.")
+            print("- La vara es la de cualquier /video-3d (C3D21–C3D25 exigen; el crítico pide ≥ 3 en cada mundo de cerca): de cerca, con "
+                  "personajes y algo pasando en cada oración.")
+            print("- La verdad no cambia: NX1–NX7, NX9 y NX10 son los de siempre (42–57 s, ≤ 60 s con la voz real; el chip «Preliminar · "
+                  "HH:MM», la atribución, lo sensible). No declares `plantilla` en el guion.")
+            print("- Lo dibujado también se afirma (NX10): ningún daño, humo, lava ni víctima que una fuente no sostenga; un mundo es un "
+                  "esquema del lugar, no una foto.")
         else:
             print("\n## Plantillas de «%s»\n" % E.get("tipo"))
             cmd_plantillas(argparse.Namespace(tipo=E.get("tipo")))
@@ -829,7 +867,8 @@ def cmd_reloj(a):
         E["minutos"] = round((hora(E["fin"]) - ini).total_seconds() / 60)
         escribir(os.path.join(trabajo, "evento.json"), E)
         fin = hora(E["fin"])
-    print("reloj: %d min desde el comando%s (meta ≤ 45)" % (round((fin - ini).total_seconds() / 60), " hasta la entrega" if E.get("fin") else ""))
+    print("reloj: %d min desde el comando%s (%s)" % (round((fin - ini).total_seconds() / 60), " hasta la entrega" if E.get("fin") else "",
+                                                 "a medida: referencia ≈ %d min; con plantilla la meta es ≤ 45" % A_MEDIDA_MIN if E.get("a_medida") else "meta ≤ 45"))
     return 0
 
 
@@ -847,6 +886,8 @@ def main():
     p.add_argument("--lon", type=float)
     p.add_argument("--lat", type=float)
     p.add_argument("--en-obra", action="store_true", help="este TRABAJO se usa para HACER una plantilla: NX8 solo avisa")
+    p.add_argument("--a-medida", action="store_true", help="3D sin plantilla: el mundo se construye en la corrida (≤ %d mundos, la vara de "
+                   "un /video-3d normal, cualquier tipo); se entrega como cualquier express" % MUNDOS_A_MEDIDA)
     p.set_defaults(fn=cmd_evento)
     p = sub.add_parser("leer", help="baja una página otra vez y guarda una copia fechada en el TRABAJO")
     p.add_argument("url")

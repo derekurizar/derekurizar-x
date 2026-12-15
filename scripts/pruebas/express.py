@@ -5,6 +5,7 @@ import copy
 import json
 import os
 import shutil
+import subprocess
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -227,7 +228,47 @@ def main():
     ok(salta("NX8", con(lambda g: None), "es de sismo"), "NX8: la plantilla tiene que ser del tipo del hecho")
     guardar(t, E=dict(E, en_obra=True))
     ok(not salta("NX8", con(lambda g: g.pop("plantilla"))), "NX8: con `evento.en_obra` (se está haciendo la plantilla) solo avisa")
+    # A MEDIDA (usuario, 2026-12-14): sin plantilla del tipo, el express se construye en la corrida; NX8 pasa a ser el tope de mundos
+    guardar(t, E=dict(E, a_medida=True))
+    ok(not salta("NX8", con(lambda g: g.pop("plantilla"))), "NX8 a medida: sin plantilla pasa (el mundo se construye en la corrida)")
+
+    def cuatro(g):
+        g.pop("plantilla")
+        g["mundos"] = dict(g["mundos"], **{"extra%d" % i: copy.deepcopy(g["mundos"]["casas"]) for i in range(1, 5)})
+        while len(g["mundos"]) > 4:
+            g["mundos"].pop(sorted(g["mundos"])[-1])
+    ok(salta("NX8", con(cuatro), "a lo más %d" % NX.MUNDOS_A_MEDIDA), "NX8 a medida: 4 mundos fallan (máximo 3)")
+
+    def tres(g):
+        cuatro(g)
+        g["mundos"].pop(sorted(g["mundos"])[-1])
+    ok(not salta("NX8", con(tres)), "NX8 a medida: 3 mundos pasan")
+    ok(not salta("NX8", con(lambda g: (g.pop("plantilla"), g["mundos"]["casas"]["piezas"].append({"id": "x", "tipo": "hidroelectrica"})))),
+       "NX8 a medida: una pieza de fuera de cualquier plantilla pasa (sin tope de piezas)")
+    ok(salta("NX8", con(lambda g: g["mundos"]["casas"]["piezas"].append({"id": "x", "tipo": "hidroelectrica"})), "no trae"),
+       "NX8: a medida, un guion que SÍ declara plantilla se sigue midiendo contra ella")
+    ok(salta("NX7", con(lambda g: g.pop("plantilla"), estimado=70)), "NX7 a medida: la duración no se relaja")
+    ok("politica" in NX.tipos_de(t), "a medida: el hecho puede ser de cualquier tipo de TIPOS_MESA")
     guardar(t, E=E)
+    ok("politica" not in NX.tipos_de(t) and "sismo" in NX.tipos_de(t), "con plantilla: el 3D sigue en los tipos que pueden tenerla")
+    ok(salta("NX8", con(lambda g: g.pop("plantilla")), "--a-medida"), "NX8: sin plantilla y sin `a_medida`, la falla dice las dos salidas")
+    # el comando: --a-medida abre el tipo, lo anota en evento.json y en video3d.json (de ahí lo lee video3d.py)
+    tc = os.path.join(BASE, "cli")
+    os.makedirs(tc)
+    with open(os.path.join(tc, "video3d.json"), "w", encoding="utf-8") as f:
+        json.dump({"slug": "cli", "modo": "express"}, f)
+    cmd = [sys.executable, os.path.join(RAIZ, "scripts", "express.py"), "evento", tc, "--tipo", "politica", "--que", "Un estudio pide retirar cabañas",
+           "--cuando", "2026-03-10T13:42", "--donde", "volcán Acatenango"]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    ok(r.returncode == 2 and "--a-medida" in r.stderr, "evento --tipo politica en 3D sin --a-medida: uso incorrecto, y dice la salida")
+    r = subprocess.run(cmd + ["--a-medida"], capture_output=True, text=True)
+    ok(r.returncode == 0 and NX.evento(tc).get("a_medida") is True, "evento --a-medida anota `a_medida` en evento.json")
+    ok(json.load(open(os.path.join(tc, "video3d.json"), encoding="utf-8")).get("a_medida") is True, "evento --a-medida lo anota también en video3d.json")
+    r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "express.py"), "reloj", tc], capture_output=True, text=True)
+    ok("a medida" in r.stdout and "%d" % NX.A_MEDIDA_MIN in r.stdout, "reloj: a medida dice su referencia, no la meta de 45")
+    import video3d as V3
+    ok(V3.express_de_plantilla({"modo": "express"}) and not V3.express_de_plantilla({"modo": "express", "a_medida": True})
+       and not V3.express_de_plantilla({"modo": None}), "video3d: solo el express de plantilla relaja los gates de calidad")
     ok(salta("NX9", con(lambda g: g["caption"].update(facebook="Tembló en Guatemala.")), "caption.facebook"), "NX9: cada caption dice la hora de corte")
 
     def danos(g):

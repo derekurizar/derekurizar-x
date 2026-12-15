@@ -750,12 +750,19 @@ def revisar_segundo_golpe(g, loc, st):
     return avisos
 
 
+def express_de_plantilla(st):
+    """/noticia-express sobre una plantilla aprobada: su detalle ya se garantizó al admitirla, así que los gates de calidad
+    solo avisan. Un express A MEDIDA (`a_medida` en video3d.json: lo pone `express.py evento --a-medida`; usuario,
+    2026-12-14) se construye en la corrida y pasa la vara de cualquier /video-3d."""
+    return (st or {}).get("modo") == "express" and not (st or {}).get("a_medida")
+
+
 def revisar_vida(g, MUNDOS, st):
     """C3D21 algo pasa en cada oración · C3D22 de cerca, personajes · C3D23 detalle por mundo (usuario, 2026-12-11) →
     (fallas, avisos). Sobre los datos del guion, nunca sobre píxeles."""
     fallas, avisos = [], []
     # express (una plantilla aprobada, sin constructor, una sola parada): solo avisa; lo arregla la plantilla
-    out = fallas if str((st or {}).get("fecha") or "") >= VIDA_DESDE and (st or {}).get("modo") != "express" else avisos
+    out = fallas if str((st or {}).get("fecha") or "") >= VIDA_DESDE and not express_de_plantilla(st) else avisos
     escenas = escenas_de(g)
     claves = claves_con_dice(g)
     mira = lambda k: json.dumps(k.get("mira"), sort_keys=True) if isinstance(k, dict) and k.get("mira") is not None else None
@@ -1776,7 +1783,7 @@ def revisar_senal(g, maqueta, st):
     fallas, avisos = [], []
     if not isinstance(maqueta, dict):
         return fallas, avisos
-    estricto = str((st or {}).get("fecha") or "") >= SENAL_DESDE and (st or {}).get("modo") != "express"
+    estricto = str((st or {}).get("fecha") or "") >= SENAL_DESDE and not express_de_plantilla(st)
     partes = M3.TR.partir(maqueta) if M3.TR.es_tramos(maqueta) else [({"mundo": None}, maqueta)]
     por_mundo = {}
     for info, sub in partes:
@@ -2826,7 +2833,7 @@ def imprimir_catalogo_modo(trabajo, st, modo, plan, usados, escalas):
               "tipo: `python3 scripts/video3d.py digesto %s --ficha <tipo> [<tipo>…]`." % ref)
         return
     nivel_de = (lambda c: plan) if isinstance(plan, str) else (lambda c: plan.get(c, plan.get("*", "nombre")))
-    if st.get("modo") == "express":   # NX8: en express no se agrega nada que la plantilla no traiga
+    if express_de_plantilla(st):   # NX8: con plantilla no se agrega nada que ella no traiga (a medida, el catálogo entero)
         nivel_de = lambda c: "nombre"   # noqa: E731
     mias = [e for e in M3.ESCALAS if e in (escalas or escalas_posibles(st))]
     print("\n## Vocabulario de la maqueta 3D (design/sets3d/vocabulario.json: %d entradas; aquí, lo del modo %s)\n" % (len(V), modo))
@@ -4123,7 +4130,7 @@ def cmd_entregar(a):
         escribir(os.path.join(destino, "evento.json"), ev)
         cortes = sorted(x["corte"] for x in NX.items(trabajo).values() if x.get("preliminar") and NX.hora(x.get("corte")))
         nx_extra = {"evento": {"tipo": ev.get("tipo"), "que": ev.get("que"), "cuando": ev.get("cuando"), "donde": (ev.get("donde") or {}).get("nombre"),
-                               "corte": cortes[-1] if cortes else None, "minutos": ev.get("minutos")}}
+                               "corte": cortes[-1] if cortes else None, "minutos": ev.get("minutos"), "a_medida": bool(ev.get("a_medida"))}}
     escribir(os.path.join(destino, "guion.json"), dict(g_ent, **{
         "tipo": "video3d", "id": "video3d-" + st["slug"], "slug": st["slug"], "tema": st["tema"], "fecha": fecha_entrega,
         "paleta": st["paleta"], "musica": st["musica"], "desde": st.get("desde"), "modo": st.get("modo"),
