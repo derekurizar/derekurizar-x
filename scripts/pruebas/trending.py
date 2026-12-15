@@ -612,8 +612,25 @@ def main():
         ok(HI.lineas_tendencia(trab) == Lx and HI.lineas_tendencia(base) == [], "historia.py (y explica.py por él) añade ese bloque a su digesto")
         cod, out = correr(base, mem, "top", "--n", "10")
         cod2, out2 = correr(base, mem, "excluir")
-        ok("Renuncia el ministro de Comunicaciones · en producción" in out and any(e.startswith("[en producción desde 2026-12-14]") for e in json.loads(out2)),
-           "una tendencia con expediente sale «en producción» en top y en excluir")
+        ok("En producción: «Renuncia el ministro de Comunicaciones» (" in out and "] Renuncia el ministro de Comunicaciones" not in out
+           and any(e.startswith("[en producción desde 2026-12-14]") for e in json.loads(out2)),
+           "una tendencia con expediente sale de las opciones a su renglón «En producción», y en excluir:\n%s" % out[-500:])
+        ok("Ya salieron de esta lista: «Xelajú jugará la final del Apertura 2026» → videos3d/2026-12-10-volcan-de-fuego-ceniza-antigua" in out and "] Xelajú jugará la final" not in out
+           and out.startswith("[trending] 2026-12-14 09:00 · 4 opción(es)"), "lo ya producido tampoco ocupa lugar: va en «Ya salieron de esta lista»:\n%s" % out[:300])
+        cod, outq = correr(base, mem, "pregunta")
+        Q = json.loads(outq)
+        ok(cod == 0 and Q["pregunta"]["header"] == "Producir" and len(Q["pregunta"]["options"]) == 4 and Q["pregunta"]["options"][-1]["label"] == "Ninguna por ahora"
+           and Q["pregunta"]["options"][0]["label"].endswith("(Recomendado)") and all(len(o["label"]) <= 60 for o in Q["pregunta"]["options"])
+           and not any("Xelajú" in o["label"] or "Renuncia" in o["label"] for o in Q["pregunta"]["options"]),
+           "pregunta: 3 opciones libres + «Ninguna por ahora», la recomendada primero y sin lo producido ni lo que está en producción: %s" % [o["label"] for o in Q["pregunta"]["options"]])
+        e1 = Q["arranque"]["1"]
+        ok(e1["skill"] in ("video-3d", "historia", "explica", "noticia-express-historia") and e1["args"].endswith(" tendencia:" + e1["id"]) and "puntos · " in Q["pregunta"]["options"][0]["description"]
+           and "listo en ≤" in Q["pregunta"]["options"][0]["description"] and "límite:" in Q["pregunta"]["options"][0]["description"],
+           "pregunta: cada etiqueta dice con qué skill y qué args arrancar (tendencia:<id>) y su descripción trae puntos, clase, comando y reloj: %s" % e1)
+        ok(TR.mismo_tema({"titulo": "Estado de sitio: llega a Escuintla y San Marcos", "que_pasa": "El Ejecutivo lo extiende a Escuintla, Ixchiguán y Tajumulco.", "formato": {"tema": "x"}},
+                         {"titulo": "Estado de sitio ampliado: qué hace el Congreso", "que_pasa": "El decreto que lo amplía a Escuintla y a Ixchiguán va al pleno.", "formato": {"tema": "y"}})
+           and not TR.mismo_tema({"titulo": "Mauricio Tapia sale de Antigua GFC", "que_pasa": "x", "formato": {}}, {"titulo": "Ricardo Falla gana el Premio Asturias", "que_pasa": "y", "formato": {}}),
+           "mismo_tema(): dos opciones que comparten dos nombres propios son el mismo tema")
         ok(correr(base, mem, "expediente", "no-existe")[0] == 1 and correr(base, mem, "expediente", "una-renuncia-de-hoy", "--trabajo", os.path.join(base, "no-hay"))[0] == 2,
            "expediente: un id que no existe sale 1 y una sesión que no existe sale 2")
         lig = lambda *a, **k: TR.ligar_pieza(*a, registro=regp, memoria=mem, **k)   # noqa: E731

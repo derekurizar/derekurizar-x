@@ -83,6 +83,10 @@ Guatemala y en 5 grupos de medios y nadie la propuso, y el reporte no decía qu�
   · `fuerza` (0–100): qué tan fuerte es la demanda (posición en X, tráfico de Google). SOLO DESEMPATA y se muestra: no
     entra en los 100 puntos (decisión del usuario, 2026-12-14: con dos videos producidos no hay datos para eso).
 
+Lista y pregunta limpias (v3, ola 3). Lo que ya se produjo o está en producción no ocupa lugar entre las opciones: va en
+dos renglones propios. Dos opciones que comparten dos nombres propios se dicen «mismo tema» (el express de hoy y la previa
+del voto). `pregunta` arma la parada «¿Cuál produzco ahora?» lista para AskUserQuestion, con qué skill y qué args arrancar.
+
 Gates de `importar`:
   TR1 esquema del candidato (y del registro, con --check)
   TR2 el hecho tiene ≤ HECHO_MAX_DIAS días o casa con una señal viva; si no, no es tendencia
@@ -125,6 +129,10 @@ Subcomandos:
                                   para el flujo que la produce; con --trabajo deja tendencia.json y tendencia.md en la
                                   sesión del video (los digestos del investigador los leen: lineas_expediente) y anota
                                   `en_produccion`. Las fuentes son PISTAS: el flujo las abre y las verifica igual.
+  pregunta [--n 3] [--fecha F]    la parada final lista para AskUserQuestion (JSON): las N de mayor puntuación que
+                                  siguen libres y no han vencido, la recomendada primero (la mejor que llega a tiempo),
+                                  «Ninguna por ahora», las demás en el texto de la pregunta, y `arranque`: por cada
+                                  etiqueta, {id, skill, args} para lanzar su flujo con tendencia:<id>
   calibrar                        puntuación frente a vistas por día de lo producido desde una tendencia
   tiempos                         el reloj hasta la entrega por formato (mediana, 1 de cada 4, si va bajando) y en qué se
                                   fue el de cada video salido de una tendencia (solo lectura)
@@ -1485,6 +1493,31 @@ def resumen(c, corrida_fecha):
             "en_canal": c.get("en_canal", []), "sigue": c.get("sigue"), "estado": "propuesta", "pieza": None, "nota": None, "fecha": corrida_fecha}
 
 
+def mismo_tema(a, b):
+    """Dos opciones hablan de lo mismo: comparten dos nombres propios (el express del estado de sitio y la previa del voto)."""
+    ta, tb = (a.get("titulo"), (a.get("formato") or {}).get("tema"), a.get("que_pasa")), (b.get("titulo"), (b.get("formato") or {}).get("tema"), b.get("que_pasa"))
+    return nombres_en_comun(nombres(*ta), palabras(" ".join(str(x or "") for x in ta)), nombres(*tb), palabras(" ".join(str(x or "") for x in tb))) >= 2
+
+
+def repartir(corrida):
+    """(hoy, viene, en_produccion, producidas): las opciones LIBRES (propuestas que nadie está produciendo) de hoy y de
+    lo que viene, y aparte lo que ya salió de esta lista."""
+    T = corrida.get("tendencias") or []
+    libres = [t for t in T if t["estado"] == "propuesta" and not t.get("en_produccion")]
+    return ([t for t in libres if t["frente"] != "viene"], [t for t in libres if t["frente"] == "viene"],
+            [t for t in T if t["estado"] == "propuesta" and t.get("en_produccion")], [t for t in T if t["estado"] == "producida"])
+
+
+def etiquetas(corrida, n):
+    """{id: etiqueta} de lo que se imprime: «1»…«N», «V1»…, «en producción», «ya producida»."""
+    hoy, viene, en_prod, hechas = repartir(corrida)
+    E = {t["id"]: str(i) for i, t in enumerate(hoy[:n], 1)}
+    E.update({t["id"]: "V%d" % i for i, t in enumerate(viene[:VIENE_TOP], 1)})
+    E.update({t["id"]: "en producción" for t in en_prod})
+    E.update({t["id"]: "ya producida" for t in hechas})
+    return E
+
+
 def imprimir(corrida, n, ahora, rel=None):
     L = ["[trending] %s %s%s · %d opción(es) · la puntuación ordena opciones, no predice vistas (python3 scripts/trending.py calibrar)" % (
         corrida["fecha"], corrida["hora"], " · PULSO (sin X ni TikTok; base: %s)" % corrida.get("base") if corrida.get("tipo") == "pulso" else "",
@@ -1494,7 +1527,8 @@ def imprimir(corrida, n, ahora, rel=None):
         L.append("  leído: Google Trends %s · %s titulares · X %s · TikTok %s · seguidores %s%s" % (
             fl.get("google_trends", "—"), fl.get("titulares", "—"), fl.get("x", "—"), fl.get("tiktok", "—"), fl.get("seguidores", "—"),
             " · feeds caídos: %s" % ", ".join(fl["feeds_caidos"]) if fl.get("feeds_caidos") else ""))
-    hoy, viene = [t for t in corrida["tendencias"] if t["frente"] != "viene"], [t for t in corrida["tendencias"] if t["frente"] == "viene"]
+    hoy, viene, en_prod, hechas = repartir(corrida)   # lo producido y lo que está en producción no ocupan lugar
+    E, por_id = etiquetas(corrida, n), {t["id"]: t for t in corrida["tendencias"]}
     L[0] = L[0].replace("· %d opción(es)" % min(n, len(corrida["tendencias"])), "· %d opción(es)%s" % (min(n, len(hoy)), " y %d que viene(n)" % min(VIENE_TOP, len(viene)) if viene else ""))
     cuenta = collections.Counter(t.get("clase") or clase_de(t, ahora) for t in hoy[:n])
     L.insert(1, "  de las %d: %s (noticia no es tendencia: en tendencia = la gente lo busca o lo habla)" % (
@@ -1508,7 +1542,7 @@ def imprimir(corrida, n, ahora, rel=None):
             t = dict(t, titulo="%s · pico %s (%s)" % (t["titulo"], a_las(momento(t["pico"]), ahora), "ya pasó" if falta <= 0 else "faltan %s" % dur(falta * 60)))
         L += ["", "%s. [%d] %s%s%s%s" % (i, t["viral"], t["titulo"], " · %s%s" % (t["vivo"], " (antes %d)" % t["viral_antes"] if t.get("viral_antes") not in (None, t["viral"]) else "")
                                          if t.get("vivo") else " · nuevo en el pulso" if corrida.get("tipo") == "pulso" else "",
-                                         " · sigue · día %d" % t["sigue"] if t.get("sigue") else "", " · en producción" if t["estado"] == "propuesta" and t.get("en_produccion") else "" if t["estado"] == "propuesta" else " · %s" % t["estado"]),
+                                         " · sigue · día %d" % t["sigue"] if t.get("sigue") else "", ""),
               "   comando: %s" % t["comando"],
               "   qué pasa: %s (%s)" % (t["que_pasa"], t["cuando"].replace("T", " ")),
               "   ángulo: %s" % t["angulo"],
@@ -1522,10 +1556,18 @@ def imprimir(corrida, n, ahora, rel=None):
             L.append("   reloj: %s" % lr)
         if t["avisos"]:
             L.append("   avisos: %s" % " · ".join(t["avisos"]))
+        pares = [(E[o], por_id[o]) for o in E if o != t["id"] and mismo_tema(t, por_id[o])]
+        if pares:
+            L.append("   mismo tema: %s" % " · ".join(("%s «%s»" % (e, o["titulo"][:50]) if e[0] in "V0123456789" else "%s: «%s»" % (e, o["titulo"][:50])) for e, o in pares))
         if t.get("en_canal"):
             L.append("   en tu canal: %s" % " · ".join("%s (%s) %s vistas" % (o["slug"], o["flujo"], format(o["vistas"], ",")) for o in t["en_canal"]))
         L.append("   fuentes: %s" % " · ".join("%s%s%s %s" % (x["medio"], " (%s)" % x["fecha"][:10] if x["fecha"] else "",
                                                              {True: " ✓ cita comprobada", False: " ✗ cita no encontrada"}.get(x.get("comprobada"), ""), x["url"]) for x in t["fuentes"][:3]))
+    if hechas:
+        L += ["", "Ya salieron de esta lista: %s" % " · ".join("«%s» → %s" % (t["titulo"][:60], t.get("pieza") or "producida") for t in hechas)]
+    if en_prod:
+        L += ["" if not hechas else None, "En producción: %s" % " · ".join("«%s» (%s)" % (t["titulo"][:60], (t["en_produccion"].get("trabajo") or "")) for t in en_prod)]
+        L = [x for x in L if x is not None]
     if corrida.get("ya_lo_tienes"):
         L += ["", "Ya lo tienes (hoy se habla de esto y ya lo produjiste: volver a subirlo toma 0 min de producción):"]
         L += ["  · %s → %s (%s, %s)%s%s%s" % (y["titulo"], y["slug"], y["flujo"], y["fecha"], " · %s vistas" % format(y["vistas"], ",") if y.get("vistas") else "",
@@ -1901,6 +1943,52 @@ def cmd_top(a):
     return 0
 
 
+def corto(titulo, palabras_max=5):
+    """El título en pocas palabras, para el botón de la pregunta."""
+    w = re.sub(r"[:;,.¿?¡!«»\"“”()]", " ", str(titulo or "")).split()
+    return " ".join(w[:palabras_max])
+
+
+def cmd_pregunta(a):
+    reg, ahora, rel = leer(a.registro, VACIO), ahora_de(a), relojes(a.memoria)
+    cs = [c for c in reg.get("corridas", []) if not a.fecha or c["fecha"] == a.fecha]
+    if not cs:
+        print("[trending] no hay corridas%s: corre /trending" % (" del %s" % a.fecha if a.fecha else ""), file=sys.stderr)
+        return 1
+    c = cs[-1]
+    hoy, viene, _, _ = repartir(c)
+
+    def ficha(t, etiqueta):
+        lr = linea_reloj(t, ahora, c, rel) or ""
+        if lr.startswith("venció"):
+            return None
+        aviso = next((x for x in t.get("avisos") or [] if x.startswith("⚠ sensible")), None) or next((x for x in t.get("avisos") or [] if x.startswith(("por confirmar", "respaldo en titulares"))), None)
+        llega = "✓" if "✓" in lr else "△" if "△" in lr else "✗" if "✗" in lr else ""
+        meta = (re.match(r"[^)]*\)", lr) or re.match(r"[^·]*", lr)).group(0).strip() if lr else ""   # «listo en ≤ … (mejor antes de: … · límite: …)»
+        desc = " · ".join(x for x in ("%d puntos" % t["viral"], CLASES[t.get("clase") or clase_de(t, ahora)].lower(), t["comando"], meta,
+                                      "✗ a este ritmo no llega" if llega == "✗" else "", aviso.split(":")[0] if aviso else "") if x)
+        cmd, _, tema = t["comando"].partition(" ")
+        return {"etiqueta": etiqueta, "id": t["id"], "titulo": t["titulo"], "viral": t["viral"], "llega": llega, "description": desc[:400],
+                "skill": cmd.lstrip("/"), "args": "%s tendencia:%s" % (tema, t["id"])}
+    fichas_ = [x for x in (ficha(t, str(i)) for i, t in enumerate(hoy, 1)) if x]
+    fv = [x for x in (ficha(t, "V%d" % i) for i, t in enumerate(viene[:VIENE_TOP], 1)) if x]
+    botones = fichas_[:a.n]
+    if not botones and not fv:
+        print(json.dumps({"corrida": c["id"], "pregunta": None, "nota": "no queda ninguna opción libre sin vencer: corre /trending o /trending pulso"}, ensure_ascii=False, indent=1))
+        return 0
+    rec = next((x for x in botones if x["llega"] == "✓"), botones[0] if botones else None)   # la recomendada: la mejor que llega a tiempo
+    botones = ([rec] + [x for x in botones if x is not rec]) if rec else []
+    otras = fichas_[a.n:a.n + 2] + fv[:2]
+    opciones = [{"label": "%s · %s%s" % (x["etiqueta"], corto(x["titulo"]), " (Recomendado)" if x is rec else ""), "description": x["description"]} for x in botones]
+    opciones.append({"label": "Ninguna por ahora", "description": "Termino aquí. La lista queda guardada: python3 scripts/trending.py top la vuelve a mostrar con el reloj al día."})
+    pregunta = "¿Cuál produzco ahora, de la corrida de /trending de las %s?" % c["hora"]
+    if otras:
+        pregunta += " También puedes escribir en Otro: %s." % "; ".join("«%s» (%s, %d puntos, %s)" % (x["etiqueta"], corto(x["titulo"], 7), x["viral"], "/" + x["skill"]) for x in otras)
+    print(json.dumps({"corrida": c["id"], "pregunta": {"question": pregunta, "header": "Producir", "multiSelect": False, "options": opciones},
+                      "arranque": {x["etiqueta"]: {"id": x["id"], "skill": x["skill"], "args": x["args"]} for x in botones + otras}}, ensure_ascii=False, indent=1))
+    return 0
+
+
 def cmd_marcar(a):
     reg = leer(a.registro, VACIO)
     hit = next(((c, t) for c, t in tendencias_previas(reg) if t["id"] == a.id), None)
@@ -2245,6 +2333,9 @@ def main():
     s = sub.add_parser("expediente", help="lo que /trending ya sabe de una tendencia, para el flujo que la produce")
     s.add_argument("id")
     s.add_argument("--trabajo", help="la sesión del video: deja ahí tendencia.json y tendencia.md y anota en_produccion")
+    s = sub.add_parser("pregunta", help="la parada «¿Cuál produzco ahora?» lista para AskUserQuestion (JSON)")
+    s.add_argument("--n", type=int, default=3, help="opciones con botón (1–3; la cuarta es «Ninguna por ahora»)")
+    s.add_argument("--fecha")
     sub.add_parser("calibrar", help="puntuación frente a vistas por día de lo producido")
     sub.add_parser("tiempos", help="el reloj hasta la entrega por formato y en qué se fue el de cada video salido de una tendencia")
     a = ap.parse_args()
@@ -2256,7 +2347,8 @@ def main():
         ap.print_usage()
         return 2
     return {"senales": cmd_senales, "excluir": cmd_excluir, "importar": cmd_importar, "top": cmd_top, "marcar": cmd_marcar, "calibrar": cmd_calibrar,
-            "tiempos": cmd_tiempos, "expediente": cmd_expediente, "pulso": cmd_pulso}[a.cmd](a)
+            "tiempos": cmd_tiempos, "expediente": cmd_expediente, "pulso": cmd_pulso,
+            "pregunta": cmd_pregunta}[a.cmd](a)
 
 
 if __name__ == "__main__":

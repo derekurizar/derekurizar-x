@@ -58,23 +58,23 @@ tras la lista pregunta cuál producir y arranca ese flujo. No escribe en la agen
      llega: ✓ △ ✗), los avisos (última hora, ⚠ sensible, «por confirmar», «tema saturado») y lo parecido en el canal
      con sus vistas;
    - **«Lo que viene»** (V1, V2…): lo que tiene fecha en los próximos días, con su pico, lo que falta y su reloj;
+   - «Ya salieron de esta lista» y «En producción» (lo que ya se produjo o se está produciendo no ocupa lugar entre las
+     opciones) y, en cada opción, «mismo tema» cuando otra comparte dos nombres propios;
    - «Ya lo tienes» (hoy se habla de eso y ya se produjo: volver a subirlo toma 0 min) y las descartadas con su motivo;
    - **«Tendencias que nadie cubrió»**: las señales fuertes sin opción, con el motivo de cada una (o «sin motivo»);
    - qué fuentes se leyeron y cuáles no, y cuánto tardó la corrida;
    - una línea: la puntuación ordena opciones, no predice vistas (`python3 scripts/trending.py calibrar`).
    Si una no le interesa: `python3 scripts/trending.py marcar <id> --estado descartada` (no vuelve en 14 días).
-8. **ELEGIR Y ARRANCAR.** Una llamada a AskUserQuestion (header «Producir»): «¿Cuál produzco ahora?».
-   - Opciones: las 3 de mayor puntuación cuyo reloj no diga «venció» y, de cuarta, «Ninguna por ahora». `label`: «N ·
-     <título corto>»; `description`: la puntuación, **su clase** (en tendencia · noticia, aún no tendencia · tema propio),
-     el comando, el «listo en ≤ …» de su reloj y su aviso más serio
-     (⚠ sensible, por confirmar, ✗ a este ritmo no llega). La cuarta y la quinta de la lista van con su número y su
-     título en el texto de la pregunta («… o escribe 4 o 5 en Otro»), igual que lo que viene («… o V1»). La recomendada
-     es la de mayor puntuación que llega (✓). **No cambies el formato por la prisa** (usuario, 2026-12-14): el reloj se dice y él decide.
+8. **ELEGIR Y ARRANCAR.** `python3 scripts/trending.py pregunta` imprime la parada ya armada (JSON): pasa su `pregunta`
+   **tal cual** a AskUserQuestion (una llamada). Trae las 3 de mayor puntuación que siguen libres y no han vencido (la
+   recomendada primero: la mejor que llega a tiempo), «Ninguna por ahora» y, en el texto, las demás (4, 5, V1…). Cada
+   opción dice puntuación, clase, comando, «listo en ≤ …» y su aviso más serio. **No cambies el formato por la prisa**
+   (usuario, 2026-12-14): el reloj se dice y él decide. Si `pregunta` es null no queda nada libre: dilo y termina.
    - «Ninguna por ahora»: termina ahí.
-   - Una elegida: invoca su comando con la herramienta Skill (`video-3d`, `relieve`, `historia`, `explica`,
-     `noticia-express` o `noticia-express-historia`) y los args «<el tema de su comando> tendencia:<id>». Ese flujo
-     corre `python3 scripts/trending.py expediente <id> --trabajo <TRABAJO>` tras su `preparar`
-     (`referencias/fragmentos/tendencia.md`) y la tendencia se marca sola al registrar la entrega.
+   - Una elegida (por su botón, o «4», «V1»… en Otro): busca su etiqueta en `arranque` e invoca la herramienta Skill con
+     su `skill` y sus `args` (ya llevan `tendencia:<id>`). Ese flujo corre `python3 scripts/trending.py expediente <id>
+     --trabajo <TRABAJO>` tras su `preparar` (`referencias/fragmentos/tendencia.md`) y la tendencia se marca sola al
+     registrar la entrega.
    - Lo que dicte en «Otro» (otro formato para esa tendencia, otro ángulo, dos a la vez) es su pedido: síguelo.
 
 ## Modo pulso (`/trending pulso`)

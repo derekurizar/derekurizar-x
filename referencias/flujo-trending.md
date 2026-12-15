@@ -279,7 +279,12 @@ producida --pieza <ruta de la entrega>`; si una opción no interesa: `marcar <id
 
 - **La parada.** Tras el reporte, AskUserQuestion «¿Cuál produzco ahora?»: las 3 de mayor puntuación que no han
   vencido y «Ninguna por ahora»; la cuarta y la quinta se escriben en «Otro». Con la elegida, la sesión corre su
-  comando con `tendencia:<id>`.
+  comando con `tendencia:<id>`. Desde la v3 la arma el script: `python3 scripts/trending.py pregunta` imprime el JSON
+  de AskUserQuestion (la recomendada primero: la mejor que llega a tiempo) y `arranque`, que dice por cada etiqueta
+  con qué skill y qué args lanzar el flujo.
+- **La lista, limpia** (v3). Lo que ya se produjo y lo que está en producción no ocupan lugar entre las opciones: van
+  en «Ya salieron de esta lista» y «En producción». Dos opciones que comparten dos nombres propios se marcan «mismo
+  tema» (el express del estado de sitio y la previa del voto en el Congreso): son dos ángulos, no dos temas.
 - **El expediente** (`python3 scripts/trending.py expediente <id> [--trabajo <TRABAJO>]`): qué pasa y cuándo, el ángulo,
   las fuentes con su cita, los avisos y el reloj. Con `--trabajo` deja `tendencia.json` y `tendencia.md` en la sesión
   del video y anota la tendencia «en producción» (sale así en `top` y en `excluir`).
