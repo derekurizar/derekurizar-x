@@ -159,8 +159,8 @@ video:** nunca un resumen de varias noticias (decisión «sin noticieros»).
 | `relieve` → `/relieve` | un indicador por departamento o por municipio | `idea_visual` |
 | `historia` → `/historia` | una persona, un equipo o un caso con cara y arco | `protagonista` y `foto_url` |
 | `explica` → `/explica` | una regla o un proceso que la noticia da por sabido | — |
-| `express` → `/noticia-express` | un hecho de ≤ 48 h cuyo `tipo` (`sismo`, `ley`, `crimen`, `desastre`) tiene plantilla 3D admitida (`express.py plantillas`; hoy un sismo y una alerta de seguridad oficial) | `tipo` con plantilla; si no, pasa a `express_historia` |
-| `express_historia` → `/noticia-express-historia` | cualquier otro hecho de ≤ 48 h | el hecho de ≤ 48 h |
+| `express` → `/noticia-express` | un hecho de ≤ 48 h en el que el lugar o el mecanismo se entienden mejor viéndolos. Con plantilla 3D admitida de su `tipo` (`express.py plantillas`; hoy un sismo y una alerta de seguridad oficial) sale en ≈ 45 min; sin ella va **a medida** (se construye en la corrida, a lo más 3 mundos; usuario, 2026-12-14), con su aviso y su propio reloj | sin plantilla del `tipo`, `idea_visual`; si falta, pasa a `express_historia` |
+| `express_historia` → `/noticia-express-historia` | un hecho de ≤ 48 h que se cuenta con personas, papeles y decisiones | el hecho de ≤ 48 h |
 
 ## 5. Puntuación de viralidad (0–100)
 
@@ -203,7 +203,7 @@ opción dice su reloj y el usuario decide.
 - **Cuánto toma hoy un formato** (`relojes()`): el reloj real hasta la entrega (`minutos_pieza` de
   `memoria/costos.json`, una vez por pieza), mediana y «1 de cada 4, más de…» de las **últimas 10 piezas** medidas; un
   `/video-3d` normal, un `/relieve` y un express 3D se miden aparte (el `modo` de `memoria/videos3d.json`). Con menos de
-  3 medidas, el estimado de `agenda.py` (un express, 45 min). Son minutos de reloj, con las esperas, no de trabajo activo.
+  3 medidas, el estimado de `agenda.py` (un express, 45 min). Un **express a medida** (sin plantilla) tiene su reloj aparte (`reloj_a_medida`): los express a medida ya medidos; mientras no haya 3, los videos 3D de ≤ 60 s que también se construyeron (hoy, 1 h 26); y si tampoco, 90 min. Son minutos de reloj, con las esperas, no de trabajo activo.
 - **Dos marcas por opción**, redondeadas a 30 min hacia abajo:
   - **límite** = la hora de la corrida + `vida_h` (o el `pico` si cae después): pasado eso ya no vale como tendencia;
   - **mejor antes de** = el primer tercio de esa vida (o el `pico`, si es futuro y cae antes).

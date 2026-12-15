@@ -137,9 +137,13 @@ video es **la previa** (qué se juega, cómo funciona, qué mirar), para que est
    - `relieve`: un indicador por departamento o municipio → `idea_visual`.
    - `historia`: una persona, un equipo o un caso con cara y arco → `protagonista` y `foto_url` (una foto candidata).
    - `explica`: una regla o un proceso que la noticia da por sabido.
-   - `express`: un hecho de ≤ 48 h cuyo `tipo` (`sismo`, `ley`, `crimen` o `desastre`) tiene plantilla 3D admitida; hoy
-     solo un sismo y una alerta de seguridad oficial (`crimen`). Sin plantilla, el script lo pasa a `express_historia`.
-   - `express_historia`: cualquier otro hecho de ≤ 48 h.
+   - `express`: un hecho de ≤ 48 h en el que **el lugar o el mecanismo se entienden mejor viéndolos** (un volcán, una
+     crecida, un derrumbe, una obra, una ruta). Lleva su `tipo` (`sismo`, `ley`, `crimen`, `desastre`, `justicia`,
+     `politica`, `accidente`, `servicio`, `otro`) y su **`idea_visual`** (qué se ve). Con plantilla admitida de su tipo
+     (hoy un sismo y una alerta de seguridad oficial, `crimen`) sale en ≈ 45 min; sin ella el script lo marca **a medida**
+     (se construye en la corrida, ≈ 90 min; usuario, 2026-12-14). Sin `idea_visual`, el script lo pasa a `express_historia`.
+   - `express_historia`: un hecho de ≤ 48 h que se cuenta con personas, papeles y decisiones (una renuncia, un fallo, una
+     captura), no con un lugar ni un mecanismo.
    `formato.tema` es el texto que se le pasa al comando (`/video-3d <tema>`), corto y sin cifras.
 6. **No propongas** lo que trae `<dir>/excluir.txt`: `[<flujo> <fecha>]` ya se produjo, `[producida]` y `[descartada]` no
    vuelven, `[propuesta]` solo si sigue viva o trae algo nuevo, y `[saturado en el feed]` resta puntos.

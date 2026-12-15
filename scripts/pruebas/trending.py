@@ -326,8 +326,8 @@ def main():
         ok(D.get("la-historia-sin-foto", "").startswith("TR6") and D.get("un-express-viejo", "").startswith("TR6"), "TR6: historia sin foto y express con un hecho de 5 días")
         ok(D.get("sin-razones-escritas", "").startswith("TR1") and D.get("un-hecho-de-noviembre", "").startswith("TR2"), "TR1 (sin razones) y TR2 (hecho viejo sin señal)")
         r = T["una-renuncia-de-hoy"]
-        ok(r["formato"]["flujo"] == "express_historia" and r["comando"].startswith("/noticia-express-historia ") and any("sin plantilla admitida" in x for x in r["avisos"]),
-           "TR6: un express sin plantilla admitida para su tipo pasa a /noticia-express-historia")
+        ok(r["formato"]["flujo"] == "express_historia" and r["comando"].startswith("/noticia-express-historia ") and any("sin plantilla" in x and "sin idea_visual" in x for x in r["avisos"])
+           and "a_medida" not in r["formato"], "TR6: un express sin plantilla de su tipo y SIN idea_visual (no se sabe qué se ve) pasa a /noticia-express-historia: %s" % r["avisos"])
         ok(r["partes"]["ventana"] == 4, "ventana: 12 h de vida frente a 45 min de un express = 16 veces → 4: %s" % r["partes"])
         ok(r["reloj"] == {"mejor_antes": "2026-12-14T13:00", "limite": "2026-12-14T21:00", "minutos": 45, "p75": None, "n": 0, "origen": "estimado"} and a["reloj"]["minutos"] == 85
            and "   reloj: listo en ≤ 4 h (mejor antes de: 13:00 · límite: 21:00) · un /noticia-express-historia te toma hoy ~45 min (estimado) → si arrancas ya sale ~09:45 ✓" in out,
@@ -502,6 +502,46 @@ def main():
            and Dv.get("viene-como-express", "").startswith("TR6 lo que viene no es un express"), "lo que viene: sin pico (TR1), con el pico a un mes (TR2) y como express (TR6) se descartan: %s" % Dv)
         ok([x.strftime("%d %H:%M") for x in TR.marcas({"frente": "viene", "vida_h": 12, "pico": "2026-12-15T09:00"}, TR.momento("2026-12-14T09:00"))] == ["14 17:00", "15 09:00"],
            "lo que viene con el pico a un día: lo mejor es el primer tercio de lo que falta")
+        # /noticia-express A MEDIDA (usuario, 2026-12-14): sin plantilla de su tipo y con idea_visual, el express se queda en 3D
+        bm = os.path.join(base, "medida")
+        dm = os.path.join(bm, "2026-12-14-090000")
+        shutil.copytree(d, dm)
+        vis = "la cámara baja por la ladera y se ven las cabañas junto al cráter"
+        with open(os.path.join(dm, "tendencias_enfoque.json"), "w", encoding="utf-8") as fh:
+            json.dump({"frente": "enfoque", "tendencias": [
+                cand("cabanas-del-volcan", "Un estudio pide retirar las cabañas del volcán", vida_h=12,
+                     formato={"flujo": "express", "tema": "el estudio que pide retirar las cabañas del volcán", "tipo": "politica", "idea_visual": vis, "a_medida": False}),
+                cand("temblor-de-la-manana", "El temblor de esta mañana en la costa sur", vida_h=12,
+                     formato={"flujo": "express", "tema": "el temblor de esta mañana", "tipo": "sismo", "idea_visual": vis, "a_medida": True})]}, fh, ensure_ascii=False)
+        cod, out = correr(bm, mem, "importar", dm)
+        Tm = {t["id"]: t for t in json.load(open(os.path.join(bm, "trending.json"), encoding="utf-8"))["corridas"][-1]["tendencias"]}
+        cb, tb = Tm.get("cabanas-del-volcan", {}), Tm.get("temblor-de-la-manana", {})
+        ok(cod == 0 and cb.get("formato", {}).get("flujo") == "express" and cb["formato"].get("a_medida") is True and cb["comando"].startswith("/noticia-express ")
+           and any("express a medida" in x and "«politica»" in x for x in cb["avisos"]),
+           "TR6 a medida: un express sin plantilla de su tipo y con idea_visual se queda en /noticia-express, marcado a medida: %s · %s" % (cb.get("formato"), cb.get("avisos")))
+        ok(cb["reloj"]["minutos"] == TR.EXPRESS_MEDIDA_MIN == 90 and cb["reloj"]["origen"] == "estimado" and cb["partes"]["ventana"] == 3 and tb["partes"]["ventana"] == 4
+           and "un /noticia-express a medida te toma hoy ~1 h 30 (estimado)" in (TR.linea_reloj(cb, TR.momento(AHORA)) or "")
+           and "un /noticia-express te toma hoy ~45 min (estimado)" in (TR.linea_reloj(tb, TR.momento(AHORA)) or ""),
+           "a medida: su reloj es el de construir (90 min estimados; 12 h de vida = 8 veces → ventana 3), no los 45 de una plantilla (16 veces → 4): %s %s" % (cb.get("reloj"), cb.get("partes")))
+        ok(tb.get("formato", {}).get("flujo") == "express" and "a_medida" not in tb["formato"] and tb["reloj"]["minutos"] == 45 and not any("a medida" in x for x in tb["avisos"]),
+           "con plantilla admitida de su tipo, el express sigue igual (45 min) y `a_medida` no lo decide el explorador: %s" % tb.get("formato"))
+        v3m = [{"id": "video3d-m%d" % i, "modo": m, "duracion_s": dur_s, "evento": ev} for i, (m, dur_s, ev) in enumerate(
+            [(None, 52, None), ("pueblo", 55, None), (None, 58, None), ("express", 50, {"tipo": "sismo"}), (None, 95, None)], 1)]
+        memm = os.path.join(base, "memoria_medida")
+        os.makedirs(memm)
+        json.dump({"videos3d": v3m}, open(os.path.join(memm, "videos3d.json"), "w", encoding="utf-8"))
+        json.dump({"costos": [{"pieza": "video3d-m%d" % i, "flujo": "video3d", "fecha": "2026-12-0%d" % i, "minutos_pieza": m} for i, m in enumerate([80, 100, 90, 35, 300], 1)]},
+                  open(os.path.join(memm, "costos.json"), "w", encoding="utf-8"))
+        rm = TR.reloj_a_medida(memm)
+        ok(rm == {"min": 90, "p75": 100, "n": 3, "origen": "los últimos 3 videos 3D de ≤ 60 s"},
+           "reloj a medida: sin express a medida medidos, sale de los 3D de ≤ 60 s que se construyeron (ni el express de plantilla ni el de 95 s): %s" % rm)
+        for x, m in zip(v3m[:3], (70, 75, 72)):
+            x.update(modo="express", evento={"tipo": "politica", "a_medida": True})
+        json.dump({"videos3d": v3m}, open(os.path.join(memm, "videos3d.json"), "w", encoding="utf-8"))
+        json.dump({"costos": [{"pieza": "video3d-m%d" % i, "flujo": "video3d", "fecha": "2026-12-0%d" % i, "minutos_pieza": m} for i, m in enumerate([70, 75, 72, 35, 300], 1)]},
+                  open(os.path.join(memm, "costos.json"), "w", encoding="utf-8"))
+        rm = TR.reloj_a_medida(memm)
+        ok(rm["min"] == 72 and rm["origen"] == "los últimos 3 a medida", "reloj a medida: con 3 express a medida medidos, manda su mediana: %s" % rm)
         dv2 = os.path.join(bv, "2026-12-16-083000")
         os.makedirs(dv2)
         with open(os.path.join(dv2, "tendencias_viene.json"), "w", encoding="utf-8") as fh:

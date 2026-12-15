@@ -63,7 +63,7 @@
   paleta, musica, duracion_s, creditos_voz, estado, frases}; el mismo slug reemplaza (conserva «publicado»).
 --express-historia <express-historia/<fecha>-<slug>> [--estado listo|incompleto] [--dry-run]
   memoria/express_historia.json → express_historia[] {id (= express-<slug>), slug, tema, fecha, ruta, modo (= express: un
-  extra en /agenda), evento {tipo, que, cuando, donde, corte, minutos}, paleta, musica, duracion_s, creditos_voz, estado,
+  extra en /agenda), evento {tipo, que, cuando, donde, corte, minutos, a_medida?}, paleta, musica, duracion_s, creditos_voz, estado,
   frases}; el mismo slug reemplaza (conserva «publicado»). Una maqueta (fixture) no se registra.
 --video3d <videos3d/<fecha>-<slug>> [--estado listo|incompleto] [--dry-run]
   memoria/videos3d.json → videos3d[] {id (= video3d-<slug>), slug, tema, fecha, ruta, estilo, motor, set, idea_visual,
@@ -873,6 +873,8 @@ def registrar_video3d(d, estado, dry_run=False):
         reg["modo"] = g["modo"]
     if g.get("modo") == "express" and isinstance(g.get("evento"), dict):   # /noticia-express: qué pasó, cuándo y hasta qué hora valen los datos
         reg["evento"] = {k: g["evento"].get(k) for k in ("tipo", "que", "cuando", "donde", "corte", "minutos")}
+        if g["evento"].get("a_medida"):   # sin plantilla, construido en la corrida: su reloj se mide aparte (trending.reloj_a_medida)
+            reg["evento"]["a_medida"] = True
     if isinstance(g.get("serie"), dict):   # una parte de una serie 3D (2 o 3 partes): {slug, parte, de, titulo}
         reg["serie"] = {k: g["serie"].get(k) for k in ("slug", "parte", "de", "titulo")}
     ms = leer(VIDEOS3D, obligatorio=False) or json.loads(json.dumps(VACIO_VIDEOS3D))

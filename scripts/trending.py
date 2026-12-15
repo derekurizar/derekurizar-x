@@ -106,8 +106,9 @@ Gates de `importar`:
       aviso) o algo descartado en DIAS_DESCARTADO días;
       lo propuesto en los últimos DIAS_SIGUE días que sigue vivo sale como «sigue · día N»
   TR6 el formato cumple lo suyo: historia con protagonista y foto_url; video3d con idea_visual y criterio; relieve con
-      idea_visual; express solo con un tipo (sismo|ley|crimen|desastre) que tenga plantilla admitida en
-      design/sets3d/express/ (si no, pasa a express_historia); express* solo con el hecho de ≤ EXPRESS_MAX_H horas
+      idea_visual; express con plantilla admitida de su tipo en design/sets3d/express/ o, sin ella, A MEDIDA (usuario,
+      2026-12-14: se construye en la corrida; pide idea_visual y lleva su propio reloj; sin idea_visual pasa a
+      express_historia); express* solo con el hecho de ≤ EXPRESS_MAX_H horas
 
 El reloj de cada opción (decisión del usuario, 2026-12-14: «menciona en cuánto tiempo debería estar listo para que sí
 funcione»; el formato no se cambia por la prisa): «límite» = corrida + vida_h (o el pico si cae después) y «mejor antes
@@ -210,6 +211,12 @@ FLUJOS = {"video3d": ("/video-3d", "video3d"), "relieve": ("/relieve", "video3d"
 # pieza en memoria/videos3d.json; «video3d» a secas = sin modo)
 RELOJ_DE = {"video3d": "video3d", "relieve": "video3d:relieve", "historia": "historia", "explica": "explica", "express": "video3d:express",
             "express_historia": "express_historia"}
+# /noticia-express A MEDIDA (sin plantilla del tipo; usuario, 2026-12-14): no es otro flujo (el comando es el mismo), pero
+# su reloj sí es otro: se diseña y se construye en la corrida. Sale de los express a medida ya medidos; mientras no haya
+# RELOJ_MIN_N, de los videos 3D de ≤ EXPRESS_MEDIDA_S segundos que también se construyeron; y si tampoco, del estimado
+RELOJ_MEDIDA = "express_medida"
+EXPRESS_MEDIDA_MIN = 90
+EXPRESS_MEDIDA_S = 60
 RELOJ_MIN_N = 3         # piezas medidas para creerle a la mediana del reloj; con menos, el estimado
 RELOJ_ULTIMAS = 10      # «te toma hoy» sale de las últimas N piezas medidas (el tiempo de producción va cambiando)
 EXPRESS_MIN = 45        # minutos de un express (estimado fijo: agenda.py no los mide)
@@ -1306,6 +1313,28 @@ def cuartil_alto(vals):
     return v[min(len(v) - 1, int(len(v) * 0.75))]
 
 
+def clave_reloj(c):
+    """La clave de relojes() de una opción: su flujo, salvo un express A MEDIDA, que tiene el suyo (RELOJ_MEDIDA)."""
+    f = c["formato"]
+    return RELOJ_MEDIDA if f.get("flujo") == "express" and f.get("a_medida") else f["flujo"]
+
+
+def reloj_a_medida(memdir, por=None):
+    """El reloj de un /noticia-express a medida → {"min", "p75", "n", "origen"}, como los de relojes()."""
+    v3 = {x.get("id"): x for x in (leer(os.path.join(memdir, "videos3d.json"), {}) or {}).get("videos3d", [])}
+    por = por if por is not None else relojes_por_clave(memdir)
+    todas = sorted(x for k, v in por.items() if k == "video3d" or k.startswith("video3d:") for x in v)
+    a_medida = lambda pz: bool(((v3.get(pz) or {}).get("evento") or {}).get("a_medida"))   # noqa: E731
+    corto = lambda pz: 0 < float((v3.get(pz) or {}).get("duracion_s") or 0) <= EXPRESS_MEDIDA_S   # noqa: E731
+    propios = [m for _, m, pz in todas if a_medida(pz)][-RELOJ_ULTIMAS:]
+    # un express DE PLANTILLA no cuenta: no diseña ni construye (su reloj es el de «express»)
+    cortos = [m for _, m, pz in todas if corto(pz) and ((v3.get(pz) or {}).get("modo") != "express" or a_medida(pz))][-RELOJ_ULTIMAS:]
+    for vals, origen in ((propios, "los últimos %d a medida"), (cortos, "los últimos %%d videos 3D de ≤ %d s" % EXPRESS_MEDIDA_S)):
+        if len(vals) >= RELOJ_MIN_N:
+            return {"min": int(round(mediana(vals))), "p75": int(round(cuartil_alto(vals))), "n": len(vals), "origen": origen % len(vals)}
+    return {"min": EXPRESS_MEDIDA_MIN, "p75": None, "n": len(propios), "origen": "estimado" + (", %d medido(s)" % len(propios) if propios else "")}
+
+
 def relojes(memdir, med=None):
     """{flujo de FLUJOS: {"min", "p75", "n", "origen"}}: cuánto pasa de verdad hasta la entrega. Con ≥ RELOJ_MIN_N piezas
     medidas, la mediana y el cuartil alto del reloj de las últimas RELOJ_ULTIMAS; con menos, el estimado de agenda.py (o
@@ -1320,13 +1349,14 @@ def relojes(memdir, med=None):
         else:
             fijo = (med.get(formato) or {}).get("minutos", (EXPRESS_MIN, ""))[0] if formato else EXPRESS_MIN
             out[flujo] = {"min": int(fijo), "p75": None, "n": len(vals), "origen": "estimado" + (", %d medido(s)" % len(vals) if vals else "")}
+    out[RELOJ_MEDIDA] = reloj_a_medida(memdir, por)
     return out
 
 
 def ventana(c, rel, corrida=None):
     """Cuántas veces cabe la producción en la vida de la tendencia: vida_h, o lo que falta para el límite si hay pico."""
     vida_min = horas_entre(corrida, marcas_crudas(c, corrida)[1]) * 60.0 if corrida and c.get("pico") else c["vida_h"] * 60.0
-    veces = vida_min / max(1, rel[c["formato"]["flujo"]]["min"])
+    veces = vida_min / max(1, rel[clave_reloj(c)]["min"])
     return next((p for n, p in VENTANA if veces >= n), 1)
 
 
@@ -1385,14 +1415,14 @@ def linea_reloj(t, ahora, corrida=None, rel=None):
     r = t.get("reloj") or {}
     if not r and corrida and rel:
         mejor, limite = marcas_de(t, corrida)
-        x = rel[t["formato"]["flujo"]]
+        x = rel[clave_reloj(t)]
         r = {"mejor_antes": mejor.strftime("%Y-%m-%dT%H:%M"), "limite": limite.strftime("%Y-%m-%dT%H:%M"), "minutos": x["min"], "p75": x["p75"], "origen": x["origen"]} if mejor else {}
     mejor, limite = momento(r.get("mejor_antes")), momento(r.get("limite"))
     if not mejor or not limite or not isinstance(r.get("minutos"), int):
         return None
     if ahora >= limite:
         return "venció (%s): ya no vale como tendencia" % a_las(limite, ahora)
-    cmd, toma = FLUJOS[t["formato"]["flujo"]][0], r["minutos"]
+    cmd, toma = FLUJOS[t["formato"]["flujo"]][0] + (" a medida" if clave_reloj(t) == RELOJ_MEDIDA else ""), r["minutos"]
     sale = ahora + datetime.timedelta(minutes=toma)
     ritmo = "un %s te toma hoy ~%s (%s%s)" % (cmd, dur(toma), "1 de cada 4, más de %s; " % dur(r["p75"]) if r.get("p75") else "", r.get("origen") or "estimado")
     if ahora < mejor:
@@ -1449,7 +1479,7 @@ def puntuar(c, S, rel, sat, ahora, TF=None):
         avisos.append("tema saturado en tu feed (%s: %s) · −%d" % (", ".join(saturado), ", ".join(sorted(set(sat[saturado[0]]))[:3]), PENA_SATURADO))
     avisos += c.get("_avisos", []) + ["señal quitada: %s" % q for q in quitadas]
     mejor, limite = marcas(c, ahora)
-    r = rel[c["formato"]["flujo"]]
+    r = rel[clave_reloj(c)]
     c.update({"senales": buenas, "partes": partes, "viral": total(partes, saturado), "donde": donde, "avisos": avisos, "saturado": bool(saturado),
               "cobertura": {k: cov[k] for k in ("n", "grupos", "dominios")} if cov else None,
               "reloj": {"mejor_antes": mejor.strftime("%Y-%m-%dT%H:%M"), "limite": limite.strftime("%Y-%m-%dT%H:%M"), "minutos": r["min"], "p75": r["p75"],
@@ -1491,9 +1521,16 @@ def gates(c, ahora, S, producidos, reg, express_ok):
             return "TR5 ya producida desde una tendencia (%s)" % (t.get("pieza") or corrida["fecha"]), None
         if igual and t["estado"] == "descartada" and dias <= DIAS_DESCARTADO:
             return "TR5 la descartaste el %s%s" % (corrida["fecha"], ": %s" % t["nota"] if t.get("nota") else ""), None
+    f.pop("a_medida", None)   # lo decide el código, no el explorador
     if f["flujo"] == "express" and str(f.get("tipo") or "") not in express_ok:
-        c.setdefault("_cambios", []).append("express sin plantilla admitida para «%s» → /noticia-express-historia" % (f.get("tipo") or "sin tipo"))
-        f["flujo"] = "express_historia"
+        # sin plantilla admitida de su tipo, el express 3D se construye A MEDIDA (usuario, 2026-12-14: la plantilla es un
+        # atajo, no un requisito). Lo único que pide de más es saber qué se ve; sin eso, el hecho se cuenta en 2D
+        if len(str(f.get("idea_visual") or "").strip()) >= 15:
+            f["a_medida"] = True
+            c.setdefault("_cambios", []).append("express a medida: sin plantilla de «%s», el mundo se construye en la corrida (≤ 3 mundos)" % (f.get("tipo") or "sin tipo"))
+        else:
+            c.setdefault("_cambios", []).append("express sin plantilla de «%s» y sin idea_visual (qué se ve) → /noticia-express-historia" % (f.get("tipo") or "sin tipo"))
+            f["flujo"] = "express_historia"
     if f["flujo"].startswith("express") and edad_h > EXPRESS_MAX_H:
         return "TR6 %s con un hecho de hace %d h (máximo %d): proponlo como video3d o historia" % (f["flujo"], edad_h, EXPRESS_MAX_H), None
     if f["flujo"] == "historia" and not (str(f.get("protagonista") or "").strip() and re.match(r"https?://", str(f.get("foto_url") or ""))):
@@ -1556,7 +1593,7 @@ def resumen(c, corrida_fecha):
     f = c["formato"]
     return {"id": c["id"], "titulo": c["titulo"].strip(), "frente": c["frente"], "que_pasa": c["que_pasa"].strip(), "cuando": c["cuando"],
             "angulo": c["angulo"].strip(), "gancho": c["gancho"].strip(),
-            "formato": {k: f[k] for k in ("flujo", "tema", "razon", "idea_visual", "criterio", "protagonista", "foto_url", "tipo") if f.get(k)},
+            "formato": {k: f[k] for k in ("flujo", "tema", "razon", "idea_visual", "criterio", "protagonista", "foto_url", "tipo", "a_medida") if f.get(k)},
             "comando": comando_de(c), "viral": c["viral"], "partes": c["partes"], "razones": {k: str(c["razones"][k])[:160] for k in DEL_EXPLORADOR},
             "donde": c["donde"], "clase": c.get("clase"), "avisos": c["avisos"] + c.get("_cambios", []), "senales": c["senales"], "vida_h": c["vida_h"],
             "pico": c.get("pico") or None, "reloj": c["reloj"], "cobertura": c.get("cobertura"), "respaldos": c.get("respaldos") or [],
@@ -1828,7 +1865,7 @@ def arrastrar(reg, actuales, ahora, S, TF, rel, cid, d=None, paginas=None, compr
             continue
         tv, donde, cov, (fz, fz_txt) = tendencia_de_registro(t, S, TF)
         t = json.loads(json.dumps(t))   # una copia: lo que se anote aquí no toca la corrida de antes
-        partes, saturado, r = dict(t["partes"]), t["viral"] != total(t["partes"], False), rel[t["formato"]["flujo"]]
+        partes, saturado, r = dict(t["partes"]), t["viral"] != total(t["partes"], False), rel[clave_reloj(t)]
         if comprobar and d:   # sus citas también se buscan en la página (una vez: quedan anotadas en la fuente)
             comprobar_fuentes([t], d, paginas)
         partes["verificable"], t["respaldos"] = verificable_con_respaldo(t, ahora, TF)
@@ -1949,7 +1986,7 @@ def cmd_pulso(a):
                 partes["tendencia"], vivo = min(5, partes["tendencia"] + 1), "sube (%d grupos de medios)" % grupos
         else:
             vivo = "sin titulares nuevos"
-        r = rel[t["formato"]["flujo"]]
+        r = rel[clave_reloj(t)]
         veces = max(0.0, horas_entre(ahora, limite)) * 60.0 / max(1, r["min"])
         partes["ventana"] = next((p for n, p in VENTANA if veces >= n), 1)
         o = dict(t, partes=partes, viral=total(partes, antes_sat), viral_antes=t["viral"], vivo=vivo, clase=t.get("clase") or clase_de(t, t0),
@@ -2409,6 +2446,8 @@ def cmd_tiempos(a):
             linea += " · últimos 5: %s frente a %s de los 5 anteriores (%s)" % (
                 dur(ult), dur(prev), "igual" if abs(cambio) < 10 else "%s %d %%" % ("bajando" if cambio < 0 else "subiendo", abs(round(cambio))))
         print(linea)
+    r = rel[RELOJ_MEDIDA]   # el express sin plantilla: mismo comando, otro reloj (se diseña y se construye en la corrida)
+    print("  %-26s %s · %s" % ("/noticia-express a medida", "mediana %s · 1 de cada 4, más de %s" % (dur(r["min"]), dur(r["p75"])) if r["p75"] else "~%s" % dur(r["min"]), r["origen"]))
     reg, inv = leer(a.registro, VACIO), AG.inventario(a.memoria)
     por_ruta = {str(x["ruta"]).rstrip("/"): x for x in inv if x.get("ruta")}
     filas, vistos = [], set()
