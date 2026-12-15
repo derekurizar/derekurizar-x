@@ -363,6 +363,7 @@ def digesto(trabajo):
           % (", ".join(rec_g.get("familias") or []) or "ninguna", ", ".join(rec_c.get("tipos") or []) or "—",
              ", ".join(x for x in rec_c.get("formas") or [] if x not in VD.FORMAS_SIN_ROTAR) or "ninguna",
              ", ".join(rec_c.get("mecanismos") or []) or "ninguno"),
+          *VD.lineas_aperturas(rec_g, ("en_guatemala",)),
           "", "## Plantilla de guion.json", "```json",
           json.dumps({"contexto_superior": "<tema · fecha>", "aviso": "Preliminar · datos a las HH:MM", "corte_dice": "<la frase de la voz con la hora>",
                       "escenas": [
@@ -402,13 +403,15 @@ def aplicar_extension(trabajo):
         return
     orig = VD.registrar_flujo(
         FLUJO,
-        ajustes={"NARRACION_VIDEO": False, "CIERRE_ANTES_S": 0.0, "GANCHO_ORACION_S": GANCHO_ORACION_S},
+        ajustes={"NARRACION_VIDEO": False, "CIERRE_ANTES_S": 0.0, "GANCHO_ORACION_S": GANCHO_ORACION_S,
+                 "APERTURAS_PIDE": ("en_guatemala",)},   # R16: ≤ 60 s y una sola parada: la pregunta abierta es opcional
         # sin el hueco estimado de V9 tampoco en el golpe: en la mesa el ritmo se mide sobre el plano (MV1, MV2)
         tipos=TIPOS_PROPIOS, caracteres=CARACTERES, sin_hueco=TIPOS_PROPIOS + ("golpe",),
         constructores={"foto": HI.t_foto, "cita": HI.t_cita},
         transicion_de={"foto": "tarjeta", "cita": "texto"},
         no_aplica_real=(de_video_que_no_aplica,),   # sin promesa: P5 tampoco se mide sobre la voz real
-        reemplazos={"validar_estructura": estructura, "reglas_gancho": reglas_gancho})
+        reemplazos={"validar_estructura": estructura, "reglas_gancho": reglas_gancho,
+                    "respaldo_respuesta": lambda trabajo, st, cifras: None})   # R18: aquí solo la forma (los hechos los mide XH2)
     ORIGINALES.update(estructura=orig["validar_estructura"], reglas=orig["reglas_gancho"])
 
 

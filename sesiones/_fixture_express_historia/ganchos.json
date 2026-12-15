@@ -34,7 +34,7 @@
    "pantalla": "Todavía no manda",
    "linea": "la nueva Junta Directiva del Congreso",
    "verbo": "eligió",
-   "texto": "El pleno del Congreso de Guatemala eligió este martes una directiva que todavía no manda.",
+   "texto": "En Guatemala, el pleno del Congreso eligió este martes una directiva que todavía no manda.",
    "hechos": [
     "nx-h01"
    ],
@@ -51,7 +51,7 @@
    "pantalla": "Junta Directiva nueva",
    "linea": "el Congreso votó este martes",
    "verbo": "votó",
-   "texto": "A su nueva Junta Directiva, el Congreso de Guatemala la votó este martes.",
+   "texto": "Así votó el Congreso de Guatemala este martes a su nueva Junta Directiva.",
    "hechos": [
     "nx-h01"
    ],

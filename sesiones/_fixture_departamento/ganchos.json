@@ -34,8 +34,8 @@
    },
    "pantalla": "Pobreza 56% → 73.8%",
    "linea": "de pobreza: país y Huehuetenango",
-   "verbo": "tiene",
-   "texto": "El país tiene 56% de pobreza. Huehue, 73.8.",
+   "verbo": "va",
+   "texto": "Así va la pobreza: el país, 56%. Huehue, 73.8.",
    "promesa_sugerida": "¿En qué le va mejor que al país?",
    "forma_sugerida": "pregunta",
    "por_que": "Contraste con las dos cifras."
@@ -68,11 +68,12 @@
    },
    "pantalla": "Pobre y tranquilo",
    "linea": "Huehuetenango y Guatemala",
-   "verbo": "tiene",
-   "texto": "Huehue, pobre y tranquilo, tiene 6.1 homicidios. Guatemala, 16.1.",
+   "verbo": "es",
+   "texto": "En Guatemala, Huehue es pobre y tranquilo. Homicidios: 6.1 y 16.1.",
    "promesa_sugerida": "¿Qué lo hace distinto?",
    "forma_sugerida": "pregunta",
    "por_que": "Paradoja pobreza y violencia."
   }
- ]
+ ],
+ "sin_pregunta": "la maqueta solo trae cifras de comparación: ningún porqué verificado que contestar"
 }

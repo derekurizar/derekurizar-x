@@ -135,7 +135,7 @@ forma = G["promesa"]["forma"]
 otra = next(x for x in VD.PROMESA_FORMAS if x != forma)
 for n in os.listdir(MEM):
     os.remove(os.path.join(MEM, n))
-ok(VD.promesas_recientes("v") == [] and VD.ganchos_recientes("v") == {"familias": [], "visuales": []}
+ok(VD.promesas_recientes("v") == [] and VD.ganchos_recientes("v") == {"familias": [], "visuales": [], "aperturas": []}
    and VD.cierres_recientes("v") == {"tipos": [], "formas": [], "mecanismos": []}, "rotación: sin registros no bloquea nada")
 ok(not [x for x in VD.validar_promesa(G, {"slug": "v"}, []) if x.startswith("P3")], "P3: sin registros, la promesa del fixture pasa")
 # solo un video viejo de /video: como antes de la ola 1, nada lo bloquea
@@ -157,7 +157,7 @@ ok(not [x for x in VD.validar_promesa(G, {"slug": "v", "promesas_recientes": []}
 # R9: la familia de la parte de serie y la del video viejo bloquean (últimas 2 piezas); el visual de una historia o de una
 # parte de serie (siempre la foto) no bloquea el de la pieza siguiente; una parte sin entregar no cuenta
 gr = VD.ganchos_recientes("v")
-ok(gr == {"familias": ["tu", "misterio"], "visuales": []}, "R9: ganchos recientes del feed: %s" % gr)
+ok(gr == {"familias": ["tu", "misterio"], "visuales": [], "aperturas": []}, "R9: ganchos recientes del feed: %s" % gr)   # aperturas (R17, 2026-12-15): estos registros de juguete no guardan la voz del gancho
 ok(VD.ganchos_recientes("v", 1, 0)["familias"] == ["misterio"], "R9: la ventana de cada flujo (1 familia, sin visual)")
 cr = VD.cierres_recientes("v")
 ok(cr == {"tipos": ["pregunta"], "formas": ["pendiente", "puente"], "mecanismos": []}, "F7: cierres recientes del feed: %s" % cr)
@@ -183,7 +183,7 @@ ok(VD.promesas_recientes("v") == [otra, forma], "P3: las piezas sin promesa no o
 ok([x["slug"] for x in VD.piezas_feed("t")] == ["a", "s-parte-1", "c"] and [x["slug"] for x in VD.piezas_feed(excluir_serie="s")] == ["a", "c", "t"],
    "feed: excluir la pieza propia y una serie entera")
 # cada flujo lee el mismo feed: /historia (familias, sin visual), /explica (familia y visual), /congreso, /sabias (F7)
-ok(HI.recientes("v")[0] == {"familias": ["ruptura"], "visuales": []} and HI.recientes("v")[1]["mecanismos"] == ["espera"], "historia.recientes: %s" % (HI.recientes("v"),))
+ok(HI.recientes("v")[0] == {"familias": ["ruptura"], "visuales": [], "aperturas": []} and HI.recientes("v")[1]["mecanismos"] == ["espera"], "historia.recientes: %s" % (HI.recientes("v"),))
 ok(EX.recientes("v")[1]["formas"] == ["consecuencia"], "explica.recientes: %s" % (EX.recientes("v"),))
 ok(CG.recientes("v")[1][1]["tipos"] == ["remate"], "congreso.recientes: %s" % (CG.recientes("v"),))
 # una parte de serie se arma con la rotación de ESE momento: el feed sin su serie + sus partes anteriores (del TRABAJO)
@@ -199,7 +199,7 @@ ok(rot["ganchos_recientes"]["familias"] == ["misterio", "contraste"] and rot["ci
 ok(SE.rotacion_parte(S, 1, "s-parte-1")["promesas_recientes"] == [otra], "serie: la parte 1 ve el feed sin su propia serie: %s" % SE.rotacion_parte(S, 1, "s-parte-1"))
 VD.MEMORIA_DIR = MEMORIA_REAL
 ok(all(x in VD.PROMESA_FORMAS + ("anuncio",) for x in VD.promesas_recientes("__ninguno__", 50)), "P3: formas desconocidas en los registros reales")
-ok(isinstance(VD.piezas_feed(), list) and all(set(x["frases"]) == set(VD.CAMPOS_ROTACION) for x in VD.piezas_feed()), "feed: los registros reales no se leen")
+ok(isinstance(VD.piezas_feed(), list) and all(set(x["frases"]) == set(VD.CAMPOS_ROTACION) | {"apertura_gancho"} for x in VD.piezas_feed()), "feed: los registros reales no se leen")
 
 # ---------- 4 y 5. la maqueta de /historia: quién eligió, y la escena toma ----------
 T = os.path.join(TMP, "historia")

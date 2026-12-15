@@ -862,7 +862,8 @@ def digesto(trabajo):
                "- `contexto_superior` (≤ 40): «<nombre corto> · Congreso». `caption`: tiktok, instagram, facebook y shorts.",
                "", "## Rotación",
                "- Ganchos recientes: %s · cierres: %s" % (", ".join(st["ganchos_recientes"].get("familias") or []) or "—",
-                                                        ", ".join(st["cierres_recientes"].get("formas") or []) or "—"),
+                                                        ", ".join(st["cierres_recientes"].get("formas") or []) or "—")] + \
+        VD.lineas_aperturas(st["ganchos_recientes"], ("en_guatemala",)) + [
                "", "## Plantilla de guion.json", "```json",
                json.dumps({"contexto_superior": "<Ley …> · Congreso", "escenas": [
                    {"tipo": "gancho", "familia": "paradoja", "visual": "foto", "visual_datos": {"foto": "<id>"}, "mini": "decisiva",
@@ -903,13 +904,15 @@ def aplicar_extension(trabajo):
         return
     orig = VD.registrar_flujo(
         "congreso",
-        ajustes={"NARRACION_VIDEO": False, "CIERRE_ANTES_S": 0.0},
+        ajustes={"NARRACION_VIDEO": False, "CIERRE_ANTES_S": 0.0,
+                 "APERTURAS_PIDE": ("en_guatemala",)},   # R16: menos de un minuto y una sola parada: la pregunta abierta es opcional
         tipos=TIPOS_PROPIOS, caracteres=CARACTERES, sin_hueco=TIPOS_PROPIOS,
         transiciones={"portal": "fade"},
         constructores={"gancho": t_gancho, "hemiciclo": t_hemiciclo, "foto": HI.t_foto, "cita": HI.t_cita},
         transicion_de={"hemiciclo": "portal", "foto": "tarjeta", "cita": "texto"},
         no_aplica_real=(de_video_que_no_aplica,),   # sin promesa: P5 tampoco se mide sobre la voz real
-        reemplazos={"validar_estructura": estructura, "reglas_gancho": reglas_gancho})
+        reemplazos={"validar_estructura": estructura, "reglas_gancho": reglas_gancho,
+                    "respaldo_respuesta": lambda trabajo, st, cifras: None})   # R18: aquí solo la forma (los hechos los mide CG)
     ORIGINALES.update(estructura=orig["validar_estructura"], reglas=orig["reglas_gancho"])
 
 

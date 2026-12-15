@@ -24,10 +24,10 @@
     "foto": "cas-f01",
     "etiqueta": "Guatemala · 2010"
    },
-   "pantalla": "Q85,000 de multa",
-   "linea": "La multa de La Espiga",
+   "pantalla": "Multa a La Espiga",
+   "linea": "La Espiga pagó una multa",
    "verbo": "pagó",
-   "texto": "La Espiga pagó Q85,000 de multa.",
+   "texto": "En Guatemala, La Espiga pagó una multa.",
    "promesa_sugerida": "Nadie en Xela imaginaba que el golpe vendría de adentro.",
    "por_que": "paradoja: crecer y terminar pagando una multa; la foto de los sacos a sangre",
    "forma_sugerida": "presagio"
@@ -40,13 +40,17 @@
     "foto": "ori-f01",
     "etiqueta": "Quetzaltenango · 1952"
    },
-   "pantalla": "Marta Pérez",
-   "linea": "Encendió el horno de La Espiga",
+   "pantalla": "Horno de La Espiga",
+   "linea": "¿Quién lo encendió?",
    "verbo": "encendió",
-   "texto": "Marta Pérez encendió el horno de La Espiga en Guatemala.",
+   "texto": "¿Quién encendió el horno de La Espiga en Guatemala?",
    "promesa_sugerida": "Todo lo que la familia tenía estaba en ese horno.",
    "por_que": "personaje: una persona y un objeto concreto",
-   "forma_sugerida": "apuesta"
+   "forma_sugerida": "apuesta",
+   "respuesta": {
+    "dato": "ori-h01",
+    "texto": "Marta Pérez abrió La Espiga en Quetzaltenango con un horno de leña."
+   }
   },
   {
    "id": "g4",

@@ -558,6 +558,50 @@ def verificados(trabajo):
     return out
 
 
+def respaldo_respuesta(trabajo):
+    """R18: lo que puede contestar la pregunta abierta de un gancho 3D → {id: estado}: las cifras de base/datos.json y los
+    hechos y cifras de los verificacion_*.json, cada uno con su estado (uno de parte, `en_disputa` o de `una_fuente` no
+    sostiene un gancho: VD.RESPUESTA_NO_SOSTIENE)."""
+    out = {i: (c.get("veredicto") or "verificada") for i, c in cifras_ok(trabajo)[1].items()}
+    try:
+        nombres = sorted(n for n in os.listdir(trabajo) if n.startswith("verificacion") and n.endswith(".json"))
+    except OSError:
+        nombres = []
+    for n in nombres:
+        try:
+            d = leer(os.path.join(trabajo, n))
+        except (OSError, ValueError):
+            continue
+        for h in (d.get("hechos") or []) + (d.get("cifras") or []):
+            if isinstance(h, dict) and h.get("id"):
+                de_parte = h.get("tipo_hecho") if h.get("tipo_hecho") in VD.RESPUESTA_NO_SOSTIENE else None
+                out.setdefault(h["id"], de_parte or h.get("estado") or h.get("veredicto") or "confirmado")
+    return out
+
+
+# R16–R18, la apertura de la voz (referencias/ganchos.md §2b): es otra cosa que la familia 3D, que es el EVENTO del segundo
+# cero. Las sagas cuya primera frase es el formato («Si Guatemala fuera un pueblo de cien…», el condicional de un
+# «¿qué pasaría si…?») no rotan la apertura; una noticia express, de una sola parada, no pide la pregunta abierta
+def apertura_fija(st, trabajo):
+    return (st or {}).get("modo") in VD.MODOS_3D_APERTURA_FIJA or es_hipotesis(trabajo)
+
+
+def aperturas_pide(st):
+    return ("en_guatemala",) if (st or {}).get("modo") == "express" else VD.APERTURAS_PIDE
+
+
+def candidatos_apertura(cands):
+    """Los candidatos de ganchos.json de /video-3d con la forma que mide VD.reglas_apertura: la pantalla es el titular."""
+    return [{"id": c.get("id"), "familia": c.get("familia"), "texto": (c.get("escena") or {}).get("texto"),
+             "pantalla": ((c.get("escena") or {}).get("titular") or {}).get("texto"), "linea": "", "respuesta": c.get("respuesta")}
+            for c in cands or [] if isinstance(c, dict)]
+
+
+def aperturas_feed(st):
+    """Cómo abrió la voz en las últimas piezas del feed (R17); una maqueta de prueba no rota."""
+    return [] if (st or {}).get("fixture") else VD.aperturas_recientes((st or {}).get("slug"))
+
+
 def disputas_ok(trabajo):
     """{id: hecho} de los verificacion_*.json en estado en_disputa con ≥ 2 fuentes distintas: la DISPUTA es el hecho
     verificado (dos fuentes que no coinciden); solo así la voz puede decir que algo está en disputa (m504, m524)."""
@@ -1642,6 +1686,18 @@ def revisar_guion(g, st, trabajo):
     if fam and fam in familias_recientes(st):
         avisos.append("G3D2 el gancho es de la familia «%s», la de uno de los últimos %d videos 3D: no se repite (elige otro "
                       "candidato, salvo que el usuario haya elegido este a sabiendas)" % (fam, ROTACION_GANCHOS))
+    # R17 (aviso) y R18: cómo abre la voz. Una pregunta abierta en el gancho se paga: pista en la escena 2 y la respuesta
+    # entera en el último tercio (usuario, 2026-12-15)
+    e1 = next((e for e in escenas if e.get("tipo") == "gancho"), escenas[0] if escenas else {})
+    ap1 = VD.AP.apertura_de(VD.sin_pausas(e1.get("texto") or ""))
+    if ap1 and not apertura_fija(st, trabajo):
+        rep_ap = VD.AP.repite(ap1, aperturas_feed(st))
+        if rep_ap:
+            avisos.append("R17 el gancho abre con %s: %s en el feed (aviso: el usuario elige)" % (VD.AP.ROTULO.get(ap1), rep_ap))
+    if VD.AP.pregunta_abierta(VD.sin_pausas(e1.get("texto") or "")) and VD.aperturas_rigen(st) and len(escenas) > 2:
+        fallas += VD.reglas_respuesta((g.get("gancho") or {}).get("respuesta") if isinstance(g.get("gancho"), dict) else None,
+                                      [e.get("texto") or "" for e in escenas],
+                                      (g.get("promesa") or {}).get("forma") if isinstance(g.get("promesa"), dict) else None)
 
     # C3D9 (V4) duración. Con la voz ya grabada mide la voz real de cada escena (lo que `tiempos` medirá) y estima solo las
     # que todavía no tienen voz: el estimado se pasa ≈ 3–4 % y rechazaba un recorte que con la voz real cabe (2026-12-08)
@@ -2711,13 +2767,13 @@ CUANDO_CORTO = 10                    # palabras de «para qué sirve» en la lí
 DIGESTO_PLAN = {
     "direccion": {"estilos": "todo", "lugares": "resumen", "hechos": True, "rendimiento": (),
                   "catalogo": {"objeto": "corta", "*": "cuando"}, "reglas": ("mapa", "sonido")},
-    "ganchos": {"estilos": "linea", "lugares": "principales", "hechos": True, "rendimiento": ("familia", "visual"),
+    "ganchos": {"estilos": "linea", "lugares": "principales", "hechos": True, "rendimiento": ("familia", "visual", "apertura"),
                 "catalogo": {"evento": "corta", "*": "nombre"}, "reglas": ()},
     "guion": {"estilos": "linea", "lugares": "usados", "hechos": False, "rendimiento": ("cierre", "duracion"),
               "catalogo": {"evento": "corta", "anotacion": "corta", "*": "nombre"}, "reglas": ("mapa", "caption", "sonido")},
     "cierres": {"estilos": None, "lugares": None, "hechos": False, "rendimiento": ("cierre",), "catalogo": None, "reglas": ()},
     "correccion": {"estilos": "linea", "lugares": None, "hechos": False, "rendimiento": (), "catalogo": "nombre", "reglas": ("mapa", "caption")},
-    "critico": {"estilos": "linea", "lugares": None, "hechos": True, "rendimiento": ("familia", "visual", "cierre", "duracion"),
+    "critico": {"estilos": "linea", "lugares": None, "hechos": True, "rendimiento": ("familia", "visual", "apertura", "cierre", "duracion"),
                 "catalogo": "critico", "reglas": ("sonido",)},
 }
 SESION_CON_TIPOS = ("direccion.json", "ganchos.json", "guion.json", "plantilla.json")
@@ -3132,6 +3188,12 @@ def cmd_digesto(a):
         print("\n## Rotación del gancho\n\n- Familias bloqueadas (las de los últimos %d videos 3D; `ganchos --check` y `guion --check` avisan "
               "si se repiten): %s" % (ROTACION_GANCHOS, ", ".join("`%s`" % f for f in dict.fromkeys(bloqueadas)) or
                                      ("ninguna (prueba: sin rotación)" if st.get("fixture") else "ninguna")))
+        if apertura_fija(st, trabajo):
+            print("- La apertura de la voz la fija el formato de esta saga (no rota: R16–R17 no aplican).")
+        else:
+            print("\n".join(VD.lineas_aperturas({"aperturas": aperturas_feed(st)}, aperturas_pide(st), bool(st.get("fixture")))))
+            print("- La apertura es de la VOZ y no depende de la familia 3D (el evento del segundo cero): cualquier evento puede abrir con "
+                  "«En Guatemala, …», con una pregunta o con el lugar. El titular de un gancho-pregunta es la pregunta (termina en «?»).")
     # lo medido con /analyze-improve: las familias y visuales son las de los demás flujos (referencia: qué retiene en esta
     # cuenta); las de los ganchos 3D aparecerán aquí cuando haya videos 3D publicados y medidos
     if P:   # m585: de lo medido, los cortes de este modo; del catálogo, lo que este paso usa; y solo sus recordatorios
@@ -3575,10 +3637,21 @@ def cmd_ganchos(a):
                     return {k: narr(v) for k, v in o.items()}
                 return [narr(v) for v in o] if isinstance(o, list) else o
             g["narracion"] = narr(g["narracion"])
+        previa = g.get("gancho") if isinstance(g.get("gancho"), dict) else {}
         g["gancho"] = {"id": c["id"], "familia": c.get("familia"), "elegido_por": a.por}
+        ia = VD.reglas_apertura(candidatos_apertura([c]), aperturas_feed(st), pide=())[2].get(c["id"]) or {}
+        if ia.get("abierta") and isinstance(c.get("respuesta"), dict):   # R18: lo que el video tiene que pagar
+            r_prev = previa.get("respuesta") if previa.get("id") == c["id"] and isinstance(previa.get("respuesta"), dict) else {}
+            g["gancho"]["respuesta"] = {**{k: r_prev[k] for k in ("pista_en", "pago_en") if k in r_prev},
+                                        **{k: c["respuesta"][k] for k in ("dato", "texto") if k in c["respuesta"]}}
         g["escenas"] = [esc] + [e for e in g.get("escenas") or [] if e.get("n") != 1 and e.get("tipo") != "gancho"]
         escribir(rg, g)
         print("gancho %s → escena 1 de %s" % (c["id"], rel(rg)))
+        if g["gancho"].get("respuesta"):
+            print("→ el gancho abre una pregunta: el guion la paga (gancho.respuesta: pista_en = %d, pago_en en el último tercio; R18)"
+                  % VD.RESPUESTA_PISTA_EN)
+        if ia.get("repite") and not apertura_fija(st, trabajo):
+            print("AVISO R17 el gancho elegido abre con %s: %s en el feed" % (VD.AP.ROTULO.get(ia["apertura"]), ia["repite"]))
         if c.get("familia") in bloqueadas:
             print("AVISO G3D2 el gancho elegido es de la familia «%s», la de uno de los últimos %d videos 3D: no se repite"
                   % (c["familia"], ROTACION_GANCHOS))
@@ -3592,6 +3665,19 @@ def cmd_ganchos(a):
     fam = [c.get("familia") for c in cands]
     if len(set(fam)) < min(len(fam), 4):
         fallas.append("G3D1 los candidatos son de familias distintas (hoy: %s)" % ", ".join(map(str, fam)))
+    # R16–R18 la apertura de la voz: las opciones abren distinto, la pregunta abierta lleva su respuesta verificada y lo
+    # que repetiría en el feed se avisa (nunca tumba el gate: el usuario elige). Lo empezado antes conserva sus reglas
+    fija = apertura_fija(st, trabajo)
+    f_ap, av_ap, info_ap = VD.reglas_apertura(candidatos_apertura(cands), [] if fija else aperturas_feed(st), respaldo_respuesta(trabajo),
+                                              G.get("sin_pregunta"), () if fija else aperturas_pide(st))
+    if VD.aperturas_rigen(st):
+        fallas += [x for x in f_ap if not (fija and x.startswith("R16"))]
+    for c in cands:
+        ia = info_ap.get(c.get("id")) or {}
+        print("%-3s %-11s abre: %s%s · «%s»" % (c.get("id"), c.get("familia"), VD.AP.ROTULO.get(ia.get("apertura"), "—"),
+                                             " (REPITE: %s)" % ia["repite"] if ia.get("repite") else "", (c.get("escena") or {}).get("texto") or ""))
+    for x in av_ap:
+        print("AVISO %s" % x)
     rc = 0
     for c in cands:
         g = {"estilo": G.get("estilo"), "idea_visual": G.get("idea_visual"), "protagonista": G.get("protagonista"),

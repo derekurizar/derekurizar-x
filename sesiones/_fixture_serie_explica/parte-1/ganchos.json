@@ -48,7 +48,7 @@
    },
    "pantalla": "Ahorro: 77 de 100",
    "linea": "de tu ahorro, que nunca pusiste",
-   "texto": "Tu ahorro: 77 de cada 100 no los pusiste. Así terminan 30 años.",
+   "texto": "Mira tu ahorro: 77 de cada 100 no los pusiste. Así terminan 30 años.",
    "verbo": "pusiste",
    "promesa_sugerida": "Esos quetzales extra también corren en tu contra.",
    "por_que": "el espectador es el protagonista y la escala humana se lee en figuras",
@@ -59,13 +59,17 @@
    "familia": "resultado",
    "visual": "cifra",
    "pantalla": "Ahorro ×17",
-   "linea": "Sin poner un quetzal más",
+   "linea": "¿Por qué se multiplica?",
    "calculo": "ej-c14/ej-c24",
-   "texto": "Un ahorro de 1,000 quetzales se multiplica por 17. Solo hay que esperar 30 años.",
+   "texto": "¿Por qué un ahorro en quetzales se multiplica por 17? Bastan 30 años.",
    "verbo": "multiplica",
    "promesa_sugerida": "Ese motor tiene otra cara, y casi nadie la ve.",
    "por_que": "el final primero: el factor sorprende y se lee en un segundo",
-   "forma_sugerida": "secreto"
+   "forma_sugerida": "secreto",
+   "respuesta": {
+    "dato": "con-a01",
+    "texto": "El interés compuesto se calcula sobre el capital más los intereses ya ganados."
+   }
   }
  ]
 }

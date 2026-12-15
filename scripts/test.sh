@@ -1039,7 +1039,7 @@ paso "video gate: hueco de más de 6 s sin cifra → V9 ritmo" video_neg "sin ev
 paso "video gate: la voz del gancho no dice lo que está en pantalla → V9" video_neg "la voz no dice «diesel»" 'G["escenas"][0]["texto"] = G["escenas"][0]["texto"].replace("galón de diésel", "galón")'
 paso "video gate: gancho sin «verbo» → V9" video_neg "V9 escena 1 (gancho): falta «verbo»" 'del G["escenas"][0]["verbo"]'
 paso "video gate: voz del gancho que lee el titular sin verbo → V9" video_neg "no lleva el verbo «costaba»" 'G["escenas"][0]["texto"] = G["escenas"][0]["texto"].replace("Tu galón de diésel costaba 26 quetzales.", "Tu galón de diésel, 26 quetzales.")'
-paso "video gate: la voz del gancho abre con contexto → R3" video_neg "R3 la voz abre con contexto" 'G["escenas"][0]["texto"] = "En Guatemala, tu galón de diésel costaba 26 quetzales. En septiembre, 46.1."'
+paso "video gate: la voz del gancho abre con contexto (la institución; «En Guatemala, …» ya no lo es: 2026-12-15) → R3" video_neg "R3 la voz abre con contexto" 'G["escenas"][0]["texto"] = "Según el Ministerio, tu galón de diésel costaba 26 quetzales. En septiembre, 46.1."'
 paso "video gate: «hoy» con un dato sin periodo del año → R7" video_neg "R7 «Hoy»" 'G["escenas"][0]["texto"] = G["escenas"][0]["texto"].replace("Guatemala pagó", "Hoy, Guatemala paga")'
 paso "video gate: «Guatemala» ni en el gancho ni en la primera oración de T1 → R6" video_neg "R6 «Guatemala» no se dice" 'G["escenas"][0]["texto"] = "Tu galón de diésel costaba 26 quetzales. En septiembre pagaste 46.1."'
 paso "video gate: el visual muestra un número que nadie dice → R4" video_neg "R4 el visual llenado muestra 102" 'G["escenas"][0]["visual_datos"]["total"] = "pre-c01"'
@@ -1066,7 +1066,7 @@ PY
 }
 paso "ganchos: familias repetidas → G" ganchos_neg "G familias repetidas" 'C["g2"]["familia"] = "tu"'
 paso "ganchos: tres candidatos → G" ganchos_neg "G 3 candidatos" 'G["candidatos"] = G["candidatos"][:3]'
-paso "ganchos: menos de 2 con visual → G" ganchos_neg "G al menos 2 candidatos con un visual" 'for k in ("g1", "g4", "g5"): C[k]["visual"] = "cifra"; C[k].pop("visual_datos")'
+paso "ganchos: menos de 2 con visual → G" ganchos_neg "G al menos 2 candidatos con un visual" 'for k in ("g1", "g4", "g5"): C[k]["visual"] = "cifra"; C[k].pop("visual_datos", None)'
 paso "ganchos: pregunta sin respuesta en el gancho → R8" ganchos_neg "g3: R8 la pregunta se contesta" 'C["g3"]["texto"] = "¿Cuánto subió el diésel en Guatemala desde enero? Te va a sorprender."'
 paso "ganchos: figuras cuyo calculo no da «K de cada N» → visual" ganchos_neg "no respalda «3 de cada 4»" 'C["g2"].update(familia="escala", visual="figuras", visual_datos={"de_cada": [3, 4], "etiqueta": "x", "calculo": "pre-c02/pre-c03*100"})'
 paso "ganchos: lugar fuera de los 22 departamentos → visual" ganchos_neg "no es uno de los 22 departamentos" 'C["g2"].update(familia="lugar", visual="lugar", visual_datos={"depto": "Narnia", "etiqueta": "x"})'
@@ -2673,6 +2673,7 @@ paso "métricas · vínculo con evidencia y caption.md, AN7 por plataforma, dime
 paso "retención a 10 s: AN15, rendimiento --por escena2, P5 avisa antes y C3D24 solo avisa (m860)" python3 scripts/pruebas/retencion_10s.py
 paso "la prueba A/B de la cola del cierre: la variante que toca, los tiempos de la mesa, la cola del 3D y rendimiento --por cola (m861)" python3 scripts/pruebas/cola_cierre_ab.py
 paso "F11 (2026-12-15): lo que se lee en el cierre es lo que se oye: la frase final es la última oración de la voz y las conclusiones, recortes de ella en orden; C3D8 en 3D y la fecha de corte" python3 scripts/pruebas/cierre_dicho.py
+paso "la apertura del gancho (2026-12-15): el clasificador contra ganchos reales, R3 sin el veto a «En Guatemala» y R14 tras el prefijo, R16 las opciones abren distinto, R17 solo avisa, R18 la pregunta abierta con respuesta, pista y pago, los formatos fijos, la fecha de corte y rendimiento --por apertura" python3 scripts/pruebas/aperturas.py
 paso "mejoras de la mesa 2026-11-20 (m391–m452): cita con sello, oclusión del sello, retrato en YT15/MV3, MV13 sin romper MV8, sonidos por datos, ejemplos, minitiendas, foco" python3 scripts/pruebas/mesa_mejoras.py
 paso "plano del 16:9 (m447–m451): cifra sin respaldo verificado, planos de respaldo, hojas viejas, x/y de una sola pieza" python3 scripts/pruebas/youtube_plano.py
 paso "cierre de mejoras 2026-11-20: calendario del mismo mes (m428) y MV26, la cita con audio real se ve como grabación (m421)" python3 scripts/pruebas/mejoras_cierre_2026_11_20.py

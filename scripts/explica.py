@@ -699,6 +699,17 @@ def explicacion_de(trabajo):
     return leer(ruta)
 
 
+def respaldo_respuesta(trabajo, st, cifras):
+    """R18: lo que puede contestar la pregunta abierta de un gancho del explicador → {id: estado}: las afirmaciones
+    verificadas (cómo funciona el tema), las cifras reales y los ejemplos calculados (ej-cNN) de explicacion.json."""
+    X = E_ACTUAL or {}
+    out = {i: (c.get("veredicto") or c.get("estado") or "confirmado") for i, c in (cifras or {}).items()}
+    for x in (X.get("afirmaciones") or []) + (X.get("cifras") or []):
+        if isinstance(x, dict) and x.get("id"):
+            out[x["id"]] = x.get("estado") or x.get("veredicto") or "confirmado"
+    return out
+
+
 # ---------- extensión de video.py: escena cuenta, estructura del explicador, ganchos con «quetzales» ----------
 def aplicar_extension(trabajo):
     """Enchufa en video.py lo propio de /explica (una vez por proceso): el tipo cuenta con su voz, sus tiempos y su
@@ -715,12 +726,15 @@ def aplicar_extension(trabajo):
         "explica",
         ajustes={"NARRACION_VIDEO": False,   # la narración la revisa revisar_narracion (E9), con los topes de /explica
                  "FAMILIAS": FAMILIAS, "VISUALES": VISUALES, "ROTACION_FAMILIAS": ROTACION_FAMILIAS,
-                 "RE_GUATEMALA": re.compile(r"\bguatemal\w*|\bchap[ií]n\w*|\bquetzal\w*", re.I)},
+                 "RE_GUATEMALA": re.compile(r"\bguatemal\w*|\bchap[ií]n\w*|\bquetzal\w*", re.I),
+                 # R16: el explicador pide la pregunta abierta (su acto 1 ES la pregunta) y no «En Guatemala, …»: su ancla es la
+                 # moneda y «en Guatemala» nunca va junto a un número de ejemplo (E4)
+                 "APERTURAS_PIDE": ("pregunta",)},
         tipos=TIPOS_PROPIOS, caracteres={**CARACTERES, **CARACTERES_VIDEO_EN_EXPLICA}, sin_hueco=TIPOS_PROPIOS,
         visuales_de=VISUALES_DE,
         constructores={"cuenta": t_cuenta}, transicion_de={"cuenta": "texto"},
         post_constructores=(post_explica,),
-        reemplazos={"validar_estructura": estructura})
+        reemplazos={"validar_estructura": estructura, "respaldo_respuesta": respaldo_respuesta})
     ORIGINALES.update(estructura=orig["validar_estructura"])
 
 
@@ -1480,8 +1494,11 @@ def cmd_digesto(a):
                       "«supón») y la pantalla lleva el chip «Ejemplo» sola. Nunca «en Guatemala» junto a un número de ejemplo.",
                       "- «Guatemala» o «quetzales» en la voz o la pantalla del gancho (R6).",
                       "- Bloqueadas por rotación: familias %s · visual %s" % (", ".join(rec_g.get("familias") or []) or "ninguna",
-                                                                           ", ".join(rec_g.get("visuales") or []) or "ninguno"),
-                      "", "## Rendimiento real (TikTok, YouTube; /analyze-improve)"] + VD.lineas_rendimiento_real()
+                                                                           ", ".join(rec_g.get("visuales") or []) or "ninguno")] + \
+            VD.lineas_aperturas(rec_g, VD.APERTURAS_PIDE) + [
+                      "- La pregunta abierta del explicador es la PREGUNTA del video («¿Por qué tu ahorro crece solo?»): su `respuesta.dato` es "
+                      "una afirmación verificada o un ejemplo ej-cNN de arriba, y su texto es el mecanismo, que el gancho NO dice.",
+                      "", "## Rendimiento real (TikTok, YouTube; /analyze-improve)"] + VD.lineas_rendimiento_real(("familia", "visual", "apertura"))
         print("\n".join(out))
         return 0
     if a.para == "critico":

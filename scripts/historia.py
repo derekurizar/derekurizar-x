@@ -1846,6 +1846,7 @@ def aplicar_extension(trabajo):
                        "lupa": "tarjeta", "deptos": "completa", "pagina": "texto", "cortina": "tarjeta", "archivo": "tarjeta",
                        "bandos": "completa"},
         reemplazos={"visual_del_gancho": visual_del_gancho, "reglas_gancho": reglas_gancho, "validar_estructura": estructura,
+                    "respaldo_respuesta": respaldo_respuesta,
                     "colores": colores_con_realce})
     ORIGINALES.update(visual=orig["visual_del_gancho"], reglas=orig["reglas_gancho"], estructura=orig["validar_estructura"],
                       colores=orig["colores"])
@@ -2023,6 +2024,18 @@ def reglas_gancho(e, voz_p, ctx):
     if GANCHOS_CHECK:
         f += gancho_llano_de_parte(pant, lin, texto)   # m287: solo en ganchos --check (el elegido ya no se tumba en el guion)
     return f, av
+
+
+def respaldo_respuesta(trabajo, st, cifras):
+    """R18: lo que puede contestar la pregunta abierta de un gancho de historia → {id: estado}: los hechos y las cifras
+    de historia.json. Un hecho de parte (alegato, estimación, opinión) cuenta como tal: no sostiene un gancho, igual que
+    uno `en_disputa` o de `una_fuente` (VD.RESPUESTA_NO_SOSTIENE)."""
+    H = H_ACTUAL or {}
+    out = {i: (c.get("veredicto") or c.get("estado") or "confirmado") for i, c in (cifras or {}).items()}
+    for x in (H.get("hechos") or []) + (H.get("cifras") or []):
+        if isinstance(x, dict) and x.get("id"):
+            out[x["id"]] = x["tipo_hecho"] if x.get("tipo_hecho") in ATRIBUIR_SIEMPRE else (x.get("estado") or x.get("veredicto") or "confirmado")
+    return out
 
 
 def rotulo_de(e):
@@ -5990,10 +6003,13 @@ def cmd_digesto(a):
                       "NUNCA una revelación de la lista de arriba ni su número: H13 falla si el gancho escribe un número que está en una "
                       "revelación; el crítico puntúa «reserva» y un candidato que regala una revelación no gana.",
                       "- El gancho nombra al protagonista en la pantalla, la línea o la voz (H10).",
-                      "- Bloqueadas por rotación: familias %s" % (", ".join(rec_g.get("familias") or []) or "ninguna"),
+                      "- Bloqueadas por rotación: familias %s" % (", ".join(rec_g.get("familias") or []) or "ninguna")] + \
+            VD.lineas_aperturas(rec_g) + [
+                      "- La `respuesta` de un gancho-pregunta es un hecho o una cifra `confirmado` de arriba (nunca `una_fuente`, `en_disputa` ni de "
+                      "parte) y NO es una revelación adelantada: la pregunta abre lo que el video paga (H13 sigue valiendo).",
                       "- Sin cifra obligatoria (una historia abre con el hecho), pero cada número dicho tiene respaldo. Cada año dicho está en un hecho.",
                       "- La voz no abre con «Esta es la historia de…», «Te cuento…», «En el año…» ni con contexto: abre con el momento más fuerte.",
-                      "", "## Rendimiento real (TikTok, YouTube; /analyze-improve)"] + VD.lineas_rendimiento_real()
+                      "", "## Rendimiento real (TikTok, YouTube; /analyze-improve)"] + VD.lineas_rendimiento_real(("familia", "visual", "apertura"))
         print("\n".join(out))
         return 0
     if a.para == "critico":

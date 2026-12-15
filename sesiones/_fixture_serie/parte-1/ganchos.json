@@ -40,13 +40,17 @@
     "foto": "ori-f05",
     "etiqueta": "Xela · 1968"
    },
-   "pantalla": "¿Un solo horno?",
-   "linea": "La Espiga empezó con uno en Xela",
+   "pantalla": "Hornos de La Espiga",
+   "linea": "¿Con cuántos empezó en Xela?",
    "verbo": "empezó",
-   "texto": "La Espiga empezó con un solo horno en Xela, Guatemala.",
+   "texto": "¿Con cuántos hornos empezó La Espiga en Xela, Guatemala?",
    "promesa_sugerida": "¿Cuánto pan cabe en una ciudad?",
    "forma_sugerida": "apuesta",
-   "por_que": "un vacío: cuánto puede un solo horno"
+   "por_que": "pregunta abierta (R18): cuánto puede un solo horno; la respuesta, confirmada, la paga el video",
+   "respuesta": {
+    "dato": "ori-h01",
+    "texto": "Marta Pérez abrió La Espiga en Quetzaltenango con un solo horno de leña."
+   }
   },
   {
    "id": "g4",
@@ -59,7 +63,7 @@
    "pantalla": "Pan para toda Xela",
    "linea": "La Espiga llenó la ciudad de pan",
    "verbo": "llenó",
-   "texto": "La Espiga llenó una ciudad de pan, en Guatemala.",
+   "texto": "En Guatemala, La Espiga llenó una ciudad de pan.",
    "promesa_sugerida": "¿Cómo lo logró sin otra fábrica?",
    "forma_sugerida": "secreto",
    "por_que": "el resultado primero, el cómo después"

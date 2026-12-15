@@ -30,9 +30,9 @@
    "pantalla": "Diésel ×1.8",
    "linea": "lo de enero, por galón de diésel",
    "verbo": "cuesta",
-   "texto": "El diésel cuesta 1.8 veces lo de enero. Así quedó Guatemala en septiembre.",
+   "texto": "En Guatemala, el diésel subió. Cuesta 1.8 veces lo de enero, por galón.",
    "promesa_sugerida": "¿Qué vecino paga más que nosotros por galón?",
-   "por_que": "El resultado primero con su referente (×1.8 frente a enero): paga de inmediato y abre el cómo.",
+   "por_que": "«En Guatemala, …» con el sujeto y el verbo antes de la cifra (R14): el resultado con su referente (×1.8 frente a enero).",
    "forma_sugerida": "pregunta"
   },
   {
@@ -67,24 +67,18 @@
   {
    "id": "g5",
    "familia": "paradoja",
-   "visual": "pareja",
-   "visual_datos": {
-    "a": {
-     "valor": "pre-c04.partes[1]",
-     "etiqueta": "Guatemala"
-    },
-    "b": {
-     "valor": "pre-c04",
-     "etiqueta": "México"
-    }
-   },
+   "visual": "cifra",
    "pantalla": "México cobra más",
-   "linea": "5.9 contra 4.85 por galón",
+   "linea": "¿cuánto más por galón?",
    "verbo": "cobra",
-   "texto": "México cobra más por el galón. Son 5.9 contra 4.85.",
+   "texto": "¿Cuánto más cobra México por el galón? En Guatemala cuesta 4.85.",
    "promesa_sugerida": "El promedio esconde lo que paga cada conductor.",
-   "por_que": "Choca con lo que se cree (que aquí se paga más) y las dos cifras van en pantalla.",
-   "forma_sugerida": "contradiccion"
+   "por_que": "Pregunta abierta (R18): choca con lo que se cree (que aquí se paga más) y la respuesta, verificada, la paga el video.",
+   "forma_sugerida": "contradiccion",
+   "respuesta": {
+    "dato": "pre-c04",
+    "texto": "México cobra 5.9 dólares por galón, más de un dólar sobre Guatemala."
+   }
   }
  ]
 }
