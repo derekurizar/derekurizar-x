@@ -14,7 +14,8 @@ con un registro malo; el expediente (`expediente --trabajo`, el bloque de los di
 (lo nuevo con su señal, lo que subió, un boletín suelto que no entra y una alerta que sí, las opciones de la mañana al día
 y vencidas, `importar --pulso`); la señal más fiel (la cobertura sobre los titulares crudos por nombres propios, el
 contexto de un término de una palabra, una cita que no está en la página, «ya lo tienes» desde las señales); lo que
-viene (pico obligatorio y futuro, nunca express, su sección aparte y su reloj contra el pico); y que nada toca ideas/ ni
+viene (pico obligatorio y futuro, nunca express, su sección aparte y su reloj contra el pico); la clase de cada opción
+(en tendencia · noticia, aún no tendencia · tema propio: una noticia no es una tendencia); y que nada toca ideas/ ni
 memoria/ reales.
 
 Uso: python3 scripts/pruebas/trending.py [--demo]   (--demo imprime el reporte de la maqueta: make trending-fixture)
@@ -326,6 +327,24 @@ def main():
            "cada opción guarda su reloj y el reporte lo dice contra la hora en que se imprime: %s" % r["reloj"])
         ok("Descartadas:" in out and "Ya lo tienes" in out and "1. [91]" in out and "comando: /historia" in out, "el reporte trae las opciones, «ya lo tienes» y las descartadas")
 
+        # noticia no es tendencia (usuario, 2026-12-14)
+        ok(a["clase"] == "tendencia" and p["clase"] == "tendencia" and v["clase"] == "noticia" and m["clase"] == "noticia" and r["clase"] == "noticia",
+           "la clase: Xelajú y Portillo tienen demanda (Google, X); el alcalde, el incendio y la renuncia son hechos de hoy sin demanda: %s" % {t["id"]: t.get("clase") for t in c["tendencias"]})
+        ok("   señal: EN TENDENCIA · Google Trends «xelajú» (500+); X «Xelajú» (tendencia en Guatemala, 4,348 publicaciones)" in out
+           and "noticia no es tendencia" in out and " en tendencia · " in out.split("\n")[1] and "noticia, aún no tendencia" in out.split("\n")[1],
+           "el reporte dice la clase de cada opción y cuántas hay de cada una:\n%s" % "\n".join(out.split("\n")[:3]))
+        ah2 = TR.momento(AHORA)
+        ok(TR.clase_de({"donde": ["X «Sumpango» (tendencia en Guatemala) · palabra suelta sin contexto: +1"], "cuando": "2026-12-08"}, ah2) == "propio"
+           and TR.clase_de({"donde": ["3 grupos de medios en 48 h"], "cuando": "2026-12-08"}, ah2) == "noticia"
+           and TR.clase_de({"donde": [], "avisos": ["ÚLTIMA HORA"], "cuando": "2026-12-08"}, ah2) == "noticia"
+           and TR.clase_de({"donde": ["TikTok: 6,708 «me gusta» en 5 h"], "cuando": "2026-12-08"}, ah2) == "tendencia"
+           and TR.clase_de({"donde": [], "cuando": "2026-12-08"}, ah2) == "propio" and TR.clase_de({"donde": [], "cuando": "2026-12-13T10:00"}, ah2) == "noticia",
+           "clase_de(): demanda → tendencia; solo prensa, última hora o un hecho de ≤ 48 h → noticia; nada → tema propio; una palabra suelta de X no basta")
+        ok("TEMA PROPIO · sin señal hoy" in TR.linea_senal({"donde": [], "cuando": "2026-12-08"}, ah2)
+           and "puede que ya lo sea" in TR.linea_senal({"donde": ["2 grupos de medios (2 dominios)"], "cuando": "2026-12-14"}, ah2, pulso=True)
+           and "nadie lo busca ni lo habla todavía" in TR.linea_senal({"donde": ["2 grupos de medios (2 dominios)"], "cuando": "2026-12-14"}, ah2),
+           "la línea de señal dice por qué: tema propio; noticia (en el pulso, «puede que ya lo sea»)")
+
         # la señal más fiel
         TFp = TR.con_fichas([{"titulo": t, "url": "u%d" % i, "dominio": dm, "clase": cl, "grupo": gr, "fecha": "2026-12-14T0%d:00" % i} for i, (t, dm, cl, gr) in enumerate((
             ("¿Cuándo se juega la final del Apertura 2026 entre Municipal y Xelajú MC?", "agn.gt", "oficial", "agn.gt"),
@@ -462,8 +481,11 @@ def main():
         Tp = {t["id"]: t for t in cp["tendencias"]}
         ok(cod == 0 and cp["tipo"] == "pulso" and cp["base"] == "2026-12-14-0900" and cp["id"] == "2026-12-14-1500" and regp2["corridas"][0]["tipo"] == "completa" and len(regp2["corridas"]) == 2,
            "importar --pulso: una corrida de tipo pulso con su base:\n%s" % out)
+        ok(Tp["tapia-sale-de-antigua-gfc"]["clase"] == "tendencia" and Tp["xelaju-final-apertura-2026"]["clase"] == "tendencia" and Tp["incendio-mercado-chimaltenango"]["clase"] == "noticia"
+           and "señal: EN TENDENCIA · Google Trends «mauricio tapia»" in correr(bp, mem, "top", "--n", "10", ahora="2026-12-14T15:20")[1],
+           "en el pulso, lo nuevo es noticia salvo que Google Trends lo confirme (Tapia sí); lo arrastrado conserva su clase: %s" % {k: v.get("clase") for k, v in Tp.items()})
         ok(Tp["tapia-sale-de-antigua-gfc"]["partes"]["tendencia"] == 4 and Tp["tapia-sale-de-antigua-gfc"]["viral"] == 72 and "Mauricio Tapia sale de Antigua GFC · nuevo en el pulso" in out
-           and "PULSO (sin X ni TikTok; base: 2026-12-14-0900)" in out and "NUEVO desde las 09:00" in out,
+           and "PULSO (sin X ni TikTok; base: 2026-12-14-0900)" in out and "NOTICIAS NUEVAS desde las 09:00" in out and "YA SE BUSCA (casa con g3)" in out,
            "lo nuevo entra con su puntuación de 0–100 en la misma escala: %s %s" % (Tp["tapia-sale-de-antigua-gfc"]["partes"], Tp["tapia-sale-de-antigua-gfc"]["viral"]))
         ok(Tp["xelaju-final-apertura-2026"]["vivo"].startswith("sube") and "portillo-condena-confirmada" in Tp and "Portillo: la corte confirma su condena · sube (3 grupos de medios) (antes " in out
            and [t["viral"] for t in cp["tendencias"]] == sorted((t["viral"] for t in cp["tendencias"]), reverse=True) and correr(bp, mem, "--check")[0] == 0,
@@ -567,6 +589,8 @@ def main():
         cod, out = correr(base, mem, "calibrar")
         ok(cod == 0 and "fuera de tiempo (27 h después del límite)" in out and "el reloj: 0 a tiempo y 1 después del mejor momento" in out and "hipótesis" in out,
            "calibrar dice si cada video salió a tiempo y, con pocos, lo deja como hipótesis:\n%s" % out)
+        ok("por clase (noticia no es tendencia): en tendencia: 29,000 vistas por día de mediana (n = 1)" in out and "con menos de 3 por clase es una hipótesis" in out,
+           "calibrar compara las vistas por clase y, con pocos, lo deja como hipótesis:\n%s" % out)
         ok(correr(base, mem, "--check")[0] == 0, "el registro sigue válido con expediente, en producción y entregada")
 
         # el segundo día

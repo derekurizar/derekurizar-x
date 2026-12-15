@@ -1422,8 +1422,8 @@
       "limite": "2026-12-16T05:30",
       "minutos": 45,
       "p75": null,
-      "n": 1,
-      "origen": "estimado, 1 medido(s)"
+      "n": 2,
+      "origen": "estimado, 2 medido(s)"
      },
      "fuentes": [
       {
@@ -1451,6 +1451,7 @@
      "fecha": "2026-12-14",
      "puesto": 1,
      "viral_antes": 60,
+     "clase": "tendencia",
      "cobertura": {
       "n": 16,
       "grupos": [
@@ -1519,8 +1520,8 @@
       "limite": "2026-12-17T17:30",
       "minutos": 45,
       "p75": null,
-      "n": 1,
-      "origen": "estimado, 1 medido(s)"
+      "n": 2,
+      "origen": "estimado, 2 medido(s)"
      },
      "fuentes": [
       {
@@ -1534,12 +1535,13 @@
      ],
      "en_canal": [],
      "sigue": null,
-     "estado": "propuesta",
-     "pieza": null,
+     "estado": "producida",
+     "pieza": "express-historia/2026-12-14-estado-de-sitio-escuintla-san-marcos",
      "nota": null,
      "fecha": "2026-12-14",
      "puesto": 2,
      "viral_antes": 59,
+     "clase": "tendencia",
      "cobertura": {
       "n": 15,
       "grupos": [
@@ -1562,7 +1564,8 @@
        "t.co"
       ]
      },
-     "vivo": "sigue de las 17:54"
+     "vivo": "sigue de las 17:54",
+     "entregada": "2026-12-14T19:13"
     },
     {
      "id": "ricardo-falla-premio-asturias-2026",
@@ -1598,6 +1601,7 @@
       "X «Ricardo Falla» (tendencia en Guatemala)",
       "5 grupos de medios en 48 h"
      ],
+     "clase": "tendencia",
      "avisos": [
       "ÚLTIMA HORA",
       "⚠ sensible: Un solo medio abierto (Publinews); CRN Noticias y otros lo replican pero no se abrieron: por confirmar. Foto_url es una búsqueda, falta la f",
@@ -1690,6 +1694,7 @@
       "encaje": "Lugar de 3D evidente: cresta, campamentos y Fuego de frente"
      },
      "donde": [],
+     "clase": "propio",
      "avisos": [],
      "senales": [
       "t7"
@@ -1808,6 +1813,7 @@
       "n": 10,
       "origen": "los últimos 10 medidos"
      },
+     "clase": "tendencia",
      "cobertura": {
       "n": 8,
       "grupos": [
@@ -1886,9 +1892,10 @@
       "limite": "2026-12-16T08:00",
       "minutos": 45,
       "p75": null,
-      "n": 1,
-      "origen": "estimado, 1 medido(s)"
+      "n": 2,
+      "origen": "estimado, 2 medido(s)"
      },
+     "clase": "tendencia",
      "cobertura": {
       "n": 6,
       "grupos": [
@@ -1938,6 +1945,7 @@
       "X «CANG» (tendencia en Guatemala, 6,217 publicaciones)",
       "4 grupos de medios en 48 h"
      ],
+     "clase": "tendencia",
      "avisos": [
       "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho",
       "señal quitada: x16 «Firmes» hoy habla de otra cosa en la prensa (portil)"
@@ -2071,6 +2079,7 @@
       "n": 10,
       "origen": "los últimos 10 medidos"
      },
+     "clase": "tendencia",
      "cobertura": {
       "n": 5,
       "grupos": [
@@ -2115,9 +2124,7 @@
       "sujeto": "Volcán de Fuego y Antigua, lugares que la gente busca (x22).",
       "encaje": "La pluma y el viento se ven moverse; la plantilla de alerta ya existe."
      },
-     "donde": [
-      "X «Antigua» (tendencia en Guatemala, 4,639 publicaciones)"
-     ],
+     "donde": [],
      "avisos": [
       "en tu canal ya está la-erupcion-del-volcan-de-fuego-de-2018 (2026-11-01): puede valer volver a subirlo junto a este",
       "express sin plantilla admitida para «alerta» → /noticia-express-historia",
@@ -2156,9 +2163,10 @@
       "limite": "2026-12-15T20:00",
       "minutos": 45,
       "p75": null,
-      "n": 1,
-      "origen": "estimado, 1 medido(s)"
+      "n": 2,
+      "origen": "estimado, 2 medido(s)"
      },
+     "clase": "noticia",
      "cobertura": {
       "n": 1,
       "grupos": [
@@ -2202,6 +2210,7 @@
      "donde": [
       "2 grupos de medios (2 dominios)"
      ],
+     "clase": "noticia",
      "avisos": [
       "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho"
      ],
@@ -2278,6 +2287,7 @@
       "X «Ixchiguán y Tajumulco» (tendencia en Guatemala)",
       "6 grupos de medios en 48 h"
      ],
+     "clase": "tendencia",
      "avisos": [
       "ÚLTIMA HORA",
       "señal quitada: x7 «San Marcos» no casa con el candidato"
@@ -2379,6 +2389,7 @@
       "X «Xelajú» (tendencia en Guatemala)",
       "2 grupos de medios (6 dominios)"
      ],
+     "clase": "tendencia",
      "avisos": [
       "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho",
       "señal quitada: g9 «club social y deportivo xelajú mario camposeco» no casa con el candidato"
@@ -2458,6 +2469,7 @@
       "encaje": "proceso sin imagen propia; hay que construirla"
      },
      "donde": [],
+     "clase": "propio",
      "avisos": [
       "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho (1 fuente(s) son antecedentes de hace más de 7 días o no traen fecha)",
       "señal quitada: t14 no casa con el candidato"
@@ -2526,6 +2538,7 @@
       "encaje": "se ve moverse: órbita, inclinación y arco solar en 3D"
      },
      "donde": [],
+     "clase": "noticia",
      "avisos": [
       "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho"
      ],
@@ -2563,7 +2576,18 @@
      "puesto": "V4"
     }
    ],
-   "ya_lo_tienes": [],
+   "ya_lo_tienes": [
+    {
+     "titulo": "el estado de sitio se prorroga en Zacapa e Izabal y se extiende a Escuintla, Ixchiguán y T",
+     "slug": "estado-de-sitio-escuintla-san-marcos",
+     "flujo": "express_historia",
+     "fecha": "2026-12-14",
+     "vistas": null,
+     "por": "5 grupos de medios hablan de esto hoy («Gobierno Mantiene Estado De Sitio En Zacapa E Izabal Y Lo Amplía A Otr») · X «Ixchiguán y Tajumulco» · X «Zacapa e Izabal»",
+     "ruta": "express-historia/2026-12-14-estado-de-sitio-escuintla-san-marcos",
+     "publicado": "sin publicaciones medidas"
+    }
+   ],
    "descartadas": [
     {
      "id": "acatenango-ascenso-restringido",

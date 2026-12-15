@@ -45,7 +45,9 @@ tras la lista pregunta cuál producir y arranca ese flujo. No escribe en la agen
 6. **RANKING.** `python3 scripts/trending.py importar <dir> --top <n>`. Si un explorador dejó la mayoría de sus
    candidatos en TR1, devuélvele los motivos UNA vez (SendMessage) y vuelve a importar. Después `make validate` (exit 0).
 7. **REPORTE.** Lo que imprimió `importar`, sin recortar las opciones:
-   - por cada opción: la puntuación y su desglose, qué pasa y desde cuándo, dónde es tendencia, el ángulo, el
+   - cuántas de las opciones están **en tendencia**, cuántas son **noticia, aún no tendencia** y cuántas son **tema
+     propio** (la segunda línea del reporte; usuario, 2026-12-14: «una última noticia no quiere decir que esté trending»);
+   - por cada opción: la puntuación y su desglose, su **clase** (la línea `señal:`), qué pasa y desde cuándo, el ángulo, el
      **comando exacto**, la línea **`reloj:`** entera (en cuánto tiene que estar lista, cuánto toma hoy ese formato y si
      llega: ✓ △ ✗), los avisos (última hora, ⚠ sensible, «por confirmar», «tema saturado») y lo parecido en el canal
      con sus vistas;
@@ -56,7 +58,8 @@ tras la lista pregunta cuál producir y arranca ese flujo. No escribe en la agen
    Si una no le interesa: `python3 scripts/trending.py marcar <id> --estado descartada` (no vuelve en 14 días).
 8. **ELEGIR Y ARRANCAR.** Una llamada a AskUserQuestion (header «Producir»): «¿Cuál produzco ahora?».
    - Opciones: las 3 de mayor puntuación cuyo reloj no diga «venció» y, de cuarta, «Ninguna por ahora». `label`: «N ·
-     <título corto>»; `description`: la puntuación, el comando, el «listo en ≤ …» de su reloj y su aviso más serio
+     <título corto>»; `description`: la puntuación, **su clase** (en tendencia · noticia, aún no tendencia · tema propio),
+     el comando, el «listo en ≤ …» de su reloj y su aviso más serio
      (⚠ sensible, por confirmar, ✗ a este ritmo no llega). La cuarta y la quinta de la lista van con su número y su
      título en el texto de la pregunta («… o escribe 4 o 5 en Otro»), igual que lo que viene («… o V1»). La recomendada
      es la de mayor puntuación que llega (✓). **No cambies el formato por la prisa** (usuario, 2026-12-14): el reloj se dice y él decide.
@@ -75,8 +78,9 @@ lo haces tú**. Objetivo: ≤ 2 min.
 
 1. `date +%F-%H%M%S` → `dir = sesiones/_trending/<fecha-hora>`. `python3 scripts/trending.py senales --dir <dir>` (los
    feeds otra vez: Google Trends, Google Noticias de 24 h y los medios; ≈ 10 s).
-2. `python3 scripts/trending.py pulso --dir <dir>`: frente a la última corrida completa del día dice lo **nuevo** y lo
-   que **subió** en la prensa (con su señal sobre 40: lo que pone el código) y trae las opciones de la mañana **al
+2. `python3 scripts/trending.py pulso --dir <dir>`: frente a la última corrida completa del día dice las **noticias
+   nuevas** (todavía no son tendencia: el pulso no lee X ni TikTok; «YA SE BUSCA» = están en Google Trends) y lo que
+   **subió** en la prensa (con su señal sobre 40: lo que pone el código) y trae las opciones de la mañana **al
    día** (sigue viva · sube · sin titulares nuevos · venció, con su puntuación y su reloj de ahora).
 3. **Los candidatos de lo nuevo** (≤ 5, los de más señal que valgan un video y sean de Guatemala o traigan ángulo
    local): escribe `<dir>/tendencias_pulso.json` como `{"frente": "pulso", "tendencias": [...]}`, con el esquema de
@@ -86,8 +90,9 @@ lo haces tú**. Objetivo: ≤ 2 min.
    un video, no escribas el archivo.
 4. `python3 scripts/trending.py importar <dir> --pulso --top <n>` y `make validate`: una corrida `pulso` con lo nuevo y
    lo de la mañana que sigue vivo, todo en la misma escala 0–100 y con su reloj.
-5. **Reporte** corto: qué cambió (nuevo, subió, venció) y las opciones de ahora con su puntuación y su línea `reloj:`.
-   Di que el pulso no lee X ni TikTok. Después, la misma parada del paso 8 («¿Cuál produzco ahora?»).
+5. **Reporte** corto: qué cambió (noticias nuevas, subió, venció) y las opciones de ahora con su puntuación, su clase y
+   su línea `reloj:`. Di que el pulso no lee X ni TikTok: lo nuevo es **noticia** hasta que una corrida con redes (o
+   Google Trends) diga que es tendencia; no lo presentes como «trending». Después, la misma parada del paso 8 («¿Cuál produzco ahora?»).
 
 `make trending-pulso` corre los pasos 1–2 en la terminal (≈ 15 s, sin Claude): las opciones al día y la señal de lo
 nuevo, sin los candidatos.

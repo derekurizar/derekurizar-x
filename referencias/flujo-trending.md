@@ -198,6 +198,30 @@ opción dice su reloj y el usuario decide.
 - **`python3 scripts/trending.py tiempos`**: el reloj por formato (y si los últimos 5 van bajando o subiendo frente a
   los 5 anteriores) y, de cada video salido de una tendencia, en qué se fue: agentes, producir y espera.
 
+## 5c. Noticia no es tendencia: la clase de cada opción
+
+Usuario, 2026-12-14: «una última noticia no quiere decir que esté trending». Son dos cosas:
+
+- **Última hora es oferta:** algo acaba de pasar y un medio lo publicó. La decide la redacción.
+- **Tendencia es demanda:** la gente lo busca o lo habla. La dicen Google Trends, X y TikTok.
+- **La cobertura** (cuántos grupos de medios) queda en medio: la prensa lo cree importante; no dice que interese.
+
+Cada opción lleva su `clase` (`clase_de()`), que sale en la línea `señal:` del reporte y en el encabezado («de las 5: 3
+en tendencia · 1 noticia, aún no tendencia · 1 tema propio»):
+
+| Clase | Cuándo | Qué quiere decir |
+|---|---|---|
+| **En tendencia** | contó al menos una señal de demanda: un término de Google Trends o de X que casa (no una palabra suelta sin contexto) o un TikTok de ≤ 48 h con ≥ 5,000 «me gusta» | ya hay gente buscándolo: el reloj importa |
+| **Noticia, aún no tendencia** | sin demanda, pero es un hecho de las últimas 48 h, es «última hora» o lo publican ≥ 2 grupos de medios | puede volverse tendencia o no; en el pulso es lo normal, porque no lee X ni TikTok |
+| **Tema propio** | ninguna señal hoy | vale por el tema, no por el momento: no depende del reloj |
+
+- **La clase no cambia la puntuación.** De los 100 puntos solo 25 son «tendencia», y esos mezclan demanda y cobertura; con
+  pocos videos no se sabe cuál rinde más. `calibrar` compara las vistas por día de cada clase (con menos de 3 por clase,
+  hipótesis).
+- **El pulso dice «noticias nuevas», no «tendencias».** Solo marca «YA SE BUSCA» lo que casa con un término de Google
+  Trends. El 2026-12-14 el estado de sitio ampliado fue una noticia en el pulso de las 17:54 (59 puntos, 2 grupos de
+  medios) y una tendencia en la corrida de las 18:08 (n.º 1 de X en Guatemala, 78 puntos).
+
 ## 6. Gates TR1–TR6 (`trending.py importar`)
 
 | Gate | Qué exige |
@@ -249,7 +273,7 @@ agentes (≈ 2 min con candidatos; ≈ 15 s en la terminal).
 
 1. `senales --dir <dir nuevo>` baja otra vez los feeds y `pulso --dir <dir>` los compara con la **última corrida
    completa del día** (su `senales.json` y sus opciones):
-   - **Nuevo**: hechos cuyo primer titular es posterior a esa corrida y que no estaban. Entra lo que ya publicaron dos
+   - **Noticias nuevas** (no «tendencias»: § 5c): hechos cuyo primer titular es posterior a esa corrida y que no estaban. Entra lo que ya publicaron dos
      medios, lo que se busca en Google y las alertas de CONRED o INSIVUMEH; un boletín suelto de otra oficina solo se
      cuenta («… y N hechos más de un solo medio»).
    - **Subió**: el mismo hecho con más grupos de medios que en la mañana; y los términos nuevos de Google Trends.

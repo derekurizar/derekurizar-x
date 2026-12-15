@@ -54,6 +54,16 @@ tendencia se vuelve a medir con las señales de ahora (los términos de Google y
 cobertura por titulares, TikTok) y su ventana con la vida que queda. Así lo que nació en un pulso o en la mañana sigue
 en la lista mientras siga vivo, con la puntuación al día.
 
+Noticia no es tendencia (usuario, 2026-12-14: «una última noticia no quiere decir que esté trending»). Última hora es
+OFERTA: algo acaba de pasar y un medio lo publicó. Tendencia es DEMANDA: la gente lo busca o lo habla (Google Trends, X,
+TikTok). La cobertura (cuántos medios) queda en medio: dice que la prensa lo cree importante, no que a la gente le
+interese. Cada opción lleva su `clase` (clase_de()):
+  tendencia   tiene al menos una señal de demanda que contó (un término de Google o de X que casa, un TikTok con «me gusta»)
+  noticia     sin demanda, pero es un hecho de las últimas NOTICIA_H horas o lo publican ≥ 2 grupos de medios: todavía no
+              se sabe si es tendencia (en el pulso, que no lee X ni TikTok, es lo normal)
+  propio      sin ninguna señal hoy: vale por el tema, no por el momento, y no depende del reloj
+La clase no cambia la puntuación (con pocos videos no se sabe cuál rinde más): `calibrar` las compara con las vistas.
+
 Gates de `importar`:
   TR1 esquema del candidato (y del registro, con --check)
   TR2 el hecho tiene ≤ HECHO_MAX_DIAS días o casa con una señal viva; si no, no es tendencia
@@ -183,6 +193,8 @@ VENTANA = ((24, 5), (12, 4), (6, 3), (3, 2))   # vida ÷ producción ≥ N → p
 GUARDADAS = 10          # tendencias por corrida que quedan en el registro
 VIENE_DIAS = 7          # lo que viene: el pico cae en estos días
 VIENE_GUARDADAS, VIENE_TOP = 5, 3   # cuántas de «lo que viene» se guardan y cuántas se imprimen
+NOTICIA_H = 48          # un hecho de estas horas es «noticia» aunque nadie lo busque todavía
+CLASES = {"tendencia": "EN TENDENCIA", "noticia": "NOTICIA, AÚN NO TENDENCIA", "propio": "TEMA PROPIO"}
 ENFRIA_H = 12           # pulso: una opción sin titular en estas horas sale «sin titulares nuevos» (no resta: el pulso no ve X)
 PULSO_NUEVOS = 12       # pulso: hechos nuevos que se listan
 ALERTAS = {"conred.gob.gt", "insivumeh.gob.gt"}   # pulso: de estas, un boletín suelto sí es noticia; de otra oficina, no
@@ -1158,6 +1170,7 @@ def puntuar(c, S, rel, sat, ahora, TF=None):
               "cobertura": {k: cov[k] for k in ("n", "grupos", "dominios")} if cov else None,
               "reloj": {"mejor_antes": mejor.strftime("%Y-%m-%dT%H:%M"), "limite": limite.strftime("%Y-%m-%dT%H:%M"), "minutos": r["min"], "p75": r["p75"],
                         "n": r["n"], "origen": r["origen"]}})
+    c["clase"] = clase_de(c, ahora)
     return c
 
 
@@ -1230,13 +1243,37 @@ def comando_de(c):
     return "%s %s" % (FLUJOS[c["formato"]["flujo"]][0], re.sub(r"\s+", " ", str(c["formato"]["tema"])).strip())
 
 
+def clase_de(t, ahora):
+    """tendencia | noticia | propio (ver el encabezado). Sale de lo que contó en `donde`: una señal de demanda (Google
+    Trends, X, TikTok; no una palabra suelta sin contexto) → tendencia; si no, prensa, última hora o un hecho reciente →
+    noticia; si no, tema propio. Sirve igual para un candidato, para una opción arrastrada y para una corrida de antes."""
+    donde, avisos = t.get("donde") or [], t.get("avisos") or []
+    if any(d.startswith(("Google Trends", "X «", "TikTok")) and "palabra suelta" not in d for d in donde):
+        return "tendencia"
+    cuando = momento(t.get("cuando"))
+    if any("grupos de medios" in d for d in donde) or "ÚLTIMA HORA" in avisos or (cuando and ahora and -24 <= horas_entre(cuando, ahora) <= NOTICIA_H):
+        return "noticia"
+    return "propio"
+
+
+def linea_senal(t, ahora, pulso=False):
+    """«EN TENDENCIA · X «…»; 3 grupos de medios» · «NOTICIA, AÚN NO TENDENCIA · …» · «TEMA PROPIO · …»."""
+    clase, donde = t.get("clase") or clase_de(t, ahora), "; ".join(t.get("donde") or [])
+    if clase == "tendencia":
+        return "%s · %s" % (CLASES[clase], donde)
+    if clase == "noticia":
+        return "%s · %s · %s" % (CLASES[clase], donde or "un hecho de las últimas %d h" % NOTICIA_H,
+                                 "el pulso no lee X ni TikTok: puede que ya lo sea" if pulso else "nadie lo busca ni lo habla todavía")
+    return "%s · sin señal hoy: vale por el tema, no por el momento" % CLASES[clase]
+
+
 def resumen(c, corrida_fecha):
     f = c["formato"]
     return {"id": c["id"], "titulo": c["titulo"].strip(), "frente": c["frente"], "que_pasa": c["que_pasa"].strip(), "cuando": c["cuando"],
             "angulo": c["angulo"].strip(), "gancho": c["gancho"].strip(),
             "formato": {k: f[k] for k in ("flujo", "tema", "razon", "idea_visual", "criterio", "protagonista", "foto_url", "tipo") if f.get(k)},
             "comando": comando_de(c), "viral": c["viral"], "partes": c["partes"], "razones": {k: str(c["razones"][k])[:160] for k in DEL_EXPLORADOR},
-            "donde": c["donde"], "avisos": c["avisos"] + c.get("_cambios", []), "senales": c["senales"], "vida_h": c["vida_h"],
+            "donde": c["donde"], "clase": c.get("clase"), "avisos": c["avisos"] + c.get("_cambios", []), "senales": c["senales"], "vida_h": c["vida_h"],
             "pico": c.get("pico") or None, "reloj": c["reloj"], "cobertura": c.get("cobertura"),
             "fuentes": [{"medio": str(x.get("medio") or FW.dominio(str(x.get("url") or ""))), "url": x["url"], "fecha": str(x.get("fecha") or "")[:16],
                          "cita": re.sub(r"\s+", " ", str(x.get("cita") or "")).strip()[:200], **({"comprobada": x["comprobada"]} if "comprobada" in x else {})}
@@ -1255,6 +1292,9 @@ def imprimir(corrida, n, ahora, rel=None):
             " · feeds caídos: %s" % ", ".join(fl["feeds_caidos"]) if fl.get("feeds_caidos") else ""))
     hoy, viene = [t for t in corrida["tendencias"] if t["frente"] != "viene"], [t for t in corrida["tendencias"] if t["frente"] == "viene"]
     L[0] = L[0].replace("· %d opción(es)" % min(n, len(corrida["tendencias"])), "· %d opción(es)%s" % (min(n, len(hoy)), " y %d que viene(n)" % min(VIENE_TOP, len(viene)) if viene else ""))
+    cuenta = collections.Counter(t.get("clase") or clase_de(t, ahora) for t in hoy[:n])
+    L.insert(1, "  de las %d: %s (noticia no es tendencia: en tendencia = la gente lo busca o lo habla)" % (
+        min(n, len(hoy)), " · ".join("%d %s" % (cuenta[k], v.lower()) for k, v in CLASES.items() if cuenta[k]) or "ninguna"))
     for i, t in [(str(i), t) for i, t in enumerate(hoy[:n], 1)] + [("V%d" % i, t) for i, t in enumerate(viene[:VIENE_TOP], 1)]:
         p = t["partes"]
         if i == "V1":
@@ -1269,7 +1309,7 @@ def imprimir(corrida, n, ahora, rel=None):
               "   qué pasa: %s (%s)" % (t["que_pasa"], t["cuando"].replace("T", " ")),
               "   ángulo: %s" % t["angulo"],
               "   gancho de trabajo: %s" % t["gancho"],
-              "   tendencia: %s" % ("; ".join(t["donde"]) or "sin señal propia: solo las fuentes del explorador"),
+              "   señal: %s" % linea_senal(t, ahora, pulso=corrida.get("tipo") == "pulso" and not t.get("vivo")),
               "   puntaje: tendencia %d/5 · compartible %d/5 (%s) · sujeto %d/5 (%s) · encaje %d/5 (%s) · verificable %d/5 · ventana %d/5" % (
                   p["tendencia"], p["compartible"], t["razones"]["compartible"], p["sujeto"], t["razones"]["sujeto"], p["encaje"], t["razones"]["encaje"],
                   p["verificable"], p["ventana"])]
@@ -1462,7 +1502,8 @@ def arrastrar(reg, actuales, ahora, S, TF, rel, cid, d=None, paginas=None, compr
         partes["tendencia"] = tv if leyo_x else max(tv, partes["tendencia"])
         veces = horas_entre(ahora, limite) * 60.0 / max(1, r["min"])
         partes["ventana"] = next((p for n, p in VENTANA if veces >= n), 1)
-        out.append(dict(t, partes=partes, viral=total(partes, saturado), viral_antes=t["viral"], donde=donde or t.get("donde") or [],
+        t["donde"] = donde if leyo_x else (donde or t.get("donde") or [])   # con X leído, lo que no volvió a casar ya no se enseña
+        out.append(dict(t, partes=partes, viral=total(partes, saturado), viral_antes=t["viral"], clase=clase_de(t, ahora),
                         cobertura={k: cov[k] for k in ("n", "grupos", "dominios")}, vivo="sigue de las %s" % c["hora"] if dias == 0 else None,
                         sigue=(t.get("sigue") or 1) + dias if dias >= 1 else t.get("sigue"),
                         reloj={"mejor_antes": mejor.strftime("%Y-%m-%dT%H:%M"), "limite": limite.strftime("%Y-%m-%dT%H:%M"), "minutos": r["min"], "p75": r["p75"],
@@ -1492,10 +1533,11 @@ def senal_hecho(h):
 def texto_pulso(P, ahora, solo_cambios=False):
     L = ["[trending] PULSO · %s · frente a la corrida de las %s%s · sin X ni TikTok: la tendencia sale de Google Trends y la prensa" % (
         P["ahora"].replace("T", " "), P.get("base_hora") or "—", "" if P.get("base") else " (hoy no hay corrida completa: todo cuenta como nuevo)")]
-    L += ["", "NUEVO desde las %s (señal: lo que pone el código, sobre %d; el candidato y su puntuación de 0–100 salen de aquí):" % (P.get("base_hora") or "00:00", SENAL_MAX)]
+    L += ["", "NOTICIAS NUEVAS desde las %s (todavía no se sabe si son tendencia: el pulso no lee X ni TikTok; «YA SE BUSCA» = está en Google Trends). "
+              "Señal: lo que pone el código, sobre %d; el candidato y su puntuación de 0–100 salen de aquí:" % (P.get("base_hora") or "00:00", SENAL_MAX)]
     L += ["  %s [%d/%d] %s · %d grupo(s), %d dominio(s)%s%s\n      %s" % (
         h["id"], h["senal"], SENAL_MAX, h["titulo"][:110], len(h["grupos"]), len(h["dominios"]), " · ÚLTIMA HORA" if h["ultima_hora"] else "",
-        " · casa con %s" % ", ".join(h["terminos"]) if h.get("terminos") else "",
+        " · YA SE BUSCA (casa con %s)" % ", ".join(h["terminos"]) if h.get("terminos") else "",
         " · ".join(e["medio"] if "news.google.com" in e["url"] else "%s %s (%s)" % (e["medio"], e["url"], e["fecha"][11:]) for e in h["enlaces"][:3])) for h in P["nuevos"]] or ["  nada nuevo con señal"]
     if P.get("sueltos"):
         L.append("  … y %d hecho(s) más de un solo medio, sin búsquedas (están en senales.txt)" % P["sueltos"])
@@ -1508,7 +1550,8 @@ def texto_pulso(P, ahora, solo_cambios=False):
         L += ["", "LAS OPCIONES DE LA CORRIDA BASE, AL DÍA:"]
         for o in sorted(P["opciones"], key=lambda o: -o["viral"]):
             lr = linea_reloj(o, ahora)
-            L += ["  [%d%s] %s%s · %s%s\n      %s%s" % (o["viral"], " ← %d" % o["viral_antes"] if o["viral_antes"] != o["viral"] else "", o["titulo"][:90],
+            L += ["  [%d%s] %s · %s%s · %s%s\n      %s%s" % (o["viral"], " ← %d" % o["viral_antes"] if o["viral_antes"] != o["viral"] else "",
+                                                      CLASES.get(o.get("clase"), "").lower() or "sin clase", o["titulo"][:90],
                                                  " · viene (pico %s)" % a_las(momento(o["pico"]), ahora) if o.get("frente") == "viene" and momento(o.get("pico")) else "", o["vivo"],
                                                " · en producción" if o.get("en_produccion") else "", o["comando"], "\n      reloj: %s" % lr if lr else "")]
         if not P["opciones"]:
@@ -1572,7 +1615,7 @@ def cmd_pulso(a):
         r = rel[t["formato"]["flujo"]]
         veces = max(0.0, horas_entre(ahora, limite)) * 60.0 / max(1, r["min"])
         partes["ventana"] = next((p for n, p in VENTANA if veces >= n), 1)
-        o = dict(t, partes=partes, viral=total(partes, antes_sat), viral_antes=t["viral"], vivo=vivo,
+        o = dict(t, partes=partes, viral=total(partes, antes_sat), viral_antes=t["viral"], vivo=vivo, clase=t.get("clase") or clase_de(t, t0),
                  reloj={"mejor_antes": mejor.strftime("%Y-%m-%dT%H:%M"), "limite": limite.strftime("%Y-%m-%dT%H:%M"), "minutos": r["min"], "p75": r["p75"],
                         "n": r["n"], "origen": r["origen"]})
         opciones.append(o)
@@ -1614,6 +1657,8 @@ def validar(reg):
                 F.append("TR1 %s: formato.flujo o comando inválido" % tid)
             if t.get("estado") not in ESTADOS:
                 F.append("TR1 %s: estado ∉ %s" % (tid, "|".join(ESTADOS)))
+            if t.get("clase") not in (None,) + tuple(CLASES):
+                F.append("TR1 %s: clase ∉ %s" % (tid, "|".join(CLASES)))
             if t.get("estado") == "producida" and not t.get("pieza"):
                 F.append("TR1 %s: producida sin pieza" % tid)
             r = t.get("reloj")
@@ -1701,7 +1746,7 @@ def a_tiempo_de(t, corrida):
 
 def texto_expediente(t, corrida, ahora, rel=None):
     f, lr = t["formato"], linea_reloj(t, ahora, corrida, rel)
-    L = ["TENDENCIA %s · %d puntos · corrida %s %s" % (t["id"], t["viral"], corrida["fecha"], corrida["hora"]),
+    L = ["TENDENCIA %s · %d puntos · %s · corrida %s %s" % (t["id"], t["viral"], CLASES[t.get("clase") or clase_de(t, ahora)].lower(), corrida["fecha"], corrida["hora"]),
          "Título: %s" % t["titulo"], "Comando: %s tendencia:%s" % (t["comando"], t["id"]),
          "Qué pasa (por confirmar en el flujo): %s (%s)" % (t["que_pasa"], t["cuando"].replace("T", " ")),
          "Ángulo propuesto (la pregunta que contesta el video): %s" % t["angulo"],
@@ -1754,7 +1799,7 @@ def cmd_expediente(a):
             print("[trending] no existe la sesión %s: corre primero el `preparar` del flujo" % a.trabajo, file=sys.stderr)
             return 2
         escribir(os.path.join(d, "tendencia.json"), dict({k: t.get(k) for k in ("id", "titulo", "que_pasa", "cuando", "angulo", "gancho", "formato", "comando", "viral",
-                                                                              "pico", "reloj", "avisos", "fuentes")}, corrida=c["id"]))
+                                                                              "pico", "reloj", "avisos", "fuentes", "clase")}, corrida=c["id"]))
         with open(os.path.join(d, "tendencia.md"), "w", encoding="utf-8") as fh:
             fh.write(txt + "\n")
         t["en_produccion"] = {"trabajo": os.path.relpath(d, RAIZ) if d.startswith(RAIZ + os.sep) else d, "desde": ahora.strftime("%Y-%m-%dT%H:%M")}
@@ -1863,6 +1908,13 @@ def cmd_calibrar(a):
         print("  correlación de rangos entre la puntuación y las vistas por día: %+.2f (n = %d)%s" % (r, len(filas), "" if len(filas) >= 8 else " · con pocos videos todavía es una pista"))
     else:
         print("  n = %d (< 3): todavía es una hipótesis que la puntuación ordene bien; hace falta producir desde una tendencia y marcarla" % len(filas))
+    por_clase = {}
+    for t, v in filas:
+        por_clase.setdefault(t.get("clase") or clase_de(t, momento(corrida_de[t["id"]]["fecha"] + "T12:00")), []).append(v["por_dia"])
+    if por_clase:
+        print("  por clase (noticia no es tendencia): %s%s" % (
+            " · ".join("%s: %s vistas por día de mediana (n = %d)" % (CLASES[k].lower(), format(int(round(mediana(por_clase[k]))), ","), len(por_clase[k])) for k in CLASES if k in por_clase),
+            "" if min(len(x) for x in por_clase.values()) >= 3 and len(por_clase) >= 2 else " · con menos de 3 por clase es una hipótesis cuál rinde más"))
     if min(len(lados["a tiempo"]), len(lados["tarde"])) >= 3:
         print("  el reloj: mediana de %s vistas por día en lo que salió antes del mejor momento (n = %d) frente a %s en lo que salió después (n = %d)" % (
             format(int(round(mediana(lados["a tiempo"]))), ","), len(lados["a tiempo"]), format(int(round(mediana(lados["tarde"]))), ","), len(lados["tarde"])))
