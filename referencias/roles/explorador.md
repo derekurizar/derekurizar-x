@@ -122,7 +122,9 @@ video es **la previa** (qué se juega, cómo funciona, qué mirar), para que est
    en total. Cada fuente lleva la **url del medio** (nunca la de `news.google.com`), su fecha y una cita literal de
    ≤ 160 caracteres de lo que viste en esa url. **El script busca cada cita en su página**: copia el texto tal cual
    (vale el titular de la nota), sin resumir y sin notas entre paréntesis; una cita que no está en la página hace que
-   esa fuente no cuente. Si no abriste una nota, no la cites: dilo en `nota`. Busca **1 fuente oficial o 2 medios de grupos distintos** (Prensa Libre
+   esa fuente no cuente. Si no abriste una nota, no la cites: dilo en `nota`.
+   **Si el hecho del digesto trae enlaces de dos grupos de medios, cita los dos**: el titular de la segunda nota vale
+   como cita y no gasta una búsqueda. Con un solo medio el candidato queda sin confirmar. Busca **1 fuente oficial o 2 medios de grupos distintos** (Prensa Libre
    y Guatevisión son el mismo grupo); con un solo medio el candidato sale «por confirmar». **Solo confirman las notas
    sobre el hecho** (con su `fecha`, de los últimos 7 días): una nota de fondo de hace meses es un antecedente.
 3. **Alcance** (usuario, 2026-12-14): Guatemala. Lo de fuera entra solo con un ángulo guatemalteco que se pueda

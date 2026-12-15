@@ -58,8 +58,12 @@ Center (muestra Estados Unidos y pide sesión de anunciante). Sin feed útil: Gu
 República y Plaza Pública (404), CRN (403) y Soy502 (sin ítems); sus notas entran por la búsqueda de Google Noticias.
 La lista vive en `FEEDS` de `scripts/trending.py`: un feed caído es un aviso y se revisa cuando deja de responder.
 
-**Cómo se cuenta la cobertura.** Para el digesto, `senales` agrupa los titulares que cuentan el mismo hecho (las claves
-de `agenda.py`) y cuenta en cuántos **grupos de medios distintos** salió, con la tabla de `scripts/fuentes_web.py` (la
+**Cómo se cuenta la cobertura.** Para el digesto, `senales` agrupa los titulares que cuentan el mismo hecho y cuenta en
+cuántos **grupos de medios distintos** salió. Desde la v3 los une **por nombres propios** (dos en común; los enlaza en
+cadena, así que un hecho es más bien «una historia»: el estado de sitio del 2026-12-14 quedó en 12 titulares de 6
+grupos) y lo que no trae dos nombres, o viene en «Title Case», por las claves de `agenda.py` como antes. Cada hecho
+enseña enlaces **directos de grupos distintos**, el oficial primero, para que el explorador cite el segundo medio sin
+buscarlo. Los grupos salen de la tabla de `scripts/fuentes_web.py` (la
 de NX2: Prensa Libre y Guatevisión son un solo grupo; un dominio fuera de la tabla cuenta como dominio, no como grupo).
 Un hecho cuyo primer titular tiene ≤ 6 h queda como **«última hora»**. El horóscopo, la opinión y los publirreportajes
 no entran.
@@ -162,7 +166,7 @@ Cada parte va de 1 a 5 y aporta `(valor − 1) / 4 × peso`.
 | Compartible | 20 | el explorador | toca donde vive la gente o un riesgo que le puede pasar (medido el 2026-12-13: compartidos ↔ vistas 0.58) |
 | Sujeto | 15 | el explorador | la escala `sujeto` de `referencias/roles/explorador.md` (R14) |
 | Encaje | 15 | el explorador | se entiende viéndolo moverse (3D) o tiene protagonista con foto y arco (historia) |
-| Verificable | 15 | el código | con las fuentes del hecho (≤ 7 días) **cuya cita está en su página**: 1 oficial o 2 grupos de medios = 5; 1 grupo y otro dominio = 3; 1 grupo = 2; ninguna = 1 |
+| Verificable | 15 | el código | con las fuentes del hecho (≤ 7 días) **cuya cita está en su página**: 1 oficial o 2 grupos de medios = 5; 1 grupo y otro dominio = 3; 1 grupo = 2; ninguna = 1. Si eso no llega a 4 pero **los titulares de otros medios** lo respaldan (≥ 2 grupos entre lo citado y los titulares, o uno oficial) = **4, «respaldo en titulares»** |
 | Ventana | 10 | el código | cuántas veces cabe la producción en la vida de la tendencia (`vida_h` ÷ el **reloj** del formato, § 5b): ≥ 24 → 5, ≥ 12 → 4, ≥ 6 → 3, ≥ 3 → 2, menos → 1 |
 
 - **Saturado:** resta 10 si alguna clave del tema aparece en ≥ 3 piezas de los últimos 7 días (los cuatro volcanes en
@@ -170,6 +174,13 @@ Cada parte va de 1 a 5 y aporta `(valor − 1) / 4 × peso`.
 - **Una señal solo suma si casa:** el explorador cita los ids de `senales.json` y el código quita las que no hablan de
   lo mismo («señal quitada» en los avisos). Una tendencia de **una sola palabra** («Antigua», «Pacífico») solo suma si
   su contexto toca al candidato: el 2026-12-14 «Antigua» era el partido de Antigua GFC y no la ceniza del Fuego.
+- **Respaldo en titulares** (v3; `respaldos_de()`). El 2026-12-14, 11 de 14 opciones salían «por confirmar» aunque la
+  prensa las cubría (el estado de sitio: 6 grupos de medios y `verificable` 2), porque solo contaba la nota que abrió el
+  explorador. Ahora los titulares de ≤ 7 días de **otros grupos** que hablan de lo mismo (dos nombres propios en común,
+  o uno y cuatro claves) suben `verificable` a 4 y el aviso dice «respaldo en titulares de N grupos (sin abrir): …» en
+  vez de «por confirmar». Dice que varios medios lo publican, **no que el hecho esté verificado**: el 5 sigue siendo
+  solo de fuentes citadas con su cita comprobada, y la verificación sigue en el flujo del video. Esos titulares viajan
+  en el expediente como pistas.
 - **Las citas se comprueban.** Al importar, la cita de las primeras 3 fuentes de cada opción que queda arriba se busca
   en su página (`comprobar_fuentes`; caché en `<dir>/paginas/`): ✓ cita comprobada · ✗ cita no encontrada (esa fuente
   no cuenta) · una página que no abre queda «sin comprobar» y sí cuenta. La fecha que dice la página manda sobre la
@@ -228,7 +239,7 @@ en tendencia · 1 noticia, aún no tendencia · 1 tema propio»):
 |---|---|
 | TR1 | el esquema del candidato (y del registro, con `--check`): cada subpuntaje con su razón, ≥ 1 fuente con url y cita |
 | TR2 | el hecho tiene ≤ 7 días o casa con una señal viva; si no, no es tendencia |
-| TR3 | sin 1 fuente oficial o 2 grupos de medios **sobre el hecho** (fechadas en los últimos 7 días; una nota más vieja o sin fecha es un antecedente y no confirma lo de hoy; una cita que no está en su página no cuenta): `verificable` ≤ 3 y el aviso «por confirmar» |
+| TR3 | sin 1 fuente oficial o 2 grupos de medios **sobre el hecho** (fechadas en los últimos 7 días; una nota más vieja o sin fecha es un antecedente y no confirma lo de hoy; una cita que no está en su página no cuenta): `verificable` ≤ 3 y el aviso «por confirmar», salvo que haya respaldo en titulares de otros grupos (4, y lo dice) |
 | TR4 | lo de fuera de Guatemala sin `angulo_gt` con su fuente se descarta |
 | TR5 | lo ya producido en 60 días no se propone (casa por tema **y** por alguna palabra del id del candidato: «acatenango-…» no repite «la erupción del volcán de Fuego»): sale en «ya lo tienes» (puede valer volver a subirlo), salvo un express de ≤ 48 h, que es un hecho nuevo y se queda con el aviso; lo descartado no vuelve en 14 días; lo propuesto en los últimos 3 días que sigue vivo sale como «sigue · día N» |
 | TR6 | el formato cumple lo suyo (§ 4) |

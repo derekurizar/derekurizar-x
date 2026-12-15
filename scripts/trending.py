@@ -64,6 +64,15 @@ interese. Cada opción lleva su `clase` (clase_de()):
   propio      sin ninguna señal hoy: vale por el tema, no por el momento, y no depende del reloj
 La clase no cambia la puntuación (con pocos videos no se sabe cuál rinde más): `calibrar` las compara con las vistas.
 
+Verificación real (v3, ola 1). El 2026-12-14, 11 de 14 opciones salían «por confirmar» aunque la prensa las cubría de
+sobra (el estado de sitio: 6 grupos de medios y verificable 2): solo contaba la nota que abrió el explorador.
+  · agrupar() une los titulares por NOMBRES PROPIOS (dos en común), no por claves sueltas: el digesto enseña cada hecho
+    entero, con enlaces directos de grupos distintos, y el explorador puede citar el segundo medio sin buscarlo;
+  · respaldos_de(): los titulares de otros medios que hablan de lo mismo (dos nombres en común, o uno y cuatro fichas).
+    Si con ellos hay ≥ 2 grupos de medios o uno oficial, `verificable` = RESPALDO (4) y el aviso ya no dice «por
+    confirmar» sino «respaldo en titulares de N grupos (sin abrir)». El 5 sigue siendo solo de las fuentes citadas con
+    su cita comprobada. Es respaldo del TEMA, no prueba del hecho. Viajan en el expediente como pistas.
+
 Gates de `importar`:
   TR1 esquema del candidato (y del registro, con --check)
   TR2 el hecho tiene ≤ HECHO_MAX_DIAS días o casa con una señal viva; si no, no es tendencia
@@ -217,6 +226,9 @@ INICIO_DE_FRASE = ".:;¿¡?!«»\"“”(|—–-·"
 CONTEXTO_PARTE = 0.3    # una clave es «de lo que habla» un término si sale en esta parte de sus titulares (y en ≥ 2)
 CONTEXTO_MAX = 20       # términos de X «en Guatemala» a los que se les busca contexto en Google Noticias
 FUENTES_COMPROBADAS = 3  # fuentes por candidato cuya cita se busca en la página
+RESPALDO = 4            # `verificable` cuando lo citado no alcanza pero los titulares de otros grupos sí
+RESPALDOS_MAX = 4       # titulares de respaldo que se guardan por opción
+TITLE_CASE = 0.6        # un titular con más de esta parte de palabras en mayúscula no dice cuáles son nombres
 YA_MAX = 5              # piezas del canal que salen en «ya lo tienes» desde las señales
 SIN_RED = bool(os.environ.get("TRENDING_SIN_RED"))   # pruebas: nada baja de la web (ni contexto ni páginas)
 RE_ID = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -333,11 +345,12 @@ def nombres(*textos):
     N = set()
     for t in textos:
         t = str(t or "")
-        N |= {frozenset([AG.plano(m.group(0))]) for m in RE_SIGLA.finditer(t)} | {frozenset([c]) for c in compuestos(t)}
+        N |= {frozenset([c]) for c in compuestos(t)}
         grupo, fin = set(), None
         for m in RE_PALABRA.finditer(t):
             w, antes = m.group(0), t[:m.start()].rstrip()
-            propia = len(w) >= 4 and w[0].isupper() and bool(antes) and antes[-1] not in INICIO_DE_FRASE
+            sigla = bool(RE_SIGLA.fullmatch(w))   # una sigla es nombre donde esté, y pegada a otro es parte de él («Antigua GFC»)
+            propia = sigla or (len(w) >= 4 and w[0].isupper() and bool(antes) and antes[-1] not in INICIO_DE_FRASE)
             if grupo and not (propia and fin is not None and not t[fin:m.start()].strip()):   # se cortó la racha de mayúsculas
                 N.add(frozenset(grupo))
                 grupo = set()
@@ -349,6 +362,38 @@ def nombres(*textos):
         if grupo:
             N.add(frozenset(grupo))
     return N
+
+
+def nombres_titular(titulo, conocidos=frozenset()):
+    """Los nombres propios de un TITULAR (nombres()), con dos cuidados: un titular en «Title Case» no dice cuáles son
+    (→ conjunto vacío), y su primera palabra cuenta como nombre si en otros titulares aparece con mayúscula a media
+    frase (`conocidos`: «Xelajú elimina a…», «Portillo busca…»)."""
+    t = str(titulo or "")
+    w = RE_PALABRA.findall(t)
+    if len(w) >= 4 and sum(1 for x in w if x[0].isupper()) / float(len(w)) > TITLE_CASE:
+        return set()
+    N = nombres(t)
+    if w and len(w[0]) >= 4 and w[0][0].isupper() and AG.plano(w[0]) in conocidos and not any(AG.plano(w[0]) in n for n in N):
+        N.add(frozenset([AG.plano(w[0])]))
+    return N
+
+
+def nombres_conocidos(titulos):
+    """Las palabras que algún titular (no en Title Case) escribe con mayúscula a media frase: nombres propios seguros."""
+    out = set()
+    for t in titulos:
+        w = RE_PALABRA.findall(str(t or ""))
+        if not (len(w) >= 4 and sum(1 for x in w if x[0].isupper()) / float(len(w)) > TITLE_CASE):
+            out |= set().union(*nombres(t)) if nombres(t) else set()
+    return out
+
+
+def nombres_en_comun(Na, pa, Nb, pb):
+    """Cuántos nombres comparten dos titulares: un nombre de uno cuenta si alguna de sus palabras está en el otro titular
+    y allá también es parte de un nombre."""
+    de_a = sum(1 for n in Na if n & pb and any(n & m for m in Nb))
+    de_b = sum(1 for m in Nb if m & pa and any(m & n for n in Na))
+    return min(de_a, de_b)   # «Antigua GFC» es UN nombre aunque el otro titular lo traiga partido
 
 
 def con_fichas(titulares):
@@ -380,6 +425,39 @@ def cobertura(x, TF):
     hits = [t for t, kt, pt in TF if casan_fichas(todas, N, kt, pt)]
     return {"n": len(hits), "grupos": sorted({t["grupo"] for t in hits if t.get("clase")}), "dominios": sorted({t["dominio"] for t in hits}),
             "ultima": max([t["fecha"] for t in hits] or [None], key=lambda v: v or "")}
+
+
+def respaldos_de(x, TF, ahora):
+    """Los titulares de ≤ FUENTE_MAX_DIAS días que hablan de lo mismo que un candidato (o una tendencia del registro), uno
+    por grupo de medios: dos nombres propios en común, o uno y cuatro fichas. Más estricto que cobertura(): de aquí sale
+    si algo deja de estar «por confirmar». → [{medio, grupo, clase, url, fecha, titular}], oficiales y directos primero."""
+    f = x.get("formato") or {}
+    textos = (x.get("titulo"), f.get("tema"), x.get("que_pasa"))
+    todas = set().union(*(fichas(t) for t in textos)) | fichas(str(x.get("id") or "").replace("-", " "))
+    N = nombres(*textos)
+    hits = []
+    for t, kt, pt in TF:
+        e, d = sum(1 for n in N if n & pt), momento(t.get("fecha"))
+        if t.get("clase") and (e >= 2 or (e >= 1 and len(kt & todas) >= 4)) and d and horas_entre(d, ahora) <= FUENTE_MAX_DIAS * 24:
+            hits.append(t)
+    out, vistos = [], set()
+    for t in sorted(hits, key=lambda t: (t["clase"] != "oficial", "news.google.com" in t["url"], t["fecha"])):
+        if t["grupo"] not in vistos:
+            vistos.add(t["grupo"])
+            out.append({"medio": t["medio"], "grupo": t["grupo"], "clase": t["clase"], "url": t["url"], "fecha": t["fecha"], "titular": t["titulo"]})
+    return out[:RESPALDOS_MAX]
+
+
+def verificable_con_respaldo(x, ahora, TF):
+    """(`verificable`, respaldos): lo que dan las fuentes citadas y, si eso no llega a 4, RESPALDO cuando entre lo citado
+    y los titulares de otros grupos hay ≥ 2 grupos de medios o uno oficial."""
+    v = verificable(x, ahora)
+    R = respaldos_de(x, TF, ahora) if TF else []
+    propios = {g for cls, g, _ in fuentes_que_cuentan(x, ahora) if cls == "medio"}
+    R = [r for r in R if r["grupo"] not in propios]
+    if v < RESPALDO and (any(r["clase"] == "oficial" for r in R) or len(propios | {r["grupo"] for r in R if r["clase"] == "medio"}) >= 2):
+        v = RESPALDO
+    return v, R
 
 
 def casa_claves(a, b, minimo=AG.UMBRAL_TEMA):
@@ -450,28 +528,49 @@ def bajar(url, destino):
 def agrupar(titulares, ahora):
     """Los titulares que cuentan el mismo hecho → hechos [{titulo, claves, n, dominios, grupos, oficial, primera, ultima,
     ultima_hora, de_guatemala, enlaces}] (sin id todavía). Cada titular se compara con el primero de su grupo."""
-    hechos = []
+    # sin repetidos y en orden de llegada
+    T, vistos = [], set()
     for t in sorted(titulares, key=lambda x: x["fecha"]):
-        ks = AG.claves(t["titulo"])
-        if len(ks) < 2:
-            continue
-        h = next((x for x in hechos if casa_claves(ks, x["_claves"])), None)
-        if not h:
-            h = {"titulo": t["titulo"], "_claves": ks, "_t": []}
-            hechos.append(h)
-        if not any(x["url"] == t["url"] or (x["dominio"] == t["dominio"] and x["titulo"] == t["titulo"]) for x in h["_t"]):
-            h["_t"].append(t)
+        k = (t["dominio"], t["titulo"])
+        if k not in vistos and t["url"] not in vistos:
+            vistos |= {k, t["url"]}
+            T.append(t)
+    conocidos = nombres_conocidos(t["titulo"] for t in T)
+    K, N, P = [AG.claves(t["titulo"]) for t in T], [nombres_titular(t["titulo"], conocidos) for t in T], [palabras(t["titulo"]) for t in T]
+    padre = list(range(len(T)))
+
+    def raiz(i):
+        while padre[i] != i:
+            padre[i] = padre[padre[i]]
+            i = padre[i]
+        return i
+    # 1) dos nombres propios en común: el mismo hecho aunque cada medio lo titule a su manera
+    for i in range(len(T)):
+        for j in range(i):
+            if len(N[i]) >= 2 and len(N[j]) >= 2 and raiz(i) != raiz(j) and nombres_en_comun(N[i], P[i], N[j], P[j]) >= 2:
+                padre[max(raiz(i), raiz(j))] = min(raiz(i), raiz(j))
+    # 2) lo que quedó suelto (sin dos nombres, o en Title Case), por sus claves contra el primer titular de cada hecho
+    for i in range(len(T)):
+        if raiz(i) == i and not any(raiz(j) == i for j in range(len(T)) if j != i) and len(K[i]) >= 2:
+            j = next((j for j in range(i) if raiz(j) == j and casa_claves(K[i], K[j])), None)
+            if j is not None:
+                padre[i] = j
+    grupos = {}
+    for i in range(len(T)):
+        if len(K[i]) >= 2 or len(N[i]) >= 2:
+            grupos.setdefault(raiz(i), []).append(i)
     out = []
-    for h in hechos:
-        ts = h.pop("_t")
+    for idx in grupos.values():
+        ts = [T[i] for i in idx]
         primera = momento(min(x["fecha"] for x in ts))
         gt = [x for x in ts if x["de_guatemala"]]
         vistos, enlaces = set(), []
-        for x in sorted(ts, key=lambda x: ("news.google.com" in x["url"], not x["de_guatemala"], x["clase"] is None, x["fecha"])):
-            if x["dominio"] not in vistos and len(enlaces) < 4:
-                vistos.add(x["dominio"])
-                enlaces.append({"medio": x["medio"], "dominio": x["dominio"], "url": x["url"], "fecha": x["fecha"]})
-        out.append({"titulo": (gt or ts)[0]["titulo"], "claves": sorted(h.pop("_claves")), "n": len(ts),
+        # los enlaces: de grupos distintos, los directos primero (el explorador cita el segundo medio sin buscarlo)
+        for x in sorted(ts, key=lambda x: ("news.google.com" in x["url"], x["clase"] != "oficial", not x["de_guatemala"], x["clase"] is None, x["fecha"])):
+            if (x["grupo"] if x["clase"] else x["dominio"]) not in vistos and len(enlaces) < 4:
+                vistos.add(x["grupo"] if x["clase"] else x["dominio"])
+                enlaces.append({"medio": x["medio"], "dominio": x["dominio"], "url": x["url"], "fecha": x["fecha"], "titular": x["titulo"]})
+        out.append({"titulo": (gt or ts)[0]["titulo"], "claves": sorted(set().union(*(K[i] for i in idx))), "n": len(ts),
                     "dominios": sorted({x["dominio"] for x in ts}), "grupos": sorted({x["grupo"] for x in ts if x["clase"]}),
                     "oficial": any(x["clase"] == "oficial" for x in ts), "primera": min(x["fecha"] for x in ts), "ultima": max(x["fecha"] for x in ts),
                     "ultima_hora": horas_entre(primera, ahora) <= ULTIMA_HORA_H, "de_guatemala": bool(gt), "enlaces": enlaces})
@@ -520,7 +619,9 @@ def digesto(S):
     """El texto que leen los exploradores: corto, una señal por línea, cada una con su id."""
     L = ["SEÑALES DE TENDENCIA · %s %s (hora de Guatemala). Son pistas, no hechos verificados." % (S["fecha"], S["hora"]),
          "Cita en `senales` de cada candidato los ids que casan con él (g = Google Trends, x = X, h = hecho en la prensa, t = TikTok).",
-         "Un medio sin enlace viene de Google Noticias: busca la nota por su titular y cita la url del medio, nunca la de news.google.com.", ""]
+         "Un medio sin enlace viene de Google Noticias: busca la nota por su titular y cita la url del medio, nunca la de news.google.com.",
+         "Si un hecho trae enlaces de DOS grupos de medios, cita los dos en `fuentes` (la cita puede ser el titular de la nota, tal cual): "
+         "con un solo medio el candidato queda sin confirmar.", ""]
     g = [t for t in S["terminos"] if t["id"].startswith("g")]
     if g:
         L.append("GOOGLE TRENDS · Guatemala (lo más buscado ahora)")
@@ -657,7 +758,8 @@ def cmd_senales(a):
     caps = leer(os.path.join(d, "captura_seguidores.json"))
     seguidores = leer_seguidores(caps)
     leidas["seguidores"] = len(seguidores) if caps is not None else "no leída"
-    hechos = sorted(agrupar(T["titulares"], ahora), key=fuerza_hecho, reverse=True)
+    # los titulares del contexto de X (lo que Google Noticias trae con cada tendencia) también son prensa de hoy
+    hechos = sorted(agrupar(T["titulares"] + [t for ts in (T.get("contexto") or {}).values() for t in ts], ahora), key=fuerza_hecho, reverse=True)
     for i, h in enumerate(hechos):
         h["id"] = "h%d" % (i + 1)
         h["terminos"] = [t["id"] for t in terminos if casa_termino(t["termino"], h["titulo"])]
@@ -1131,12 +1233,14 @@ def total(partes, saturado):
     return max(0, int(round(sum((partes[k] - 1) / 4.0 * w for k, w in PESOS.items()))) - (PENA_SATURADO if saturado else 0))
 
 
-AVISOS_DE_FUENTES = ("por confirmar", "cita no encontrada", "se vence en ~")   # y «N fuente(s) no abrieron»: se recalculan al arrastrar
+AVISOS_DE_FUENTES = ("por confirmar", "cita no encontrada", "se vence en ~", "respaldo en titulares")   # y «N fuente(s) no abrieron»: se recalculan al arrastrar
 
 
 def avisos_de_fuentes(c, v, ahora):
     """Lo que hay que saber de las fuentes de un candidato (o de una tendencia del registro) con `verificable` = v."""
     out, fs = [], [x for x in c.get("fuentes") or [] if isinstance(x, dict)]
+    if v == RESPALDO and c.get("respaldos"):
+        out.append("respaldo en titulares de %d grupo(s) (sin abrir): %s" % (len(c["respaldos"]), ", ".join(r["medio"] for r in c["respaldos"])))
     if v <= 3:
         viejas = len([x for x in fs if x.get("comprobada") is not False]) - len(fuentes_que_cuentan(c, ahora))
         out.append("por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho%s" % (
@@ -1152,7 +1256,8 @@ def puntuar(c, S, rel, sat, ahora, TF=None):
     buenas, quitadas, por_id = senales_validas(c, S)
     cov = cobertura(c, TF) if TF else None
     tv, donde, ultima = tendencia(c, buenas, por_id, ahora, cov)
-    partes = {"tendencia": tv, "verificable": verificable(c, ahora), "ventana": ventana(c, rel, ahora)}
+    vv, c["respaldos"] = verificable_con_respaldo(c, ahora, TF)
+    partes = {"tendencia": tv, "verificable": vv, "ventana": ventana(c, rel, ahora)}
     partes.update({k: c["puntaje"][k] for k in DEL_EXPLORADOR})
     saturado = sorted(k for k in claves_cand(c) if k in sat)
     avisos = []
@@ -1274,7 +1379,7 @@ def resumen(c, corrida_fecha):
             "formato": {k: f[k] for k in ("flujo", "tema", "razon", "idea_visual", "criterio", "protagonista", "foto_url", "tipo") if f.get(k)},
             "comando": comando_de(c), "viral": c["viral"], "partes": c["partes"], "razones": {k: str(c["razones"][k])[:160] for k in DEL_EXPLORADOR},
             "donde": c["donde"], "clase": c.get("clase"), "avisos": c["avisos"] + c.get("_cambios", []), "senales": c["senales"], "vida_h": c["vida_h"],
-            "pico": c.get("pico") or None, "reloj": c["reloj"], "cobertura": c.get("cobertura"),
+            "pico": c.get("pico") or None, "reloj": c["reloj"], "cobertura": c.get("cobertura"), "respaldos": c.get("respaldos") or [],
             "fuentes": [{"medio": str(x.get("medio") or FW.dominio(str(x.get("url") or ""))), "url": x["url"], "fecha": str(x.get("fecha") or "")[:16],
                          "cita": re.sub(r"\s+", " ", str(x.get("cita") or "")).strip()[:200], **({"comprobada": x["comprobada"]} if "comprobada" in x else {})}
                         for x in c["fuentes"] if isinstance(x, dict) and re.match(r"https?://", str(x.get("url") or ""))][:6],
@@ -1497,7 +1602,7 @@ def arrastrar(reg, actuales, ahora, S, TF, rel, cid, d=None, paginas=None, compr
         partes, saturado, r = dict(t["partes"]), t["viral"] != total(t["partes"], False), rel[t["formato"]["flujo"]]
         if comprobar and d:   # sus citas también se buscan en la página (una vez: quedan anotadas en la fuente)
             comprobar_fuentes([t], d, paginas)
-            partes["verificable"] = verificable(t, ahora)
+        partes["verificable"], t["respaldos"] = verificable_con_respaldo(t, ahora, TF)
         t["avisos"] = [x for x in t.get("avisos") or [] if not x.startswith(AVISOS_DE_FUENTES) and "no abrieron: sin comprobar" not in x] + avisos_de_fuentes(t, partes["verificable"], ahora)
         partes["tendencia"] = tv if leyo_x else max(tv, partes["tendencia"])
         veces = horas_entre(ahora, limite) * 60.0 / max(1, r["min"])
@@ -1763,6 +1868,9 @@ def texto_expediente(t, corrida, ahora, rel=None):
         L.append("Avisos: %s" % " · ".join(t["avisos"]))
     L.append("Fuentes ya encontradas (PISTAS: se abren y se confirman; no se dan por ciertas):")
     L += ["  - %s%s %s%s" % (x["medio"], " (%s)" % x["fecha"][:10] if x.get("fecha") else "", x["url"], " — «%s»" % x["cita"] if x.get("cita") else "") for x in t.get("fuentes") or []]
+    if t.get("respaldos"):
+        L.append("Titulares de otros medios sobre lo mismo (SIN ABRIR: empieza por aquí para la segunda fuente):")
+        L += ["  - %s (%s) %s — «%s»" % (r["medio"], r["fecha"][:10], "busca la nota por su titular" if "news.google.com" in r["url"] else r["url"], r["titular"]) for r in t["respaldos"]]
     return "\n".join(L)
 
 
@@ -1782,6 +1890,10 @@ def lineas_expediente(trabajo):
     L += ["- Avisos: %s" % " · ".join(T["avisos"])] if T.get("avisos") else []
     L += ["- %s%s %s%s" % (x.get("medio"), " (%s)" % str(x["fecha"])[:10] if x.get("fecha") else "", x.get("url"), " — «%s»" % x["cita"] if x.get("cita") else "")
           for x in T.get("fuentes") or []]
+    if T.get("respaldos"):
+        L.append("- Titulares de otros medios sobre lo mismo, SIN ABRIR (ábrelos con `leer`: suelen dar la segunda fuente):")
+        L += ["  · %s (%s) %s — «%s»" % (r.get("medio"), str(r.get("fecha"))[:10], "busca la nota por su titular" if "news.google.com" in str(r.get("url")) else r.get("url"), r.get("titular"))
+              for r in T["respaldos"]]
     return L
 
 
@@ -1799,7 +1911,7 @@ def cmd_expediente(a):
             print("[trending] no existe la sesión %s: corre primero el `preparar` del flujo" % a.trabajo, file=sys.stderr)
             return 2
         escribir(os.path.join(d, "tendencia.json"), dict({k: t.get(k) for k in ("id", "titulo", "que_pasa", "cuando", "angulo", "gancho", "formato", "comando", "viral",
-                                                                              "pico", "reloj", "avisos", "fuentes", "clase")}, corrida=c["id"]))
+                                                                              "pico", "reloj", "avisos", "fuentes", "clase", "respaldos")}, corrida=c["id"]))
         with open(os.path.join(d, "tendencia.md"), "w", encoding="utf-8") as fh:
             fh.write(txt + "\n")
         t["en_produccion"] = {"trabajo": os.path.relpath(d, RAIZ) if d.startswith(RAIZ + os.sep) else d, "desde": ahora.strftime("%Y-%m-%dT%H:%M")}

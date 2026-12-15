@@ -15,7 +15,8 @@ con un registro malo; el expediente (`expediente --trabajo`, el bloque de los di
 y vencidas, `importar --pulso`); la señal más fiel (la cobertura sobre los titulares crudos por nombres propios, el
 contexto de un término de una palabra, una cita que no está en la página, «ya lo tienes» desde las señales); lo que
 viene (pico obligatorio y futuro, nunca express, su sección aparte y su reloj contra el pico); la clase de cada opción
-(en tendencia · noticia, aún no tendencia · tema propio: una noticia no es una tendencia); y que nada toca ideas/ ni
+(en tendencia · noticia, aún no tendencia · tema propio: una noticia no es una tendencia); la verificación real (hechos
+agrupados por nombres propios, el respaldo en titulares y sus pistas en el expediente); y que nada toca ideas/ ni
 memoria/ reales.
 
 Uso: python3 scripts/pruebas/trending.py [--demo]   (--demo imprime el reporte de la maqueta: make trending-fixture)
@@ -298,8 +299,12 @@ def main():
         ok("xelaju-a-la-final" in D and "repetida entre exploradores" in D["xelaju-a-la-final"] and any("soy502" in f["url"] for f in a["fuentes"]),
            "el repetido entre frentes se funde: queda uno con las fuentes de los dos")
         p = T["portillo-condena-confirmada"]
-        ok(p["partes"]["verificable"] == 2 and any(x.startswith("por confirmar") for x in p["avisos"]) and any(x.startswith("⚠ sensible") for x in p["avisos"]),
-           "TR3: un solo medio = verificable 2 y «por confirmar»; lo sensible sale avisado: %s" % p["avisos"])
+        ok(p["partes"]["verificable"] == 4 and not any(x.startswith("por confirmar") for x in p["avisos"]) and any(x.startswith("⚠ sensible") for x in p["avisos"])
+           and "respaldo en titulares de 1 grupo(s) (sin abrir): prensalibre.com" in p["avisos"] and [r["grupo"] for r in p["respaldos"]] == ["prensa-libre"],
+           "respaldo en titulares: citó un solo medio (La Hora), pero Prensa Libre titula lo mismo: verificable 4, ya no «por confirmar»; lo sensible sale avisado: %s" % p["avisos"])
+        vm = T["alcalde-de-mixco-antecedentes"]
+        ok(vm["partes"]["verificable"] == 1 and vm["respaldos"] == [] and any(x.startswith("por confirmar") for x in vm["avisos"]),
+           "sin titulares de otros medios, un candidato sin fuentes del hecho sigue «por confirmar»: %s" % vm["avisos"])
         ok(p["partes"]["tendencia"] == 4 and any("g2" in x and "no casa" in x for x in p["avisos"]) and "g2" not in p["senales"],
            "Portillo: X en Guatemala (+2) y 2 grupos (+1) = 4; la señal de Rania que citó no casa y se quita")
         ok(D.get("rania-jordania-navidad", "").startswith("TR4"), "TR4: lo de fuera sin angulo_gt se descarta")
@@ -344,6 +349,31 @@ def main():
            and "puede que ya lo sea" in TR.linea_senal({"donde": ["2 grupos de medios (2 dominios)"], "cuando": "2026-12-14"}, ah2, pulso=True)
            and "nadie lo busca ni lo habla todavía" in TR.linea_senal({"donde": ["2 grupos de medios (2 dominios)"], "cuando": "2026-12-14"}, ah2),
            "la línea de señal dice por qué: tema propio; noticia (en el pulso, «puede que ya lo sea»)")
+
+        # v3 · verificación real: los hechos se agrupan por nombres propios
+        def tit(i, titulo, dom, grupo, clase="medio"):
+            return {"titulo": titulo, "medio": dom, "dominio": dom, "clase": clase, "grupo": grupo, "fecha": "2026-12-14T%02d:00" % (6 + i), "url": "https://%s/n%d" % (dom, i),
+                    "feed": "x", "de_guatemala": True}
+        Hn = TR.agrupar([
+            tit(0, "Estado de sitio se extenderá a Escuintla, Ixchiguán y Tajumulco, anuncia el Ejecutivo", "prensalibre.com", "prensa-libre"),
+            tit(1, "Gobierno amplía estado de Sitio a Escuintla e Ixchiguán y Tajumulco en San Marcos", "emisorasunidas.com", "emisoras-unidas"),
+            tit(2, "Gobierno prorroga el estado de sitio en Zacapa e Izabal y lo lleva a Escuintla y Tajumulco", "agn.gt", "agn.gt", "oficial"),
+            tit(3, "Se cumplen 30 días del estado de sitio en Zacapa e Izabal", "lahora.gt", "la-hora"),
+            tit(4, "Antigua GFC anuncia la salida de Mauricio Tapia", "prensalibre.com", "prensa-libre"),
+            tit(5, "Mauricio Tapia deja de ser técnico de Antigua GFC", "emisorasunidas.com", "emisoras-unidas"),
+            tit(6, "Xelajú MC Elimina A Antigua GFC Y Va A La Final", "lared1061.com", "lared", None),
+            tit(7, "Accidente deja un fallecido en la zona 18", "publinews.gt", "publinews"),
+            tit(8, "Accidente de tránsito deja una decena de heridos en la ruta Interamericana", "prensalibre.com", "prensa-libre")], TR.momento("2026-12-14T18:00"))
+        sitio = next(h for h in Hn if "sitio" in h["titulo"].lower())
+        tapia = next(h for h in Hn if "Tapia" in h["titulo"])
+        ok(sitio["n"] == 4 and len(sitio["grupos"]) == 4 and sitio["oficial"] and tapia["n"] == 2 and sorted(tapia["grupos"]) == ["emisoras-unidas", "prensa-libre"],
+           "hechos por nombres propios: cuatro titulares distintos del estado de sitio son un hecho de 4 grupos (uno oficial), encadenados por los nombres que comparten: %s" % [(h["titulo"][:30], h["n"]) for h in Hn])
+        ok(len(Hn) == 5 and sitio["enlaces"][0]["dominio"] == "agn.gt" and len({e["dominio"] for e in sitio["enlaces"]}) == 4 and sitio["enlaces"][0]["titular"].startswith("Gobierno prorroga"),
+           "un titular en Title Case no aporta nombres y dos accidentes distintos no se juntan; los enlaces son de grupos distintos, el oficial primero: %s" % len(Hn))
+        ok(TR.nombres("El técnico de Antigua GFC habló con la PMT") == {frozenset({"antigua", "gfc"}), frozenset({"pmt"})} and TR.nombres_titular("Xelajú MC Elimina A Antigua GFC Y Va A La Final") == set()
+           and frozenset({"portillo"}) in TR.nombres_titular("Portillo busca volver al Congreso", {"portillo"}) and TR.nombres_titular("Portillo busca volver al Congreso") == set(),
+           "nombres(): una sigla pegada a un nombre es parte de él; la primera palabra de un titular cuenta si en otro titular es nombre")
+        ok("cita los dos en `fuentes`" in txt, "el digesto le pide al explorador citar el segundo grupo de medios cuando el hecho lo trae")
 
         # la señal más fiel
         TFp = TR.con_fichas([{"titulo": t, "url": "u%d" % i, "dominio": dm, "clase": cl, "grupo": gr, "fecha": "2026-12-14T0%d:00" % i} for i, (t, dm, cl, gr) in enumerate((
@@ -532,6 +562,10 @@ def main():
         trab = os.path.join(base, "sesiones", "express-renuncia-ministro")
         os.makedirs(trab)
         cod, out = correr(base, mem, "expediente", "una-renuncia-de-hoy", "--trabajo", trab)
+        cod, outp = correr(base, mem, "expediente", "portillo-condena-confirmada")
+        ok(cod == 0 and "Titulares de otros medios sobre lo mismo (SIN ABRIR: empieza por aquí para la segunda fuente):" in outp
+           and "prensalibre.com (2026-12-13) https://www.prensalibre.com/guatemala/justicia/portillo-condena — «Corte confirma la condena de Portillo por lavado de dinero»" in outp,
+           "el expediente lleva los titulares de respaldo como pistas, con su enlace directo:\n%s" % outp[-600:])
         ok(cod == 0 and "Comando: /noticia-express-historia renuncia el ministro de Comunicaciones tendencia:una-renuncia-de-hoy" in out
            and "— «una cita literal de la nota»" in out and "Reloj: listo en ≤ 4 h" in out and "queda en producción" in out, "expediente --trabajo: el comando con tendencia:<id>, las citas y el reloj:\n%s" % out)
         TJ = json.load(open(os.path.join(trab, "tendencia.json"), encoding="utf-8"))
