@@ -1,0 +1,44 @@
+{
+  "_comentario": "Sets de /reconstruccion (modo de /video-3d): un lugar realista armado en Blender con muebles y texturas CC0 de Poly Haven (sesiones/_descargas/polyhaven). Coordenadas locales en metros: x a la derecha, y hacia el fondo, z arriba; el motor pone cada set lejos de los demás. `lugares` son los puntos con nombre que el guion usa en `de`, `a` y `mira`; `props` son los objetos que pueden salir en plano detalle (pos, tam = lo que mide lo largo, frente = hacia dónde mira en grados (0 = +x, -90 = -y), elev = ángulo de la cámara de detalle, palabras = lo que en la voz lo nombra: RC5); `caja` = dónde puede estar la cámara [xmin, xmax, ymin, ymax]. Lo dibuja scripts/reconstruccion_motor/sets.py; la ficha y el dibujo cambian juntos.",
+  "version": 1,
+  "sets": {
+    "calle_noche": {
+      "nombre": "Calle de colonia de noche",
+      "describe": "Calle de dos sentidos con acera, edificios de 3 pisos con ventanas encendidas, dos persianas de tienda, faroles, bolsas de basura y un carro cubierto; de noche (luna fría y faroles cálidos).",
+      "params": {"patrulla": "true: luces roja y azul que alternan al fondo de la calle (se encienden con el evento `encender`)"},
+      "lugares": {
+        "acera_lejos": [-3.2, 11.0], "acera_cerca": [-3.2, 6.5], "frente_tienda": [-5.0, 8.0], "tienda": [-6.2, 8.0],
+        "esquina": [-3.0, 0.0], "calle": [0.0, 5.0], "carro": [-2.6, 13.0], "fondo": [-2.0, 20.0]
+      },
+      "props": {
+        "patrulla": {"pos": [-1.1, 12.0, 1.4], "tam": 3.0, "frente": -90, "elev": 8, "palabras": ["patrulla", "policía", "policia", "pnc", "agentes", "autopatrulla"]},
+        "persiana": {"pos": [-6.9, 8.0, 1.3], "tam": 2.6, "frente": 0, "elev": 6, "palabras": ["tienda", "negocio", "persiana", "local", "comercio"]}
+      },
+      "caja": [-6.6, 14.0, -30.0, 30.0]
+    },
+    "pared_reloj": {
+      "nombre": "Reloj de pared",
+      "describe": "Un reloj de pared sobre yeso con luz cálida de lado; marca la hora del parámetro `hora` (HH:MM, 24 h) o la de la toma.",
+      "params": {"hora": "HH:MM en 24 h (la toma puede traer la suya en `hora`)"},
+      "lugares": {"frente": [0.0, -2.5]},
+      "props": {
+        "reloj": {"pos": [0.0, -0.17, 2.2], "tam": 0.64, "frente": -90, "elev": 4, "palabras": ["hora", "reloj", "minutos", "a las", "de la noche", "de la tarde", "de la mañana", "madrugada", "mediodía"]}
+      },
+      "caja": [-3.0, 3.0, -8.0, -0.4]
+    },
+    "sala": {
+      "nombre": "Sala de una casa",
+      "describe": "Sala con piso de madera, paredes de yeso, tres ventanales de noche, sofá, mesa de centro, gavetero, planta, silla plástica y lámpara de techo; la puerta de la calle a la izquierda.",
+      "params": {},
+      "lugares": {
+        "puerta": [-6.4, -1.4], "entrada": [-5.0, -1.0], "centro": [0.6, 0.1], "sofa": [-1.4, 2.3], "mesa": [-1.3, 1.2],
+        "frente_mesa": [1.8, 0.6], "ventana": [0.0, 3.3], "esquina": [4.0, -0.5]
+      },
+      "props": {
+        "telefono": {"pos": [-1.3, 1.7, 0.42], "tam": 0.16, "frente": -90, "elev": 52, "palabras": ["teléfono", "telefono", "celular", "llamó", "llamo", "llama", "llamada", "marcó", "marca", "110", "1-1-0"]},
+        "puerta": {"pos": [-6.88, -1.5, 1.05], "tam": 1.0, "frente": 0, "elev": 6, "palabras": ["puerta"]}
+      },
+      "caja": [-6.5, 6.5, -9.0, 3.5]
+    }
+  }
+}

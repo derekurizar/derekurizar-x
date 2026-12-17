@@ -80,5 +80,13 @@ sesiones/_fixture_express/trabajo/
 sesiones/_fixture_agenda/salida/
 # la mesa de archivo congelada (scripts/pruebas/mesa_congelada.py): escenas, planos y fichas sin render ni imágenes; se rehace con --congelar
 !sesiones/_fixture_mesa_congelada/
+!sesiones/_fixture_reconstruccion/
+sesiones/_fixture_reconstruccion/prueba/
+sesiones/_fixture_reconstruccion/render/
+sesiones/_fixture_reconstruccion/capas/
+sesiones/_fixture_reconstruccion/salida/
+sesiones/_fixture_reconstruccion/hoja.png
+sesiones/_fixture_reconstruccion/blender.log
+sesiones/_fixture_reconstruccion/escena.blend
 congreso/*/*.mp4
 express-historia/*/*.mp4
