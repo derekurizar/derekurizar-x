@@ -191,7 +191,7 @@ def _zonas(cuerpo, rig):
     return dict(co=co, dom=dom, cabeza=cabeza, cuello=_rama(rig, "neck01") - cabeza, z0=z0, z1=z1, y0=y0, y1=y1, zb=zb)
 
 
-def _hebras(cuerpo, nombre, dentro, color, largo, cantidad, rizo=0.0, grosor=0.0012):
+def _hebras(cuerpo, nombre, dentro, color, largo, cantidad, rizo=0.0, grosor=0.0012, peinado=(0.0, 0.0, -1.0), volumen=0.25):
     """Pelo de verdad (partículas de pelo) sobre las caras del cuerpo cuyos vértices están en `dentro`: una copia del
     cuerpo que solo conserva esas caras, se deforma con el esqueleto y no se ve; se ven sus hebras."""
     import bmesh
@@ -222,7 +222,16 @@ def _hebras(cuerpo, nombre, dentro, color, largo, cantidad, rizo=0.0, grosor=0.0
     st.type = "HAIR"
     st.count = cantidad
     st.use_advanced_hair = True
-    st.factor_random = 0.0
+    # peinadas: el pelo no sale derecho de la piel (eso se ve como cepillo de perfil); cae hacia `peinado` y solo
+    # `volumen` de su dirección sigue la normal
+    # el largo de una hebra es 4 veces la velocidad inicial (Blender: hair_length = 4 · |v|): la dirección se reparte
+    # entre la normal y el peinado y su suma mide `largo`
+    pz = Vector(peinado).normalized()
+    v = pz * (1.0 - volumen)
+    k = largo / 4.0 / max(1e-6, (v + Vector((0, 0, volumen))).length)   # la normal varía; se toma la de arriba como medida
+    st.normal_factor = volumen * k
+    st.object_align_factor = tuple(c * k for c in v)
+    st.factor_random = 0.05 * k
     st.child_type = "INTERPOLATED"
     st.child_percent = 6
     st.rendered_child_count = 6
@@ -240,7 +249,6 @@ def _hebras(cuerpo, nombre, dentro, color, largo, cantidad, rizo=0.0, grosor=0.0
     st.material_slot = m.name
     st.display_step = 3
     st.render_step = 4
-    st.hair_length = largo   # al final: el largo se traduce a la velocidad normal
     b.show_instancer_for_render = False
     b.show_instancer_for_viewport = False
     return b
@@ -263,8 +271,9 @@ def barba(cuerpo, rig, color, alto=0.5, largo=0.022):
             if v.z < Z["zb"] + 0.016:
                 return True
             return v.z < Z["z0"] + alto * H and abs(v.x) > 0.045
-        return dom[i] in Z["cuello"] and v.z > Z["z0"] - 0.04 and v.y < frente
-    return _hebras(cuerpo, "barba", {i for i in range(len(co)) if en(i)}, color, largo, 2600, rizo=0.6, grosor=0.0009)
+        return False   # el cuello no: sus hebras colgarían hasta el pecho
+    return _hebras(cuerpo, "barba", {i for i in range(len(co)) if en(i)}, color, largo, 3200, rizo=0.3, grosor=0.0008,
+                   peinado=(0.0, -0.15, -1.0), volumen=0.35)
 
 
 def melena(cuerpo, rig, color, largo=0.06, rizo=1.0):
@@ -281,7 +290,8 @@ def melena(cuerpo, rig, color, largo=0.06, rizo=1.0):
         if v.z > Z["z0"] + 0.78 * H:
             return v.y > frente or v.z > Z["z0"] + 0.86 * H
         return v.z > Z["z0"] + 0.40 * H and v.y > Z["y0"] + 0.58 * (Z["y1"] - Z["y0"])   # los lados de atrás y la nuca
-    return _hebras(cuerpo, "melena", {i for i in range(len(co)) if en(i)}, color, largo, 4200, rizo=rizo, grosor=0.0011)
+    return _hebras(cuerpo, "melena", {i for i in range(len(co)) if en(i)}, color, largo, 5200, rizo=rizo, grosor=0.001,
+                   peinado=(0.0, 0.75, -0.65), volumen=0.3)   # hacia atrás y abajo (MakeHuman mira a -Y)
 
 
 def lentes(cuerpo, rig, objetos, cristal=(0.5, 0.02, 0.03), armazon=(0.01, 0.01, 0.012), radio=0.024):
