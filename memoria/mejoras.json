@@ -9912,6 +9912,144 @@
       "estado": "hecha",
       "fecha_hecha": "2026-12-13",
       "commit": "e634bd1"
+    },
+    {
+      "id": "m977",
+      "fecha": "2026-12-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-16-facundo-cabral",
+      "area": "gates",
+      "archivo": "scripts/reconstruccion.py",
+      "problema": "Ningún gate impidió ocupantes visibles en las tomas después del ataque (t16, t17); se vio al pasar la hoja final y obligó a re-renderizar 135 cuadros.",
+      "propuesta": "RC nuevo en tomas --check: tras la primera toma con impactos o con la frase del ataque, ningún vehículo de rol victima lleva ocupantes.",
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-17"
+    },
+    {
+      "id": "m978",
+      "fecha": "2026-12-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-16-facundo-cabral",
+      "area": "render",
+      "archivo": "scripts/reconstruccion_blender.py",
+      "problema": "La hoja de prueba toma un cuadro por toma a 2/3; no vio la cámara de t5 tapada 0.7 s por un vehículo al empezar la toma.",
+      "propuesta": "prueba con 3 cuadros por toma (inicio, mitad, fin) y un aviso automático si un cuadro es casi plano (varianza baja).",
+      "estado": "descartada"
+    },
+    {
+      "id": "m979",
+      "fecha": "2026-12-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-16-facundo-cabral",
+      "area": "render",
+      "archivo": "scripts/reconstruccion.py",
+      "problema": "Render de 84 s en 5.9 h (8.4 s/cuadro) con un solo proceso de Blender a ~1 núcleo; el log repite 'Shadow buffer full (2103/2048)'.",
+      "propuesta": "render en 2 procesos por tramos de cuadros y shadow_pool_size mayor (o menos luces con sombra) en sets con mucha gente; opción --cuadros A-B para re-renderizar un tramo sin rehacer el video.",
+      "estado": "descartada"
+    },
+    {
+      "id": "m980",
+      "fecha": "2026-12-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-16-facundo-cabral",
+      "area": "voz",
+      "archivo": "scripts/video3d.py",
+      "problema": "descargar --urls estima los tiempos de palabra por silencios aunque el estado del flujo ya los trae, y creditos.json estima 1214 créditos cuando el gasto real fue 606.",
+      "propuesta": "leer los tiempos y price.credits del estado del flujo al descargar.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m981",
+      "fecha": "2026-12-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-16-facundo-cabral",
+      "area": "registro",
+      "archivo": "scripts/memoria.py",
+      "problema": "No hay registro para /reconstruccion en memoria/videos3d.json ni costo: costo.py solo mide corridas de Workflow.",
+      "propuesta": "memoria.py --video3d acepta el modo reconstruccion (tomas.json en vez de guion.json) y costo.py --trabajo mide la sesión sin Workflow.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m982",
+      "fecha": "2026-12-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-16-facundo-cabral",
+      "area": "personajes",
+      "archivo": "scripts/reconstruccion_motor/elenco.py",
+      "problema": "Condenados con camiseta gris genérica y el banquillo les cruza el pecho en plano de frente; jueces muy chicos en el general.",
+      "propuesta": "ropa de detenido y de toga por rol, banquillo detrás del acusado en plano frontal, plano medio para jueces.",
+      "estado": "descartada"
+    },
+    {
+      "id": "m983",
+      "fecha": "2026-12-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-16-facundo-cabral/fichas",
+      "area": "estilo",
+      "archivo": "referencias/flujo-video3d.md",
+      "problema": "El estilo «fichas sobre la mesa» vive solo en sesiones/_piloto_fichas/completo (un fichas.js hecho a mano para Cabral): placa de 84 s en 117 s frente a 5.9 h en Blender, pero no hay forma de pedirlo desde /reconstruccion.",
+      "propuesta": "Volverlo un motor de /reconstruccion (reconstruccion.py --estilo fichas) que lea tomas.json (sitios, fichas, etiquetas, sellos, cámara por toma) y escriba render/ para capas y montar.",
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-17"
+    },
+    {
+      "id": "m984",
+      "fecha": "2026-12-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-16-facundo-cabral/fichas",
+      "area": "montaje",
+      "archivo": "scripts/reconstruccion.py",
+      "problema": "montar solo acepta la placa como PNG (render/f_%04d.png): hubo que extraer 2526 cuadros (1.3 GB) de un mp4 de HyperFrames.",
+      "propuesta": "montar --placa video.mp4 como entrada directa.",
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-17"
+    },
+    {
+      "id": "m985",
+      "fecha": "2026-12-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-16-facundo-cabral/fichas",
+      "area": "mapa",
+      "archivo": "scripts/build_vias.py",
+      "problema": "Overpass devolvió 502 en los tres espejos casi todo el día; el mapa salió de la caché capital.osm.json, que no trae lugares (hotel, aeropuerto, bomberos).",
+      "propuesta": "Guardar en la receta de vías los lugares (nodos con nombre) junto a las calles y reintentar con espera creciente.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m986",
+      "fecha": "2026-12-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-16-facundo-cabral/fichas",
+      "area": "encuadre",
+      "archivo": "sesiones/_piloto_fichas/completo/assets/fichas.js",
+      "problema": "Tres vueltas de encuadre a ojo para que nada cayera bajo el título, el subtítulo ni fuera del recorte 4:5.",
+      "propuesta": "Un chequeo que proyecte etiquetas y fichas a pantalla por toma y avise si caen en la franja del título, del subtítulo o fuera de 285–1635 px.",
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-17"
+    },
+    {
+      "id": "m987",
+      "fecha": "2026-12-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-16-facundo-cabral/fichas",
+      "area": "cierres",
+      "archivo": "scripts/reconstruccion.py",
+      "problema": "capas dibuja el «Sígueme» de la mitad como chip fijo y el cierre como tarjeta fija, sin el botón que se toca ni la campana ni las redes con iconos de los otros videos 3D; en la entrega de Blender también. Para la versión en fichas se copió a mano lo de video/maqueta/capa.js y capa.css en la placa, con dos renders (9:16 y 4:5) y los efectos voto y tic mezclados aparte.",
+      "propuesta": "Que capas/montar usen el mismo «Sígueme» animado (V.seguir: clic, «Siguiendo», campana, sfx voto + tic) y el mismo cierre (frase palabra a palabra, velo, «Sígueme en» con video.REDES e iconos de maqueta3d.ICONOS, mensaje de anuncios), y que el subtítulo se corte al entrar el cierre; un gate RC que lo compruebe.",
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-17"
+    },
+    {
+      "id": "m988",
+      "fecha": "2026-12-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-12-16-facundo-cabral/fichas",
+      "area": "fotos",
+      "archivo": "referencias/flujo-video3d.md",
+      "problema": "/reconstruccion no pedía fotos de referencia con licencia; hubo que buscarlas a mano y Commons tenía la búsqueda caída (cirrussearch-too-busy). La foto de Cabral en Commons es PD-AR pero «Works copyrighted in the U.S.».",
+      "propuesta": "Paso de fotos en /reconstruccion con historia.py foto (licencia libre, crédito en pantalla) y Openverse como respaldo de búsqueda; rechazar automáticamente lo que Commons marca «Works copyrighted in the U.S.» (riesgo en TikTok/Meta).",
+      "estado": "hecha",
+      "fecha_hecha": "2026-12-17"
     }
   ]
 }

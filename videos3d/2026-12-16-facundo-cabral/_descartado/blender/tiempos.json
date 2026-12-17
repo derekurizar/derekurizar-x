@@ -1,0 +1,1363 @@
+{
+ "total": 84.153,
+ "escenas": [
+  {
+   "n": 1,
+   "ini": 0.0,
+   "voz_fin": 2.975,
+   "fin": 3.225
+  },
+  {
+   "n": 2,
+   "ini": 3.225,
+   "voz_fin": 7.742,
+   "fin": 7.992
+  },
+  {
+   "n": 3,
+   "ini": 7.992,
+   "voz_fin": 11.557,
+   "fin": 11.807
+  },
+  {
+   "n": 4,
+   "ini": 11.807,
+   "voz_fin": 14.899,
+   "fin": 15.149
+  },
+  {
+   "n": 5,
+   "ini": 15.149,
+   "voz_fin": 18.483,
+   "fin": 18.733
+  },
+  {
+   "n": 6,
+   "ini": 18.733,
+   "voz_fin": 21.919,
+   "fin": 22.169
+  },
+  {
+   "n": 7,
+   "ini": 22.169,
+   "voz_fin": 26.253,
+   "fin": 26.503
+  },
+  {
+   "n": 8,
+   "ini": 26.503,
+   "voz_fin": 29.599,
+   "fin": 29.849
+  },
+  {
+   "n": 9,
+   "ini": 29.849,
+   "voz_fin": 34.643,
+   "fin": 34.893
+  },
+  {
+   "n": 10,
+   "ini": 34.893,
+   "voz_fin": 36.894,
+   "fin": 37.144
+  },
+  {
+   "n": 11,
+   "ini": 37.144,
+   "voz_fin": 41.462,
+   "fin": 41.712
+  },
+  {
+   "n": 12,
+   "ini": 41.712,
+   "voz_fin": 45.257,
+   "fin": 45.507
+  },
+  {
+   "n": 13,
+   "ini": 45.507,
+   "voz_fin": 53.703,
+   "fin": 53.953
+  },
+  {
+   "n": 14,
+   "ini": 53.953,
+   "voz_fin": 60.283,
+   "fin": 60.533
+  },
+  {
+   "n": 15,
+   "ini": 60.533,
+   "voz_fin": 64.016,
+   "fin": 64.266
+  },
+  {
+   "n": 16,
+   "ini": 64.266,
+   "voz_fin": 68.946,
+   "fin": 69.196
+  },
+  {
+   "n": 17,
+   "ini": 69.196,
+   "voz_fin": 76.997,
+   "fin": 77.247
+  },
+  {
+   "n": 18,
+   "ini": 77.247,
+   "voz_fin": 81.353,
+   "fin": 84.153
+  }
+ ],
+ "palabras": [
+  {
+   "text": "¿Por",
+   "start": 0.0,
+   "end": 0.163,
+   "n": 1
+  },
+  {
+   "text": "qué",
+   "start": 0.217,
+   "end": 0.38,
+   "n": 1
+  },
+  {
+   "text": "atacaron",
+   "start": 0.435,
+   "end": 0.868,
+   "n": 1
+  },
+  {
+   "text": "en",
+   "start": 0.923,
+   "end": 1.031,
+   "n": 1
+  },
+  {
+   "text": "Guatemala",
+   "start": 1.085,
+   "end": 1.574,
+   "n": 1
+  },
+  {
+   "text": "a",
+   "start": 1.628,
+   "end": 1.683,
+   "n": 1
+  },
+  {
+   "text": "Facundo",
+   "start": 1.737,
+   "end": 2.117,
+   "n": 1
+  },
+  {
+   "text": "Cabral?",
+   "start": 2.171,
+   "end": 2.605,
+   "n": 1
+  },
+  {
+   "text": "Se",
+   "start": 3.588,
+   "end": 3.68,
+   "n": 2
+  },
+  {
+   "text": "hospedaba",
+   "start": 3.727,
+   "end": 4.145,
+   "n": 2
+  },
+  {
+   "text": "en",
+   "start": 4.191,
+   "end": 4.284,
+   "n": 2
+  },
+  {
+   "text": "el",
+   "start": 4.33,
+   "end": 4.423,
+   "n": 2
+  },
+  {
+   "text": "hotel",
+   "start": 4.469,
+   "end": 4.701,
+   "n": 2
+  },
+  {
+   "text": "Tikal",
+   "start": 4.748,
+   "end": 4.98,
+   "n": 2
+  },
+  {
+   "text": "Futura,",
+   "start": 5.027,
+   "end": 5.398,
+   "n": 2
+  },
+  {
+   "text": "después",
+   "start": 5.444,
+   "end": 5.769,
+   "n": 2
+  },
+  {
+   "text": "de",
+   "start": 5.816,
+   "end": 5.909,
+   "n": 2
+  },
+  {
+   "text": "sus",
+   "start": 6.26,
+   "end": 6.485,
+   "n": 2
+  },
+  {
+   "text": "conciertos.",
+   "start": 6.56,
+   "end": 7.461,
+   "n": 2
+  },
+  {
+   "text": "Afuera",
+   "start": 8.257,
+   "end": 8.537,
+   "n": 3
+  },
+  {
+   "text": "del",
+   "start": 8.584,
+   "end": 8.724,
+   "n": 3
+  },
+  {
+   "text": "hotel,",
+   "start": 8.771,
+   "end": 9.098,
+   "n": 3
+  },
+  {
+   "text": "alguien",
+   "start": 9.145,
+   "end": 9.472,
+   "n": 3
+  },
+  {
+   "text": "esperaba",
+   "start": 9.519,
+   "end": 9.893,
+   "n": 3
+  },
+  {
+   "text": "la",
+   "start": 9.94,
+   "end": 10.033,
+   "n": 3
+  },
+  {
+   "text": "salida",
+   "start": 10.08,
+   "end": 10.361,
+   "n": 3
+  },
+  {
+   "text": "de",
+   "start": 10.407,
+   "end": 10.501,
+   "n": 3
+  },
+  {
+   "text": "los",
+   "start": 10.547,
+   "end": 10.688,
+   "n": 3
+  },
+  {
+   "text": "huéspedes.",
+   "start": 10.735,
+   "end": 11.249,
+   "n": 3
+  },
+  {
+   "text": "Cabral",
+   "start": 12.097,
+   "end": 12.381,
+   "n": 4
+  },
+  {
+   "text": "quería",
+   "start": 12.429,
+   "end": 12.714,
+   "n": 4
+  },
+  {
+   "text": "ir",
+   "start": 12.761,
+   "end": 12.857,
+   "n": 4
+  },
+  {
+   "text": "al",
+   "start": 12.904,
+   "end": 12.999,
+   "n": 4
+  },
+  {
+   "text": "aeropuerto",
+   "start": 13.047,
+   "end": 13.521,
+   "n": 4
+  },
+  {
+   "text": "en",
+   "start": 13.569,
+   "end": 13.664,
+   "n": 4
+  },
+  {
+   "text": "el",
+   "start": 13.711,
+   "end": 13.807,
+   "n": 4
+  },
+  {
+   "text": "bus",
+   "start": 13.854,
+   "end": 13.997,
+   "n": 4
+  },
+  {
+   "text": "del",
+   "start": 14.044,
+   "end": 14.187,
+   "n": 4
+  },
+  {
+   "text": "hotel.",
+   "start": 14.234,
+   "end": 14.567,
+   "n": 4
+  },
+  {
+   "text": "Henry",
+   "start": 15.149,
+   "end": 15.385,
+   "n": 5
+  },
+  {
+   "text": "Fariñas,",
+   "start": 15.432,
+   "end": 15.856,
+   "n": 5
+  },
+  {
+   "text": "quien",
+   "start": 15.902,
+   "end": 16.137,
+   "n": 5
+  },
+  {
+   "text": "lo",
+   "start": 16.185,
+   "end": 16.279,
+   "n": 5
+  },
+  {
+   "text": "había",
+   "start": 16.326,
+   "end": 16.561,
+   "n": 5
+  },
+  {
+   "text": "contratado,",
+   "start": 16.608,
+   "end": 17.173,
+   "n": 5
+  },
+  {
+   "text": "se",
+   "start": 17.22,
+   "end": 17.315,
+   "n": 5
+  },
+  {
+   "text": "ofreció",
+   "start": 17.361,
+   "end": 17.691,
+   "n": 5
+  },
+  {
+   "text": "a",
+   "start": 17.737,
+   "end": 17.785,
+   "n": 5
+  },
+  {
+   "text": "llevarlo.",
+   "start": 17.832,
+   "end": 18.303,
+   "n": 5
+  },
+  {
+   "text": "Salieron",
+   "start": 18.903,
+   "end": 19.306,
+   "n": 6
+  },
+  {
+   "text": "de",
+   "start": 19.356,
+   "end": 19.457,
+   "n": 6
+  },
+  {
+   "text": "madrugada,",
+   "start": 19.507,
+   "end": 20.06,
+   "n": 6
+  },
+  {
+   "text": "rumbo",
+   "start": 20.11,
+   "end": 20.362,
+   "n": 6
+  },
+  {
+   "text": "al",
+   "start": 20.412,
+   "end": 20.513,
+   "n": 6
+  },
+  {
+   "text": "aeropuerto",
+   "start": 20.563,
+   "end": 21.066,
+   "n": 6
+  },
+  {
+   "text": "La",
+   "start": 21.117,
+   "end": 21.217,
+   "n": 6
+  },
+  {
+   "text": "Aurora.",
+   "start": 21.268,
+   "end": 21.669,
+   "n": 6
+  },
+  {
+   "text": "Fariñas",
+   "start": 22.408,
+   "end": 22.794,
+   "n": 7
+  },
+  {
+   "text": "manejaba",
+   "start": 22.849,
+   "end": 23.289,
+   "n": 7
+  },
+  {
+   "text": "una",
+   "start": 23.344,
+   "end": 23.509,
+   "n": 7
+  },
+  {
+   "text": "camioneta",
+   "start": 23.564,
+   "end": 24.06,
+   "n": 7
+  },
+  {
+   "text": "blanca,",
+   "start": 24.114,
+   "end": 24.554,
+   "n": 7
+  },
+  {
+   "text": "y",
+   "start": 24.61,
+   "end": 24.664,
+   "n": 7
+  },
+  {
+   "text": "Cabral",
+   "start": 24.72,
+   "end": 25.05,
+   "n": 7
+  },
+  {
+   "text": "iba",
+   "start": 25.105,
+   "end": 25.27,
+   "n": 7
+  },
+  {
+   "text": "de",
+   "start": 25.325,
+   "end": 25.435,
+   "n": 7
+  },
+  {
+   "text": "copiloto.",
+   "start": 25.491,
+   "end": 26.041,
+   "n": 7
+  },
+  {
+   "text": "Detrás",
+   "start": 26.707,
+   "end": 27.023,
+   "n": 8
+  },
+  {
+   "text": "venía",
+   "start": 27.075,
+   "end": 27.339,
+   "n": 8
+  },
+  {
+   "text": "otro",
+   "start": 27.391,
+   "end": 27.602,
+   "n": 8
+  },
+  {
+   "text": "vehículo,",
+   "start": 27.655,
+   "end": 28.182,
+   "n": 8
+  },
+  {
+   "text": "con",
+   "start": 28.235,
+   "end": 28.392,
+   "n": 8
+  },
+  {
+   "text": "guardaespaldas.",
+   "start": 28.445,
+   "end": 29.289,
+   "n": 8
+  },
+  {
+   "text": "En",
+   "start": 29.849,
+   "end": 29.956,
+   "n": 9
+  },
+  {
+   "text": "el",
+   "start": 30.01,
+   "end": 30.117,
+   "n": 9
+  },
+  {
+   "text": "bulevar",
+   "start": 30.171,
+   "end": 30.547,
+   "n": 9
+  },
+  {
+   "text": "Liberación,",
+   "start": 30.601,
+   "end": 31.245,
+   "n": 9
+  },
+  {
+   "text": "otros",
+   "start": 31.298,
+   "end": 31.567,
+   "n": 9
+  },
+  {
+   "text": "vehículos",
+   "start": 31.621,
+   "end": 32.104,
+   "n": 9
+  },
+  {
+   "text": "se",
+   "start": 32.157,
+   "end": 32.265,
+   "n": 9
+  },
+  {
+   "text": "les",
+   "start": 32.318,
+   "end": 32.48,
+   "n": 9
+  },
+  {
+   "text": "pusieron",
+   "start": 32.534,
+   "end": 32.963,
+   "n": 9
+  },
+  {
+   "text": "a",
+   "start": 33.016,
+   "end": 33.07,
+   "n": 9
+  },
+  {
+   "text": "la",
+   "start": 33.124,
+   "end": 33.231,
+   "n": 9
+  },
+  {
+   "text": "par",
+   "start": 33.285,
+   "end": 33.446,
+   "n": 9
+  },
+  {
+   "text": "y",
+   "start": 33.5,
+   "end": 33.554,
+   "n": 9
+  },
+  {
+   "text": "los",
+   "start": 33.607,
+   "end": 33.768,
+   "n": 9
+  },
+  {
+   "text": "atacaron.",
+   "start": 33.822,
+   "end": 34.358,
+   "n": 9
+  },
+  {
+   "text": "Cabral",
+   "start": 35.163,
+   "end": 35.495,
+   "n": 10
+  },
+  {
+   "text": "murió",
+   "start": 35.551,
+   "end": 35.829,
+   "n": 10
+  },
+  {
+   "text": "en",
+   "start": 35.884,
+   "end": 35.995,
+   "n": 10
+  },
+  {
+   "text": "el",
+   "start": 36.051,
+   "end": 36.162,
+   "n": 10
+  },
+  {
+   "text": "lugar.",
+   "start": 36.217,
+   "end": 36.606,
+   "n": 10
+  },
+  {
+   "text": "La",
+   "start": 37.421,
+   "end": 37.524,
+   "n": 11
+  },
+  {
+   "text": "camioneta",
+   "start": 37.576,
+   "end": 38.043,
+   "n": 11
+  },
+  {
+   "text": "siguió",
+   "start": 38.096,
+   "end": 38.408,
+   "n": 11
+  },
+  {
+   "text": "hasta",
+   "start": 38.46,
+   "end": 38.72,
+   "n": 11
+  },
+  {
+   "text": "una",
+   "start": 38.771,
+   "end": 38.927,
+   "n": 11
+  },
+  {
+   "text": "estación",
+   "start": 38.979,
+   "end": 39.395,
+   "n": 11
+  },
+  {
+   "text": "de",
+   "start": 39.447,
+   "end": 39.551,
+   "n": 11
+  },
+  {
+   "text": "bomberos,",
+   "start": 39.602,
+   "end": 40.122,
+   "n": 11
+  },
+  {
+   "text": "cerca",
+   "start": 40.174,
+   "end": 40.434,
+   "n": 11
+  },
+  {
+   "text": "de",
+   "start": 40.486,
+   "end": 40.59,
+   "n": 11
+  },
+  {
+   "text": "allí.",
+   "start": 40.641,
+   "end": 40.953,
+   "n": 11
+  },
+  {
+   "text": "El",
+   "start": 42.204,
+   "end": 42.316,
+   "n": 12
+  },
+  {
+   "text": "gobierno",
+   "start": 42.372,
+   "end": 42.819,
+   "n": 12
+  },
+  {
+   "text": "decretó",
+   "start": 42.875,
+   "end": 43.266,
+   "n": 12
+  },
+  {
+   "text": "tres",
+   "start": 43.322,
+   "end": 43.546,
+   "n": 12
+  },
+  {
+   "text": "días",
+   "start": 43.601,
+   "end": 43.825,
+   "n": 12
+  },
+  {
+   "text": "de",
+   "start": 43.881,
+   "end": 43.993,
+   "n": 12
+  },
+  {
+   "text": "duelo",
+   "start": 44.049,
+   "end": 44.329,
+   "n": 12
+  },
+  {
+   "text": "nacional.",
+   "start": 44.384,
+   "end": 44.943,
+   "n": 12
+  },
+  {
+   "text": "El",
+   "start": 45.507,
+   "end": 45.616,
+   "n": 13
+  },
+  {
+   "text": "siete",
+   "start": 45.671,
+   "end": 45.944,
+   "n": 13
+  },
+  {
+   "text": "de",
+   "start": 45.998,
+   "end": 46.107,
+   "n": 13
+  },
+  {
+   "text": "abril",
+   "start": 46.162,
+   "end": 46.434,
+   "n": 13
+  },
+  {
+   "text": "de",
+   "start": 46.488,
+   "end": 46.597,
+   "n": 13
+  },
+  {
+   "text": "dos",
+   "start": 46.652,
+   "end": 46.815,
+   "n": 13
+  },
+  {
+   "text": "mil",
+   "start": 46.87,
+   "end": 47.034,
+   "n": 13
+  },
+  {
+   "text": "dieciséis,",
+   "start": 47.088,
+   "end": 47.688,
+   "n": 13
+  },
+  {
+   "text": "un",
+   "start": 47.743,
+   "end": 47.852,
+   "n": 13
+  },
+  {
+   "text": "tribunal",
+   "start": 47.906,
+   "end": 48.342,
+   "n": 13
+  },
+  {
+   "text": "condenó",
+   "start": 48.396,
+   "end": 48.778,
+   "n": 13
+  },
+  {
+   "text": "a",
+   "start": 48.833,
+   "end": 48.887,
+   "n": 13
+  },
+  {
+   "text": "cinco:",
+   "start": 48.942,
+   "end": 49.324,
+   "n": 13
+  },
+  {
+   "text": "tres",
+   "start": 50.028,
+   "end": 50.302,
+   "n": 13
+  },
+  {
+   "text": "a",
+   "start": 50.37,
+   "end": 50.438,
+   "n": 13
+  },
+  {
+   "text": "cincuenta",
+   "start": 50.506,
+   "end": 51.122,
+   "n": 13
+  },
+  {
+   "text": "años",
+   "start": 51.19,
+   "end": 51.464,
+   "n": 13
+  },
+  {
+   "text": "y",
+   "start": 51.532,
+   "end": 51.601,
+   "n": 13
+  },
+  {
+   "text": "dos",
+   "start": 51.669,
+   "end": 51.874,
+   "n": 13
+  },
+  {
+   "text": "a",
+   "start": 51.943,
+   "end": 52.011,
+   "n": 13
+  },
+  {
+   "text": "cincuenta",
+   "start": 52.079,
+   "end": 52.694,
+   "n": 13
+  },
+  {
+   "text": "y",
+   "start": 52.763,
+   "end": 52.832,
+   "n": 13
+  },
+  {
+   "text": "tres.",
+   "start": 52.9,
+   "end": 53.31,
+   "n": 13
+  },
+  {
+   "text": "Uno",
+   "start": 54.344,
+   "end": 54.516,
+   "n": 14
+  },
+  {
+   "text": "de",
+   "start": 54.573,
+   "end": 54.688,
+   "n": 14
+  },
+  {
+   "text": "ellos,",
+   "start": 54.745,
+   "end": 55.146,
+   "n": 14
+  },
+  {
+   "text": "Alejandro",
+   "start": 55.203,
+   "end": 55.719,
+   "n": 14
+  },
+  {
+   "text": "Jiménez,",
+   "start": 55.776,
+   "end": 56.292,
+   "n": 14
+  },
+  {
+   "text": "el",
+   "start": 56.349,
+   "end": 56.463,
+   "n": 14
+  },
+  {
+   "text": "Palidejo,",
+   "start": 56.521,
+   "end": 57.093,
+   "n": 14
+  },
+  {
+   "text": "fue",
+   "start": 57.309,
+   "end": 57.466,
+   "n": 14
+  },
+  {
+   "text": "capturado",
+   "start": 57.519,
+   "end": 57.991,
+   "n": 14
+  },
+  {
+   "text": "en",
+   "start": 58.043,
+   "end": 58.148,
+   "n": 14
+  },
+  {
+   "text": "Colombia",
+   "start": 58.201,
+   "end": 58.62,
+   "n": 14
+  },
+  {
+   "text": "y",
+   "start": 58.673,
+   "end": 58.724,
+   "n": 14
+  },
+  {
+   "text": "entregado",
+   "start": 58.777,
+   "end": 59.249,
+   "n": 14
+  },
+  {
+   "text": "a",
+   "start": 59.302,
+   "end": 59.353,
+   "n": 14
+  },
+  {
+   "text": "Guatemala.",
+   "start": 59.406,
+   "end": 59.983,
+   "n": 14
+  },
+  {
+   "text": "El",
+   "start": 60.833,
+   "end": 60.943,
+   "n": 15
+  },
+  {
+   "text": "tribunal",
+   "start": 60.998,
+   "end": 61.437,
+   "n": 15
+  },
+  {
+   "text": "los",
+   "start": 61.493,
+   "end": 61.657,
+   "n": 15
+  },
+  {
+   "text": "condenó",
+   "start": 61.713,
+   "end": 62.097,
+   "n": 15
+  },
+  {
+   "text": "por",
+   "start": 62.152,
+   "end": 62.316,
+   "n": 15
+  },
+  {
+   "text": "dos",
+   "start": 62.372,
+   "end": 62.536,
+   "n": 15
+  },
+  {
+   "text": "crímenes,",
+   "start": 62.592,
+   "end": 63.141,
+   "n": 15
+  },
+  {
+   "text": "no",
+   "start": 63.195,
+   "end": 63.305,
+   "n": 15
+  },
+  {
+   "text": "por",
+   "start": 63.361,
+   "end": 63.525,
+   "n": 15
+  },
+  {
+   "text": "uno.",
+   "start": 63.58,
+   "end": 63.854,
+   "n": 15
+  },
+  {
+   "text": "La",
+   "start": 64.424,
+   "end": 64.535,
+   "n": 16
+  },
+  {
+   "text": "sentencia",
+   "start": 64.589,
+   "end": 65.086,
+   "n": 16
+  },
+  {
+   "text": "dice",
+   "start": 65.141,
+   "end": 65.361,
+   "n": 16
+  },
+  {
+   "text": "que",
+   "start": 65.417,
+   "end": 65.582,
+   "n": 16
+  },
+  {
+   "text": "el",
+   "start": 65.637,
+   "end": 65.747,
+   "n": 16
+  },
+  {
+   "text": "ataque",
+   "start": 65.802,
+   "end": 66.133,
+   "n": 16
+  },
+  {
+   "text": "iba",
+   "start": 66.188,
+   "end": 66.354,
+   "n": 16
+  },
+  {
+   "text": "contra",
+   "start": 66.408,
+   "end": 66.739,
+   "n": 16
+  },
+  {
+   "text": "Henry",
+   "start": 66.795,
+   "end": 67.07,
+   "n": 16
+  },
+  {
+   "text": "Fariñas,",
+   "start": 67.126,
+   "end": 67.621,
+   "n": 16
+  },
+  {
+   "text": "el",
+   "start": 67.677,
+   "end": 67.787,
+   "n": 16
+  },
+  {
+   "text": "que",
+   "start": 67.842,
+   "end": 68.007,
+   "n": 16
+  },
+  {
+   "text": "manejaba.",
+   "start": 68.062,
+   "end": 68.614,
+   "n": 16
+  },
+  {
+   "text": "Según",
+   "start": 69.196,
+   "end": 69.476,
+   "n": 17
+  },
+  {
+   "text": "el",
+   "start": 69.531,
+   "end": 69.643,
+   "n": 17
+  },
+  {
+   "text": "MP,",
+   "start": 69.699,
+   "end": 69.923,
+   "n": 17
+  },
+  {
+   "text": "el",
+   "start": 69.979,
+   "end": 70.091,
+   "n": 17
+  },
+  {
+   "text": "Palidejo",
+   "start": 70.146,
+   "end": 70.595,
+   "n": 17
+  },
+  {
+   "text": "lo",
+   "start": 70.65,
+   "end": 70.762,
+   "n": 17
+  },
+  {
+   "text": "ordenó",
+   "start": 70.818,
+   "end": 71.154,
+   "n": 17
+  },
+  {
+   "text": "por",
+   "start": 71.209,
+   "end": 71.377,
+   "n": 17
+  },
+  {
+   "text": "un",
+   "start": 71.434,
+   "end": 71.546,
+   "n": 17
+  },
+  {
+   "text": "cargamento",
+   "start": 71.601,
+   "end": 72.161,
+   "n": 17
+  },
+  {
+   "text": "de",
+   "start": 72.216,
+   "end": 72.328,
+   "n": 17
+  },
+  {
+   "text": "droga;",
+   "start": 72.385,
+   "end": 72.776,
+   "n": 17
+  },
+  {
+   "text": "en",
+   "start": 73.276,
+   "end": 73.375,
+   "n": 17
+  },
+  {
+   "text": "el",
+   "start": 73.425,
+   "end": 73.524,
+   "n": 17
+  },
+  {
+   "text": "juicio,",
+   "start": 73.574,
+   "end": 73.971,
+   "n": 17
+  },
+  {
+   "text": "por",
+   "start": 74.02,
+   "end": 74.169,
+   "n": 17
+  },
+  {
+   "text": "un",
+   "start": 74.219,
+   "end": 74.318,
+   "n": 17
+  },
+  {
+   "text": "club",
+   "start": 74.368,
+   "end": 74.566,
+   "n": 17
+  },
+  {
+   "text": "nocturno",
+   "start": 74.616,
+   "end": 75.014,
+   "n": 17
+  },
+  {
+   "text": "que",
+   "start": 75.063,
+   "end": 75.212,
+   "n": 17
+  },
+  {
+   "text": "Fariñas",
+   "start": 75.262,
+   "end": 75.609,
+   "n": 17
+  },
+  {
+   "text": "no",
+   "start": 75.659,
+   "end": 75.758,
+   "n": 17
+  },
+  {
+   "text": "quiso",
+   "start": 75.808,
+   "end": 76.056,
+   "n": 17
+  },
+  {
+   "text": "venderle.",
+   "start": 76.106,
+   "end": 76.602,
+   "n": 17
+  },
+  {
+   "text": "Un",
+   "start": 77.638,
+   "end": 77.746,
+   "n": 18
+  },
+  {
+   "text": "aventón",
+   "start": 77.8,
+   "end": 78.18,
+   "n": 18
+  },
+  {
+   "text": "al",
+   "start": 78.235,
+   "end": 78.343,
+   "n": 18
+  },
+  {
+   "text": "aeropuerto",
+   "start": 78.398,
+   "end": 78.94,
+   "n": 18
+  },
+  {
+   "text": "le",
+   "start": 78.994,
+   "end": 79.103,
+   "n": 18
+  },
+  {
+   "text": "costó",
+   "start": 79.157,
+   "end": 79.429,
+   "n": 18
+  },
+  {
+   "text": "la",
+   "start": 79.482,
+   "end": 79.591,
+   "n": 18
+  },
+  {
+   "text": "vida",
+   "start": 79.646,
+   "end": 79.862,
+   "n": 18
+  },
+  {
+   "text": "a",
+   "start": 79.917,
+   "end": 79.971,
+   "n": 18
+  },
+  {
+   "text": "Facundo",
+   "start": 80.025,
+   "end": 80.405,
+   "n": 18
+  },
+  {
+   "text": "Cabral.",
+   "start": 80.46,
+   "end": 80.893,
+   "n": 18
+  }
+ ]
+}

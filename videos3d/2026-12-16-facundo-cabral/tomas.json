@@ -1,0 +1,2065 @@
+{
+ "version": 2,
+ "motor": "fichas",
+ "fps": 30,
+ "paleta": "terracota",
+ "ataque": "t6",
+ "gancho": {
+  "id": "g2",
+  "voz": "¿Por qué atacaron en Guatemala a Facundo Cabral?",
+  "titulo": "¿Por qué a Cabral?",
+  "titulo_pantalla": "¿Por qué Cabral?"
+ },
+ "promesa": {
+  "texto": "Afuera del hotel, alguien esperaba la salida de los huéspedes.",
+  "forma": "secreto"
+ },
+ "bisagra": {
+  "texto": "El tribunal los condenó por dos crímenes, no por uno.",
+  "forma": "contradiccion"
+ },
+ "caption": {
+  "titulo": "¿Por qué atacaron en Guatemala a Facundo Cabral?",
+  "clave": "Cabral",
+  "tiktok": "Facundo Cabral quería ir al aeropuerto en el bus del hotel. Henry Fariñas, quien lo había contratado, se ofreció a llevarlo. De madrugada, en el bulevar Liberación, los atacaron. Reconstrucción en 3D: las personas y los vehículos no se parecen a los reales.",
+  "instagram": "9 de julio de 2011, bulevar Liberación, Ciudad de Guatemala. Facundo Cabral iba de copiloto rumbo al aeropuerto La Aurora y murió en el lugar del ataque. En 2016, un tribunal condenó a cinco personas.\n\nReconstrucción en 3D: las personas y los vehículos no se parecen a los reales.",
+  "facebook": "El 9 de julio de 2011, Facundo Cabral iba al aeropuerto La Aurora en la camioneta de Henry Fariñas, quien lo había contratado. En el bulevar Liberación los atacaron y Cabral murió en el lugar. El 7 de abril de 2016, el Tribunal de Mayor Riesgo A condenó a cinco personas.\n\nReconstrucción en 3D: las personas y los vehículos no se parecen a los reales.",
+  "hashtags": [
+   "#Guatemala",
+   "#FacundoCabral",
+   "#reconstruccion",
+   "#historia"
+  ]
+ },
+ "fotos": {
+  "cabral": {
+   "archivo": "fotos/cabral.jpg",
+   "credito": "Ilustración: Arturo Espinosa · CC BY 2.0",
+   "licencia": "CC BY 2.0",
+   "autor": "Arturo Espinosa",
+   "url": "https://www.flickr.com/photos/40683483@N07/8274912087",
+   "que_muestra": "retrato dibujado de Facundo Cabral («Facundo Cabral for PIFAL», 2012)"
+  },
+  "hotel": {
+   "archivo": "fotos/hotel.jpg",
+   "credito": "Foto: atomic ant · CC BY 3.0",
+   "licencia": "CC BY 3.0",
+   "autor": "atomic ant",
+   "url": "https://commons.wikimedia.org/wiki/File:Tikal_futura_-_panoramio.jpg",
+   "que_muestra": "la fachada del hotel Grand Tikal Futura"
+  },
+  "aurora": {
+   "archivo": "fotos/aurora.jpg",
+   "credito": "Foto: MHernandezp05 · CC BY-SA 4.0",
+   "licencia": "CC BY-SA 4.0",
+   "autor": "MHernandezp05",
+   "url": "https://commons.wikimedia.org/wiki/File:Aeropuerto_Internacional_La_Aurora_-_Guatemala_City.jpg",
+   "que_muestra": "la terminal del aeropuerto internacional La Aurora"
+  },
+  "tribunales": {
+   "archivo": "fotos/tribunales.jpg",
+   "credito": "Foto de referencia: Torre de Tribunales · «Sistematización y Co…» · CC BY-SA 3.0",
+   "licencia": "CC BY-SA 3.0",
+   "autor": "Sistematización y Co… (Panoramio)",
+   "referencia": true,
+   "url": "https://commons.wikimedia.org/wiki/File:Corte_Suprema_de_Justicia_y_Torre_de_Tribunales_-_panoramio.jpg",
+   "que_muestra": "la Torre de Tribunales y la Corte Suprema de Justicia (de referencia: no se afirma que la sentencia se dictara ahí)"
+  }
+ },
+ "sitios": {
+  "exp": {
+   "tipo": "mesa"
+  },
+  "hotel": {
+   "tipo": "mesa",
+   "suelo": {
+    "tipo": "calle",
+    "tam": [
+     32,
+     24
+    ],
+    "en": [
+     0,
+     0
+    ]
+   }
+  },
+  "mapa": {
+   "tipo": "mapa",
+   "margen": 0.12,
+   "lugares": {
+    "hotel": {
+     "lat": 14.6226742,
+     "lon": -90.5539107,
+     "rotulo": "Hotel Tikal Futura",
+     "pin": true,
+     "respaldo": [
+      "lugar-h18"
+     ]
+    },
+    "aeropuerto": {
+     "lat": 14.5837394,
+     "lon": -90.5278191,
+     "rotulo": "Aeropuerto La Aurora",
+     "rotulo_lado": "izq",
+     "rotulo_abajo": true,
+     "pin": true,
+     "respaldo": [
+      "lugar-h04"
+     ]
+    }
+   },
+   "via": {
+    "nombre": "Bulevar Liberación",
+    "rotulo": "BULEVAR LIBERACIÓN"
+   },
+   "ruta": {
+    "de": "hotel",
+    "a": "aeropuerto"
+   }
+  },
+  "calle": {
+   "tipo": "calle",
+   "largo": 150,
+   "carriles": 3,
+   "contrario": true,
+   "centro_x": 10,
+   "rotulo": "BULEVAR LIBERACIÓN  →  AEROPUERTO"
+  },
+  "duelo": {
+   "tipo": "mesa"
+  },
+  "tribunal": {
+   "tipo": "mesa"
+  },
+  "movil": {
+   "tipo": "mesa"
+  }
+ },
+ "piezas": {
+  "camioneta": {
+   "sitio": "exp",
+   "tipo": "carro",
+   "en": [
+    0,
+    0
+   ],
+   "rumbo": 180,
+   "color": "crema"
+  },
+  "cabral": {
+   "sitio": "exp",
+   "tipo": "peon",
+   "en": [
+    1.95,
+    0.25
+   ],
+   "rotulo": "FACUNDO CABRAL"
+  },
+  "farinas": {
+   "sitio": "exp",
+   "tipo": "peon",
+   "en": [
+    -1.95,
+    0.25
+   ],
+   "rotulo": "HENRY FARIÑAS"
+  },
+  "fecha_gancho": {
+   "sitio": "exp",
+   "tipo": "tarjeta",
+   "en": [
+    0.3,
+    3.8
+   ],
+   "tam": [
+    4.2,
+    2.1
+   ],
+   "lineas": [
+    {
+     "t": "CIUDAD DE GUATEMALA",
+     "estilo": "nota"
+    },
+    {
+     "t": "9 · VII · 2011",
+     "estilo": "dato"
+    }
+   ]
+  },
+  "aro_cabral": {
+   "sitio": "exp",
+   "tipo": "aro",
+   "rodea": "cabral"
+  },
+  "foto_cabral": {
+   "sitio": "exp",
+   "tipo": "foto",
+   "foto": "cabral",
+   "ancho": 2.6,
+   "en": [
+    -3.7,
+    0.6
+   ],
+   "rumbo": 3
+  },
+  "destino": {
+   "sitio": "exp",
+   "tipo": "tarjeta",
+   "en": [
+    0,
+    -9.6
+   ],
+   "tam": [
+    5.4,
+    2.6
+   ],
+   "lineas": [
+    {
+     "t": "DESTINO",
+     "estilo": "nota"
+    },
+    {
+     "t": "Aeropuerto La Aurora",
+     "estilo": "titulo"
+    }
+   ]
+  },
+  "ruta_exp": {
+   "sitio": "exp",
+   "tipo": "linea",
+   "tramos": [
+    {
+     "puntos": [
+      [
+       0,
+       -2.1
+      ],
+      [
+       0,
+       -4.8
+      ]
+     ],
+     "punteada": false
+    },
+    {
+     "puntos": [
+      [
+       0,
+       -6.6
+      ],
+      [
+       0,
+       -8.2
+      ]
+     ],
+     "punteada": true,
+     "tenue": true
+    }
+   ],
+   "ancho": 0.16
+  },
+  "luto_exp": {
+   "sitio": "exp",
+   "tipo": "tarjeta",
+   "en": [
+    -3.3,
+    0.3
+   ],
+   "tam": [
+    3.6,
+    1.8
+   ],
+   "lineas": [
+    {
+     "t": "FACUNDO CABRAL",
+     "estilo": "titulo"
+    }
+   ],
+   "luto": true
+  },
+  "hotel_ed": {
+   "sitio": "hotel",
+   "tipo": "bloque",
+   "en": [
+    -1,
+    -6.6
+   ],
+   "tam": [
+    8,
+    5.2,
+    3.2
+   ],
+   "ventanas": [
+    7,
+    5
+   ],
+   "color": "ladrillo"
+  },
+  "foto_hotel": {
+   "sitio": "hotel",
+   "tipo": "foto",
+   "foto": "hotel",
+   "ancho": 6.6,
+   "en": [
+    7.3,
+    -6.6
+   ],
+   "rumbo": -3
+  },
+  "bus": {
+   "sitio": "hotel",
+   "tipo": "bloque",
+   "en": [
+    -2.0,
+    -1.9
+   ],
+   "tam": [
+    6.2,
+    1.9,
+    1.7
+   ],
+   "ventanas": [
+    8,
+    1
+   ],
+   "color": "arena",
+   "rotulo": "BUS DEL HOTEL",
+   "tono": "oscuro"
+  },
+  "cabral_h": {
+   "sitio": "hotel",
+   "tipo": "peon",
+   "en": [
+    -4.2,
+    -4.0
+   ],
+   "rotulo": "CABRAL"
+  },
+  "espera": {
+   "sitio": "hotel",
+   "tipo": "peon",
+   "en": [
+    -4.6,
+    4.1
+   ],
+   "color": "oscura",
+   "rotulo": "¿QUIÉN?",
+   "tono": "oscuro"
+  },
+  "camioneta_h": {
+   "sitio": "hotel",
+   "tipo": "carro",
+   "en": [
+    18,
+    1.6
+   ],
+   "rumbo": -90,
+   "color": "crema",
+   "caida": 0
+  },
+  "farinas_h": {
+   "sitio": "hotel",
+   "tipo": "peon",
+   "en": [
+    4.2,
+    0
+   ],
+   "rotulo": "FARIÑAS"
+  },
+  "carro_m": {
+   "sitio": "mapa",
+   "tipo": "carro",
+   "escala": 0.55,
+   "sigue_ruta": "mapa_ruta",
+   "color": "crema"
+  },
+  "fecha_m": {
+   "sitio": "mapa",
+   "tipo": "tarjeta",
+   "en": {
+    "lugar": "hotel",
+    "dx": 26,
+    "dz": 9
+   },
+   "tam": [
+    16,
+    9
+   ],
+   "lineas": [
+    {
+     "t": "MADRUGADA",
+     "estilo": "nota"
+    },
+    {
+     "t": "9 · VII · 2011",
+     "estilo": "dato"
+    }
+   ],
+   "caida": 6
+  },
+  "foto_aurora": {
+   "sitio": "mapa",
+   "tipo": "foto",
+   "foto": "aurora",
+   "ancho": 30,
+   "en": {
+    "lugar": "aeropuerto",
+    "dx": -33,
+    "dz": -8
+   },
+   "rumbo": 2,
+   "caida": 6
+  },
+  "cam_c": {
+   "sitio": "calle",
+   "tipo": "carro",
+   "en": [
+    -16,
+    0
+   ],
+   "carril": 0,
+   "color": "crema",
+   "abierta": true
+  },
+  "far_c": {
+   "sitio": "calle",
+   "tipo": "peon",
+   "dentro": "cam_c",
+   "asiento": "conductor",
+   "rotulo": "FARIÑAS",
+   "rotulo_desfase": [
+    0,
+    -1.5
+   ]
+  },
+  "cab_c": {
+   "sitio": "calle",
+   "tipo": "peon",
+   "dentro": "cam_c",
+   "asiento": "copiloto",
+   "rotulo": "CABRAL",
+   "rotulo_desfase": [
+    0,
+    1.3
+   ]
+  },
+  "escolta": {
+   "sitio": "calle",
+   "tipo": "carro",
+   "en": [
+    -22.6,
+    0
+   ],
+   "carril": 0,
+   "color": "cafe",
+   "rotulo": "ESCOLTA",
+   "tono": "oscuro",
+   "caida": 0
+  },
+  "sic1": {
+   "sitio": "calle",
+   "tipo": "carro",
+   "en": [
+    -32,
+    0
+   ],
+   "carril": -1,
+   "color": "negra",
+   "caida": 0
+  },
+  "sic2": {
+   "sitio": "calle",
+   "tipo": "carro",
+   "en": [
+    -36,
+    0
+   ],
+   "carril": -1,
+   "color": "negra",
+   "caida": 0
+  },
+  "aro_r": {
+   "sitio": "calle",
+   "tipo": "aro",
+   "rodea": "cam_c",
+   "radio": [
+    3.3,
+    3.75
+   ]
+  },
+  "luto_r": {
+   "sitio": "calle",
+   "tipo": "tarjeta",
+   "junto": {
+    "pieza": "cam_c",
+    "dx": 1.0,
+    "dz": 4.6
+   },
+   "tam": [
+    4.4,
+    2.2
+   ],
+   "lineas": [
+    {
+     "t": "FACUNDO CABRAL",
+     "estilo": "titulo"
+    }
+   ],
+   "luto": true
+  },
+  "bomberos": {
+   "sitio": "calle",
+   "tipo": "bloque",
+   "en": [
+    15,
+    6.4
+   ],
+   "tam": [
+    5,
+    2.8,
+    3
+   ],
+   "color": "roja",
+   "rotulo": "BOMBEROS",
+   "tono": "acento",
+   "caida": 4
+  },
+  "dia1": {
+   "sitio": "duelo",
+   "tipo": "tarjeta",
+   "en": [
+    -3.9,
+    0
+   ],
+   "rumbo": -2,
+   "tam": [
+    3.4,
+    4.4
+   ],
+   "lineas": [
+    {
+     "t": "DÍA",
+     "estilo": "nota"
+    },
+    {
+     "t": "1",
+     "estilo": "grande"
+    }
+   ],
+   "luto": true
+  },
+  "dia2": {
+   "sitio": "duelo",
+   "tipo": "tarjeta",
+   "en": [
+    0,
+    0
+   ],
+   "rumbo": 1.5,
+   "tam": [
+    3.4,
+    4.4
+   ],
+   "lineas": [
+    {
+     "t": "DÍA",
+     "estilo": "nota"
+    },
+    {
+     "t": "2",
+     "estilo": "grande"
+    }
+   ],
+   "luto": true
+  },
+  "dia3": {
+   "sitio": "duelo",
+   "tipo": "tarjeta",
+   "en": [
+    3.9,
+    0
+   ],
+   "rumbo": -1,
+   "tam": [
+    3.4,
+    4.4
+   ],
+   "lineas": [
+    {
+     "t": "DÍA",
+     "estilo": "nota"
+    },
+    {
+     "t": "3",
+     "estilo": "grande"
+    }
+   ],
+   "luto": true
+  },
+  "estrado": {
+   "sitio": "tribunal",
+   "tipo": "bloque",
+   "en": [
+    0,
+    -4.4
+   ],
+   "tam": [
+    13,
+    2.4,
+    2.2
+   ],
+   "color": "nogal"
+  },
+  "mazo": {
+   "sitio": "tribunal",
+   "tipo": "mazo",
+   "en": [
+    3.8,
+    -4.4
+   ],
+   "sobre": "estrado"
+  },
+  "fecha_j": {
+   "sitio": "tribunal",
+   "tipo": "tarjeta",
+   "en": [
+    -1.6,
+    3.2
+   ],
+   "tam": [
+    5.2,
+    2.6
+   ],
+   "lineas": [
+    {
+     "t": "SENTENCIA",
+     "estilo": "nota"
+    },
+    {
+     "t": "7 · IV · 2016",
+     "estilo": "dato"
+    }
+   ]
+  },
+  "foto_trib": {
+   "sitio": "tribunal",
+   "tipo": "foto",
+   "foto": "tribunales",
+   "ancho": 4.7,
+   "en": [
+    3.9,
+    3.5
+   ],
+   "rumbo": -3
+  },
+  "c1": {
+   "sitio": "tribunal",
+   "tipo": "peon",
+   "en": [
+    -5.0,
+    0.6
+   ],
+   "color": "gris"
+  },
+  "c2": {
+   "sitio": "tribunal",
+   "tipo": "peon",
+   "en": [
+    -2.5,
+    0.6
+   ],
+   "color": "gris"
+  },
+  "c3": {
+   "sitio": "tribunal",
+   "tipo": "peon",
+   "en": [
+    0.0,
+    0.6
+   ],
+   "color": "gris"
+  },
+  "c4": {
+   "sitio": "tribunal",
+   "tipo": "peon",
+   "en": [
+    2.5,
+    0.6
+   ],
+   "color": "gris"
+  },
+  "c5": {
+   "sitio": "tribunal",
+   "tipo": "peon",
+   "en": [
+    5.0,
+    0.6
+   ],
+   "color": "gris"
+  },
+  "colombia": {
+   "sitio": "tribunal",
+   "tipo": "tarjeta",
+   "en": [
+    -2.7,
+    4.6
+   ],
+   "tam": [
+    3.8,
+    1.9
+   ],
+   "lineas": [
+    {
+     "t": "CAPTURADO EN",
+     "estilo": "nota"
+    },
+    {
+     "t": "Colombia",
+     "estilo": "dato"
+    }
+   ]
+  },
+  "guate": {
+   "sitio": "tribunal",
+   "tipo": "tarjeta",
+   "en": [
+    2.7,
+    4.6
+   ],
+   "tam": [
+    3.8,
+    1.9
+   ],
+   "lineas": [
+    {
+     "t": "ENTREGADO A",
+     "estilo": "nota"
+    },
+    {
+     "t": "Guatemala",
+     "estilo": "dato"
+    }
+   ]
+  },
+  "flecha": {
+   "sitio": "tribunal",
+   "tipo": "linea",
+   "tramos": [
+    {
+     "puntos": [
+      [
+       -0.7,
+       4.6
+      ],
+      [
+       0.7,
+       4.6
+      ]
+     ],
+     "punteada": true
+    }
+   ]
+  },
+  "doc1": {
+   "sitio": "tribunal",
+   "tipo": "tarjeta",
+   "en": [
+    -2.6,
+    5.3
+   ],
+   "tam": [
+    4.6,
+    5.6
+   ],
+   "lineas": [
+    {
+     "t": "SENTENCIA",
+     "estilo": "nota"
+    },
+    {
+     "t": "Asesinato",
+     "estilo": "dato"
+    },
+    {
+     "t": "de Facundo Cabral",
+     "estilo": "texto"
+    }
+   ]
+  },
+  "doc2": {
+   "sitio": "tribunal",
+   "tipo": "tarjeta",
+   "en": [
+    2.6,
+    5.3
+   ],
+   "tam": [
+    4.6,
+    5.6
+   ],
+   "lineas": [
+    {
+     "t": "SENTENCIA",
+     "estilo": "nota"
+    },
+    {
+     "t": "Asesinato en grado",
+     "estilo": "titulo"
+    },
+    {
+     "t": "de tentativa",
+     "estilo": "titulo"
+    },
+    {
+     "t": "contra Henry Fariñas",
+     "estilo": "texto"
+    }
+   ]
+  },
+  "pali": {
+   "sitio": "movil",
+   "tipo": "peon",
+   "en": [
+    0,
+    -2.6
+   ],
+   "color": "gris",
+   "rotulo": "EL PALIDEJO"
+  },
+  "mp": {
+   "sitio": "movil",
+   "tipo": "tarjeta",
+   "en": [
+    -2.6,
+    2.1
+   ],
+   "tam": [
+    4.4,
+    2.5
+   ],
+   "lineas": [
+    {
+     "t": "SEGÚN EL MP",
+     "estilo": "titulo"
+    }
+   ]
+  },
+  "juicio": {
+   "sitio": "movil",
+   "tipo": "tarjeta",
+   "en": [
+    2.6,
+    2.1
+   ],
+   "tam": [
+    4.4,
+    2.5
+   ],
+   "lineas": [
+    {
+     "t": "EN EL JUICIO",
+     "estilo": "titulo"
+    }
+   ]
+  },
+  "cajas": {
+   "sitio": "movil",
+   "tipo": "cajas",
+   "en": [
+    -2.6,
+    0.0
+   ],
+   "rotulo": "UN CARGAMENTO DE DROGA",
+   "tono": "oscuro"
+  },
+  "club": {
+   "sitio": "movil",
+   "tipo": "bloque",
+   "en": [
+    2.6,
+    -0.1
+   ],
+   "tam": [
+    2.2,
+    1.6,
+    1.4
+   ],
+   "color": "uva",
+   "rotulo": "UN CLUB NOCTURNO",
+   "tono": "oscuro"
+  },
+  "l_mp": {
+   "sitio": "movil",
+   "tipo": "linea",
+   "tramos": [
+    {
+     "puntos": [
+      [
+       -0.5,
+       -2.0
+      ],
+      [
+       -2.3,
+       -0.6
+      ]
+     ],
+     "punteada": true
+    }
+   ]
+  },
+  "l_juicio": {
+   "sitio": "movil",
+   "tipo": "linea",
+   "tramos": [
+    {
+     "puntos": [
+      [
+       0.5,
+       -2.0
+      ],
+      [
+       2.3,
+       -0.6
+      ]
+     ],
+     "punteada": true
+    }
+   ]
+  }
+ },
+ "oraciones": [
+  {
+   "id": "o1",
+   "voz": "¿Por qué atacaron en Guatemala a Facundo Cabral?",
+   "sub": "¿Por qué atacaron en Guatemala a *Facundo Cabral*?",
+   "respaldo": [
+    "caso-h01",
+    "secuencia-h22",
+    "lugar-h04"
+   ]
+  },
+  {
+   "id": "o2",
+   "voz": "Se hospedaba en el hotel Tikal Futura, después de sus conciertos.",
+   "sub": "Se hospedaba en el *hotel Tikal Futura*, después de sus conciertos.",
+   "respaldo": [
+    "lugar-h18",
+    "secuencia-h01"
+   ]
+  },
+  {
+   "id": "o3",
+   "voz": "Afuera del hotel, alguien esperaba la salida de los huéspedes.",
+   "sub": "Afuera del hotel, *alguien esperaba* la salida de los huéspedes.",
+   "respaldo": [
+    "lugar-h18"
+   ]
+  },
+  {
+   "id": "o4",
+   "voz": "Cabral quería ir al aeropuerto en el bus del hotel.",
+   "sub": "Cabral quería ir al aeropuerto en el *bus del hotel*.",
+   "respaldo": [
+    "secuencia-h02",
+    "lugar-h01"
+   ]
+  },
+  {
+   "id": "o5",
+   "voz": "Henry Fariñas, quien lo había contratado, se ofreció a llevarlo.",
+   "sub": "*Henry Fariñas*, quien lo había contratado, se ofreció a llevarlo.",
+   "respaldo": [
+    "secuencia-h01",
+    "secuencia-h02"
+   ]
+  },
+  {
+   "id": "o6",
+   "voz": "Salieron de madrugada, rumbo al aeropuerto La Aurora.",
+   "sub": "Salieron *de madrugada*, rumbo al aeropuerto La Aurora.",
+   "respaldo": [
+    "secuencia-h03",
+    "secuencia-h05",
+    "lugar-h24"
+   ]
+  },
+  {
+   "id": "o7",
+   "voz": "Fariñas manejaba una camioneta blanca, y Cabral iba de copiloto.",
+   "sub": "Fariñas manejaba una *camioneta blanca*, y Cabral iba de copiloto.",
+   "respaldo": [
+    "lugar-h23",
+    "lugar-h20",
+    "secuencia-h19"
+   ]
+  },
+  {
+   "id": "o8",
+   "voz": "Detrás venía otro vehículo, con guardaespaldas.",
+   "sub": "Detrás venía *otro vehículo*, con guardaespaldas.",
+   "respaldo": [
+    "secuencia-h20",
+    "lugar-h21"
+   ]
+  },
+  {
+   "id": "o9",
+   "voz": "En el bulevar Liberación, otros vehículos se les pusieron a la par y los atacaron.",
+   "sub": "En el *bulevar Liberación*, otros vehículos se les pusieron a la par y los atacaron.",
+   "respaldo": [
+    "lugar-h04",
+    "secuencia-h07"
+   ]
+  },
+  {
+   "id": "o10",
+   "voz": "Cabral murió en el lugar.",
+   "sub": "Cabral *murió* en el lugar.",
+   "respaldo": [
+    "secuencia-h14"
+   ]
+  },
+  {
+   "id": "o11",
+   "voz": "La camioneta siguió hasta una estación de bomberos, cerca de allí.",
+   "sub": "La camioneta siguió hasta una *estación de bomberos*, cerca de allí.",
+   "respaldo": [
+    "lugar-h19",
+    "secuencia-h07"
+   ]
+  },
+  {
+   "id": "o12",
+   "voz": "El gobierno decretó tres días de duelo nacional.",
+   "sub": "El gobierno decretó *tres días* de duelo nacional.",
+   "respaldo": [
+    "caso-h25"
+   ]
+  },
+  {
+   "id": "o13",
+   "voz": "El siete de abril de dos mil dieciséis, un tribunal condenó a cinco: tres a cincuenta años y dos a cincuenta y tres.",
+   "sub": "El *siete de abril de dos mil dieciséis*, un tribunal condenó a cinco: tres a cincuenta años y dos a cincuenta y tres.",
+   "respaldo": [
+    "caso-h15",
+    "secuencia-h09"
+   ]
+  },
+  {
+   "id": "o14",
+   "voz": "Uno de ellos, Alejandro Jiménez, el Palidejo, fue capturado en Colombia y entregado a Guatemala.",
+   "sub": "Uno de ellos, *Alejandro Jiménez*, el Palidejo, fue capturado en Colombia y entregado a Guatemala.",
+   "respaldo": [
+    "caso-h16",
+    "caso-h17",
+    "caso-h12"
+   ]
+  },
+  {
+   "id": "o15",
+   "voz": "El tribunal los condenó por dos crímenes, no por uno.",
+   "sub": "El tribunal los condenó por *dos crímenes*, no por uno.",
+   "respaldo": [
+    "secuencia-h17",
+    "caso-h05"
+   ]
+  },
+  {
+   "id": "o16",
+   "voz": "La sentencia dice que el ataque iba contra Henry Fariñas, el que manejaba.",
+   "sub": "La sentencia dice que el ataque iba contra *Henry Fariñas*, el que manejaba.",
+   "respaldo": [
+    "caso-h05",
+    "secuencia-h17"
+   ]
+  },
+  {
+   "id": "o17",
+   "voz": "Según el MP, el Palidejo lo ordenó por un cargamento de droga; en el juicio, por un club nocturno que Fariñas no quiso venderle.",
+   "sub": "Según el MP, el Palidejo lo ordenó por un *cargamento de droga*; en el juicio, por un club nocturno que Fariñas no quiso venderle.",
+   "respaldo": [
+    "caso-h07",
+    "secuencia-h18"
+   ]
+  },
+  {
+   "id": "o18",
+   "voz": "Un aventón al aeropuerto le costó la vida a Facundo Cabral.",
+   "sub": "Un *aventón* al aeropuerto le costó la vida a Facundo Cabral.",
+   "respaldo": [
+    "secuencia-h02",
+    "secuencia-h14",
+    "caso-h05"
+   ],
+   "cierre": true
+  }
+ ],
+ "tomas": [
+  {
+   "id": "t1",
+   "desde": "o1",
+   "sitio": "exp",
+   "titulo": "¿Por qué *Cabral*?",
+   "respaldo": [
+    "caso-h01",
+    "lugar-h04",
+    "lugar-h23"
+   ],
+   "piezas": [
+    "camioneta",
+    "cabral",
+    "foto_cabral",
+    "fecha_gancho",
+    "aro_cabral"
+   ],
+   "pasos": [
+    {
+     "pieza": "aro_cabral",
+     "hace": "entra",
+     "en": 0
+    },
+    {
+     "pieza": "fecha_gancho",
+     "hace": "entra",
+     "dice": "guatemala",
+     "mas": -0.1
+    }
+   ],
+   "camara": {
+    "mira": [
+     "camioneta",
+     "cabral",
+     "foto_cabral",
+     "fecha_gancho"
+    ]
+   },
+   "ini": 0.0,
+   "dur": 3.2333
+  },
+  {
+   "id": "t2",
+   "desde": "o2",
+   "sitio": "hotel",
+   "respaldo": [
+    "lugar-h18",
+    "secuencia-h01"
+   ],
+   "piezas": [
+    "hotel_ed",
+    "foto_hotel",
+    "cabral_h",
+    "espera"
+   ],
+   "pasos": [
+    {
+     "pieza": "cabral_h",
+     "hace": "entra",
+     "en": 0.25
+    },
+    {
+     "pieza": "hotel_ed",
+     "hace": "rotula",
+     "dice": "hotel",
+     "mas": -0.1,
+     "texto": "HOTEL TIKAL FUTURA"
+    },
+    {
+     "pieza": "foto_hotel",
+     "hace": "entra",
+     "dice": "tikal",
+     "mas": -0.1
+    },
+    {
+     "pieza": "espera",
+     "hace": "entra",
+     "dice": "alguien",
+     "mas": -0.05
+    }
+   ],
+   "camara": {
+    "mira": [
+     "hotel_ed",
+     "foto_hotel",
+     "cabral_h",
+     "espera"
+    ],
+    "rumbo": 6
+   },
+   "ini": 3.2333,
+   "dur": 8.5667
+  },
+  {
+   "id": "t2b",
+   "desde": "o4",
+   "sitio": "hotel",
+   "titulo": {
+    "texto": "*Tikal Futura*",
+    "hasta": "o5"
+   },
+   "respaldo": [
+    "secuencia-h02",
+    "lugar-h01",
+    "secuencia-h01"
+   ],
+   "piezas": [
+    "hotel_ed",
+    "bus",
+    "cabral_h",
+    "espera",
+    "camioneta_h",
+    "farinas_h"
+   ],
+   "pasos": [
+    {
+     "pieza": "bus",
+     "hace": "entra",
+     "dice": "bus",
+     "mas": -0.15
+    },
+    {
+     "pieza": "hotel_ed",
+     "hace": "rotula",
+     "en": 0,
+     "texto": ""
+    },
+    {
+     "pieza": "camioneta_h",
+     "hace": "entra",
+     "dice": "henry",
+     "mas": -0.1
+    },
+    {
+     "pieza": "camioneta_h",
+     "hace": "va",
+     "dice": "henry",
+     "mas": -0.1,
+     "a": [
+      2.6,
+      1.6
+     ],
+     "dur": 1.0,
+     "curva": "frena"
+    },
+    {
+     "pieza": "farinas_h",
+     "hace": "entra",
+     "dice": "henry",
+     "mas": 0.35
+    },
+    {
+     "pieza": "cabral_h",
+     "hace": "va",
+     "dice": "ofreció",
+     "a": [
+      1.4,
+      0.0
+     ],
+     "dur": 0.7,
+     "arco": 3.2
+    }
+   ],
+   "camara": {
+    "mira": [
+     "bus",
+     "cabral_h",
+     "espera",
+     "camioneta_h",
+     "farinas_h"
+    ],
+    "angulo": "alto",
+    "rumbo": -4
+   },
+   "ini": 11.8,
+   "dur": 6.9333
+  },
+  {
+   "id": "t3",
+   "desde": "o6",
+   "sitio": "mapa",
+   "titulo": "De *madrugada*",
+   "respaldo": [
+    "secuencia-h03",
+    "lugar-h24",
+    "lugar-h04"
+   ],
+   "piezas": [
+    "mapa_ruta",
+    "mapa_pin_hotel",
+    "mapa_pin_aeropuerto",
+    "carro_m",
+    "fecha_m",
+    "foto_aurora"
+   ],
+   "pasos": [
+    {
+     "pieza": "mapa_ruta",
+     "hace": "traza",
+     "dice": "salieron",
+     "mas": -0.05,
+     "hasta": {
+      "dice": "aurora",
+      "mas": 0.4
+     }
+    },
+    {
+     "pieza": "mapa_pin_aeropuerto",
+     "hace": "entra",
+     "dice": "aeropuerto"
+    },
+    {
+     "pieza": "fecha_m",
+     "hace": "entra",
+     "dice": "salieron",
+     "mas": 0.2
+    },
+    {
+     "pieza": "foto_aurora",
+     "hace": "entra",
+     "dice": "aurora",
+     "mas": -0.1
+    }
+   ],
+   "camara": {
+    "mira": [
+     "mapa_ruta",
+     "mapa_pin_hotel",
+     "mapa_pin_aeropuerto",
+     "fecha_m",
+     "foto_aurora"
+    ],
+    "angulo": "cenital",
+    "rumbo": 0
+   },
+   "ini": 18.7333,
+   "dur": 3.4334
+  },
+  {
+   "id": "t4",
+   "desde": "o7",
+   "sitio": "calle",
+   "respaldo": [
+    "lugar-h23",
+    "lugar-h20",
+    "secuencia-h19"
+   ],
+   "piezas": [
+    "cam_c",
+    "far_c",
+    "cab_c"
+   ],
+   "pasos": [
+    {
+     "pieza": "cam_c",
+     "hace": "avanza",
+     "en": 0,
+     "vel": 1.4
+    },
+    {
+     "pieza": "far_c",
+     "hace": "entra",
+     "dice": "fariñas",
+     "mas": -0.05
+    },
+    {
+     "pieza": "cab_c",
+     "hace": "entra",
+     "dice": "cabral",
+     "mas": -0.05
+    }
+   ],
+   "camara": {
+    "mira": [
+     "cam_c"
+    ],
+    "sigue": "cam_c",
+    "angulo": "medio",
+    "rumbo": 20,
+    "acerca": 0.08,
+    "ancho_min": 9
+   },
+   "ini": 22.1667,
+   "dur": 4.3333
+  },
+  {
+   "id": "t5",
+   "desde": "o8",
+   "sitio": "calle",
+   "respaldo": [
+    "secuencia-h20",
+    "lugar-h21"
+   ],
+   "piezas": [
+    "cam_c",
+    "escolta"
+   ],
+   "pasos": [
+    {
+     "pieza": "cam_c",
+     "hace": "cierra",
+     "en": 0
+    },
+    {
+     "pieza": "escolta",
+     "hace": "avanza",
+     "en": 0,
+     "vel": 1.4
+    },
+    {
+     "pieza": "escolta",
+     "hace": "entra",
+     "dice": "otro",
+     "mas": -0.2
+    }
+   ],
+   "camara": {
+    "mira": [
+     "cam_c",
+     "escolta"
+    ],
+    "sigue": "cam_c",
+    "angulo": "medio",
+    "rumbo": -50
+   },
+   "ini": 26.5,
+   "dur": 3.3333
+  },
+  {
+   "id": "t6",
+   "desde": "o9",
+   "sitio": "calle",
+   "titulo": "Bulevar *Liberación*",
+   "respaldo": [
+    "lugar-h04",
+    "secuencia-h07"
+   ],
+   "piezas": [
+    "cam_c",
+    "escolta",
+    "sic1",
+    "sic2",
+    "aro_r"
+   ],
+   "pasos": [
+    {
+     "pieza": "sic1",
+     "hace": "entra",
+     "dice": "otros",
+     "mas": -0.1
+    },
+    {
+     "pieza": "sic2",
+     "hace": "entra",
+     "dice": "otros",
+     "mas": -0.1
+    },
+    {
+     "pieza": "sic1",
+     "hace": "va",
+     "dice": "otros",
+     "mas": -0.1,
+     "a": {
+      "pieza": "cam_c",
+      "dx": 0.1,
+      "carril": -1
+     },
+     "hasta": {
+      "dice": "par",
+      "mas": 0.1
+     }
+    },
+    {
+     "pieza": "sic2",
+     "hace": "va",
+     "dice": "otros",
+     "mas": -0.1,
+     "a": {
+      "pieza": "cam_c",
+      "dx": -4.3,
+      "carril": -1
+     },
+     "hasta": {
+      "dice": "par",
+      "mas": 0.1
+     }
+    },
+    {
+     "pieza": "cam_c",
+     "hace": "frena",
+     "dice": "atacaron"
+    },
+    {
+     "pieza": "escolta",
+     "hace": "frena",
+     "dice": "atacaron"
+    },
+    {
+     "pieza": "aro_r",
+     "hace": "entra",
+     "dice": "atacaron"
+    }
+   ],
+   "camara": {
+    "mira": [
+     "cam_c",
+     "sic1",
+     "sic2",
+     "escolta"
+    ],
+    "sigue": "cam_c",
+    "angulo": "alto",
+    "rumbo": 17
+   },
+   "ini": 29.8333,
+   "dur": 5.0667
+  },
+  {
+   "id": "t7",
+   "desde": "o10",
+   "sitio": "calle",
+   "respaldo": [
+    "secuencia-h14"
+   ],
+   "piezas": [
+    "cam_c",
+    "escolta",
+    "sic1",
+    "sic2",
+    "aro_r",
+    "luto_r"
+   ],
+   "pasos": [
+    {
+     "pieza": "sic1",
+     "hace": "va",
+     "en": 0.2,
+     "a": {
+      "dx": 22
+     },
+     "dur": 1.4
+    },
+    {
+     "pieza": "sic2",
+     "hace": "va",
+     "en": 0.2,
+     "a": {
+      "dx": 22
+     },
+     "dur": 1.4
+    },
+    {
+     "pieza": "sic1",
+     "hace": "sale",
+     "en": 1.6
+    },
+    {
+     "pieza": "sic2",
+     "hace": "sale",
+     "en": 1.6
+    },
+    {
+     "pieza": "luto_r",
+     "hace": "entra",
+     "dice": "murió"
+    }
+   ],
+   "camara": {
+    "mira": [
+     "cam_c",
+     "aro_r",
+     "luto_r"
+    ],
+    "angulo": "alto",
+    "rumbo": 0
+   },
+   "ini": 34.9,
+   "dur": 2.2333
+  },
+  {
+   "id": "t8",
+   "desde": "o11",
+   "sitio": "calle",
+   "respaldo": [
+    "lugar-h19",
+    "secuencia-h07"
+   ],
+   "piezas": [
+    "cam_c",
+    "bomberos"
+   ],
+   "pasos": [
+    {
+     "pieza": "bomberos",
+     "hace": "entra",
+     "en": 0.1
+    },
+    {
+     "pieza": "cam_c",
+     "hace": "va",
+     "dice": "siguió",
+     "mas": -0.2,
+     "a": {
+      "pieza": "bomberos",
+      "dx": -0.4,
+      "carril": 1
+     },
+     "hasta": {
+      "dice": "bomberos",
+      "mas": 0.9
+     }
+    }
+   ],
+   "camara": {
+    "mira": [
+     "cam_c",
+     "bomberos"
+    ],
+    "sigue": "cam_c",
+    "angulo": "cenital",
+    "rumbo": -12
+   },
+   "ini": 37.1333,
+   "dur": 4.5667
+  },
+  {
+   "id": "t9",
+   "desde": "o12",
+   "sitio": "duelo",
+   "titulo": "Duelo *nacional*",
+   "respaldo": [
+    "caso-h25"
+   ],
+   "piezas": [
+    "dia1",
+    "dia2",
+    "dia3"
+   ],
+   "pasos": [
+    {
+     "pieza": "dia1",
+     "hace": "entra",
+     "dice": "tres"
+    },
+    {
+     "pieza": "dia2",
+     "hace": "entra",
+     "dice": "tres",
+     "mas": 0.28
+    },
+    {
+     "pieza": "dia3",
+     "hace": "entra",
+     "dice": "tres",
+     "mas": 0.56
+    }
+   ],
+   "camara": {
+    "angulo": "alto",
+    "rumbo": 0
+   },
+   "ini": 41.7,
+   "dur": 3.8
+  },
+  {
+   "id": "t10",
+   "desde": "o13",
+   "sitio": "tribunal",
+   "titulo": {
+    "texto": "*Cinco* condenados",
+    "desde": "o13:cinco"
+   },
+   "respaldo": [
+    "caso-h15",
+    "secuencia-h09",
+    "caso-h17"
+   ],
+   "piezas": [
+    "estrado",
+    "mazo",
+    "fecha_j",
+    "foto_trib",
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5"
+   ],
+   "pasos": [
+    {
+     "pieza": "fecha_j",
+     "hace": "entra",
+     "dice": "siete"
+    },
+    {
+     "pieza": "foto_trib",
+     "hace": "entra",
+     "dice": "tribunal",
+     "mas": -0.1
+    },
+    {
+     "pieza": "estrado",
+     "hace": "rotula",
+     "dice": "tribunal",
+     "texto": "TRIBUNAL"
+    },
+    {
+     "pieza": "c1",
+     "hace": "entra",
+     "dice": "cinco"
+    },
+    {
+     "pieza": "c2",
+     "hace": "entra",
+     "dice": "cinco",
+     "mas": 0.14
+    },
+    {
+     "pieza": "c3",
+     "hace": "entra",
+     "dice": "cinco",
+     "mas": 0.28
+    },
+    {
+     "pieza": "c4",
+     "hace": "entra",
+     "dice": "cinco",
+     "mas": 0.42
+    },
+    {
+     "pieza": "c5",
+     "hace": "entra",
+     "dice": "cinco",
+     "mas": 0.56
+    },
+    {
+     "pieza": "c1",
+     "hace": "rotula",
+     "dice": "tres",
+     "texto": "50 AÑOS"
+    },
+    {
+     "pieza": "c2",
+     "hace": "rotula",
+     "dice": "tres",
+     "texto": "50 AÑOS"
+    },
+    {
+     "pieza": "c3",
+     "hace": "rotula",
+     "dice": "tres",
+     "texto": "50 AÑOS"
+    },
+    {
+     "pieza": "c4",
+     "hace": "rotula",
+     "dice": "dos",
+     "vez": 2,
+     "texto": "53 AÑOS",
+     "tono": "acento"
+    },
+    {
+     "pieza": "c5",
+     "hace": "rotula",
+     "dice": "dos",
+     "vez": 2,
+     "texto": "53 AÑOS",
+     "tono": "acento"
+    }
+   ],
+   "camara": {
+    "mira": [
+     "estrado",
+     "fecha_j",
+     "foto_trib",
+     "c1",
+     "c5"
+    ]
+   },
+   "ini": 45.5,
+   "dur": 8.4667
+  },
+  {
+   "id": "t11",
+   "desde": "o14",
+   "sitio": "tribunal",
+   "respaldo": [
+    "caso-h16",
+    "caso-h12"
+   ],
+   "piezas": [
+    "estrado",
+    "mazo",
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "colombia",
+    "guate",
+    "flecha"
+   ],
+   "pasos": [
+    {
+     "pieza": "c3",
+     "hace": "va",
+     "dice": "alejandro",
+     "mas": -0.1,
+     "a": {
+      "dz": 1.4,
+      "y": 0.5
+     },
+     "dur": 0.6
+    },
+    {
+     "pieza": "c3",
+     "hace": "rotula",
+     "dice": "alejandro",
+     "texto": "ALEJANDRO JIMÉNEZ"
+    },
+    {
+     "pieza": "c3",
+     "hace": "nota",
+     "dice": "palidejo",
+     "texto": "«EL PALIDEJO»"
+    },
+    {
+     "pieza": "colombia",
+     "hace": "entra",
+     "dice": "colombia",
+     "mas": -0.05
+    },
+    {
+     "pieza": "guate",
+     "hace": "entra",
+     "dice": "guatemala",
+     "mas": -0.05
+    },
+    {
+     "pieza": "flecha",
+     "hace": "traza",
+     "dice": "entregado",
+     "hasta": {
+      "dice": "guatemala",
+      "mas": 0.3
+     }
+    }
+   ],
+   "camara": {
+    "mira": [
+     "c1",
+     "c5",
+     "colombia",
+     "guate",
+     "estrado"
+    ],
+    "angulo": "alto",
+    "rumbo": 1
+   },
+   "ini": 53.9667,
+   "dur": 6.5666
+  },
+  {
+   "id": "t12",
+   "desde": "o15",
+   "sitio": "tribunal",
+   "respaldo": [
+    "secuencia-h17",
+    "caso-h05"
+   ],
+   "piezas": [
+    "doc1",
+    "doc2"
+   ],
+   "pasos": [
+    {
+     "pieza": "doc1",
+     "hace": "entra",
+     "dice": "dos"
+    },
+    {
+     "pieza": "doc2",
+     "hace": "entra",
+     "dice": "crímenes"
+    }
+   ],
+   "camara": {
+    "mira": [
+     "doc1",
+     "doc2"
+    ],
+    "angulo": "alto",
+    "rumbo": 0
+   },
+   "ini": 60.5333,
+   "dur": 3.7334
+  },
+  {
+   "id": "t13",
+   "desde": "o16",
+   "sitio": "exp",
+   "titulo": "Iba por *Fariñas*",
+   "respaldo": [
+    "caso-h05",
+    "secuencia-h17",
+    "lugar-h23"
+   ],
+   "piezas": [
+    "camioneta",
+    "cabral",
+    "farinas",
+    "aro_cabral"
+   ],
+   "pasos": [
+    {
+     "pieza": "farinas",
+     "hace": "entra",
+     "dice": "henry",
+     "mas": -0.05
+    },
+    {
+     "pieza": "aro_cabral",
+     "hace": "pasa_a",
+     "dice": "henry",
+     "mas": 0.2,
+     "a": "farinas"
+    },
+    {
+     "pieza": "farinas",
+     "hace": "nota",
+     "dice": "manejaba",
+     "texto": "MANEJABA"
+    }
+   ],
+   "camara": {
+    "mira": [
+     "camioneta",
+     "cabral",
+     "farinas"
+    ],
+    "angulo": "alto",
+    "rumbo": 2
+   },
+   "ini": 64.2667,
+   "dur": 4.9333
+  },
+  {
+   "id": "t14",
+   "desde": "o17",
+   "sitio": "movil",
+   "respaldo": [
+    "caso-h07",
+    "secuencia-h18"
+   ],
+   "piezas": [
+    "pali",
+    "mp",
+    "juicio",
+    "cajas",
+    "club",
+    "l_mp",
+    "l_juicio"
+   ],
+   "pasos": [
+    {
+     "pieza": "mp",
+     "hace": "entra",
+     "dice": "mp",
+     "mas": -0.1
+    },
+    {
+     "pieza": "cajas",
+     "hace": "entra",
+     "dice": "cargamento"
+    },
+    {
+     "pieza": "l_mp",
+     "hace": "traza",
+     "dice": "ordenó",
+     "dur": 0.6
+    },
+    {
+     "pieza": "juicio",
+     "hace": "entra",
+     "dice": "juicio",
+     "mas": -0.1
+    },
+    {
+     "pieza": "club",
+     "hace": "entra",
+     "dice": "club"
+    },
+    {
+     "pieza": "l_juicio",
+     "hace": "traza",
+     "dice": "juicio",
+     "dur": 0.6
+    }
+   ],
+   "camara": {
+    "mira": [
+     "pali",
+     "mp",
+     "juicio",
+     "cajas",
+     "club"
+    ],
+    "angulo": "alto",
+    "rumbo": 0
+   },
+   "ini": 69.2,
+   "dur": 8.0333
+  },
+  {
+   "id": "t15",
+   "desde": "o18",
+   "sitio": "exp",
+   "respaldo": [
+    "secuencia-h02",
+    "secuencia-h14",
+    "caso-h05"
+   ],
+   "piezas": [
+    "camioneta",
+    "cabral",
+    "destino",
+    "ruta_exp",
+    "luto_exp"
+   ],
+   "pasos": [
+    {
+     "pieza": "destino",
+     "hace": "entra",
+     "en": 0.1
+    },
+    {
+     "pieza": "ruta_exp",
+     "hace": "traza",
+     "dice": "aeropuerto",
+     "mas": -0.2,
+     "hasta": {
+      "dice": "aeropuerto",
+      "mas": 1.3
+     }
+    },
+    {
+     "pieza": "luto_exp",
+     "hace": "entra",
+     "dice": "vida"
+    }
+   ],
+   "camara": {
+    "mira": [
+     "camioneta",
+     "cabral",
+     "destino",
+     "luto_exp"
+    ],
+    "angulo": "alto",
+    "rumbo": 2
+   },
+   "ini": 77.2333,
+   "dur": 6.9334
+  }
+ ],
+ "cola": 2.8
+}

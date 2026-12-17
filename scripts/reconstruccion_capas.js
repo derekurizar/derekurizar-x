@@ -7,8 +7,7 @@
  *   titulo  el titular corto de una toma (RC7), `*palabra*` en acento
  *   sub     un estado del subtítulo palabra por palabra (RC10): las palabras ya dichas se ven, las que faltan guardan
  *           su lugar; la clave en acento
- *   chip    «Sígueme · @handle» a la mitad (V25)
- *   cierre  la tarjeta final: «Sígueme en», el handle y el mensaje para anunciantes
+ * El «Sígueme» animado a la mitad y el cierre con las redes no van aquí: los dibuja la placa (video/reconstruccion/capa.js).
  * Zona segura 9:16 (video/comun.css): columna x 85–876, y ≥ 215; el subtítulo termina antes de y≈1645.
  *
  * Uso: node scripts/reconstruccion_capas.js LOTE.json SALIDA_DIR  → SALIDA_DIR/<id>_<formato>.png y vacio_<formato>.png
@@ -33,8 +32,7 @@ if (!P) {
 }
 const VARS = `--texto:${N.texto}; --acento:${P.acento}; --fondo-golpe:${P.fondo_golpe};`;
 // posiciones por formato (el 4:5 es el centro del 9:16)
-// el chip va DEBAJO del titular (en 4:5 lo tapaba)
-const POS = { "9x16": { titulo: 300, sub: 1380, tam: 132, chip: 470, cierre: 760 }, "4x5": { titulo: 110, sub: 1040, tam: 116, chip: 260, cierre: 470 } };
+const POS = { "9x16": { titulo: 300, sub: 1380, tam: 132 }, "4x5": { titulo: 110, sub: 1040, tam: 116 } };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const marca = (t) => esc(t).replace(/\*(.+?)\*/g, '<b class="a">$1</b>');
 
@@ -44,10 +42,6 @@ function cuerpo(p, pos) {
     const ws = p.palabras.map((w) => `<i class="${w.clave ? "a " : ""}${w.dicha ? "" : "oculta"}">${esc(w.t)}</i>`).join(" ");
     return `<div class="sub" style="top:${pos.sub}px"><span>${ws}</span></div>`;
   }
-  if (p.tipo === "chip") return `<div class="chip" style="top:${pos.chip}px">Sígueme · <b class="a">${esc(L.handle)}</b></div>`;
-  if (p.tipo === "cierre")
-    return `<div class="cierre" style="top:${pos.cierre}px"><div class="s">Sígueme en</div><div class="h">${esc(L.handle)}</div>` +
-      `<div class="m">${esc(L.anunciate)}</div></div>`;
   return "";
 }
 
@@ -63,13 +57,6 @@ i{font-style:normal}
 .sub{position:absolute;left:85px;right:85px;text-align:center}
 .sub span{display:inline-block;background:color-mix(in srgb, var(--fondo-golpe) 82%, transparent);color:var(--texto);
   font:800 58px/1.22 Archivo;padding:14px 26px;border-radius:10px;max-width:840px}
-.chip{position:absolute;right:204px;background:color-mix(in srgb, var(--fondo-golpe) 85%, transparent);color:var(--texto);
-  font:700 40px/1 Archivo;padding:14px 22px;border-radius:40px}
-.cierre{position:absolute;left:85px;right:204px;text-align:center;color:var(--texto);
-  background:color-mix(in srgb, var(--fondo-golpe) 88%, transparent);border-radius:18px;padding:44px 30px}
-.cierre .s{font:700 54px/1.1 Archivo}
-.cierre .h{font:900 104px/1.1 Archivo;font-stretch:70%;color:var(--acento);margin:10px 0 26px}
-.cierre .m{font:600 34px/1.25 Archivo;opacity:.9}
 </style></head><body>${cuerpo(p, pos)}</body></html>`;
 
 (async () => {

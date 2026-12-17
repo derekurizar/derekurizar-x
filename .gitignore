@@ -86,7 +86,6 @@ sesiones/_fixture_reconstruccion/render/
 sesiones/_fixture_reconstruccion/capas/
 sesiones/_fixture_reconstruccion/salida/
 sesiones/_fixture_reconstruccion/hoja.png
-sesiones/_fixture_reconstruccion/blender.log
-sesiones/_fixture_reconstruccion/escena.blend
+sesiones/_fixture_reconstruccion/hf/
 congreso/*/*.mp4
 express-historia/*/*.mp4

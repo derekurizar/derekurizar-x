@@ -1,0 +1,1837 @@
+{
+ "version": 1,
+ "fps": 30,
+ "paleta": "terracota",
+ "sets": {
+  "bulevar": {
+   "tipo": "bulevar_noche",
+   "params": {}
+  },
+  "hotel": {
+   "tipo": "hotel_noche",
+   "params": {}
+  },
+  "tribunal": {
+   "tipo": "tribunal",
+   "params": {}
+  }
+ },
+ "elenco": {
+  "cabral": {
+   "tipo": "civil",
+   "rol": "victima",
+   "genero": 1.0,
+   "caracterizacion": {
+    "figura_publica": true,
+    "edad": 74,
+    "piel": "old_caucasian_male",
+    "prendas": [
+     "male_casualsuit05",
+     "shoes03"
+    ],
+    "pelo": {
+     "color": [
+      0.6,
+      0.59,
+      0.57
+     ],
+     "largo": 0.03,
+     "rizo": 0.5
+    },
+    "barba": {
+     "color": [
+      0.58,
+      0.57,
+      0.55
+     ],
+     "alto": 0.42,
+     "largo": 0.0035
+    },
+    "lentes": {
+     "cristal": [
+      0.5,
+      0.02,
+      0.03
+     ],
+     "armazon": [
+      0.01,
+      0.01,
+      0.012
+     ]
+    },
+    "fuente": {
+     "url": "https://www.elsalvador.com/fotogalerias/noticias-fotogalerias/facundo-cabral-asesinado-guatemala-hace-10-anos/857149/2021/",
+     "credito": "Mayela López (foto de prensa «COSTA RICA-CABRAL»), en la galería de El Salvador.com, 2021",
+     "archivo": "sesiones/video3d-facundo-cabral/fuentes/cabral_retrato_es287.jpg",
+     "rasgos": {
+      "edad": "74 años al 9 de julio de 2011 (nació el 22 de mayo de 1937; es.wikipedia, ficha)",
+      "piel": "hombre mayor de piel clara",
+      "pelo": "canoso, peinado hacia atrás, a la altura de las orejas",
+      "barba": "barba y bigote cortos, canosos",
+      "lentes": "redondos, armazón negro, cristales rojos",
+      "prendas": "saco oscuro y camisa"
+     },
+     "otras": [
+      "https://www.lanacion.com.ar/espectaculos/musica/facundo-cabral-a-diez-anos-de-su-muerte-la-reflexion-y-las-canciones-del-gran-artista-vagabundo-nid09072021/",
+      "https://www.losandes.com.ar/estilo/a-10-anos-de-la-muerte-de-facundo-cabral-un-icono-revolucionario-y-pacifista"
+     ]
+    }
+   }
+  },
+  "farinas": {
+   "tipo": "civil",
+   "rol": "persona",
+   "genero": 1.0
+  },
+  "escolta1": {
+   "tipo": "civil",
+   "rol": "persona",
+   "genero": 1.0,
+   "colores": {
+    "t-shirt": [
+     0.12,
+     0.12,
+     0.14
+    ]
+   }
+  },
+  "juez1": {
+   "tipo": "civil",
+   "rol": "persona",
+   "genero": 1.0,
+   "colores": {
+    "t-shirt": [
+     0.03,
+     0.03,
+     0.035
+    ]
+   }
+  },
+  "juez2": {
+   "tipo": "civil",
+   "rol": "persona",
+   "genero": 0.0,
+   "colores": {
+    "t-shirt": [
+     0.03,
+     0.03,
+     0.035
+    ]
+   }
+  },
+  "juez3": {
+   "tipo": "civil",
+   "rol": "persona",
+   "genero": 1.0,
+   "colores": {
+    "t-shirt": [
+     0.03,
+     0.03,
+     0.035
+    ]
+   }
+  },
+  "condenado1": {
+   "tipo": "civil",
+   "rol": "asaltante",
+   "genero": 1.0,
+   "colores": {
+    "t-shirt": [
+     0.2,
+     0.22,
+     0.25
+    ]
+   }
+  },
+  "condenado2": {
+   "tipo": "civil",
+   "rol": "asaltante",
+   "genero": 1.0,
+   "colores": {
+    "t-shirt": [
+     0.35,
+     0.3,
+     0.25
+    ]
+   }
+  },
+  "condenado3": {
+   "tipo": "civil",
+   "rol": "asaltante",
+   "genero": 1.0,
+   "colores": {
+    "t-shirt": [
+     0.12,
+     0.12,
+     0.14
+    ]
+   }
+  },
+  "condenado4": {
+   "tipo": "civil",
+   "rol": "asaltante",
+   "genero": 1.0,
+   "colores": {
+    "t-shirt": [
+     0.4,
+     0.38,
+     0.36
+    ]
+   }
+  },
+  "condenado5": {
+   "tipo": "civil",
+   "rol": "asaltante",
+   "genero": 1.0,
+   "colores": {
+    "t-shirt": [
+     0.18,
+     0.2,
+     0.16
+    ]
+   }
+  }
+ },
+ "vehiculos": {
+  "c1": {
+   "tipo": "camioneta",
+   "color": [
+    0.86,
+    0.86,
+    0.84
+   ],
+   "rol": "victima"
+  },
+  "c2": {
+   "tipo": "camioneta",
+   "color": [
+    0.22,
+    0.23,
+    0.25
+   ],
+   "rol": "persona"
+  },
+  "a1": {
+   "tipo": "camioneta",
+   "color": [
+    0.08,
+    0.08,
+    0.09
+   ],
+   "rol": "asaltante"
+  },
+  "bus": {
+   "tipo": "microbus",
+   "color": [
+    0.8,
+    0.8,
+    0.82
+   ],
+   "rol": "persona"
+  }
+ },
+ "tomas": [
+  {
+   "id": "t1",
+   "set": "bulevar",
+   "dur": 3.2333,
+   "frase": "¿Por qué atacaron en Guatemala a Facundo Cabral?",
+   "respaldo": [
+    "caso-h01",
+    "secuencia-h22",
+    "lugar-h04"
+   ],
+   "sub": "¿Por qué atacaron en Guatemala a *Facundo Cabral*?",
+   "titulo": "¿Por qué *Cabral*?",
+   "vehiculos": [
+    {
+     "quien": "c1",
+     "de": [
+      7.25,
+      -41.0
+     ],
+     "perfil": "constante",
+     "a": [
+      7.25,
+      -5.0
+     ],
+     "ocupantes": {
+      "conductor": "farinas",
+      "copiloto": "cabral"
+     }
+    },
+    {
+     "quien": "a1",
+     "de": [
+      3.75,
+      -46.0
+     ],
+     "perfil": "constante",
+     "a": [
+      3.75,
+      -5.0
+     ]
+    }
+   ],
+   "camara": {
+    "plano": "conjunto",
+    "sujeto": "c1",
+    "lado": "espalda",
+    "movimiento": "seguir",
+    "de": [
+     5.5,
+     -53.0,
+     3.0
+    ],
+    "a": [
+     5.5,
+     -17.0,
+     3.0
+    ],
+    "mira_de": [
+     5.5,
+     -42.0,
+     1.0
+    ],
+    "mira_a": [
+     5.5,
+     -6.0,
+     1.0
+    ]
+   },
+   "dur_guion": 3.5
+  },
+  {
+   "id": "t2",
+   "set": "hotel",
+   "dur": 2.4,
+   "frase": "Se hospedaba en el hotel Tikal Futura, después de sus conciertos.",
+   "respaldo": [
+    "lugar-h18",
+    "secuencia-h01"
+   ],
+   "sub": "Se hospedaba en el *hotel Tikal Futura*, después de sus conciertos.",
+   "vehiculos": [
+    {
+     "quien": "c1",
+     "de": "carro",
+     "perfil": "constante",
+     "mira": "salida_der"
+    },
+    {
+     "quien": "bus",
+     "de": "bus",
+     "perfil": "constante",
+     "mira": "salida_der"
+    }
+   ],
+   "camara": {
+    "plano": "general",
+    "sujeto": "hotel",
+    "lado": "frente",
+    "movimiento": "acercar"
+   },
+   "actores": [
+    {
+     "quien": "cabral",
+     "accion": "caminar",
+     "de": [
+      5.0,
+      15.2
+     ],
+     "a": [
+      -2.0,
+      15.2
+     ]
+    }
+   ],
+   "dur_guion": 2.0
+  },
+  {
+   "id": "t3",
+   "set": "hotel",
+   "dur": 2.3667,
+   "frase": "Se hospedaba en el hotel Tikal Futura, después de sus conciertos.",
+   "respaldo": [
+    "lugar-h18",
+    "caso-h01"
+   ],
+   "sub": "Se hospedaba en el *hotel Tikal Futura*, después de sus conciertos.",
+   "vehiculos": [
+    {
+     "quien": "c1",
+     "de": "carro",
+     "perfil": "constante",
+     "mira": "salida_der"
+    },
+    {
+     "quien": "bus",
+     "de": "bus",
+     "perfil": "constante",
+     "mira": "salida_der"
+    }
+   ],
+   "camara": {
+    "plano": "general",
+    "sujeto": "cabral",
+    "lado": "izq",
+    "movimiento": "seguir"
+   },
+   "actores": [
+    {
+     "quien": "cabral",
+     "accion": "caminar",
+     "de": [
+      4.0,
+      15.2
+     ],
+     "a": [
+      -3.0,
+      15.2
+     ]
+    }
+   ],
+   "dur_guion": 2.0
+  },
+  {
+   "id": "t4",
+   "set": "hotel",
+   "dur": 1.9,
+   "frase": "Afuera del hotel, alguien esperaba la salida de los huéspedes.",
+   "respaldo": [
+    "lugar-h18"
+   ],
+   "sub": "Afuera del hotel, *alguien esperaba* la salida de los huéspedes.",
+   "vehiculos": [
+    {
+     "quien": "a1",
+     "de": "afuera",
+     "perfil": "constante",
+     "mira": "afuera_lejos"
+    }
+   ],
+   "camara": {
+    "plano": "conjunto",
+    "sujeto": "a1",
+    "lado": "frente_der",
+    "movimiento": "quieta"
+   },
+   "dur_guion": 2.0
+  },
+  {
+   "id": "t5",
+   "set": "hotel",
+   "dur": 1.9,
+   "frase": "Afuera del hotel, alguien esperaba la salida de los huéspedes.",
+   "respaldo": [
+    "lugar-h18"
+   ],
+   "sub": "Afuera del hotel, *alguien esperaba* la salida de los huéspedes.",
+   "vehiculos": [
+    {
+     "quien": "a1",
+     "de": "afuera",
+     "perfil": "constante",
+     "mira": "afuera_lejos"
+    },
+    {
+     "quien": "c1",
+     "de": "carro",
+     "perfil": "constante",
+     "mira": "salida_der"
+    },
+    {
+     "quien": "bus",
+     "de": "bus",
+     "perfil": "constante",
+     "mira": "salida_der"
+    }
+   ],
+   "camara": {
+    "plano": "medio",
+    "sujeto": "a1",
+    "lado": "der",
+    "movimiento": "quieta"
+   },
+   "dur_guion": 2.0
+  },
+  {
+   "id": "t6",
+   "set": "hotel",
+   "dur": 3.3333,
+   "frase": "Cabral quería ir al aeropuerto en el bus del hotel.",
+   "respaldo": [
+    "secuencia-h02",
+    "lugar-h01"
+   ],
+   "sub": "Cabral quería ir al aeropuerto en el *bus del hotel*.",
+   "titulo": "*Tikal Futura*",
+   "vehiculos": [
+    {
+     "quien": "c1",
+     "de": "carro",
+     "perfil": "constante",
+     "mira": "salida_der"
+    },
+    {
+     "quien": "bus",
+     "de": "bus",
+     "perfil": "constante",
+     "mira": "salida_der"
+    }
+   ],
+   "camara": {
+    "plano": "conjunto",
+    "sujeto": "bus",
+    "lado": "frente_izq",
+    "movimiento": "quieta"
+   },
+   "actores": [
+    {
+     "quien": "cabral",
+     "accion": "caminar",
+     "de": [
+      0.0,
+      11.0
+     ],
+     "a": "entrada_izq"
+    }
+   ],
+   "dur_guion": 3.6
+  },
+  {
+   "id": "t7",
+   "set": "hotel",
+   "dur": 1.8,
+   "frase": "Henry Fariñas, quien lo había contratado, se ofreció a llevarlo.",
+   "respaldo": [
+    "secuencia-h01",
+    "secuencia-h02"
+   ],
+   "sub": "*Henry Fariñas*, quien lo había contratado, se ofreció a llevarlo.",
+   "vehiculos": [
+    {
+     "quien": "c1",
+     "de": "carro",
+     "perfil": "constante",
+     "mira": "salida_der"
+    },
+    {
+     "quien": "bus",
+     "de": "bus",
+     "perfil": "constante",
+     "mira": "salida_der"
+    }
+   ],
+   "camara": {
+    "plano": "medio",
+    "sujeto": "farinas",
+    "lado": "frente",
+    "movimiento": "quieta"
+   },
+   "actores": [
+    {
+     "quien": "farinas",
+     "accion": "hablar",
+     "de": "entrada_der",
+     "mira": "entrada_izq"
+    },
+    {
+     "quien": "cabral",
+     "accion": "esperar",
+     "de": "entrada_izq",
+     "mira": "entrada_der"
+    }
+   ],
+   "dur_guion": 2.0
+  },
+  {
+   "id": "t8",
+   "set": "hotel",
+   "dur": 1.8,
+   "frase": "Henry Fariñas, quien lo había contratado, se ofreció a llevarlo.",
+   "respaldo": [
+    "secuencia-h02",
+    "lugar-h01"
+   ],
+   "sub": "*Henry Fariñas*, quien lo había contratado, se ofreció a llevarlo.",
+   "vehiculos": [
+    {
+     "quien": "c1",
+     "de": "carro",
+     "perfil": "constante",
+     "mira": "salida_der"
+    },
+    {
+     "quien": "bus",
+     "de": "bus",
+     "perfil": "constante",
+     "mira": "salida_der"
+    }
+   ],
+   "camara": {
+    "plano": "medio",
+    "sujeto": "cabral",
+    "lado": "frente_der",
+    "movimiento": "quieta"
+   },
+   "actores": [
+    {
+     "quien": "farinas",
+     "accion": "hablar",
+     "de": "entrada_der",
+     "mira": "entrada_izq"
+    },
+    {
+     "quien": "cabral",
+     "accion": "esperar",
+     "de": "entrada_izq",
+     "mira": "entrada_der"
+    }
+   ],
+   "dur_guion": 2.0
+  },
+  {
+   "id": "t9",
+   "set": "hotel",
+   "dur": 3.4333,
+   "frase": "Salieron de madrugada, rumbo al aeropuerto La Aurora.",
+   "respaldo": [
+    "secuencia-h03",
+    "secuencia-h05",
+    "lugar-h24"
+   ],
+   "sub": "Salieron *de madrugada*, rumbo al aeropuerto La Aurora.",
+   "titulo": "De *madrugada*",
+   "vehiculos": [
+    {
+     "quien": "c1",
+     "de": "carro",
+     "perfil": "arranca",
+     "a": "salida",
+     "ocupantes": {
+      "conductor": "farinas",
+      "copiloto": "cabral"
+     }
+    },
+    {
+     "quien": "bus",
+     "de": "bus",
+     "perfil": "constante",
+     "mira": "salida_der"
+    }
+   ],
+   "camara": {
+    "plano": "general",
+    "sujeto": "c1",
+    "lado": "frente_der",
+    "movimiento": "quieta"
+   },
+   "dur_guion": 3.2
+  },
+  {
+   "id": "t10",
+   "set": "bulevar",
+   "dur": 2.1667,
+   "frase": "Fariñas manejaba una camioneta blanca, y Cabral iba de copiloto.",
+   "respaldo": [
+    "lugar-h23",
+    "lugar-h20",
+    "secuencia-h19"
+   ],
+   "sub": "Fariñas manejaba una *camioneta blanca*, y Cabral iba de copiloto.",
+   "vehiculos": [
+    {
+     "quien": "c1",
+     "de": "atras",
+     "desde": 0.0,
+     "perfil": "constante",
+     "ocupantes": {
+      "conductor": "farinas",
+      "copiloto": "cabral"
+     },
+     "a": "medio",
+     "hasta": 2.1667,
+     "desde_guion": 0,
+     "hasta_guion": 2.0
+    }
+   ],
+   "camara": {
+    "plano": "conjunto",
+    "sujeto": "c1",
+    "lado": "frente_izq",
+    "movimiento": "seguir"
+   },
+   "dur_guion": 2.0
+  },
+  {
+   "id": "t11",
+   "set": "bulevar",
+   "dur": 2.1667,
+   "frase": "Fariñas manejaba una camioneta blanca, y Cabral iba de copiloto.",
+   "respaldo": [
+    "lugar-h23",
+    "secuencia-h19"
+   ],
+   "sub": "Fariñas manejaba una *camioneta blanca*, y Cabral iba de *copiloto*.",
+   "vehiculos": [
+    {
+     "quien": "c1",
+     "de": "atras",
+     "desde": 0.0,
+     "perfil": "constante",
+     "ocupantes": {
+      "conductor": "farinas",
+      "copiloto": "cabral"
+     },
+     "a": "medio",
+     "hasta": 2.1667,
+     "desde_guion": 0,
+     "hasta_guion": 2.0
+    }
+   ],
+   "camara": {
+    "plano": "medio",
+    "sujeto": "c1",
+    "movimiento": "seguir",
+    "lado": "frente_der"
+   },
+   "dur_guion": 2.0
+  },
+  {
+   "id": "t12",
+   "set": "bulevar",
+   "dur": 3.3333,
+   "frase": "Detrás venía otro vehículo, con guardaespaldas.",
+   "respaldo": [
+    "secuencia-h20",
+    "lugar-h21"
+   ],
+   "sub": "Detrás venía *otro vehículo*, con guardaespaldas.",
+   "vehiculos": [
+    {
+     "quien": "c1",
+     "de": "medio",
+     "desde": 0.0,
+     "perfil": "constante",
+     "ocupantes": {
+      "conductor": "farinas",
+      "copiloto": "cabral"
+     },
+     "a": "ataque",
+     "hasta": 3.3333,
+     "desde_guion": 0,
+     "hasta_guion": 2.4
+    },
+    {
+     "quien": "c2",
+     "de": "atras",
+     "desde": 0.0,
+     "perfil": "constante",
+     "ocupantes": {
+      "conductor": "escolta1"
+     },
+     "a": "medio",
+     "hasta": 3.3333,
+     "desde_guion": 0,
+     "hasta_guion": 2.4
+    }
+   ],
+   "camara": {
+    "plano": "conjunto",
+    "sujeto": "c2",
+    "movimiento": "seguir",
+    "lado": "frente_izq"
+   },
+   "dur_guion": 2.4
+  },
+  {
+   "id": "t13",
+   "set": "bulevar",
+   "dur": 1.7,
+   "frase": "En el bulevar Liberación, otros vehículos se les pusieron a la par y los atacaron.",
+   "respaldo": [
+    "lugar-h04",
+    "secuencia-h07"
+   ],
+   "sub": "En el *bulevar Liberación*, otros vehículos se les pusieron a la par y los atacaron.",
+   "titulo": "Bulevar *Liberación*",
+   "vehiculos": [
+    {
+     "quien": "c1",
+     "de": "atras",
+     "desde": 0.0,
+     "perfil": "constante",
+     "ocupantes": {
+      "conductor": "farinas",
+      "copiloto": "cabral"
+     },
+     "a": "medio",
+     "hasta": 1.7,
+     "desde_guion": 0,
+     "hasta_guion": 2.0
+    },
+    {
+     "quien": "c2",
+     "de": "inicio",
+     "desde": 0.0,
+     "perfil": "constante",
+     "ocupantes": {
+      "conductor": "escolta1"
+     },
+     "a": "atras",
+     "hasta": 1.7,
+     "desde_guion": 0,
+     "hasta_guion": 2.0
+    }
+   ],
+   "camara": {
+    "plano": "general",
+    "sujeto": "c1",
+    "movimiento": "lateral",
+    "lado": "frente"
+   },
+   "dur_guion": 2.0
+  },
+  {
+   "id": "t14",
+   "set": "bulevar",
+   "dur": 1.7,
+   "frase": "En el bulevar Liberación, otros vehículos se les pusieron a la par y los atacaron.",
+   "respaldo": [
+    "secuencia-h22"
+   ],
+   "sub": "En el bulevar Liberación, otros vehículos se les pusieron *a la par* y los atacaron.",
+   "vehiculos": [
+    {
+     "quien": "c1",
+     "de": "medio",
+     "desde": 0.0,
+     "perfil": "constante",
+     "ocupantes": {
+      "conductor": "farinas",
+      "copiloto": "cabral"
+     },
+     "a": "ataque",
+     "hasta": 1.7,
+     "desde_guion": 0,
+     "hasta_guion": 2.0
+    },
+    {
+     "quien": "a1",
+     "de": "izq_medio",
+     "desde": 0.0,
+     "perfil": "constante",
+     "a": "izq_ataque",
+     "hasta": 1.7,
+     "desde_guion": 0,
+     "hasta_guion": 2.0
+    }
+   ],
+   "camara": {
+    "plano": "espalda",
+    "sujeto": "a1",
+    "movimiento": "seguir",
+    "lado": "espalda_der"
+   },
+   "dur_guion": 2.0
+  },
+  {
+   "id": "t15",
+   "set": "bulevar",
+   "dur": 1.6667,
+   "frase": "En el bulevar Liberación, otros vehículos se les pusieron a la par y los atacaron.",
+   "respaldo": [
+    "secuencia-h22",
+    "caso-h01"
+   ],
+   "sub": "En el bulevar Liberación, otros vehículos se les pusieron a la par y los *atacaron*.",
+   "vehiculos": [
+    {
+     "quien": "c1",
+     "de": "ataque",
+     "desde": 0.0,
+     "perfil": "constante",
+     "ocupantes": {
+      "conductor": "farinas",
+      "copiloto": "cabral"
+     },
+     "a": "adelante",
+     "hasta": 1.6667,
+     "desde_guion": 0,
+     "hasta_guion": 2.0
+    },
+    {
+     "quien": "a1",
+     "de": "izq_ataque",
+     "desde": 0.0,
+     "perfil": "constante",
+     "a": "izq_adelante",
+     "hasta": 1.6667,
+     "desde_guion": 0,
+     "hasta_guion": 2.0
+    }
+   ],
+   "camara": {
+    "plano": "contrapicado",
+    "sujeto": "a1",
+    "movimiento": "quieta",
+    "lado": "frente_der"
+   },
+   "dur_guion": 2.0
+  },
+  {
+   "id": "t16",
+   "set": "bulevar",
+   "dur": 2.2333,
+   "frase": "Cabral murió en el lugar.",
+   "respaldo": [
+    "secuencia-h14"
+   ],
+   "sub": "Cabral *murió* en el lugar.",
+   "vehiculos": [
+    {
+     "quien": "c1",
+     "de": "ataque",
+     "desde": 0.0,
+     "perfil": "frena",
+     "a": "adelante",
+     "hasta": 2.2333,
+     "desde_guion": 0,
+     "hasta_guion": 2.2
+    }
+   ],
+   "camara": {
+    "plano": "picado",
+    "sujeto": "c1",
+    "movimiento": "quieta",
+    "lado": "frente_izq"
+   },
+   "dur_guion": 2.2
+  },
+  {
+   "id": "t17",
+   "set": "bulevar",
+   "dur": 2.2667,
+   "frase": "La camioneta siguió hasta una estación de bomberos, cerca de allí.",
+   "respaldo": [
+    "lugar-h19",
+    "secuencia-h07"
+   ],
+   "sub": "La camioneta siguió hasta una *estación de bomberos*, cerca de allí.",
+   "vehiculos": [
+    {
+     "quien": "c1",
+     "de": "adelante",
+     "desde": 0.0,
+     "perfil": "frena",
+     "a": "frente_estacion",
+     "hasta": 2.2667,
+     "desde_guion": 0,
+     "hasta_guion": 2.2
+    }
+   ],
+   "camara": {
+    "plano": "general",
+    "sujeto": "c1",
+    "movimiento": "quieta",
+    "lado": "frente_izq"
+   },
+   "dur_guion": 2.2
+  },
+  {
+   "id": "t18",
+   "set": "bulevar",
+   "dur": 2.3,
+   "frase": "La camioneta siguió hasta una estación de bomberos, cerca de allí.",
+   "respaldo": [
+    "lugar-h19",
+    "secuencia-h16"
+   ],
+   "sub": "La camioneta siguió hasta una *estación de bomberos*, cerca de allí.",
+   "vehiculos": [
+    {
+     "quien": "c1",
+     "de": "frente_estacion",
+     "desde": 0.0,
+     "perfil": "constante",
+     "mira": "lejos",
+     "impactos": {
+      "en": 0,
+      "lado": "izq"
+     },
+     "desde_guion": 0
+    }
+   ],
+   "camara": {
+    "plano": "detalle",
+    "sujeto": "c1",
+    "movimiento": "acercar",
+    "lado": "izq"
+   },
+   "dur_guion": 2.2
+  },
+  {
+   "id": "t19",
+   "set": "bulevar",
+   "dur": 3.8,
+   "frase": "El gobierno decretó tres días de duelo nacional.",
+   "respaldo": [
+    "caso-h25"
+   ],
+   "sub": "El gobierno decretó *tres días* de duelo nacional.",
+   "titulo": "Duelo *nacional*",
+   "camara": {
+    "plano": "general",
+    "sujeto": "estacion",
+    "movimiento": "lateral",
+    "lado": "frente_izq"
+   },
+   "luz": "amanecer",
+   "dur_guion": 3.2
+  },
+  {
+   "id": "t20",
+   "set": "tribunal",
+   "dur": 2.8333,
+   "frase": "El siete de abril de dos mil dieciséis, un tribunal condenó a cinco: tres a cincuenta años y dos a cincuenta y tres.",
+   "respaldo": [
+    "caso-h15",
+    "secuencia-h09"
+   ],
+   "sub": "El *siete de abril de dos mil dieciséis*, un tribunal condenó a cinco: tres a cincuenta años y dos a cincuenta y tres.",
+   "camara": {
+    "plano": "general",
+    "sujeto": "estrado",
+    "lado": "frente",
+    "movimiento": "acercar"
+   },
+   "actores": [
+    {
+     "quien": "juez1",
+     "accion": "sentado",
+     "de": "juez_izq",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez2",
+     "accion": "sentado_hablando",
+     "de": "juez",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez3",
+     "accion": "sentado",
+     "de": "juez_der",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "condenado1",
+     "accion": "sentado",
+     "de": "banco1",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado2",
+     "accion": "sentado",
+     "de": "banco2",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado3",
+     "accion": "sentado",
+     "de": "banco3",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado4",
+     "accion": "sentado",
+     "de": "banco4",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado5",
+     "accion": "sentado",
+     "de": "banco5",
+     "mira": "estrado"
+    }
+   ],
+   "dur_guion": 3.0
+  },
+  {
+   "id": "t21",
+   "set": "tribunal",
+   "dur": 2.8333,
+   "frase": "El siete de abril de dos mil dieciséis, un tribunal condenó a cinco: tres a cincuenta años y dos a cincuenta y tres.",
+   "respaldo": [
+    "caso-h15",
+    "secuencia-h09"
+   ],
+   "sub": "El siete de abril de dos mil dieciséis, un tribunal *condenó a cinco*: tres a cincuenta años y dos a cincuenta y tres.",
+   "camara": {
+    "plano": "conjunto",
+    "sujeto": "banquillo",
+    "lado": "frente",
+    "movimiento": "quieta"
+   },
+   "actores": [
+    {
+     "quien": "juez1",
+     "accion": "sentado",
+     "de": "juez_izq",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez2",
+     "accion": "sentado_hablando",
+     "de": "juez",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez3",
+     "accion": "sentado",
+     "de": "juez_der",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "condenado1",
+     "accion": "sentado",
+     "de": "banco1",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado2",
+     "accion": "sentado",
+     "de": "banco2",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado3",
+     "accion": "sentado",
+     "de": "banco3",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado4",
+     "accion": "sentado",
+     "de": "banco4",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado5",
+     "accion": "sentado",
+     "de": "banco5",
+     "mira": "estrado"
+    }
+   ],
+   "dur_guion": 3.0
+  },
+  {
+   "id": "t22",
+   "set": "tribunal",
+   "dur": 2.8,
+   "frase": "El siete de abril de dos mil dieciséis, un tribunal condenó a cinco: tres a cincuenta años y dos a cincuenta y tres.",
+   "respaldo": [
+    "caso-h17",
+    "secuencia-h09"
+   ],
+   "sub": "El siete de abril de dos mil dieciséis, un tribunal condenó a cinco: tres a *cincuenta* años y dos a *cincuenta y tres*.",
+   "titulo": "*Cinco* condenados",
+   "camara": {
+    "plano": "picado",
+    "sujeto": "banquillo",
+    "lado": "frente_der",
+    "movimiento": "alejar"
+   },
+   "actores": [
+    {
+     "quien": "juez1",
+     "accion": "sentado",
+     "de": "juez_izq",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez2",
+     "accion": "sentado_hablando",
+     "de": "juez",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez3",
+     "accion": "sentado",
+     "de": "juez_der",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "condenado1",
+     "accion": "sentado",
+     "de": "banco1",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado2",
+     "accion": "sentado",
+     "de": "banco2",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado3",
+     "accion": "sentado",
+     "de": "banco3",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado4",
+     "accion": "sentado",
+     "de": "banco4",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado5",
+     "accion": "sentado",
+     "de": "banco5",
+     "mira": "estrado"
+    }
+   ],
+   "dur_guion": 3.0
+  },
+  {
+   "id": "t23",
+   "set": "tribunal",
+   "dur": 3.2667,
+   "frase": "Uno de ellos, Alejandro Jiménez, el Palidejo, fue capturado en Colombia y entregado a Guatemala.",
+   "respaldo": [
+    "caso-h16",
+    "caso-h17",
+    "caso-h12"
+   ],
+   "sub": "Uno de ellos, *Alejandro Jiménez*, el Palidejo, fue capturado en Colombia y entregado a Guatemala.",
+   "camara": {
+    "plano": "espalda",
+    "sujeto": "condenado3",
+    "lado": "espalda",
+    "movimiento": "quieta"
+   },
+   "actores": [
+    {
+     "quien": "juez1",
+     "accion": "sentado",
+     "de": "juez_izq",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez2",
+     "accion": "sentado_hablando",
+     "de": "juez",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez3",
+     "accion": "sentado",
+     "de": "juez_der",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "condenado1",
+     "accion": "sentado",
+     "de": "banco1",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado2",
+     "accion": "sentado",
+     "de": "banco2",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado3",
+     "accion": "sentado",
+     "de": "banco3",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado4",
+     "accion": "sentado",
+     "de": "banco4",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado5",
+     "accion": "sentado",
+     "de": "banco5",
+     "mira": "estrado"
+    }
+   ],
+   "dur_guion": 2.4
+  },
+  {
+   "id": "t24",
+   "set": "tribunal",
+   "dur": 3.3,
+   "frase": "Uno de ellos, Alejandro Jiménez, el Palidejo, fue capturado en Colombia y entregado a Guatemala.",
+   "respaldo": [
+    "caso-h12"
+   ],
+   "sub": "Uno de ellos, Alejandro Jiménez, el Palidejo, fue *capturado en Colombia* y entregado a Guatemala.",
+   "camara": {
+    "plano": "conjunto",
+    "sujeto": "condenado3",
+    "lado": "espalda_der",
+    "movimiento": "lateral"
+   },
+   "actores": [
+    {
+     "quien": "juez1",
+     "accion": "sentado",
+     "de": "juez_izq",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez2",
+     "accion": "sentado_hablando",
+     "de": "juez",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez3",
+     "accion": "sentado",
+     "de": "juez_der",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "condenado1",
+     "accion": "sentado",
+     "de": "banco1",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado2",
+     "accion": "sentado",
+     "de": "banco2",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado3",
+     "accion": "sentado",
+     "de": "banco3",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado4",
+     "accion": "sentado",
+     "de": "banco4",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado5",
+     "accion": "sentado",
+     "de": "banco5",
+     "mira": "estrado"
+    }
+   ],
+   "dur_guion": 2.4
+  },
+  {
+   "id": "t25",
+   "set": "tribunal",
+   "dur": 1.8667,
+   "frase": "El tribunal los condenó por dos crímenes, no por uno.",
+   "respaldo": [
+    "secuencia-h17",
+    "caso-h05"
+   ],
+   "sub": "El tribunal los condenó por *dos crímenes*, no por uno.",
+   "camara": {
+    "plano": "detalle",
+    "sujeto": "mazo",
+    "lado": "frente",
+    "movimiento": "acercar"
+   },
+   "actores": [
+    {
+     "quien": "juez1",
+     "accion": "sentado",
+     "de": "juez_izq",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez2",
+     "accion": "sentado_hablando",
+     "de": "juez",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez3",
+     "accion": "sentado",
+     "de": "juez_der",
+     "mira": "pasillo"
+    }
+   ],
+   "dur_guion": 2.0
+  },
+  {
+   "id": "t26",
+   "set": "tribunal",
+   "dur": 1.8667,
+   "frase": "El tribunal los condenó por dos crímenes, no por uno.",
+   "respaldo": [
+    "secuencia-h17"
+   ],
+   "sub": "El tribunal los condenó por *dos crímenes*, no por uno.",
+   "camara": {
+    "plano": "medio",
+    "sujeto": "juez3",
+    "lado": "frente_izq",
+    "movimiento": "quieta"
+   },
+   "actores": [
+    {
+     "quien": "juez1",
+     "accion": "sentado",
+     "de": "juez_izq",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez2",
+     "accion": "sentado_hablando",
+     "de": "juez",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez3",
+     "accion": "sentado",
+     "de": "juez_der",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "condenado1",
+     "accion": "sentado",
+     "de": "banco1",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado2",
+     "accion": "sentado",
+     "de": "banco2",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado3",
+     "accion": "sentado",
+     "de": "banco3",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado4",
+     "accion": "sentado",
+     "de": "banco4",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado5",
+     "accion": "sentado",
+     "de": "banco5",
+     "mira": "estrado"
+    }
+   ],
+   "dur_guion": 2.0
+  },
+  {
+   "id": "t27",
+   "set": "tribunal",
+   "dur": 2.4667,
+   "frase": "La sentencia dice que el ataque iba contra Henry Fariñas, el que manejaba.",
+   "respaldo": [
+    "caso-h05",
+    "secuencia-h17"
+   ],
+   "sub": "La sentencia dice que el ataque iba contra *Henry Fariñas*, el que manejaba.",
+   "titulo": "Iba por *Fariñas*",
+   "camara": {
+    "plano": "medio",
+    "sujeto": "juez2",
+    "lado": "frente",
+    "movimiento": "acercar"
+   },
+   "actores": [
+    {
+     "quien": "juez1",
+     "accion": "sentado",
+     "de": "juez_izq",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez2",
+     "accion": "sentado_hablando",
+     "de": "juez",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez3",
+     "accion": "sentado",
+     "de": "juez_der",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "condenado1",
+     "accion": "sentado",
+     "de": "banco1",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado2",
+     "accion": "sentado",
+     "de": "banco2",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado3",
+     "accion": "sentado",
+     "de": "banco3",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado4",
+     "accion": "sentado",
+     "de": "banco4",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado5",
+     "accion": "sentado",
+     "de": "banco5",
+     "mira": "estrado"
+    }
+   ],
+   "dur_guion": 2.4
+  },
+  {
+   "id": "t28",
+   "set": "bulevar",
+   "dur": 2.4667,
+   "frase": "La sentencia dice que el ataque iba contra Henry Fariñas, el que manejaba.",
+   "respaldo": [
+    "caso-h05",
+    "secuencia-h16"
+   ],
+   "sub": "La sentencia dice que el ataque iba contra Henry Fariñas, *el que manejaba*.",
+   "vehiculos": [
+    {
+     "quien": "c1",
+     "de": "frente_estacion",
+     "desde": 0.0,
+     "perfil": "constante",
+     "mira": "lejos",
+     "desde_guion": 0
+    }
+   ],
+   "camara": {
+    "plano": "detalle",
+    "sujeto": "c1",
+    "lado": "izq",
+    "movimiento": "quieta"
+   },
+   "luz": "amanecer",
+   "dur_guion": 2.4
+  },
+  {
+   "id": "t29",
+   "set": "tribunal",
+   "dur": 2.7333,
+   "frase": "Según el MP, el Palidejo lo ordenó por un cargamento de droga; en el juicio, por un club nocturno que Fariñas no quiso venderle.",
+   "respaldo": [
+    "caso-h07",
+    "secuencia-h18"
+   ],
+   "sub": "Según el MP, el Palidejo lo ordenó por un *cargamento de droga*; en el juicio, por un club nocturno que Fariñas no quiso venderle.",
+   "camara": {
+    "plano": "general",
+    "sujeto": "estrado",
+    "lado": "frente_izq",
+    "movimiento": "lateral"
+   },
+   "actores": [
+    {
+     "quien": "juez1",
+     "accion": "sentado",
+     "de": "juez_izq",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez2",
+     "accion": "sentado_hablando",
+     "de": "juez",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez3",
+     "accion": "sentado",
+     "de": "juez_der",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "condenado1",
+     "accion": "sentado",
+     "de": "banco1",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado2",
+     "accion": "sentado",
+     "de": "banco2",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado3",
+     "accion": "sentado",
+     "de": "banco3",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado4",
+     "accion": "sentado",
+     "de": "banco4",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado5",
+     "accion": "sentado",
+     "de": "banco5",
+     "mira": "estrado"
+    }
+   ],
+   "dur_guion": 3.2
+  },
+  {
+   "id": "t30",
+   "set": "tribunal",
+   "dur": 2.7333,
+   "frase": "Según el MP, el Palidejo lo ordenó por un cargamento de droga; en el juicio, por un club nocturno que Fariñas no quiso venderle.",
+   "respaldo": [
+    "caso-h07",
+    "caso-h08"
+   ],
+   "sub": "Según el MP, el Palidejo lo ordenó por un cargamento de droga; en el juicio, por un *club nocturno* que Fariñas no quiso venderle.",
+   "camara": {
+    "plano": "medio",
+    "sujeto": "juez1",
+    "lado": "frente",
+    "movimiento": "quieta"
+   },
+   "actores": [
+    {
+     "quien": "juez1",
+     "accion": "sentado",
+     "de": "juez_izq",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez2",
+     "accion": "sentado_hablando",
+     "de": "juez",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez3",
+     "accion": "sentado",
+     "de": "juez_der",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "condenado1",
+     "accion": "sentado",
+     "de": "banco1",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado2",
+     "accion": "sentado",
+     "de": "banco2",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado3",
+     "accion": "sentado",
+     "de": "banco3",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado4",
+     "accion": "sentado",
+     "de": "banco4",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado5",
+     "accion": "sentado",
+     "de": "banco5",
+     "mira": "estrado"
+    }
+   ],
+   "dur_guion": 3.2
+  },
+  {
+   "id": "t31",
+   "set": "tribunal",
+   "dur": 2.5667,
+   "frase": "Según el MP, el Palidejo lo ordenó por un cargamento de droga; en el juicio, por un club nocturno que Fariñas no quiso venderle.",
+   "respaldo": [
+    "caso-h07",
+    "caso-h08"
+   ],
+   "sub": "Según el MP, el Palidejo lo ordenó por un cargamento de droga; en el juicio, por un club nocturno que Fariñas *no quiso venderle*.",
+   "camara": {
+    "plano": "picado",
+    "sujeto": "estrado",
+    "lado": "frente",
+    "movimiento": "alejar"
+   },
+   "actores": [
+    {
+     "quien": "juez1",
+     "accion": "sentado",
+     "de": "juez_izq",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez2",
+     "accion": "sentado_hablando",
+     "de": "juez",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "juez3",
+     "accion": "sentado",
+     "de": "juez_der",
+     "mira": "pasillo"
+    },
+    {
+     "quien": "condenado1",
+     "accion": "sentado",
+     "de": "banco1",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado2",
+     "accion": "sentado",
+     "de": "banco2",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado3",
+     "accion": "sentado",
+     "de": "banco3",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado4",
+     "accion": "sentado",
+     "de": "banco4",
+     "mira": "estrado"
+    },
+    {
+     "quien": "condenado5",
+     "accion": "sentado",
+     "de": "banco5",
+     "mira": "estrado"
+    }
+   ],
+   "dur_guion": 3.0
+  },
+  {
+   "id": "t32",
+   "set": "bulevar",
+   "dur": 2.0667,
+   "frase": "Un aventón al aeropuerto le costó la vida a Facundo Cabral.",
+   "respaldo": [
+    "secuencia-h02",
+    "secuencia-h14",
+    "caso-h05"
+   ],
+   "sub": "Un *aventón* al aeropuerto le costó la vida a Facundo Cabral.",
+   "vehiculos": [
+    {
+     "quien": "c1",
+     "de": "frente_estacion",
+     "perfil": "constante",
+     "mira": "lejos"
+    }
+   ],
+   "camara": {
+    "plano": "general",
+    "sujeto": "estacion",
+    "lado": "frente_izq",
+    "movimiento": "lateral"
+   },
+   "luz": "amanecer",
+   "dur_guion": 2.2
+  },
+  {
+   "id": "t33",
+   "set": "bulevar",
+   "dur": 4.8667,
+   "frase": "Un aventón al aeropuerto le costó la vida a Facundo Cabral.",
+   "respaldo": [
+    "secuencia-h02",
+    "secuencia-h14",
+    "caso-h05"
+   ],
+   "sub": "Un aventón al aeropuerto le costó *la vida* a Facundo Cabral.",
+   "vehiculos": [
+    {
+     "quien": "c1",
+     "de": "frente_estacion",
+     "desde": 0.0,
+     "perfil": "constante",
+     "mira": "lejos",
+     "desde_guion": 0
+    }
+   ],
+   "camara": {
+    "plano": "conjunto",
+    "sujeto": "c1",
+    "movimiento": "alejar",
+    "lado": "espalda_izq"
+   },
+   "cierre": true,
+   "luz": "amanecer",
+   "dur_guion": 2.2
+  }
+ ],
+ "gancho": {
+  "id": "g2",
+  "voz": "¿Por qué atacaron en Guatemala a Facundo Cabral?",
+  "titulo": "¿Por qué a Cabral?",
+  "titulo_pantalla": "¿Por qué Cabral?",
+  "respuesta": {
+   "dato": "caso-h05",
+   "toma": "t27"
+  }
+ },
+ "promesa": {
+  "texto": "Afuera del hotel, alguien esperaba la salida de los huéspedes.",
+  "forma": "secreto",
+  "en": "t4",
+  "pago": "t27"
+ },
+ "bisagra": {
+  "texto": "El tribunal los condenó por dos crímenes, no por uno.",
+  "forma": "contradiccion",
+  "en": "t25",
+  "pago": "t27"
+ },
+ "caption": {
+  "titulo": "¿Por qué atacaron en Guatemala a Facundo Cabral?",
+  "clave": "Cabral",
+  "tiktok": "Facundo Cabral quería ir al aeropuerto en el bus del hotel. Henry Fariñas, quien lo había contratado, se ofreció a llevarlo. De madrugada, en el bulevar Liberación, los atacaron. Reconstrucción en 3D: las personas y los vehículos no se parecen a los reales.",
+  "instagram": "9 de julio de 2011, bulevar Liberación, Ciudad de Guatemala. Facundo Cabral iba de copiloto rumbo al aeropuerto La Aurora y murió en el lugar del ataque. En 2016, un tribunal condenó a cinco personas.\n\nReconstrucción en 3D: las personas y los vehículos no se parecen a los reales.",
+  "facebook": "El 9 de julio de 2011, Facundo Cabral iba al aeropuerto La Aurora en la camioneta de Henry Fariñas, quien lo había contratado. En el bulevar Liberación los atacaron y Cabral murió en el lugar. El 7 de abril de 2016, el Tribunal de Mayor Riesgo A condenó a cinco personas.\n\nReconstrucción en 3D: las personas y los vehículos no se parecen a los reales.",
+  "hashtags": [
+   "#Guatemala",
+   "#FacundoCabral",
+   "#reconstruccion",
+   "#historia"
+  ]
+ },
+ "cola": 2.8
+}

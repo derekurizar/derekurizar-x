@@ -1,0 +1,25 @@
+{
+ "tipo": "reconstruccion",
+ "modo": "reconstruccion",
+ "motor": "fichas",
+ "slug": "facundo-cabral",
+ "tema": "El asesinato de Facundo Cabral en Guatemala (9 de julio de 2011): la emboscada camino al aeropuerto",
+ "fecha": "2026-12-16",
+ "paleta": "terracota",
+ "musica": "terracota-2",
+ "duracion_s": 84.15,
+ "gancho": {
+  "id": "g2",
+  "voz": "¿Por qué atacaron en Guatemala a Facundo Cabral?",
+  "titulo": "¿Por qué a Cabral?",
+  "titulo_pantalla": "¿Por qué Cabral?",
+  "texto": "¿Por qué atacaron en Guatemala a Facundo Cabral?"
+ },
+ "cierre": {
+  "texto": "Un aventón al aeropuerto le costó la vida a Facundo Cabral."
+ },
+ "tomas": 16,
+ "oraciones": 18,
+ "fotos": 4,
+ "creditos_voz": 1214
+}
