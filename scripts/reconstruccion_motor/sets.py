@@ -7,7 +7,7 @@ dibujo cambian juntos.
 Cada constructor devuelve un dict {"props": {id: posición real (x, y, z)}, "eventos": {id: función}, "hora": función}
 con las funciones (f0, f1, fps, ev) que animan lo que el guion pide en una toma.
 """
-import bpy, math
+import bpy, math, os
 from mathutils import Vector
 
 from . import escenario as E
@@ -176,4 +176,124 @@ def sala(ox, params, ficha):
     return {"props": {"telefono": centro, "puerta": pu}, "eventos": {"telefono": marcar}}
 
 
-SETS = {"calle_noche": calle_noche, "pared_reloj": pared_reloj, "sala": sala}
+# ------------------------------------------------------------------ bulevar de noche (dos sentidos, camellón, bomberos)
+_GRUPOS = {}
+
+
+LOD = {"jacaranda_tree": 0.03}   # el jacarandá trae 3.9 millones de triángulos: a 3 % sigue leyéndose de noche
+
+
+def _modelo_lod(nombre):
+    """El modelo de Poly Haven reducido una vez (Decimate) y guardado en su carpeta como <nombre>_lod.blend: las
+    corridas siguientes lo anexan ya reducido."""
+    ratio = LOD.get(nombre)
+    if not ratio:
+        return E.modelo(nombre, (0, 0, -500))
+    cache = os.path.join(E.PH, "modelos", nombre, "%s_lod%d.blend" % (nombre, int(ratio * 1000)))
+    if os.path.exists(cache):
+        with bpy.data.libraries.load(cache) as (src, dst):
+            dst.objects = list(src.objects)
+        raiz = None
+        for o in dst.objects:
+            E.esc().collection.objects.link(o)
+            if o.parent is None:
+                raiz = o
+        raiz.location = (0, 0, -500)
+        return raiz
+    g = E.modelo(nombre, (0, 0, -500))
+    for o in g.children_recursive:
+        if o.type == "MESH" and len(o.data.polygons) > 2000:
+            m = o.modifiers.new("lod", "DECIMATE")
+            m.ratio = ratio
+            dg = bpy.context.evaluated_depsgraph_get()
+            nueva = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+            o.modifiers.remove(m)
+            o.data = nueva
+    bpy.data.libraries.write(cache, {g, *g.children_recursive}, fake_user=True)
+    return g
+
+
+def _instancia(nombre, loc, rot_z=0.0, escala=1.0):
+    """Un modelo de Poly Haven importado UNA vez y repetido con su malla compartida (reducido si pesa: LOD)."""
+    if nombre not in _GRUPOS:
+        g = _modelo_lod(nombre)
+        _GRUPOS[nombre] = g
+    g = _GRUPOS[nombre]
+    raiz = bpy.data.objects.new(nombre + "_inst", None)
+    E.esc().collection.objects.link(raiz)
+
+    def copiar(o, padre):
+        c = o.copy()   # comparte la malla (copia ligera)
+        E.esc().collection.objects.link(c)
+        c.parent = padre
+        for h in o.children:
+            copiar(h, c)
+    for h in g.children:
+        copiar(h, raiz)
+    raiz.location, raiz.rotation_euler, raiz.scale = loc, (0, 0, rot_z), (escala,) * 3
+    return raiz
+
+
+def bulevar_noche(ox, params, ficha):
+    """Un bulevar de dos sentidos con tres carriles cada uno, camellón con jacarandás, postes altos de luz de sodio y
+    una estación de bomberos a la derecha del sentido de la marcha (+Y). De madrugada: todavía de noche."""
+    sodio = (1.0, 0.6, 0.28)
+    linea = _mat("linea", lambda: E.mat_liso("linea", (0.75, 0.74, 0.7), 0.6))
+    pasto = _mat("pasto", lambda: E.mat_liso("pasto", (0.035, 0.06, 0.025), 0.95))
+    rojo = _mat("rojo_bomberos", lambda: E.mat_liso("rojo_bomberos", (0.42, 0.02, 0.02), 0.45))
+    muro = _mat("muro_claro", lambda: E.mat_liso("muro_claro", (0.42, 0.4, 0.36), 0.85))
+    poste_m = _mat("poste", lambda: E.mat_liso("poste", (0.25, 0.26, 0.27), 0.5, metal=0.7))
+    lampara = _mat("lampara_sodio", lambda: E.mat_liso("lampara_sodio", (1, 0.7, 0.4), 0.3, emision=sodio, fuerza=40))
+    ventana = _mat("ventana", lambda: E.mat_liso("ventana", (0.05, 0.04, 0.02), 0.3, emision=(1.0, 0.62, 0.28), fuerza=6))
+    apagada = _mat("ventana_off", lambda: E.mat_liso("ventana_off", (0.02, 0.025, 0.035), 0.1))
+    E.caja("bulevar", (ox, 0, -0.05), (26, 200, 0.1), asfalto())
+    E.caja("camellon", (ox, 0, 0.1), (4, 200, 0.2), concreto())
+    E.caja("camellon_pasto", (ox, 0, 0.205), (3.6, 200, 0.02), pasto)
+    for s in (-1, 1):
+        E.caja("acera%d" % s, (ox + s * 14.25, 0, 0.08), (3.5, 200, 0.16), concreto())
+        E.caja("orilla%d" % s, (ox + s * 12.35, 0, 0.005), (0.12, 200, 0.01), linea)
+        E.caja("borde%d" % s, (ox + s * 2.15, 0, 0.005), (0.12, 200, 0.01), linea)
+        for xl in (5.5, 9.0):   # las líneas entre carriles, de trazos
+            for y in range(-95, 96, 10):
+                E.caja("trazo_%d_%g_%d" % (s, xl, y), (ox + s * xl, y, 0.005), (0.12, 3.0, 0.01), linea)
+    # los postes de luz en el camellón, con dos brazos
+    for y in range(-90, 91, 30):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.12, depth=10, location=(ox, y, 5.1))
+        bpy.context.object.data.materials.append(poste_m)
+        for s in (-1, 1):
+            E.caja("brazo_%d_%d" % (y, s), (ox + s * 1.6, y, 10.0), (3.2, 0.12, 0.12), poste_m)
+            E.caja("lampara_%d_%d" % (y, s), (ox + s * 3.1, y, 9.9), (0.7, 0.3, 0.12), lampara)
+            E.luz("POINT", (ox + s * 3.1, y, 9.6), 9000, sodio, tam=0.4, nombre="sodio_%d_%d" % (y, s))
+    for y in range(-81, 82, 18):   # jacarandás entre los postes
+        _instancia("jacaranda_tree", (ox, y, 0.2), rot_z=(y * 0.37) % 6.28, escala=0.55)
+    # la estación de bomberos, a la derecha (x > 0), con tres portones rojos hacia el bulevar
+    est = ficha["props"]["estacion"]["pos"]
+    E.caja("estacion", (ox + 23, est[1], 3.6), (14, 20, 7.2), muro)
+    for k, dy in enumerate((-6.0, 0.0, 6.0)):
+        E.caja("porton%d" % k, (ox + 15.95, est[1] + dy, 2.3), (0.1, 4.6, 4.6), rojo)
+        E.luz("AREA", (ox + 15.2, est[1] + dy, 5.2), 150, (1.0, 0.85, 0.6), rot=(0, math.radians(90), 0), tam=1.0,
+              nombre="foco_porton%d" % k)
+    E.caja("franja_estacion", (ox + 15.95, est[1], 5.6), (0.12, 20, 1.1), rojo)
+    bpy.ops.object.text_add(location=(ox + 15.88, est[1], 5.25), rotation=(math.pi / 2, 0, -math.pi / 2))
+    rot = bpy.context.object
+    rot.data.body, rot.data.size, rot.data.align_x = "BOMBEROS", 0.8, "CENTER"
+    rot.data.extrude = 0.02
+    rot.data.materials.append(_mat("letrero", lambda: E.mat_liso("letrero", (1, 1, 1), 0.4, emision=(1, 0.97, 0.9), fuerza=3)))
+    _instancia("fire_hydrant", (ox + 13.2, est[1] - 11.5, 0.16), rot_z=1.2)
+    # cuadras de dos y tres pisos a los dos lados, con ventanas encendidas aquí y allá
+    for s in (-1, 1):
+        for i, y in enumerate(range(-90, 91, 14)):
+            if s > 0 and est[1] - 12 < y < est[1] + 12:
+                continue
+            alto = 6.5 if (i + (s > 0)) % 3 else 9.5
+            E.caja("cuadra_%d_%d" % (s, y), (ox + s * 22, y, alto / 2), (11.6, 12.6, alto), concreto() if i % 2 else muro)
+            for piso in range(int(alto // 3.2)):
+                for col in range(3):
+                    prendida = (piso * 5 + col * 3 + i + (s > 0)) % 4 == 0
+                    E.caja("vb_%d_%d_%d_%d" % (s, y, piso, col), (ox + s * 16.15, y - 4 + col * 4, 1.8 + piso * 3.2), (0.1, 1.6, 1.3),
+                           ventana if prendida else apagada)
+    E.luz("SUN", (ox, 0, 30), 0.35, (0.5, 0.6, 1.0), rot=(math.radians(60), 0, math.radians(30)), nombre="luna_bulevar")
+    return {"props": {p: _p(ficha, p, ox) for p in ficha["props"]}, "eventos": {}}
+
+
+SETS = {"calle_noche": calle_noche, "pared_reloj": pared_reloj, "sala": sala, "bulevar_noche": bulevar_noche}

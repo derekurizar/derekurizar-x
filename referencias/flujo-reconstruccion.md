@@ -92,6 +92,28 @@ cambiar una palabra; cada oración es una o más tomas (las que la comparten lle
   zapatos; pelo corto o cola según `genero`), `pnc` (polo azul marino, `rotulo: "PNC"` en la espalda). `piel` es una
   de MakeHuman; `colores` tiñe una prenda por su nombre (`hooded`, `t-shirt`, `polo`, `pants`).
 
+### Vehículos (2026-12-16)
+
+Hechos en el motor (`reconstruccion_motor/vehiculos.py`: perfil lateral, pasos de rueda recortados, vidrios por puerta,
+faros que alumbran el asfalto): `camioneta`, `pickup`, `sedan`, **sin marca, modelo, placa ni logo** (RC2), solo el
+tipo y el color que da la fuente.
+
+```json
+"vehiculos": {"c1": {"tipo": "camioneta", "color": [0.86, 0.86, 0.84], "rol": "victima"}},
+"tomas": [{"…": "…", "vehiculos": [{"quien": "c1", "de": "atras", "a": "ataque", "desde": 0, "hasta": 2.4,
+           "perfil": "constante|frena|arranca", "ocupantes": {"conductor": "e1", "copiloto": "e2"},
+           "impactos": {"en": 1.2, "lado": "izq"}}],
+           "camara": {"plano": "espalda", "sujeto": "c1", "movimiento": "seguir"}}]
+```
+
+- La cámara encuadra un vehículo como a un actor, 1.6 veces más lejos; su `detalle` es el costado de las puertas.
+- `impactos` son marcas en la lámina desde su segundo: lo que quedó en el vehículo, nunca sobre una persona ni en un
+  vidrio frente a alguien.
+- Los ocupantes van sentados (el conductor, con las manos al volante) y viajan con el vehículo.
+- Set `bulevar_noche`: dos sentidos de tres carriles (la marcha hacia +Y), camellón con jacarandás (reducidos al 3 %
+  una vez y guardados en `sesiones/_descargas/`), postes de luz de sodio y una estación de bomberos a la derecha.
+  `evitar` en la ficha: zonas donde la cámara no se pone (el camellón).
+
 ## La cadena
 
 1. `reconstruccion.py activos` en «listos» (si no: `--bajar` y `--instalar`; § Activos).
@@ -133,6 +155,6 @@ particular más allá de lo publicado.»
 
 ## Lo que falta (por olas, con el usuario)
 
-- Más sets (carro por dentro, tienda o agencia bancaria, carretera, cárcel, campo) y props de detalle (caja fuerte,
+- Más sets (carro por dentro, tienda o agencia bancaria, carretera, cárcel, campo; el bulevar ya está) y props de detalle (caja fuerte,
   dinero, cinchos, placas); cada set con su ficha en `sets.json` y su constructor en `reconstruccion_motor/sets.py`.
 - `entregar` a `videos3d/<fecha>-<slug>/` con caption y `memoria.py`, y el crítico en modo reconstrucción.

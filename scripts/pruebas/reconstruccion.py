@@ -51,6 +51,35 @@ for cod, mut in NEG.items():
     sale, f = con(cod, mut)
     ok(sale, "%s muerde (%s)" % (cod, "; ".join(f) or "sin fallas"))
 
+# los vehículos (bulevar_noche): una toma válida y sus negativos; la cámara nunca cae en el camellón
+VEH = copy.deepcopy(BASE)
+VEH["sets"]["bul"] = {"tipo": "bulevar_noche", "params": {}}
+VEH["vehiculos"] = {"c1": {"tipo": "camioneta", "color": [0.86, 0.86, 0.84], "rol": "victima"},
+                    "c2": {"tipo": "sedan", "color": [0.05, 0.05, 0.06], "rol": "asaltante"}}
+VEH["tomas"].insert(1, {"id": "tv", "set": "bul", "dur": 2.4, "frase": VEH["tomas"][1]["frase"], "sub": VEH["tomas"][1].get("sub"),
+                        "respaldo": VEH["tomas"][1]["respaldo"],
+                        "vehiculos": [{"quien": "c1", "de": "atras", "a": "ataque", "ocupantes": {"conductor": "v"}},
+                                      {"quien": "c2", "de": "izq_atras", "a": "izq_ataque"}],
+                        "camara": {"plano": "espalda", "sujeto": "c1", "lado": "espalda_izq", "movimiento": "seguir"}})
+fv0, _ = R.revisar(VEH)
+ok(not [x for x in fv0 if not x.startswith("RC4")], "una toma con vehículos pasa RC (%s)" % "; ".join(fv0))
+ficha_b = R.fichas()["bulevar_noche"]
+for lado in R.LADOS:
+    for plano in ("general", "conjunto", "espalda", "detalle"):
+        c = R.encuadre(dict(VEH["tomas"][1], camara={"plano": plano, "sujeto": "c1", "lado": lado}), ficha_b)
+        dentro = [p for p in (c["de"], c["a"]) if -3.6 < p[0] < 3.6]
+        ok(not dentro, "cámara %s/%s fuera del camellón (%s)" % (plano, lado, dentro))
+for nombre, mut, cod in (
+        ("marca", lambda T: T["vehiculos"]["c1"].update(marca="Range Rover"), "RC2"),
+        ("tipo", lambda T: T["vehiculos"]["c1"].update(tipo="tanque"), "RC0"),
+        ("desconocido", lambda T: T["tomas"][1]["vehiculos"][0].update(quien="c9"), "RC0"),
+        ("asiento", lambda T: T["tomas"][1]["vehiculos"][0].update(ocupantes={"techo": "v"}), "RC0"),
+        ("impactos", lambda T: T["tomas"][1]["vehiculos"][0].update(impactos={"en": 9, "lado": "arriba"}), "RC0"),
+        ("fuera", lambda T: T["tomas"][1]["vehiculos"][0].update(desde=2.0, hasta=1.0), "RC0")):
+    T2 = copy.deepcopy(VEH)
+    mut(T2)
+    ok(any(x.startswith(cod) for x in R.revisar(T2)[0]), "vehículos: %s muerde (%s)" % (nombre, cod))
+
 # RC9: la voz (antes de gastar)
 fv, _ = R.revisar_voz(BASE)
 ok(not fv, "la maqueta pasa RC9 (%s)" % "; ".join(fv))

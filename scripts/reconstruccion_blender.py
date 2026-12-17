@@ -39,7 +39,7 @@ def main():
     import reconstruccion as R
     bpy.ops.wm.read_factory_settings(use_empty=True)
     addon_utils.enable("bl_ext.user_default.mpfb", default_set=True, persistent=True)
-    from reconstruccion_motor import escenario as E, elenco as H, retarget as RT, sets as ST
+    from reconstruccion_motor import escenario as E, elenco as H, retarget as RT, sets as ST, vehiculos as V
 
     T = R.leer(a.tomas)
     S = R.fichas()
@@ -63,6 +63,20 @@ def main():
         for ac in t.get("actores") or []:
             if ac["quien"] not in usados:
                 usados.append(ac["quien"])
+        for v in t.get("vehiculos") or []:
+            for q in (v.get("ocupantes") or {}).values():
+                if q not in usados:
+                    usados.append(q)
+    # los vehículos: uno por id, hechos en el motor
+    carros, vis_v = {}, {}
+    for t in T["tomas"]:
+        for v in t.get("vehiculos") or []:
+            q = v["quien"]
+            if q not in carros:
+                ve = T["vehiculos"][q]
+                carros[q] = V.crear(q, ve.get("tipo", "camioneta"), tuple(ve.get("color") or (0.8, 0.8, 0.78)),
+                                    luces=ve.get("luces", True))
+                vis_v[q] = []
     gente = {}
     for q in usados:
         e = T["elenco"][q]
@@ -84,6 +98,28 @@ def main():
                               velocidad=ac.get("velocidad", 1.0), mira=(ox + mira[0], mira[1]) if mira else None)
             RT.hornear(fuente, gente[ac["quien"]][0], ini, f1)
             vis[ac["quien"]].append((ini, f1))
+        for v in t.get("vehiculos") or []:
+            car = carros[v["quien"]]
+            p0, p1, _ = R.recorrido(ficha, v)
+            ini = f0 + int(round(float(v.get("desde", 0)) * fps))
+            fin = min(f1, f0 + int(round(float(v.get("hasta", (f1 - f0 + 1) / fps)) * fps)))
+            # quieto en p0 desde el corte hasta que arranca, y en p1 desde que llega hasta el corte
+            mira_v = R.punto(ficha, v["mira"]) if v.get("mira") is not None else p1
+            if ini > f0:
+                V.mover(car, f0, ini, (ox + p0[0], p0[1]), (ox + p0[0], p0[1]), mira=(ox + mira_v[0], mira_v[1]))
+            V.mover(car, ini, fin, (ox + p0[0], p0[1]), (ox + p1[0], p1[1]), v.get("perfil", "constante"),
+                    mira=(ox + mira_v[0], mira_v[1]))
+            vis_v[v["quien"]].append((f0, f1))
+            for asiento, q in (v.get("ocupantes") or {}).items():
+                ax, ay, az = car["asientos"][asiento]
+                accion = R.ACCIONES["manejar"] if asiento == "conductor" else R.ACCIONES["sentado"]
+                fu = E.fuente(accion, f0, f1, (ax, ay, az - V.CADERA), (ax, ay, az - V.CADERA), mira=(ax, ay + 1))
+                fu.parent = car["raiz"]
+                RT.hornear(fu, gente[q][0], f0, f1)
+                vis[q].append((f0, f1))
+            imp = v.get("impactos")
+            if imp:
+                V.impactos(car, f0 + int(round(float(imp.get("en", 0)) * fps)), imp.get("lado", "izq"))
         m = mundo[t["set"]]
         for ev in t.get("eventos") or []:
             fn = m["eventos"].get(ev["prop"])
@@ -93,12 +129,16 @@ def main():
             m["hora"](f0, f1, fps, t.get("hora") or s["params"]["hora"])
         cam = t.get("camara") or {}
         suj = cam.get("sujeto")
-        real = m["props"].get(suj) if suj else None
+        real = m["props"].get(suj) if suj and suj not in carros else None
         prop_pos = (real.x - ox, real.y, real.z) if real is not None else None
         c = R.encuadre(t, ficha, prop_pos=prop_pos)
         mueve = lambda v: (v[0] + ox, v[1], v[2])  # noqa: E731
         E.camara("cam_" + tid, f0, f1, mueve(c["de"]), mueve(c["a"]), mueve(c["mira_de"]), mueve(c["mira_a"]),
                  lente=c["lente"], apertura=c["f"])
+    for q, car in carros.items():   # cada vehículo, solo en sus tomas (con sus faros y sus marcas)
+        for o in car["raiz"].children_recursive:
+            if o.type in ("MESH", "LIGHT", "FONT") and not o.get("marca") and not o.name.startswith("veh_%s_corte" % q):
+                E.solo_en(o, vis_v[q])   # las marcas de impacto ya traen su visibilidad (desde su cuadro)
     for q, (rig, cuerpo, objs) in gente.items():
         for o in objs:
             E.solo_en(o, vis[q])

@@ -57,6 +57,11 @@ PROHIBIDAS = {"disparar": "Pistol_Shoot", "golpear": "Punch_Cross", "golpe": "Pu
               "herido": "Hit_Chest", "espada": "Sword_Attack"}
 TIPOS_ELENCO = {"encapuchado", "civil", "pnc"}
 ROLES = {"asaltante", "victima", "agente", "testigo", "persona"}
+# vehículos hechos en el motor (reconstruccion_motor/vehiculos.py): sin marca ni logo, solo tipo y color de la fuente
+TIPOS_VEHICULO = {"camioneta", "pickup", "sedan"}
+ASIENTOS = ("conductor", "copiloto", "atras_izq", "atras_der")
+PERFILES = ("constante", "frena", "arranca")
+VEH_LEJOS = 1.6    # a un vehículo la cámara se pone 1.6 veces más lejos que a una persona
 
 # plano → distancia (m), altura de la cámara (m), altura que mira (m), lente (mm), f/
 PLANOS = {
@@ -124,10 +129,15 @@ def recorrido(ficha, actor):
 
 
 def _caja(ficha, x, y):
+    """La cámara dentro de la caja del set y fuera de sus zonas `evitar` (un camellón con árboles): si cae dentro de
+    una, sale por el borde más cercano en X."""
     c = ficha.get("caja")
-    if not c:
-        return x, y
-    return min(max(x, c[0]), c[1]), min(max(y, c[2]), c[3])
+    if c:
+        x, y = min(max(x, c[0]), c[1]), min(max(y, c[2]), c[3])
+    for x0, x1, y0, y1 in ficha.get("evitar") or []:
+        if x0 < x < x1 and y0 < y < y1:
+            x = x0 if x - x0 < x1 - x else x1
+    return x, y
 
 
 def encuadre(toma, ficha, prop_pos=None):
@@ -139,14 +149,33 @@ def encuadre(toma, ficha, prop_pos=None):
     cam = toma.get("camara") or {}
     plano = cam.get("plano", "general")
     actores = {a["quien"]: a for a in toma.get("actores") or []}
-    suj = cam.get("sujeto") or (next(iter(actores)) if actores else None)
+    vehs = {v["quien"]: v for v in toma.get("vehiculos") or []}
+    suj = cam.get("sujeto") or (next(iter(actores)) if actores else (next(iter(vehs)) if vehs else None))
     d, alto, mz, lente, fst = PLANOS[plano]
     lente = cam.get("lente", lente)
     fst = cam.get("f", fst)
     off = LADOS.get(cam.get("lado", "espalda" if plano == "espalda" else ("frente_der" if plano != "detalle" else "frente")), 0)
     mov = cam.get("movimiento")
     vfov = 2 * math.atan(18.0 / lente)  # sensor de 36 mm sobre el lado largo (vertical en 9:16)
-    if suj in actores:
+    if suj in vehs and plano == "detalle":   # el costado de un vehículo: la lámina de las puertas delanteras
+        p0, p1, ang = recorrido(ficha, vehs[suj])
+        mira_de = [p0[0], p0[1], 0.85]
+        mira_a = [p1[0], p1[1], 0.85]
+        ancho = 3.2   # las dos puertas de un costado, con aire
+        d = (ancho * 9 / 16) / 2 / math.tan(math.atan(18.0 / lente * 9 / 16)) + 1.0
+        el = math.radians(8)
+        mov = mov or ("seguir" if p0 != p1 else "quieta")
+        base0, base1 = (p0 if mov == "seguir" else p1), p1
+    elif suj in vehs:
+        p0, p1, ang = recorrido(ficha, vehs[suj])
+        d = d * VEH_LEJOS + 2.4   # desde el centro: la mitad del vehículo no cuenta como distancia
+        mira_de = [p0[0], p0[1], 1.0]
+        mira_a = [p1[0], p1[1], 1.0]
+        mov = mov or ("seguir" if plano in ("espalda", "medio") and p0 != p1 else "quieta")
+        base0 = p0 if mov == "seguir" else p1
+        base1 = p1
+        el = None
+    elif suj in actores:
         p0, p1, ang = recorrido(ficha, actores[suj])
         cae = actores[suj].get("accion") == "caer"
         mira_de = [p0[0], p0[1], mz]
@@ -245,6 +274,20 @@ def revisar(T, hechos=None):
         for k in CLAVES_PROHIBIDAS:
             if k in e:
                 F.append("RC2 elenco %s: «%s» — nadie se parece a nadie: el elenco sale del tipo, nunca de una foto o un rostro" % (eid, k))
+    vehiculos = T.get("vehiculos") or {}
+    for vid, v in vehiculos.items():
+        if v.get("tipo") not in TIPOS_VEHICULO:
+            F.append("RC0 vehículo %s: tipo %r (%s)" % (vid, v.get("tipo"), ", ".join(sorted(TIPOS_VEHICULO))))
+        c = v.get("color")
+        if c is not None and not (isinstance(c, list) and len(c) == 3 and all(isinstance(x, (int, float)) and 0 <= x <= 1 for x in c)):
+            F.append("RC0 vehículo %s: color %r ([r, g, b] de 0 a 1)" % (vid, c))
+        if v.get("rol") and v["rol"] not in ROLES:
+            F.append("RC0 vehículo %s: rol %r (%s)" % (vid, v.get("rol"), ", ".join(sorted(ROLES))))
+        for k in ("marca", "modelo", "placa", "logo"):
+            if k in v:
+                F.append("RC2 vehículo %s: «%s» — sin marca, modelo, placa ni logo: el tipo y el color de la fuente bastan" % (vid, k))
+        if vid in elenco:
+            F.append("RC0 vehículo %s: el id ya es de una persona del elenco" % vid)
     total = 0.0
     previo = None
     vistos_titulo = []
@@ -289,6 +332,28 @@ def revisar(T, hechos=None):
                     F.append("RC0 %s: %s.%s = %r no es un lugar de %s (%s) ni [x, y]" % (tid, q, k, a[k], s["tipo"], ", ".join(ficha["lugares"])))
             if "de" not in a:
                 F.append("RC0 %s: %s sin `de`" % (tid, q))
+        for v in t.get("vehiculos") or []:
+            q = v.get("quien")
+            if q not in vehiculos:
+                F.append("RC0 %s: vehículo %r no está en `vehiculos`" % (tid, q))
+            for k in ("de", "a"):
+                if k in v and punto(ficha, v[k]) is None:
+                    F.append("RC0 %s: %s.%s = %r no es un lugar de %s ni [x, y]" % (tid, q, k, v[k], s["tipo"]))
+            if "de" not in v:
+                F.append("RC0 %s: %s sin `de`" % (tid, q))
+            if v.get("perfil", "constante") not in PERFILES:
+                F.append("RC0 %s: %s.perfil %r (%s)" % (tid, q, v.get("perfil"), ", ".join(PERFILES)))
+            if not 0 <= float(v.get("desde", 0)) < float(v.get("hasta", dur)) <= dur + 1e-6:
+                F.append("RC0 %s: %s se mueve de %.2f a %.2f s, fuera de la toma" % (tid, q, float(v.get("desde", 0)), float(v.get("hasta", dur))))
+            for asiento, quien in (v.get("ocupantes") or {}).items():
+                if asiento not in ASIENTOS:
+                    F.append("RC0 %s: %s.ocupantes: asiento %r (%s)" % (tid, q, asiento, ", ".join(ASIENTOS)))
+                if quien not in elenco:
+                    F.append("RC0 %s: %s.ocupantes.%s = %r no está en el elenco" % (tid, q, asiento, quien))
+            imp = v.get("impactos")
+            if imp is not None:
+                if not isinstance(imp, dict) or imp.get("lado", "izq") not in ("izq", "der") or not 0 <= float(imp.get("en", 0)) < dur:
+                    F.append("RC0 %s: %s.impactos = {en: s dentro de la toma, lado: izq|der}" % (tid, q))
         cam = t.get("camara") or {}
         plano = cam.get("plano", "general")
         if plano not in PLANOS:
@@ -299,13 +364,14 @@ def revisar(T, hechos=None):
         if cam.get("movimiento") and cam["movimiento"] not in MOVIMIENTOS:
             F.append("RC0 %s: movimiento %r (%s)" % (tid, cam["movimiento"], ", ".join(MOVIMIENTOS)))
         actores = {a.get("quien") for a in t.get("actores") or []}
-        suj = cam.get("sujeto") or (next(iter(actores)) if actores else None)
+        vehs_t = {v.get("quien") for v in t.get("vehiculos") or []}
+        suj = cam.get("sujeto") or (next(iter(actores)) if actores else (next(iter(vehs_t)) if vehs_t else None))
         props = ficha.get("props") or {}
         if suj is None:
             F.append("RC0 %s: la cámara no tiene sujeto (ni actores en la toma)" % tid)
             continue
-        if suj not in actores and suj not in props:
-            F.append("RC0 %s: sujeto %r no es un actor de la toma ni un prop de %s (%s)" % (tid, suj, s["tipo"], ", ".join(props)))
+        if suj not in actores and suj not in props and suj not in vehs_t:
+            F.append("RC0 %s: sujeto %r no es un actor ni un vehículo de la toma ni un prop de %s (%s)" % (tid, suj, s["tipo"], ", ".join(props)))
             continue
         if plano == "detalle" and suj in actores:
             F.append("RC2 %s: plano detalle de una persona — el detalle es de un objeto, nunca de un rostro" % tid)
@@ -365,7 +431,8 @@ MH_URL = "https://files.makehumancommunity.org/asset_packs/%s/%s.zip"
 PH_TEXTURAS = ("asphalt_02", "wood_floor", "grey_plaster")
 PH_HDRI = ("modern_buildings_night",)
 PH_MODELOS = ("sofa_02", "modern_coffee_table_01", "plastic_monobloc_chair_01", "wall_clock", "rollershutter_door",
-              "street_lamp_01", "trashbag", "potted_plant_02", "drawer_cabinet", "modern_ceiling_lamp_01", "covered_car")
+              "street_lamp_01", "trashbag", "potted_plant_02", "drawer_cabinet", "modern_ceiling_lamp_01", "covered_car",
+              "jacaranda_tree", "fire_hydrant", "concrete_road_barrier")
 # la ropa y el pelo que usa el elenco (humanos.py): si falta, el paquete de MakeHuman no está cargado en MPFB
 MH_PRENDAS = ("elvs_hooded_sweat_jacket1", "cortu_cargo_pants", "shoes01", "shoes02", "shoes03",
               "elvs_crude_t-shirt_male", "namuhekam_male_polo_shirt")
@@ -524,6 +591,10 @@ def cmd_digesto(a):
               ("\n  params: " + "; ".join("%s = %s" % x for x in f["params"].items())) if f.get("params") else ""))
     print("\n## Elenco · tipos %s · roles %s (genero 0–1, piel de MakeHuman, colores {prenda: [r, g, b]}, rotulo)" % (
         ", ".join(sorted(TIPOS_ELENCO)), ", ".join(sorted(ROLES))))
+    print("\n## Vehículos · tipos %s, sin marca ni modelo (RC2); en la toma: {quien, de, a, desde, hasta, perfil: %s, "
+          "ocupantes: {%s: id del elenco}, impactos: {en, lado: izq|der}} — las marcas van en la lámina, nunca en una persona; "
+          "la cámara encuadra un vehículo como a un actor (más lejos) y el detalle de un vehículo es su costado" % (
+              ", ".join(sorted(TIPOS_VEHICULO)), " | ".join(PERFILES), " | ".join(ASIENTOS)))
     print("\n## Acciones\n" + ", ".join(sorted(ACCIONES)) + "\nNunca (RC3): " + ", ".join(sorted(PROHIBIDAS)))
     print("\n## Cámara\nplanos: %s\nlados: %s\nmovimientos: %s" % (", ".join(PLANOS), ", ".join(LADOS), ", ".join(MOVIMIENTOS)))
     print("\n## Reglas (gate: reconstruccion.py guion TRABAJO --check)\n"

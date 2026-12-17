@@ -22,6 +22,10 @@ def render(fps=30, escala=100, muestras=48):
             pass
     e.render.use_motion_blur = True
     e.render.motion_blur_shutter = 0.5
+    try:   # el obturador abre en el cuadro y mira hacia adelante: el corte seco no se arrastra de la toma anterior
+        e.render.motion_blur_position = "START"
+    except (AttributeError, TypeError):
+        pass
     e.render.resolution_x, e.render.resolution_y = 1080, 1920
     e.render.resolution_percentage = escala
     e.render.fps = fps
