@@ -874,6 +874,17 @@ def _dur(ruta):
     return float(r.stdout.strip())
 
 
+def _escalar_movimientos(t, f):
+    """Los tiempos de los movimientos y eventos de una toma (desde, hasta, en) se escriben contra la duración del
+    guion; cuando la voz la estira o la encoge, se escalan igual (desde el valor del guion: se puede repetir)."""
+    for lista, claves in (("actores", ("desde", "hasta")), ("vehiculos", ("desde", "hasta")), ("eventos", ("en",))):
+        for x in t.get(lista) or []:
+            for k in claves:
+                if k in x:
+                    g = x.setdefault(k + "_guion", x[k])
+                    x[k] = round(g * f, 4)
+
+
 def cmd_tiempos(a):
     """La voz manda: cada oración dura lo que su voz (atempo 1.1) más el aire, y sus tomas se reparten ese tiempo en la
     proporción que traían; escribe la `dur` de cada toma, voz.wav (de corrido) y tiempos.json (las palabras)."""
@@ -902,11 +913,14 @@ def cmd_tiempos(a):
         ids = e["tomas"]
         pesos = [tomas[i].setdefault("dur_guion", tomas[i].get("dur", 2.5)) for i in ids]
         total_c = int(round((t + largo) * fps)) - int(round(t * fps))
-        resto = total_c
+        # la cola del cierre es de la última toma y no se reparte: el reparto es sobre la voz
+        cola_c = int(round(COLA_CIERRE * fps)) if ultima else 0
+        resto = total_c - cola_c
         for k, i in enumerate(ids):
-            c = resto if k == len(ids) - 1 else int(round(total_c * pesos[k] / sum(pesos)))
-            tomas[i]["dur"] = round(c / fps, 4)
+            c = resto if k == len(ids) - 1 else int(round((total_c - cola_c) * pesos[k] / sum(pesos)))
+            tomas[i]["dur"] = round((c + (cola_c if k == len(ids) - 1 else 0)) / fps, 4)
             resto -= c
+            _escalar_movimientos(tomas[i], (c / fps) / pesos[k])
         t += largo
     T["cola"] = COLA_CIERRE
     # voz de corrido: cada oración seguida de su silencio

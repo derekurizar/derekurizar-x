@@ -109,6 +109,12 @@ for nombre, mut in (("sin figura pública", lambda c: c.pop("figura_publica")),
     mut(c2)
     ok(any(x.startswith("RC2") for x in R._caracterizacion("x", c2)), "RC2 caracterización muerde: %s" % nombre)
 
+# la voz estira o encoge una toma: sus movimientos se escalan igual, desde el guion (repetible)
+tm = {"vehiculos": [{"quien": "c1", "desde": 0, "hasta": 2.0}], "eventos": [{"prop": "x", "en": 1.0}]}
+R._escalar_movimientos(tm, 0.85)
+R._escalar_movimientos(tm, 0.85)
+ok(tm["vehiculos"][0]["hasta"] == 1.7 and tm["eventos"][0]["en"] == 0.85, "tiempos escala los movimientos con la voz, sin acumular")
+
 # RC9: la voz (antes de gastar)
 fv, _ = R.revisar_voz(BASE)
 ok(not fv, "la maqueta pasa RC9 (%s)" % "; ".join(fv))
