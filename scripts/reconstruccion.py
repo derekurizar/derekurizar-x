@@ -242,6 +242,30 @@ def encuadre(toma, ficha, prop_pos=None):
 
 
 # ------------------------------------------------------------------ gates
+RASGOS = ("edad", "piel", "pelo", "barba", "lentes", "prendas")   # lo que una caracterización puede traer
+
+
+def _caracterizacion(eid, c):
+    """RC2, la excepción (2026-12-17): una figura pública puede llevar sus rasgos (edad, pelo, barba, lentes, ropa),
+    cada uno anotado en `fuente.rasgos` con la foto de prensa que lo muestra; nunca la cara (sigue la genérica)."""
+    if c is None:
+        return []
+    F = []
+    if not isinstance(c, dict):
+        return ["RC2 elenco %s: caracterizacion debe ser un objeto" % eid]
+    if c.get("figura_publica") is not True:
+        F.append("RC2 elenco %s: caracterización solo de una figura pública (figura_publica: true)" % eid)
+    fu = c.get("fuente") or {}
+    if not (str(fu.get("url", "")).startswith("http") and fu.get("credito") and isinstance(fu.get("rasgos"), dict)):
+        F.append("RC2 elenco %s: la caracterización lleva fuente {url, credito, rasgos: {rasgo: lo que la foto muestra}}" % eid)
+    usados = [k for k in RASGOS if k in c]
+    for k in c:
+        if k not in RASGOS + ("figura_publica", "fuente"):
+            F.append("RC2 elenco %s: caracterización con «%s» (solo %s: nunca la cara)" % (eid, k, ", ".join(RASGOS)))
+    for k in usados:
+        if k not in (fu.get("rasgos") or {}):
+            F.append("RC2 elenco %s: el rasgo «%s» no está anotado en fuente.rasgos" % (eid, k))
+    return F
 def _palabras(titulo):
     """Las palabras de un titular: «8:30 p. m.» son dos (la hora y su «p. m.»)."""
     t = re.sub(r"\b([ap])\.\s?m\.", r"\1m", titulo.replace("*", ""), flags=re.I)
@@ -286,6 +310,7 @@ def revisar(T, hechos=None):
         for k in CLAVES_PROHIBIDAS:
             if k in e:
                 F.append("RC2 elenco %s: «%s» — nadie se parece a nadie: el elenco sale del tipo, nunca de una foto o un rostro" % (eid, k))
+        F += _caracterizacion(eid, e.get("caracterizacion"))
     vehiculos = T.get("vehiculos") or {}
     for vid, v in vehiculos.items():
         if v.get("tipo") not in TIPOS_VEHICULO:

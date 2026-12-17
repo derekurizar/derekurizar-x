@@ -86,7 +86,7 @@ def main():
         e = T["elenco"][q]
         cols = {k: tuple(v) for k, v in (e.get("colores") or {}).items()}
         gente[q] = H.crear(e["tipo"], genero=e.get("genero", 1.0), piel=e.get("piel", "young_caucasian_male"),
-                           colores=cols, pelo=e.get("pelo"))
+                           colores=cols, pelo=e.get("pelo"), caracterizacion=e.get("caracterizacion"))
         if e.get("rotulo"):
             H.rotulo(gente[q][0], e["rotulo"])
 

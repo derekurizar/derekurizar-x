@@ -97,6 +97,18 @@ ok(ce["mira_de"][1] - ce["de"][1] >= ft["props"]["estrado"]["tam"] * R.PROP_LEJO
 ok(R.revisar(dict(copy.deepcopy(VEH), vehiculos={"b": {"tipo": "microbus", "color": [0.8, 0.8, 0.8], "rol": "persona"}},
                   tomas=[VEH["tomas"][0]]))[0] is not None and "microbus" in R.TIPOS_VEHICULO, "el microbús es un tipo")
 
+# RC2, la excepción: una figura pública con sus rasgos anotados; nunca la cara ni un rasgo sin fuente
+CAR = {"figura_publica": True, "edad": 74, "lentes": {"cristal": [0.5, 0.02, 0.03]},
+       "fuente": {"url": "https://ejemplo.org/foto", "credito": "Agencia", "rasgos": {"edad": "74 años", "lentes": "redondos"}}}
+ok(not R._caracterizacion("x", CAR), "una caracterización con fuente pasa RC2")
+for nombre, mut in (("sin figura pública", lambda c: c.pop("figura_publica")),
+                    ("sin fuente", lambda c: c.pop("fuente")),
+                    ("rasgo sin anotar", lambda c: c.update(barba={"color": [1, 1, 1]})),
+                    ("la cara", lambda c: c.update(cara="foto.jpg"))):
+    c2 = copy.deepcopy(CAR)
+    mut(c2)
+    ok(any(x.startswith("RC2") for x in R._caracterizacion("x", c2)), "RC2 caracterización muerde: %s" % nombre)
+
 # RC9: la voz (antes de gastar)
 fv, _ = R.revisar_voz(BASE)
 ok(not fv, "la maqueta pasa RC9 (%s)" % "; ".join(fv))

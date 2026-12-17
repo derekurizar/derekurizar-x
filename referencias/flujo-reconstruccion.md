@@ -48,7 +48,7 @@ cambiar una palabra; cada oración es una o más tomas (las que la comparten lle
 |---|---|
 | RC0 | El contrato: sets, lugares, props, elenco, acciones, planos, lados y movimientos que existen; ≤ 180 s |
 | RC1 | Cada toma lleva `respaldo`: ids de hechos publicables del expediente (`confirmado`, `una_fuente`, `en_disputa`); lo que no es `confirmado` se atribuye en la voz (aviso). Lo que la fuente no describe no se dibuja |
-| RC2 | Nadie se parece a nadie: el elenco sale de su tipo (nunca de una foto, un retrato o un rostro) y el plano detalle es de objetos, nunca de una persona |
+| RC2 | Nadie se parece a nadie: el elenco sale de su tipo (nunca de una foto, un retrato o un rostro) y el plano detalle es de objetos, nunca de una persona. Excepción (2026-12-17): una **figura pública** lleva `caracterizacion` con sus rasgos y la fuente de cada uno (§ Caracterización) |
 | RC3 | Sin disparos, golpes ni el impacto: esas acciones no existen; la caída no muestra sangre ni herida |
 | RC4 | Una toma dura 1.5–4 s (la cola del «Sígueme en» no cuenta); dos tomas seguidas no repiten encuadre; nunca tres tomas seguidas en el mismo plano |
 | RC5 | Si la voz nombra un objeto chico de un set (≤ 0.8 m: el teléfono, el reloj), una toma de esa oración lo muestra en detalle; uno grande (la patrulla), la oración pasa por su set (aviso) |
@@ -131,6 +131,24 @@ tipo y el color que da la fuente.
 - Un lugar `[x, y, z]` está sobre una tarima: quien se sienta ahí y la cámara que lo encuadra suben con él.
 - Un prop grande en plano que no es detalle se ve entero (la cámara a 0.9 veces lo que mide).
 - La hoja de prueba sale en el orden del guion y solo con los cuadros de esa corrida.
+
+## Caracterización de una figura pública (2026-12-17)
+
+El usuario la pidió para que Facundo Cabral se reconozca. Solo para una figura pública y con una foto de prensa que
+muestre cada rasgo; **la cara sigue siendo la genérica de MakeHuman** (nunca se copia un rostro) y nunca hay plano
+detalle de una persona. En el elenco:
+
+```json
+"cabral": {"tipo": "civil", "rol": "victima", "caracterizacion": {"figura_publica": true, "edad": 74,
+  "piel": "old_caucasian_male", "prendas": ["male_casualsuit05", "shoes03"],
+  "pelo": {"color": [0.66, 0.64, 0.61], "largo": 0.042, "rizo": 1.5}, "barba": {"color": [0.74, 0.72, 0.69], "alto": 0.44},
+  "lentes": {"cristal": [0.5, 0.02, 0.03]},
+  "fuente": {"url": "…", "credito": "…", "archivo": "TRABAJO/fuentes/…jpg", "rasgos": {"edad": "…", "pelo": "…"}}}}
+```
+
+- `edad` mueve la macro de edad; `pelo` sin `estilo` y `barba` son hebras de verdad (pelo de partículas) sobre el cuero
+  cabelludo y la quijada, con los labios libres; `lentes` son aros redondos con cristal tintado pegados a la cabeza.
+- Cada rasgo usado va anotado en `fuente.rasgos` (RC2 lo exige); la foto se guarda en `TRABAJO/fuentes/`.
 
 ## La cadena
 
