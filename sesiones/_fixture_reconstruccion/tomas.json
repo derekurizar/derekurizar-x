@@ -1,47 +1,308 @@
 {
-  "version": 1,
-  "fps": 30,
-  "paleta": "maiz",
-  "_comentario": "Maqueta de /reconstruccion: el piloto 2 (2026-12-16) como datos. Suceso inventado, sin voz; los respaldo son de mentira (la maqueta no trae expediente). Contrato: referencias/flujo-reconstruccion.md.",
-  "sets": {
-    "calle": {"tipo": "calle_noche", "params": {"patrulla": true}},
-    "reloj": {"tipo": "pared_reloj", "params": {"hora": "20:30"}},
-    "sala": {"tipo": "sala", "params": {}}
+ "version": 1,
+ "fps": 30,
+ "paleta": "maiz",
+ "_comentario": "Maqueta de /reconstruccion: el piloto 2 (2026-12-16) como datos. Suceso inventado, sin voz; los respaldo son de mentira (la maqueta no trae expediente). Contrato: referencias/flujo-reconstruccion.md.",
+ "sets": {
+  "calle": {
+   "tipo": "calle_noche",
+   "params": {
+    "patrulla": true
+   }
   },
-  "elenco": {
-    "e1": {"tipo": "encapuchado", "rol": "asaltante"},
-    "e2": {"tipo": "encapuchado", "rol": "asaltante", "piel": "young_african_male", "colores": {"hooded": [0.16, 0.18, 0.08]}},
-    "v": {"tipo": "civil", "rol": "victima", "genero": 0.0, "piel": "young_caucasian_female", "colores": {"t-shirt": [0.5, 0.08, 0.08]}},
-    "p": {"tipo": "pnc", "rol": "agente", "rotulo": "PNC"}
+  "reloj": {
+   "tipo": "pared_reloj",
+   "params": {
+    "hora": "20:30"
+   }
   },
-  "tomas": [
-    {"id": "t1", "set": "calle", "dur": 2.5, "frase": "Dos hombres encapuchados caminan hacia la casa.", "respaldo": ["h1"],
-     "sub": "Dos hombres *encapuchados*.",
-     "actores": [{"quien": "e1", "accion": "caminar", "de": [-3.2, 10.5], "a": [-3.2, 6.6]},
-                 {"quien": "e2", "accion": "caminar", "de": [-2.1, 11.6], "a": [-2.1, 7.7], "velocidad": 0.95}],
-     "camara": {"plano": "conjunto", "sujeto": "e1", "lado": "frente", "lente": 40, "f": 1.8}},
-    {"id": "t2", "set": "reloj", "dur": 2.5, "frase": "Son las ocho y media de la noche.", "respaldo": ["h2"],
-     "titulo": "8:30 *p. m.*", "sub": "Son las *ocho y media* de la noche.", "hora": "20:30",
-     "camara": {"plano": "detalle", "sujeto": "reloj", "lado": "frente_der", "movimiento": "acercar"}},
-    {"id": "t3", "set": "sala", "dur": 2.5, "frase": "Entran corriendo a la sala.", "respaldo": ["h3"],
-     "sub": "Entran *corriendo* a la sala.",
-     "actores": [{"quien": "e1", "accion": "correr", "de": "puerta", "a": "centro"},
-                 {"quien": "e2", "accion": "correr", "de": "entrada", "a": [-0.8, -0.9], "desde": 0.27, "velocidad": 0.95},
-                 {"quien": "v", "accion": "esperar", "de": "frente_mesa", "mira": "puerta"}],
-     "camara": {"plano": "general", "sujeto": "e1", "lado": "frente_der", "lente": 24}},
-    {"id": "t4", "set": "sala", "dur": 2.5, "frase": "Ella cae al piso.", "respaldo": ["h4"],
-     "sub": "Ella *cae* al piso.",
-     "actores": [{"quien": "v", "accion": "caer", "de": "frente_mesa", "mira": "puerta"},
-                 {"quien": "e1", "accion": "esperar", "de": "centro", "mira": "frente_mesa"}],
-     "camara": {"plano": "contrapicado", "sujeto": "v", "lado": "izq"}},
-    {"id": "t5", "set": "sala", "dur": 2.5, "frase": "Alguien llama a la policía.", "respaldo": ["h5"],
-     "titulo": "Marca al *110*", "sub": "Alguien *llama* a la policía.",
-     "eventos": [{"prop": "telefono", "hace": "marcar", "numero": "110", "en": 0.5}],
-     "camara": {"plano": "detalle", "sujeto": "telefono", "movimiento": "acercar"}},
-    {"id": "t6", "set": "calle", "dur": 2.5, "frase": "La PNC llega minutos después.", "respaldo": ["h6"],
-     "sub": "La *PNC* llega minutos después.",
-     "eventos": [{"prop": "patrulla", "hace": "encender", "en": 0}],
-     "actores": [{"quien": "p", "accion": "caminar_formal", "de": [-2.6, 1.8], "a": [-2.6, 5.6]}],
-     "camara": {"plano": "espalda", "sujeto": "p"}}
+  "sala": {
+   "tipo": "sala",
+   "params": {}
+  }
+ },
+ "elenco": {
+  "e1": {
+   "tipo": "encapuchado",
+   "rol": "asaltante"
+  },
+  "e2": {
+   "tipo": "encapuchado",
+   "rol": "asaltante",
+   "piel": "young_african_male",
+   "colores": {
+    "hooded": [
+     0.16,
+     0.18,
+     0.08
+    ]
+   }
+  },
+  "v": {
+   "tipo": "civil",
+   "rol": "victima",
+   "genero": 0.0,
+   "piel": "young_caucasian_female",
+   "colores": {
+    "t-shirt": [
+     0.5,
+     0.08,
+     0.08
+    ]
+   }
+  },
+  "p": {
+   "tipo": "pnc",
+   "rol": "agente",
+   "rotulo": "PNC"
+  }
+ },
+ "tomas": [
+  {
+   "id": "t1",
+   "set": "calle",
+   "dur": 2.5,
+   "frase": "En Guatemala, dos hombres encapuchados caminan hacia una casa.",
+   "respaldo": [
+    "h1"
+   ],
+   "sub": "Dos hombres *encapuchados*.",
+   "actores": [
+    {
+     "quien": "e1",
+     "accion": "caminar",
+     "de": [
+      -3.2,
+      10.5
+     ],
+     "a": [
+      -3.2,
+      6.6
+     ]
+    },
+    {
+     "quien": "e2",
+     "accion": "caminar",
+     "de": [
+      -2.1,
+      11.6
+     ],
+     "a": [
+      -2.1,
+      7.7
+     ],
+     "velocidad": 0.95
+    }
+   ],
+   "camara": {
+    "plano": "conjunto",
+    "sujeto": "e1",
+    "lado": "frente",
+    "lente": 40,
+    "f": 1.8
+   }
+  },
+  {
+   "id": "t1b",
+   "set": "calle",
+   "dur": 1.8,
+   "frase": "En Guatemala, dos hombres encapuchados caminan hacia una casa.",
+   "respaldo": [
+    "h1"
+   ],
+   "actores": [
+    {
+     "quien": "e1",
+     "accion": "caminar",
+     "de": [
+      -3.2,
+      10.5
+     ],
+     "a": [
+      -3.2,
+      6.6
+     ]
+    },
+    {
+     "quien": "e2",
+     "accion": "caminar",
+     "de": [
+      -2.1,
+      11.6
+     ],
+     "a": [
+      -2.1,
+      7.7
+     ],
+     "velocidad": 0.95
+    }
+   ],
+   "camara": {
+    "plano": "general",
+    "sujeto": "e2",
+    "lado": "espalda_der",
+    "movimiento": "lateral"
+   },
+   "sub": "Dos hombres *encapuchados*."
+  },
+  {
+   "id": "t2",
+   "set": "reloj",
+   "dur": 2.5,
+   "frase": "Son las ocho y media de la noche.",
+   "respaldo": [
+    "h2"
+   ],
+   "titulo": "8:30 *p. m.*",
+   "sub": "Son las *ocho y media* de la noche.",
+   "hora": "20:30",
+   "camara": {
+    "plano": "detalle",
+    "sujeto": "reloj",
+    "lado": "frente_der",
+    "movimiento": "acercar"
+   }
+  },
+  {
+   "id": "t3",
+   "set": "sala",
+   "dur": 2.5,
+   "frase": "Entran corriendo a la sala.",
+   "respaldo": [
+    "h3"
+   ],
+   "sub": "Entran *corriendo* a la sala.",
+   "actores": [
+    {
+     "quien": "e1",
+     "accion": "correr",
+     "de": "puerta",
+     "a": "centro"
+    },
+    {
+     "quien": "e2",
+     "accion": "correr",
+     "de": "entrada",
+     "a": [
+      -0.8,
+      -0.9
+     ],
+     "desde": 0.27,
+     "velocidad": 0.95
+    },
+    {
+     "quien": "v",
+     "accion": "esperar",
+     "de": "frente_mesa",
+     "mira": "puerta"
+    }
+   ],
+   "camara": {
+    "plano": "general",
+    "sujeto": "e1",
+    "lado": "frente_der",
+    "lente": 24
+   }
+  },
+  {
+   "id": "t4",
+   "set": "sala",
+   "dur": 2.5,
+   "frase": "Ella cae al piso.",
+   "respaldo": [
+    "h4"
+   ],
+   "sub": "Ella *cae* al piso.",
+   "actores": [
+    {
+     "quien": "v",
+     "accion": "caer",
+     "de": "frente_mesa",
+     "mira": "puerta"
+    },
+    {
+     "quien": "e1",
+     "accion": "esperar",
+     "de": "centro",
+     "mira": "frente_mesa"
+    }
+   ],
+   "camara": {
+    "plano": "contrapicado",
+    "sujeto": "v",
+    "lado": "izq"
+   }
+  },
+  {
+   "id": "t5",
+   "set": "sala",
+   "dur": 2.5,
+   "frase": "Alguien llama a la policía.",
+   "respaldo": [
+    "h5"
+   ],
+   "titulo": "Marca al *110*",
+   "sub": "Alguien *llama* a la policía.",
+   "eventos": [
+    {
+     "prop": "telefono",
+     "hace": "marcar",
+     "numero": "110",
+     "en": 0.5
+    }
+   ],
+   "camara": {
+    "plano": "detalle",
+    "sujeto": "telefono",
+    "movimiento": "acercar"
+   }
+  },
+  {
+   "id": "t6",
+   "set": "calle",
+   "dur": 2.5,
+   "frase": "La PNC llega minutos después.",
+   "respaldo": [
+    "h6"
+   ],
+   "sub": "La *PNC* llega minutos después.",
+   "eventos": [
+    {
+     "prop": "patrulla",
+     "hace": "encender",
+     "en": 0
+    }
+   ],
+   "actores": [
+    {
+     "quien": "p",
+     "accion": "caminar_formal",
+     "de": [
+      -2.6,
+      1.8
+     ],
+     "a": [
+      -2.6,
+      5.6
+     ]
+    }
+   ],
+   "camara": {
+    "plano": "espalda",
+    "sujeto": "p"
+   },
+   "cierre": true
+  }
+ ],
+ "caption": {
+  "titulo": "Asalto en una sala (maqueta)",
+  "clave": "asalto",
+  "tiktok": "Maqueta de /reconstruccion: dos encapuchados entran a una sala; alguien llama al 110 y la PNC llega minutos después.",
+  "instagram": "Maqueta de /reconstruccion. Dos encapuchados entran a una sala; alguien llama al 110.",
+  "facebook": "Maqueta de /reconstruccion.",
+  "hashtags": [
+   "#Guatemala",
+   "#reconstruccion"
   ]
+ }
 }

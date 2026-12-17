@@ -28,6 +28,7 @@ los pedidos del usuario son solo los que la directiva rotula así.
 | `relieve` (/relieve) | `relieve.md` | el mapa de un dato visto desde arriba; también con su `forma.json` |
 | `hipotesis` («¿Qué pasaría si…?») | `hipotesis.md` | gancho en condicional y sin fecha; cada hecho con su `escenario.papel` |
 | `express` (/noticia-express) | `express.md` | el mundo ya está hecho (`<TRABAJO>/plantilla.json`): rellenas el guion modelo con lo verificado, sin briefs, y lo preliminar sale con su hora de corte (NX1–NX10) |
+| `reconstruccion` (/reconstruccion) | `reconstruccion.md` | no hay maqueta ni catálogo: escribes `<TRABAJO>/tomas.json` (lo dibuja Blender) con tu digesto `python3 scripts/reconstruccion.py digesto <TRABAJO>`; gate `reconstruccion.py guion --check` (RC0–RC10) |
 
 ## Insumos
 

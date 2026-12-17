@@ -473,6 +473,7 @@ cal_importar() {
 }
 paso "calendario.py --importar (1 nueva, 1 repetida por id, 1 inválida por modo)" cal_importar
 paso "/trending (2026-12-14): feeds guardados, hechos por grupo de medios, última hora, capturas de X y TikTok, TR1–TR6, puntuación, saturado, sigue · día N, marcar, calibrar y --check, el reloj (listo en ≤ …, tiempos), el expediente y marcar sola, el pulso, la cobertura por titulares, el contexto de un término, las citas comprobadas, lo que viene, la clase (noticia no es tendencia) la verificación real (hechos por nombres, respaldo en titulares) las señales sin opción, la lista y la pregunta limpias y medir de verdad (TikTok por tema, publicación real, vida observada), sin web ni Chrome" python3 scripts/pruebas/trending.py
+paso "/reconstruccion (2026-12-16): RC0–RC10 con un negativo por regla sobre la maqueta del piloto 2, la voz (RC9) y locucion.json, las cámaras dentro de su set y, sin RAPIDO, un cuadro del motor en Blender y la capa de texto" python3 scripts/pruebas/reconstruccion.py
 cal_marcar() {
   cal_cmd --marcar dia-mundial-agua --estado hecha --pieza datos/2026-03-22-agua --fecha 2026-03-22 >/dev/null || return 1
   cal_cmd --ver dia-mundial-agua | grep -q '"ultimo_uso": "2026-03-22"' || return 1

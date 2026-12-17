@@ -6,15 +6,24 @@ Quaternius (UAL, CC0), en sets de Blender con muebles y texturas de Poly Haven (
 TRABAJO/tomas.json (contrato en referencias/flujo-reconstruccion.md); la placa la dibuja Blender
 (scripts/reconstruccion_blender.py) y el texto va encima en una capa transparente (scripts/reconstruccion_capas.js).
 
-Subcomandos:
+Subcomandos (la cadena, en orden):
   activos [--bajar] [--instalar]     lo que el motor necesita (Blender, MPFB y sus paquetes, UAL, Poly Haven); --bajar
                                      trae lo que falte a sesiones/_descargas/ (caché); --instalar pone MPFB en Blender
-  tomas TRABAJO --check [--camaras]  gates RC0–RC8 sobre tomas.json; --camaras imprime la cámara que sale de cada toma
-  render TRABAJO [--prueba] [--escala N] [--solo t1,t3]
+  preparar SLUG --tema T --musica-tema M [--duracion 75]
+                                     el TRABAJO sesiones/video3d-SLUG/ (video3d.py preparar) en modo reconstruccion
+  digesto TRABAJO                    lo que lee el director: hechos publicables, sets, elenco, acciones, cámara, reglas
+  tomas TRABAJO --check [--camaras]  gates RC0–RC8 sobre tomas.json; --camaras imprime la cámara de cada toma
+  guion TRABAJO --check              RC0–RC9 (también la voz) y, si pasa, locucion.json para video3d.py voz|descargar
+  render TRABAJO [--prueba] [--escala N] [--solo t1,t3] [--blend]
                                      la placa 9:16 en Blender: --prueba, un cuadro por toma y la hoja (hoja.png);
                                      sin él, todos los cuadros en TRABAJO/render/
-  capas TRABAJO                      la capa de texto de cada toma (titular + subtítulo), 9:16 y 4:5
-  montar TRABAJO                     placa + capas (+ voz.mp3 si está) → TRABAJO/salida/video_9x16.mp4 y video_4x5.mp4
+  tiempos TRABAJO                    la voz manda: la dur de cada toma, voz.wav de corrido y tiempos.json (palabras)
+  capas TRABAJO                      titulares, subtítulo palabra por palabra, «Sígueme» a la mitad y la tarjeta final
+  montar TRABAJO                     placa + capas + barra de progreso + voz y música → TRABAJO/salida/ (9:16 y 4:5)
+  producir TRABAJO [--escala N] [--sin-render]
+                                     tiempos → render → capas → montar
+  entregar TRABAJO                   videos3d/<fecha>-<slug>/: video.mp4, video_4x5.mp4, portadas, caption.md (crédito
+                                     CC-BY antes de los hashtags), subtitulos.srt, fuentes.md, guion.json de entrega
 
 Salida: 0 ok · 1 fallo · 2 uso incorrecto. Python stdlib; el render corre dentro de Blender.
 """
@@ -246,6 +255,8 @@ def revisar(T, hechos=None):
             F.append("RC0 %s: sin dur (s)" % tid)
             continue
         total += dur
+        if i == len(tomas) - 1:
+            dur -= T.get("cola") or 0   # la cola del «Sígueme en» no es toma
         if not DUR_MIN <= dur <= DUR_MAX:
             F.append("RC4 %s: %.2f s (una toma dura %.1f–%.1f s)" % (tid, dur, DUR_MIN, DUR_MAX))
         for k in CLAVES_PROHIBIDAS[3:]:
@@ -256,7 +267,9 @@ def revisar(T, hechos=None):
         elif hechos is not None:
             for h in t["respaldo"]:
                 if h not in hechos:
-                    F.append("RC1 %s: respaldo %r no está en el expediente verificado" % (tid, h))
+                    F.append("RC1 %s: respaldo %r no está en el expediente verificado (confirmado, una_fuente o en_disputa)" % (tid, h))
+                elif hechos[h] != "confirmado" and not RE_ATRIBUYE.search(t.get("voz") or t.get("frase") or ""):
+                    A.append("RC1 %s: %s es %s y la oración no lo atribuye («según el MP…»)" % (tid, h, hechos[h]))
         s = sets.get(t.get("set"))
         if not s or s.get("tipo") not in S:
             F.append("RC0 %s: set %r" % (tid, t.get("set")))
@@ -485,6 +498,43 @@ def cmd_activos(a):
     return 0 if ok else 1
 
 
+# ------------------------------------------------------------------ el digesto del director (regla 2: no lee JSON enteros)
+def cmd_digesto(a):
+    """Lo que el director necesita para escribir tomas.json: los hechos publicables (id, estado, fecha, lugar, texto),
+    los sets con sus lugares y props, el elenco, las acciones, los planos y las reglas RC en una línea cada una."""
+    d = os.path.abspath(a.trabajo)
+    import glob
+    print("# Digesto de /reconstruccion · %s\n" % rel(d))
+    st = leer(os.path.join(d, "video3d.json"), {})
+    print("Tema: %s · paleta %s · objetivo %s s\n" % (st.get("tema"), st.get("paleta"), st.get("duracion_s")))
+    print("## Hechos publicables (el `respaldo` de cada toma; una_fuente y en_disputa van atribuidos en la voz)\n")
+    n = 0
+    for f in sorted(glob.glob(os.path.join(d, "verificacion_*.json"))):
+        for h in (leer(f) or {}).get("hechos") or []:
+            if h.get("estado") in PUBLICABLES:
+                n += 1
+                print("- %s · %s · %s · %s · %s" % (h["id"], h["estado"], h.get("fecha") or "s/f", h.get("lugar") or "", h.get("texto", "")))
+    if not n:
+        print("(sin expediente: la investigación no ha cerrado; nada se dibuja sin respaldo)")
+    S = fichas()
+    print("\n## Sets (design/reconstruccion/sets.json)\n")
+    for k, f in S.items():
+        props = ", ".join("%s (%.2f m%s)" % (p, v["tam"], ", detalle" if v["tam"] <= DETALLE_TAM else "") for p, v in f.get("props", {}).items())
+        print("- **%s** · %s\n  lugares: %s\n  props: %s%s" % (k, f["describe"], ", ".join(f["lugares"]), props,
+              ("\n  params: " + "; ".join("%s = %s" % x for x in f["params"].items())) if f.get("params") else ""))
+    print("\n## Elenco · tipos %s · roles %s (genero 0–1, piel de MakeHuman, colores {prenda: [r, g, b]}, rotulo)" % (
+        ", ".join(sorted(TIPOS_ELENCO)), ", ".join(sorted(ROLES))))
+    print("\n## Acciones\n" + ", ".join(sorted(ACCIONES)) + "\nNunca (RC3): " + ", ".join(sorted(PROHIBIDAS)))
+    print("\n## Cámara\nplanos: %s\nlados: %s\nmovimientos: %s" % (", ".join(PLANOS), ", ".join(LADOS), ", ".join(MOVIMIENTOS)))
+    print("\n## Reglas (gate: reconstruccion.py guion TRABAJO --check)\n"
+          "RC1 respaldo verificado por toma · RC2 nadie se parece a nadie; detalle solo de objetos · RC3 sin disparos ni golpes · "
+          "RC4 toma de %.1f–%.1f s, sin repetir encuadre, sin 3 planos iguales seguidos · RC5 objeto chico nombrado → detalle · "
+          "RC6 hora dicha → reloj o titular · RC7 titular ≤ %d palabras, uno cada %d tomas · RC8 sin video real (TM0) · "
+          "RC9 voz: cifras en palabras, «Guatemala» en la 1.ª oración, nada que anuncie el video, cierre ≤ %d caracteres · "
+          "RC10 subtítulo palabra por palabra (lo hace `capas`)" % (DUR_MIN, DUR_MAX, TITULO_MAX, TITULO_CADA, CIERRE_MAX))
+    return 0
+
+
 # ------------------------------------------------------------------ comandos
 def cargar(trabajo):
     p = ruta_tomas(os.path.abspath(trabajo))
@@ -494,14 +544,25 @@ def cargar(trabajo):
     return T, os.path.dirname(p)
 
 
+PUBLICABLES = ("confirmado", "una_fuente", "en_disputa")   # como historia.PUBLICABLES
+RE_ATRIBUYE = re.compile(r"\b(según|segun|de acuerdo con|dijo|dijeron|informó|informo|afirmó|afirma|señaló|denunció|reportó)\b", re.I)
+
+
 def ids_hechos(dirt):
-    """Los ids del expediente verificado del TRABAJO, si hay (base/hechos.json o hechos.json)."""
+    """{id: estado} del expediente verificado del TRABAJO: los hechos publicables de los verificacion_<eje>.json de los
+    agentes de /historia (o un hechos.json); None si el TRABAJO no trae expediente (la maqueta)."""
+    import glob
+    out = {}
+    for f in sorted(glob.glob(os.path.join(dirt, "verificacion_*.json"))):
+        for h in (leer(f) or {}).get("hechos") or []:
+            if h.get("estado") in PUBLICABLES:
+                out[h["id"]] = h["estado"]
     for n in ("hechos.json", os.path.join("base", "hechos.json")):
         H = leer(os.path.join(dirt, n))
         if H is not None:
-            lista = H.get("hechos", H) if isinstance(H, dict) else H
-            return {h["id"] if isinstance(h, dict) else h for h in lista}
-    return None
+            for h in (H.get("hechos", H) if isinstance(H, dict) else H):
+                out[h["id"] if isinstance(h, dict) else h] = h.get("estado", "confirmado") if isinstance(h, dict) else "confirmado"
+    return out or None
 
 
 def cmd_tomas(a):
@@ -576,10 +637,265 @@ def cmd_render(a):
     return 0
 
 
+# ------------------------------------------------------------------ la voz (el protocolo común: video.py voz / descargar)
+VELOCIDAD = 1.1          # como video.VELOCIDAD: la voz se acelera con atempo sin cambiar el tono
+HUECO = 0.25             # aire entre oraciones
+COLA_CIERRE = 2.8        # como video.COLA_CIERRE: «Sígueme en» se queda tras la última palabra
+SUB_MAX = 6              # RC10: a lo más 6 palabras a la vez en el subtítulo
+CIERRE_MAX = 160         # F9: el cierre dice la consecuencia en ≤ 160 caracteres
+RE_ANUNCIA = re.compile(r"\b(al final|vas a ver|qu[ée]date|no te vayas|en este video|te voy a contar|hasta el final)\b", re.I)
+ANUNCIATE = "Si quieres anunciarte con nosotros, mándanos mensaje."
+ESTADO = "reconstruccion.json"
+
+
+def voz_de(t):
+    return t.get("voz") or t.get("frase") or ""
+
+
+def revisar_voz(T):
+    """RC9 sobre la voz, antes de gastar: cifras en palabras, «Guatemala» en la primera oración, nada que anuncie el
+    video y un cierre de ≤ 160 caracteres en la última toma."""
+    F, A = [], []
+    tomas = T.get("tomas") or []
+    gs = grupos(tomas)
+    if not gs:
+        return F, A
+    for g in gs:
+        v = voz_de(tomas[g[0]])
+        if re.search(r"\d", v):
+            F.append("RC9 «%s»: la voz lleva cifras; van en palabras (`voz` de la toma, «ocho y media»)" % v[:60])
+        if RE_ANUNCIA.search(v):
+            F.append("RC9 «%s»: anuncia el video («%s»); la promesa abre una pregunta de la historia" % (v[:60], RE_ANUNCIA.search(v).group(0)))
+    v1 = voz_de(tomas[gs[0][0]])
+    if "guatemala" not in v1.lower():
+        F.append("RC9 la primera oración no dice «Guatemala» (R3: en ≤ 6 s)")
+    elif len(v1) / 15.5 / VELOCIDAD > 6.5:
+        A.append("RC9 la primera oración dura ≈ %.1f s (≤ 6 s con «Guatemala» y un verbo)" % (len(v1) / 15.5 / VELOCIDAD))
+    ult = tomas[-1]
+    if not ult.get("cierre"):
+        F.append("RC9 la última toma no es el cierre (`cierre: true`)")
+    else:
+        g = gs[-1]
+        texto = voz_de(tomas[g[0]])
+        if len(texto) > CIERRE_MAX:
+            F.append("RC9 el cierre tiene %d caracteres (F9: ≤ %d)" % (len(texto), CIERRE_MAX))
+    return F, A
+
+
+def locucion(T, st=None):
+    """locucion.json desde tomas.json: una escena de voz por oración (tomas seguidas con la misma `frase`), de corrido en
+    secuencias de ≤ 4 oraciones; así `video3d.py voz|descargar|voz-falsa` (→ video.py) la graban como cualquier 3D."""
+    import video as VD  # la voz y su modelo, una sola fuente
+    tomas = T["tomas"]
+    gs = grupos(tomas)
+    escenas = []
+    for n, g in enumerate(gs, 1):
+        t = tomas[g[0]]
+        tipo = "gancho" if n == 1 else ("cierre" if t.get("cierre") else "tarjeta")
+        acto = 1 if n <= max(1, len(gs) // 4) else (3 if n > len(gs) * 2 // 3 else 2)
+        v = voz_de(t)
+        escenas.append({"n": n, "tipo": tipo, "acto": acto, "secuencia": None, "plantilla": "reconstruccion", "tuit": None,
+                        "pantalla": t.get("frase") or v, "voz": v, "prompt": v, "tomas": [tomas[k].get("id") for k in g],
+                        "segmentos": [{"p": t.get("frase") or v, "v": v, "num": False}]})
+    secuencias = []
+    for k, i in enumerate(range(0, len(escenas), 4), 1):
+        bloque = escenas[i:i + 4]
+        prompt = " ".join(e["voz"] for e in bloque)
+        for e in bloque:
+            e["secuencia"] = k
+        secuencias.append({"k": k, "escenas": [e["n"] for e in bloque], "prompt": prompt, "caracteres": len(prompt)})
+    car = sum(len(e["voz"]) for e in escenas)
+    return {"voz": VD.VOZ, "caracteres": car, "estimado_s": round(car / 15.5 / VELOCIDAD, 1),
+            "objetivo_s": (st or {}).get("duracion_s"), "n_escenas": len(escenas), "voz_continua": True,
+            "secuencias": secuencias, "escenas": escenas, "modo": "reconstruccion"}
+
+
+def escribir(ruta, obj):
+    with open(ruta + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    os.replace(ruta + ".tmp", ruta)
+
+
+def cmd_preparar(a):
+    r = subprocess.run([sys.executable, os.path.join(AQUI, "video3d.py"), "preparar", a.slug, "--tema", a.tema,
+                        "--musica-tema", a.musica_tema, "--duracion", str(a.duracion)] + (["--de-cero"] if a.de_cero else []))
+    if r.returncode:
+        return r.returncode
+    d = os.path.join(RAIZ, "sesiones", "video3d-" + a.slug)
+    st = leer(os.path.join(d, ESTADO), {})
+    st.update({"modo": "reconstruccion", "slug": a.slug, "tema": a.tema})
+    escribir(os.path.join(d, ESTADO), st)
+    print("TRABAJO %s · modo reconstruccion (tomas.json: referencias/flujo-reconstruccion.md)" % rel(d))
+    return 0
+
+
+def cmd_guion(a):
+    """RC0–RC9 sobre tomas.json y, si pasa, locucion.json (lo que la voz va a decir)."""
+    T, d = cargar(a.trabajo)
+    F, A = revisar(T, ids_hechos(d))
+    F2, A2 = revisar_voz(T)
+    F, A = F + F2, A + A2
+    for x in A:
+        print("AVISO " + x)
+    for x in F:
+        print("FALLA " + x)
+    if F:
+        print("guion: %d fallas" % len(F))
+        return 1
+    st = leer(os.path.join(d, "video3d.json"), {})
+    loc = locucion(T, st)
+    escribir(os.path.join(d, "locucion.json"), loc)
+    print("guion: 0 fallas → %s · %d oraciones · %d caracteres (≈ %d créditos) · ≈ %.0f s de voz" % (
+        rel(os.path.join(d, "locucion.json")), loc["n_escenas"], loc["caracteres"], loc["caracteres"], loc["estimado_s"]))
+    return 0
+
+
+def _dur(ruta):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", ruta], capture_output=True, text=True)
+    return float(r.stdout.strip())
+
+
+def cmd_tiempos(a):
+    """La voz manda: cada oración dura lo que su voz (atempo 1.1) más el aire, y sus tomas se reparten ese tiempo en la
+    proporción que traían; escribe la `dur` de cada toma, voz.wav (de corrido) y tiempos.json (las palabras)."""
+    T, d = cargar(a.trabajo)
+    loc = leer(os.path.join(d, "locucion.json"))
+    if not loc:
+        return falla("falta locucion.json (reconstruccion.py guion %s --check)" % rel(d))
+    audio = os.path.join(d, "audio")
+    fps = T.get("fps", FPS)
+    tomas = {t["id"]: t for t in T["tomas"]}
+    piezas, palabras, escenas, t = [], [], [], 0.0
+    for e in loc["escenas"]:
+        mp3, pal = os.path.join(audio, "voz_%d.mp3" % e["n"]), os.path.join(audio, "palabras_%d.json" % e["n"])
+        if not (os.path.exists(mp3) and os.path.exists(pal)):
+            return falla("falta la voz de la oración %d (video3d.py descargar|voz-falsa %s)" % (e["n"], rel(d)))
+        wav = os.path.join(audio, "rc_%d.wav" % e["n"])
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-filter:a", "atempo=%s" % VELOCIDAD, "-ar", "48000", "-ac", "1", wav], check=True)
+        dur = _dur(wav)
+        ultima = e is loc["escenas"][-1]
+        largo = dur + (COLA_CIERRE if ultima else HUECO)
+        for w in leer(pal):
+            palabras.append({"text": w["text"], "start": round(t + w["start"] / VELOCIDAD, 3), "end": round(t + w["end"] / VELOCIDAD, 3), "n": e["n"]})
+        piezas.append((wav, largo))
+        escenas.append({"n": e["n"], "ini": round(t, 3), "voz_fin": round(t + dur, 3), "fin": round(t + largo, 3)})
+        # las tomas de la oración: en cuadros enteros, en la proporción del guion
+        ids = e["tomas"]
+        pesos = [tomas[i].setdefault("dur_guion", tomas[i].get("dur", 2.5)) for i in ids]
+        total_c = int(round((t + largo) * fps)) - int(round(t * fps))
+        resto = total_c
+        for k, i in enumerate(ids):
+            c = resto if k == len(ids) - 1 else int(round(total_c * pesos[k] / sum(pesos)))
+            tomas[i]["dur"] = round(c / fps, 4)
+            resto -= c
+        t += largo
+    T["cola"] = COLA_CIERRE
+    # voz de corrido: cada oración seguida de su silencio
+    lista = os.path.join(audio, "rc_lista.txt")
+    with open(lista, "w") as f:
+        for k, (wav, largo) in enumerate(piezas):
+            sil = os.path.join(audio, "rc_sil_%d.wav" % k)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t",
+                            "%.3f" % max(0.01, largo - _dur(wav)), sil], check=True)
+            f.write("file '%s'\nfile '%s'\n" % (wav, sil))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lista, "-c", "pcm_s16le", os.path.join(d, "voz.wav")], check=True)
+    escribir(ruta_tomas(d), T)
+    escribir(os.path.join(d, "tiempos.json"), {"total": round(t, 3), "escenas": escenas, "palabras": palabras})
+    F, _ = revisar(T, ids_hechos(d))
+    for x in F:
+        print("FALLA " + x)
+    print("tiempos: %.1f s · %d palabras · %d tomas%s" % (t, len(palabras), len(T["tomas"]), "" if not F else
+          " · %d fallas (una toma fuera de 1.5–4 s: parte la oración en más tomas o júntalas)" % len(F)))
+    return 1 if F else 0
+
+
+# ------------------------------------------------------------------ la capa de texto
+FORMATOS = {"9x16": (1080, 1920), "4x5": (1080, 1350)}
+RECORTE_45 = (1920 - 1350) // 2      # el 4:5 es el centro del 9:16 (la placa se dibuja una vez)
+BARRA = {"9x16": (85, 200, 910, 8), "4x5": (85, 60, 910, 8)}
+
+
+def _norm(w):
+    return re.sub(r"[^\wáéíóúñü0-9]", "", w.lower())
+
+
+def piezas_capa(T, tiempos):
+    """Lo que dibuja la capa: titulares por toma, los estados del subtítulo palabra por palabra (RC10, clave en acento),
+    el «Sígueme» a la mitad (V25) y la tarjeta final. → (piezas, ventanas) en segundos."""
+    tomas, t0 = T["tomas"], 0.0
+    vent = []
+    for t in tomas:
+        vent.append((t0, t0 + t["dur"]))
+        t0 += t["dur"]
+    total = t0
+    piezas = []
+    for t, (ini, fin) in zip(tomas, vent):
+        if t.get("titulo"):
+            piezas.append({"tipo": "titulo", "texto": t["titulo"], "ini": ini, "fin": fin, "id": "tit_" + t["id"]})
+    claves = {}
+    for t in tomas:
+        claves[t["id"]] = {_norm(w) for m in re.findall(r"\*(.+?)\*", t.get("sub") or "") for w in m.split()}
+    subs = []
+    if tiempos:
+        ws = tiempos["palabras"]
+        for t, (ini, fin) in zip(tomas, vent):
+            mias = [w for w in ws if ini - 1e-3 <= w["start"] < fin - 1e-3]
+            for c in range(0, len(mias), SUB_MAX):
+                trozo = mias[c:c + SUB_MAX]
+                fin_trozo = mias[c + SUB_MAX]["start"] if c + SUB_MAX < len(mias) else (fin if t is not tomas[-1] else trozo[-1]["end"] + 0.4)
+                for j, w in enumerate(trozo):
+                    hasta = trozo[j + 1]["start"] if j + 1 < len(trozo) else fin_trozo
+                    subs.append({"ini": w["start"], "fin": hasta, "palabras": [
+                        {"t": x["text"], "dicha": k <= j, "clave": _norm(x["text"]) in claves[t["id"]]} for k, x in enumerate(trozo)]})
+    else:
+        for t, (ini, fin) in zip(tomas, vent):
+            if t.get("sub"):
+                texto = re.sub(r"\*", "", t["sub"])
+                subs.append({"ini": ini, "fin": fin, "palabras": [{"t": w, "dicha": True, "clave": _norm(w) in claves[t["id"]]} for w in texto.split()]})
+    for k, s in enumerate(subs):
+        s.update(tipo="sub", id="sub_%04d" % k)
+        piezas.append(s)
+    medio = total * 0.5
+    piezas.append({"tipo": "chip", "id": "chip", "ini": medio, "fin": min(total, medio + 2.5)})
+    cola = T.get("cola") or 0
+    piezas.append({"tipo": "cierre", "id": "cierre", "ini": max(0, total - (cola or 2.0)), "fin": total})
+    return piezas, total
+
+
 def cmd_capas(a):
     T, d = cargar(a.trabajo)
-    r = subprocess.run(["node", CAPAS_JS, ruta_tomas(d), os.path.join(d, "capas")])
-    return r.returncode
+    tiempos = leer(os.path.join(d, "tiempos.json"))
+    st = leer(os.path.join(d, "video3d.json"), {})
+    piezas, total = piezas_capa(T, tiempos)
+    capas = os.path.join(d, "capas")
+    os.makedirs(capas, exist_ok=True)
+    tok = leer(os.path.join(RAIZ, "design", "tokens.json"))
+    pal = T.get("paleta") or st.get("paleta") or "maiz"
+    lote = {"paleta": pal, "handle": tok.get("handle"), "anunciate": ANUNCIATE, "formatos": FORMATOS, "piezas": piezas}
+    escribir(os.path.join(capas, "lote.json"), lote)
+    r = subprocess.run(["node", CAPAS_JS, os.path.join(capas, "lote.json"), capas])
+    if r.returncode:
+        return falla("reconstruccion_capas.js")
+    # el subtítulo de corrido: un video con transparencia por formato (cada estado, su duración)
+    for fmt in FORMATOS:
+        lista = os.path.join(capas, "subs_%s.txt" % fmt)
+        vacio = os.path.join(capas, "vacio_%s.png" % fmt)
+        with open(lista, "w") as f:
+            t = 0.0
+            for p in [p for p in piezas if p["tipo"] == "sub"] + [{"ini": total, "fin": total, "id": None}]:
+                if p["ini"] > t + 1e-3:
+                    f.write("file '%s'\nduration %.3f\n" % (vacio, p["ini"] - t))
+                if p["id"]:
+                    f.write("file '%s'\nduration %.3f\n" % (os.path.join(capas, "%s_%s.png" % (p["id"], fmt)), p["fin"] - p["ini"]))
+                t = max(t, p["fin"])
+            f.write("file '%s'\n" % vacio)
+        r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lista, "-vf",
+                            "fps=%d,format=rgba" % T.get("fps", FPS), "-c:v", "qtrle", os.path.join(capas, "subs_%s.mov" % fmt)])
+        if r.returncode:
+            return falla("ffmpeg (subtítulos %s)" % fmt)
+    print("capas: %d piezas · %.1f s → %s" % (len(piezas), total, rel(capas)))
+    return 0
 
 
 def cmd_montar(a):
@@ -588,34 +904,180 @@ def cmd_montar(a):
     if not os.path.exists(os.path.join(rend, "f_0001.png")):
         return falla("falta la placa (reconstruccion.py render %s)" % rel(d))
     capas = os.path.join(d, "capas")
+    lote = leer(os.path.join(capas, "lote.json"))
+    if not lote:
+        return falla("faltan las capas (reconstruccion.py capas %s)" % rel(d))
     out = os.path.join(d, "salida")
     os.makedirs(out, exist_ok=True)
     fps = T.get("fps", FPS)
-    voz = os.path.join(d, "voz.mp3")
-    for fmt, recorte in (("9x16", None), ("4x5", "crop=1080:1350:0:285")):
-        ins = ["-framerate", str(fps), "-i", os.path.join(rend, "f_%04d.png")]
-        fil, ult, k = [], "[0:v]" if not recorte else "[base]", 1
-        if recorte:
-            fil.append("[0:v]%s[base]" % recorte)
-        for tid, f0, f1 in cuadros(T):
-            capa = os.path.join(capas, "%s_%s.png" % (tid, fmt))
-            if not os.path.exists(capa):
-                continue
-            ins += ["-i", capa]
-            fil.append("%s[%d:v]overlay=enable='between(n,%d,%d)'[v%d]" % (ult, k, f0 - 1, f1 - 1, k))
-            ult, k = "[v%d]" % k, k + 1
+    total = sum(t["dur"] for t in T["tomas"])
+    st = leer(os.path.join(d, "video3d.json"), {})
+    tok = leer(os.path.join(RAIZ, "design", "tokens.json"))
+    acento = tok["noche"]["paletas"][lote["paleta"]]["acento"].lstrip("#")
+    texto = tok["noche"]["texto"].lstrip("#")
+    voz = os.path.join(d, "voz.wav")
+    musica = None
+    if st.get("musica"):
+        cat = leer(os.path.join(RAIZ, "design", "musica", "catalogo.json"))
+        m = next((x for x in cat["pistas"] if x["id"] == st["musica"]), None)
+        musica = os.path.join(RAIZ, "design", "musica", m["archivo"]) if m else None
+    import video as VD
+    for fmt in FORMATOS:
+        ins = ["-framerate", str(fps), "-i", os.path.join(rend, "f_%04d.png"), "-i", os.path.join(capas, "subs_%s.mov" % fmt)]
+        fil = ["[0:v]scale=1080:1920:flags=lanczos%s[b0]" % ("" if fmt == "9x16" else ",crop=1080:1350:0:%d" % RECORTE_45),
+               "[b0][1:v]overlay=0:0[b1]"]   # la placa de prueba (--escala) sube a 1080×1920
+        ult, k = "[b1]", 2
+        for p in lote["piezas"]:
+            if p["tipo"] in ("titulo", "chip", "cierre"):
+                ins += ["-i", os.path.join(capas, "%s_%s.png" % (p["id"], fmt))]
+                fil.append("%s[%d:v]overlay=0:0:enable='between(t,%.3f,%.3f)'[b%d]" % (ult, k, p["ini"], p["fin"] - 1e-3, k))
+                ult, k = "[b%d]" % k, k + 1
+        bx, by, bw, bh = BARRA[fmt]
+        fil.append("color=c=0x%s@0.25:s=%dx%d:d=%.3f:r=%d[pista];color=c=0x%s:s=%dx%d:d=%.3f:r=%d[barra];"
+                   "[pista][barra]overlay=x='-%d+%d*t/%.3f':y=0[prog];%s[prog]overlay=%d:%d,format=yuv420p[out]"
+                   % (texto, bw, bh, total, fps, acento, bw, bh, total, fps, bw, bw, total, ult, bx, by))
         audio = []
         if os.path.exists(voz):
             ins += ["-i", voz]
-            audio = ["-map", "%d:a" % k, "-c:a", "aac", "-b:a", "192k", "-shortest"]
-        fil.append("%sformat=yuv420p[out]" % ult)
+            kv = k
+            k += 1
+            if musica and os.path.exists(musica):
+                ins += ["-stream_loop", "-1", "-i", musica]
+                fil.append("[%d:a]asplit=2[v][key];[%d:a]atrim=0:%.3f,volume=%s,afade=t=out:st=%.3f:d=3[m0];"
+                           "[m0][key]sidechaincompress=%s[m];[v][m]amix=inputs=2:duration=first:normalize=0[a]"
+                           % (kv, k, total, VD.MUSICA_VOLUMEN, max(0, total - 3), VD.DUCK))
+                audio = ["-map", "[a]"]
+            else:
+                audio = ["-map", "%d:a" % kv]
+            audio += ["-c:a", "aac", "-b:a", "192k"]
         dest = os.path.join(out, "video_%s.mp4" % fmt)
         r = subprocess.run(["ffmpeg", "-v", "error", "-y"] + ins + ["-filter_complex", ";".join(fil), "-map", "[out]"] + audio +
-                           ["-c:v", "libx264", "-crf", "18", "-preset", "slow", "-r", str(fps), dest])
+                           ["-t", "%.3f" % total, "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-r", str(fps), dest])
         if r.returncode:
             return falla("ffmpeg (%s)" % fmt)
-        print("montado:", rel(dest))
+        print("montado: %s (%.1f s)" % (rel(dest), total))
     return 0
+
+
+def cmd_producir(a):
+    """De la voz al video: tiempos (si hay voz) → render → capas → montar; se detiene en el primero que falla."""
+    d = os.path.dirname(ruta_tomas(os.path.abspath(a.trabajo)))
+    pasos = []
+    if os.path.exists(os.path.join(d, "audio", "voz_1.mp3")) and not a.sin_tiempos:
+        pasos.append(("tiempos", cmd_tiempos, argparse.Namespace(trabajo=d)))
+    if not a.sin_render:
+        pasos.append(("render", cmd_render, argparse.Namespace(trabajo=d, prueba=False, escala=a.escala, solo=None, blend=False)))
+    pasos += [("capas", cmd_capas, argparse.Namespace(trabajo=d)), ("montar", cmd_montar, argparse.Namespace(trabajo=d))]
+    for nombre, fn, ns in pasos:
+        print("== %s" % nombre)
+        rc = fn(ns)
+        if rc:
+            return rc
+    return 0
+
+
+# ------------------------------------------------------------------ la entrega
+PLATAFORMAS = (("tiktok", "TikTok"), ("instagram", "Instagram Reels (y feed con video_4x5.mp4)"), ("facebook", "Facebook"),
+               ("youtube", "YouTube Shorts"))
+
+
+def _srt_t(x):
+    h, r = divmod(max(0.0, x), 3600)
+    m, s_ = divmod(r, 60)
+    return "%02d:%02d:%02d,%03d" % (h, m, int(s_), int(round((s_ - int(s_)) * 1000)) % 1000)
+
+
+def caption_md(T, st, dur):
+    """caption.md: el título, la palabra clave y un bloque por app; el crédito CC-BY antes de los hashtags y nada
+    después de ellos (V5h). → (texto, faltas)."""
+    c = T.get("caption") or {}
+    faltas = [k for k in ("titulo", "tiktok", "instagram", "facebook", "hashtags") if not c.get(k)]
+    if faltas:
+        return None, ["caption sin %s (tomas.json → caption)" % ", ".join(faltas)]
+    creditos = sorted({CREDITOS[p] for e in (T.get("elenco") or {}).values() if e.get("tipo") == "encapuchado"
+                       for p in ("elvs_hooded_sweat_jacket1",)})
+    tags = " ".join(c["hashtags"])
+    L = ["# Texto para publicar", "", "Título (máximo 60 caracteres, en YouTube con #Shorts):", "```", c["titulo"], "```"]
+    if c.get("clave"):
+        L += ["Palabra clave (que no falte al teclear): **%s**" % c["clave"]]
+    L += ["", "Un video para las cuatro apps: **video.mp4** (9:16, %.0f s). Para el feed: **video_4x5.mp4**. Miniatura: "
+          "portada.png. Reconstrucción en 3D: las personas no se parecen a nadie real." % dur, ""]
+    for k, nombre in PLATAFORMAS:
+        texto = c.get(k) or c["tiktok"]
+        cuerpo = texto.strip() + ("\n\n" + "\n".join(creditos) if creditos else "")
+        L += ["## " + nombre, "```", cuerpo, "", tags + (" #Shorts" if k == "youtube" else ""), "```", ""]
+    return "\n".join(L), []
+
+
+def cmd_entregar(a):
+    T, d = cargar(a.trabajo)
+    st = leer(os.path.join(d, "video3d.json"), {})
+    sal = os.path.join(d, "salida")
+    tiempos = leer(os.path.join(d, "tiempos.json"))
+    faltas = [f for f in ("video_9x16.mp4", "video_4x5.mp4") if not os.path.exists(os.path.join(sal, f))]
+    if faltas or not tiempos:
+        return falla("faltan %s (reconstruccion.py producir %s)" % (", ".join(faltas + ([] if tiempos else ["tiempos.json"])), rel(d)))
+    F, _ = revisar(T, ids_hechos(d))
+    F2, _ = revisar_voz(T)
+    dur = sum(t["dur"] for t in T["tomas"])
+    cap, F3 = caption_md(T, st, dur)
+    F += F2 + F3
+    slug = st.get("slug") or os.path.basename(d).replace("video3d-", "")
+    destino = os.path.join(RAIZ, "videos3d", "%s-%s" % (st.get("fecha") or time.strftime("%Y-%m-%d"), slug))
+    os.makedirs(destino, exist_ok=True)
+    shutil.copyfile(os.path.join(sal, "video_9x16.mp4"), os.path.join(destino, "video.mp4"))
+    shutil.copyfile(os.path.join(sal, "video_4x5.mp4"), os.path.join(destino, "video_4x5.mp4"))
+    medio = T["tomas"][0]["dur"] * 0.6
+    for fmt, f in (("video_9x16.mp4", "portada.png"), ("video_4x5.mp4", "portada_4x5.png")):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "%.2f" % medio, "-i", os.path.join(sal, fmt), "-frames:v", "1",
+                        os.path.join(destino, f)], check=False)
+    piezas, _ = piezas_capa(T, tiempos)
+    trozos, vistos = [], set()
+    for p in piezas:   # un bloque de subtítulo por trozo (el último estado de cada trozo tiene todas sus palabras)
+        if p["tipo"] == "sub":
+            clave = tuple(w["t"] for w in p["palabras"])
+            if trozos and trozos[-1][2] == clave:
+                trozos[-1][1] = p["fin"]
+            else:
+                trozos.append([p["ini"], p["fin"], clave])
+    with open(os.path.join(destino, "subtitulos.srt"), "w", encoding="utf-8") as f:
+        for k, (i, fi, ws) in enumerate(trozos, 1):
+            f.write("%d\n%s --> %s\n%s\n\n" % (k, _srt_t(i), _srt_t(fi), " ".join(ws)))
+    if cap:
+        with open(os.path.join(destino, "caption.md"), "w", encoding="utf-8") as f:
+            f.write(cap + "\n")
+    # las fuentes: cada hecho que respalda una toma, con su medio y su enlace
+    import glob
+    hechos = {}
+    for fv in sorted(glob.glob(os.path.join(d, "verificacion_*.json"))):
+        for h in (leer(fv) or {}).get("hechos") or []:
+            hechos[h["id"]] = h
+    usados = []
+    for t in T["tomas"]:
+        for h in t.get("respaldo") or []:
+            if h not in usados:
+                usados.append(h)
+    with open(os.path.join(destino, "fuentes.md"), "w", encoding="utf-8") as f:
+        f.write("# Fuentes de la reconstrucción\n\nCada toma dibuja solo hechos publicables del expediente verificado.\n\n")
+        for h in usados:
+            x = hechos.get(h) or {}
+            fu = "; ".join("%s %s" % (y.get("medio", ""), y.get("url", "")) for y in x.get("fuentes") or [])
+            f.write("- **%s** (%s) %s — %s\n" % (h, x.get("estado", "s/e"), x.get("texto", ""), fu or "sin fuente en el TRABAJO"))
+        f.write("\nActivos 3D: personas MakeHuman (CC0, MPFB), animaciones de Quaternius (CC0), muebles y texturas de Poly Haven (CC0)%s.\n"
+                % ("; " + "; ".join(sorted({CREDITOS["elvs_hooded_sweat_jacket1"]})) if any(e.get("tipo") == "encapuchado" for e in T["elenco"].values()) else ""))
+    gs = grupos(T["tomas"])
+    escribir(os.path.join(destino, "guion.json"), {
+        "tipo": "reconstruccion", "modo": "reconstruccion", "slug": slug, "tema": st.get("tema"), "fecha": st.get("fecha"),
+        "paleta": T.get("paleta") or st.get("paleta"), "musica": st.get("musica"), "duracion_s": round(dur, 2),
+        "gancho": dict(T.get("gancho") or {}, texto=voz_de(T["tomas"][gs[0][0]])),
+        "cierre": dict(texto=voz_de(T["tomas"][gs[-1][0]])), "tomas": len(T["tomas"]), "oraciones": len(gs),
+        "creditos_voz": (leer(os.path.join(d, "audio", "creditos.json")) or {}).get("total")})
+    shutil.copyfile(ruta_tomas(d), os.path.join(destino, "tomas.json"))
+    shutil.copyfile(os.path.join(d, "tiempos.json"), os.path.join(destino, "tiempos.json"))
+    for x in F:
+        print("FALLA " + x)
+    print("entregado: %s · %.1f s · %s" % (rel(destino), dur, "listo" if not F else "incompleto (%d fallas)" % len(F)))
+    return 1 if F else 0
 
 
 def main():
@@ -635,12 +1097,33 @@ def main():
     s.add_argument("--escala", type=int, default=100)
     s.add_argument("--solo", help="ids de toma separados por coma (con --prueba)")
     s.add_argument("--blend", action="store_true", help="guarda TRABAJO/escena.blend")
-    s = sub.add_parser("capas", help="la capa de texto por toma (9:16 y 4:5)")
+    s = sub.add_parser("preparar", help="el TRABAJO (sesiones/video3d-<slug>/, como /video-3d) en modo reconstruccion")
+    s.add_argument("slug")
+    s.add_argument("--tema", required=True)
+    s.add_argument("--musica-tema", dest="musica_tema", required=True, help="el tema de la música (crimen, justicia, desastre…)")
+    s.add_argument("--duracion", type=int, default=75)
+    s.add_argument("--de-cero", dest="de_cero", action="store_true")
+    s = sub.add_parser("digesto", help="lo que el director necesita: hechos publicables, sets, elenco, acciones, cámara y reglas")
     s.add_argument("trabajo")
-    s = sub.add_parser("montar", help="placa + capas (+ voz) → TRABAJO/salida/")
+    s = sub.add_parser("guion", help="RC0–RC9 sobre tomas.json y, si pasa, locucion.json para la voz")
     s.add_argument("trabajo")
+    s.add_argument("--check", action="store_true")
+    s = sub.add_parser("tiempos", help="la voz manda: dur de cada toma, voz.wav y tiempos.json")
+    s.add_argument("trabajo")
+    s = sub.add_parser("capas", help="titulares, subtítulo palabra por palabra, «Sígueme» y la tarjeta final (9:16 y 4:5)")
+    s.add_argument("trabajo")
+    s = sub.add_parser("montar", help="placa + capas + barra + voz y música → TRABAJO/salida/")
+    s.add_argument("trabajo")
+    s = sub.add_parser("entregar", help="videos3d/<fecha>-<slug>/: video, 4:5, portada, caption, subtítulos, fuentes, guion de entrega")
+    s.add_argument("trabajo")
+    s = sub.add_parser("producir", help="tiempos → render → capas → montar")
+    s.add_argument("trabajo")
+    s.add_argument("--escala", type=int, default=100)
+    s.add_argument("--sin-render", dest="sin_render", action="store_true", help="usa la placa que ya está en render/")
+    s.add_argument("--sin-tiempos", dest="sin_tiempos", action="store_true")
     a = ap.parse_args()
-    return {"activos": cmd_activos, "tomas": cmd_tomas, "render": cmd_render, "capas": cmd_capas, "montar": cmd_montar}[a.cmd](a)
+    return {"activos": cmd_activos, "tomas": cmd_tomas, "render": cmd_render, "capas": cmd_capas, "montar": cmd_montar,
+            "preparar": cmd_preparar, "guion": cmd_guion, "digesto": cmd_digesto, "entregar": cmd_entregar, "tiempos": cmd_tiempos, "producir": cmd_producir}[a.cmd](a)
 
 
 if __name__ == "__main__":
