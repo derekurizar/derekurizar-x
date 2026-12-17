@@ -55,7 +55,11 @@ def main():
     orig, mundo = {}, {}
     for k, (sid, s) in enumerate(T["sets"].items()):
         orig[sid] = k * 100.0
+        antes = set(bpy.data.objects)
         mundo[sid] = ST.SETS[s["tipo"]](orig[sid], s.get("params") or {}, S[s["tipo"]])
+        mundo[sid]["objetos"] = [o for o in bpy.data.objects if o not in antes]
+        mundo[sid]["luz"] = (s.get("params") or {}).get("luz") or S[s["tipo"]].get("luz", "noche")
+    tramos_set = {sid: [] for sid in T["sets"]}
 
     # el elenco: solo quien actúa
     usados = []
@@ -87,14 +91,18 @@ def main():
             H.rotulo(gente[q][0], e["rotulo"])
 
     vis = {q: [] for q in gente}
+    sentado = {q: [] for q in gente}   # tramos en que va dentro de un vehículo: sin piernas ni zapatos (no se ven)
     for t, (tid, f0, f1) in zip(T["tomas"], tramos):
         s = T["sets"][t["set"]]
         ficha, ox = S[s["tipo"]], orig[t["set"]]
+        tramos_set[t["set"]].append((f0, f1))
+        E.luz_cielo(f0, f1, t.get("luz") or mundo[t["set"]]["luz"])
         for ac in t.get("actores") or []:
             p0, p1, _ = R.recorrido(ficha, ac)
             ini = f0 + int(round(float(ac.get("desde", 0)) * fps))
             mira = R.punto(ficha, ac["mira"]) if ac.get("mira") is not None else None
-            fuente = E.fuente(R.ACCIONES[ac["accion"]], ini, f1, (ox + p0[0], p0[1], 0), (ox + p1[0], p1[1], 0),
+            z0, z1 = R.piso(ficha, ac.get("de")), R.piso(ficha, ac.get("a", ac.get("de")))
+            fuente = E.fuente(R.ACCIONES[ac["accion"]], ini, f1, (ox + p0[0], p0[1], z0), (ox + p1[0], p1[1], z1),
                               velocidad=ac.get("velocidad", 1.0), mira=(ox + mira[0], mira[1]) if mira else None)
             RT.hornear(fuente, gente[ac["quien"]][0], ini, f1)
             vis[ac["quien"]].append((ini, f1))
@@ -117,6 +125,7 @@ def main():
                 fu.parent = car["raiz"]
                 RT.hornear(fu, gente[q][0], f0, f1)
                 vis[q].append((f0, f1))
+                sentado[q].append((f0, f1))
             imp = v.get("impactos")
             if imp:
                 V.impactos(car, f0 + int(round(float(imp.get("en", 0)) * fps)), imp.get("lado", "izq"))
@@ -135,13 +144,19 @@ def main():
         mueve = lambda v: (v[0] + ox, v[1], v[2])  # noqa: E731
         E.camara("cam_" + tid, f0, f1, mueve(c["de"]), mueve(c["a"]), mueve(c["mira_de"]), mueve(c["mira_a"]),
                  lente=c["lente"], apertura=c["f"])
+    if len(T["sets"]) > 1:   # cada set solo en sus tomas: ni sus luces ni sus edificios se cuelan en otro
+        for sid, m in mundo.items():
+            for o in m["objetos"]:
+                if o.type in ("MESH", "LIGHT", "FONT", "CURVE") and o.location.z > -400:
+                    E.solo_en(o, tramos_set[sid] or [(10 ** 6, 10 ** 6)])
     for q, car in carros.items():   # cada vehículo, solo en sus tomas (con sus faros y sus marcas)
         for o in car["raiz"].children_recursive:
             if o.type in ("MESH", "LIGHT", "FONT") and not o.get("marca") and not o.name.startswith("veh_%s_corte" % q):
                 E.solo_en(o, vis_v[q])   # las marcas de impacto ya traen su visibilidad (desde su cuadro)
     for q, (rig, cuerpo, objs) in gente.items():
         for o in objs:
-            E.solo_en(o, vis[q])
+            abajo = any(k in o.name.lower() for k in ("pants", "shoes", "boots", "pantal"))
+            E.solo_en(o, [t for t in vis[q] if t not in sentado[q]] if abajo else vis[q])
         for o in bpy.data.objects:
             if o.type == "FONT" and o.parent is rig:
                 E.solo_en(o, vis[q])

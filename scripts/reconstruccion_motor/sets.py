@@ -296,4 +296,191 @@ def bulevar_noche(ox, params, ficha):
     return {"props": {p: _p(ficha, p, ox) for p in ficha["props"]}, "eventos": {}}
 
 
-SETS = {"calle_noche": calle_noche, "pared_reloj": pared_reloj, "sala": sala, "bulevar_noche": bulevar_noche}
+def _vidrio_claro():
+    """Vidrio de fachada: deja ver lo que hay detrás y refleja un poco."""
+    def hacer():
+        m = E.mat_liso("vidrio_claro", (0.08, 0.1, 0.11), 0.03)
+        bs = m.node_tree.nodes["Principled BSDF"]
+        bs.inputs["Alpha"].default_value = 0.14
+        for attr, val in (("surface_render_method", "BLENDED"), ("blend_method", "BLEND")):
+            try:
+                setattr(m, attr, val)
+                break
+            except (AttributeError, TypeError):
+                pass
+        return m
+    return _mat("vidrio_claro", hacer)
+
+
+def _texto(nombre, cuerpo, loc, rot, tam, mat, extruir=0.02):
+    bpy.ops.object.text_add(location=loc, rotation=rot)
+    o = bpy.context.object
+    o.name = nombre
+    o.data.body, o.data.size, o.data.align_x = cuerpo, tam, "CENTER"
+    o.data.extrude = extruir
+    o.data.materials.append(mat)
+    return o
+
+
+def _ventanas_fachada(pref, x0, x1, y, z0, z1, paso_x, paso_z, cara, semilla=0):
+    """Una cuadrícula de ventanas en una fachada que mira a `cara` (+1 = +y, -1 = -y), unas prendidas y otras no."""
+    ventana = _mat("ventana", lambda: E.mat_liso("ventana", (0.05, 0.04, 0.02), 0.3, emision=(1.0, 0.62, 0.28), fuerza=6))
+    apagada = _mat("ventana_off", lambda: E.mat_liso("ventana_off", (0.02, 0.025, 0.035), 0.1))
+    i = 0
+    z = z0
+    while z <= z1:
+        x = x0
+        while x <= x1:
+            prendida = (i * 7 + semilla) % 5 in (0, 3)
+            E.caja("%s_%d" % (pref, i), (x, y + cara * 0.06, z), (paso_x * 0.62, 0.1, paso_z * 0.5), ventana if prendida else apagada)
+            i += 1
+            x += paso_x
+        z += paso_z
+
+
+# ------------------------------------------------------------------ la entrada de un hotel de la ciudad, de noche
+def hotel_noche(ox, params, ficha):
+    """La entrada de un hotel de la ciudad de noche: la torre con sus ventanas, el lobby iluminado detrás del vidrio,
+    la marquesina con focos sobre la entrada de carros, jardineras, y enfrente la calle con su acera (donde alguien
+    puede esperar). Sin nombre ni marca: el letrero dice solo HOTEL. La fachada mira a -Y."""
+    calida = (1.0, 0.78, 0.5)
+    sodio = (1.0, 0.6, 0.28)
+    muro = _mat("muro_claro", lambda: E.mat_liso("muro_claro", (0.42, 0.4, 0.36), 0.85))
+    marmol = _mat("marmol", lambda: E.mat_liso("marmol", (0.62, 0.58, 0.52), 0.18))
+    metal = _mat("metal_oscuro", lambda: E.mat_liso("metal_oscuro", (0.05, 0.05, 0.055), 0.35, metal=0.8))
+    blanco = _mat("losa_blanca", lambda: E.mat_liso("losa_blanca", (0.7, 0.68, 0.64), 0.6))
+    linea = _mat("linea", lambda: E.mat_liso("linea", (0.75, 0.74, 0.7), 0.6))
+    foco = _mat("foco", lambda: E.mat_liso("foco", (1, 0.9, 0.7), 0.3, emision=calida, fuerza=25))
+    lampara = _mat("lampara_sodio", lambda: E.mat_liso("lampara_sodio", (1, 0.7, 0.4), 0.3, emision=sodio, fuerza=40))
+    madera_osc = _mat("madera_oscura", lambda: E.mat_pbr("madera_oscura", "wood_floor", 2, tinte=(0.35, 0.22, 0.14)))
+    # el piso: la calle de enfrente (y < -10), la acera y la entrada de carros hasta la fachada
+    E.caja("calle_hotel", (ox, -17, -0.05), (64, 14, 0.1), asfalto())
+    for x in range(-30, 31, 8):
+        E.caja("trazo_hotel_%d" % x, (ox + x, -17, 0.005), (3.0, 0.12, 0.01), linea)
+    E.caja("acera_hotel", (ox, -8.5, 0.08), (64, 3, 0.16), concreto())
+    E.caja("acera_enfrente", (ox, -25.5, 0.08), (64, 3, 0.16), concreto())
+    E.caja("entrada_carros", (ox, 2.5, -0.04), (34, 19, 0.1), asfalto())
+    E.caja("banqueta_puerta", (ox, 10.9, 0.06), (20, 2.2, 0.12), marmol)
+    # la torre sobre el podio: el podio (z < 5) es el lobby con su vidrio; la torre, de 5 a 34 m
+    E.caja("torre", (ox, 22, 19.5), (30, 20, 29), muro)
+    _ventanas_fachada("vh", ox - 13.5, ox + 13.5, 12.0, 7.0, 32.0, 2.7, 3.2, -1, semilla=1)
+    for s in (-1, 1):
+        E.caja("podio%d" % s, (ox + s * 12.5, 17, 2.5), (5, 10, 5), muro)
+    # el lobby: piso de mármol, pared del fondo cálida, mostrador, sillones, plantas y luz de techo
+    E.caja("piso_lobby", (ox, 16, 0.01), (20, 8, 0.02), marmol)
+    E.caja("fondo_lobby", (ox, 20, 2.5), (20, 0.2, 5), yeso())
+    E.caja("techo_lobby", (ox, 16, 4.95), (20, 8, 0.1), blanco)
+    E.caja("mostrador", (ox + 5.5, 18.3, 0.55), (4.5, 0.8, 1.1), madera_osc)
+    for k, x in enumerate((-6.0, 0.0, 6.0)):
+        E.luz("AREA", (ox + x, 16, 4.8), 260, calida, tam=2.5, nombre="luz_lobby%d" % k)
+        E.caja("panel_lobby%d" % k, (ox + x, 16, 4.89), (2.2, 2.2, 0.02), foco)
+    for k, (x, r) in enumerate(((-6.5, 0.4), (-4.5, -0.3), (-2.5, 0.1))):
+        _instancia("modern_arm_chair_01", (ox + x, 17.2, 0.02), rot_z=math.pi + r)
+    for x in (-9.0, 9.0):
+        _instancia("potted_plant_04", (ox + x, 19.2, 0.02))
+    # la fachada de vidrio con sus parteluces; la puerta al centro
+    E.caja("vidrio_lobby", (ox, 12, 2.45), (20, 0.04, 4.9), _vidrio_claro())
+    x = -10.0
+    while x <= 10.01:
+        E.caja("parteluz_%g" % x, (ox + x, 12, 2.45), (0.09, 0.14, 4.9), metal)
+        x += 2.5
+    E.caja("dintel_lobby", (ox, 12, 4.95), (20.2, 0.3, 0.12), metal)
+    # la marquesina sobre la entrada de carros, con sus columnas, focos y el letrero
+    E.caja("marquesina", (ox, 7.5, 4.6), (16, 9, 0.4), blanco)
+    for sx in (-7.2, 7.2):
+        for sy in (3.6,):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.22, depth=4.4, location=(ox + sx, sy, 2.2))
+            bpy.context.object.data.materials.append(blanco)
+    for k, (fx, fy) in enumerate((x_, y_) for x_ in (-5.0, 0.0, 5.0) for y_ in (5.0, 9.5)):
+        E.caja("foco_marq%d" % k, (ox + fx, fy, 4.39), (0.5, 0.5, 0.02), foco)
+        E.luz("SPOT", (ox + fx, fy, 4.3), 700, calida, tam=0.2, nombre="foco_marquesina%d" % k)
+    _texto("letrero_hotel", "HOTEL", (ox, 2.98, 4.45), (math.pi / 2, 0, 0), 0.75,
+           _mat("letrero", lambda: E.mat_liso("letrero", (1, 1, 1), 0.4, emision=(1, 0.97, 0.9), fuerza=3)))
+    # jardineras a los lados de la entrada
+    for x in (-12.5, -10.0, 10.0, 12.5):
+        _instancia("planter_box_01", (ox + x, -5.6, 0.0), rot_z=0.0)
+    # postes de la calle (en las dos aceras) y edificios de enfrente
+    for k, x in enumerate((-20, 20)):   # ninguno en x = 0: la cámara de frente al hotel queda libre
+        for s, y in ((1, -9.6), (-1, -24.6)):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.1, depth=7.5, location=(ox + x, y, 3.75))
+            bpy.context.object.data.materials.append(metal)
+            E.caja("lamp_h_%d_%d" % (k, s), (ox + x, y - s * 1.0, 7.4), (0.35, 2.0, 0.12), lampara)
+            E.luz("POINT", (ox + x, y - s * 1.6, 7.1), 4500, sodio, tam=0.4, nombre="sodio_h_%d_%d" % (k, s))
+    for i, x in enumerate(range(-28, 29, 14)):
+        alto = 9.0 if i % 2 else 13.0
+        E.caja("enfrente_%d" % i, (ox + x, -33, alto / 2), (13.4, 12, alto), concreto() if i % 2 else muro)
+        _ventanas_fachada("ve%d" % i, ox + x - 4.5, ox + x + 4.5, -27.0, 2.0, alto - 1.5, 3.0, 3.2, -1 * -1, semilla=i)
+    E.luz("SUN", (ox, 0, 30), 0.3, (0.5, 0.6, 1.0), rot=(math.radians(55), 0, math.radians(-25)), nombre="luna_hotel")
+    return {"props": {p: _p(ficha, p, ox) for p in ficha["props"]}, "eventos": {}}
+
+
+# ------------------------------------------------------------------ una sala de audiencias
+def tribunal(ox, params, ficha):
+    """Una sala de audiencias de día: piso de madera, paredes con lambrín, ventanas altas, el estrado elevado con la
+    mesa de los jueces y su mazo, las mesas de las partes, el banquillo con cinco sillas, la baranda y las bancas del
+    público. Sin escudo, bandera ni nombre. Los jueces miran a -Y, hacia la sala."""
+    madera_osc = _mat("madera_oscura", lambda: E.mat_pbr("madera_oscura", "wood_floor", 2, tinte=(0.35, 0.22, 0.14)))
+    blanco = _mat("losa_blanca", lambda: E.mat_liso("losa_blanca", (0.7, 0.68, 0.64), 0.6))
+    dia = _mat("ventana_dia", lambda: E.mat_liso("ventana_dia", (0.7, 0.8, 0.9), 0.2, emision=(0.75, 0.85, 1.0), fuerza=4))
+    metal = _mat("metal_dorado", lambda: E.mat_liso("metal_dorado", (0.55, 0.42, 0.2), 0.3, metal=0.9))
+    neutra = (1.0, 0.95, 0.86)
+    E.caja("piso_tribunal", (ox, 0, -0.05), (18, 17, 0.1), madera())
+    E.caja("techo_tribunal", (ox, 0, 5.25), (18, 17, 0.1), blanco)
+    for nombre, loc, dim in (("fondo", (0, 8.4, 2.6), (18, 0.2, 5.2)), ("entrada", (0, -8.4, 2.6), (18, 0.2, 5.2)),
+                             ("izq", (-9, 0, 2.6), (0.2, 17, 5.2)), ("der", (9, 0, 2.6), (0.2, 17, 5.2))):
+        E.caja("muro_trib_" + nombre, (ox + loc[0], loc[1], loc[2]), dim, yeso())
+    # el lambrín de madera hasta 1.3 m en las paredes, y el panel alto detrás del estrado
+    for nombre, loc, dim in (("izq", (-8.85, 0, 0.65), (0.1, 16.6, 1.3)), ("der", (8.85, 0, 0.65), (0.1, 16.6, 1.3)),
+                             ("entrada", (0, -8.25, 0.65), (17.6, 0.1, 1.3))):
+        E.caja("lambrin_" + nombre, (ox + loc[0], loc[1], loc[2]), dim, madera_osc)
+    E.caja("panel_estrado", (ox, 8.25, 2.6), (11, 0.1, 5.2), madera_osc)
+    # ventanas altas a la izquierda: la luz del día
+    for k, y in enumerate((-5.0, -1.0, 3.0)):
+        E.caja("ventana_alta%d" % k, (ox - 8.88, y, 3.7), (0.05, 2.2, 1.6), dia)
+        E.luz("AREA", (ox - 8.4, y, 3.7), 220, (0.8, 0.88, 1.0), rot=(0, math.radians(-90), 0), tam=2.0, nombre="dia%d" % k)
+    for k, (x, y) in enumerate((x_, y_) for x_ in (-4.5, 0.0, 4.5) for y_ in (-4.0, 2.0)):
+        E.luz("AREA", (ox + x, y, 5.1), 330, neutra, tam=2.2, nombre="techo_trib%d" % k)
+        E.caja("lampara_trib%d" % k, (ox + x, y, 5.18), (2.0, 0.6, 0.04),
+               _mat("panel_luz", lambda: E.mat_liso("panel_luz", (1, 1, 1), 0.3, emision=neutra, fuerza=8)))
+    # el estrado: tarima, frente de madera, mesa y tres sillas de jueces de cara a la sala
+    E.caja("tarima", (ox, 6.4, 0.3), (11, 3.8, 0.6), madera_osc)
+    E.caja("frente_estrado", (ox, 4.65, 0.68), (9, 0.2, 1.36), madera_osc)   # la mesa a 0.75 m sobre la tarima
+    E.caja("mesa_jueces", (ox, 5.15, 1.36), (9, 1.2, 0.05), madera_osc)
+    for x in (-2.6, 0.0, 2.6):
+        _instancia("dining_chair_02", (ox + x, 6.2, 0.6), rot_z=math.pi)
+    # el mazo sobre la mesa de los jueces
+    mz = ficha["props"]["mazo"]["pos"]
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.075, depth=0.03, location=(ox + mz[0], mz[1], mz[2] - 0.045))
+    bpy.context.object.data.materials.append(madera_osc)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.032, depth=0.13,
+                                        location=(ox + mz[0] - 0.02, mz[1], mz[2] + 0.005), rotation=(0, math.pi / 2, 0))
+    bpy.context.object.data.materials.append(madera_osc)
+    for dx in (-0.075, 0.035):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.034, depth=0.012,
+                                            location=(ox + mz[0] - 0.02 + dx + 0.02, mz[1], mz[2] + 0.005), rotation=(0, math.pi / 2, 0))
+        bpy.context.object.data.materials.append(metal)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.011, depth=0.24,
+                                        location=(ox + mz[0] - 0.02, mz[1] - 0.12, mz[2] + 0.005), rotation=(math.pi / 2, 0, 0))
+    bpy.context.object.data.materials.append(madera_osc)
+    # las mesas de las partes y el banquillo de cinco sillas, de cara al estrado
+    for s in (-1, 1):
+        _instancia("wooden_table_02", (ox + s * 4.0, 1.8, 0.0), rot_z=0.0)
+        for dx in (-0.6, 0.6):
+            _instancia("dining_chair_02", (ox + s * 4.0 + dx, 1.0, 0.0), rot_z=0.0)
+    for x in (-3.0, -1.5, 0.0, 1.5, 3.0):
+        _instancia("dining_chair_02", (ox + x, -0.6, 0.0), rot_z=0.0)
+    # la baranda que separa al público, con paso al centro, y las bancas
+    for s in (-1, 1):
+        E.caja("baranda%d" % s, (ox + s * 5.0, -2.8, 0.95), (7.6, 0.1, 0.08), madera_osc)
+        E.caja("zocalo%d" % s, (ox + s * 5.0, -2.8, 0.06), (7.6, 0.1, 0.12), madera_osc)
+        x = 1.3
+        while x <= 8.75:
+            E.caja("balaustre_%d_%g" % (s, x), (ox + s * x, -2.8, 0.5), (0.05, 0.05, 0.9), madera_osc)
+            x += 0.45
+        for y in (-4.6, -6.6):
+            _instancia("painted_wooden_bench", (ox + s * 4.6, y, 0.0), rot_z=0.0)
+    return {"props": {p: _p(ficha, p, ox) for p in ficha["props"]}, "eventos": {}}
+
+
+SETS = {"calle_noche": calle_noche, "pared_reloj": pared_reloj, "sala": sala, "bulevar_noche": bulevar_noche,
+        "hotel_noche": hotel_noche, "tribunal": tribunal}

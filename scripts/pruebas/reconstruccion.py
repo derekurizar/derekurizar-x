@@ -80,6 +80,23 @@ for nombre, mut, cod in (
     mut(T2)
     ok(any(x.startswith(cod) for x in R.revisar(T2)[0]), "vehículos: %s muerde (%s)" % (nombre, cod))
 
+# los sets del hotel y del tribunal: la cámara de un prop grande lo ve entero y la de quien está en la tarima sube con él
+fichas = R.fichas()
+for nombre in ("hotel_noche", "tribunal"):
+    f = fichas[nombre]
+    ok(f.get("luz") in ("noche", "madrugada", "amanecer", "interior") and f["props"] and f["caja"], "%s: ficha completa" % nombre)
+ft = fichas["tribunal"]
+toma_j = {"id": "tj", "actores": [{"quien": "j", "accion": "sentado", "de": "juez", "mira": "pasillo"}],
+          "camara": {"plano": "medio", "sujeto": "j", "lado": "frente"}}
+cj = R.encuadre(toma_j, ft)
+ok(R.piso(ft, "juez") == 0.6 and cj["mira_de"][2] > 1.8 and cj["de"][2] > 2.0,
+   "el juez en la tarima: la cámara y la mirada suben 0.6 m (%s)" % cj)
+ce = R.encuadre({"id": "te", "camara": {"plano": "general", "sujeto": "estrado", "lado": "frente"}}, ft)
+ok(ce["mira_de"][1] - ce["de"][1] >= ft["props"]["estrado"]["tam"] * R.PROP_LEJOS - 0.01,
+   "un prop grande en general se ve entero (%s)" % ce["de"])
+ok(R.revisar(dict(copy.deepcopy(VEH), vehiculos={"b": {"tipo": "microbus", "color": [0.8, 0.8, 0.8], "rol": "persona"}},
+                  tomas=[VEH["tomas"][0]]))[0] is not None and "microbus" in R.TIPOS_VEHICULO, "el microbús es un tipo")
+
 # RC9: la voz (antes de gastar)
 fv, _ = R.revisar_voz(BASE)
 ok(not fv, "la maqueta pasa RC9 (%s)" % "; ".join(fv))

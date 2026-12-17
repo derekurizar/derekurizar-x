@@ -39,15 +39,67 @@ def render(fps=30, escala=100, muestras=48):
             pass
 
 
+# la luz de cada set: lo que ve la cámara de cielo (horizonte, cenit) y cuánto alumbra el HDRI (los reflejos)
+LUCES = {
+    "noche": dict(horizonte=(0.018, 0.016, 0.022), cenit=(0.0015, 0.0022, 0.007), hdri=0.10),
+    "madrugada": dict(horizonte=(0.05, 0.035, 0.04), cenit=(0.004, 0.006, 0.018), hdri=0.14),
+    "amanecer": dict(horizonte=(0.55, 0.30, 0.16), cenit=(0.05, 0.09, 0.22), hdri=0.55),
+    "interior": dict(horizonte=(0.01, 0.01, 0.01), cenit=(0.01, 0.01, 0.01), hdri=0.18),
+}
+_CIELO = {}
+
+
 def cielo(hdr="modern_buildings_night_2k.hdr", fuerza=0.35):
+    """El mundo: el HDRI alumbra y se refleja, pero la cámara ve un cielo propio (degradado de horizonte a cenit), así
+    no aparecen las torres del HDRI. luz(f0, f1, preset) lo cambia por toma."""
     w = bpy.data.worlds.new("noche")
     esc().world = w
     w.use_nodes = True
     nt = w.node_tree
-    env = nt.nodes.new("ShaderNodeTexEnvironment")
+    N, Lk = nt.nodes, nt.links
+    fondo = N["Background"]
+    env = N.new("ShaderNodeTexEnvironment")
     env.image = bpy.data.images.load(os.path.join(PH, hdr))
-    nt.links.new(env.outputs["Color"], nt.nodes["Background"].inputs["Color"])
-    nt.nodes["Background"].inputs["Strength"].default_value = fuerza
+    Lk.new(env.outputs["Color"], fondo.inputs["Color"])
+    fondo.inputs["Strength"].default_value = fuerza
+    coord = N.new("ShaderNodeTexCoord")
+    sep = N.new("ShaderNodeSeparateXYZ")
+    Lk.new(coord.outputs["Generated"], sep.inputs[0])
+    rampa = N.new("ShaderNodeMapRange")
+    rampa.inputs["From Min"].default_value, rampa.inputs["From Max"].default_value = 0.0, 0.45
+    Lk.new(sep.outputs["Z"], rampa.inputs["Value"])
+    mezcla = N.new("ShaderNodeMix")
+    mezcla.data_type = "RGBA"
+    Lk.new(rampa.outputs["Result"], mezcla.inputs["Factor"])
+    cam_bg = N.new("ShaderNodeBackground")
+    Lk.new(mezcla.outputs["Result"], cam_bg.inputs["Color"])
+    camino = N.new("ShaderNodeLightPath")
+    elige = N.new("ShaderNodeMixShader")
+    Lk.new(camino.outputs["Is Camera Ray"], elige.inputs["Fac"])
+    Lk.new(fondo.outputs["Background"], elige.inputs[1])
+    Lk.new(cam_bg.outputs["Background"], elige.inputs[2])
+    Lk.new(elige.outputs["Shader"], N["World Output"].inputs["Surface"])
+    _CIELO.update(fondo=fondo, mezcla=mezcla)
+    luz_cielo(1, 1, "noche")
+
+
+def luz_cielo(f0, f1, preset):
+    """El cielo y la fuerza del HDRI de una toma (claves constantes en su primer cuadro)."""
+    L = LUCES.get(preset or "noche", LUCES["noche"])
+    m, fondo = _CIELO["mezcla"], _CIELO["fondo"]
+    ent_a = m.inputs[6] if m.inputs[6].type == "RGBA" else m.inputs["A"]
+    ent_b = m.inputs[7] if m.inputs[7].type == "RGBA" else m.inputs["B"]
+    for entrada, color in ((ent_a, L["horizonte"]), (ent_b, L["cenit"])):
+        entrada.default_value = (*color, 1)
+        entrada.keyframe_insert("default_value", frame=f0)
+    fondo.inputs["Strength"].default_value = L["hdri"]
+    fondo.inputs["Strength"].keyframe_insert("default_value", frame=f0)
+    w = esc().world
+    ad = w.node_tree.animation_data
+    if ad and ad.action:
+        for fc in curvas(w.node_tree):
+            for k in fc.keyframe_points:
+                k.interpolation = "CONSTANT"
 
 
 def mat_pbr(nombre, tex, escala_uv=4.0, tinte=None):

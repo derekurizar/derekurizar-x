@@ -58,9 +58,10 @@ PROHIBIDAS = {"disparar": "Pistol_Shoot", "golpear": "Punch_Cross", "golpe": "Pu
 TIPOS_ELENCO = {"encapuchado", "civil", "pnc"}
 ROLES = {"asaltante", "victima", "agente", "testigo", "persona"}
 # vehículos hechos en el motor (reconstruccion_motor/vehiculos.py): sin marca ni logo, solo tipo y color de la fuente
-TIPOS_VEHICULO = {"camioneta", "pickup", "sedan"}
+TIPOS_VEHICULO = {"camioneta", "pickup", "sedan", "microbus"}
 ASIENTOS = ("conductor", "copiloto", "atras_izq", "atras_der")
 PERFILES = ("constante", "frena", "arranca")
+PROP_LEJOS = 0.9   # a un prop que no es detalle, la cámara se pone a 0.9 veces lo que mide (si es más que el plano)
 VEH_LEJOS = 1.6    # a un vehículo la cámara se pone 1.6 veces más lejos que a una persona
 
 # plano → distancia (m), altura de la cámara (m), altura que mira (m), lente (mm), f/
@@ -113,6 +114,14 @@ def punto(ficha, v):
     if isinstance(v, (list, tuple)) and len(v) >= 2 and all(isinstance(c, (int, float)) for c in v[:2]):
         return (float(v[0]), float(v[1]))
     return None
+
+
+def piso(ficha, v):
+    """La altura del piso de un lugar: un lugar [x, y, z] está sobre una tarima o un escalón; los demás, en 0."""
+    p = ficha["lugares"].get(v) if isinstance(v, str) else v
+    if isinstance(p, (list, tuple)) and len(p) >= 3 and isinstance(p[2], (int, float)):
+        return float(p[2])
+    return 0.0
 
 
 def recorrido(ficha, actor):
@@ -178,8 +187,10 @@ def encuadre(toma, ficha, prop_pos=None):
     elif suj in actores:
         p0, p1, ang = recorrido(ficha, actores[suj])
         cae = actores[suj].get("accion") == "caer"
-        mira_de = [p0[0], p0[1], mz]
-        mira_a = [p1[0], p1[1], 0.45 if cae else mz]
+        zp = piso(ficha, actores[suj].get("de"))   # sobre una tarima, todo sube con ella
+        alto += zp
+        mira_de = [p0[0], p0[1], mz + zp]
+        mira_a = [p1[0], p1[1], (0.45 if cae else mz) + zp]
         mov = mov or ("seguir" if plano == "espalda" or (plano == "medio" and p0 != p1) else "quieta")
         base0 = p0 if mov == "seguir" else p1
         base1 = p1
@@ -195,9 +206,10 @@ def encuadre(toma, ficha, prop_pos=None):
             d = (ancho * 16 / 9) / 2 / math.tan(vfov / 2)
             el = math.radians(pr.get("elev", 10))
             off = off / 2
-        else:
+        else:   # un prop grande (un hotel, un estrado) se ve entero: la distancia crece con lo que mide
             el = None
-            alto = max(alto, pos[2] * 0.8)
+            d = max(d, pr["tam"] * PROP_LEJOS)
+            alto = max(alto, pos[2] + 0.9)
         mov = mov or "quieta"
 
     def lugar(base, dist, o, z_mira):
@@ -432,7 +444,8 @@ PH_TEXTURAS = ("asphalt_02", "wood_floor", "grey_plaster")
 PH_HDRI = ("modern_buildings_night",)
 PH_MODELOS = ("sofa_02", "modern_coffee_table_01", "plastic_monobloc_chair_01", "wall_clock", "rollershutter_door",
               "street_lamp_01", "trashbag", "potted_plant_02", "drawer_cabinet", "modern_ceiling_lamp_01", "covered_car",
-              "jacaranda_tree", "fire_hydrant", "concrete_road_barrier")
+              "jacaranda_tree", "fire_hydrant", "concrete_road_barrier", "wooden_table_02", "dining_chair_02",
+              "painted_wooden_bench", "potted_plant_04", "planter_box_01", "modern_arm_chair_01")
 # la ropa y el pelo que usa el elenco (humanos.py): si falta, el paquete de MakeHuman no está cargado en MPFB
 MH_PRENDAS = ("elvs_hooded_sweat_jacket1", "cortu_cargo_pants", "shoes01", "shoes02", "shoes03",
               "elvs_crude_t-shirt_male", "namuhekam_male_polo_shirt")
@@ -679,6 +692,10 @@ def cmd_render(a):
         return falla("falta Blender o MPFB (reconstruccion.py activos)")
     salida = os.path.join(d, "prueba" if a.prueba else "render")
     os.makedirs(salida, exist_ok=True)
+    if a.prueba and not a.solo:   # la hoja es de esta corrida: nada de cuadros de un guion anterior
+        for x in os.listdir(salida):
+            if x.startswith("p_") and x.endswith(".png"):
+                os.remove(os.path.join(salida, x))
     cmd = [bl, "-b", "--factory-startup", "--python", MOTOR_PY, "--", "--tomas", ruta_tomas(d), "--salida", salida,
            "--escala", str(a.escala)]
     if a.prueba:
@@ -695,12 +712,17 @@ def cmd_render(a):
         return falla("Blender salió con %d (ver %s)" % (r.returncode, rel(log)))
     seg = time.time() - t0
     if a.prueba:
-        pngs = sorted(x for x in os.listdir(salida) if x.startswith("p_") and x.endswith(".png"))
+        T = leer(ruta_tomas(d))
+        pngs = [os.path.join(salida, "p_%s.png" % t["id"]) for t in T["tomas"]
+                if os.path.exists(os.path.join(salida, "p_%s.png" % t["id"]))]   # en el orden del guion
         if pngs:
             cols = min(len(pngs), 6)
             filas = (len(pngs) + cols - 1) // cols
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-pattern_type", "glob", "-i", os.path.join(salida, "p_*.png"),
-                            "-vf", "scale=300:-1,tile=%dx%d" % (cols, filas), os.path.join(d, "hoja.png")], check=False)
+            lista = os.path.join(salida, "hoja.txt")
+            with open(lista, "w") as f:
+                f.write("".join("file '%s'\n" % x for x in pngs))
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lista,
+                            "-vf", "scale=300:-1,tile=%dx%d" % (cols, filas), "-frames:v", "1", os.path.join(d, "hoja.png")], check=False)
         print("prueba: %d cuadros en %.0f s → %s" % (len(pngs), seg, rel(os.path.join(d, "hoja.png"))))
     else:
         n = len([x for x in os.listdir(salida) if x.startswith("f_")])

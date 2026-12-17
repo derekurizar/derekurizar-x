@@ -327,6 +327,274 @@
      -95.0,
      95.0
     ]
+   ],
+   "luz": "madrugada"
+  },
+  "hotel_noche": {
+   "nombre": "Entrada de un hotel de la ciudad, de noche",
+   "describe": "Torre con ventanas, lobby iluminado tras el vidrio, marquesina con focos sobre la entrada de carros (letrero HOTEL, sin nombre ni marca), jardineras; enfrente, la calle de dos carriles con postes de luz de sodio, la acera y edificios. La fachada mira a -Y; la entrada de carros va de x -17 a 17.",
+   "luz": "madrugada",
+   "params": {},
+   "lugares": {
+    "puerta": [
+     0,
+     11.2
+    ],
+    "lobby": [
+     0,
+     15.5
+    ],
+    "recepcion": [
+     4.5,
+     17.4
+    ],
+    "entrada": [
+     0,
+     8.4
+    ],
+    "entrada_izq": [
+     -2.6,
+     8.2
+    ],
+    "entrada_der": [
+     2.6,
+     8.2
+    ],
+    "carro": [
+     3.2,
+     6.2
+    ],
+    "bus": [
+     -6.4,
+     6.2
+    ],
+    "salida": [
+     14.0,
+     -2.0
+    ],
+    "salida_der": [
+     16.0,
+     6.2
+    ],
+    "calle_der": [
+     24.0,
+     -14.0
+    ],
+    "calle_izq": [
+     -24.0,
+     -14.0
+    ],
+    "afuera": [
+     -12.0,
+     -20.5
+    ],
+    "afuera_lejos": [
+     -30.0,
+     -20.5
+    ],
+    "acera": [
+     6.0,
+     -8.5
+    ],
+    "acera_enfrente": [
+     -12.0,
+     -25.5
+    ],
+    "fondo": [
+     0.0,
+     -28.0
+    ]
+   },
+   "props": {
+    "puerta": {
+     "pos": [
+      0,
+      12,
+      1.2
+     ],
+     "tam": 2.5,
+     "frente": -90,
+     "elev": 8,
+     "palabras": [
+      "hotel",
+      "huéspedes",
+      "huespedes",
+      "salida",
+      "se hospedaba",
+      "hospedaba"
+     ]
+    },
+    "letrero": {
+     "pos": [
+      0,
+      2.95,
+      4.7
+     ],
+     "tam": 3.0,
+     "frente": -90,
+     "elev": 10,
+     "palabras": [
+      "hotel"
+     ]
+    },
+    "hotel": {
+     "pos": [
+      0,
+      8,
+      6.0
+     ],
+     "tam": 20,
+     "frente": -90,
+     "elev": 14,
+     "palabras": [
+      "hotel"
+     ]
+    }
+   },
+   "caja": [
+    -30.0,
+    30.0,
+    -30.0,
+    11.0
+   ]
+  },
+  "tribunal": {
+   "nombre": "Sala de audiencias de un tribunal",
+   "describe": "Sala de día con piso de madera, lambrín, ventanas altas a la izquierda, el estrado elevado con la mesa de tres jueces y su mazo, las mesas de las partes, el banquillo de cinco sillas de cara al estrado, la baranda y las bancas del público. Sin escudo, bandera ni nombre. Los jueces miran a -Y. Los lugares de los jueces llevan la altura de la tarima ([x, y, 0.6]).",
+   "luz": "interior",
+   "params": {},
+   "lugares": {
+    "estrado": [
+     0,
+     6.2
+    ],
+    "juez": [
+     0,
+     6.2,
+     0.6
+    ],
+    "juez_izq": [
+     -2.6,
+     6.2,
+     0.6
+    ],
+    "juez_der": [
+     2.6,
+     6.2,
+     0.6
+    ],
+    "banquillo": [
+     0,
+     -0.6
+    ],
+    "banquillo_izq": [
+     -3.0,
+     -0.6
+    ],
+    "banquillo_der": [
+     3.0,
+     -0.6
+    ],
+    "mesa_izq": [
+     -4.0,
+     1.0
+    ],
+    "mesa_der": [
+     4.0,
+     1.0
+    ],
+    "pasillo": [
+     0,
+     -4.0
+    ],
+    "publico": [
+     -4.6,
+     -5.6
+    ],
+    "publico_der": [
+     4.6,
+     -5.6
+    ],
+    "fondo": [
+     0,
+     -7.6
+    ],
+    "banco1": [
+     -3.0,
+     -0.6
+    ],
+    "banco2": [
+     -1.5,
+     -0.6
+    ],
+    "banco3": [
+     0.0,
+     -0.6
+    ],
+    "banco4": [
+     1.5,
+     -0.6
+    ],
+    "banco5": [
+     3.0,
+     -0.6
+    ]
+   },
+   "props": {
+    "mazo": {
+     "pos": [
+      1.4,
+      5.0,
+      1.44
+     ],
+     "tam": 0.3,
+     "frente": -90,
+     "elev": 32,
+     "palabras": [
+      "mazo",
+      "mazazo"
+     ]
+    },
+    "estrado": {
+     "pos": [
+      0,
+      5.2,
+      1.3
+     ],
+     "tam": 9,
+     "frente": -90,
+     "elev": 10,
+     "palabras": [
+      "tribunal",
+      "jueces",
+      "sentencia",
+      "condenó",
+      "condeno"
+     ]
+    },
+    "banquillo": {
+     "pos": [
+      0,
+      -0.6,
+      0.5
+     ],
+     "tam": 6.5,
+     "frente": -90,
+     "elev": 22,
+     "palabras": [
+      "cinco",
+      "condenados",
+      "condenó",
+      "condeno",
+      "acusados"
+     ]
+    }
+   },
+   "caja": [
+    -8.6,
+    8.6,
+    -8.2,
+    8.2
    ]
   }
  }

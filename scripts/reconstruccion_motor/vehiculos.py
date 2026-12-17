@@ -1,4 +1,4 @@
-"""Vehículos de /reconstruccion, hechos en el motor (Poly Haven no tiene carros): camioneta, pickup y sedán.
+"""Vehículos de /reconstruccion, hechos en el motor (Poly Haven no tiene carros): camioneta, pickup, sedán y microbús.
 
 Cada uno mira a +Y en su origen (el centro entre los ejes, sobre el piso): carrocería con bordes biselados, vidrios
 oscuros que reflejan, llantas con rin, faros encendidos (luz que alumbra el asfalto) y calaveras rojas. Sin marca ni
@@ -8,7 +8,7 @@ logo: un vehículo de la reconstrucción no se parece a uno real más allá del 
   mover(v, ini, fin, p0, p1, perfil)    recorrido en el mundo, con las ruedas girando; perfil: constante | frena | arranca
   impactos(v, en, lado, n)              marcas en la carrocería de un costado desde el cuadro `en` (nunca en una persona)
 """
-import bpy, math, random
+import bpy, math, os, random
 from mathutils import Vector
 
 from . import escenario as E
@@ -35,10 +35,19 @@ TIPOS = {
                   vidrios=[(-1.62, 1.03), (-1.10, 1.37), (0.30, 1.40), (1.02, 1.03)], postes=(-0.40,),
                   parabrisas=((0.32, 1.44), (1.14, 0.99)), medallon=((-1.78, 1.00), (-1.12, 1.41)),
                   puertas=(1.05, -0.38, -1.30)),
+    # el bus de un hotel: microbús de caja alta, frente casi recto
+    "microbus": dict(largo=6.60, ancho=2.15, baja=1.38, alto=2.62, ejes=3.90, radio=0.40, eje_y=0.15,
+                     perfil=[(-3.28, 0.42), (-3.32, 0.66), (-3.31, 2.48), (-3.18, 2.60), (2.55, 2.62), (2.86, 2.48),
+                             (3.18, 1.42), (3.28, 1.22), (3.32, 0.68), (3.26, 0.42)],
+                     vidrios=[(-3.05, 1.46), (-3.05, 2.36), (2.55, 2.40), (2.92, 1.46)], postes=(-1.55, 0.05, 1.45),
+                     parabrisas=((2.86, 2.48), (3.18, 1.42)), medallon=((-3.31, 1.50), (-3.31, 2.40)),
+                     puertas=(2.85, 1.45, 0.05)),
 }
 TECHO_ESTRECHO = 0.87   # los costados se recogen hacia el techo (de la cintura al techo)
 # asientos (x relativo al ancho, y en m) en el marco del vehículo
 ASIENTOS = {"conductor": (-0.40, 0.35), "copiloto": (0.40, 0.35), "atras_izq": (-0.40, -0.55), "atras_der": (0.40, -0.55)}
+VIDRIO_ALFA = 0.16   # el vidrio deja ver adentro (con la cabina alumbrada por el tablero)
+BAJA_SENTADO = 0.1
 CADERA = 0.45   # cuánto baja la cadera del maniquí sentado respecto de su origen (silla de 45 cm)
 _M = {}
 
@@ -109,6 +118,11 @@ def _carroceria(nombre, d, mat, cortes):
     for c in cortes:
         b = o.modifiers.new("paso_" + c.name, "BOOLEAN")
         b.object, b.operation, b.solver = c, "DIFFERENCE", "EXACT"
+        for attr, val in (("material_mode", "TRANSFER"), ("use_self", True), ("use_hole_tolerant", True)):
+            try:   # el cortador de ventanas son prismas que se cruzan: EXACT con autointersección
+                setattr(b, attr, val)
+            except (AttributeError, TypeError):
+                pass
     bv = o.modifiers.new("bisel", "BEVEL")
     bv.width, bv.segments, bv.limit_method, bv.angle_limit = 0.07, 4, "ANGLE", math.radians(25)
     bv.harden_normals = True
@@ -160,6 +174,61 @@ def _plano(nombre, d, a, b, mat, sobre=0.012):
     return _malla(nombre, v, [(0, 1, 2, 3)], mat)
 
 
+def _prisma_x(poli, x0, x1):
+    """Un prisma cerrado: el polígono (y, z) extruido de x0 a x1. → (verts, caras)."""
+    n = len(poli)
+    v = [(x0, y, z) for y, z in poli] + [(x1, y, z) for y, z in poli]
+    c = [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+    return v, c
+
+
+def _cortador_ventanas(nombre, d, paneles, mat):
+    """Una sola malla con un prisma por vidrio lateral y uno por parabrisas y medallón: el Boolean los abre en el
+    cascarón para que se vea adentro."""
+    V, C = [], []
+
+    def suma(v, c):
+        base = len(V)
+        V.extend(v)
+        C.extend(tuple(base + i for i in f) for f in c)
+    A = d["ancho"] / 2
+    for poli in paneles:
+        for s in (-1, 1):
+            suma(*_prisma_x(poli, s * (A - 0.28), s * (A + 0.3)))
+    m = 0.09   # los postes A y C: el vidrio de adelante y el de atrás no llegan al borde
+    for (ya, za), (yb, zb) in (d["parabrisas"], d["medallon"]):
+        ny, nz = -(zb - za), (yb - ya)
+        L = math.hypot(ny, nz) or 1
+        ny, nz = ny / L, nz / L
+        if ny * (ya + yb) < 0:
+            ny, nz = -ny, -nz
+        dy, dz = (yb - ya), (zb - za)
+        k = 0.06   # dejar un marco arriba y abajo
+        pa = (ya + dy * k, za + dz * k)
+        pb = (yb - dy * k, zb - dz * k)
+        poli = [(pa[0] - ny * 0.35, pa[1] - nz * 0.35), (pb[0] - ny * 0.35, pb[1] - nz * 0.35),
+                (pb[0] + ny * 0.3, pb[1] + nz * 0.3), (pa[0] + ny * 0.3, pa[1] + nz * 0.3)]
+        suma(*_prisma_x(poli, -(_ancho(d, max(za, zb)) - m), _ancho(d, max(za, zb)) - m))
+    # la cabina por dentro: un hueco de pared delgada, del piso al techo, entre el medallón y el parabrisas
+    piso = min(z for _, z in d["perfil"]) + 0.06
+    yr = d["medallon"][1][0] + 0.1 if d["medallon"][1][0] > d["medallon"][0][0] else d["medallon"][0][0] + 0.1
+    yr = max(yr, d["vidrios"][0][0] + 0.02)
+    (y_top, z_top), (y_base, z_base) = d["parabrisas"]
+    techo = d["alto"] - 0.07
+    interior = [(yr, piso), (y_base - 0.12, piso), (y_base - 0.12, z_base - 0.02), (y_top - 0.07, techo), (yr, techo)]
+    w = _ancho(d, techo) - 0.07
+    suma(*_prisma_x(interior, -w, w))
+    o = _malla(nombre, V, C, mat)
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(o.data)
+    bm.free()
+    o.hide_render = o.hide_viewport = True
+    return o
+
+
 def _cilindro(nombre, loc, radio, prof, mat, verts=48, suave=True):
     bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=radio, depth=prof, location=loc, rotation=(0, math.pi / 2, 0))
     o = bpy.context.object
@@ -204,7 +273,20 @@ def crear(vid, tipo="camioneta", color=(0.8, 0.8, 0.78), luces=True):
     E.esc().collection.objects.link(raiz)
     raiz.rotation_mode = "XYZ"
     piel = pintura(color)
-    vidrio = _m("vidrio_auto", lambda: E.mat_liso("vidrio_auto", (0.006, 0.008, 0.011), 0.03, metal=0.3))
+    def hacer_vidrio():   # tintado pero transparente: de cerca se ve quién va adentro
+        m = E.mat_liso("vidrio_auto", (0.12, 0.14, 0.16), 0.03, metal=0.0)
+        bs = m.node_tree.nodes["Principled BSDF"]
+        bs.inputs["Alpha"].default_value = float(os.environ.get("RC_VIDRIO_ALFA", VIDRIO_ALFA))
+        if "Specular IOR Level" in bs.inputs:
+            bs.inputs["Specular IOR Level"].default_value = 0.9
+        for attr, val in (("surface_render_method", "BLENDED"), ("blend_method", "BLEND")):
+            try:
+                setattr(m, attr, val)
+                break
+            except (AttributeError, TypeError):
+                pass
+        return m
+    vidrio = _m("vidrio_auto", hacer_vidrio)
     hule = _m("hule", lambda: E.mat_liso("hule", (0.018, 0.018, 0.018), 0.8))
     plastico = _m("plastico_auto", lambda: E.mat_liso("plastico_auto", (0.025, 0.025, 0.027), 0.55))
     junta = _m("junta", lambda: E.mat_liso("junta", (0.004, 0.004, 0.004), 0.7))
@@ -220,15 +302,30 @@ def crear(vid, tipo="camioneta", color=(0.8, 0.8, 0.78), luces=True):
         c = _cilindro("veh_%s_corte%d" % (vid, k), (0, ey + sy * d["ejes"] / 2, r), r + 0.07, A + 0.4, plastico, verts=40)
         c.hide_render = c.hide_viewport = True
         cortes.append(c)
+    # vidrios: laterales partidos por los postes, parabrisas y medallón; sus huecos se abren en el cascarón
+    ys = [d["vidrios"][0][0] - 0.01] + [p for y in d["postes"] for p in (y - 0.05, y + 0.05)] + [max(v[0] for v in d["vidrios"]) + 0.01]
+    paneles = [pz for k in range(0, len(ys), 2) for pz in [_recorte(d["vidrios"], ys[k], ys[k + 1])] if len(pz) >= 3]
+    tapiz = _m("tapiz", lambda: E.mat_liso("tapiz", (0.03, 0.028, 0.026), 0.9))
+    ventanas = _cortador_ventanas("veh_%s_corte_ventanas" % vid, d, paneles, tapiz)
+    cortes.append(ventanas)
     cuerpo = _carroceria("veh_%s_carroceria" % vid, d, piel, cortes)
     partes += [cuerpo] + cortes
-    # vidrios: laterales partidos por los postes, parabrisas y medallón
-    ys = [d["vidrios"][0][0] - 0.01] + [p for y in d["postes"] for p in (y - 0.05, y + 0.05)] + [max(v[0] for v in d["vidrios"]) + 0.01]
     for lado in ("izq", "der"):
-        for k in range(0, len(ys), 2):
-            pz = _recorte(d["vidrios"], ys[k], ys[k + 1])
-            if len(pz) >= 3:
-                partes.append(_vidrio_lateral("veh_%s_vidrio_%s%d" % (vid, lado, k), d, pz, lado, vidrio))
+        for k, pz in enumerate(paneles):
+            partes.append(_vidrio_lateral("veh_%s_vidrio_%s%d" % (vid, lado, k), d, pz, lado, vidrio))
+    # el interior: piso, asientos y tablero oscuros, y la luz tenue del tablero que deja ver a quien va adentro
+    piso_z = min(z for _, z in d["perfil"]) + 0.06
+    yv = max(v[0] for v in d["vidrios"])
+    partes.append(E.caja("veh_%s_piso" % vid, (0, ey, piso_z), (A * 0.9, L * 0.8, 0.03), tapiz))
+    for k, (ax, ay) in ASIENTOS.items():
+        x, y = ax * A / 1.95, ey + ay
+        if y < d["vidrios"][0][0] + 0.2:
+            continue
+        partes.append(E.caja("veh_%s_asiento_%s" % (vid, k), (x, y - 0.05, piso_z + 0.33), (0.5, 0.5, 0.12), tapiz))
+        partes.append(E.caja("veh_%s_respaldo_%s" % (vid, k), (x, y - 0.32, piso_z + 0.7), (0.5, 0.1, 0.65), tapiz))
+    partes.append(E.caja("veh_%s_tablero" % vid, (0, yv - 0.15, d["baja"] - 0.05), (A * 0.9, 0.35, 0.2), tapiz))
+    tab = E.luz("POINT", (0, yv - 0.45, d["baja"] + 0.12), 30, (1.0, 0.78, 0.55), tam=0.4, nombre="veh_%s_tablero_luz" % vid)
+    partes.append(tab)
     partes.append(_plano("veh_%s_parabrisas" % vid, d, *d["parabrisas"], vidrio))
     partes.append(_plano("veh_%s_medallon" % vid, d, *d["medallon"], vidrio))
     if d.get("batea"):
@@ -268,7 +365,11 @@ def crear(vid, tipo="camioneta", color=(0.8, 0.8, 0.78), luces=True):
                        rot=(math.radians(84), 0, 0), tam=0.05, nombre="veh_%s_haz%d" % (vid, s))
             sp.data.spot_size, sp.data.spot_blend = math.radians(55), 0.6
             sp.parent = raiz
-    asientos = {k: (x * A / 1.95, y, d["baja"] - 0.45) for k, (x, y) in ASIENTOS.items()}
+    # el origen del sentado queda en el piso de la cabina (la cadera, CADERA más arriba): nada asoma bajo la carrocería
+    # el maniquí sentado ocupa de su origen +0.57 a +1.41 m: con el origen BAJA_SENTADO bajo el piso de la cabina,
+    # la cabeza queda bajo el techo y hombros y cabeza se ven por los vidrios
+    piso = min(z for _, z in d["perfil"]) + 0.06
+    asientos = {k: (x * A / 1.95, ey + y, piso + CADERA - BAJA_SENTADO * d["alto"] / 1.82) for k, (x, y) in ASIENTOS.items()}
     return {"raiz": raiz, "ruedas": ruedas, "asientos": asientos, "tipo": tipo, "d": d, "id": vid,
             "costado": {"izq": -A / 2 - 0.004, "der": A / 2 + 0.004}, "piel": piel}
 

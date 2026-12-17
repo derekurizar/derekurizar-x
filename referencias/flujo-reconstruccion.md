@@ -113,6 +113,24 @@ tipo y el color que da la fuente.
 - Set `bulevar_noche`: dos sentidos de tres carriles (la marcha hacia +Y), camellón con jacarandás (reducidos al 3 %
   una vez y guardados en `sesiones/_descargas/`), postes de luz de sodio y una estación de bomberos a la derecha.
   `evitar` en la ficha: zonas donde la cámara no se pone (el camellón).
+- Los vidrios dejan ver adentro: el corte de las ventanas abre la carrocería, la cabina es hueca y la alumbra el
+  tablero; de quien va sentado no se dibujan piernas ni zapatos. Tras un ataque, la toma lleva el vehículo **sin
+  ocupantes**: nunca se muestra a nadie adentro.
+- `microbus`: el bus de un hotel o de una empresa, de caja alta.
+
+## Sets, luz y lugares con altura (2026-12-16)
+
+- `hotel_noche`: la entrada de un hotel de la ciudad (torre, lobby tras el vidrio, marquesina con letrero «HOTEL» sin
+  nombre, jardineras) y enfrente la calle donde alguien puede esperar (`afuera`). Prop `hotel` para el plano de
+  situación.
+- `tribunal`: sala de audiencias de día: estrado con tres jueces, mazo, mesas de las partes, banquillo de cinco
+  (`banco1`–`banco5`), baranda y bancas. Sin escudo, bandera ni nombre.
+- **Luz por set y por toma**: la ficha trae `luz` (`noche`, `madrugada`, `amanecer`, `interior`) y una toma la cambia
+  con `"luz": "amanecer"` (lo que pasa después, al día siguiente). La cámara ve un cielo propio, nunca las torres del
+  HDRI; cada set se dibuja solo en sus tomas.
+- Un lugar `[x, y, z]` está sobre una tarima: quien se sienta ahí y la cámara que lo encuadra suben con él.
+- Un prop grande en plano que no es detalle se ve entero (la cámara a 0.9 veces lo que mide).
+- La hoja de prueba sale en el orden del guion y solo con los cuadros de esa corrida.
 
 ## La cadena
 
@@ -155,6 +173,6 @@ particular más allá de lo publicado.»
 
 ## Lo que falta (por olas, con el usuario)
 
-- Más sets (carro por dentro, tienda o agencia bancaria, carretera, cárcel, campo; el bulevar ya está) y props de detalle (caja fuerte,
+- Más sets (carro por dentro, tienda o agencia bancaria, carretera, cárcel, campo; ya están bulevar, hotel y tribunal) y props de detalle (caja fuerte,
   dinero, cinchos, placas); cada set con su ficha en `sets.json` y su constructor en `reconstruccion_motor/sets.py`.
 - `entregar` a `videos3d/<fecha>-<slug>/` con caption y `memoria.py`, y el crítico en modo reconstrucción.
