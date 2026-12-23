@@ -10091,7 +10091,7 @@
       "archivo": "scripts/video.py descargar · referencias/fragmentos/voz-mcp.md",
       "problema": "El estado de creative_get_flow_run_status llegó al chat con media[].words exactos, pero con --urls se pierden y las palabras se ponen por silencios (± 0.1 s)",
       "propuesta": "una forma de pasar las words del chat sin copiar el estado entero (p. ej. descargar --urls con --palabras-chat o un pegado corto por nodo), o pedir al MCP que guarde el estado en archivo",
-      "estado": "pendiente",
+      "estado": "hecha",
       "veces": 5,
       "visto": [
         {
@@ -10117,7 +10117,9 @@
         "m915",
         "m919"
       ],
-      "clase": "voz-urls-pierde-palabras"
+      "clase": "voz-urls-pierde-palabras",
+      "fecha_hecha": "2026-12-23",
+      "commit": "7d461de"
     },
     {
       "id": "m869",
@@ -10912,7 +10914,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "descargar --urls estima los créditos por caracteres (1348 en creditos.json; ElevenLabs cobró ≈674) y pierde los tiempos por palabra que traía el estado del flow (las palabras se colocaron por silencios, ±0.1 s)",
       "propuesta": "aceptar en descargar --urls el JSON de estado pegado (--estado archivo.json) para tomar créditos reales y alineación por palabra",
-      "estado": "pendiente",
+      "estado": "hecha",
       "veces": 3,
       "visto": [
         {
@@ -10928,7 +10930,9 @@
         "m969",
         "m980"
       ],
-      "clase": "voz-urls-palabras-y-creditos"
+      "clase": "voz-urls-palabras-y-creditos",
+      "fecha_hecha": "2026-12-23",
+      "commit": "7d461de"
     },
     {
       "id": "m929",
@@ -11815,8 +11819,10 @@
       "archivo": "scripts/video.py (descargar, tiempos por silencios)",
       "problema": "sin las palabras de ElevenLabs, la estimación por silencios puso el corte de la secuencia 2 en 15.95 s, a la mitad de «Suchitepéquez» (silencio real 16.33–17.02 s, error de 1.4 s, muy por encima del ± 0.1 s medido); no avisó nada",
       "propuesta": "comprobar cada corte contra silencedetect (-35 dB, ≥ 0.15 s) del audio real y, si el corte no cae en un silencio, moverlo al silencio más cercano o fallar con el nombre de la palabra cortada (V16); y que --nodos acepte las words del estado pegadas como lista sin tener que transcribirlas",
-      "estado": "pendiente",
-      "clase": "voz-estado-descarga-chat"
+      "estado": "hecha",
+      "clase": "voz-estado-descarga-chat",
+      "fecha_hecha": "2026-12-23",
+      "commit": "7d461de"
     },
     {
       "id": "m999",
@@ -12055,8 +12061,10 @@
       "archivo": "scripts/video3d.py (descargar --urls) · referencias/fragmentos/voz-mcp.md",
       "problema": "descargar --urls ubica las palabras por los silencios; en la secuencia 2 «días» quedó 0.7 s antes de su final real (8.29 frente a 9.01 s) y el corte entre escenas habría partido la palabra (V16). El estado del MCP sí trae los tiempos exactos de cada palabra, pero no hay un camino directo para usarlos: hubo que armar a mano audio/estado/lote_N.json, y sin «modality: audio» en cada generación descargar no baja nada",
       "propuesta": "un `descargar --estado-mcp <json pegado>` (o `--palabras`) que acepte la respuesta de creative_get_flow_run_status tal cual (generations + media.words), complete modality y model_id y use siempre los tiempos reales; que --urls avise cuando un corte cae a < 0.15 s de una palabra estimada",
-      "estado": "pendiente",
-      "clase": "voz-estado-descarga-chat"
+      "estado": "hecha",
+      "clase": "voz-estado-descarga-chat",
+      "fecha_hecha": "2026-12-23",
+      "commit": "7d461de"
     },
     {
       "id": "m1016",
