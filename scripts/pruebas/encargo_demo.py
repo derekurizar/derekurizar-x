@@ -60,7 +60,7 @@ def fichas(D):
     f1 = dict(base, de_que_trata="Cómo el estiércol se vuelve gas para cocinar dentro de un tanque sin aire.", mensaje_clave="Lo que antes era un problema enciende la estufa.",
               datos=comunes, nombres=[{"texto": "biol", "tipo": "termino", "lectura": "biol"}],
               preguntas=[{"id": "p1", "pregunta": "¿Mostramos la cocina de una familia o una genérica?", "bloquea": False, "respuesta": None}])
-    f2 = dict(base, de_que_trata="Cómo cuidar el biodigestor cada día y qué hacer si algo falla.", mensaje_clave="Diez minutos de cuidado al día y no se detiene.",
+    f2 = dict(base, de_que_trata="Cómo cuidar el biodigestor cada día y qué hacer si algo falla.", mensaje_clave="Una rutina corta cada día, y no se detiene.",
               datos=comunes + [dato("d8", "El técnico visita 2 veces al año", "visitas del técnico", 2, "veces al año", notas, "líneas 1–6", "visita cada biodigestor 2 veces al año"),
                                dato("d9", "El programa empezó con 12 familias en 2022", "familias", 12, "familias", notas, "líneas 1–6", "empezó en 2022 con 12 familias", periodo="2022"),
                                dato("d10", "Hoy participan 85 familias", "familias", 85, "familias", notas, "líneas 1–6", "Hoy participan 85 familias", periodo="hoy"),
@@ -103,7 +103,7 @@ GUION1 = {"version": 1, "titulo": "Cómo funciona el biodigestor", "sinopsis": "
           "pronunciacion": [], "supuestos": []}
 
 GUION2 = {"version": 1, "titulo": "Cómo cuidar su biodigestor", "sinopsis": "Un día completo de cuidado, de la carga de la mañana a la revisión de la noche, y qué hacer si algo huele mal.",
-          "mensaje": "Diez minutos de cuidado al día y no se detiene.",
+          "mensaje": "Una rutina corta cada día, y no se detiene.",
           "capitulos": [{"n": 1, "titulo": "Lo de todos los días"}, {"n": 2, "titulo": "Si algo falla"}],
           "escenas": [
               esc(1, "Un biodigestor bien cuidado acompaña a su familia durante 15 años. Lo que hace la diferencia es una rutina corta, de todos los días. Se la vamos a mostrar paso a paso, y al terminar sabrá también qué hacer si algo falla.",

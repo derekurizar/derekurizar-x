@@ -1564,7 +1564,7 @@ def siguiente_video(P, V):
         if E and E[-1]["fecha"] >= (F.get("ultima_ronda") or ""):
             return "--ronda por cada lista de cambios; al aprobarlo, " + {"guion": "--aprobar (el texto queda congelado)", "storyboard": "--pago storyboard y --aprobar",
                                                                        "video": "--pago final y --aprobar"}[f]
-        return {"guion": "ficha.json (encargo-documentalista) → guion.json (encargo-guionista) → `guion`",
+        return {"guion": "ficha → guion.json → revisor → `encargo.py guion` (el PDF) → mandarlo y `encargo.py enviado --que guion`",
                 "storyboard": "`maqueta`, el Workflow video3d en modo encargo y `storyboard`",
                 "video": "la voz, `producir` y `revision` (con marca de agua)"}[f]
     return {"pendiente": "espera el guion del video anterior (o --empezar)",

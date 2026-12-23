@@ -15,6 +15,8 @@ Uso:
   python3 scripts/encargo.py digesto PROYECTO [--video N] --para documentalista|guionista|revisor
   python3 scripts/encargo.py ficha PROYECTO [--video N]            EN1 (exit 1 con fallas)
   python3 scripts/encargo.py guion PROYECTO [--video N] --check    EN2
+  python3 scripts/encargo.py guion PROYECTO [--video N]            guion/guion-vN.pdf, para el cliente (EN2 y el revisor en verde)
+  python3 scripts/encargo.py enviado PROYECTO [--video N] --que guion      ya se le mandó: queda anotada la versión
   python3 scripts/encargo.py revisado PROYECTO [--video N] --fase guion    ¿el revisor aprobó ESTE texto?
 
 Con un solo video en el proyecto, --video sobra. `--dir` apunta a otra carpeta videos-comprados (pruebas).
@@ -346,9 +348,9 @@ def revisar_guion(E, G, F):
             s = sin_sosten(t, suyos)
             if s:
                 f.append(de + f"{que} dice {', '.join(s)} y ninguno de sus datos ({', '.join(e.get('datos') or []) or 'no cita ninguno'}) lo respalda")
-    s = sin_sosten(" ".join([G.get("titulo") or "", (G.get("cierre") or {}).get("frase") or ""]), [datos[i] for i in usados if i in datos])
+    s = sin_sosten(". ".join(str(x or "") for x in (G.get("titulo"), G.get("sinopsis"), G.get("mensaje"), (G.get("cierre") or {}).get("frase"))), [datos[i] for i in usados if i in datos])
     if s:
-        f.append(f"el título o el cierre dicen {', '.join(s)} sin un dato que el guion cite")
+        f.append(f"el título, la sinopsis, el mensaje o el cierre dicen {', '.join(s)} sin un dato que el guion cite")
     for donde, t in textos_visibles(G):
         m = RE_REDES.search(t) if donde != "cierre" else None   # en el cierre puede ir la cuenta del cliente
         if m:
@@ -421,7 +423,7 @@ def cmd_guion(a, E):
     for e, s in zip(G.get("escenas") or [], por_escena):
         print(f"E{e.get('n'):<3} {s:5.1f} s  {e.get('texto')}")
     rc = imprimir(f"EN2 guion del video {E.V['n']}: ≈ {total:.0f} s de {E.V['duracion_s']} s · texto {huella_guion(G)}", f, av)
-    return rc
+    return rc if rc or a.check else armar_guion(a, E, G, F, total)
 
 
 # ---------------------------------------------------------------- el revisor
@@ -451,6 +453,214 @@ def cmd_revisado(a, E):
         print("FALLA " + p)
         return 1
     print(f"OK el revisor dio por bueno el {a.fase} del video {E.V['n']}")
+    return 0
+
+
+def exigir_fase(E, clase):
+    """La fase en que se arma cada cosa: lo del cliente avanza en orden."""
+    fase = {"revision": "video", "final": "entrega"}.get(clase, clase)
+    if E.P.get("pausa"):
+        raise CO.Negado("el proyecto está en pausa: usa `comprados.py avanzar … --reanudar`")
+    if E.V["fase"] != fase:
+        raise CO.Negado(f"video {E.V['n']}: está en «{E.V['fase']}», no en «{fase}»")
+
+
+def version(E, clase):
+    """El número de la próxima versión que se le manda al cliente."""
+    return len((E.V.get("envios") or {}).get(clase) or []) + 1
+
+
+def anterior(E, clase):
+    """El JSON de la última versión enviada (o None)."""
+    n = version(E, clase) - 1
+    r = E.ruta(clase, f"{clase}-v{n}.json")
+    return leer(r) if n and os.path.isfile(r) else None
+
+
+def cmd_enviado(a, E):
+    """El usuario ya le mandó esa versión al cliente: queda anotada con su huella y empieza a contar la espera."""
+    n = version(E, a.que)
+    r = E.ruta(a.que, f"{a.que}-v{n}.json")
+    if not os.path.isfile(r):
+        print(f"NO: no hay {a.que} v{n} armado (corre `encargo.py {a.que} {E.orden()}`)")
+        return 1
+    J = leer(r)
+    faltan = [x for x in J.get("archivos") or [] if not os.path.isfile(E.ruta(a.que, x))]
+    if faltan:
+        print(f"NO: falta {', '.join(faltan)} en {rel(E.ruta(a.que))}")
+        return 1
+    if a.que == "guion" and J.get("huella") != huella_guion(E.guion()):
+        print(f"NO: guion.json cambió después de armar la v{n}: ármala otra vez")
+        return 1
+    CO.anotar_envio(E.P, E.V, a.que, CO.hoy(a.fecha).isoformat(), J.get("archivos") or [], J.get("huella"))
+    CO.guardar(E.carpeta, E.P)
+    print(f"OK video {E.V['n']}: {a.que} v{n} enviado el {CO.hoy(a.fecha).isoformat()}")
+    return 0
+
+
+# ---------------------------------------------------------------- el guion en PDF
+def reloj(s):
+    s = int(round(s))
+    return f"{s // 60}:{s % 60:02d}"
+
+
+def nombre_doc(d):
+    """El documento como lo conoce el cliente: el nombre de su archivo."""
+    return os.path.basename(d["archivo"])
+
+
+def cambios_desde(G, previo):
+    """Las escenas de G que no estaban iguales en la versión anterior (los números)."""
+    if not previo:
+        return []
+    antes = {json.dumps(x, sort_keys=True) for x in lo_aprobable(previo["guion"])["escenas"]}
+    return [e["n"] for e, x in zip(G["escenas"], lo_aprobable(G)["escenas"]) if json.dumps(x, sort_keys=True) not in antes]
+
+
+def svg_recorrido(G, por_escena, total):
+    W, x, out, caps = 672, 0.0, [], capitulos_de(G)
+    alto0 = 18 if len(caps) > 1 else 0
+    ini = [0.0]
+    for s in por_escena:
+        ini.append(ini[-1] + s)
+    for n, titulo, ks in caps:
+        if len(caps) > 1:
+            out.append(f'<text class="rec-cap" x="{ini[ks[0]] / total * W:.1f}" y="10">{n}. {CO.esc(titulo)}</text>')
+        for k in ks:
+            x, w = ini[k] / total * W, por_escena[k] / total * W
+            out.append(f'<rect class="{"rec-b" if k % 2 else "rec-a"}" x="{x:.1f}" y="{alto0}" width="{max(2, w - 2):.1f}" height="30"/>'
+                       f'<text class="rec-n" x="{x + w / 2 - 1:.1f}" y="{alto0 + 19}">{G["escenas"][k]["n"]}</text>')
+    paso = 10 if total <= 90 else (30 if total <= 300 else 60)
+    out += [f'<text class="rec-eje" x="{t / total * W:.1f}" y="{alto0 + 46}">{reloj(t)}</text>' for t in range(0, int(total - paso * 0.4), paso)]
+    out.append(f'<text class="rec-eje" x="{W}" y="{alto0 + 46}" text-anchor="end">{reloj(total)}</text>')
+    return f'<svg width="{W}" height="{alto0 + 50}" viewBox="0 0 {W} {alto0 + 50}">{"".join(out)}</svg>'
+
+
+def bloques_escenas(D, G, por_escena, cambiadas, extra=None):
+    """[(fn, alto)] para comprados.paginar: un bloque por escena, con el título del capítulo pegado a su primera."""
+    e_, caps, ini = CO.esc, capitulos_de(G), [0.0]
+    for s in por_escena:
+        ini.append(ini[-1] + s)
+    out = []
+    for n, titulo, ks in caps:
+        for k in ks:
+            e = G["escenas"][k]
+            filas = f'<dt>Se ve</dt><dd>{e_(e["se_ve"])}</dd>' + (f'<dt>Se lee</dt><dd class="lee">{e_(e["en_pantalla"])}</dd>' if e.get("en_pantalla") else "")
+            h = (f'<div class="capitulo">Capítulo {n}. {e_(titulo)}<span>{reloj(ini[ks[0]])} a {reloj(ini[ks[-1] + 1])}</span></div>' if len(caps) > 1 and k == ks[0] else "")
+            marca = '<div class="nueva">Cambió</div>' if e["n"] in cambiadas else ""
+            h += (f'<div class="escena"><div><div class="no">{e["n"]}</div><div class="tiempo">{reloj(ini[k])} a {reloj(ini[k + 1])}</div>{marca}</div>'
+                  f'<div><p class="voz">{e_(e["texto"])}</p><dl>{filas}</dl>{extra(e) if extra else ""}</div></div>')
+            alto = 44 + 24 * CO._lineas(e["texto"], 70) + 19 * CO._lineas(e["se_ve"], 76) + (22 if e.get("en_pantalla") else 0) + (52 if len(caps) > 1 and k == ks[0] else 0)
+            out.append((lambda h=h: h, alto))
+    return out
+
+
+def paginas_guion(E, G, F, n, fecha, cambiadas):
+    P, V, T, e_ = E.P, E.V, E.T, CO.esc
+    por_escena, total = estimar(G)
+    em, _borrador = CO.emisor(E.base)
+    D = CO.Doc(T, em, f"Guion v{n}", f"{P['nombre']} · {G['titulo']}", _borrador)
+    CO.portada(D, "Guion para aprobación", G["titulo"], G["sinopsis"],
+               [("Versión", f"{n}"), ("Fecha", fecha), ("Proyecto", P["nombre"]), ("Video", f"{V['n']} de {len(P['videos'])}"), ("Duración", f"{CO.duracion_texto(V['duracion_s'])} (estimado {reloj(total)})"),
+                ("Formato", ", ".join(V["formatos"])), ("Voz", V.get("voz") or "El Faraon 4")],
+               (P["cliente"]["nombre"], P["cliente"].get("aprueba")))
+    rondas = CO.fase_def(T, "guion")["rondas"]
+    usadas = V["fases"]["guion"]["rondas"]
+    ficha = [("Mensaje", G["mensaje"]), ("Objetivo", P.get("objetivo")), ("Público", P.get("publico")), ("Dónde se usa", P.get("uso"))]
+    cuerpo = (D.h1("El video en una página") + '<table class="det ficha">' + "".join(f"<tr><th>{e_(k)}</th><td>{e_(v)}</td></tr>" for k, v in ficha if v) + "</table>"
+              + D.h2("Recorrido") + svg_recorrido(G, por_escena, total) + D.figura(f"Las {len(G['escenas'])} escenas a escala de su tiempo. El tiempo exacto lo fija la grabación de la voz."))
+    if cambiadas:
+        una = len(cambiadas) == 1
+        cuerpo += (D.h2(f"Qué cambió desde la versión {n - 1}") + f'<p>{"Cambió la escena" if una else "Cambiaron las escenas"} {", ".join(map(str, cambiadas))}; '
+                   f'{"va marcada" if una else "van marcadas"} con «Cambió». Lo demás quedó igual.</p>')
+    cuerpo += (D.h2("Cómo revisar este guion")
+               + '<ol class="numerada"><li>Lea primero solo la voz, de corrido y en voz alta: es lo que se va a grabar.</li>'
+                 '<li>Revise nombres, cargos, cifras y fechas. En «De dónde sale cada dato» está el documento que respalda cada uno.</li>'
+                 f'<li>Reúna todos los comentarios en una sola lista. Esta fase incluye {rondas} rondas de cambios'
+                 + (f' y ya se {"usó" if usadas == 1 else "usaron"} {usadas}' if usadas else "") + '.</li>'
+                 '<li>Cuando esté conforme, apruébelo por escrito o con la firma de la última página.</li></ol>')
+    D.hoja(cuerpo)
+    # las escenas
+    primera = [True]
+
+    def titulo():
+        primera[0] = False
+        return D.h1("Guion") + '<p>En grande, lo que dice la voz. Debajo, lo que se ve en la animación y lo que se lee en pantalla.</p>'
+    C = G.get("cierre") or {}
+    fin = "".join(f"<dt>{k}</dt><dd class=\"lee\">{e_(v)}</dd>" for k, v in (("Frase", C.get("frase")), ("Contacto", C.get("contacto"))) if v)
+    logo = (P.get("marca") or {}).get("logo")
+    bloques = ([(titulo, 80)] + bloques_escenas(D, G, por_escena, cambiadas)
+               + [(lambda: f'<div class="escena"><div><div class="tiempo">Final</div></div><div><dl style="margin-top:0">{fin}<dt>Se ve</dt><dd>{"El logo" if logo else "El nombre"} del cliente, quieto, hasta el último segundo.</dd></dl></div></div>', 84)])
+    # de dónde sale cada dato
+    docs = {d["id"]: d for d in ED.leer_indice(E.carpeta)["documentos"]}
+    en = {}
+    for x in G["escenas"]:
+        for i in x.get("datos") or []:
+            en.setdefault(i, []).append(x["n"])
+    por_id = {d["id"]: d for d in F["datos"]}
+    filas = []
+    for i, escs in sorted(en.items(), key=lambda kv: (kv[1][0], int(kv[0][1:]))):
+        d = por_id[i]
+        if d.get("calculo"):
+            usa = [por_id[x] for x in re.findall(r"d\d+", d["calculo"])]
+            origen = "Cálculo con: " + "; ".join(x["afirmacion"].rstrip(".") for x in usa)
+        else:
+            origen = f"{nombre_doc(docs[d['doc']])}, {d['donde']}"
+        filas.append((f'<tr><td class="dato">{e_(d["afirmacion"])}</td><td>{e_(origen)}</td><td class="c">{", ".join(map(str, escs))}</td></tr>',
+                      16 + 18 * max(CO._lineas(d["afirmacion"], 48), CO._lineas(origen, 34))))
+    cab = '<table class="tabla citas"><thead><tr><th style="width:52%">Lo que dice el video</th><th>Documento</th><th class="c">Escena</th></tr></thead><tbody>'
+    tandas = [filas[k:k + 14] for k in range(0, len(filas), 14)]
+    for k, tanda in enumerate(tandas):
+        def tabla(k=k, tanda=tanda):
+            ini_ = (D.h1("De dónde sale cada dato") + "<p>Cada cifra y cada afirmación del guion viene de la documentación que usted entregó.</p>") if k == 0 else ""
+            fin_ = D.tabla("Los datos del guion y su documento. Fuente: documentación entregada por el cliente.") if k == len(tandas) - 1 else ""
+            return ini_ + cab + "".join(f for f, _h in tanda) + "</tbody></table>" + fin_
+        bloques.append((tabla, (130 if k == 0 else 50) + sum(h for _f, h in tanda) + 30))
+    # pronunciación y lo que falta confirmar
+    por_nombre = {x["texto"]: x["lectura"] for x in F.get("nombres") or [] if x.get("lectura") and ED.normal(x["lectura"]) != ED.normal(x["texto"])}
+    por_nombre.update({x["texto"]: x["lectura"] for x in G.get("pronunciacion") or []})
+    todo = " ".join(x["texto"] for x in G["escenas"])
+    pron = [(k, v) for k, v in por_nombre.items() if k in todo]
+    conf = [(x["pregunta"], next((s["texto"] for s in G.get("supuestos") or [] if s.get("pregunta") == x["id"]), "")) for x in F.get("preguntas") or [] if not x.get("respuesta")]
+    conf += [("", s["texto"]) for s in G.get("supuestos") or [] if s.get("pregunta") not in {x["id"] for x in F.get("preguntas") or []}]
+    if pron:
+        bloques.append((lambda: D.h1("Cómo se pronuncia") + '<p>Así lo dirá la voz. Corrija lo que no suene como usted lo dice.</p><table class="tabla"><thead><tr><th>En pantalla</th><th>En la voz</th></tr></thead><tbody>'
+                       + "".join(f"<tr><td>{e_(k)}</td><td>{e_(v)}</td></tr>" for k, v in pron) + "</tbody></table>" + D.tabla("Pronunciación de nombres y siglas. Fuente: documentación del cliente."), 150 + 32 * len(pron)))
+    if conf:
+        bloques.append((lambda: D.h1("Por confirmar con usted") + '<table class="tabla"><thead><tr><th style="width:50%">Pregunta</th><th>Mientras tanto, el guion supone</th></tr></thead><tbody>'
+                       + "".join(f"<tr><td class=\"dato\">{e_(k) or '—'}</td><td>{e_(v) or 'No cambia el texto; se define en el storyboard.'}</td></tr>" for k, v in conf) + "</tbody></table>"
+                       + D.tabla("Preguntas abiertas. Fuente: revisión de la documentación."), 120 + 50 * len(conf)))
+    bloques.append((lambda: D.h1("Aprobación") + '<p>Al aprobar este guion queda definido lo siguiente:</p><div class="aprueba"><ul class="vineta">'
+                   '<li>El texto de la voz, palabra por palabra: es el que se graba.</li><li>Lo que se lee en pantalla, los nombres, las cifras y cómo se pronuncian.</li>'
+                   '<li>El orden de las escenas y qué cuenta cada una. Los colores, el estilo y los cuadros se aprueban después, en el storyboard.</li></ul></div>'
+                   f'<p>Con el guion aprobado empieza la construcción en 3D. Un cambio de texto después de esta aprobación es una ronda adicional ({CO.q(T["extras"]["ronda_guion"]["precio"])}), '
+                   'porque obliga a rehacer escenas ya construidas.</p>' + CO.firmas(P["cliente"], em), 420))
+    CO.paginar(D, bloques, 880)
+    return D.html()
+
+
+def armar_guion(a, E, G, F, total):
+    """guion/guion-vN.{json,html,pdf} (y png/ para mirarlo)."""
+    exigir_fase(E, "guion")
+    p = falta_revisor(E, "guion")
+    if p:
+        print("NO: " + p)
+        return 1
+    n, fecha = version(E, "guion"), CO.hoy(a.fecha).isoformat()
+    previo = anterior(E, "guion")
+    cambiadas = cambios_desde(G, previo)
+    if previo and not cambiadas and previo.get("huella") == huella_guion(G):
+        print(f"NO: es el mismo texto de la v{n - 1}, que ya se le mandó al cliente")
+        return 1
+    d = E.ruta("guion")
+    os.makedirs(d, exist_ok=True)
+    base = os.path.join(d, f"guion-v{n}")
+    with open(base + ".html", "w", encoding="utf-8") as f:
+        f.write(CO.armar_documento(E.base, f"Guion v{n} · {G['titulo']}", paginas_guion(E, G, F, n, fecha, cambiadas), "guion.html"))
+    if not a.sin_pdf and not CO.exportar_pdf(base + ".html", base + ".pdf", os.path.join(d, "png")):
+        return 1
+    CO.escribir_json(base + ".json", {"v": n, "fecha": fecha, "huella": huella_guion(G), "archivos": [f"guion-v{n}.pdf"], "estimado_s": total, "guion": G})
+    print(f"OK {rel(base)}.pdf\nMíralo página por página ({rel(os.path.join(d, 'png'))}/). Cuando se lo mandes al cliente: encargo.py enviado {E.orden()} --que guion")
     return 0
 
 
@@ -545,7 +755,13 @@ def main(argv=None):
         return s
     orden("digesto", cmd_digesto, "lo que lee cada agente").add_argument("--para", required=True, choices=("documentalista", "guionista", "revisor"))
     orden("ficha", cmd_ficha, "EN1: la ficha y sus citas").add_argument("--check", action="store_true", help="(es lo que hace siempre)")
-    orden("guion", cmd_guion, "EN2: el guion del cliente").add_argument("--check", action="store_true", help="solo revisa")
+    g = orden("guion", cmd_guion, "EN2 y, si pasa, la versión en PDF para el cliente")
+    g.add_argument("--check", action="store_true", help="solo revisa")
+    g.add_argument("--sin-pdf", action="store_true", help="solo el HTML (pruebas)")
+    g.add_argument("--fecha")
+    v = orden("enviado", cmd_enviado, "anota que esa versión ya se le mandó al cliente")
+    v.add_argument("--que", required=True, choices=("guion", "storyboard", "revision", "final"))
+    v.add_argument("--fecha")
     orden("revisado", cmd_revisado, "¿el revisor dio por bueno esto?").add_argument("--fase", required=True, choices=FASES_REVISOR)
     a = ap.parse_args(argv)
     if not a.cmd:

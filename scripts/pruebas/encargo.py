@@ -4,7 +4,7 @@
 Cubre: EN1 (una cita que no está, un valor que la cita no dice, un cálculo, dos valores para lo mismo, un documento sin leer,
 un documento que cambió), EN2 (un número o un año sin su dato en ESA escena, un número en letras, una contradicción sin
 resolver, una pregunta que bloquea, fórmulas de redes, lo que no debe salir, la duración, los capítulos, el texto aprobado
-que no cambia) y la constancia del revisor. Cada caso cambia una sola cosa y comprueba que salta esa falla y no otra.
+que no cambia), la constancia del revisor y las versiones del guion (armar, enviar, ronda, lo que cambió, aprobar; con PDF sin RAPIDO=1). Cada caso cambia una sola cosa y comprueba que salta esa falla y no otra.
 
 Uso: python3 scripts/pruebas/encargo.py [--sin-pdf]   (exit 0 ok · 1 falla)
 """
@@ -91,6 +91,7 @@ def probar_guion(E, G, F):
     caso("una fórmula de redes", "es de redes", pega(2, "Adentro", "Sígueme. Adentro"))
     caso("lo que el cliente no quiere", "pidió que no salga", pega(2, "Adentro", "Sin precios, adentro"))
     caso("«en suma»", "está vetado", pega(2, "Adentro", "En suma, adentro"))
+    caso("un número sin dato en la sinopsis", "la sinopsis, el mensaje o el cierre dicen 77", lambda G: G.update(sinopsis="Son 77 pasos."))
     caso("demasiado corto", "se contrataron", lambda G: G["escenas"].__setitem__(slice(2, 5 if len(G["escenas"]) == 6 else 8), []) or [e.update(n=k) for k, e in enumerate(G["escenas"], 1)], solo=False)
     caso("una sigla sin lectura", "no tiene lectura", pega(2, "Adentro", "En la XQZT, adentro"))
     ok(not EN.revisar_guion(E, cambiado(cambiado(G, pega(2, "Adentro", "En la XQZT, adentro")), lambda G: G["pronunciacion"].append({"texto": "XQZT", "lectura": "equis cu"})), F)[0], "EN2 con su lectura, la sigla pasa")
@@ -107,6 +108,7 @@ def probar_guion(E, G, F):
 
 
 def main():
+    con_pdf = "--sin-pdf" not in sys.argv and os.environ.get("RAPIDO") != "1"
     import video3d as V3
     ok((EN.RITMO, EN.COLA_CORTE, EN.COLA_CIERRE) == (V3.RITMO_3D, V3.COLA_CORTE, V3.COLA_CIERRE), "los tiempos de encargo.py son los de video3d.py")
     tmp = tempfile.mkdtemp(prefix="encargo-")
@@ -130,6 +132,46 @@ def main():
         ok(correr(tmp, *r)[0] == 1, "una falta que bloquea manda sobre el veredicto")
         rev(huella="otra")
         ok(correr(tmp, *r)[0] == 1, "una revisión de otra versión no vale")
+        # las versiones del guion: revisado → armado → enviado → ronda → v2 con lo que cambió → aprobado y bloqueado
+        g1 = ("guion", "biodigestor", "--video", "1", "--fecha", "2026-12-17") + (() if con_pdf else ("--sin-pdf",))
+        ok(correr(tmp, *g1)[0] == 1, "sin el visto bueno del revisor no se arma el guion para el cliente")
+        rev()
+        rc, out = correr(tmp, *g1)
+        ok(rc == 0 and os.path.isfile(E.ruta("guion", "guion-v1.html")), "arma el guion v1: " + out)
+        html = open(E.ruta("guion", "guion-v1.html"), encoding="utf-8").read()
+        ok("manual.docx, párrafo 2" in html and "Cómo revisar este guion" in html and "D01" not in html and "https://" not in html and "contradicción" not in html, "el PDF cita los documentos por su nombre y no trae ids ni notas internas")
+        ok(correr(tmp, "guion", "biodigestor", "--video", "2", "--sin-pdf")[0] == 1, "el video 2 todavía no va en guion")
+        env = lambda *x: correr(tmp, "enviado", "biodigestor", "--video", "1", *x)   # noqa: E731
+        if not con_pdf:
+            open(E.ruta("guion", "guion-v1.pdf"), "w").write("x")
+        ok(env("--que", "storyboard")[0] == 1 and env("--que", "guion", "--fecha", "2026-12-17")[0] == 0, "se anota el envío de lo que existe")
+        av = lambda *x: DEMO.cli(tmp, "avanzar", "biodigestor", "--video", "1", "--fecha", "2026-12-18", *x)   # noqa: E731
+        av("--ronda", "--nota", "Que diga corral de la casa")
+        ok("Que diga corral de la casa" in correr(tmp, "digesto", "biodigestor", "--video", "1", "--para", "guionista")[1], "lo que pidió el cliente llega al guionista")
+        ok("es el mismo texto" in correr(tmp, *g1)[1], "no se arma otra versión igual a la enviada")
+        G = E.guion()
+        G["escenas"][4]["texto"] = G["escenas"][4]["texto"].replace("Así, nada se tira.", "Así, no se tira nada.")
+        CO.escribir_json(E.ruta("guion.json"), G)
+        rev()
+        E = EN.Encargo(tmp, "biodigestor", 1)
+        rc, out = correr(tmp, *g1, "--sin-pdf")
+        html = open(E.ruta("guion", "guion-v2.html"), encoding="utf-8").read()
+        ok(rc == 0 and "Cambió la escena 5;" in html and html.count('class="nueva"') == 1, "la v2 marca solo lo que cambió: " + out)
+        open(E.ruta("guion", "guion-v2.pdf"), "w").write("x")
+        G["escenas"][0]["se_ve"] += " Es de mañana."
+        CO.escribir_json(E.ruta("guion.json"), G)
+        ok("cambió después de armar" in env("--que", "guion")[1], "no se anota como enviado un guion que cambió después de armarse")
+        G["escenas"][0]["se_ve"] = G["escenas"][0]["se_ve"].replace(" Es de mañana.", "")
+        CO.escribir_json(E.ruta("guion.json"), G)
+        ok(env("--que", "guion", "--fecha", "2026-12-18")[0] == 0, "enviada la v2")
+        av("--aprobar")
+        E = EN.Encargo(tmp, "biodigestor", 1)
+        ok(E.V["aprobado"]["guion"] == {"v": 2, "fecha": "2026-12-18", "huella": EN.huella_guion(G)}, "lo aprobado guarda la huella del texto")
+        G["escenas"][4]["texto"] += " Nada."
+        CO.escribir_json(E.ruta("guion.json"), G)
+        ok("ya está APROBADO" in correr(tmp, "guion", "biodigestor", "--video", "1", "--check")[1], "el guion aprobado no cambia")
+        CO.escribir_json(E.ruta("guion.json"), CO.leer_json(E.ruta("guion", "guion-v2.json"))["guion"])
+        ok(correr(tmp, "guion", "biodigestor", "--video", "1", "--check")[0] == 0, "y se recupera de la versión aprobada")
         # los digestos: el material del cliente va avisado, y el guionista no ve lo que no puede usar como si valiera
         for para in ("documentalista", "guionista", "revisor"):
             rc, out = correr(tmp, "digesto", "biodigestor", "--video", "2", "--para", para)
