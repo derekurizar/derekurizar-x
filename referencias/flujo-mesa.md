@@ -190,13 +190,6 @@ va en la mitad de arriba del marco (la cámara lo centra) y el número que la vo
 
 **Reglas (gates MV15–MV19, sobre los datos).**
 
-| Gate | Pide |
-|---|---|
-| MV15 | forma: `set` que existe, `estilo` del catálogo y con motor, `piezas` con `id` y `tipo`, `protagonista` que es una pieza, cámara con sus campos y la primera clave sin `dice`, eventos con `tipo` y `dur`, marcas con `lugar` y `texto`; nada de titulares ni cifras dentro; no en una escena tablero |
-| MV16 | concordancia: cada `dice` (y `hasta_dice`) lo dice la voz de esa mesa; las claves de cámara, en el orden en que la voz las dice |
-| MV17 | un solo estilo de maqueta por video |
-| MV18 | carga: la mesa de la maqueta dura 5–24 s; ≤ 3 golpes encima; ≤ 2 maquetas por video |
-| MV19 | `maqueta3d.py check --pieza --lienzo 950x1040` en 0 fallas (M3D1–M3D4, M3D6, M3D8, M3D11: lugares y piezas que existen, velocidad de cámara, marcas dentro del cuadro y sin pisarse, eventos a la vista); el mensaje del motor llega tal cual, con sus segundos contados desde el inicio de la mesa |
 
 Además: la cámara que llega, cada evento y cada marca cuentan como **entradas** para MV2 (cada oración trae una; ningún
 hueco de más de 6 s dentro de la maqueta); cada cifra o año que la voz dice se ve en un golpe o en una marca (MV1); un
@@ -230,7 +223,7 @@ Lo que hace el motor solo (`scripts/mesa.py`, `video_hf.py` y `youtube_hf.py`):
 - **El documento** (página o frase) pasa por **una luz de escáner** antes del marcador (`"escanea": false` la quita).
 - **El pin del mapa** cae con una onda.
 
-Lo que pide el plano (tabla en `referencias/roles/video-realizador.md` § «La mesa con oficio»): foto `revela` (polaroid)
+Lo que pide el plano (tabla en `referencias/roles/video-realizador/piezas.md`): foto `revela` (polaroid)
 y `lupa`; persona `voltea`; `sello` (la atribución que se ve: «SEGÚN SU VIDEO»); recorte `escanea`; cita `tapa` y
 `grabada` (la onda que late mientras la voz lee: no es una toma); lista `cuenta` (contador); fecha calendario `desde` +
 `iso` (pasa hojas); `silencio` (la música calla 0.6 s antes de la revelación, efecto `_silencio` en `youtube.pista_final`,
@@ -297,30 +290,11 @@ en `sesiones/_modulos_mesa/<id>/hoja.png`), `registrar` (el único escritor de `
 
 ## 5. Gates MV (`video_hf.py plano --check`, sobre los datos)
 
-| Gate | Pide |
-|---|---|
-| MV1 | cada cifra o año que la voz dice se ve cuando se dice: la pieza que lo muestra sigue al frente o compacta en ese momento (m233; el chip de acto se va en el primer repliegue) |
-| MV2 | cada oración trae una pieza, una marca o un paso; ningún hueco de más de 4 s |
-| MV3 | una foto, una sola vez |
-| MV4 | respaldo por tipo (ficha y crédito de la foto, nota leída del recorte, página del documento…); foto de un proceso judicial solo donde la voz nombra a alguien |
-| MV5 | no relleno: ≥ 50 % de oraciones con pieza nueva, ≥ 35 % de archivo real (aviso bajo 50 %), ≥ 4 tipos, ≤ 2 rótulos de texto seguidos |
-| MV6 | carga: mesa de 3–24 s y ≤ 6 piezas; entradas a ≥ 0.4 s; el golpe de un tablero, tras su último paso |
-| MV7 | sin cámara |
-| MV8 | lectura: `0.5 + 0.3 × palabras no dichas` s al frente (≥ 1 s) |
-| MV9 | pila (no es un gate: no hay `FALLA MV9`; sale de cómo `componer` coloca las piezas): ≤ 4 piezas al frente (3 en fila, `PILA_LEGIBLES`, más una chica al lado de la tercera) y ≤ 2 compactas arriba (`PILA_COMPACTAS`) |
-| MV10 | zona segura por geometría, en 9:16 y en 4:5 |
-| MV11 | ninguna pieza se dibuja a menos del 72 % de su tamaño |
-| MV12 | alegato: los hilos de una `red` atribuida van punteados, con `etiqueta` «Según…» y con la voz de la mesa atribuyendo; quien acusa, sin hilos |
-| MV13 | un solo acento al frente a la vez: falla si una cifra o una barra comparte el acento con otra o con una nota; otras dos piezas en acento a la vez, aviso (§ 5b); `crema` solo en `cifra`, `termino` y `barra` |
-| MV14 | el cuadro 0 abre con ≥ 2 piezas ya puestas (el gancho no lleva maqueta) |
-| MV15–MV19 | la maqueta 3D de una mesa: forma, concordancia con la voz, un solo estilo, carga y los gates del motor (§ 3b) |
-| MV20 | ninguna pieza escribe un nombre que la verificación descartó (`historia.nombres_vetados`; solo con `historia.json`); el pie de una foto de Commons u oficial que repite lo que muestra no cuenta (2026-11-16, Pinulito) |
-| MV22 | el cuadro 0 a sangre (m225, trabajos desde el 2026-11-18): con la foto del gancho (escena 1 con `N.foto`: /historia, /serie y el gancho con foto de /video), la primera mesa es de piezas, abre con el golpe `foto` de esa foto sin `dice` y la primera pieza con `dice` cae ≥ 1 s después (`SANGRE_MIN_S`); si no, falla. Aviso si la foto donde aterriza la portada se repliega < 1.2 s tras el corte (`PORTADA_ATERRIZA_S`, m390). /explica, /sabias y /congreso abren con texto cinético o su tablero: sin foto del gancho, no corre |
-| MV24 | la `luz` vuelve a una pieza, no tapa un hueco: aviso con más de 2 por video (`LUCES_MAX`) o dos seguidas sobre la misma pieza (m389) |
-| MV25 | un recorte fechado > 2 años después del año que dice la voz de su escena (o de su mesa) se lee como contradicción: aviso; se prefiere la nota del año del hecho (m388) |
-| MV26 | una escena `cita` con audio de archivo real (`historia.py cita-audio`, `grabada` en escenas.json) lleva su pieza `cita` con `grabada` (la tarjeta con la onda y el crédito): falla (m421) |
-| MV23 | lo que una pieza hace con la voz (encender, sumar a la lista, sellar, voltear, cada `_dice` de un módulo) pasa ≥ 1 s antes de que se repliegue (`mesa.REMATE_S`); y el motor no empieza a revelar una foto ni a marcar un texto que no alcanza a terminar (`ventana_anim`: se acelera o no se hace). Usuario, 2026-11-18 |
-| MV21 | el chip de acto no adelanta: falla si nombra algo (un trozo de su título con una palabra de peso, o un nombre propio) que la voz de su mesa dice por primera vez > 4 s después de que entra; aviso si eso pasa en otra mesa o si repite palabras del golpe de arriba. Arreglo: `acto_dice` o `"rotulo": false` (2026-11-17) |
+Las reglas con código de la mesa (MV1–MV26: qué exige cada una y cómo se arregla) viven en un solo lugar,
+`scripts/reglas/mesa.json`, y se piden: `python3 scripts/video.py reglas` (todas), `--para realizador` o por su sigla
+(`reglas MV8 MV13`). Ninguna guía las repite. MV9 no es un gate: es cómo el motor apila las piezas (≤ 4 al frente y
+≤ 2 compactas arriba).
+
 
 MV1–MV7 son YT13–YT19 del núcleo con las constantes del vertical (`REGLAS`), y MV15–MV19 son YT20–YT24. `hyperframes check` añade sus propios
 avisos (texto bajo 28 px, texto sin tiempo de lectura, tramos sin cambio): se leen en `video_hf.py revisar`.

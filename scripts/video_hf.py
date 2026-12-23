@@ -2605,7 +2605,7 @@ def cmd_digesto(a):
     for ln in MS.digesto_maqueta(ctx):
         print(ln)
     # la mesa con oficio (2026-11-18): lo que cada pieza puede hacer al entrar y los módulos del constructor (común con el 16:9)
-    for ln in MS.lineas_oficio("referencias/roles/video-realizador.md"):
+    for ln in MS.lineas_oficio("referencias/roles/video-realizador/piezas.md"):
         print(ln)
     return 0
 

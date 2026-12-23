@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.join(RAIZ, "scripts"))
 import reglas as RG  # noqa: E402
 
 # flujo → (el script cuyas reglas son suyas, el patrón de sus siglas)
-FLUJOS = {"historia": ("historia.py", r"H\d+[a-z]?")}
+FLUJOS = {"historia": ("historia.py", r"H\d+[a-z]?"), "mesa": ("video_hf.py", r"MV\d+[a-z]?")}
 TABLA_MAX = 1700
 F = []
 
@@ -55,6 +55,7 @@ for flujo, (script, sigla) in FLUJOS.items():
         n = len(RG.texto(reg, rol).split())
         ok(n <= TABLA_MAX, "%s: la tabla del %s tiene %d palabras (máximo %d): acorta un `exige` o pasa un grupo a `a_demanda`" % (flujo, rol, n, TABLA_MAX))
     rol = "guionista" if "guionista" in roles else roles[0]
+    script = reg.get("script") or script   # el script que lleva el subcomando `reglas` (la mesa: video.py)
     rc, sal = correr("scripts/%s" % script, "reglas", "--para", rol)
     ok(rc == 0 and sal == RG.texto(reg, rol), "%s.py reglas --para %s imprime la tabla del registro" % (flujo, rol))
     una = sorted(ids)[0]

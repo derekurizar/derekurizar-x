@@ -66,8 +66,8 @@ def texto(reg, para=None, gate=None, ids=None):
         lineas.append("- **%s** %s — %s [%s]" % (r["id"], r["nombre"], r["exige"], donde))
     for g, lista in demanda.items():
         lineas.append("\n## %s (se piden cuando el guion las usa)" % titulos.get(g, g))
-        lineas.append("%s → `python3 scripts/%s.py reglas %s`" % (" · ".join("%s %s" % (r["id"], r["nombre"]) for r in lista), reg["flujo"], lista[0]["id"]))
-    cab = "# Reglas con código de /%s%s%s (%d)" % (reg["flujo"], " para el %s" % para if para else "", " en `%s`" % gate if gate else "", len(rs))
+        lineas.append("%s → `python3 scripts/%s reglas %s`" % (" · ".join("%s %s" % (r["id"], r["nombre"]) for r in lista), reg.get("script") or reg["flujo"] + ".py", lista[0]["id"]))
+    cab = "# Reglas con código de %s%s%s (%d)" % (reg.get("titulo") or "/" + reg["flujo"], " para el %s" % para if para else "", " en `%s`" % gate if gate else "", len(rs))
     pie = (reg.get("ademas") or {}).get(para or "")
     return "\n".join([cab, "El gate las comprueba todas y su mensaje de FALLA dice el arreglo: esta tabla es para escribir bien a la primera."]
                      + lineas + (["", pie] if pie and not ids else [])) + "\n"

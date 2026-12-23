@@ -1,0 +1,338 @@
+{
+ "_comentario": "Las reglas con código de la mesa de archivo vertical (MV1–MV26): qué exige cada una. `video.py reglas [--para realizador] [ID…]` la imprime y las guías no la repiten. MV9 no es un gate (es cómo el motor apila las piezas). Sin fechas ni ids de mejora.",
+ "flujo": "mesa",
+ "grupos": [
+  [
+   "voz",
+   "Lo que se ve sigue a la voz"
+  ],
+  [
+   "archivo",
+   "Archivo real y respaldo"
+  ],
+  [
+   "cuadro",
+   "El cuadro"
+  ],
+  [
+   "cuadro0",
+   "El cuadro 0"
+  ],
+  [
+   "maqueta",
+   "La maqueta dentro de una mesa"
+  ]
+ ],
+ "ademas": {
+  "realizador": "MV1–MV7 son los gates del núcleo común con el 16:9 (YT13–YT19) con las constantes del vertical. `hyperframes check` añade sus avisos (texto chico, texto sin tiempo de lectura, tramos sin cambio): se leen al revisar."
+ },
+ "reglas": [
+  {
+   "id": "MV1",
+   "nombre": "la cifra se ve cuando se dice",
+   "grupo": "voz",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "cada cifra o año que la voz dice tiene una pieza que lo muestra, al frente o compacta en ese momento."
+  },
+  {
+   "id": "MV2",
+   "nombre": "sin huecos",
+   "grupo": "voz",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "cada oración trae una pieza, una marca o un paso; ningún hueco de más de 4 s. Dentro de un tablero la falla dice «requiere retoque_guion»: no es tuya, va en `nota`."
+  },
+  {
+   "id": "MV8",
+   "nombre": "tiempo de lectura",
+   "grupo": "voz",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "cada pieza queda al frente `0.5 + 0.3 × palabras que la voz no dice` segundos (≥ 1 s) antes de replegarse o barrerse. Se arregla con menos palabras en la pieza, quitando la que la desplaza o partiendo la mesa."
+  },
+  {
+   "id": "MV23",
+   "nombre": "lo que la pieza hace, antes de irse",
+   "grupo": "voz",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "lo que una pieza hace con la voz (encender, sumar a la lista, sellar, voltear, cada `_dice` de un módulo) pasa ≥ 1 s antes de que se repliegue."
+  },
+  {
+   "id": "MV21",
+   "nombre": "el chip de acto no adelanta",
+   "grupo": "voz",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "el rótulo de acto no nombra algo que la voz de su mesa dice por primera vez más de 4 s después de que entra. Arreglo: `acto_dice` o `\"rotulo\": false` en la mesa."
+  },
+  {
+   "id": "MV3",
+   "nombre": "una foto, una vez",
+   "grupo": "archivo",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "la misma foto no entra dos veces en el video."
+  },
+  {
+   "id": "MV4",
+   "nombre": "respaldo por tipo",
+   "grupo": "archivo",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "cada pieza tiene su respaldo: la foto, su ficha con crédito; el recorte, una nota ya leída con el titular igual y el extracto literal; el documento, su página; la barra, valores que la voz dice o que están en los datos. Una foto de un proceso judicial va solo donde la voz nombra a quien sale en ella."
+  },
+  {
+   "id": "MV5",
+   "nombre": "no relleno",
+   "grupo": "archivo",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "≥ 50 % de las oraciones con pieza nueva, ≥ 35 % de archivo real (aviso bajo 50 %), ≥ 4 tipos de pieza y a lo sumo dos rótulos de texto seguidos."
+  },
+  {
+   "id": "MV20",
+   "nombre": "nombres descartados",
+   "grupo": "archivo",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "ninguna pieza escribe un nombre que la verificación descartó. El pie de una foto oficial o de Commons que repite lo que muestra no cuenta."
+  },
+  {
+   "id": "MV25",
+   "nombre": "recorte del año del hecho",
+   "grupo": "archivo",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "un recorte fechado más de 2 años después del año que dice la voz de su escena se lee como contradicción (aviso): prefiere la nota del año del hecho."
+  },
+  {
+   "id": "MV26",
+   "nombre": "cita con audio real",
+   "grupo": "archivo",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "una escena `cita` con audio de archivo lleva su pieza `cita` con `grabada`."
+  },
+  {
+   "id": "MV6",
+   "nombre": "carga de la mesa",
+   "grupo": "cuadro",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "una mesa dura 3–24 s y lleva ≤ 6 piezas; las entradas van a ≥ 0.4 s una de otra; el golpe de un tablero entra tras su último paso."
+  },
+  {
+   "id": "MV7",
+   "nombre": "sin cámara",
+   "grupo": "cuadro",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "la cámara no se mueve y nada se escala para aparentar ritmo (solo la maqueta mueve la cámara, dentro de su marco)."
+  },
+  {
+   "id": "MV10",
+   "nombre": "zona segura",
+   "grupo": "cuadro",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "cada pieza cabe en la zona segura por geometría, en 9:16 y en 4:5."
+  },
+  {
+   "id": "MV11",
+   "nombre": "tamaño mínimo",
+   "grupo": "cuadro",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "ninguna pieza se dibuja a menos del 72 % de su tamaño."
+  },
+  {
+   "id": "MV13",
+   "nombre": "un solo acento",
+   "grupo": "cuadro",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "falla si una `cifra` o una `barra` comparte el acento con otra o con una nota al frente; otras dos piezas en acento a la vez solo avisan. Arreglo: `\"crema\": true` en la que no es el dato que la voz dice (solo `cifra`, `termino` y `barra`), `\"limpia\": true` en la que entra, o quitar el `resalta`, el `lazo` o el `acento` que sobra."
+  },
+  {
+   "id": "MV12",
+   "nombre": "alegato a la vista",
+   "grupo": "cuadro",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "los hilos de una `red` atribuida van punteados (`atribuida: true`), con `etiqueta` «Según…» y con la voz de la mesa atribuyendo; quien acusa va en `acusadores`, sin hilos."
+  },
+  {
+   "id": "MV24",
+   "nombre": "la luz vuelve, no tapa",
+   "grupo": "cuadro",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "`luz` es para volver a una pieza ya puesta: aviso con más de 2 por video o dos seguidas sobre la misma pieza."
+  },
+  {
+   "id": "MV14",
+   "nombre": "el cuadro 0",
+   "grupo": "cuadro0",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "la primera mesa abre con ≥ 2 piezas sin `dice`, ya puestas antes de que suene nada; el gancho no lleva maqueta."
+  },
+  {
+   "id": "MV22",
+   "nombre": "la portada a sangre",
+   "grupo": "cuadro0",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "si el gancho trae su foto, la primera mesa es de piezas, abre con el golpe `foto` de esa foto sin `dice` y la primera pieza con `dice` cae ≥ 1 s después. Aviso si la foto donde aterriza la portada se repliega antes de 1.2 s."
+  },
+  {
+   "id": "MV15",
+   "nombre": "forma de la maqueta",
+   "grupo": "maqueta",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "el bloque `maqueta` tiene set, estilo, piezas y cámara válidos; mesa de 5–24 s.",
+   "a_demanda": true
+  },
+  {
+   "id": "MV16",
+   "nombre": "la maqueta sigue a la voz",
+   "grupo": "maqueta",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "cada `dice` de la cámara, los eventos y las marcas está en la voz de su mesa y en orden; ningún hueco de más de 6 s.",
+   "a_demanda": true
+  },
+  {
+   "id": "MV17",
+   "nombre": "un solo estilo",
+   "grupo": "maqueta",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "≤ 2 maquetas por video y todas del mismo estilo.",
+   "a_demanda": true
+  },
+  {
+   "id": "MV18",
+   "nombre": "carga sobre la maqueta",
+   "grupo": "maqueta",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "≤ 3 golpes encima, uno a la vez y chicos; ni en el gancho ni en un tablero.",
+   "a_demanda": true
+  },
+  {
+   "id": "MV19",
+   "nombre": "los gates del motor",
+   "grupo": "maqueta",
+   "donde": [
+    "plano --check"
+   ],
+   "roles": [
+    "realizador"
+   ],
+   "exige": "los del motor de la maqueta (vuelos bruscos, encuadre, lo que no se ve), con los segundos contados desde el inicio de la mesa: corrige la cámara, la marca o el evento que nombra.",
+   "a_demanda": true
+  }
+ ],
+ "script": "video.py",
+ "titulo": "la mesa de archivo"
+}

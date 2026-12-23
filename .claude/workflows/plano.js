@@ -10,7 +10,7 @@ export const meta = {
   ],
 }
 
-// Guías: referencias/flujo-mesa.md y referencias/roles/video-realizador.md. Los gates viven en scripts/video_hf.py (MV1–MV26,
+// Guías: referencias/roles/video-realizador.md (núcleo y modos) y, para la sesión, referencias/flujo-mesa.md. Los gates viven en scripts/video_hf.py (MV1–MV26,
 // sobre los datos: nunca sobre píxeles) y scripts/mesa.py.
 
 // ── Argumentos ───────────────────────────────────────────────────────────────
@@ -137,11 +137,17 @@ const S = {
 const rel = (p) => String(p || '').replace(/^\.\//, '').replace(/^.*?\/(?=sesiones\/)/, '')
 
 phase('Plano')
-const directiva = (fallos) => `Eres el REALIZADOR del video vertical (lee referencias/roles/video-realizador.md y referencias/flujo-mesa.md). TRABAJO = ${trabajo}. ` +
+// El realizador lee su núcleo y SOLO los archivos de su modo (referencias/roles/video-realizador/): escribir el plano
+// entero es un modo; arreglar uno que ya existe (una reparación del gate, el juez, lo construido, una nota del usuario)
+// es otro, que no vuelve a leer cómo se escribe un plano. Antes cada llamada leía la guía entera y flujo-mesa.md.
+const GUIA_REALIZADOR = { plano: guia('video-realizador', 'plano', 'piezas'), corregir: guia('video-realizador', 'corregir', 'piezas') }
+const directiva = (fallos, corrige) => `Eres el REALIZADOR del video vertical: ${GUIA_REALIZADOR[(notas || corrige || fallos.length) ? 'corregir' : 'plano']}. TRABAJO = ${trabajo}. ` +
   `Insumo: python3 scripts/video.py plano ${trabajo} --digesto. ` +
   (notas
-    ? `RETOQUE: ${trabajo}/plano.json ya existe y el usuario pidió esto: ${notas}. Cambia solo lo que piden esas notas y lo que el gate exija por ellas. `
-    : `Escribe ${trabajo}/plano.json (si ya existe, consérvalo y arregla solo lo que el gate marque). `) +
+    ? `MODO corregir · RETOQUE: ${trabajo}/plano.json ya existe y el usuario pidió esto: ${notas}. Cambia solo lo que piden esas notas y lo que el gate exija por ellas. `
+    : (corrige || fallos.length)
+      ? `MODO corregir: ${trabajo}/plano.json ya existe; consérvalo y arregla solo lo que se te pide abajo. `
+      : `MODO plano: escribe ${trabajo}/plano.json (si ya existe, consérvalo y arregla solo lo que el gate marque). `) +
   `Corre python3 scripts/video.py plano ${trabajo} --check --hoja hasta que no quede ninguna falla. No edites código ni cambies el guion ni la voz. ` +
   `Devuelve el RETORNO del gate, recursos (los ids que bajaste), nota y briefs (≤ ${BRIEFS_MAX}: {motor: "mesa"} una pieza que la mesa no sabe dibujar y su catálogo no tiene —python3 scripts/mesa_modulo.py catalogo --para realizador—, o {motor: "maqueta"} lo que una maqueta 3D necesitaría; vacío si nada).` +
   (fallos.length ? ` REPARACIÓN: ${fallos.join('; ')}.` : '')
@@ -175,7 +181,7 @@ if (!r && soloTablero(ultimo) && !A.sin_pasos) {
   const fallasTab = delGuion(ultimo)
   const escenasTab = [...new Set(fallasTab.map((f) => Number(f.match(MARCA_GUION)[1])))]
   const x = await agentRol(
-    `Eres el REALIZADOR del video vertical (lee referencias/roles/video-realizador.md y «Tablero» en referencias/flujo-mesa.md). TRABAJO = ${trabajo}. ` +
+    `Eres el REALIZADOR del video vertical: ${GUIA_REALIZADOR.corregir}. TRABAJO = ${trabajo}. ` +
       `ARREGLO DE PASOS DEL TABLERO (m387): ${trabajo}/plano.json ya existe y solo falla dentro del tablero de ${escenasTab.map((n) => 'E' + n).join(', ')}: ${fallasTab.join(' · ')}. ` +
       `Eso no se arregla en el plano sino en los pasos de la animación de esa escena del guion. Propón el cambio MÍNIMO de sus pasos: en el orden en que la voz los dice y un paso por cada oración larga que hoy no tiene el suyo; ` +
       `NUNCA cambies una voz (texto, narración, promesa, cierre): la voz ya está grabada. El script es el del flujo con probar (el «tipo» de ${trabajo}/video.json: historia o serie → historia.py, explica → explica.py, los demás → video.py; el formato de --cambios en su probar --help). ` +
@@ -219,7 +225,7 @@ if (r && (r.briefs || []).length && !A.sin_constructor) {
   }
   if (construidos.length) {
     const lista = construidos.map((c) => `«${c.tipo}» (${c.clase}; ejemplo ${JSON.stringify(c.ejemplo || {})}) para la frase «${(c.brief || {}).frase || ''}»`).join('; ')
-    const r3 = await conReparacion('plano (constructor)', (fallos) => agentRol(directiva(fallos) +
+    const r3 = await conReparacion('plano (constructor)', (fallos) => agentRol(directiva(fallos, true) +
       ` CONSTRUCTOR: tus briefs ya existen en el catálogo: ${lista}. Úsalos en las mesas de esas frases si de verdad las cuentan mejor; cambia solo esas mesas y deja el gate en 0. No pidas más briefs.`,
     { agentType: 'video-realizador', schema: S.plano, phase: 'Constructor', label: 'plano-construido' }), validarPlano, 1)
       .catch((e) => { avisar(`AVISO: el realizador no dejó el gate en 0 con lo construido (${String(e.message).split('\n')[0]}); queda el plano anterior.`); return null })
@@ -244,7 +250,7 @@ if (r && r.gate === 'ok' && !A.sin_juez) {
   const bloquean = juez ? juez.desajustes.filter((x) => x.gravedad === 'bloquea') : []
   if (juez) log(`Juez del plano: ${bloquean.length} desajuste(s) que bloquean · ${juez.desajustes.length - bloquean.length} mejora(s)`)
   if (bloquean.length) {
-    const r2 = await conReparacion('plano (juez)', (fallos) => agentRol(directiva(fallos) +
+    const r2 = await conReparacion('plano (juez)', (fallos) => agentRol(directiva(fallos, true) +
       ` JUEZ DEL PLANO: un espectador que solo vio la hoja de golpes encontró esto; corrige SOLO estas filas en ${trabajo}/plano.json (otra pieza, otro golpe de arriba o mover la pieza a la oración que la nombra), sin tocar el resto, y deja el gate en 0: ${JSON.stringify(bloquean)}.`,
     { agentType: 'video-realizador', schema: S.plano, phase: 'Juez', label: 'plano-corrige' }), validarPlano, 1)
       .catch((e) => { avisar(`AVISO: el realizador no dejó el gate en 0 tras el juez (${String(e.message).split('\n')[0]}): revisa ${trabajo}/juez_plano.json y relanza con args.notas.`); return null })

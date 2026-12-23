@@ -8209,10 +8209,14 @@ def main():
     p = sub.add_parser("entregar")
     p.add_argument("trabajo")
     p.add_argument("--salida")
+    import reglas as RG   # la tabla de las reglas con código de la mesa (scripts/reglas/mesa.json): las guías no la repiten
+    RG.argumentos(sub.add_parser("reglas", help="las reglas con código de la mesa de archivo (MV1–MV26): --para realizador, --gate, o sus ids"))
     a = ap.parse_args()
     if not a.cmd:
         ap.print_help()
         return 2
+    if a.cmd == "reglas":
+        return RG.cmd("mesa", a)
     if a.cmd == "ganchos" and a.check:
         a.usar = None
     return {"preparar": cmd_preparar, "ganchos": cmd_ganchos, "elegir": cmd_elegir, "cierres": cmd_cierres, "probar": cmd_probar, "aplicar": cmd_aplicar, "guion": cmd_guion, "narracion": cmd_narracion, "oyente": cmd_oyente, "variante": cmd_variante, "fotos": cmd_fotos, "voz": cmd_voz, "descargar": cmd_descargar,

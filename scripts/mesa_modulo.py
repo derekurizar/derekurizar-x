@@ -356,7 +356,7 @@ def imprimir_catalogo(para):
               % (x["id"], x.get("clase"), x.get("descripcion"), x.get("cuando"), ps or "(ninguno)", json.dumps((x.get("ejemplo") or {}).get("datos"), ensure_ascii=False),
                  (x.get("tamano") or ["?", "?"])[0], (x.get("tamano") or ["?", "?"])[1], x.get("fondo", "papel"), x.get("sonido")))
     if para == "realizador":
-        print("  (* = requerido). ¿Nada de esto cuenta lo que dice la voz? Pide un módulo nuevo con un brief {\"motor\": \"mesa\", …} (referencias/roles/video-realizador.md).")
+        print("  (* = requerido). ¿Nada de esto cuenta lo que dice la voz? Pide un módulo nuevo con un brief {\"motor\": \"mesa\", …} (referencias/roles/video-realizador/plano.md).")
     return 0
 
 

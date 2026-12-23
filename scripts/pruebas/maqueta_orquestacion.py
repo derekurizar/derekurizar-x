@@ -114,7 +114,7 @@ def sin_tipos_a_mano():
     ok(len(tipos) >= 5, "el catálogo está vacío o casi: corre maqueta3d.py catalogo --registrar")
     archivos = [".claude/workflows/video3d.js", ".claude/workflows/plano.js", ".claude/agents/video3d-director.md",
                 ".claude/agents/maqueta-constructor.md", "referencias/roles/video3d-director.md", "referencias/roles/maqueta-constructor.md",
-                "referencias/roles/video-realizador.md", "referencias/roles/video-critico/3d.md", "referencias/roles/explica-editor.md",
+                "referencias/roles/video-realizador.md", "referencias/roles/video-realizador/maqueta.md", "referencias/roles/video-critico/3d.md", "referencias/roles/explica-editor.md",
                 ".claude/workflows/express.js"] + ["referencias/roles/video3d-director/%s.md" % m for m in MODOS_DIRECTOR]
     for r in archivos:
         if not ok(os.path.isfile(os.path.join(RAIZ, r)), "falta %s" % r):
@@ -126,7 +126,7 @@ def sin_tipos_a_mano():
         for n, ln in enumerate(src.splitlines(), 1):
             con_tilde = set(re.findall(r"`([a-z_]+)`", ln)) & tipos
             ok(len(con_tilde) < 3, "%s:%d lista tipos del catálogo a mano (%s): que lea `maqueta3d.py catalogo`" % (r, n, ", ".join(sorted(con_tilde))))
-        if r.endswith(("video3d.js", "plano.js", "director.md", "constructor.md", "realizador.md")):
+        if r.endswith(("video3d.js", "plano.js", "director.md", "constructor.md", "video-realizador/maqueta.md")):
             ok("catalogo" in src, "%s no manda a leer el catálogo (maqueta3d.py catalogo)" % r)
 
 

@@ -107,7 +107,7 @@ Sin ninguno con pie que la nombre, la ficha va de texto, y está bien: nunca la 
 
 ## La mesa con oficio (usuario, 2026-11-18; en el 16:9 desde el 2026-11-20)
 
-El 16:9 tiene **todo lo del vertical**: lee la sección «La mesa con oficio» de `referencias/roles/video-realizador.md`
+El 16:9 tiene **todo lo del vertical**: lee «Lo que una pieza puede hacer al entrar» en `referencias/roles/video-realizador/piezas.md`
 (sus tablas de opciones, los tipos `regla`, `hilo`, `luz`, `modulo`, las piezas para explicar —`cada100`, `puntos`,
 `equivale`, `sigla`, `tacha`, `etapas`, `cambio`, `trayectoria`—, las miniaturas 3D y el brief al constructor). No la
 copies aquí: vale tal cual, con los mismos campos y los mismos gates (en el 16:9 se llaman YT16). El digesto del capítulo

@@ -159,9 +159,9 @@ S2 = {"tipo": "golpe", "palabras": [{"text": w, "start": 0.3 * i, "end": 0.3 * i
 gs = VH.texto_pantalla(S2, 3, lambda k0, n=2: "Nadie lo", {})
 ok(len(gs) == 2 and sum(1 for g in gs if MS.en_acento(g)) == 1 and gs[1].get("crema"), "MV13: el borrador de un golpe con su línea deja UN solo acento: %s" % gs)
 guia = open(os.path.join(RAIZ, "referencias", "flujo-mesa.md"), encoding="utf-8").read()
-fila = next((ln for ln in guia.splitlines() if ln.startswith("| MV13 |")), "")
-ok(fila and "pendiente" not in fila and "MV13 (un solo acento a la vez)" not in guia and "### 5b. MV13" in guia, "MV13: referencias/flujo-mesa.md lo sigue dando por pendiente: %s" % fila)
-ok("MV13" in open(os.path.join(RAIZ, "referencias", "roles", "video-realizador.md"), encoding="utf-8").read(), "MV13: la guía del realizador no lo nombra")
+fila = next((r["exige"] for r in json.load(open(os.path.join(RAIZ, "scripts", "reglas", "mesa.json"), encoding="utf-8"))["reglas"] if r["id"] == "MV13"), "")
+ok(fila and "pendiente" not in fila and "MV13 (un solo acento a la vez)" not in guia and "### 5b. MV13" in guia, "MV13: el registro de reglas o referencias/flujo-mesa.md lo siguen dando por pendiente: %s" % fila)
+ok('"MV13"' in open(os.path.join(RAIZ, "scripts", "reglas", "mesa.json"), encoding="utf-8").read(), "MV13: no está en el registro de reglas de la mesa (scripts/reglas/mesa.json)")
 ok(not any(c == "MV13" for c, _ in MC.SIN_NEGATIVO) and sum(1 for m in MC.MUTACIONES if m[2] == "MV13") >= 3, "MV13: mesa_congelada.py lo sigue listando sin negativo")
 ok("dato" in guia[guia.index("### 5b. MV13"):] and "mesa.acento_compite" in guia, "MV13: la guía no dice qué falla y qué solo avisa")
 

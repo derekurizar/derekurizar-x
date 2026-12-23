@@ -653,8 +653,9 @@ def prueba_mv9():
     ok(not re.search(r'"MV9[ :]', fuente), "MV9: el código ya emite un mensaje «MV9 …»: es un gate; ponle su negativo y corrige la guía")
     # la guía dice lo que el código hace
     guia = open(os.path.join(RAIZ, "referencias", "flujo-mesa.md"), encoding="utf-8").read()
-    fila = next((ln for ln in guia.splitlines() if ln.startswith("| MV9 |")), "")
-    m1, m2 = re.search(r"≤ (\d+) piezas al frente", fila), re.search(r"≤ (\d+) compactas", fila)
+    # (la tabla de gates vive en scripts/reglas/mesa.json; MV9, que no es un gate, se dice en el párrafo de § 5)
+    fila = (re.search(r"MV9 no es un gate[^.]*\.", re.sub(r"\s+", " ", guia)) or [""])[0]
+    m1, m2 = re.search(r"≤ (\d+) al frente", fila), re.search(r"≤ (\d+) compactas", fila)
     ok(m1 and int(m1.group(1)) == tope, "MV9: referencias/flujo-mesa.md dice «%s» y el código deja %d piezas al frente" % (fila[:90], tope))
     ok(m2 and int(m2.group(1)) == VH.PILA_COMPACTAS, "MV9: referencias/flujo-mesa.md no dice «≤ %d compactas»: %s" % (VH.PILA_COMPACTAS, fila[:90]))
     ok("no es un gate" in fila, "MV9: referencias/flujo-mesa.md no dice que MV9 no es un gate")

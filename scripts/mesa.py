@@ -2636,7 +2636,12 @@ def digesto_maqueta(ctx):
                     dichos.append("%s («%s», %s a los %.1f s)" % (lid, nombre, S["clave"], ctx["offs"][i] + S["palabras"][r[1]]["start"]))
                     break
         L.append("  set %s: %d lugares (las 22 cabeceras y los pueblos de OpenStreetMap). La voz nombra: %s" % (sid, len(lug), "; ".join(dichos[:14]) or "ninguno por su nombre"))
-    L += ["  " + x for x in catalogo_maqueta()]
+    # El vocabulario de la maqueta (piezas y eventos con sus parámetros) pesa unos 200 mil caracteres, tres veces el resto
+    # del digesto, y casi ningún plano lleva maqueta: iba entero en cada digesto y el realizador lo esquivaba guardando el
+    # digesto a un archivo y leyéndolo por partes (24 K de contexto de más en la historia de MarbEx). Ahora se pide.
+    n = len(catalogo_maqueta())
+    L.append("  vocabulario (piezas y eventos con sus parámetros, %d renglones): solo si vas a poner una maqueta, y solo su escala → "
+             "python3 scripts/maqueta3d.py catalogo --para realizador --escala pais|ciudad|esquema" % n)
     return L
 
 

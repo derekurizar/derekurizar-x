@@ -29,7 +29,7 @@
 .claude/agents/video-critico.md	290
 .claude/agents/video-gancho.md	215
 .claude/agents/video-guionista.md	291
-.claude/agents/video-realizador.md	188
+.claude/agents/video-realizador.md	176
 .claude/agents/video3d-director.md	412
 .claude/agents/youtube-editor.md	210
 .claude/agents/youtube-realizador.md	163
@@ -101,7 +101,7 @@ referencias/flujo-express.md	2447
 referencias/flujo-hilo.md	448
 referencias/flujo-historia.md	7644
 referencias/flujo-investigacion.md	2212
-referencias/flujo-mesa.md	7495
+referencias/flujo-mesa.md	6632
 referencias/flujo-reconstruccion.md	2028
 referencias/flujo-sabias.md	710
 referencias/flujo-serie.md	4120
@@ -173,7 +173,11 @@ referencias/roles/video-gancho/departamento.md	175
 referencias/roles/video-gancho/explica.md	303
 referencias/roles/video-gancho/historia.md	907
 referencias/roles/video-guionista.md	5004
-referencias/roles/video-realizador.md	4512
+referencias/roles/video-realizador.md	614
+referencias/roles/video-realizador/corregir.md	262
+referencias/roles/video-realizador/maqueta.md	548
+referencias/roles/video-realizador/piezas.md	1318
+referencias/roles/video-realizador/plano.md	1373
 referencias/roles/video3d-director.md	1908
 referencias/roles/video3d-director/cierres.md	465
 referencias/roles/video3d-director/correccion.md	1167

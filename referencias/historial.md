@@ -97,3 +97,6 @@ Mandan sobre el criterio de cualquier agente. La fecha dice desde cuándo; la gu
   fecha y cada `mNNN`, está en git: `git show respaldo-pre-arnes:referencias/roles/historia-guionista.md`.
 - La tabla de gates de `referencias/flujo-historia.md` (H1–H38, con sus fechas y sus ids) pasó a
   `scripts/reglas/historia.json` sin el historial: `git show respaldo-pre-arnes:referencias/flujo-historia.md`.
+- `referencias/roles/video-realizador.md` (2026-12-23): pasó de 4,512 palabras (más `flujo-mesa.md` entero, 7,495) a un
+  núcleo y cuatro archivos de modo. La versión anterior: `git show 7d461de:referencias/roles/video-realizador.md`. La
+  tabla de gates MV de `flujo-mesa.md` pasó a `scripts/reglas/mesa.json`.
