@@ -179,6 +179,7 @@ comprados-fixture:
 	python3 scripts/pruebas/comprados.py
 	python3 scripts/pruebas/encargo.py
 	python3 scripts/pruebas/encargo3d.py
+	python3 scripts/pruebas/encargo_entregas.py
 	python3 scripts/pruebas/encargo3d_workflow.py
 
 informe-fixture:

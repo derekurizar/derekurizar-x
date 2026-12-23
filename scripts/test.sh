@@ -2664,6 +2664,7 @@ paso "la pausa de anuncio (2026-11-30): dónde cae, quién puede, ficha de marca
 paso "videos-comprados/ (2026-12-13): precio por tramo, 5 % aparte, 50/30/20, ciclo de fases con rondas y pagos negados, fixture y la cotización en PDF (sin RAPIDO)" python3 scripts/pruebas/comprados.py
 paso "videos-comprados/ · producción (2026-12-23): EN1 la ficha y sus citas, EN2 el guion, el revisor, las versiones y lo aprobado que no cambia" python3 scripts/pruebas/encargo.py
 paso "videos-comprados/ · modo encargo de /video-3d (2026-12-23): EN3 la voz aprobada, la capa del cliente, 16:9 y 1:1, capítulos, nunca a videos3d/ ni a memoria/" python3 scripts/pruebas/encargo3d.py
+paso "videos-comprados/ · entregas (2026-12-23): los tres momentos de cada escena, el storyboard y sus versiones, nada del cliente en el catálogo público" python3 scripts/pruebas/encargo_entregas.py
 paso "módulos de la mesa: catálogo coherente (K5) y la ficha y el lint del disco (mesa_modulo.py check --sin-render)" bash -c "python3 scripts/mesa_modulo.py --check >/dev/null && python3 scripts/mesa_modulo.py check disco --sin-render >/dev/null"
 paso "ola 1 · /video-3d (22 negativos M3D sin render, caption V5, srt, escuchar, 4:5, rotación)" python3 scripts/pruebas/ola1_video3d.py
 paso "ola I · /video-3d (tiempos reales intactos, aplicar caption/--agregar/--voz/--sugerir, veto H37, caption con respaldo, disputa, m535)" python3 scripts/pruebas/olai_video3d.py

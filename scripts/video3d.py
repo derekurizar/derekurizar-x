@@ -1795,7 +1795,7 @@ def revisar_guion(g, st, trabajo):
         fallas += f2
         avisos += a2
     if EN3.es(st):
-        fallas, avisos = EN3.filtrar(fallas, avisos)
+        fallas, avisos = EN3.filtrar(fallas, avisos, st)
     return fallas, avisos, {"voz": EN3.de(st).get("voz") or VD.VOZ, "caracteres": sum(len(x["voz"]) for x in loc), "estimado_s": round(estimado, 1),
                             "objetivo_s": objetivo, "n_escenas": len(loc), "voz_continua": bool(secuencias),
                             "secuencias": secuencias, "escenas": loc}

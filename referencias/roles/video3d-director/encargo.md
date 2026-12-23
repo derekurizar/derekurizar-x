@@ -31,6 +31,10 @@ pasa desde el primer segundo, y cada oración sigue trayendo algo nuevo a la pan
 4. **Los formatos.** Encuadra para **todos** los contratados. En 16:9 el protagonista no va solo en medio de un piso vacío: los
    lados se llenan con el lugar. En 1:1 y 9:16, nada importante en los extremos.
 
+5. **Lo que el cliente lee en su storyboard**, en palabras llanas y sin términos técnicos: `movimiento` en al menos una toma de cada
+   escena («El gas sale del tanque y recorre el tubo hasta la hornilla», ≤ 160 caracteres) y `estilo.para_cliente` (cómo se
+   va a ver y por qué, una o dos oraciones). EN3 los exige.
+
 ## La verdad
 
 - Las fuentes son sus documentos: `hechos` y `escena.sostiene` llevan los ids de «Lo que se puede dibujar» (`eN` = lo que aprobó

@@ -25,6 +25,7 @@ Videos 3D que un cliente compra. Son del cliente: sin handle, «Sígueme en», a
 | `nuevo`, descubrimiento, propuesta | `fases/proyecto.md` |
 | insumos, o llegó un documento nuevo | `fases/documentacion.md` |
 | guion | `fases/guion.md` |
+| storyboard | `fases/storyboard.md` |
 
 3. **Haz ese paso, enséñalo y detente.** Da la ruta completa del archivo, lo que revisaste tú y el mensaje listo para mandarlo
    (los modelos están en `videos-comprados/README.md`, «Mensajes tipo»). **Tú no le escribes al cliente**: lo manda el usuario.

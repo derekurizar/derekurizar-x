@@ -1178,6 +1178,9 @@ def armar_documento(base, titulo, paginas, plantilla="cotizacion.html"):
 
 def exportar_pdf(html_ruta, pdf, png):
     """render_informe.js --check (P1–P5); devuelve True si pasa."""
+    for x in os.listdir(png) if os.path.isdir(png) else []:   # las páginas de la versión anterior no se mezclan con estas
+        if re.fullmatch(r"pagina_\d+\.png", x):
+            os.remove(os.path.join(png, x))
     r = subprocess.run(["node", os.path.join(RAIZ, "scripts", "render_informe.js"), html_ruta, "--pdf", pdf, "--png", png, "--check"],
                        cwd=RAIZ, capture_output=True, text=True)
     sys.stdout.write(r.stdout)
@@ -1565,7 +1568,7 @@ def siguiente_video(P, V):
             return "--ronda por cada lista de cambios; al aprobarlo, " + {"guion": "--aprobar (el texto queda congelado)", "storyboard": "--pago storyboard y --aprobar",
                                                                        "video": "--pago final y --aprobar"}[f]
         return {"guion": "ficha → guion.json → revisor → `encargo.py guion` (el PDF) → mandarlo y `encargo.py enviado --que guion`",
-                "storyboard": "`maqueta`, el Workflow video3d en modo encargo y `storyboard`",
+                "storyboard": "`encargo.py maqueta`, el Workflow encargo3d, `cuadros` → revisor → `storyboard` (el PDF) → mandarlo y `encargo.py enviado --que storyboard`",
                 "video": "la voz, `producir` y `revision` (con marca de agua)"}[f]
     return {"pendiente": "espera el guion del video anterior (o --empezar)",
             "entrega": "--aprobar cuando confirme que los recibió (abre la garantía)" if (V.get("envios") or {}).get("final") else "`final` (sin marca de agua) y mandar el enlace",

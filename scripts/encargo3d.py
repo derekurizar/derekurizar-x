@@ -71,9 +71,15 @@ def grafias(st):
     NE.grafias().update(de(st).get("pronunciacion") or {})
 
 
-def filtrar(fallas, avisos):
-    """Lo que no rige en un encargo sale de las dos listas; C3D13 pasa a aviso."""
-    f = [x for x in fallas if not NO_RIGE.match(x)]
+def filtrar(fallas, avisos, st=None):
+    """Lo que no rige en un encargo sale de las dos listas; C3D13 pasa a aviso. Un número dentro de un texto que el cliente aprobó
+    para la pantalla ya lo revisó EN2 contra su ficha («1. Cierre · 2. Ventile» son pasos, no cifras): C3D5 no lo repite."""
+    lee = {norm(x.get("en_pantalla")) for x in de(st).get("escenas") or []} - {""}
+
+    def visto(x):
+        m = re.match(r"^C3D5 .*?«(.+)» lleva un número sin respaldo", x)
+        return bool(m) and norm(m.group(1)) in lee
+    f = [x for x in fallas if not NO_RIGE.match(x) and not visto(x)]
     return [x for x in f if not SOLO_AVISA.match(x)], [x for x in avisos if not NO_RIGE.match(x)] + [x for x in f if SOLO_AVISA.match(x)]
 
 
@@ -121,6 +127,11 @@ def gates(g, st):
     extra = [t for k, _c, t in pantalla if k in dichos and set(norm(t).split()) - dichos[k]]
     if extra:
         av.append("EN3 en pantalla hay textos que no están en el guion aprobado; el cliente los ve en el storyboard: %s" % " · ".join("«%s»" % t for t in dict.fromkeys(extra)))
+    mudas = [str(n) for n in nums if not any(llano(e.get("movimiento")) for e in esc if e.get("cliente") == n)]
+    if mudas:
+        f.append("EN3 falta `movimiento` en las escenas %s del cliente: una oración llana de qué se mueve, para su storyboard" % ", ".join(mudas))
+    if not (isinstance(g.get("estilo"), dict) and llano(g["estilo"].get("para_cliente"))):
+        f.append("EN3 falta `estilo.para_cliente`: cómo se va a ver y por qué, en una o dos oraciones sin términos técnicos")
     c = next((e for e in esc if e.get("tipo") == "cierre"), {})
     if E.get("ultimo") and llano(c.get("final")) != llano((E.get("cierre") or {}).get("frase")):
         f.append("EN3 el cierre dice «%s» y el cliente aprobó «%s»" % (llano(c.get("final")), llano((E.get("cierre") or {}).get("frase"))))

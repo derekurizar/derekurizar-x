@@ -9,6 +9,7 @@ Uso: python3 scripts/pruebas/encargo_demo.py CARPETA     (exit 0 ok · 1 falla �
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -144,11 +145,12 @@ GUION2 = {"version": 1, "titulo": "Cómo cuidar su biodigestor", "sinopsis": "Un
           "pronunciacion": [], "supuestos": [{"pregunta": "p1", "texto": "El video dice «llame al técnico» sin mostrar un número, hasta que la cooperativa confirme cuál."}]}
 
 
-def guion_3d(T):
-    """El guion 3D de prueba del video 1, con piezas que ya existen (el tanque es un sustituto) → el dict que va a guion.json."""
-    st = CO.leer_json(os.path.join(T, "video3d.json"))
-    ap = {e["n"]: e for e in st["encargo"]["escenas"]}
-    patio = {"escala": "esquema", "receta": "campo", "estilo": "dia", "semilla": 11, "tamano_m": 600, "sonido": "amb-campo",
+MOVIMIENTO = {1: "La cámara baja al patio y pasa del corral al tanque.", 2: "La campesina echa la mezcla y el tanque empieza a llenarse.", 3: "El nivel sube dentro del tanque y el tanque se enciende cuando suelta el gas.",
+              4: "La cámara sigue el gas hasta la cocina, donde dos cocineras palmean tortillas.", 5: "Del tanque pasamos a la parcela, donde llega el abono.", 6: "La cámara se aleja y el patio completo queda a la vista."}
+
+
+def _patio():
+    return {"escala": "esquema", "receta": "campo", "estilo": "dia", "semilla": 11, "tamano_m": 600, "sonido": "amb-campo",
       "lugares": {"corral": {"x": -24, "y": -14, "nombre": "Corral"}, "tanque": {"x": 0, "y": 0, "nombre": "Tanque"}, "fogon": {"x": 14, "y": 14, "nombre": "Cocina"}, "parcela": {"x": 34, "y": -8, "nombre": "Parcela"}},
       "piezas": [{"id": "cocina", "tipo": "cocinacomal", "lugar": [14, 14], "rumbo": 0, "tamano": 1, "personas": 2, "personajes": True, "aldea": False, "semilla": 2},
                  {"id": "deposito", "tipo": "pila", "lugar": [0, 0], "largo_m": 10, "ancho_m": 5, "alto_m": 2.4, "inicio": 0.4, "material": "tierra", "semilla": 3},
@@ -162,10 +164,17 @@ def guion_3d(T):
                  "con_que": "el tanque, el fogón, las vacas, la milpa", "se_mueve": "las cocineras palmean, el tanque se llena, las vacas pastan",
                  "sostiene": [{"que": "el patio con el corral, el tanque y la cocina", "hecho": "e1"}, {"que": "tanque cerrado", "hecho": "v1"}],
                  "ilustrativa": "patio genérico: no es la casa de nadie"}}
+
+
+def guion_3d(T):
+    """El guion 3D de prueba del video 1, con piezas que ya existen (el tanque es un sustituto) → el dict que va a guion.json."""
+    st = CO.leer_json(os.path.join(T, "video3d.json"))
+    ap = {e["n"]: e for e in st["encargo"]["escenas"]}
+    patio = _patio()
     def e(n, cliente, tipo, desde, hasta, **k):
         t = " ".join(ap[cliente]["texto"].split()); o = t.split(". "); o = [x if x.endswith(".") else x + "." for x in o]
-        return dict({"n": n, "tipo": tipo, "cliente": cliente, "mundo": "patio", "texto": " ".join(o[desde:hasta])}, **k)
-    g = {"version": 1, "idea_visual": "Un patio donde lo que sale del corral cruza un tanque y vuelve como fuego y como abono", "estilo": {"id": "dia", "razon": "un patio de trabajo a plena luz", "confianza": "alta"}, "tema": st["tema"], "escala": "esquema", "mundos": {"patio": patio}, "escenas": [
+        return dict({"n": n, "tipo": tipo, "cliente": cliente, "mundo": "patio", "movimiento": MOVIMIENTO[cliente], "texto": " ".join(o[desde:hasta])}, **k)
+    g = {"version": 1, "idea_visual": "Un patio donde lo que sale del corral cruza un tanque y vuelve como fuego y como abono", "estilo": {"id": "dia", "razon": "un patio de trabajo a plena luz", "confianza": "alta", "para_cliente": "Un patio en miniatura a plena luz del día, visto de cerca, para que se reconozca cada parte y se siga el camino del gas."}, "tema": st["tema"], "escala": "esquema", "mundos": {"patio": patio}, "escenas": [
      e(1, 1, "gancho", 0, 1, titular={"texto": "Cómo funciona el biodigestor"}, camara=[{"mira": "tanque", "azimut": 0, "elevacion": 30, "dist_m": 62}],
        marcas=[{"dice": "Este tanque", "lugar": "tanque", "texto": "Tanque", "dura": 1.9}, {"dice": "corral", "lugar": "corral", "texto": "Corral"}, {"dice": "la cocina", "lugar": "fogon", "texto": "Cocina", "alto": 3.4}], eventos=[{"en": 0.3, "tipo": "crecer", "pieza": "deposito", "dur": 3, "a": 0.7}]),
      e(2, 1, "desarrollo", 1, 9, camara=[{"mira": "corral", "azimut": -20, "elevacion": 26, "dist_m": 30}]),
@@ -177,6 +186,44 @@ def guion_3d(T):
      e(6, 5, "desarrollo", 0, 9, marcas=[{"dice": "del tanque", "lugar": "tanque", "texto": "Tanque"}, {"dice": "la parcela", "lugar": "parcela", "texto": "Parcela"}], titular={"texto": "Biol: abono líquido", "dice": "el biol"}, camara=[{"mira": "parcela", "azimut": 30, "elevacion": 20, "dist_m": 30}]),
      e(7, 6, "cierre", 0, 9, marcas=[{"dice": "en el corral", "lugar": "corral", "texto": "Corral"}], final=st["encargo"]["cierre"]["frase"], camara=[{"mira": "tanque", "azimut": 30, "elevacion": 32, "dist_m": 70}])]}
     return g
+
+
+def guion_3d_simple(T):
+    """Un guion 3D cualquiera para un TRABAJO de encargo (los capítulos del video 2): el patio de guion_3d, una toma por escena
+    aprobada, la cámara que va de un lugar a otro y un rótulo por oración. Sirve para probar el camino, no para enseñarlo."""
+    st = CO.leer_json(os.path.join(T, "video3d.json"))
+    E = st["encargo"]
+    patio = _patio()
+    patio["escena"]["sostiene"] = [{"que": "el patio", "hecho": "e%d" % E["escenas"][0]["n"]}, {"que": "tanque cerrado", "hecho": "v1"}]
+    lug = [("tanque", "Tanque"), ("corral", "Corral"), ("fogon", "Cocina"), ("parcela", "Parcela")]
+    out = []
+    for k, x in enumerate(E["escenas"]):
+        oraciones = [o for o in re.split(r"(?<=[.?!:]) ", " ".join(x["texto"].split())) if len(o.split()) > 2]
+        def ancla(o):
+            return " ".join(re.sub(r"[¿¡]", "", o).split()[:3]).rstrip(".,:;?!")
+        def lugar(o, i):   # el que la oración nombra; si no nombra ninguno, van rotando
+            return next((l for l in lug if re.search(l[1], o, re.I)), lug[(k + i) % 4])
+        sitios = [lugar(o, i) for i, o in enumerate(oraciones)]
+        # el patio a lo largo (corral, tanque, parcela): cabe entero en un cuadro vertical y la cámara solo se mece
+        claves = [dict({"mira": [9, -4], "azimut": 82 + 5 * ((k + i) % 4), "elevacion": 30 + 2 * ((k + 2 * i) % 3), "dist_m": 92 + 4 * ((k + i) % 3)}, **({"dice": ancla(oraciones[i])} if i else {})) for i in range(len(oraciones))]
+        e = {"n": k + 1, "tipo": "gancho" if k == 0 else ("cierre" if k == len(E["escenas"]) - 1 else "desarrollo"), "cliente": x["n"], "mundo": "patio", "texto": x["texto"],
+             "movimiento": f"La cámara va de {sitios[0][1].lower()} a {sitios[-1][1].lower()} mientras la familia sigue con su rutina.", "camara": claves,
+             "marcas": [{"dice": ancla(o), "lugar": sitios[i][0], "texto": sitios[i][1], "dura": 1.4} for i, o in enumerate(oraciones) if i or k],
+             "eventos": [{"dice": ancla(o), "tipo": "resaltar", "pieza": "deposito", "dur": 1.6} for i, o in enumerate(oraciones) if i]}
+        for o in oraciones:   # una oración larga trae algo nuevo también a la mitad (C3D7)
+            resto = o.split(", ")[-1]
+            if len(o.split()) > 18 and len(resto.split()) > 3:
+                e["eventos"].append({"dice": ancla(resto), "tipo": "resaltar", "pieza": "deposito", "dur": 1.6})
+        faltan = [l for l in lug if re.search(l[1], x["texto"], re.I) and l not in sitios]   # lo que se oye se ve (C3D3)
+        e["marcas"] += [{"dice": l[1].lower(), "lugar": l[0], "texto": l[1], "dura": 2} for l in faltan]
+        if k == 0:
+            e["eventos"][:0] = [{"en": 0.3, "tipo": "crecer", "pieza": "deposito", "dur": 3, "a": 0.7}]
+        if x["en_pantalla"]:
+            e["titular"] = {"texto": x["en_pantalla"]}
+        out.append(e)
+    out[-1]["final"] = (E.get("cierre") or {}).get("frase") or "Sigue el capítulo dos."
+    return {"version": 1, "idea_visual": "El mismo patio, un día de rutina", "estilo": {"id": "dia", "razon": "el del video 1", "confianza": "alta", "para_cliente": "El mismo patio en miniatura del primer video, a plena luz, para que se reconozca de uno a otro."},
+            "tema": st["tema"], "escala": "esquema", "mundos": {"patio": patio}, "escenas": out}
 
 
 def cli(base, *args):

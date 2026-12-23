@@ -18,6 +18,8 @@ Uso:
   python3 scripts/encargo.py guion PROYECTO [--video N] --check    EN2
   python3 scripts/encargo.py guion PROYECTO [--video N]            guion/guion-vN.pdf, para el cliente (EN2 y el revisor en verde)
   python3 scripts/encargo.py maqueta PROYECTO [--video N]          del guion aprobado al TRABAJO del motor 3D, uno por capítulo (EN3)
+  python3 scripts/encargo.py cuadros PROYECTO [--video N]          tres momentos reales de cada escena, del guion 3D ya terminado
+  python3 scripts/encargo.py storyboard PROYECTO [--video N]       storyboard/storyboard-vN.pdf y sus muestras (exige el visto bueno del revisor)
   python3 scripts/encargo.py enviado PROYECTO [--video N] --que guion      ya se le mandó: queda anotada la versión
   python3 scripts/encargo.py revisado PROYECTO [--video N] --fase guion    ¿el revisor aprobó ESTE texto?
 
@@ -531,9 +533,18 @@ def cmd_maqueta(a, E):
 
 
 # ---------------------------------------------------------------- el revisor
+def entregas():
+    """scripts/encargo_entregas.py (se carga aquí porque él también importa este módulo)."""
+    sys.modules.setdefault("encargo", sys.modules[__name__])
+    import encargo_entregas
+    return encargo_entregas
+
+
 def huella_fase(E, fase):
     if fase == "guion":
         return huella_guion(E.guion())
+    if fase == "storyboard":
+        return entregas().huella_3d(E)
     raise SystemExit(f"ERROR: la fase «{fase}» todavía no tiene revisión")
 
 
@@ -593,8 +604,8 @@ def cmd_enviado(a, E):
     if faltan:
         print(f"NO: falta {', '.join(faltan)} en {rel(E.ruta(a.que))}")
         return 1
-    if a.que == "guion" and J.get("huella") != huella_guion(E.guion()):
-        print(f"NO: guion.json cambió después de armar la v{n}: ármala otra vez")
+    if a.que in ("guion", "storyboard") and J.get("huella") != huella_fase(E, a.que):
+        print(f"NO: {'guion.json' if a.que == 'guion' else 'el guion 3D'} cambió después de armar la v{n}: ármala otra vez")
         return 1
     CO.anotar_envio(E.P, E.V, a.que, CO.hoy(a.fecha).isoformat(), J.get("archivos") or [], J.get("huella"))
     CO.guardar(E.carpeta, E.P)
@@ -842,6 +853,7 @@ def cmd_digesto(a, E):
         if a.para == "revisor":
             for fase, x in V["aprobado"].items():
                 out.append(f"APROBADO {fase} v{x['v']} el {x['fecha']} ({x.get('huella')})")
+            out += entregas().lineas_revisor(E) if V["fase"] in ("storyboard", "video") else []
     print("\n".join(out))
     return 0
 
@@ -869,6 +881,11 @@ def main(argv=None):
     m.add_argument("--voz-id", help="el voice_id, si la voz acordada no es la de la casa")
     m.add_argument("--subtitulos", action="store_true", help="quemados en el video (por defecto van solo en el .srt)")
     m.add_argument("--placa", action="store_true", help="el logo sobre una placa clara (un logo oscuro sobre fondo oscuro)")
+    orden("cuadros", lambda a, E: entregas().cmd_cuadros(a, E), "tres momentos reales de cada escena para el storyboard")
+    s = orden("storyboard", lambda a, E: entregas().cmd_storyboard(a, E), "la versión en PDF del storyboard para el cliente")
+    s.add_argument("--sin-muestra", action="store_true", help="la muestra de voz va aparte (no exige muestra-voz.mp3)")
+    s.add_argument("--sin-pdf", action="store_true", help="solo el HTML (pruebas)")
+    s.add_argument("--fecha")
     v = orden("enviado", cmd_enviado, "anota que esa versión ya se le mandó al cliente")
     v.add_argument("--que", required=True, choices=("guion", "storyboard", "revision", "final"))
     v.add_argument("--fecha")
