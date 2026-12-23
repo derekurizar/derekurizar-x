@@ -8,7 +8,7 @@ cita existe.
   D0  ningún identificador del CLAUDE.md largo (congelado en scripts/pruebas/claude_md_identificadores.txt) se perdió:
       cada uno está en CLAUDE.md, referencias/, .claude/ o en el código (scripts/, Makefile), o en
       scripts/pruebas/claude_md_retirados.txt con su motivo. Lo que el código ya hace cumplir no necesita su prosa.
-  D1  CLAUDE.md ≤ 3,300 palabras
+  D1  CLAUDE.md ≤ 2,400 palabras (lo recibe entero cada agente de cada corrida)
   D2  toda ruta citada en CLAUDE.md existe
   D3  toda sección citada («Sección» en `archivo.md`) existe, en CLAUDE.md, los comandos y los agentes
   D4  anclas: las reglas y decisiones que deben poder encontrarse con grep donde les toca (ANCLAS); el ancla de una
@@ -43,7 +43,7 @@ import re
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PALABRAS_MAX = 3300
+PALABRAS_MAX = 2400
 CONGELADOS = "scripts/pruebas/claude_md_identificadores.txt"
 RETIRADOS = "scripts/pruebas/claude_md_retirados.txt"
 TECHOS = "scripts/pruebas/guias_techo.txt"
@@ -132,10 +132,10 @@ def identificadores(texto):
 
 
 def docs(raiz):
-    """Todo el texto donde un identificador puede vivir: CLAUDE.md, referencias/ y .claude/ (comandos, agentes, skills, workflows)."""
+    """Todo el texto donde un identificador puede vivir: CLAUDE.md, referencias/ y .claude/ (comandos, agentes, skills, reglas por ruta, workflows)."""
     rutas = [os.path.join(raiz, "CLAUDE.md")]
     for base in ("referencias", os.path.join(".claude", "commands"), os.path.join(".claude", "agents"), os.path.join(".claude", "skills"),
-                 os.path.join(".claude", "workflows")):
+                 os.path.join(".claude", "rules"), os.path.join(".claude", "workflows")):
         for d, _, fs in os.walk(os.path.join(raiz, base)):
             rutas += [os.path.join(d, f) for f in fs if f.endswith((".md", ".js", ".json"))]
     return {os.path.relpath(r, raiz): leer(r) for r in sorted(rutas)}
@@ -238,7 +238,8 @@ def d4(raiz):
 def con_techo(raiz):
     """ruta relativa → palabras de cada archivo que lleva techo: referencias/, comandos, agentes y skills (.md)."""
     out = {}
-    for base in ("referencias", os.path.join(".claude", "commands"), os.path.join(".claude", "agents"), os.path.join(".claude", "skills")):
+    for base in ("referencias", os.path.join(".claude", "commands"), os.path.join(".claude", "agents"), os.path.join(".claude", "skills"),
+                 os.path.join(".claude", "rules")):
         for d, _, fs in os.walk(os.path.join(raiz, base)):
             for x in fs:
                 rel = os.path.relpath(os.path.join(d, x), raiz).replace(os.sep, "/")
