@@ -23,7 +23,9 @@ de cada clave del guion. Python stdlib.
 import math
 import re
 
-FORMATOS = ("9:16", "4:5")
+import encargo3d as EN3
+
+FORMATOS = ("9:16", "4:5")   # un encargo mide en los suyos: EN3.formatos_m(maqueta)
 ENCUADRE = ("mira", "azimut", "elevacion", "dist_km", "dist_m", "mira_lev_m", "mira_lev_km", "fov", "cenital")
 LLENOS = (0.78, 0.55)          # cuánto de la zona libre ocupa lo que se mira: «lleno» y «con aire»
 GIROS = (0, 15, -15, 30, -30, 45, -45, 60, -60, 90, -90, 135, -135, 180)
@@ -79,7 +81,7 @@ def revisar_tramo(M3, sub, sin=()):
     """Los gates de verdad del tramo en los dos formatos → ({formato: R}, [(gate, formato, mensaje)], [(gate, formato, aviso)]).
     Lo que no se puede resolver o medir sale como una falla más (nunca lanza). `sin`: gates que no cuentan (SUELTO)."""
     Rs, fallas, avisos = {}, [], []
-    for f in FORMATOS:
+    for f in EN3.formatos_m(sub):
         try:
             R = M3.resolver(sub, f, [])
             fallas += [(g, f, msg) for g, msg in M3.gates_formato(sub, R) if g not in sin]
@@ -545,14 +547,15 @@ def proponer(M3, m, marca, ventana, ver=None, desde=None, tam=None, fija=(), max
     info, sub, idx = donde(M3, m, marca)
     Rs, fallas0, avisos0 = revisar_tramo(M3, sub, sin)
     Rs_hoy = Rs
-    if len(Rs) < len(FORMATOS):
+    fmts = EN3.formatos_m(m)
+    if len(Rs) < len(fmts):
         # la clave de hoy no deja resolver el tramo (sin distancia, un lugar que no existe): se mide con una provisional
         prov = con_clave(m, marca, {"mira": (sub["camara"][idx[-1]].get("mira")), "azimut": 0, "elevacion": 40,
                                     ("dist_km" if (sub.get("mundo") or {}).get("escala", "pais") == "pais" else "dist_m"): DEFECTO_DIST[(sub.get("mundo") or {}).get("escala", "pais")]})
         Rs = revisar_tramo(M3, donde(M3, prov, marca)[1], sin)[0]
-        if len(Rs) < len(FORMATOS):
+        if len(Rs) < len(fmts):
             raise Error("el tramo «%s» no se puede resolver: %s" % (info["id"], "; ".join("%s %s" % (g, msg) for g, _, msg in fallas0[:3])))
-    R0 = Rs[FORMATOS[0]]
+    R0 = Rs[fmts[0]]
     S, escala, CF, um = R0["_set"], R0["mundo"]["escala"], R0["_set"].ficha["camara"], R0["mundo"]["unidad_m"]
     off = info["off"]
     a, b = max(0.0, ventana[0] - off), min(R0["dur"], ventana[1] - off)
@@ -591,9 +594,9 @@ def proponer(M3, m, marca, ventana, ver=None, desde=None, tam=None, fija=(), max
         zs = [p[2] for p in pts]
         lev, mira = max(0.0, (min(zs) + max(zs)) / 2.0 - S.suelo(x, y)), coords_de(S, x, y)
     centros = [(x, y, lev, mira, lev_auto)]
-    if ctx[FORMATOS[0]] and not movil:
+    if ctx[fmts[0]] and not movil:
         # … y, por si lo que la escena obliga no cabe alrededor del sujeto, el centro entre el sujeto y eso
-        todo = pts + [(q[0], q[1], q[2]) for q in ctx[FORMATOS[0]]]
+        todo = pts + [(q[0], q[1], q[2]) for q in ctx[fmts[0]]]
         xs, ys = [p[0] for p in todo], [p[1] for p in todo]
         x2, y2 = (min(xs) + max(xs)) / 2.0, (min(ys) + max(ys)) / 2.0
         if math.hypot(x2 - x, y2 - y) > 0.04 * max(1e-9, hoy["dist"]):
@@ -754,18 +757,18 @@ def _clave_R(R, vieja, c):
 # ---------- el texto: corto, para un agente ----------
 def tabla(medidas, ancho=44):
     """{formato: filas} → líneas «gate  qué  9:16  4:5  umbral  nota» (un renglón por cosa medida; ✓ pasa · ✗ falla)."""
-    por = {}
-    for f in FORMATOS:
+    por, fmts = {}, list(medidas or {}) or list(FORMATOS)
+    for f in fmts:
         for x in (medidas or {}).get(f) or []:
             por.setdefault((x["gate"], x["que"]), {})[f] = x
     if not por:
         return ["  (nada que medir en esta ventana)"]
-    out = ["  %-6s %-*s %-14s %-14s %s" % ("gate", ancho, "qué", "9:16", "4:5", "umbral")]
+    out = ["  %-6s %-*s %s %s" % ("gate", ancho, "qué", " ".join("%-14s" % f for f in fmts), "umbral")]
     for (gate, que), d in por.items():
         celda = lambda x: "—" if x is None else "%s %s" % (x["texto"], "✓" if x["ok"] else "✗")   # noqa: E731
         algun = next(iter(d.values()))
         nota = "; ".join(dict.fromkeys(x["nota"] for x in d.values() if x.get("nota")))
-        out.append("  %-6s %-*s %-14s %-14s %s%s" % (gate, ancho, que[:ancho], celda(d.get("9:16")), celda(d.get("4:5")), algun["umbral"], " · " + nota if nota else ""))
+        out.append("  %-6s %-*s %s %s%s" % (gate, ancho, que[:ancho], " ".join("%-14s" % celda(d.get(f)) for f in fmts), algun["umbral"], " · " + nota if nota else ""))
     return out
 
 

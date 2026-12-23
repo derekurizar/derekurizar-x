@@ -121,7 +121,7 @@ def correr_gates(V3, trabajo, decir=None):
 RE_FALLA = re.compile(r"^\s*(?:FALLA|ERROR:)\s+(.*)$")
 RE_AVISO = re.compile(r"^\s*(?:AVISO|aviso ·)\s+(.*)$")
 RE_REGLA = re.compile(r"^(?:\[[^\]]*\]\s*)*((?:[A-Z]+\d*[A-Z]*\d+|\d[A-Z]\d+))\b")
-RE_FORMATO = re.compile(r"\s*\[(9:16|4:5)\]")
+RE_FORMATO = re.compile(r"\s*\[(9:16|4:5|16:9|1:1)\]")
 RE_TRAMO = re.compile(r"\s*\[tramo (\d+) «([^»]*)», [\d.]+–[\d.]+ s del video; tiempos del tramo \+([\d.]+)\]")
 RE_COMILLAS = re.compile(r"«([^»]*)»")
 
@@ -797,14 +797,15 @@ def _sets(campos):
 def _linea_medidas(c, base=None):
     """Lo que miden los gates para una candidata, en una línea: solo lo que falla y lo más justo de lo que pasa."""
     por = {}
-    for f in EN.FORMATOS:
+    fmts = list(c["medidas"]) or list(EN.FORMATOS)
+    for f in fmts:
         for x in c["medidas"].get(f) or []:
             por.setdefault((x["gate"], x["que"]), {})[f] = x
     trozos = []
     for (gate, que), d in por.items():
         if gate in ("M3D15", "M3D17"):
             continue
-        celdas = "/".join(("%s%s" % (d[f]["texto"], "" if d[f]["ok"] else " ✗")) if f in d else "—" for f in EN.FORMATOS)
+        celdas = "/".join(("%s%s" % (d[f]["texto"], "" if d[f]["ok"] else " ✗")) if f in d else "—" for f in fmts)
         iguales = len({d[f]["texto"] for f in d}) == 1 and len(d) == 2
         trozos.append("%s %s %s" % (gate, que, ("%s%s" % (d["9:16"]["texto"], "" if all(x["ok"] for x in d.values()) else " ✗")) if iguales else celdas))
     return " · ".join(trozos)
@@ -891,9 +892,9 @@ def cmd_encuadre(V3, a):
         print("nota: " + nota)
     for k, c in enumerate(P["candidatas"], 1):
         nf = len({EN.firma(x) for x in c["fallas"]})
-        suj = "/".join("%d %%" % round(100 * min(9.99, c["sujeto"].get(f, 0))) for f in EN.FORMATOS) if c["sujeto"] else ""
+        suj = "/".join("%d %%" % round(100 * min(9.99, c["sujeto"].get(f, 0))) for f in c["sujeto"]) if c["sujeto"] else ""
         print("#%d %s · %s" % (k, "PASA los gates (0 FALLA%s)" % (", antes %d" % len(f0) if f0 else "") if not nf else "%d FALLA (%d nueva(s)%s)" % (nf, len(c["nuevas"]), ", arregla %d" % len(c["arregla"]) if c["arregla"] else ""), c["por"])
-              + (" · lo que se mira ocupa %s de la zona libre (9:16/4:5)" % suj if suj else "") + (" · tapado %d %% por «%s» (estimado)" % (round(100 * c["tapado"]), c["tapa"]) if c["tapado"] >= 0.15 else "")
+              + (" · lo que se mira ocupa %s de la zona libre (%s)" % (suj, "/".join(c["sujeto"])) if suj else "") + (" · tapado %d %% por «%s» (estimado)" % (round(100 * c["tapado"]), c["tapa"]) if c["tapado"] >= 0.15 else "")
               + (" · %d aviso(s) nuevo(s)" % len(c["avisos_nuevos"]) if c["avisos_nuevos"] else ""))
         med = _linea_medidas(c)
         if med:

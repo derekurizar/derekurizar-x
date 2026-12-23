@@ -42,6 +42,7 @@ import maqueta_paralelo as PAR  # noqa: E402  (m578: varios renders de HyperFram
 import maqueta_cuadros as CU    # noqa: E402  (m581: storyboard y hojas de escenas con un snapshot por tramo)
 import maqueta_escena as ESC  # noqa: E402  (la escena viva: M3D15–M3D19)
 import maqueta_contraste as CT  # noqa: E402  (m611: el contraste de los textos de la capa sobre el mundo, dentro de M3D5)
+import encargo3d as EN3  # noqa: E402  (/videos-comprados: la capa, la zona y el cierre de un video de cliente)
 from maqueta_tipos import _movimiento as MV  # noqa: E402  (lo que se mueve: actor, flujo; la cámara que sigue)
 from maqueta_tipos import _relieve as RL     # noqa: E402  (el relieve de pieza: `_alturas`)
 
@@ -379,6 +380,12 @@ ZONAS = {
              "cifra_ancho": 760, "fila_y": 870, "fin_marcas": 852, "subs_y": 920, "subs_px": 46, "pie_y": 1012, "marca_px": 30,
              "seguir_y": 84, "seguir_der": 140, "cierre_y": 170, "cierre_gap": 44, "frase_px": 68, "red_px": 46, "red_txt": 38,
              "red_gap": 12, "sombra_arriba": 320, "sombra_abajo": 400, "centro_y": 560, "sello_px": 56, "temario_px": 52},
+    # 1:1 (2026-12-23): solo en videos de cliente (/videos-comprados); el 4:5 con menos alto
+    "1:1": {"W": 1080, "H": 1080, "izq": 72, "der": 1008, "corte": 0, "sup": 0, "iconos_x": 99999, "iconos_y": 99999,
+            "barra_y": 48, "tit_y": 74, "tit_px": 62, "banda_sin": 100, "cifra_fin": 800, "cifra_px": 128, "rotulo_px": 34,
+            "cifra_ancho": 600, "fila_y": 826, "fin_marcas": 808, "subs_y": 888, "subs_px": 46, "pie_y": 1022, "marca_px": 30,
+            "seguir_y": 72, "seguir_der": 72, "cierre_y": 150, "cierre_gap": 40, "frase_px": 60, "red_px": 44, "red_txt": 36,
+            "red_gap": 12, "sombra_arriba": 340, "sombra_abajo": 480, "centro_y": 530, "sello_px": 50, "temario_px": 46},
 }
 # m599 · LA PORTADA se compone para sí misma (oficio ≥ 2): no lleva subtítulos, así que la fila (ESQUEMA · @handle), el pie
 # y lo más bajo de una cifra bajan casi al borde y el punto que mira la cámara cae en el centro de lo que queda libre entre
@@ -401,7 +408,7 @@ def zona_portada(formato, titular=None):
     return dict(ZONA_PORTADA[formato], centro_y=int(round((y1 + 40 + Z["fin_marcas"]) / 2.0)))
 
 
-CARPETA = {"9:16": "9x16", "4:5": "4x5", "16:9": "16x9"}
+CARPETA = {"9:16": "9x16", "4:5": "4x5", "16:9": "16x9", "1:1": "1x1"}
 MARGEN_PIEZA = 40     # px: en modo pieza las marcas guardan este margen con los bordes del lienzo
 TRABADO_S = 1.5       # M3D14: lo que la cámara sigue no se queda quieto más de esto
 SEPARACION_PX = 60     # M3D11: lo mínimo entre el ancla de una marca y la pieza de la que se declara separada
@@ -921,6 +928,8 @@ def resolver(m, formato, avisos=None):
     pal = tokens["noche"]["paletas"].get(m.get("paleta"))
     if not pal:
         raise Falla("M3D1", "paleta «%s» no está en design/tokens.json → noche.paletas (hay: %s)" % (m.get("paleta"), ", ".join(tokens["noche"]["paletas"])))
+    if (m.get("encargo") or {}).get("acento"):   # el color del cliente (/videos-comprados), sobre el fondo de la paleta
+        pal = dict(pal, acento=m["encargo"]["acento"])
     mundo = m.get("mundo") or {}
     S = mundo_de(mundo, est, avisos)                     # el mundo de su escala (pais: el Set de siempre)
     # EL RELIEVE DE PIEZA (`_alturas`, maqueta_tipos/_relieve.py): S.suelo = el suelo del mundo + lo que publican las piezas
@@ -932,7 +941,7 @@ def resolver(m, formato, avisos=None):
     roles = {"@fondo": pal["fondo"], "@fondo2": pal["fondo_acto2"], "@fondo3": pal["fondo_golpe"], "@acento": pal["acento"],
              "@texto": tokens["noche"]["texto"], "@tinta": tokens["noche"]["tinta_sobre_acento"]}
     color = lambda v: roles.get(v, v)
-    Z = zona_de(formato); Z["velo"] = est["capa"]["velo"]
+    Z = EN3.zona(zona_de(formato), m, formato); Z["velo"] = est["capa"]["velo"]   # un encargo sin subtítulos usa la banda de abajo
     if oficio(m) >= 2 and isinstance(m.get("portada"), dict) and isinstance(m["portada"].get(formato), dict) and not Z.get("pieza"):
         # m599 · la copia que dibuja la portada (video3d.portada) trae su zona propia: centro_y, fila, pie y cifra
         for k, v in m["portada"][formato].items():
@@ -1196,7 +1205,7 @@ def resolver(m, formato, avisos=None):
     dur = float(m.get("duracion_s", 0))
     capa = {"titulares": [dict(o) for o in C.get("titulares") or []], "cifras": [dict(o) for o in C.get("cifras") or []],
             "palabras": C.get("palabras") or [],
-            "progreso": None if (Z.get("pieza") and not C.get("progreso")) else dict(
+            "progreso": None if ((Z.get("pieza") or m.get("encargo")) and not C.get("progreso")) else dict(
                 {"actos": (C.get("progreso") or {}).get("actos") or [0.0]},
                 # la pausa de anuncio (scripts/anuncio.py): su tramo amarillo en la barra, en el segundo `t` de la historia
                 **({"anuncio": (C.get("progreso") or {})["anuncio"]} if (C.get("progreso") or {}).get("anuncio") else {})),
@@ -1206,6 +1215,8 @@ def resolver(m, formato, avisos=None):
             # una parte de serie desde el 2026-12-06 (S3D2, S3D8): la etiqueta «Parte N/M» junto a la barra tras el sello del
             # gancho, y en la parte 1 la lista de las partes mientras la voz dice el temario
             "etiqueta": C.get("etiqueta"), "temario": C.get("temario")}
+    if m.get("encargo"):
+        capa["subs"] = bool(C.get("subs"))   # sin subtítulos quemados: las palabras siguen aquí para el .srt
     # … y la tinta de la capa, la del estilo del mundo que se ve en cada ventana ([[desde, hasta, estilo], …] → sus variables)
     capa["tinta_ventanas"] = []
     # `capa.sub_no` (m192: la opacidad de las palabras aún no dichas del subtítulo; sin la clave, el .38 de capa.css): la
@@ -1235,10 +1246,12 @@ def resolver(m, formato, avisos=None):
             pal_c = [{"text": w, "start": round(t0 + 0.35 + i * paso, 3), "end": round(t0 + 0.35 + (i + 1) * paso, 3)} for i, w in enumerate(ws)]
             if any(p["start"] >= t0 for p in capa["palabras"]):
                 capa["subs_hasta"] = t0   # la pantalla ya dice la frase: sin subtítulo debajo
+        if ci.get("marca"):   # la tarjeta de un cliente entra entera: no hay voz que la diga
+            pal_c = [{"text": w, "start": round(t0 + 0.2, 3), "end": round(t0 + 0.4, 3)} for w in ws]
         fin_frase = pal_c[-1]["end"] if pal_c else t0 + 0.3
         capa["cierre"] = {"t": t0, "frase": ci.get("frase") or "", "palabras": pal_c, "redes": ci.get("redes") or [],
                           "t_redes": round(float(ci.get("t_redes", fin_frase + 0.35)), 3), "sfx": ci.get("sfx"),
-                          "nota": str(ci.get("nota") or "").strip()}   # una serie 3D, desde la parte 2: «Empieza por la Parte 1 · …»
+                          "nota": str(ci.get("nota") or "").strip(), **({"marca": ci["marca"]} if ci.get("marca") else {})}   # una serie 3D, desde la parte 2: «Empieza por la Parte 1 · …»
         if isinstance(ci.get("velo"), (int, float)):   # 2026-12-15: el velo propio del cierre (deja ver lo encendido); si no, el del estilo
             capa["cierre"]["velo"] = round(min(VELO_CIERRE[1], max(VELO_CIERRE[0], float(ci["velo"]))), 3)
     cfg = cfg_de(est, of)   # m597–m603: con oficio ≥ 2 rige `cfg.oficio` del estilo
@@ -1679,7 +1692,9 @@ def gates_formato(m, R):
             visto = True; continue
         x, y = o
         visto = visto or en_cuadro(proy(0.0)(x, y, alt(x, y)))
-    if not hay:
+    if m.get("encargo"):   # un video de cliente no tiene gancho de redes ni portada
+        pass
+    elif not hay:
         F("M3D9", "el cuadro 0 es la portada y el gancho es un evento que se ve en él: ningún evento visible (%s) empieza en t ≤ %.1f s"
           % (", ".join(t for t in tipos("evento") if adelanto_de(t, 1) is not None), PORTADA_T))
     elif not visto:
@@ -1754,16 +1769,19 @@ def gates_comunes(m, R, avisos):
             F("M3D1", "falta `%s`" % k)
     C = m.get("capa") or {}
     tramo = bool(m.get("_tramo"))   # un tramo de un video con tramos: la capa (seguir, cierre) se revisa una vez, entera
-    for k in ("pie", "handle") + (() if tramo else ("seguir", "cierre")):   # el aviso «Maqueta · no a escala» es opcional (usuario, 2026-11-14)
+    encargo = bool(m.get("encargo"))   # /videos-comprados: sin «Sígueme», handle ni redes; el pie, solo si hay geodatos
+    for k in () if encargo else ("pie", "handle") + (() if tramo else ("seguir", "cierre")):   # el aviso «Maqueta · no a escala» es opcional (usuario, 2026-11-14)
         if k == "pie" and tramo and R["mundo"]["escala"] == "esquema":
             continue   # un tramo de esquema no usa geodatos: el pie sale solo en los tramos de mapa (maqueta_tramos.partir)
         if not C.get(k):
             F("M3D7", "falta `capa.%s`" % k)
     ci = C.get("cierre") or {}
-    if C.get("cierre") and not (ci.get("frase") and ci.get("redes") and 0 < ci.get("t", -1) < R["dur"]):
-        F("M3D7", "`capa.cierre` necesita `t` dentro del video, `frase` y `redes`")
+    if encargo and (C.get("handle") or C.get("seguir") or ci.get("redes")):
+        F("M3D7", "un encargo no lleva «Sígueme», handle ni redes")
+    if C.get("cierre") and not (ci.get("frase") and (ci.get("marca") if encargo else ci.get("redes")) and 0 < ci.get("t", -1) < R["dur"]):
+        F("M3D7", "`capa.cierre` necesita `t` dentro del video, `frase` y `%s`" % ("marca" if encargo else "redes"))
     if C.get("cierre") and R["dur"] - ci.get("t", 0) < 3:
-        F("M3D7", "el cierre dura %.1f s: «Sígueme en» necesita al menos 3 s en pantalla" % (R["dur"] - ci.get("t", 0)))
+        F("M3D7", "el cierre dura %.1f s: %s necesita al menos 3 s en pantalla" % (R["dur"] - ci.get("t", 0), "la tarjeta del cliente" if encargo else "«Sígueme en»"))
     # las capas de geodatos que la maqueta usa: las del mundo (su ficha → `capas`: el relieve en pais y ciudad), los lugares
     # si hay marcas, y las que declaran las fichas de sus piezas (`capas`, siempre; o un parámetro con `capa`, si la pieza lo
     # trae o tiene defecto): el pie nombra la fuente de cada una (las claves del set: fuente.json → pie_claves; un esquema
@@ -1837,7 +1855,7 @@ def esquema_honesto(m, R, avisos):
     """M3D12 · un mundo de escala ESQUEMA es un lugar genérico: no afirma geografía. Lleva `capa.aviso` con «Esquema» (en
     modo pieza sin capa, el aviso lo pone el anfitrión) y ni sus lugares (los de la receta y los de mundo.lugares: id y
     nombre) ni el texto de sus marcas llevan el nombre de un lugar real (design/sets3d/guatemala/lugares.json)."""
-    if R["mundo"]["escala"] != "esquema":
+    if R["mundo"]["escala"] != "esquema" or m.get("encargo"):   # en un encargo la escena es del cliente, que la aprueba en el storyboard
         return []
     out, C = [], m.get("capa")
     reales, norm = nombres_reales()
@@ -1912,7 +1930,7 @@ def revisar_m(m, formatos):
         fallas += ["%s [%s] %s" % (g, f, msg) for g, msg in gates_formato(m, R)]
         # lo que los gates de este formato avisan sin fallar (M3D18: fuera de su distancia; M3D20: un rótulo que tapa)
         avisos += ["%s [%s] %s" % (x.split(" ", 1)[0], f, x.split(" ", 1)[1]) for x in (R.get("_avisos_escena") or []) + (R.get("_avisos_formato") or [])]
-    if len(formatos) < 2 and not es_pieza(formatos[0]):
+    if len(formatos) < 2 and not es_pieza(formatos[0]) and not m.get("encargo"):
         avisos.append("M3D10 pide los dos formatos: se revisó solo %s (corre check sin --formato o con --formato ambos)" % formatos[0])
     fallas, avisos = contraste_capa(m, formatos, fallas, avisos)
     return fallas, list(dict.fromkeys(avisos))
@@ -2159,7 +2177,7 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
                 Lc.append(clipc("filac-%d" % i, a0, a1 - a0, p0, '<div id="fila">%s</div>' % (fila if con else solo)))
     elif fila:   # sin aviso, el handle ocupa su lugar
         Lc.append(clipc("filac", 0, D_fila, p0, '<div id="fila">%s</div>' % fila))
-    if C["palabras"]:
+    if C["palabras"] and C.get("subs") is not False:
         Lc.append(clipc("subsc", 0, Dc, p0 + 1, '<div id="subs"></div>'))
     if C["pie"] and C.get("pie_ventanas") is not None:   # tramos: el pie solo sobre los mapas (ventanas seguidas, una sola)
         juntas = []
@@ -2177,12 +2195,16 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
         sg = C["seguir"]
         Lc.append(clipc("seguir", sg["t"], sg["dur"], p0 + 3, '<div class="vseguir">%s<div class="cam"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>'
                         '<path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div></div>' % boton))
-    if ci:
+    if ci and ci.get("marca"):
+        if ci["marca"].get("logo"):
+            shutil.copyfile(os.path.join(RAIZ, ci["marca"]["logo"]), os.path.join(A, "logo" + os.path.splitext(ci["marca"]["logo"])[1].lower()))
+        Lc.append(clipc("cierre", ci["t"], Dc - ci["t"], p0 + 4, EN3.html_cierre(ci, esc)))
+    elif ci:
         frase = "".join("<span>%s</span>" % esc(p["text"]) for p in ci["palabras"])
         redes = "".join('<div class="c">%s<span class="h">%s</span></div>' % (
             '<div class="i"><svg viewBox="0 0 24 24">%s</svg></div>' % ICONOS[normal(r.get("nombre"))] if normal(r.get("nombre")) in ICONOS else "", esc(r.get("handle", ""))) for r in ci["redes"])
         Lc.append(clipc("cierre", ci["t"], Dc - ci["t"], p0 + 4, '<div class="col"><div class="frase">%s</div><div class="sigue%s"><div class="fila"><span class="t">Sígueme en</span>%s</div>%s%s</div></div>'
-                      % (frase, " enfila" if formato in ("4:5", "16:9") else "", boton, redes,
+                      % (frase, " enfila" if formato in ("4:5", "16:9", "1:1") else "", boton, redes,
                          ('<div class="nota">%s</div>' % esc(ci["nota"]) if ci.get("nota") else "")
                          # el mensaje fijo del cierre (usuario, 2026-11-30): entra con «Sígueme en»
                          + '<div class="anm"><svg viewBox="0 0 22 18"><path d="M1 1H21V13H9L4 17V13H1Z"/></svg><span>%s</span></div>' % esc(AN_.MENSAJE))))
@@ -2208,7 +2230,7 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
     with open(os.path.join(A, "datos.js"), "w", encoding="utf-8") as f:   # al final: en un tramo con la capa del video, ya recortada a sus cuadros
         f.write("window.MAQUETA = " + json.dumps(R, ensure_ascii=False, separators=(",", ":")) + ";\n")
     doc = cargar_texto(os.path.join(MOTOR, "plantilla.html"))
-    for k, v in (("@FONDO@", fondo), ("@MOTOR@", guion_motor), ("@RAIZ_CSS@", raiz_css), ("@CSS@", cargar_texto(os.path.join(MOTOR, "capa.css"))), ("@W@", str(Z["W"])), ("@H@", str(Z["H"])),
+    for k, v in (("@FONDO@", fondo), ("@MOTOR@", guion_motor), ("@RAIZ_CSS@", raiz_css), ("@CSS@", cargar_texto(os.path.join(MOTOR, "capa.css")) + (EN3.CSS if m.get("encargo") else "")), ("@W@", str(Z["W"])), ("@H@", str(Z["H"])),
                  ("@D@", str(D)), ("@FPS@", str(R["fps"])), ("@ESTILO@", R["estilo"]), ("@CAPA@", "\n".join(L))):
         doc = doc.replace(k, v)
     with open(os.path.join(destino, "index.html"), "w", encoding="utf-8") as f:
@@ -2556,7 +2578,12 @@ def formatos_de(a):
         return ["%dx%d" % lienzo_de(a.lienzo)]
     if getattr(a, "lienzo", None):
         raise Falla("M3D1", "--lienzo solo vale con --pieza")
-    return ["9:16", "4:5"] if a.formato == "ambos" else [a.formato]
+    if a.formato != "ambos":
+        return [a.formato]
+    try:   # un encargo trae sus formatos en la maqueta: «ambos» son esos
+        return EN3.formatos_m(cargar_json(a.maqueta) if getattr(a, "maqueta", None) else None)
+    except (OSError, ValueError):
+        return ["9:16", "4:5"]
 
 
 def cmd_check(a):
@@ -2697,7 +2724,7 @@ def cmd_medir(a):
     tramo si la maqueta tiene varios): triángulos, instancias, llamadas de dibujo y milisegundos de dibujo por cuadro."""
     m = cargar_json(a.maqueta)
     carpeta = a.salida or os.path.join(os.path.dirname(os.path.abspath(a.maqueta)), "_medir")
-    f = a.formato if a.formato in ("9:16", "4:5") else "9:16"
+    f = a.formato if a.formato in ZONAS else EN3.formatos_m(m)[0]
     partes = TR.partir(m) if TR.es_tramos(m) else [({"id": "maqueta", "dur": float(m.get("duracion_s", 0) or 0)}, m)]
     out, rc = [], 0
     for info, sub in partes:
@@ -2809,7 +2836,7 @@ def cmd_render(a):
     if getattr(a, "borrador", False):
         # un gancho candidato (una sola escena, sin cierre): se renderiza para verlo en movimiento; nunca para entregar
         print("AVISO render --borrador: sin gates M3D; solo para mirar un candidato")
-    elif not exigir_check(a, ["9:16", "4:5"]):
+    elif not exigir_check(a, formatos_de(argparse.Namespace(maqueta=a.maqueta, formato="ambos"))):
         return 1
     os.makedirs(a.dir, exist_ok=True)
     with open(os.path.join(a.dir, "efectos.json"), "w", encoding="utf-8") as f:
@@ -3551,7 +3578,7 @@ def main():
     ap = argparse.ArgumentParser(description="Maqueta 3D de /video-3d: gates M3D, cuadros sueltos y render. El estilo decide el motor: three.js en HyperFrames, o Blender (la placa) + la capa 2D de HyperFrames.",
                                  epilog="Contrato: referencias/diseno/maqueta3d.md · Sets: scripts/build_set3d.py")
     sub = ap.add_subparsers(dest="cmd")
-    fmt = dict(choices=["9:16", "4:5", "ambos", "16:9"], help="formato (por defecto: %(default)s; 16:9 = el video completo de una serie 3D para YouTube, fuera de «ambos»)")
+    fmt = dict(choices=["9:16", "4:5", "ambos", "16:9", "1:1"], help="formato (por defecto: %(default)s; ambos = 9:16 y 4:5, o los del cliente en un encargo; 16:9 = el video completo de una serie 3D para YouTube, fuera de «ambos»)")
     lz = dict(metavar="ANCHOxALTO", help="lienzo del modo pieza (p. ej. 950x1040, 1120x1080, 1920x1080)")
     pz = dict(action="store_true", help="modo pieza: solo el mundo y sus pines, en el lienzo de --lienzo")
     p = sub.add_parser("check", help="gates M3D sobre los datos (los que le tocan a esa maqueta; un video de /video-3d, hasta M3D%d)" % M3D_ULTIMO); p.add_argument("maqueta"); p.add_argument("--formato", default="ambos", **fmt)

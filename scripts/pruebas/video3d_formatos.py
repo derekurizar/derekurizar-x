@@ -132,7 +132,7 @@ def prueba_storyboard():
        "storyboard (negativo): sin maqueta.json falla")
     import subprocess
     r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "video3d.py"), "storyboard", "--help"], capture_output=True, text=True)
-    ok("{9:16,4:5,ambos}" in r.stdout and "storyboard_4x5" in r.stdout, "storyboard --help: los tres valores de --formato y dónde queda el 4:5")
+    ok("{9:16,4:5,16:9,1:1,ambos}" in r.stdout and "storyboard_4x5" in r.stdout, "storyboard --help: los valores de --formato y dónde queda el 4:5")
 
 
 def prueba_paralelo():

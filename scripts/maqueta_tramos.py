@@ -382,6 +382,9 @@ def partir(m):
             sub["fecha"] = m["fecha"]     # m552: la fecha del TRABAJO, para los gates con fecha
         if "portada" in m:
             sub["portada"] = m["portada"]   # m599: la zona propia de la portada (la copia que dibuja video3d.portada)
+        if m.get("encargo"):
+            sub["encargo"] = m["encargo"]   # /videos-comprados: el video es de un cliente (scripts/encargo3d.py)
+            capa["subs"] = bool(C.get("subs"))
         if m.get("video"):
             sub["video"] = True   # un video de /video-3d: sus tramos de cerca pasan los gates de la escena viva (M3D15–M3D19)
         if prota:
@@ -406,6 +409,8 @@ def capa_global(m):
         g["fecha"] = m["fecha"]
     if "portada" in m:
         g["portada"] = m["portada"]
+    if m.get("encargo"):
+        g["encargo"] = m["encargo"]
     # el aviso «Esquema · no es un lugar real» solo mientras se ve un mundo esquema (no sobre el mapa real)
     g["capa"]["aviso_ventanas"] = [[tr["desde"], tr["hasta"]] for tr in m["tramos"] if (m["mundos"][tr["mundo"]] or {}).get("escala") == "esquema"]
     # y el pie (las fuentes de los geodatos) solo mientras se ve un mapa: un esquema no usa ninguno

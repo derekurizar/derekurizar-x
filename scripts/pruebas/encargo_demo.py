@@ -144,6 +144,41 @@ GUION2 = {"version": 1, "titulo": "Cómo cuidar su biodigestor", "sinopsis": "Un
           "pronunciacion": [], "supuestos": [{"pregunta": "p1", "texto": "El video dice «llame al técnico» sin mostrar un número, hasta que la cooperativa confirme cuál."}]}
 
 
+def guion_3d(T):
+    """El guion 3D de prueba del video 1, con piezas que ya existen (el tanque es un sustituto) → el dict que va a guion.json."""
+    st = CO.leer_json(os.path.join(T, "video3d.json"))
+    ap = {e["n"]: e for e in st["encargo"]["escenas"]}
+    patio = {"escala": "esquema", "receta": "campo", "estilo": "dia", "semilla": 11, "tamano_m": 600, "sonido": "amb-campo",
+      "lugares": {"corral": {"x": -24, "y": -14, "nombre": "Corral"}, "tanque": {"x": 0, "y": 0, "nombre": "Tanque"}, "fogon": {"x": 14, "y": 14, "nombre": "Cocina"}, "parcela": {"x": 34, "y": -8, "nombre": "Parcela"}},
+      "piezas": [{"id": "cocina", "tipo": "cocinacomal", "lugar": [14, 14], "rumbo": 0, "tamano": 1, "personas": 2, "personajes": True, "aldea": False, "semilla": 2},
+                 {"id": "deposito", "tipo": "pila", "lugar": [0, 0], "largo_m": 10, "ancho_m": 5, "alto_m": 2.4, "inicio": 0.4, "material": "tierra", "semilla": 3},
+                 {"id": "vaca-1", "tipo": "actor", "objeto": "vaca", "lugar": [-27, -6], "rumbo": 60, "tamano": 1.3},
+                 {"id": "vaca-2", "tipo": "actor", "objeto": "vaca", "lugar": [-22, -11], "rumbo": 130, "tamano": 1.3},
+                 {"id": "campesina", "tipo": "actor", "objeto": "campesina", "lugar": [-9, -5], "rumbo": 90, "tamano": 1.3},
+                 {"id": "milpa-1", "tipo": "actor", "objeto": "oveja", "lugar": [34, -10], "rumbo": 0, "tamano": 1.3},
+                 *[{"id": o, "tipo": "actor", "objeto": o, "lugar": l, "rumbo": r, "tamano": 1.2} for o, l, r in (("casa", [-6, 24], 180), ("gallina", [6, -9], 40), ("perro", [-4, -12], 200), ("cerdo", [-20, 2], 90), ("arbol", [24, 24], 0), ("nina", [4, -13], 300), ("campesino", [28, -14], 60))]],
+      "protagonista": "deposito",
+      "escena": {"que_pasa": "el estiércol del corral entra al tanque, el gas llega a la cocina y el abono sale a la parcela", "quien": "una campesina y dos cocineras",
+                 "con_que": "el tanque, el fogón, las vacas, la milpa", "se_mueve": "las cocineras palmean, el tanque se llena, las vacas pastan",
+                 "sostiene": [{"que": "el patio con el corral, el tanque y la cocina", "hecho": "e1"}, {"que": "tanque cerrado", "hecho": "v1"}],
+                 "ilustrativa": "patio genérico: no es la casa de nadie"}}
+    def e(n, cliente, tipo, desde, hasta, **k):
+        t = " ".join(ap[cliente]["texto"].split()); o = t.split(". "); o = [x if x.endswith(".") else x + "." for x in o]
+        return dict({"n": n, "tipo": tipo, "cliente": cliente, "mundo": "patio", "texto": " ".join(o[desde:hasta])}, **k)
+    g = {"version": 1, "idea_visual": "Un patio donde lo que sale del corral cruza un tanque y vuelve como fuego y como abono", "estilo": {"id": "dia", "razon": "un patio de trabajo a plena luz", "confianza": "alta"}, "tema": st["tema"], "escala": "esquema", "mundos": {"patio": patio}, "escenas": [
+     e(1, 1, "gancho", 0, 1, titular={"texto": "Cómo funciona el biodigestor"}, camara=[{"mira": "tanque", "azimut": 0, "elevacion": 30, "dist_m": 62}],
+       marcas=[{"dice": "Este tanque", "lugar": "tanque", "texto": "Tanque", "dura": 1.9}, {"dice": "corral", "lugar": "corral", "texto": "Corral"}, {"dice": "la cocina", "lugar": "fogon", "texto": "Cocina", "alto": 3.4}], eventos=[{"en": 0.3, "tipo": "crecer", "pieza": "deposito", "dur": 3, "a": 0.7}]),
+     e(2, 1, "desarrollo", 1, 9, camara=[{"mira": "corral", "azimut": -20, "elevacion": 26, "dist_m": 30}]),
+     e(3, 2, "desarrollo", 0, 9, camara=[{"mira": [-9, -5], "azimut": 40, "elevacion": 22, "dist_m": 24}, {"dice": "Tienen que ir", "mira": "tanque", "azimut": 0, "elevacion": 22, "dist_m": 28}],
+       cifras=[{"dice": "40 kilogramos", "valor": "40 kg", "rotulo": "de estiércol", "cifra": "d1", "hasta_dice": "120 litros"}, {"dice": "120 litros", "valor": "120 litros", "rotulo": "de agua", "cifra": "d2"}]),
+     e(4, 3, "desarrollo", 0, 9, titular={"texto": "30 días sin aire", "dice": "Durante 30 días"}, camara=[{"mira": "tanque", "azimut": -10, "elevacion": 26, "dist_m": 30}],
+       eventos=[{"dice": "Durante 30 días", "tipo": "crecer", "pieza": "deposito", "dur": 3, "a": 0.9}, {"dice": "van soltando gas", "tipo": "resaltar", "pieza": "deposito", "dur": 2.5}]),
+     e(5, 4, "desarrollo", 0, 9, titular={"texto": "5 horas de cocina al día", "dice": "la estufa trabaja"}, camara=[{"mira": "fogon", "azimut": 10, "elevacion": 18, "dist_m": 26}]),
+     e(6, 5, "desarrollo", 0, 9, marcas=[{"dice": "del tanque", "lugar": "tanque", "texto": "Tanque"}, {"dice": "la parcela", "lugar": "parcela", "texto": "Parcela"}], titular={"texto": "Biol: abono líquido", "dice": "el biol"}, camara=[{"mira": "parcela", "azimut": 30, "elevacion": 20, "dist_m": 30}]),
+     e(7, 6, "cierre", 0, 9, marcas=[{"dice": "en el corral", "lugar": "corral", "texto": "Corral"}], final=st["encargo"]["cierre"]["frase"], camara=[{"mira": "tanque", "azimut": 30, "elevacion": 32, "dist_m": 70}])]}
+    return g
+
+
 def cli(base, *args):
     r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "comprados.py"), "--dir", base, *args], capture_output=True, text=True, cwd=RAIZ)
     if r.returncode:

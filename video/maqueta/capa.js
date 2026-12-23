@@ -234,6 +234,6 @@
       const e = eo((T - o.t_redes) / 0.45);
       PIES.forEach(p => { p.style.opacity = (1 - e).toFixed(3); });
       sigue.style.opacity = e.toFixed(3); sigue.style.transform = 'translateY(' + ((1 - e) * 22).toFixed(2) + 'px)';
-      const hecho = T >= o.t_redes + 1.0; if (cieBt.classList.contains('hecho') !== hecho) cieBt.classList.toggle('hecho', hecho); }
+      const hecho = T >= o.t_redes + 1.0; if (cieBt && cieBt.classList.contains('hecho') !== hecho) cieBt.classList.toggle('hecho', hecho); }
   };
 })();

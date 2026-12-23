@@ -812,6 +812,22 @@ duración por formato en three.js (una parte de 5 min, ≈ 9–11 min por format
 | S3D7 | `serie --check`: todas las partes con guion aprobado antes de grabar la primera voz |
 | S3D8 | Desde el 2026-12-05, la parte 1 lleva el **temario** (las reglas de SE21, `serie.revisar_temario`): la escena 2 (o la 3, si la 2 abre la promesa) con `temario_serie: true`, su voz dice en ≤ 28 palabras y ≤ 9 s (falla a los 11, también con la voz real en `tiempos`) cuántas partes son y qué cuenta cada una (ordinal + una palabra de su título o tema), sin cifras ni años, «hoy» y nunca «en la primera parte», sin anuncio; se queda en el mundo del gancho, sin titular, marcas, cifras ni eventos (la lista de las partes la pone el script en la capa: `capa.temario`, cada parte se enciende cuando la voz dice su ordinal; lo que venía del gancho se corta al entrar). Las partes 2…M no lo llevan |
 
+## Modo encargo (videos de clientes, 2026-12-23)
+
+`modo: "encargo"` en `video3d.json`: el video es de un cliente de `/videos-comprados`. Lo prepara `encargo.py maqueta` (un
+TRABAJO por capítulo de ≤ 3 min) y sus reglas viven en `scripts/encargo3d.py`. La calidad de la maqueta se mide igual que
+siempre; cambia lo que es de redes:
+
+- **No rigen** el gancho de ≤ 6 s con «Guatemala», la frase final (F9, F11), el caption, la palabra clave, el segundo golpe ni
+  la rotación de ganchos, música y paletas (`encargo3d.NO_RIGE`). Volver a un mundo (C3D13) solo avisa.
+- **EN3**: la voz es, palabra por palabra, la que el cliente aprobó (cada escena dice de cuál sale en `cliente`); lo que
+  aprobó que se lee, se lee; la frase final es la suya. Las cifras salen de su ficha (`base/datos.json`) y lo que se dibuja, de
+  lo aprobado (`verificacion_cliente.json`: `eN` = la escena N, `vN` = lo visual de sus documentos).
+- **La capa** va sin «Sígueme», handle, redes, barra ni subtítulos quemados (van en el `.srt`) y cierra con la tarjeta del
+  cliente: logo o nombre, frase y contacto, ≥ 3 s. Su color es el acento, aclarado lo justo para leerse.
+- **Los formatos** son los contratados: 9:16, 4:5, 16:9 y 1:1. En un encargo, «ambos» quiere decir esos.
+- `entregar` y `memoria.py` lo rechazan: no va a `videos3d/` ni a la memoria de las redes.
+
 ## Costos (medidos el 2026-11-14 en un M4 Max)
 
 - Voz: ≈ 1 crédito por carácter (45 s ≈ 700 créditos).

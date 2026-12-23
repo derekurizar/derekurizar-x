@@ -2662,6 +2662,8 @@ paso "3b · piezas para explicar: cada100, puntos, equivale, sigla, tacha, etapa
 paso "la mesa con oficio en el 16:9 de /youtube-long (2026-11-20): CSS de cada pieza, entradas, superficie y carpeta por acto, miniatura, sonidos y Portada A (YT26)" python3 scripts/pruebas/youtube_oficio.py
 paso "la pausa de anuncio (2026-11-30): dónde cae, quién puede, ficha de marca, plantillas, inyectar y quitar, AD1–AD8, /video-3d, caption y el mensaje del cierre" python3 scripts/pruebas/anuncio.py
 paso "videos-comprados/ (2026-12-13): precio por tramo, 5 % aparte, 50/30/20, ciclo de fases con rondas y pagos negados, fixture y la cotización en PDF (sin RAPIDO)" python3 scripts/pruebas/comprados.py
+paso "videos-comprados/ · producción (2026-12-23): EN1 la ficha y sus citas, EN2 el guion, el revisor, las versiones y lo aprobado que no cambia" python3 scripts/pruebas/encargo.py
+paso "videos-comprados/ · modo encargo de /video-3d (2026-12-23): EN3 la voz aprobada, la capa del cliente, 16:9 y 1:1, capítulos, nunca a videos3d/ ni a memoria/" python3 scripts/pruebas/encargo3d.py
 paso "módulos de la mesa: catálogo coherente (K5) y la ficha y el lint del disco (mesa_modulo.py check --sin-render)" bash -c "python3 scripts/mesa_modulo.py --check >/dev/null && python3 scripts/mesa_modulo.py check disco --sin-render >/dev/null"
 paso "ola 1 · /video-3d (22 negativos M3D sin render, caption V5, srt, escuchar, 4:5, rotación)" python3 scripts/pruebas/ola1_video3d.py
 paso "ola I · /video-3d (tiempos reales intactos, aplicar caption/--agregar/--voz/--sugerir, veto H37, caption con respaldo, disputa, m535)" python3 scripts/pruebas/olai_video3d.py
@@ -2687,8 +2689,8 @@ paso "gates sin negativo (SE17–SE19, CG8, CG9, C3D5, C3D7, M3D7; sin render)" 
 paso "serie · mejoras 2026-11-20 (SE20, H8 del plan por parte, espina por actos, H36 en completa, completa --cambios, trabajo antes de los gates, eje)" python3 scripts/pruebas/serie_mejoras.py
 paso "series largas (2026-12-05): 2–3 partes de hasta 6 min sin YouTube (SE1, SE7, SE8, M16, V5, H35, C3D9, S3D4, AD2, AG8) y lo viejo con sus reglas" python3 scripts/pruebas/series_largas.py
 paso "series: el temario de la parte 1 y el sello «PARTE N DE M» (2026-12-06: SE21, SE22, la mesa propia del temario, su corte en /youtube-long, los topes de la parte 1) y lo viejo sin cambios" python3 scripts/pruebas/serie_temario.py
-paso "check_docs.py D0–D8 (CLAUDE.md corto, nada perdido, rutas y secciones citadas, anclas, mapa al día, sin flujos retirados, guías por modo)" python3 scripts/check_docs.py
-paso "check_docs.py: cada regla D0–D8 muerde (negativos sobre una raíz fabricada)" python3 scripts/pruebas/check_docs_neg.py
+paso "check_docs.py D0–D9 (CLAUDE.md corto, nada perdido, rutas y secciones citadas, anclas, mapa al día, sin flujos retirados, guías por modo)" python3 scripts/check_docs.py
+paso "check_docs.py: cada regla D0–D9 muerde (negativos sobre una raíz fabricada)" python3 scripts/pruebas/check_docs_neg.py
 paso "resto · video (MV13 un solo acento con crema, escucha V11 con caché por huella, glosario y Scribe, cierres con el gate completo y forma obligatoria, título para teclear en caption.md)" python3 scripts/pruebas/resto_video.py
 paso "voz 2026-11-20 (m409 pausas en segundos_voz, m424 grafías, m426 ordinales y --oido, m436/m440 letras pegadas a dígitos, m438 «Q250 mil», m427 tramos de archivo)" python3 scripts/pruebas/voz_mejoras.py
 paso "historia · mejoras del 2026-11-20 (m383 caption en probar/aplicar, m385 gancho primero y V9 real, m414 dominios, m421 cita con audio de archivo, m434 campos y «cuenta», m439 pasos adelantados)" python3 scripts/pruebas/historia_mejoras_2026_11_20.py

@@ -551,7 +551,7 @@ def medir(M3, m, formato):
     dur = float(m.get("duracion_s", 0) or 0)
     ci = C.get("cierre") or {}
     cierre = float(ci["t"]) if ci.get("t") is not None else None
-    pal = [p for p in C.get("palabras") or [] if isinstance(p, dict) and "text" in p and "start" in p and "end" in p]
+    pal = [p for p in (C.get("palabras") if C.get("subs") is not False else None) or [] if isinstance(p, dict) and "text" in p and "start" in p and "end" in p]
     subs_hasta = cierre if cierre is not None and any(p["start"] >= cierre - 0.05 for p in pal) else dur + 1
     trozos = trocear([p for p in pal if p["start"] < subs_hasta], M3.normal)
     out = []
@@ -679,7 +679,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("medir", help="la razón de contraste de cada texto de la capa sobre su fondo estimado")
     p.add_argument("maqueta")
-    p.add_argument("--formato", default="ambos", choices=["9:16", "4:5", "ambos"])
+    p.add_argument("--formato", default="ambos", choices=["9:16", "4:5", "16:9", "1:1", "ambos"])
     p.add_argument("--json", action="store_true", help="las muestras crudas (una por texto y medio segundo)")
     a = ap.parse_args()
     import maqueta3d as M3
@@ -687,7 +687,7 @@ def main():
         m = M3.cargar_json(a.maqueta)
     except (OSError, ValueError) as e:
         print("no se pudo leer %s: %s" % (a.maqueta, e)); return 2
-    formatos = ["9:16", "4:5"] if a.formato == "ambos" else [a.formato]
+    formatos = M3.EN3.formatos_m(m) if a.formato == "ambos" else [a.formato]
     mal, todo = 0, {}
     for f in formatos:
         try:

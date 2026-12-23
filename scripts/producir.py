@@ -223,6 +223,8 @@ def no_se_entrega(clase, st, trabajo):
     corrida smoke o un video con voz falsa no se entregan ni se registran en memoria/."""
     if clase != "3d":
         return "--entregar es de /video-3d (video3d.json); los demás flujos entregan con el paso de su comando"
+    if st.get("modo") == "encargo":
+        return "es un video de cliente (/videos-comprados): se entrega con encargo.py revision y final, y nunca entra a memoria/"
     partes = os.path.abspath(trabajo).split(os.sep)
     if st.get("fixture") or st.get("smoke") or any(x.startswith("_fixture") for x in partes):
         return "este TRABAJO es una maqueta de prueba (fixture o smoke): no se entrega ni se registra en memoria/ (regla de oro 7)"

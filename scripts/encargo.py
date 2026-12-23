@@ -10,12 +10,14 @@ trabajo; guion/, storyboard/, revision/ y final/, lo que se le manda al cliente,
   EN2  guion.json: cada número y cada año de la voz y de la pantalla sale de un dato que esa escena cita; nada de una
        contradicción o una pregunta sin resolver; dura lo contratado (± 10 %); sin fórmulas de redes; respeta lo que no
        debe salir; con más de 3 min, capítulos; lo ya aprobado no cambia
+  EN3  (scripts/encargo3d.py, dentro de `video3d.py guion --check`) la voz del 3D es la aprobada, palabra por palabra
 
 Uso:
   python3 scripts/encargo.py digesto PROYECTO [--video N] --para documentalista|guionista|revisor
   python3 scripts/encargo.py ficha PROYECTO [--video N]            EN1 (exit 1 con fallas)
   python3 scripts/encargo.py guion PROYECTO [--video N] --check    EN2
   python3 scripts/encargo.py guion PROYECTO [--video N]            guion/guion-vN.pdf, para el cliente (EN2 y el revisor en verde)
+  python3 scripts/encargo.py maqueta PROYECTO [--video N]          del guion aprobado al TRABAJO del motor 3D, uno por capítulo (EN3)
   python3 scripts/encargo.py enviado PROYECTO [--video N] --que guion      ya se le mandó: queda anotada la versión
   python3 scripts/encargo.py revisado PROYECTO [--video N] --fase guion    ¿el revisor aprobó ESTE texto?
 
@@ -33,6 +35,7 @@ import sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "scripts"))
 import comprados as CO  # noqa: E402
+import encargo3d as EN3  # noqa: E402
 import encargo_docs as ED  # noqa: E402
 import numeros_es as NE  # noqa: E402
 import verificacion as VM  # noqa: E402
@@ -64,7 +67,8 @@ def leer(ruta):
 
 
 def rel(ruta):
-    return os.path.relpath(ruta, RAIZ)
+    r = os.path.relpath(ruta, RAIZ)
+    return os.path.abspath(ruta) if r.startswith("..") else r
 
 
 class Encargo:
@@ -426,6 +430,103 @@ def cmd_guion(a, E):
     return rc if rc or a.check else armar_guion(a, E, G, F, total)
 
 
+# ---------------------------------------------------------------- la maqueta: del guion aprobado al TRABAJO del motor 3D
+def guion_aprobado(E):
+    """El guion que firmó el cliente, comprobado contra su huella: desde aquí el texto está bloqueado."""
+    apr = (E.V.get("aprobado") or {}).get("guion") or {}
+    if not apr:
+        raise CO.Negado(f"video {E.V['n']}: el cliente todavía no aprueba el guion; el 3D se construye sobre el texto aprobado")
+    G = E.guion()
+    if apr.get("huella") and apr["huella"] != huella_guion(G):
+        raise CO.Negado(f"video {E.V['n']}: guion.json ya no es el que aprobó el cliente ({apr['huella']}): devuelve el texto aprobado, "
+                        "o reabre el guion como un cambio (`comprados.py`)")
+    return G
+
+
+def carpeta_trabajo(E, k, de):
+    """sesiones/video3d-enc-<proyecto>-<NN>[-cK]: fuera de git, como todo TRABAJO (y como todo lo del cliente)."""
+    raiz = RAIZ if os.path.abspath(E.base) == os.path.abspath(CO.DIR_DEF) else E.base
+    return os.path.join(raiz, "sesiones", f"video3d-enc-{E.P['id'][11:]}-{E.V['n']:02d}" + (f"-c{k}" if de > 1 else ""))
+
+
+def trabajos(E):
+    """[(capítulo, TRABAJO, video3d.json)] ya preparados, en orden."""
+    caps = capitulos_de(E.guion())
+    out = [(n, carpeta_trabajo(E, k, len(caps))) for k, (n, _t, _i) in enumerate(caps, 1)]
+    return [(n, t, leer(os.path.join(t, "video3d.json"))) for n, t in out if os.path.isfile(os.path.join(t, "video3d.json"))]
+
+
+def paleta_encargo(E, pedida):
+    """(paleta, acento): la de la casa más cercana al color del cliente, y su color aclarado lo justo para leerse."""
+    P = leer(os.path.join(RAIZ, "design", "tokens.json"))["noche"]["paletas"]
+    color = (E.P.get("marca") or {}).get("primario")
+    if pedida and pedida not in P:
+        raise CO.Negado(f"la paleta «{pedida}» no existe ({', '.join(P)})")
+    pal = pedida or (EN3.paleta_cercana(color, P) if color else "obsidiana")
+    return pal, EN3.acento_legible(color, P[pal]["fondo"]) if color else None
+
+
+def datos_del_cliente(F):
+    """La ficha, en la forma que leen los gates 3D: sus cifras y lo que se puede dibujar."""
+    cifras, hechos = [], []
+    for d in F.get("datos") or []:
+        if d.get("uso") == "contexto":
+            continue
+        fila = {"id": d["id"], "concepto": d["afirmacion"], "cita": d.get("cita"), "fuente": f"{d.get('doc')}, {d.get('donde')}"}
+        if isinstance(d.get("valor"), (int, float)) and not isinstance(d["valor"], bool):
+            cifras.append(dict(fila, valor=d["valor"], unidad=d.get("unidad") or "", veredicto="verificada"))
+        else:
+            hechos.append(dict(fila, hecho=d["afirmacion"], estado="confirmado"))
+    hechos += [{"id": f"v{k}", "hecho": x["que"], "estado": "confirmado", "fuente": f"{x.get('doc')}, {x.get('donde')}"}
+               for k, x in enumerate(F.get("visual") or [], 1)]
+    return cifras, hechos
+
+
+def cmd_maqueta(a, E):
+    """Prepara un TRABAJO de /video-3d por capítulo, en modo encargo. Repetirla actualiza la marca y los datos, no el 3D."""
+    if E.V["fase"] not in ("storyboard", "video", "entrega"):
+        raise CO.Negado(f"video {E.V['n']}: está en «{E.V['fase']}»; la maqueta empieza cuando el cliente aprueba el guion")
+    G, F, M = guion_aprobado(E), E.ficha(), dict(E.P.get("marca") or {})
+    pal, acento = paleta_encargo(E, a.paleta)
+    logo = os.path.join(E.carpeta, M["logo"]) if M.get("logo") else None
+    if logo and not (os.path.isfile(logo) and logo.lower().endswith((".png", ".svg", ".jpg", ".jpeg", ".webp"))):
+        raise CO.Negado(f"el logo no está o no es una imagen: {rel(logo)}")
+    voz = dict(VD.VOZ)
+    if (E.V.get("voz") or voz["nombre"]) != voz["nombre"]:
+        if not a.voz_id:
+            raise CO.Negado(f"la voz acordada es «{E.V['voz']}»: pasa su id con --voz-id")
+        voz.update(nombre=E.V["voz"], voice_id=a.voz_id)
+    cifras, hechos = datos_del_cliente(F)
+    caps, seg = capitulos_de(G), estimar(G)[0]
+    hoy = CO.hoy(None).isoformat()
+    for k, (n, titulo, idx) in enumerate(caps, 1):
+        T, ultimo = carpeta_trabajo(E, k, len(caps)), k == len(caps)
+        ruta = os.path.join(T, "video3d.json")
+        previo = leer(ruta) if os.path.isfile(ruta) else {}
+        esc = [G["escenas"][i] for i in idx]
+        for sub in ("base", "audio"):
+            os.makedirs(os.path.join(T, sub), exist_ok=True)
+        ci = G.get("cierre") or {}
+        st = dict(previo, tipo="video3d", slug=os.path.basename(T)[len("video3d-"):], tema=titulo or G["titulo"], modo="encargo",
+                  fecha=previo.get("fecha") or hoy, paleta=pal, duracion_s=max(15, round(sum(seg[i] for i in idx))),
+                  musica=a.musica or previo.get("musica") or VD.elegir_musica(pal, None)["id"], musica_tema=None, desde=None,
+                  estado=previo.get("estado") or "preparado")
+        st["encargo"] = {
+            "proyecto": E.P["id"], "video": E.V["n"], "capitulo": n, "de": len(caps), "ultimo": ultimo, "formatos": E.V["formatos"],
+            "voz": voz, "subtitulos": bool(a.subtitulos), "huella": huella_guion(G),
+            "escenas": [{"n": e["n"], "texto": e["texto"], "en_pantalla": e.get("en_pantalla") or "", "se_ve": e.get("se_ve") or "", "datos": e.get("datos") or []} for e in esc],
+            "cierre": {"frase": ci.get("frase") or "", "contacto": ci.get("contacto") or ""} if ultimo else None,
+            "pronunciacion": {x["texto"]: x["lectura"] for x in G.get("pronunciacion") or [] if x.get("texto") and x.get("lectura")},
+            "marca": {"nombre": E.P["cliente"].get("empresa") or E.P["cliente"]["nombre"], "logo": rel(logo) if logo else "", "placa": bool(a.placa), "acento": acento}}
+        CO.escribir_json(ruta, st)
+        CO.escribir_json(os.path.join(T, "base", "datos.json"), {"slug": st["slug"], "fecha": st["fecha"], "cifras": cifras})
+        aprobado = [{"id": f"e{e['n']}", "hecho": e.get("se_ve") or "", "estado": "confirmado", "fuente": "el guion que aprobó el cliente"} for e in esc]
+        CO.escribir_json(os.path.join(T, "verificacion_cliente.json"), {"eje": "cliente", "hechos": aprobado + hechos})
+        print(f"OK {'capítulo %s · ' % n if len(caps) > 1 else ''}{rel(T)} · {len(esc)} escenas · ≈ {st['duracion_s']} s · {', '.join(E.V['formatos'])}")
+    print(f"paleta {pal}" + (f" con el color del cliente {M.get('primario')}{' (aclarado a %s para leerse)' % acento if acento and acento.upper() != M['primario'].upper() else ''}" if acento else ""))
+    return 0
+
+
 # ---------------------------------------------------------------- el revisor
 def huella_fase(E, fase):
     if fase == "guion":
@@ -759,6 +860,12 @@ def main(argv=None):
     g.add_argument("--check", action="store_true", help="solo revisa")
     g.add_argument("--sin-pdf", action="store_true", help="solo el HTML (pruebas)")
     g.add_argument("--fecha")
+    m = orden("maqueta", cmd_maqueta, "del guion aprobado al TRABAJO del motor 3D (uno por capítulo)")
+    m.add_argument("--paleta", help="por defecto, la más cercana al color del cliente")
+    m.add_argument("--musica", help="id de design/musica/catalogo.json")
+    m.add_argument("--voz-id", help="el voice_id, si la voz acordada no es la de la casa")
+    m.add_argument("--subtitulos", action="store_true", help="quemados en el video (por defecto van solo en el .srt)")
+    m.add_argument("--placa", action="store_true", help="el logo sobre una placa clara (un logo oscuro sobre fondo oscuro)")
     v = orden("enviado", cmd_enviado, "anota que esa versión ya se le mandó al cliente")
     v.add_argument("--que", required=True, choices=("guion", "storyboard", "revision", "final"))
     v.add_argument("--fecha")

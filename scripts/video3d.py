@@ -111,6 +111,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "scripts"))
 import numeros_es as NE  # noqa: E402
 import video3d_modos as MODOS_3D  # noqa: E402
+import encargo3d as EN3  # noqa: E402  (modo encargo: los videos de cliente de /videos-comprados)
 import verificacion as VM  # noqa: E402
 import video as VD  # noqa: E402
 import hashtags as HT  # noqa: E402
@@ -1084,7 +1085,7 @@ def locucion_de(g):
         NE.AVISOS.clear()
         sec = e.get("secuencia")
         sigue = bool(sec) and k + 1 < len(escenas) and escenas[k + 1].get("secuencia") == sec
-        cola = COLA_CIERRE if e.get("tipo") == "cierre" else (0.0 if sigue else COLA_CORTE)
+        cola = COLA_CIERRE if e.get("tipo") == "cierre" and not g.get("sigue_capitulo") else (0.0 if sigue else COLA_CORTE)
         if e.get("tipo") == "cierre" and VD.CA.cola_de(g) == "corta":
             # m861, la variante corta de la prueba A/B: en /video-3d el velo («Sígueme en») ya entra sobre la voz del cierre
             # (≤ 1.2 s después de empezar), así que solo baja la cola; nunca tanto que el velo dure menos de lo que pide M3D7
@@ -1240,6 +1241,10 @@ def revisar_guion(g, st, trabajo):
     """C3D1–C3D19 y V2–V4 sobre guion.json → (fallas, avisos, locución). C3D20 (el mapa es un momento) se mide después,
     sobre la maqueta construida: `revisar_mapa`."""
     fallas, avisos = [], []
+    if EN3.es(st):   # /videos-comprados: el texto es el que aprobó el cliente y su pronunciación vale solo aquí
+        EN3.grafias(st)
+        g = dict(g, sigue_capitulo=not EN3.de(st).get("ultimo"))   # solo el último capítulo deja aire para la tarjeta final
+        fallas, avisos = EN3.gates(g, st)
     escenas = escenas_de(g)
     valores, por_id = cifras_ok(trabajo)
     if st.get("modo") == "pueblo":   # el nombre de la saga («El pueblo de 100», «de cada 1,000») no es un dato: no pide respaldo (C3D5)
@@ -1789,7 +1794,9 @@ def revisar_guion(g, st, trabajo):
         f2, a2 = MODOS_3D.gates(g, trabajo, st["modo"])
         fallas += f2
         avisos += a2
-    return fallas, avisos, {"voz": VD.VOZ, "caracteres": sum(len(x["voz"]) for x in loc), "estimado_s": round(estimado, 1),
+    if EN3.es(st):
+        fallas, avisos = EN3.filtrar(fallas, avisos)
+    return fallas, avisos, {"voz": EN3.de(st).get("voz") or VD.VOZ, "caracteres": sum(len(x["voz"]) for x in loc), "estimado_s": round(estimado, 1),
                             "objetivo_s": objetivo, "n_escenas": len(loc), "voz_continua": bool(secuencias),
                             "secuencias": secuencias, "escenas": loc}
 
@@ -2261,7 +2268,7 @@ def construir(trabajo, g, loc, real, solo_escenas=None, ritmo=1.0):
                 avisos.append("C3D la cifra «%s» sale a los %.2f s (iba hasta %.2f): entra «%s». Una cifra por vez" % (a_.get("valor"), tope, a_["hasta"], b_.get("valor")))
                 a_["hasta"] = tope
     cierre_x = next((x for x in tl if x["tipo"] == "cierre"), None)
-    fin_titulares = cierre_x["off"] if cierre_x else total
+    fin_titulares = cierre_x["off"] if cierre_x and not EN3.es(st) else total   # en un encargo la última escena también lee lo suyo
     # un titular vive lo que su escena (o `hasta: N` / `dura`), nunca pisa al siguiente ni llega al cierre
     for a, b in zip(titulares, titulares[1:] + [None]):
         a["hasta"] = cuadro(min(a["hasta"], b["t"] if b else fin_titulares, fin_titulares))
@@ -2329,6 +2336,7 @@ def construir(trabajo, g, loc, real, solo_escenas=None, ritmo=1.0):
             capa["cierre"]["velo"] = float(ce["velo"])
         if serie_de(st) and serie_de(st)["parte"] > 1:   # S3D4 (como SE9 de /serie)
             capa["cierre"]["nota"] = "Empieza por la Parte 1 · fijada en mi perfil"
+    velo_pedido = t_velo if cierre_x and (ce.get("velo_dice") or isinstance(ce.get("velo_desde_s"), (int, float))) else None
     capa_serie(capa, g, st, tl, total, eventos, marcas)
     maqueta = {"version": 1, "video": True, "estilo": (g.get("estilo") or {}).get("id"), "paleta": st.get("paleta"), "fps": FPS,
                "duracion_s": total, "protagonista": g.get("protagonista"), "mundo": mundo, "camara": camara,
@@ -2339,6 +2347,8 @@ def construir(trabajo, g, loc, real, solo_escenas=None, ritmo=1.0):
         maqueta["oficio"] = oficio_de(st)   # m819: el oficio del TRABAJO; ausente = 1 (como se veía hasta el 2026-12-01)
     if anotaciones:
         maqueta["anotaciones"] = anotaciones
+    if EN3.es(st):   # /videos-comprados: la capa del cliente (antes de partir en tramos, que copian marcas y anotaciones)
+        EN3.capa(maqueta, st, cierre_x, total, velo_pedido)
     if isinstance(g.get("mundos"), dict):   # varios mundos: las escenas seguidas del mismo mundo forman un TRAMO
         maqueta = en_tramos(maqueta, g, segmentos, total, de_escena)
         if M3.oficio(maqueta) >= 2:
@@ -3335,10 +3345,10 @@ def margen_de_voz(trabajo, g, loc, falla_=False):
             m_k = construir(trabajo, g, loc, real=False, ritmo=k)[0]
         except ValueError:
             continue
-        fallas = [f for f in M3.revisar_m(json.loads(json.dumps(m_k)), ["9:16", "4:5"])[0] if RE_GATES_VOZ.match(f)]
+        fallas = [f for f in M3.revisar_m(json.loads(json.dumps(m_k)), EN3.formatos_m(m_k))[0] if RE_GATES_VOZ.match(f)]
         vistos = set()
         for f in fallas:
-            llave = re.sub(r"\[(9:16|4:5)\] ", "", re.sub(r"\d+(?:[.,]\d+)?", "#", f))
+            llave = re.sub(r"\[(9:16|4:5|16:9|1:1)\] ", "", re.sub(r"\d+(?:[.,]\d+)?", "#", f))
             if llave in vistos:
                 continue
             vistos.add(llave)
@@ -3567,7 +3577,7 @@ def cuadros(ruta_maqueta, tiempos, salida, formato="9:16", hoja=True):
 # m614 · el 4:5 se mira igual que el 9:16: la hoja del storyboard, la de cada mundo y la portada salen en los dos formatos.
 # Cada formato va en SU carpeta (la del 4:5 lleva este sufijo: storyboard_4x5/, escenas_4x5/, portada_4x5/): así los dos se
 # dibujan A LA VEZ sin pisarse los proyectos temporales, y el segundo formato casi no suma tiempo de reloj.
-SUFIJO_FORMATO = {"9:16": "", "4:5": "_4x5"}
+SUFIJO_FORMATO = {"9:16": "", "4:5": "_4x5", "16:9": "_16x9", "1:1": "_1x1"}
 
 
 def en_paralelo(ordenes, rotulos=None):
@@ -3807,11 +3817,20 @@ def cmd_tiempos(a):
     return 1 if VD.V20_FALLAS or f_mapa or nx_largo or rc or antes_falla else 0
 
 
-FORMATOS = {"9:16": ("9x16", "video.mp4", (1080, 1920)), "4:5": ("4x5", "video_4x5.mp4", (1080, 1350))}
+FORMATOS = {"9:16": ("9x16", "video.mp4", (1080, 1920)), "4:5": ("4x5", "video_4x5.mp4", (1080, 1350)),
+            "16:9": ("16x9", "video_16x9.mp4", (1920, 1080)), "1:1": ("1x1", "video_1x1.mp4", (1080, 1080))}   # estos dos, solo en un encargo
+AMBOS = ("9:16", "4:5")
 
 
 def formatos(a):
-    return list(FORMATOS) if a.formato == "ambos" else [a.formato]
+    """Los de `--formato`; «ambos» = 9:16 y 4:5, o los que contrató el cliente en un encargo (/videos-comprados)."""
+    if a.formato != "ambos":
+        return [a.formato]
+    try:
+        st = estado(os.path.abspath(a.trabajo))
+    except (OSError, ValueError):   # una carpeta suelta con su maqueta, sin video3d.json
+        st = None
+    return EN3.formatos(st) if EN3.es(st) else list(AMBOS)
 
 
 def cmd_render(a):
@@ -3846,7 +3865,7 @@ def cmd_revisar(a):
     video = next((v for v in (os.path.join(trabajo, "salida", nombre), os.path.join(trabajo, "render3d", FORMATOS[a.formato][0], "video.mp4")) if os.path.exists(v)), None)
     if not video or not os.path.exists(maqueta):
         return falla("no hay video (%s) ni maqueta.json en %s: corre render y montar" % (nombre, rel(trabajo)))
-    return TI.revisar(video, maqueta, os.path.join(trabajo, "revision" + ("" if a.formato == "9:16" else "_4x5")))
+    return TI.revisar(video, maqueta, os.path.join(trabajo, "revision" + SUFIJO_FORMATO[a.formato]))
 
 
 def escenas_srt(maqueta, T):
@@ -3977,7 +3996,7 @@ def maqueta_portada(trabajo, maqueta, t, acercar=None):
         return m
     tits = [o for o in (m["capa"].get("titulares") or []) if isinstance(o, dict)]
     tit = next((o for o in tits if o.get("t", 0) <= t + 1e-6 < o.get("hasta", 1e9)), tits[0] if tits else None)
-    m["portada"] = {f: M3.zona_portada(f, tit) for f in FORMATOS}
+    m["portada"] = {f: M3.zona_portada(f, tit) for f in AMBOS}
     ruta = os.path.join(trabajo, "guion.json")
     k = acercar if acercar is not None else ((leer(ruta).get("portada_encuadre") or {}) if os.path.exists(ruta) else {}).get("acercar")
     if isinstance(k, (int, float)) and not isinstance(k, bool) and ACERCAR_PORTADA[0] <= k < ACERCAR_PORTADA[1]:
@@ -4036,7 +4055,7 @@ def pistas_portada(trabajo, maqueta):
     try:
         t = portada_t(trabajo, maqueta)
         tope = M3.ESC.PORTADA_VACIA["aviso"]
-        med = {f: vacia_portada(maqueta_portada(trabajo, maqueta, t), t, f) for f in FORMATOS}
+        med = {f: vacia_portada(maqueta_portada(trabajo, maqueta, t), t, f) for f in AMBOS}
         if max(med.values()) <= tope:
             return []
         k0 = ((leer(os.path.join(trabajo, "guion.json")).get("portada_encuadre") or {}).get("acercar") or 1.0)
@@ -4044,7 +4063,7 @@ def pistas_portada(trabajo, maqueta):
         for k in ACERCAR_PRUEBA:
             if k >= k0 - 1e-9:
                 continue
-            m2 = {f: vacia_portada(maqueta_portada(trabajo, maqueta, t, acercar=k), t, f) for f in FORMATOS}
+            m2 = {f: vacia_portada(maqueta_portada(trabajo, maqueta, t, acercar=k), t, f) for f in AMBOS}
             if max(m2.values()) <= tope:
                 arreglo = (k, m2)
                 break
@@ -4095,7 +4114,7 @@ def cmd_montar(a):
         D = VD.ffprobe_dur(mudo)
         if abs(D - T["total_s"]) > 2.0 / FPS + 0.01:
             fallas.append("V8 %s dura %.2f s y la voz %.2f s: vuelve a renderizar tras tiempos" % (f, D, T["total_s"]))
-        if not os.path.exists(maestro) or f == "9:16":
+        if not os.path.exists(maestro) or f == formatos(argparse.Namespace(trabajo=trabajo, formato="ambos"))[0]:
             # 1. la voz, cada escena en su segundo
             voz = YT.mezclar_voz(trabajo, {"escenas": [{"n": e["n"]} for e in T["escenas"]]}, [e["off"] for e in T["escenas"]], D, segs)
             # 2. música del tema, en bucle
@@ -4141,7 +4160,7 @@ def cmd_montar(a):
         print("video %s %.1f s · %.1f LUFS · %.1f dBTP → %s" % (f, VD.ffprobe_dur(video), mf["input_i"], mf["input_tp"], rel(video)))
     with open(os.path.join(sal, "subtitulos.srt"), "w", encoding="utf-8") as fh:
         fh.write(VD.texto_srt(*escenas_srt(maqueta, T)))
-    if not a.sin_portada and portada(trabajo, formatos(a)):   # m614: la portada de cada formato que se monta
+    if not a.sin_portada and not EN3.es(st) and portada(trabajo, formatos(a)):   # m614: la portada de cada formato que se monta
         fallas.append("la portada (%s) no se dibujó: video3d.py portada %s" % (", ".join("salida/" + PORTADAS[f] for f in formatos(a)), rel(trabajo)))
     for x in fallas:
         print("FALLA", x)
@@ -4185,6 +4204,8 @@ def entrega_autocontenida(obj, destino):
 def cmd_entregar(a):
     trabajo = os.path.abspath(a.trabajo)
     st, g = estado(trabajo), leer(os.path.join(trabajo, "guion.json"))
+    if EN3.es(st):
+        return falla("es un video de cliente: no va a videos3d/ ni a la memoria de las redes; se entrega con encargo.py revision y final (/videos-comprados)")
     sal = os.path.join(trabajo, "salida")
     if not os.path.exists(os.path.join(sal, "video.mp4")):
         return falla("falta salida/video.mp4: corre montar")
@@ -5368,14 +5389,14 @@ def main():
     s = sub.add_parser("storyboard")
     s.add_argument("--sin-escenas", action="store_true", help="solo la hoja del storyboard, sin la hoja ni la medida de cada mundo")
     s.add_argument("trabajo")
-    s.add_argument("--formato", default="ambos", choices=("9:16", "4:5", "ambos"),
+    s.add_argument("--formato", default="ambos", choices=(*FORMATOS, "ambos"),
                    help="por defecto los dos, a la vez: storyboard/ y escenas/ (9:16), storyboard_4x5/ y escenas_4x5/ (4:5; m614)")
     s = sub.add_parser("revisar", help="las tiras de movimiento del video ya montado, una por cada señal: lo que se mira antes de entregar (no es un gate)")
-    s.add_argument("trabajo"); s.add_argument("--formato", default="9:16", choices=("9:16", "4:5"))
+    s.add_argument("trabajo"); s.add_argument("--formato", default="9:16", choices=tuple(FORMATOS))
     for nombre in ("render", "montar"):
         s = sub.add_parser(nombre)
         s.add_argument("trabajo")
-        s.add_argument("--formato", default="ambos", choices=("9:16", "4:5", "ambos"))
+        s.add_argument("--formato", default="ambos", choices=(*FORMATOS, "ambos"))
         if nombre == "render":
             s.add_argument("--estimado", action="store_true")
             s.add_argument("--paralelo", type=int, metavar="N", help="m578: hasta N renders de HyperFrames a la vez (los dos formatos y los "
