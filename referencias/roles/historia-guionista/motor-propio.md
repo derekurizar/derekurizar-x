@@ -4,7 +4,7 @@
 > se dibuja en la **mesa de archivo** y el dibujo lo decide el realizador en el plano. Esto describe el dibujo del motor
 > propio (`video/noticia.html`, `video/historia.html`, las páginas de escena): léelo solo si el trabajo tiene
 > `video.json → realizacion: "propio"` (un trabajo viejo que termina con su motor) o para entender un campo. **Ninguna
-> regla de gate vive aquí**: lo que el gate pide está en el núcleo.
+> regla de gate vive aquí**: lo que el gate pide sale de `historia.py reglas`.
 
 ## Estilo (Noche; «Cómo se ve» en `referencias/flujo-historia.md`)
 
@@ -46,4 +46,4 @@ transiciones.)
 
 V21 (el mapa `vias` quieto si la primera capa tarda), V22 (ningún cambio de plano a ± 0.4 s de una cifra, una tarjeta
 de persona o el titular) y la variedad «por cada 4 fotos, una composición distinta» de H26 nacieron con este motor.
-Mientras `guion --check` los marque, se cumplen en el guion (núcleo, «Recompensa, escalera e imagen»).
+Mientras `guion --check` los marque, se cumplen (`historia.py reglas H25 H26`).

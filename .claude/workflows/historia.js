@@ -523,24 +523,27 @@ avisar(`Gancho: ${SEL.ganador}${SEL.recomendado && SEL.recomendado !== SEL.ganad
 
 // ── 6. Guion ─────────────────────────────────────────────────────────────────
 phase('Guion')
-const directivaBase = `Eres el guionista de /historia (lee referencias/roles/historia-guionista.md). TRABAJO = ${trabajo} · «${tema}».${ANGULO}${MODO_SERIE} ` +
+// El guionista lee su núcleo y SOLO el archivo de su modo (referencias/roles/historia-guionista/): la directiva dice el
+// modo y los parámetros de ESTA corrida; el oficio y las reglas no se repiten aquí (antes esta directiva volvía a contar
+// la guía entera y cada corrección la arrastraba, con la orden de «escribir» pegada a la de «corregir»).
+// (las llamadas a guia() van con sus modos escritos: check_docs D7 comprueba que cada archivo exista)
+const GUIA_GUIONISTA = SERIE
+  ? { escribir: guia('historia-guionista', 'escribir', 'escenas', 'serie'), corregir: guia('historia-guionista', 'corregir', 'serie'), cierres: guia('historia-guionista', 'cinco-cierres', 'serie') }
+  : { escribir: guia('historia-guionista', 'escribir', 'escenas'), corregir: guia('historia-guionista', 'corregir'), cierres: guia('historia-guionista', 'cinco-cierres') }
+const LIMITES_GUION = `Límites de esta pieza: ${P_MIN}–${P_MAX} palabras de narración (≈ ${OBJ_S} s a 145 por minuto) y ≤ ${SEGUN_MAX} «según» en voz. `
+const RETORNO_GUION = `Termina con python3 scripts/historia.py guion ${trabajo} --check en 0 fallas y devuelve TAL CUAL su última línea RETORNO (tipos trae el tipo de CADA escena en orden, sin el cierre). `
+const guionista = (modo) => `Eres el guionista de /historia: ${GUIA_GUIONISTA[modo]}. TRABAJO = ${trabajo} · «${tema}».${ANGULO}${MODO_SERIE} ` +
   ((DESDE_GUION || REENCUADRE) ? `PRIMERO corre python3 scripts/historia.py consolidar ${trabajo} (el encuadre cambió: rehace historia.json). ` : '') +
-  `Lee SOLO python3 scripts/historia.py digesto ${trabajo} --para guionista. Corre python3 scripts/historia.py guion ${trabajo} --check hasta 0 fallas ` +
-  `y devuelve TAL CUAL su última línea RETORNO (tipos trae el tipo de CADA escena en orden, sin el cierre). `
+  `Tu insumo: python3 scripts/historia.py digesto ${trabajo} --para guionista. ` + LIMITES_GUION
+// corregir un guion que ya existe; en un retoque, las notas del usuario acompañan a toda corrección (lo que piden conservar
+// no se toca ni por una falta del crítico)
+const NOTAS_RETOQUE = RETOQUE ? `RETOQUE en curso: ${trabajo}/guion.json está aprobado y con voz grabada; notas del usuario: «${notas}». ` : ''
+const directivaCorregir = guionista('corregir') + NOTAS_RETOQUE
 const directivaGuion = RETOQUE
-  ? directivaBase + `RETOQUE: ${trabajo}/guion.json ya existe, aprobado y con voz grabada. Notas del usuario: «${notas}». Aplica SOLO lo que piden ` +
-    `(si piden otro gancho: python3 scripts/historia.py ganchos ${trabajo} --usar <id> y relee el hilo entero, H11). Conserva palabra por palabra la voz ` +
-    `(texto) de toda escena que no necesite cambiar (y su narracion): cada voz cambiada se vuelve a generar y cuesta créditos (con voz de corrido, la secuencia entera); lo que las notas piden conservar (el cierre, ` +
-    `una escena, «ninguna voz») NO se toca ni por una falta del crítico. Si el gate te obliga a cambiar una voz (H11…), el cambio mínimo. Añade al RETORNO ` +
-    `voces_cambiadas: [n de cada escena cuya voz cambió; el cierre es la escena N+1, como en locucion.json] y cierre_elegido_por: al terminar corre ${ELECCION('cierre')} y copia su elegido_por (null si imprime {}). `
-  : directivaBase + `PRIMERO python3 scripts/historia.py ganchos ${trabajo} --usar (el gancho ${SEL.ganador || 'elegido en seleccion.json'} pasa a la escena 1 y NO lo cambias). ` +
-    `DESPUÉS escribe la NARRACIÓN: guion.narracion = [{acto: 1, texto}, {acto: 2, texto}, {acto: 3, texto}], el texto corrido de cada acto como lo diría una sola voz ` +
-    `(${P_MIN}–${P_MAX} palabras en total ≈ ${OBJ_S} s a 145 por minuto; empieza con la voz del gancho tal cual; cada oración sigue de la anterior con un porque, un pero o un entonces; ` +
-    `los saltos de tiempo se dicen; cada personaje se presenta la primera vez; cada hilo se paga o se declara sin respuesta; ≤ ${SEGUN_MAX} «según»); mídela con python3 scripts/historia.py narracion ${trabajo} --check hasta 0 fallas. ` +
-    `SOLO ENTONCES repártela en escenas SIN cambiar una palabra (H15): acto en cada escena, rotulo {anio, titulo, lugar?} en la primera escena de los actos 2 y 3, ` +
-    `secuencias de 2–5 escenas consecutivas del mismo acto (la voz se graba de corrido), escenas foto, cita, tarjeta con grafico, golpe, explica y, cuando el archivo ES la prueba, las escenas con archivos reales (vias, lupa, deptos, pagina, cortina, archivo, bandos: su forma y sus ids están en el digesto; H27–H33; casi nunca más de dos o tres), un giro en el acto 2, ` +
-    `guion.hilos (escena que paga o fuera: el hilo sin pagar queda fuera sin mencionarlo; la voz nunca declara lo que no se verificó, H37), promesa {texto, forma, en, pago, revela} que abre una pregunta de la historia SIN anunciar el video (nada de «al final», «vas a ver», «quédate», «falta saber»: P2) con una forma de referencias/promesas.md que no repita las «Promesas recientes» (P3), ` +
-    `bisagra {texto, forma (otra), en, pago}: el segundo enganche justo antes del giro, dentro de la narración de corrido (P4), cierre legado (o consecuencia si termina mal) y captions; apunta a 150 s (135–165). `
+  ? directivaCorregir + `MODO corregir · RETOQUE: aplica SOLO lo que piden las notas. ` + RETORNO_GUION +
+    `Añade al RETORNO voces_cambiadas: [n de cada escena cuya voz cambió; el cierre es la escena N+1, como en locucion.json] y cierre_elegido_por: al terminar corre ${ELECCION('cierre')} y copia su elegido_por (null si imprime {}). `
+  : guionista('escribir') + `MODO escribir: el guion nuevo. El gancho elegido es ${SEL.ganador || 'el de seleccion.json'}: python3 scripts/historia.py ganchos ${trabajo} --usar lo pasa a la escena 1. ` +
+    `Mide la narración con python3 scripts/historia.py narracion ${trabajo} --check antes de repartirla. ` + RETORNO_GUION
 const voces = new Set()
 const sumaVoces = (r) => { if (r) (r.voces_cambiadas || []).forEach((n) => voces.add(n)); return r }
 const validarGuion = (r) => {
@@ -655,11 +658,10 @@ for (let vuelta = 1; vuelta <= VUELTAS + 1; vuelta++) {
   log(`Crítica ${vuelta}${acotada ? ' (acotada)' : ''}: ${critica.veredicto} · ${PUNTAJES.map((k) => `${k} ${critica.puntajes[k]}`).join(' · ')}`)
   if (critica.veredicto === 'pasa' || vuelta > VUELTAS) break
   previas = critica.faltas.filter((x) => x.gravedad === 'bloquea')
-  G = sumaVoces(await conReparacion(`corrección ${vuelta}`, (fallos) => agentRol(directivaGuion +
-    ` CORRECCIÓN ${vuelta}: guion.json ya existe; corrige SOLO lo que bloquea (con el arreglo exacto), conserva las demás voces y repasa el gate: ${JSON.stringify(previas)}. ` +
-    aplicarDirectiva(previas) +
-    `Un arreglo que el gate rechaza no lo reescribas en silencio: aplica lo más cercano que pase (pruébalo con python3 scripts/historia.py probar ${trabajo} --cambios …) y devuélvelo en arreglos_rechazados [{n, falla: la línea FALLA del gate}]. ` +
-    `Añade al RETORNO voces_cambiadas: [n de cada escena cuya voz cambió; el cierre es la escena N+1].` +
+  G = sumaVoces(await conReparacion(`corrección ${vuelta}`, (fallos) => agentRol(directivaCorregir +
+    `MODO corregir · CORRECCIÓN ${vuelta}: estas faltas bloquean: ${JSON.stringify(previas)}. ` +
+    aplicarDirectiva(previas) + RETORNO_GUION +
+    `Añade al RETORNO voces_cambiadas: [n de cada escena cuya voz cambió; el cierre es la escena N+1] y, si el gate rechazó un arreglo, arreglos_rechazados [{n, falla: la línea FALLA del gate}].` +
     (fallos.length ? ` REPARACIÓN: ${fallos.join('; ')}.` : ''),
   { agentType: 'historia-guionista', schema: S.guion, phase: 'Crítica', label: `guionista-corrige-${vuelta}` }), validarGuion, 1))
   // la vuelta siguiente es acotada a lo que esta corrección tocó (lo que el guionista dice, más las escenas de las faltas)
@@ -676,8 +678,8 @@ let aprobadoPor = critica.veredicto === 'pasa' ? 'critico' : null, aplicadasAlCi
 const pendientes = critica.faltas.filter((x) => x.gravedad === 'bloquea')
 if (critica.veredicto !== 'pasa' && pendientes.length && pendientes.every((x) => x.probado === true && (x.cambios || []).length) &&
     PUNTAJES.every((k) => critica.puntajes[k] > 2)) {
-  const C = await conReparacion('cierre con arreglos probados', (fallos) => agentRol(directivaGuion +
-    ` CIERRE CON ARREGLOS PROBADOS: el crítico ya probó cada arreglo; aplícalos TODOS juntos y sin reescribirlos con UNA llamada: ` +
+  const C = await conReparacion('cierre con arreglos probados', (fallos) => agentRol(directivaCorregir +
+    `MODO corregir · ARREGLOS PROBADOS: el crítico ya probó cada arreglo; aplícalos TODOS juntos y sin reescribirlos con UNA llamada: ` +
     `python3 scripts/historia.py aplicar ${trabajo} --cambios '${JSON.stringify(pendientes.flatMap((x) => x.cambios)).replace(/'/g, "'\\''")}'. ` +
     `Si sale 1 (el gate los rechaza), NO lo arregles: devuelve gate: "falla" con sus líneas FALLA. Con exit 0 corre python3 scripts/historia.py guion ${trabajo} --check ` +
     `y devuelve su RETORNO con voces_cambiadas (las escenas_cambiadas de aplicar).` + (fallos.length ? ` REPARACIÓN: ${fallos.join('; ')}.` : ''),
@@ -697,13 +699,10 @@ if (critica.veredicto !== 'pasa' && pendientes.length && pendientes.every((x) =>
 let mejorasNoAplicadas = critica.veredicto === 'pasa' ? critica.faltas.filter((x) => x.gravedad === 'mejora') : []
 if (mejorasNoAplicadas.length) {
   const lista = mejorasNoAplicadas
-  const M = await conReparacion('mejoras', (fallos) => agentRol(directivaGuion +
-    ` MEJORAS: el crítico aprobó el guion; aplica estas mejoras (también las de voz: aún no se graba nada) con su arreglo exacto, sin tocar nada más: ${JSON.stringify(lista)}. ` +
-    `ANTES copia ${trabajo}/guion.json a ${trabajo}/guion.aprobado.json. Aplica una por una: la que trae cambios, tal cual con python3 scripts/historia.py aplicar ${trabajo} --cambios '<sus cambios>' ` +
-    `(si sale 1, el gate la rechaza: va en no_aplicadas con su FALLA); la que no, a mano y corre python3 scripts/historia.py guion ${trabajo} --check; ` +
-    `una mejora que el gate no deja pasar (ni con un ajuste mínimo) la deshaces y va en no_aplicadas con su motivo. Si al final el gate no llega a 0 fallas, ` +
-    `restaura guion.aprobado.json, vuelve a correr el gate (locucion.json debe corresponder al guion final) y devuelve aplicadas: []. Devuelve aplicadas (los n de las mejoras), no_aplicadas ` +
-    `y voces_cambiadas (n de cada escena cuya voz cambió; el cierre es N+1).` +
+  const M = await conReparacion('mejoras', (fallos) => agentRol(directivaCorregir +
+    `MODO corregir · MEJORAS: el crítico aprobó el guion y aún no se graba nada; aplica estas mejoras con su arreglo exacto (también las de voz), sin tocar nada más: ${JSON.stringify(lista)}. ` +
+    `ANTES copia ${trabajo}/guion.json a ${trabajo}/guion.aprobado.json. Al terminar, locucion.json debe corresponder al guion final (corre python3 scripts/historia.py guion ${trabajo} --check). ` +
+    `Devuelve aplicadas (los n de las mejoras), no_aplicadas [{n, motivo}] y voces_cambiadas (n de cada escena cuya voz cambió; el cierre es N+1).` +
     (fallos.length ? ` REPARACIÓN: ${fallos.join('; ')}.` : ''),
   { agentType: 'historia-guionista', schema: S.mejoras, phase: 'Crítica', label: 'guionista-mejoras' }), validarGuion, 1)
     .catch((e) => { avisar(`AVISO: las mejoras no se aplicaron (${String(e.message).split('\n')[0]}); queda el guion aprobado.`); return null })
@@ -724,8 +723,8 @@ if (mejorasNoAplicadas.length) {
       if (revertir.length) {
         const escenas = [...new Set(revertir.map((x) => x.escena))]
         avisar(`AVISO: las mejoras ${revertir.map((x) => x.n).join(', ')} confundieron al oyente en las escenas ${escenas.join(', ')}: se revierten solo esas escenas.`)
-        const R = await conReparacion('revertir mejoras', (fallos) => agentRol(directivaGuion +
-          ` REVIERTE SOLO las escenas ${escenas.join(', ')} (sus mejoras confundieron al oyente): toma el texto de cada una de ${trabajo}/guion.aprobado.json y aplícalo con ` +
+        const R = await conReparacion('revertir mejoras', (fallos) => agentRol(directivaCorregir +
+          `MODO corregir · REVERTIR solo las escenas ${escenas.join(', ')} (sus mejoras confundieron al oyente): toma el texto de cada una de ${trabajo}/guion.aprobado.json y aplícalo con ` +
           `python3 scripts/historia.py aplicar ${trabajo} --cambios '[{"escena": N, "texto": "<texto de guion.aprobado.json>"}, …]' (el cierre es la escena N+1, con {"cierre": "…"}); ` +
           `las demás mejoras se quedan. Corre python3 scripts/historia.py guion ${trabajo} --check y devuelve su RETORNO.` +
           (fallos.length ? ` REPARACIÓN: ${fallos.join('; ')}.` : ''),
@@ -756,7 +755,7 @@ if (critica.veredicto === 'pasa' && CIERRE_PENDIENTE && ELIGE_USUARIO) {
   const fuera = (r) => (r.candidatos || []).filter((c) => !eleg(r).includes(c))
   const porQue = (r, c) => CIERRE_FORMA && c.forma !== CIERRE_FORMA ? `su forma es «${c.forma}» y aquí el gate solo acepta «${CIERRE_FORMA}»` : (((r.rechazadas || []).find((x) => x.id === c.id) || {}).falla || 'cierres --opciones lo marca ✗')
   CIERRES = await conReparacion('Cierres', (fallos, intento) => { vueltaCierres = intento; return agentRol(
-    `CIERRES PARA EL USUARIO (lee «Cierres para el usuario» en referencias/roles/historia-guionista.md y referencias/cierres.md). TRABAJO = ${trabajo}. ` +
+    `MODO cierres: las ${CIERRES_N} opciones de cierre para el usuario (${GUIA_GUIONISTA.cierres}; y referencias/cierres.md). TRABAJO = ${trabajo}. ` +
       `El guion ya está aprobado: NO cambies guion.json. Escribe ${trabajo}/cierres.json = {"candidatos": [...]} con ${CIERRES_N} cierres: c1 = guion.cierre TAL CUAL ` +
       (CIERRE_FORMA
         ? `(texto, final, tipo, forma). FORMA OBLIGATORIA (manda sobre tu guía): esta es la parte ${PARTE.parte} de ${PARTE.de} y el gate (SE6) solo acepta el cierre «puente», la pregunta que abre la parte ${PARTE.parte + 1} («${(PARTE.siguiente || {}).titulo || ''}»), así que los ${CIERRES_N} son de forma «${CIERRE_FORMA}» (tipo pregunta o remate) y NINGUNO es consecuencia, legado, pendiente ni quien_decide: el gate los rechaza y el usuario no podría elegirlos. c2–c${CIERRES_N} son ${CIERRES_N - 1} puentes distintos entre sí y de c1: otra frase final que deja abierta, con otras palabras o desde otro lado (quién, qué pasó, cuánto costó, qué quedó), la MISMA pregunta que abre la parte siguiente, sin anunciarla («en la próxima parte»: P2/F9) y sin tocar cierre.invitacion (va aparte). `

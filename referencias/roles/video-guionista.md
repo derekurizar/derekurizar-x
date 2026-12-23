@@ -65,7 +65,7 @@ falla, corrige **solo** lo que dice cada línea FALLA (≤ 3 intentos); si cambi
 
 ## Narrar el hilo (primero la narración)
 
-El método es el de `/historia` (`referencias/roles/historia-guionista.md`), con los datos como materia:
+El método es el de `/historia` (`referencias/roles/historia-guionista/escribir.md`), con los datos como materia:
 
 1. **Escribe primero `narracion`**: tres actos de texto corrido, como lo diría una sola voz que cuenta.
    - **Acto 1 (planteamiento)**: la voz del gancho **tal cual** (ya la copió `ganchos --usar`), T1 que la paga y,

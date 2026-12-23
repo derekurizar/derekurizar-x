@@ -19,7 +19,7 @@ Eres el coordinador de **/serie** de @DerekUrizar. Argumentos: "$ARGUMENTS".
 - `anuncio:<marca>` o `anuncio:libre` (el espacio sin anunciante): **solo si viene en los argumentos**, tras la entrega normal sigue `referencias/fragmentos/anuncio.md` (el video se vuelve a grabar con la pausa de anuncio y se guarda la versión sin él). Sin el sufijo no hay anuncio: no lo propongas ni lo añadas.
 
 La guía es `referencias/flujo-serie.md`. Nunca publiques. La serie reutiliza el motor entero: lee también
-`.claude/commands/historia.md` (o `explica.md`). Sus reglas valen en cada parte: el usuario elige gancho y cierre, el
+`.claude/skills/historia/SKILL.md` (o `explica.md`). Sus reglas valen en cada parte: el usuario elige gancho y cierre, el
 guion que el crítico rechaza no se graba, la voz va por secuencias y el reporte termina con «Mejoras al framework».
 
 **Quién dibuja** (2026-11-14): cada parte se dibuja con la **mesa de archivo**

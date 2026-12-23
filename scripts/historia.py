@@ -12,6 +12,8 @@ sus escenas propias (foto, cita, capitulo) enchufadas por sus extensiones (CONST
 Guía: referencias/flujo-historia.md.
 
 Subcomandos (TRABAJO = sesiones/historia-<slug>/):
+  estado [TRABAJO]                en qué paso va un TRABAJO (sin TRABAJO, los más recientes) y qué archivo de la skill
+        /historia le toca (preparar · guion · voz · producir · entrega · retoques)
   reglas [--para guionista|gancho|verificador|editor] [--gate "guion --check"] [ID…]   la tabla de las reglas con código
         (H1–H38: qué exige cada una y qué gate la comprueba), sacada de scripts/reglas/historia.json; es la única tabla
   preparar <tema> [--slug S] [--trabajo DIR] [--paleta P] [--musica ID] [--fixture]   crea TRABAJO y video.json
@@ -5575,6 +5577,52 @@ def correr_gates(trabajo):
     return rc
 
 
+# ---------- estado: en qué paso va un TRABAJO (lo lee la skill /historia para abrir solo el archivo de ese paso) ----------
+PASOS_SKILL = {"preparar": "pasos/1-preparar.md", "guion": "pasos/2-guion.md", "voz": "pasos/3-fotos-y-voz.md",
+               "producir": "pasos/4-producir.md", "entrega": "pasos/5-entrega.md", "retoques": "pasos/6-retoques.md"}
+
+
+def estado_de(trabajo):
+    """(paso, qué toca) de un TRABAJO de /historia, por lo que ya hay en su carpeta."""
+    import video as _V
+    hay = lambda *r: os.path.exists(os.path.join(trabajo, *r))   # noqa: E731
+    if not hay("video.json"):
+        return "preparar", "no existe: `historia.py preparar \"<tema>\"`"
+    if not hay("historia.json"):
+        return "guion", "lanzar el Workflow `historia` (investigación y verificación)"
+    if not hay("guion.json"):
+        if hay("ganchos.json") and not _V.eleccion_gancho(trabajo):
+            return "guion", "el usuario elige el gancho (`ganchos --opciones`) y el Workflow se reanuda"
+        return "guion", "reanudar el Workflow `historia` (falta el guion)"
+    critica = leer(os.path.join(trabajo, "critica.json")) if hay("critica.json") else {}
+    if critica and critica.get("veredicto") not in (None, "pasa"):
+        return "guion", "el crítico no aprobó (%s): muestra las faltas y pregunta si sigue o se retoca" % critica.get("veredicto")
+    if not _V.eleccion_cierre(trabajo):
+        return "guion", "el usuario elige el cierre (`cierres --opciones`)"
+    if not glob.glob(os.path.join(trabajo, "audio", "voz_*.mp3")):
+        return "voz", "QA de fotos y voz (o `voz-falsa` con sin-voz)"
+    v = leer(os.path.join(trabajo, "video.json"))
+    entrega = os.path.join(RAIZ, "historias", "%s-%s" % (v.get("fecha"), v.get("slug")))
+    if os.path.exists(os.path.join(entrega, "video.mp4")):
+        return "retoques", "ya entregado en historias/%s-%s: reporte, o un retoque si el usuario pide un cambio" % (v.get("fecha"), v.get("slug"))
+    if hay("salida", "video.mp4") and hay("salida", "video_4x5.mp4"):
+        return "entrega", "los dos formatos están en salida/: entregar, registrar y reportar"
+    falta = "falta el plano (Workflow `plano`)" if v.get("realizacion") == "mesa" and not hay("plano.json") else "seguir con `producir`"
+    return "producir", "de la voz al video: %s" % falta
+
+
+def cmd_estado(a):
+    """estado [TRABAJO]: el paso en que va un TRABAJO (sin TRABAJO, los más recientes) y el archivo de la skill que le toca."""
+    trabajos = [a.trabajo] if a.trabajo else sorted(glob.glob(os.path.join(RAIZ, "sesiones", "historia-*")), key=os.path.getmtime, reverse=True)[:6]
+    if not trabajos:
+        print("sin trabajos de /historia en sesiones/ · siguiente: preparar · lee %s" % PASOS_SKILL["preparar"])
+        return 0
+    for t in trabajos:
+        paso, que = estado_de(os.path.abspath(t))
+        print("%s · %s · %s · lee %s" % (os.path.relpath(os.path.abspath(t), RAIZ), paso, que, PASOS_SKILL[paso]))
+    return 0
+
+
 def cmd_probar(a):
     """El crítico prueba un arreglo ANTES de escribirlo: aplica los cambios a una copia del TRABAJO (sin audio ni video),
     con el mismo texto en la narración de corrido, la promesa y el candidato del gancho, y corre narracion --check y
@@ -6532,9 +6580,12 @@ def main():
         sub.add_parser(nombre, help="→ scripts/video.py %s" % nombre)
     import reglas as RG   # la tabla de las reglas con código (scripts/reglas/historia.json): las guías no la repiten
     RG.argumentos(sub.add_parser("reglas", help="las reglas con código de /historia: --para guionista|gancho|verificador|editor, --gate, o sus ids"))
+    sub.add_parser("estado", help="en qué paso va un TRABAJO (sin TRABAJO, los más recientes) y qué archivo de la skill le toca").add_argument("trabajo", nargs="?")
     a = p.parse_args()
     if a.cmd == "reglas":
         return RG.cmd("historia", a)
+    if a.cmd == "estado":
+        return cmd_estado(a)
     if getattr(a, "trabajo", None) and a.cmd != "preparar":
         aplicar_formato(os.path.abspath(a.trabajo))
     return {"preparar": cmd_preparar, "leer": cmd_leer, "commons": cmd_commons, "foto": cmd_foto, "hechos": cmd_hechos,
