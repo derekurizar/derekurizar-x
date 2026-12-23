@@ -1435,6 +1435,7 @@ def fundir_mejoras(mids, en, clase=None, dry_run=False):
         destino.setdefault("visto", []).extend([{"fecha": m["fecha"], "pieza": m.get("pieza") or ""}] + list(m.get("visto") or []))
         m["estado"] = "descartada"
         m["fundida_en"] = en
+        destino.setdefault("fundidas", []).append(i)   # lo que la fundida decía de más se lee ahí
         m.pop("veces", None)
         if clase:
             m["clase"] = clase
